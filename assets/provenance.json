@@ -5117,6 +5117,54 @@
    ],
    "atlas": "public/assets/p02-pestouille.png",
    "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-menu-objets",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    26,
+    24,
+    1524,
+    796
+   ],
+   "marge": 1,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-menu.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-commande-competence",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    30,
+    21,
+    343,
+    497
+   ],
+   "marge": 2,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-icones.png",
+   "licence": "CC-BY-4.0"
   }
  ]
 }

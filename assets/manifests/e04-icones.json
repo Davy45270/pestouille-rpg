@@ -14,6 +14,7 @@
  },
  "cadres": [
   "sprite-commande-attaque",
+  "sprite-commande-competence",
   "sprite-commande-defense",
   "sprite-commande-fuite",
   "sprite-commande-objet",

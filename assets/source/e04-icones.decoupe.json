@@ -162,6 +162,17 @@
     565
    ],
    "ancre": "centre"
+  },
+  {
+   "id": "commande-competence",
+   "boite": [
+    30,
+    21,
+    343,
+    497
+   ],
+   "ancre": "centre",
+   "modele": "fond:60"
   }
  ],
  "licence": "CC-BY-4.0"

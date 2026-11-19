@@ -57,8 +57,8 @@
   },
   {
    "fichier": "public/assets/e03-menu.json",
-   "sha256": "baf2388de0f74b1fef3cb4a520bc7e35d0f15f0d2ad79886aeaf43c8d7ddcb89",
-   "octets": 1458,
+   "sha256": "2e9a8736af149e83420f87bba85a8cf079141fc3a4884e22478a830d5add71e8",
+   "octets": 1710,
    "origine": [
     "planche"
    ],
@@ -71,12 +71,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 5
+   "cadres": 6
   },
   {
    "fichier": "public/assets/e03-menu.png",
-   "sha256": "ea2b2c9232e2e12534a99f186fc179904a2991e2bd5f014ec6263eb6df49381b",
-   "octets": 11025,
+   "sha256": "1db6581d25ff2a4b4cbf69cf1d86a1d4ede80b9cfc5dbad4c25b429cc02414ad",
+   "octets": 13642,
    "origine": [
     "planche"
    ],
@@ -89,12 +89,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 5
+   "cadres": 6
   },
   {
    "fichier": "public/assets/e03-menu.webp",
-   "sha256": "c8cae169a331ba58b27f7f1a705cf30e9e4c8bf85a94f6f634d3f8c03f6f5401",
-   "octets": 8498,
+   "sha256": "6e9c67e061ed7c76a10da3e832ac92ecc6a570c47bd816c3658cab667796b413",
+   "octets": 10854,
    "origine": [
     "planche"
    ],
@@ -107,7 +107,7 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 5
+   "cadres": 6
   },
   {
    "fichier": "public/assets/e03-objets.json",
@@ -393,8 +393,8 @@
   },
   {
    "fichier": "public/assets/e04-icones.json",
-   "sha256": "52701e0df8bca690a044f6713930619501a955a6dee2dc4101196ab96a6d4db5",
-   "octets": 4036,
+   "sha256": "80f6102a9362edbc1a224bb055d8d2074f629bd6335c756740f2cdc3b1c0897b",
+   "octets": 4298,
    "origine": [
     "planche"
    ],
@@ -407,12 +407,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 15
+   "cadres": 16
   },
   {
    "fichier": "public/assets/e04-icones.png",
-   "sha256": "d5467b3eed8485c49d792b39106031fced3f3f32be1299cb9bea5110c4894105",
-   "octets": 59726,
+   "sha256": "11982d06e5dfc95261a2c24b474e2eb95fc4e7ce0f12dd0e24a79a314eb58e59",
+   "octets": 63098,
    "origine": [
     "planche"
    ],
@@ -425,12 +425,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 15
+   "cadres": 16
   },
   {
    "fichier": "public/assets/e04-icones.webp",
-   "sha256": "a5059b58a4992222c063ec7c34977c77905b85ab9d7b2cf2b2456b04734a93c9",
-   "octets": 47486,
+   "sha256": "0c67822675f20dcd4603d8efc1e49f24ee892fd90a0e101b72102da61d0dc2dc",
+   "octets": 50230,
    "origine": [
     "planche"
    ],
@@ -443,7 +443,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 15
+   "cadres": 16
   },
   {
    "fichier": "public/assets/e04-monstres.json",
