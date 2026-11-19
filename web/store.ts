@@ -12,9 +12,17 @@ function open(): Promise<IDBDatabase> {
 }
 function run<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
     return open().then(db => new Promise<T>((resolve, reject) => {
-        const req = f(db.transaction(STORE, mode).objectStore(STORE));
-        req.onsuccess = () => { resolve(req.result); db.close(); };
-        req.onerror = () => { reject(req.error ?? new Error('IndexedDB : échec')); db.close(); };
+        let tx: IDBTransaction;
+        try { tx = db.transaction(STORE, mode); }
+        catch (error) { db.close(); reject(error instanceof Error ? error : new Error(String(error))); return; }
+        tx.onabort = () => { db.close(); reject(tx.error ?? new Error('IndexedDB : transaction abandonnée')); };
+        try {
+            const req = f(tx.objectStore(STORE));
+            tx.oncomplete = () => { db.close(); resolve(req.result); };
+        } catch (error) {
+            tx.abort();
+            reject(error instanceof Error ? error : new Error(String(error)));
+        }
     }));
 }
 export async function loadSave(): Promise<string | null> {
