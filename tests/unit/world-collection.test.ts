@@ -8,7 +8,7 @@ const node = 'village.clinic';
 const plan = (count: number, second = false) => compileSourceQuest({
     ...source, prerequisites: [], objectives: [
         { id: 'pick_herbs', kind: 'collect', targetId: 'healing_herb', count },
-        ...(second ? [{ id: 'pick_honey', kind: 'collect', targetId: 'root_key', count: 1 }] : [])
+        ...(second ? [{ id: 'pick_key', kind: 'collect', targetId: 'root_key', count: 1 }] : [])
     ]
 });
 function visit(count: number, second = false): { game: GameData; state: GameState } {
@@ -40,8 +40,11 @@ it('le même point donne accès à deux objets différents et cesse de donner le
     const collect = { type: 'collect_quest_item' } as const;
     const first = step(state, game, collect).state;
     expect(first.sideQuests?.[source.id]).toMatchObject({ phase: 'ACTIVE', progress: { pick_herbs: 1 } });
+    const explicit = step(state, game, { ...collect, itemId: 'root_key' }).state;
+    expect(explicit.sideQuests?.[source.id]).toMatchObject({ phase: 'ACTIVE', progress: { pick_key: 1 } });
+    expect(explicit.inventory.root_key).toBe((state.inventory.root_key ?? 0) + 1);
     const second = step(first, game, collect).state;
-    expect(second.sideQuests?.[source.id]).toMatchObject({ phase: 'READY', progress: { pick_herbs: 1, pick_honey: 1 } });
+    expect(second.sideQuests?.[source.id]).toMatchObject({ phase: 'READY', progress: { pick_herbs: 1, pick_key: 1 } });
     expect(second.inventory.healing_herb).toBe(first.inventory.healing_herb);
     expect(second.inventory.root_key).toBe((first.inventory.root_key ?? 0) + 1);
     expect(step(second, game, collect).state).toBe(second);

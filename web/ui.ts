@@ -1,4 +1,4 @@
-import { exits, gridExits, gridPosition, maxStats, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
+import { collectibleQuestItems, exits, gridExits, gridPosition, maxStats, memberSkills, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
 import { REGION_LABELS, regionOf } from './layout';
 import { directions, remapper, type Options } from './options';
 import { commands, foeArt, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from './sprites';
@@ -149,6 +149,7 @@ export class Panel {
         a.hidden = false;
         const previous = document.activeElement instanceof HTMLElement && a.contains(document.activeElement) ? document.activeElement : undefined;
         const direction = previous?.dataset.dir;
+        const collected = previous?.dataset.collect;
         a.replaceChildren();
         if (s.battle) this.battle(a, s, d);
         else {
@@ -184,13 +185,28 @@ export class Panel {
                 const dialogue = button('Parler', () => { this.opener = dialogue; this.ouvrir('dialogue', s, d); });
                 other.append(dialogue);
             }
+            for (const itemId of collectibleQuestItems(s, d)) {
+                other.append(button(`Ramasser : ${d.names[itemId] ?? itemId}`, () => {
+                    this.act({ type: 'collect_quest_item', itemId });
+                }, { 'data-collect': itemId }));
+            }
+            if ((!position || close) && event?.kind === 'join') {
+                const member = [...s.party, ...s.reserve].find(unit => unit.id === event.hero);
+                if (member && member.job === undefined) {
+                    for (const job of Object.keys(d.startingJobs?.[member.id] ?? {})) {
+                        other.append(button(`${member.name} : ${d.names[job] ?? job}`, () => {
+                            this.act({ type: 'choose_starting_job', heroId: member.id, job });
+                        }, { 'data-starting-job': job }));
+                    }
+                }
+            }
             other.append(button('Nouvelle partie', () => { if (confirm('Recommencer depuis le début ?')) this.reset(); }, { 'data-cmd': 'reset' }));
             a.append(other);
         }
         this.renderFiche(s, d);
         if (previous && !this.fiche) {
             const next = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
-                .find(b => direction !== undefined && b.dataset.dir === direction);
+                .find(b => direction !== undefined && b.dataset.dir === direction || collected !== undefined && b.dataset.collect === collected);
             (next ?? a.querySelector<HTMLElement>('button:not(:disabled)'))?.focus({ preventScroll: true });
         }
     }
@@ -255,21 +271,22 @@ export class Panel {
             map.append(spriteImage('carte-monde', 'Carte du monde'), marker);
             p.append(map, node('p', `Lieu actuel : ${d.nodes[s.node]?.name ?? s.node}`));
         } else if (this.fiche === 'recrutement') { this.recrutement(p, d); return; }
-        else if (this.fiche === 'victoire') this.victoire(p, d);
+        else if (this.fiche === 'victoire') this.victoire(p, s, d);
         else if (this.fiche === 'options') this.reglages(p);
         else if (this.fiche === 'quetes') {
-            p.append(node('p', `${d.names[s.quest.questId] ?? 'La première flamme'} · ${s.quest.done.length}/${d.quest.steps.length}`));
+            this.quetes(p, s, d);
         } else if (this.fiche === 'metiers') {
             const art: Readonly<Record<string, string>> = { guardian: 'metier-guerrier', mage: 'metier-mage', scout: 'metier-eclaireur', dragon: 'metier-sage' };
             for (const m of s.party) {
                 const row = node('p');
-                const image = art[m.job ?? ''];
+                const job = m.job ?? d.heroes[m.id]?.job;
+                const image = job === undefined ? undefined : art[job];
                 if (image) row.append(spriteImage(image));
-                row.append(`${m.name} — ${d.names[m.job ?? ''] ?? m.job ?? 'Sans métier'}`);
+                row.append(`${m.name} — ${job === undefined ? 'Sans métier' : d.names[job] ?? job}`);
                 p.append(row);
             }
         } else {
-            for (const m of s.party) for (const k of d.heroes[m.id]?.skills ?? []) {
+            for (const m of s.party) for (const k of memberSkills(d, m)) {
                 const row = node('p');
                 row.append(spriteImage(skillArt[k] ?? 'competence-etincelle'), `${d.names[k] ?? k} · ${d.rules.skills[k]?.mpCost ?? 0} PM`);
                 p.append(row);
@@ -340,13 +357,42 @@ export class Panel {
         p.append(row);
     }
 
-    private victoire(p: HTMLElement, d: GameData): void {
-        const rewards = d.quest.rewards;
-        p.append(node('p', 'La première flamme'), node('p', `${rewards.xp} XP`));
+    private quetes(p: HTMLElement, s: GameState, d: GameData): void {
+        const main = this.quetePrincipale(s, d);
+        p.append(node('p', `${d.names[main.id] ?? main.id} · ${s.quest.done.length}/${main.steps.length}`));
+        const list = node('ul');
+        for (const plan of d.sideQuests ?? []) {
+            const progress = s.sideQuests?.[plan.id];
+            if (!progress || progress.phase === 'LOCKED') continue;
+            const name = d.names[plan.id] ?? plan.id;
+            const entry = node('li');
+            if (progress.phase === 'READY' && !s.battle) {
+                entry.append(button(`Réclamer : ${name}`, () => {
+                    this.act({ type: 'claim_quest', questId: plan.id });
+                    p.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+                }, { 'data-claim': plan.id }));
+            } else {
+                const done = plan.objectives.reduce((total, goal) => total + (progress.progress[goal.id] ?? 0), 0);
+                const required = plan.objectives.reduce((total, goal) => total + goal.quantity, 0);
+                entry.textContent = `${name} · ${progress.phase === 'COMPLETED' ? 'Terminée' : `${done}/${required}`}`;
+            }
+            list.append(entry);
+        }
+        if (list.childElementCount > 0) p.append(list);
+    }
+
+    private quetePrincipale(s: GameState, d: GameData) {
+        return d.mvpQuest?.id === s.quest.questId ? d.mvpQuest : d.quest;
+    }
+
+    private victoire(p: HTMLElement, s: GameState, d: GameData): void {
+        const quest = this.quetePrincipale(s, d);
+        const rewards = quest.rewards;
+        p.append(node('p', d.names[quest.id] ?? quest.id), node('p', `${rewards.xp} XP`));
         const crystals = node('p');
         crystals.append(spriteImage('cristal-luciole'), `${rewards.gold ?? 0} cristaux`);
         p.append(crystals);
-        for (const item of rewards.items) {
+        for (const item of [...rewards.items, ...(rewards.itemStacks ?? []).map(stack => stack.itemId)]) {
             const row = node('p');
             row.append(spriteImage(itemArt(item)), d.names[item] ?? item);
             p.append(row);
@@ -454,7 +500,7 @@ export class Panel {
             for (const t of b.units.filter(u => u.team === team && u.hp > 0)) row.append(button(d.names[t.id] ?? d.names[t.definitionId] ?? t.id, () => { choose(make(t)); }, { 'data-target': t.id }));
         };
         if (!pick) {
-            const skills = (d.heroes[hero.id]?.skills ?? []).filter(k => k !== 'basic_attack');
+            const skills = (hero.skills ?? []).filter(k => k !== 'basic_attack');
             row.append(button('Attaque', () => { this.draft.pick = { kind: 'attack' }; this.render(s, d); }, { 'data-cmd': 'attack' }));
             if (skills.length > 0) row.append(button('Compétence', () => { this.draft.pick = { kind: 'menu', menu: 'skill' }; this.render(s, d); }, { 'data-cmd': 'skills' }));
             if ((b.inventory.healing_herb ?? 0) > 0) row.append(button(`Objet (${b.inventory.healing_herb ?? 0})`, () => { this.draft.pick = { kind: 'menu', menu: 'item' }; this.render(s, d); }, { 'data-cmd': 'items' }));
@@ -464,7 +510,7 @@ export class Panel {
             }
             if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
-            for (const k of (d.heroes[hero.id]?.skills ?? []).filter(x => x !== 'basic_attack')) {
+            for (const k of (hero.skills ?? []).filter(x => x !== 'basic_attack')) {
                 const def = d.rules.skills[k];
                 if (!def) continue;
                 const btn = button(`${d.names[k] ?? k} (${def.mpCost} PM)`, () => { this.draft.pick = { kind: 'skill', skillId: k }; this.render(s, d); }, { 'data-skill': k });

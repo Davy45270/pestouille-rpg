@@ -66,3 +66,33 @@ test('[E374] de la place du village au Roncier, clavier et tactile avec reprise 
     await expect(body).toHaveAttribute('data-node', 'village.place');
     await expect(page.locator('#hud [aria-label="première flamme"]')).toBeVisible();
 });
+
+test('les commandes de quête, de collecte et de métier sont jouables dans la campagne', async ({ page }, info) => {
+    await demarrer(page, info);
+    const body = page.locator('body');
+    const press = (selector: string): Promise<void> => activer(page, info, page.locator(selector));
+    const quests = (): Promise<void> => activer(page, info, page.getByRole('button', { name: 'Quêtes', exact: true }));
+    const close = (): Promise<void> => activer(page, info, page.getByRole('button', { name: 'Fermer', exact: true }));
+
+    await quests();
+    await press('[data-claim="quest_vigie"]');
+    await expect(page.locator('#fiche')).toContainText('La vigie des Lucioles · Terminée');
+    await close();
+
+    await jouerCommande(page, info, { type: 'move', to: 'village.clinic' });
+    await expect(body).toHaveAttribute('data-node', 'village.clinic');
+    await press('[data-collect="healing_herb"]');
+    await expect(page.locator('[data-collect="healing_herb"]')).toHaveCount(0);
+    await quests();
+    await press('[data-claim="quest_provisions"]');
+    await expect(page.locator('#fiche')).toContainText('Le panier du dispensaire · Terminée');
+    await close();
+
+    await jouerCommande(page, info, { type: 'move', to: 'village.place' });
+    await expect(body).toHaveAttribute('data-node', 'village.place');
+    await jouerCommande(page, info, { type: 'move', to: 'village.inn' });
+    await expect(body).toHaveAttribute('data-node', 'village.inn');
+    await press('[data-starting-job="healer"]');
+    await activer(page, info, page.getByRole('button', { name: 'Métiers', exact: true }));
+    await expect(page.locator('#fiche')).toContainText('Lila — Guérisseur');
+});
