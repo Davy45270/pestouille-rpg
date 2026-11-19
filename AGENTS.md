@@ -23,7 +23,7 @@ la conception détaillée et les plans de travail sont tenus hors de ce dépôt.
 
 Les sprites sont découpés dans les planches de David, conservées hors dépôt. Les tables de découpe et les
 manifestes sont versionnés dans `assets/`. La chaîne `tools/assets/` prend le dossier des planches via
-`PLANCHES=`. Les PNG de référence vont dans `assets/export/` et les WebP sans perte dans `public/assets/`.
+`PLANCHES=`. Les PNG de référence vont dans `assets/export/` et les WebP quasi sans perte (ADR 0009) dans `public/assets/`.
 Les sources des éléments redessinés sont dans `assets/redessine/`. Voir `LICENSE-ASSETS.md`.
 
 ## Tests : ciblés, jamais la suite complète

@@ -834,7 +834,7 @@ Pipeline (`.woodpecker/checks.yml`) : npm ci → lint → typecheck → G1 contr
 
 | Exigences | Preuve |
 |---|---|
-| E013, E138, E264, E295, E296, E297, E300, E1046 | `tests/unit/web-assets.test.ts` et `npm run assets:check`. Le validateur lit les pixels alpha des PNG de référence, les en-têtes des WebP sans perte, les cadres, les durées et les empreintes livrées. |
+| E013, E138, E264, E295, E296, E297, E300, E1046 | `tests/unit/web-assets.test.ts` et `npm run assets:check`. Le validateur lit les pixels alpha des PNG de référence, les en-têtes VP8L des WebP (sans perte ou quasi sans perte), les cadres, les durées et les empreintes livrées. |
 | E087 à E092 | `tests/unit/options-web.test.ts` et test de taille persistante dans `tests/e2e/options.spec.ts`. Les pictogrammes ont des silhouettes différentes et les contrôles portent un libellé. |
 | E213 à E217 | Registre réellement utilisé par l’interface, preuve des clés dans `tests/unit/web-assets.test.ts`. Le contrat de dialogue existant vérifie aussi le redessin d’Églantine à l’écran. |
 | E269, E271, E278 à E280, E282 à E284, E289, E899, E956, E963 | Contrat des manifestes, tags, cadres et pivots dans `tests/unit/web-assets.test.ts`, contrôlé par `assets:check` en CI. |

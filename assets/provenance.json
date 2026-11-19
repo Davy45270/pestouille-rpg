@@ -2,7 +2,13 @@
  "schemaVersion": 1,
  "outils": {
   "magick": "7.1.2-35",
-  "aseprite": "Aseprite 1.3.18.6-dev"
+  "aseprite": "Aseprite 1.3.18.6-dev",
+  "cwebp": "1.6.0"
+ },
+ "livraison": {
+  "atlas": "public/assets/<table>.webp, encodé depuis assets/export/<table>.png (référence oxipng, hors build)",
+  "encodage": "cwebp -lossless -near_lossless 40 -m 6 -q 100 (VP8L quasi sans perte, docs/adr/0009-budgets-des-planches.md)",
+  "controle": "verifier-decoupe.py sur le WebP décodé, contre la planche : RMSE max 0,0159 sur 206 cadres, seuil 0,02"
  },
  "assets": [
   {

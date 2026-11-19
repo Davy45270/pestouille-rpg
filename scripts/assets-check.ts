@@ -57,7 +57,7 @@ function alphaIn(rect: Rect, image: ReturnType<typeof pngAlpha>): boolean {
 
 function webpDimensions(file: Buffer): { w: number; h: number } {
     if (file.length < 25 || file.toString('ascii', 0, 4) !== 'RIFF' || file.toString('ascii', 8, 16) !== 'WEBPVP8L' || file[20] !== 47) {
-        throw new Error('WebP sans perte attendu');
+        throw new Error('WebP VP8L (sans perte ou quasi sans perte) attendu');
     }
     const bits = file.readUInt32LE(21);
     if ((bits & (1 << 28)) === 0) throw new Error('Atlas WebP sans alpha');

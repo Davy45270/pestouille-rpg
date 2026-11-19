@@ -6,7 +6,7 @@
 
 Pour chaque table `assets/source/<table>.decoupe.json` (format de verifier-decoupe.py) :
   crop (boîte + marge) -> alpha<4 % = 0 -> -trim -> -resize -> -extent (ancre) -> rembg si "detoure"
-  -> atlas Aseprite JSON hash ('{title}') -> oxipng (+ WebP sans perte s'il est plus léger) ; puis le manifeste `assets/manifests/<table>.json`.
+  -> atlas Aseprite JSON hash ('{title}') -> oxipng (PNG de référence) -> WebP quasi sans perte (ADR 0009) ; puis le manifeste `assets/manifests/<table>.json`.
 Les planches n'entrent pas dans le dépôt : leur chemin est un argument (vérifié par SHA-256 si
 `empreintes.sha256` est présent à côté d'elles).
 
@@ -22,6 +22,7 @@ Options de table (en plus de celles du vérificateur) :
                                         DÉRIVÉ DÉCLARÉ (par élément) : personnage peint effacé d'un fond par clonage
                                         d'une zone voisine de la même planche ; verifier-decoupe.py masque ces zones.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
+  python3 tools/assets/decouper.py --webp [table ...]   ré-encode seulement les WebP (NEAR_LOSSLESS, défaut 40)
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
 """
 import glob, hashlib, json, os, shutil, subprocess, sys, tempfile
@@ -176,9 +177,27 @@ def verifier_planches(dossier):
             sys.exit(f"empreinte fausse : {f}")
 
 
+# WebP livré (ADR 0009) : VP8L quasi sans perte, mesuré contre la planche par verifier-decoupe.py (seuil 0,02).
+# Le PNG oxipng (assets/export/) reste la référence exacte, hors build.
+WEBP = ["-lossless", "-near_lossless", os.environ.get("NEAR_LOSSLESS", "40"), "-m", "6", "-q", "100"]
+
+
+def encoder_webp(png, webp):
+    if not shutil.which("cwebp"):
+        sys.exit("cwebp introuvable")
+    subprocess.run(["cwebp", "-quiet", *WEBP, png, "-o", webp], check=True)
+    if os.path.getsize(webp) >= os.path.getsize(png):
+        sys.exit(f"{webp} : WebP plus lourd que le PNG")
+
+
 def main(args):
     if args[:1] == ["--rembg"]:
         return detourer(json.load(open(args[1])))
+    if args[:1] == ["--webp"]:   # ré-encode seulement les WebP depuis les PNG d'atlas existants
+        for png in sorted(glob.glob(os.path.join(SORTIE, "*.png"))):
+            if len(args) == 1 or os.path.basename(png)[:-4] in args[1:]:
+                encoder_webp(png, png[:-4] + ".webp"); print(f"{os.path.basename(png)[:-4]}.webp : {os.path.getsize(png[:-4] + '.webp')} o")
+        return
     planches = os.environ.get("PLANCHES")
     if args[:1] == ["--planches"]:
         planches, args = args[1], args[2:]
@@ -215,10 +234,7 @@ def main(args):
         if os.environ.get("OXIPNG", "1") != "0":
             subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(SORTIE, f"{nom}.png")], check=True)
         png, webp = os.path.join(SORTIE, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
-        if shutil.which("cwebp"):   # WebP sans perte livré seulement s'il est plus léger que le PNG oxipng
-            subprocess.run(["cwebp", "-quiet", "-lossless", "-exact", png, "-o", webp], check=True)
-            if os.path.getsize(webp) >= os.path.getsize(png):
-                os.remove(webp)
+        encoder_webp(png, webp)
         frames = json.load(open(os.path.join(SORTIE, f"{nom}.json")))["frames"]
         manifeste(nom, d, frames)
         if os.environ.get("GARDER"):

@@ -38,7 +38,7 @@ export function cspProblems(index: string): string[] {
 }
 
 // Budgets du build (docs/adr/0009-budgets-des-planches.md).
-export const BUDGET = { totalBytes: 5_500_000, scriptBytes: 2 * 1024 * 1024, imageBytes: 3_700_000 };
+export const BUDGET = { totalBytes: 3_630_000, scriptBytes: 2 * 1024 * 1024, imageBytes: 1_790_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 
