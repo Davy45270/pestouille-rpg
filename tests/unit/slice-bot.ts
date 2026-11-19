@@ -1,6 +1,6 @@
 // Bot de test : joue la tranche verticale de bout en bout avec une stratégie simple et déterministe.
 import { buildGameData, type Scene } from '@pestouille/content';
-import { collectibleQuestItems, maxStats, newGame, physicalDamage, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
+import { collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
 import scene from '../../content/scenes/first_flame.json' with { type: 'json' };
 import world from '../../content/world/first_flame.json' with { type: 'json' };
 import { loadContent } from '../../scripts/load-content.ts';
@@ -107,28 +107,80 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
             claimReady();
         }
     };
-    claimReady();
+    const needsRest = (): boolean => s.party.some(hero => 2 * hero.hp < maxStats(d, hero).hp);
+    const restBefore = (destination: string): boolean => {
+        if (!needsRest()) return false;
+        const region = destination.split('.')[0];
+        const checkpoint = region === 'temple' ? 'temple.antechamber' : 'forest.camp';
+        const route = solveWorldRoute(d.world, s.node, checkpoint, s.flags);
+        if (route.status !== 'solved') return false;
+        const previous = s.node;
+        walk(checkpoint);
+        run({ type: 'rest' });
+        walk(previous);
+        return true;
+    };
+    const fight = (strategy: Strategy): void => {
+        if (s.battle) options.onBattle?.(s, strategy);
+        for (let i = 0; s.battle && i < 60; i++) run({ type: 'battle', commands: partyCommands(s, d, strategy) });
+        if (s.battle) throw new Error(`Combat encore en cours en ${s.node}`);
+    };
+    const playHere = (): void => {
+        for (let count = 0; count < 30; count++) {
+            if (s.battle) {
+                const key = currentDialogue(s, d).key;
+                const previous = s.node;
+                fight({ useResources: options.useResources ?? ruleset === 'v1.0' });
+                if (s.node !== previous || !s.questEventsPlayed?.includes(key)) {
+                    throw new Error(`Rencontre de quête perdue : ${key}`);
+                }
+                continue;
+            }
+            const { key, event } = currentDialogue(s, d);
+            const choice = event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)
+                ? event.choices?.find(entry => (entry.requires ?? []).every(flag => s.flags.includes(flag))) : undefined;
+            if (choice) {
+                run({ type: 'choose_dialogue', choiceId: choice.id });
+                continue;
+            }
+            if (s.puzzle?.kind === 'blocks' && !s.flags.includes('blocks_solved')) {
+                for (const dir of BLOCKS) run({ type: 'push', dir });
+                continue;
+            }
+            if (s.puzzle?.kind === 'switches' && !s.puzzle.on.every(Boolean)) {
+                for (const index of s.puzzle.on.length === 3 ? [1] : [0, 3]) run({ type: 'press', index });
+                continue;
+            }
+            const beforeCollect = s;
+            collectAndClaim();
+            if (s !== beforeCollect) continue;
+            const pendingBattle = d.nodes[s.node]?.questEvents?.some(entry => entry.event.kind === 'battle'
+                && s.sideQuests?.[entry.questId]?.phase === 'ACTIVE' && !s.questEventsPlayed?.includes(entry.id));
+            if (pendingBattle && restBefore(s.node)) continue;
+            const previous = s;
+            const actionCount = actions.length, logCount = log.length;
+            run({ type: 'interact' });
+            if (s === previous) {
+                actions.length = actionCount;
+                log.length = logCount;
+                return;
+            }
+        }
+        throw new Error(`Trop d’événements en ${s.node}`);
+    };
     if (withSideQuests) {
+        playHere();
         walk('village.clinic');
-        collectAndClaim();
+        playHere();
         walk('village.place');
     }
-    const restBefore = (destination: string): void => {
-        const checkpoint = destination === 'temple.boss' ? 'temple.antechamber' : 'village.clinic';
-        walk(checkpoint);
-        if (s.node === checkpoint && destination !== 'temple.boss') {
-            // Entrer à nouveau au dispensaire restaure aussi le groupe après une fuite.
-            run({ type: 'move', to: 'village.place' });
-            run({ type: 'move', to: checkpoint });
-        }
-    };
     for (const to of ROUTE) {
         const kind = d.nodes[to]?.event?.kind;
         const fighting = kind === 'battle' || kind === 'boss';
         if ((options.restBeforeBattle ?? ruleset === 'v1.0') && fighting) restBefore(to);
         walk(to);
-        if (to === 'village.inn' && options.job !== undefined) {
-            run({ type: 'choose_starting_job', heroId: 'lila', job: options.job });
+        if (to === 'village.inn' && (withSideQuests || options.job !== undefined)) {
+            run({ type: 'choose_starting_job', heroId: 'lila', job: options.job ?? 'mage' });
         }
         if (fighting) {
             const strategy: Strategy = {
@@ -136,23 +188,26 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
                 useResources: options.useResources ?? ruleset === 'v1.0'
             };
             for (let attempt = 0; attempt < 8; attempt++) {
-                if (s.battle) options.onBattle?.(s, strategy);
-                for (let i = 0; s.battle && i < 60; i++) run({ type: 'battle', commands: partyCommands(s, d, strategy) });
+                fight(strategy);
                 if (s.cleared.includes(to)) break;
-                if (s.battle) throw new Error(`Combat encore en cours en ${to}`);
                 restBefore(to);
                 walk(to);
             }
             if (!s.cleared.includes(to)) throw new Error(`Rencontre non terminée en ${to}`);
         }
         if (s.node !== to) throw new Error(`Déplacement interrompu vers ${to}`);
-        if (s.puzzle?.kind === 'blocks') for (const dir of BLOCKS) run({ type: 'push', dir });
-        if (s.puzzle?.kind === 'switches') { run({ type: 'press', index: 0 }); run({ type: 'press', index: 3 }); }
-        collectAndClaim();
+        if (withSideQuests) {
+            playHere();
+        } else {
+            if (s.puzzle?.kind === 'blocks') for (const dir of BLOCKS) run({ type: 'push', dir });
+            if (s.puzzle?.kind === 'switches') { run({ type: 'press', index: 0 }); run({ type: 'press', index: 3 }); }
+        }
     }
     if (withSideQuests) {
-        walk('village.place');
-        claimReady();
+        for (const to of ['village.place', 'village.inn', 'village.clinic', 'village.place']) {
+            walk(to);
+            playHere();
+        }
     }
     for (const m of s.party) if (m.hp > maxStats(d, m).hp) throw new Error(`PV au-delà du max : ${m.id}`);
     return { state: s, log, actions };

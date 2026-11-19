@@ -1,7 +1,7 @@
 {
   "seed": "graine-1",
   "log": {
-    "initialHash": "1467c3630b949c1a",
+    "initialHash": "66f3423efc69aa0f",
     "actions": [
       {
         "type": "move",
@@ -237,18 +237,6 @@
       },
       {
         "type": "move",
-        "to": "village.clinic"
-      },
-      {
-        "type": "move",
-        "to": "village.place"
-      },
-      {
-        "type": "move",
-        "to": "village.clinic"
-      },
-      {
-        "type": "move",
         "to": "village.forest_gate"
       },
       {
@@ -388,18 +376,6 @@
             "targetId": "gustling-2"
           }
         ]
-      },
-      {
-        "type": "move",
-        "to": "village.clinic"
-      },
-      {
-        "type": "move",
-        "to": "village.place"
-      },
-      {
-        "type": "move",
-        "to": "village.clinic"
       },
       {
         "type": "move",
