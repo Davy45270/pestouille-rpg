@@ -1,0 +1,215 @@
+// Les cadres livrés viennent-ils de la zone de planche que nomme chaque exigence, sans retouche ? Les éléments de marque
+// sont-ils redessinés dans la palette de la planche, et non recopiés ?
+// Les planches restent hors du dépôt : tests/assets/generer-empreintes.py les a relues une fois et a relevé, pour chaque
+// cadre, la couleur de la PLANCHE (recadrage et mise à l'échelle de la chaîne, sans détourage) en 24 points où le cadre
+// livré est opaque, et la palette de chaque zone de marque. Ce test décode les WebP et PNG livrés et compare.
+// Le seuil 0,02 est celui de verifier-decoupe.py ; le détourage ne change que l'alpha, donc ces points gardent leur couleur.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { inflateSync } from 'node:zlib';
+import decode, { init } from '@jsquash/webp/decode.js';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { heroes, texture, usedTextures } from '../../web/sprites';
+
+interface Rect { x: number; y: number; w: number; h: number }
+export interface Rgba { width: number; height: number; data: ArrayLike<number> }
+interface Cadre { atlas: string; id: string; planche: string; boite: number[]; alpha_min: number; points: number[][] }
+interface Marque { id: string; planche: string; boite: string; element: string; palette: number[][]; luminance: number[] }
+interface Empreintes { points: number; planches: Record<string, string>; cadres: Cadre[]; marques: Marque[] }
+interface Exigence { exigence: string; id: string; atlas?: string; planche: string; zone: string }
+interface Element { id: string; boite: number[]; effacements?: unknown[]; derive?: string; taille?: unknown }
+interface Table { planche: string; taille: unknown; elements: Element[] }
+interface Provenance { id: string; origine: string; planche?: string; planche_sha256?: string; boite?: unknown; licence: string }
+
+const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
+const empreintes = json('tests/assets/empreintes-planches.json') as Empreintes;
+const exigences = json('tests/assets/exigences-planches.json') as { decoupes: Exigence[]; marques: Exigence[]; ecarts: (Exigence & { motif: string })[] };
+const provenance = (json('assets/provenance.json') as { assets: Provenance[] }).assets;
+const SEUIL = 0.02;
+const zone = (b: number[]): string => `${b[0]}x${b[1]}+${b[2]}+${b[3]}`;
+const parseZone = (z: string): number[] => z.split(/[x+]/).map(Number);
+
+/** Écart quadratique moyen (0 à 1) entre les couleurs relevées sur la planche et le cadre livré, aux mêmes points. */
+export function rmsePoints(image: Rgba, frame: Rect, points: readonly number[][]): number {
+    if (points.length === 0) return Number.POSITIVE_INFINITY;
+    let sum = 0;
+    for (const [x = 0, y = 0, r = 0, g = 0, b = 0] of points) {
+        if (x >= frame.w || y >= frame.h) return Number.POSITIVE_INFINITY;
+        const i = ((frame.y + y) * image.width + frame.x + x) * 4;
+        sum += ((Number(image.data[i]) - r) ** 2 + (Number(image.data[i + 1]) - g) ** 2 + (Number(image.data[i + 2]) - b) ** 2) / 3;
+    }
+    return Math.sqrt(sum / points.length) / 255;
+}
+
+/** Part des pixels opaques (alpha ≥ 242) à moins de `seuil` (distance RGB) d'une couleur de la palette (style-palette.py). */
+export function partPalette(image: Rgba, palette: readonly number[][], seuil = 48): number {
+    let opaques = 0, dedans = 0;
+    for (let i = 0; i < image.data.length; i += 4) {
+        if (Number(image.data[i + 3]) < 242) continue;
+        opaques++;
+        const c = [0, 1, 2].map(k => Number(image.data[i + k]));
+        if (palette.some(p => Math.hypot(c[0]! - p[0]!, c[1]! - p[1]!, c[2]! - p[2]!) <= seuil)) dedans++;
+    }
+    return opaques ? dedans / opaques : 0;
+}
+
+/** Grille 8×8 de luminance sur fond gris moyen (moyenne de boîte), comme le générateur. */
+export function luminance(image: Rgba, n = 8): number[] {
+    const out: number[] = [];
+    for (let gy = 0; gy < n; gy++) for (let gx = 0; gx < n; gx++) {
+        let s = 0, c = 0;
+        for (let y = Math.floor(gy * image.height / n); y < Math.floor((gy + 1) * image.height / n); y++) {
+            for (let x = Math.floor(gx * image.width / n); x < Math.floor((gx + 1) * image.width / n); x++) {
+                const i = (y * image.width + x) * 4, a = Number(image.data[i + 3]) / 255;
+                const [r, g, b] = [0, 1, 2].map(k => Number(image.data[i + k]) * a + 128 * (1 - a));
+                s += (0.299 * r! + 0.587 * g! + 0.114 * b!) / 255; c++;
+            }
+        }
+        out.push(c ? s / c : 0);
+    }
+    return out;
+}
+
+/** PNG RGBA 8 bits non entrelacé (sortie de rsvg-convert puis oxipng), décodé en entier. */
+export function decodePng(file: Buffer): Rgba {
+    if (file.toString('ascii', 12, 16) !== 'IHDR' || file[24] !== 8 || file[25] !== 6 || file[28] !== 0) throw new Error('PNG RGBA 8 bits attendu');
+    const width = file.readUInt32BE(16), height = file.readUInt32BE(20), chunks: Buffer[] = [];
+    for (let pos = 8; pos + 12 <= file.length; pos += file.readUInt32BE(pos) + 12) {
+        if (file.toString('ascii', pos + 4, pos + 8) === 'IDAT') chunks.push(file.subarray(pos + 8, pos + 8 + file.readUInt32BE(pos)));
+    }
+    const raw = inflateSync(Buffer.concat(chunks)), stride = width * 4, data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) {
+        const filter = raw[y * (stride + 1)];
+        for (let x = 0; x < stride; x++) {
+            const v = raw[y * (stride + 1) + 1 + x] ?? 0, i = y * stride + x;
+            const a = x >= 4 ? data[i - 4]! : 0, b = y ? data[i - stride]! : 0, c = x >= 4 && y ? data[i - stride - 4]! : 0;
+            const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+            data[i] = v + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][filter ?? 0]!;
+        }
+    }
+    return { width, height, data };
+}
+
+const atlases = new Map<string, { image: Rgba; frames: Record<string, { frame: Rect }> }>();
+const tables = new Map<string, Table>();
+const cadre = (atlas: string, id: string): Cadre | undefined => empreintes.cadres.find(c => c.atlas === atlas && c.id === id);
+const rmse = (c: Cadre, frameId = `sprite-${c.id}`): number => {
+    const a = atlases.get(c.atlas), f = a?.frames[frameId]?.frame;
+    return a && f ? rmsePoints(a.image, f, c.points) : Number.POSITIVE_INFINITY;
+};
+
+beforeAll(async () => {
+    const wasm = createRequire(import.meta.url).resolve('@jsquash/webp/codec/dec/webp_dec.wasm');
+    await init(await WebAssembly.compile(readFileSync(wasm)));
+    for (const key of new Set(empreintes.cadres.map(c => c.atlas))) {
+        const file = readFileSync(`public/assets/${key}.webp`);
+        const image = await decode(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+        atlases.set(key, { image, frames: (json(`public/assets/${key}.json`) as { frames: Record<string, { frame: Rect }> }).frames });
+        tables.set(key, json(`assets/source/${key}.decoupe.json`) as Table);
+    }
+});
+
+describe('éléments de planche découpés et employés tels quels', () => {
+    it('les empreintes couvrent chaque cadre des tables, relevées sur les planches de la provenance', () => {
+        for (const [key, table] of tables) for (const e of table.elements) expect(cadre(key, e.id), `${key}/${e.id}`).toBeDefined();
+        for (const c of empreintes.cadres) {
+            expect(c.points.length, `${c.atlas}/${c.id}`).toBe(empreintes.points);
+            const p = provenance.find(e => e.id === `sprite-${c.id}` && e.planche === c.planche);
+            expect(p?.planche_sha256, `${c.atlas}/${c.id}`).toBe(empreintes.planches[c.planche]);
+        }
+    });
+    it('contre-épreuve intégrée : les points d’un cadre ne collent à aucun autre cadre de même taille', () => {
+        const confondus: string[] = [];
+        for (const c of empreintes.cadres) {
+            const a = atlases.get(c.atlas)!, own = a.frames[`sprite-${c.id}`]!.frame;
+            for (const [id, { frame }] of Object.entries(a.frames)) {
+                if (id === `sprite-${c.id}` || frame.w !== own.w || frame.h !== own.h) continue;
+                const other = tables.get(c.atlas)!.elements.find(e => `sprite-${e.id}` === id);
+                const memeZone = other && zone(other.boite) === zone(c.boite);   // fond-foret et fond-combat-foret : même zone déclarée
+                if (!memeZone && rmse(c, id) <= SEUIL) confondus.push(`${c.atlas}/${c.id} ~ ${id}`);
+            }
+        }
+        expect(confondus).toEqual([]);
+    });
+    it('contre-épreuve intégrée : des points décalés d’un pixel ou un cadre retouché ne passent plus', () => {
+        const c = cadre('p02-pestouille', 'pestouille-marche-a')!;
+        const a = atlases.get(c.atlas)!, f = a.frames['sprite-pestouille-marche-a']!.frame;
+        const retouche = { ...a.image, data: Uint8Array.from(a.image.data) };
+        for (const [x = 0, y = 0] of c.points) {
+            const i = ((f.y + y) * a.image.width + f.x + x) * 4;
+            retouche.data[i] = (retouche.data[i] ?? 0) ^ 0x80;
+        }
+        expect(rmsePoints(retouche, f, c.points)).toBeGreaterThan(SEUIL);
+        expect(rmsePoints(a.image, { ...f, x: f.x + 7 }, c.points)).toBeGreaterThan(SEUIL);
+    });
+
+    for (const ex of exigences.decoupes) {
+        it(`[${ex.exigence}] « ${ex.id} » (${ex.atlas}) : zone ${ex.zone} de la planche, sans retouche, couleurs de la planche`, () => {
+            const table = tables.get(ex.atlas!);
+            const element = table?.elements.find(e => e.id === ex.id);
+            expect(table?.planche).toBe(ex.planche);
+            expect(element && zone(element.boite)).toBe(ex.zone);
+            expect(element?.effacements ?? []).toEqual([]);
+            const c = cadre(ex.atlas!, ex.id)!;
+            expect(c.planche).toBe(ex.planche);
+            expect(rmse(c)).toBeLessThanOrEqual(SEUIL);
+        });
+    }
+    it('les écarts listés restent hors de la preuve : retouche ou zone différente déclarée dans la table', () => {
+        for (const ex of exigences.ecarts.filter(e => e.atlas)) {
+            const element = tables.get(ex.atlas!)?.elements.find(e => e.id === ex.id);
+            expect(Boolean(element?.effacements?.length) || zone(element!.boite) !== ex.zone, ex.exigence).toBe(true);
+        }
+    });
+
+    it('[E303] les poses des héros viennent des illustrations de la planche, cadre par cadre', () => {
+        const poses = empreintes.cadres.filter(c => ['e04-heros', 'm01-heros', 'p02-pestouille'].includes(c.atlas));
+        expect(poses.length).toBeGreaterThanOrEqual(70);
+        for (const c of poses) expect(rmse(c), `${c.atlas}/${c.id}`).toBeLessThanOrEqual(SEUIL);
+        for (const id of Object.keys(heroes)) expect(texture(`${id}-face`).key).toBe('e04-heros');
+    });
+    it('[E267] tailles normalisées par table et silhouettes non déformées (points de la planche mise à l’échelle proportionnelle)', () => {
+        for (const [key, table] of tables) for (const e of table.elements) {
+            const t = e.taille ?? table.taille;
+            const [w, h] = typeof t === 'string' ? t.split('x').map(Number) : [Number(t), Number(t)];
+            expect(atlases.get(key)!.frames[`sprite-${e.id}`]!.frame, `${key}/${e.id}`).toMatchObject({ w, h });
+            expect(rmse(cadre(key, e.id)!), `${key}/${e.id}`).toBeLessThanOrEqual(SEUIL);
+        }
+    });
+});
+
+describe('éléments de marque redessinés dans la palette de la planche', () => {
+    const images = new Map<string, Rgba>(empreintes.marques.map(m => [m.id, decodePng(readFileSync(m.element))]));
+    it('[E003][E022][E219][E982] aucun cadre d’atlas ne reprend une zone de marque ; chaque marque est remplacée par un redessin employé par le jeu', () => {
+        for (const m of empreintes.marques) {
+            const [w = 0, h = 0, x = 0, y = 0] = parseZone(m.boite);
+            for (const table of tables.values()) {
+                if (table.planche !== m.planche) continue;
+                for (const e of table.elements) {
+                    const [ew = 0, eh = 0, ex = 0, ey = 0] = e.boite;
+                    const recouvre = Math.max(0, Math.min(x + w, ex + ew) - Math.max(x, ex)) * Math.max(0, Math.min(y + h, ey + eh) - Math.max(y, ey));
+                    expect(recouvre, `${e.id} recouvre la marque ${m.id}`).toBe(0);
+                }
+            }
+            expect(texture(m.id)).toMatchObject({ key: m.id, frame: undefined });
+            expect(usedTextures).toContain(m.id);
+            // Un redessin n'est pas une copie : sa luminance s'écarte nettement de celle de la zone remplacée.
+            const l = luminance(images.get(m.id)!);
+            expect(l.reduce((s, v, i) => s + Math.abs(v - m.luminance[i]!), 0) / l.length, m.id).toBeGreaterThan(0.05);
+        }
+    });
+    for (const ex of exigences.marques) {
+        it(`[${ex.exigence}] « ${ex.id} » redessiné dans la palette de la zone ${ex.zone} : au moins 90 % des pixels opaques`, () => {
+            const m = empreintes.marques.find(e => e.id === ex.id)!;
+            expect([m.planche, m.boite]).toEqual([ex.planche, ex.zone]);
+            expect(m.palette.length).toBe(16);
+            expect(partPalette(images.get(ex.id)!, m.palette)).toBeGreaterThanOrEqual(0.9);
+        });
+    }
+    it('contre-épreuve intégrée : une marque mesurée contre une palette d’une autre zone, ou repeinte, tombe sous 90 %', () => {
+        const portrait = images.get('eglantine-portrait')!;
+        expect(partPalette(portrait, empreintes.marques.find(m => m.id === 'flammeche-pleine')!.palette)).toBeLessThan(0.9);
+        const repeint = { ...portrait, data: Uint8Array.from(portrait.data).map((v, i) => i % 4 === 1 ? 255 - v : v) };
+        expect(partPalette(repeint, empreintes.marques.find(m => m.id === 'eglantine-portrait')!.palette)).toBeLessThan(0.9);
+    });
+});
