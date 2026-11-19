@@ -12,7 +12,100 @@
     17,
     320
    ],
-   "ancre": "centre"
+   "ancre": "centre",
+   "derive": "les villageois peints sont effacés (le jeu dessine ses PNJ par-dessus) ; aucune autre planche ne montre ce village sans personnage",
+   "effacements": [
+    {
+     "zone": [
+      26,
+      40,
+      224,
+      331
+     ],
+     "source": [
+      224,
+      373
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageoise en violet, en haut du chemin (pavés au-dessous)"
+    },
+    {
+     "zone": [
+      30,
+      46,
+      163,
+      385
+     ],
+     "source": [
+      163,
+      339
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en vert près de la maison (buisson au-dessus)"
+    },
+    {
+     "zone": [
+      26,
+      40,
+      197,
+      427
+     ],
+     "source": [
+      197,
+      385
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en violet devant la fontaine (pavés au-dessus)"
+    },
+    {
+     "zone": [
+      26,
+      42,
+      429,
+      469
+     ],
+     "source": [
+      455,
+      469
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en vert sur la place (pavés à droite)"
+    },
+    {
+     "zone": [
+      26,
+      36,
+      294,
+      518
+     ],
+     "source": [
+      321,
+      518
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en bas à gauche (pavés à droite)"
+    },
+    {
+     "zone": [
+      16,
+      26,
+      512,
+      430
+     ],
+     "source": [
+      530,
+      430
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "petite silhouette rose devant la maison (massif à droite)"
+    }
+   ]
   },
   {
    "id": "fond-foret",
@@ -23,7 +116,55 @@
     320
    ],
    "ancre": "centre",
-   "taille": "530x234"
+   "taille": "530x234",
+   "derive": "même zone que fond-combat-foret : le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
+   "effacements": [
+    {
+     "zone": [
+      44,
+      34,
+      793,
+      452
+     ],
+     "source": [
+      793,
+      418
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "tête du petit dragon (herbe au-dessus)"
+    },
+    {
+     "zone": [
+      52,
+      34,
+      778,
+      478
+     ],
+     "source": [
+      778,
+      512
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "corps du petit dragon (chemin de pierres au-dessous)"
+    },
+    {
+     "zone": [
+      14,
+      36,
+      826,
+      476
+     ],
+     "source": [
+      852,
+      476
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "ombre du petit dragon (chemin à droite)"
+    }
+   ]
   },
   {
    "id": "fond-temple",

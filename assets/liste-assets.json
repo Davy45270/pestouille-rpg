@@ -411,8 +411,8 @@
   },
   {
    "fichier": "public/assets/e04-icones.png",
-   "sha256": "11982d06e5dfc95261a2c24b474e2eb95fc4e7ce0f12dd0e24a79a314eb58e59",
-   "octets": 63098,
+   "sha256": "dedc1417633c9b11d795ee28fa606ce0a3c15371a50675e7197f8edb16278998",
+   "octets": 63267,
    "origine": [
     "planche"
    ],
@@ -429,8 +429,8 @@
   },
   {
    "fichier": "public/assets/e04-icones.webp",
-   "sha256": "9a82359f43bf68bd57b45851dbe8d39a1387a06e51b5cd63300eeb29b210f06a",
-   "octets": 17290,
+   "sha256": "16c2c4d32a12e586dfa7f085d7c56e45d92e75ccecda3f99137e98e2f97cca24",
+   "octets": 17656,
    "origine": [
     "planche"
    ],
@@ -663,8 +663,8 @@
   },
   {
    "fichier": "public/assets/m01-fonds.json",
-   "sha256": "95dc4743e860af59f6937cd3b2066e5126c5f84acdab9a3b3e849b059aab1ca7",
-   "octets": 1759,
+   "sha256": "2823ebcbd5628947eb14ff5763dfeb60854f69d2a7a1ef72f5ebdfbaa1cb7fe6",
+   "octets": 1757,
    "origine": [
     "dérivé",
     "planche"
@@ -682,8 +682,8 @@
   },
   {
    "fichier": "public/assets/m01-fonds.png",
-   "sha256": "43f6f90b61990a90e9e362723a0129c8470b253d2259580abb9fe9455f528b7a",
-   "octets": 1613561,
+   "sha256": "35a9e5c6bfea90417cef0f5e5e2c050ffc75496b7983bb24c8d7ef2849d05438",
+   "octets": 1291100,
    "origine": [
     "dérivé",
     "planche"
@@ -701,8 +701,8 @@
   },
   {
    "fichier": "public/assets/m01-fonds.webp",
-   "sha256": "b102148752dc35a41041378b928e1bac6d9df8386e166fd67dcc0d3126a909c0",
-   "octets": 701918,
+   "sha256": "135c0a93010590cf1712a163318481569b4db9453d4652b2ecd1c22dd907f8c2",
+   "octets": 554900,
    "origine": [
     "dérivé",
     "planche"

@@ -83,6 +83,13 @@ Les atlas restent dans le précache pour que le jeu reste jouable hors ligne apr
 chargement. Le validateur vérifie toujours l’empreinte de chaque fichier livré et l’en-tête VP8L
 avec alpha de chaque WebP.
 
+Mesure suivante, le même jour : les personnages peints des fonds d’exploration sont effacés (dérivés
+déclarés) et `fond-foret` reprend exactement le cadre de `fond-combat-foret`. Aseprite fusionne alors ces
+deux cadres identiques en un seul rectangle de l’atlas. `m01-fonds.webp` passe de 701 918 à 554 900 octets,
+et `e04-icones.webp` de 17 290 à 17 656 octets, une fois l’étincelle redétourée. Le total des WebP est de
+1 495 950 octets, `dist/` de 3 309 407 octets, et ses images de 1 555 571 octets. Ces poids restent sous
+les plafonds, qui sont donc inchangés.
+
 ## Conséquences
 
 - Les pixels des WebP livrés ne sont plus identiques au PNG de référence. L’écart est borné par la

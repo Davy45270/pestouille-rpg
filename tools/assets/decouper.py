@@ -15,6 +15,9 @@ Options de table (en plus de celles du vérificateur) :
            "fond[:seuil][:plein]"       repli sans rembg (objet sur fond uni de panneau que rembg vide) :
                                         retire depuis le bord ce qui est à moins de <seuil> du fond médian
                                         (et les trous ≥ 1 %, sauf « plein » : bouton dont l'intérieur a la couleur du fond).
+           "lueur:t0:t1"                objet LUMINEUX sur fond sombre uni (étincelle, rayons) : alpha progressif selon la
+                                        distance RGB au fond médian du bord (0 sous t0, 1 au-delà de t1), couleur « dé-mélangée »
+                                        du fond ; seules les taches d'au moins 15 % de la plus grande sont gardées (léger halo).
   (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
   "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
   "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
@@ -58,7 +61,10 @@ def detourer(travaux):
     sessions = {}
     for src, dst, modele, ero, unique in travaux:
         im = Image.open(src).convert("RGBA")
-        if modele.startswith("fond"):
+        if modele.startswith("lueur"):
+            p = modele.split(":"); im, masque = lueur(im, float(p[1]), float(p[2]))
+            unique = False   # la sélection des taches est faite par lueur()
+        elif modele.startswith("fond"):
             p = modele.split(":"); masque = masque_fond(im, float(p[1]) if len(p) > 1 else 40, trous="plein" not in p)
         else:
             s = sessions.setdefault(modele, new_session(modele))
@@ -87,6 +93,30 @@ def garder_principal(masque):
         return masque
     aires = ndimage.sum(m, lab, range(1, n + 1)); garde = [i + 1 for i, a in enumerate(aires) if a >= 0.15 * aires.max()]
     return Image.fromarray(np.where(np.isin(lab, garde), np.asarray(masque), 0).astype("uint8"), "L")
+
+
+def lueur(im, t0, t1):
+    """Option "lueur:t0:t1" : objet lumineux (rayons, halo) sur fond sombre uni, que le seuil binaire de masque_fond coupe.
+    alpha = (distance RGB au fond médian du bord - t0) / (t1 - t0), borné à [0, 1] ; les couleurs restent celles de la planche
+    (un dé-mélange du fond s'écarte de la planche : RMSE 0,0278 mesuré, refusé) : léger halo. On ne garde que les taches
+    (alpha > 0) d'au moins 15 % de la plus grande, après avoir éteint, dans les trois rangées du haut et du bas allumées à
+    60 % ou plus, les pixels qui ne sont pas à pleine intensité (trait de cadre ou barre voisine entrés par la marge)."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    a = np.asarray(im).astype(float); rgb, al = a[..., :3], a[..., 3]
+    bord = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]); ab = np.concatenate([al[0], al[-1], al[:, 0], al[:, -1]])
+    fond = np.median(bord[ab >= 128], axis=0)
+    alpha = np.clip((np.sqrt(((rgb - fond) ** 2).sum(-1)) - t0) / (t1 - t0), 0, 1)
+    lignes = np.where((al >= 128).any(1))[0]   # trait de cadre voisin entré par la marge : rangée du bord allumée à ≥ 60 %
+    for y in [*lignes[:3], *lignes[-3:]]:
+        if (alpha[y][al[y] >= 128] > 0).mean() >= 0.6:
+            alpha[y][alpha[y] < 1] = 0   # le trait s'éteint ; la pointe d'un rayon (pleine intensité) reste
+    lab, n = ndimage.label(alpha > 0, structure=np.ones((3, 3)))
+    if n > 1:
+        aires = ndimage.sum(alpha > 0, lab, range(1, n + 1)); garde = [i + 1 for i, s in enumerate(aires) if s >= 0.15 * aires.max()]
+        alpha = np.where(np.isin(lab, garde), alpha, 0)
+    return im, Image.fromarray((alpha * 255).round().astype("uint8"), "L")
 
 
 def masque_fond(im, seuil, trous=True):

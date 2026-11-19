@@ -166,13 +166,13 @@
   {
    "id": "commande-competence",
    "boite": [
-    30,
-    21,
+    31,
+    20,
     343,
-    497
+    496
    ],
    "ancre": "centre",
-   "modele": "fond:60"
+   "modele": "lueur:30:90"
   }
  ],
  "licence": "CC-BY-4.0"
