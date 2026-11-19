@@ -39,13 +39,61 @@
   {
    "id": "fond-combat-foret",
    "boite": [
-    424,
-    222,
-    16,
-    586
+    530,
+    234,
+    588,
+    320
    ],
    "ancre": "centre",
-   "taille": "424x222"
+   "taille": "530x234",
+   "derive": "zone « Forêt » de la maquette (seule forêt de combat sans les combattants) ; la maquette de combat 424x222+16+586 montrait la plante carnivore, deux souches et trois héros",
+   "effacements": [
+    {
+     "zone": [
+      44,
+      34,
+      793,
+      452
+     ],
+     "source": [
+      793,
+      418
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "tête du petit dragon (herbe au-dessus)"
+    },
+    {
+     "zone": [
+      52,
+      34,
+      778,
+      478
+     ],
+     "source": [
+      778,
+      512
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "corps du petit dragon (chemin de pierres au-dessous)"
+    },
+    {
+     "zone": [
+      14,
+      36,
+      826,
+      476
+     ],
+     "source": [
+      852,
+      476
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "ombre du petit dragon (chemin à droite)"
+    }
+   ]
   },
   {
    "id": "carte-monde",

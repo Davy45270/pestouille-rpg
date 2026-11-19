@@ -18,6 +18,9 @@ Options de table (en plus de celles du vérificateur) :
   (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
   "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
   "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
+  "effacements": [{"zone": [w,h,x,y], "source": [x,y], "methode": "clonage", "plume": n}, ...]
+                                        DÉRIVÉ DÉCLARÉ (par élément) : personnage peint effacé d'un fond par clonage
+                                        d'une zone voisine de la même planche ; verifier-decoupe.py masque ces zones.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
 """
@@ -117,6 +120,25 @@ def masque_fond(im, seuil, trous=True):
     return Image.fromarray(np.where(atteint, 0, 255).astype("uint8"), "L")
 
 
+def effacer(planche, effacements, dst):
+    """Dérivé déclaré : efface un personnage peint dans un fond en clonant une zone voisine de la MÊME planche.
+    Chaque effacement : {"zone": [w, h, x, y], "source": [x, y], "methode": "clonage", "plume": n} (coordonnées de
+    planche). Le rectangle source (même taille) est collé sur la zone, fondu sur <plume> px (flou gaussien du masque).
+    verifier-decoupe.py masque ces zones et prouve que tout le reste du cadre vient de la planche."""
+    cmd = ["magick", planche]
+    for z in effacements:
+        if z.get("methode", "clonage") != "clonage":
+            sys.exit(f"méthode d'effacement inconnue : {z.get('methode')}")
+        (w, h, x, y), (sx, sy), p = z["zone"], z["source"], int(z.get("plume", 4))
+        W, H = w + 2 * p, h + 2 * p
+        cmd += ["(", planche, "-crop", f"{W}x{H}+{sx - p}+{sy - p}", "+repage",
+                "(", "-size", f"{W}x{H}", "xc:black", "-fill", "white", "-draw", f"rectangle {p},{p} {p + w - 1},{p + h - 1}",
+                *(["-blur", f"0x{p / 2:g}"] if p else []), ")",
+                "-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
+                "-geometry", f"+{x - p}+{y - p}", "-compose", "Over", "-composite"]
+    subprocess.run([*cmd, dst], check=True)
+
+
 def normaliser(planche, e, d, dst):
     W, H = taille(e.get("taille", d.get("taille", 96))); m = d["marge"]
     w, h, x, y = e["boite"]; g = "south" if e["ancre"] == "bas" else "center"
@@ -175,7 +197,10 @@ def main(args):
         os.makedirs(norm); os.makedirs(spr); travaux = []
         for e in d["elements"]:
             n, s = os.path.join(norm, f"sprite-{e['id']}.png"), os.path.join(spr, f"sprite-{e['id']}.png")
-            normaliser(P, e, d, n)
+            if e.get("effacements"):   # dérivé déclaré : planche retouchée dans le dossier temporaire, jamais en place
+                pe = os.path.join(tmp, f"planche-{e['id']}.png"); effacer(P, e["effacements"], pe); normaliser(pe, e, d, n)
+            else:
+                normaliser(P, e, d, n)
             if e.get("detoure", d.get("detoure", False)):
                 travaux.append([n, s, e.get("modele", d.get("modele", "u2netp")), int(e.get("erosion", d.get("erosion", 0))),
                                 bool(e.get("unique", d.get("unique", False)))])

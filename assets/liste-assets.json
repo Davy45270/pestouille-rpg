@@ -663,9 +663,10 @@
   },
   {
    "fichier": "public/assets/m01-fonds.json",
-   "sha256": "b273b9455ce4e8081a15fe6a0ca42e9579a5ca4cbd5ebb9660fe198be74219dd",
-   "octets": 1760,
+   "sha256": "95dc4743e860af59f6937cd3b2066e5126c5f84acdab9a3b3e849b059aab1ca7",
+   "octets": 1759,
    "origine": [
+    "dérivé",
     "planche"
    ],
    "licence": [
@@ -681,9 +682,10 @@
   },
   {
    "fichier": "public/assets/m01-fonds.png",
-   "sha256": "b1e25f2c2fdee98a1831a322bf3670bb78eb1149cdf442cef9e8e82010fec973",
-   "octets": 1532444,
+   "sha256": "43f6f90b61990a90e9e362723a0129c8470b253d2259580abb9fe9455f528b7a",
+   "octets": 1613561,
    "origine": [
+    "dérivé",
     "planche"
    ],
    "licence": [
@@ -699,9 +701,10 @@
   },
   {
    "fichier": "public/assets/m01-fonds.webp",
-   "sha256": "b1518cff6239abccd41eea04b4709ed0a036344e2ad6917b654c15e1d3f7e883",
-   "octets": 1265290,
+   "sha256": "7a0d5725be23ae8bb10dc6a256557638a3e7c0327a62aa08e053bd6a8e5c02c6",
+   "octets": 1322908,
    "origine": [
+    "dérivé",
     "planche"
    ],
    "licence": [
@@ -885,7 +888,7 @@
   },
   {
    "fichier": "public/assets/m02-fonds.json",
-   "sha256": "fdc2c69d1c480d09b6865547069f902b0307ef0dc44dca0d2fe6f72a46fddbc3",
+   "sha256": "2c8507d98f67a4d83dfa4c3f1e3b61462817d4376139a3849ef51104bb1509de",
    "octets": 725,
    "origine": [
     "planche"
@@ -903,8 +906,8 @@
   },
   {
    "fichier": "public/assets/m02-fonds.png",
-   "sha256": "8f06aa34df337867e4528d5097d1bb9c215ea4df916ac2aedcd18637e009472d",
-   "octets": 335817,
+   "sha256": "5fdf6b89ea81d8b10842341b23d42a89bc2981f8dc8d217f9b4659178ff0db97",
+   "octets": 202128,
    "origine": [
     "planche"
    ],
@@ -921,8 +924,8 @@
   },
   {
    "fichier": "public/assets/m02-fonds.webp",
-   "sha256": "a12e917ad447ac8eba7f211e1b36c85c8a2f41e71119df6c38e1326f8f046c3f",
-   "octets": 262750,
+   "sha256": "b0b53075e788f207515318b57bb83b4e20f0830ec5dafd1c64f3960f12f2958d",
+   "octets": 159744,
    "origine": [
     "planche"
    ],
