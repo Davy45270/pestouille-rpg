@@ -78,6 +78,11 @@ button, select, input {
 }
 button { display: inline-flex; gap: 6px; justify-content: center; align-items: center; cursor: pointer; }
 button:disabled { opacity: .52; cursor: default; }
+/* Boîtes de texte en pixels entiers : une largeur fractionnaire (76,72 px pour 77 px arrondis) se lit comme une réduction
+   du texte (15,9 px pour 16). Les libellés en ligne deviennent des blocs en ligne pour que la largeur s'applique ;
+   le libellé d'une commande est un <span> : un bouton étiré (flex, grille) garde un texte de largeur entière. */
+.jauge > span, .membre strong, #boss strong { display: inline-block; }
+button, button > span:not(.illustration), .jauge > span, .membre strong, #boss strong, .bourse > span { width: calc-size(fit-content, round(up, size, 1px)); }
 :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .illustration { display: inline-block; width: 30px; max-width: 100%; vertical-align: middle; background-repeat: no-repeat; flex-shrink: 0; }
@@ -121,6 +126,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     [data-ecran="combat"] { grid-template-columns: minmax(0, 1fr) minmax(240px, 29%); }
     [data-ecran="combat"] #boss, [data-ecran="combat"] #hud, [data-ecran="combat"] #fiche, [data-ecran="combat"] #journal, [data-ecran="combat"] #etat-sauvegarde { grid-column: 1 / -1; }
     [data-ecran="combat"] #actions .rangee { display: grid; }
+    [data-ecran="combat"] #actions .rangee button { width: auto; }
     [data-lieu] #panneau:has(#fiche:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(310px, 40%); }
     [data-lieu] #panneau:has(#fiche:not([hidden])) #fiche { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
     [data-lieu] #panneau:has(#fiche:not([hidden])) :is(#hud, #journal, #etat-sauvegarde) { grid-column: 1 / -1; }
