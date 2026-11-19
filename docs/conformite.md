@@ -577,7 +577,7 @@ Les 16 plans JSON et le graphe original du slice proviennent de la spécificatio
 | E340 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
 | E341 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
 | E342 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
-| E343 | [world.test.ts](../tests/unit/world.test.ts#L31) |
+| E343 | [world.test.ts](../tests/unit/world.test.ts#L31) · [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L200) |
 | E364 | [world.test.ts](../tests/unit/world.test.ts#L9) |
 | E365 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L109) |
 | E366 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
@@ -585,13 +585,13 @@ Les 16 plans JSON et le graphe original du slice proviennent de la spécificatio
 | E407 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
 | E408 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
 | E409 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
-| E410 | [world.test.ts](../tests/unit/world.test.ts#L64) |
-| E411 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E410 | [world.test.ts](../tests/unit/world.test.ts#L64) · [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L200) |
+| E411 | [world.test.ts](../tests/unit/world.test.ts#L64) · [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L200) |
 | E412 | [world.test.ts](../tests/unit/world.test.ts#L64) |
 | E413 | [world.test.ts](../tests/unit/world.test.ts#L64) |
 | E414 | [world.test.ts](../tests/unit/world.test.ts#L9) |
 | E415 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L109) |
-| E416 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E416 | [world.test.ts](../tests/unit/world.test.ts#L64) · [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L200) |
 | E499 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
 | E500 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L97) |
 | E501 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L75) |

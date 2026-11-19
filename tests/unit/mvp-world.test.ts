@@ -196,3 +196,19 @@ it('[E503] une liaison vers une autre région exige une sortie praticable de la 
     expect(step(gate, noExit, move).state).toBe(gate);
     expect(step(gate, data, move).state.node).toBe(destination);
 });
+
+it('[E340][E341][E342][E343][E410][E411][E416] les lieux repères utilisent les cases des plans originaux', () => {
+    const maps = data.maps!;
+    const village = maps['village_lucioles_overworld']!;
+    const forest = maps['foret_murmures_overworld']!;
+    const temple = maps['foret_murmures_dungeon']!;
+    const locations = data.mapLocations!;
+    expect(locations['village.place']?.at).toEqual(village.entities.find(e => e.kind === 'checkpoint')?.at);
+    expect(locations['village.forest_gate']?.at).toEqual(village.exits.find(e => e.targetMapId === forest.id)?.at);
+    expect(locations['forest.entry']?.at).toEqual(forest.spawn);
+    expect(locations['forest.camp']?.at).toEqual(forest.entities.find(e => e.kind === 'checkpoint')?.at);
+    expect(locations['forest.temple_gate']?.at).toEqual(forest.exits.find(e => e.targetMapId === temple.id)?.at);
+    expect(locations['temple.hall']?.at).toEqual(temple.spawn);
+    expect(locations['temple.antechamber']?.at).toEqual(temple.entities.find(e => e.kind === 'checkpoint')?.at);
+    expect(locations['temple.boss']?.at).toEqual(temple.entities.find(e => e.kind === 'boss')?.at);
+});
