@@ -204,7 +204,7 @@ export class Panel {
                     this.act({ type: 'collect_quest_item', itemId });
                 }, { 'data-collect': itemId }));
             }
-            if ((!position || close) && event?.kind === 'join') {
+            if (canInteract(s, d) && event?.kind === 'join') {
                 const member = [...s.party, ...s.reserve].find(unit => unit.id === event.hero);
                 if (member && member.job === undefined) {
                     for (const job of Object.keys(d.startingJobs?.[member.id] ?? {})) {
