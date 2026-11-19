@@ -2,8 +2,9 @@
 // d'exploration (le groupe marche case par case pendant toute la mesure), 10 s chacune, durée de chaque image relevée par
 // requestAnimationFrame. Seuil : médiane ≤ 16,7 ms (60 images/s). Le seuil ne se baisse pas.
 //
-// Le navigateur est lancé sans plafond de cadence (ni synchronisation verticale, ni limite de fréquence) : la durée
-// d'image mesure alors le travail de rendu lui-même, et non l'attente de l'écran, qui donnerait 16,7 ms sur toute machine.
+// Le navigateur garde sa cadence normale, calée sur 60 Hz : une image produite à temps dure 16,7 ms, une image en retard
+// en dure au moins le double. Sans ce plafond (--disable-frame-rate-limit), requestAnimationFrame tourne à des milliers
+// d'appels par seconde sans produire d'image : la mesure ne voudrait plus rien dire.
 //
 // La mesure exige un GPU réel. Elle ne tourne que si PESTOUILLE_FPS=gpu (poste équipé, /dev/dri passé au conteneur) ; elle
 // échoue alors si le contexte WebGL du jeu est servi par un rendu logiciel (SwiftShader, llvmpipe, softpipe) ou si le jeu
@@ -20,8 +21,7 @@ const SORTIE = process.env.PESTOUILLE_FPS_SORTIE ?? 'test-results/mesure-fps.jso
 
 test.use({
     launchOptions: {
-        args: ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist', '--enable-gpu-rasterization',
-            '--disable-gpu-vsync', '--disable-frame-rate-limit']
+        args: ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist', '--enable-gpu-rasterization']
     }
 });
 
@@ -120,7 +120,7 @@ test('[E095] 60 images/s visées au rendu sur PC courant : médiane de la durée
 
     const mesure = { renderer, scenes, seuil_ms: SEUIL_MS, duree_par_scene_ms: DUREE_MS,
         navigateur: `${page.context().browser()?.browserType().name()} ${page.context().browser()?.version()}`,
-        drapeaux: 'sans vsync ni limite de cadence', date: new Date().toISOString() };
+        drapeaux: 'cadence normale (60 Hz), ANGLE sur EGL', date: new Date().toISOString() };
     mkdirSync(dirname(SORTIE), { recursive: true });
     writeFileSync(SORTIE, `${JSON.stringify(mesure, null, 2)}\n`);
     info.annotations.push({ type: 'fps', description: JSON.stringify(mesure) });
