@@ -102,6 +102,10 @@ it('[E066][E168][E477][E171][E430] sommeil, étourdissement et gel bloquent puis
             expect(second.battle.units[0]?.statuses).toEqual([]);
             expect(damage(second.battle, attack)).toBeGreaterThan(0);
         }
+        const ongoing = { ...v1(unit('hero', 'player', {
+            statuses: [{ id: 'poison', turns: 1 }, { id: 'burn', turns: 1 }]
+        })), rulesetVersion };
+        expect(resolveRound(ongoing, [attack], rules).events.filter(e => e.targetId === 'hero').map(e => e.amount)).toEqual([10, 5]);
     }
 });
 

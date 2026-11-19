@@ -21,7 +21,7 @@ describe('IA ennemie', () => {
         expect(enemyCommands(b, rules)).toEqual([{ type: 'attack', actorId: 'e', targetId: 'b' }]);
     });
     it('[E330][E399] Roncier phase A : frappe de ronces', () => {
-        const b = battle([unit('p', 'player'), boss(420)]);
+        const b = battle([unit('p', 'player'), boss(274)]);
         expect(enemyCommands(b, rules, roncierDef)).toEqual([{ type: 'skill', actorId: 'roncier', skillId: 'thorn_strike', targetId: 'p' }]);
     });
     it('[E400] phase B : invoque un rejeton s\'il n\'y en a pas, puis frappe', () => {

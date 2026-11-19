@@ -13,6 +13,9 @@ describe('quête de la première flamme', () => {
     it('[E405] neuf étapes dans l\'ordre : terminée, récompense versée une fois (T20)', () => {
         const { quest, rewards } = playAll(startQuest(def));
         expect(quest.status).toBe('completed');
+        expect(quest.done).toEqual(['meet_lila', 'meet_borin', 'meet_nox', 'recruit_mossling', 'solve_blocks',
+            'solve_switches', 'find_root_key', 'defeat_roncier', 'claim_first_flame']);
+        expect(applyQuestEvent(startQuest(def), def, { eventId: 'before', stepId: 'claim_first_flame' }).quest.done).toEqual([]);
         expect(rewards).toEqual([{ xp: 180, items: ['first_flame'] }]);
     });
     it('[E352][E363][E406] T10 événement rejoué : ni avance ni récompense', () => {

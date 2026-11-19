@@ -29,6 +29,9 @@ describe('phases de Roncier', () => {
         expect(r.events).toContainEqual({ type: 'boss_phase', targetId: 'roncier', reason: 'C' });
     });
     it('[E401] feu x1,5 en phase C seulement ; résistance physique en phase B (dégâts / 2)', () => {
+        expect(roncier.phases.find(phase => phase.id === 'C')).toEqual({
+            id: 'C', hpAbovePercent: 0, skills: ['thorn_strike', 'bramble_storm'], fireDamagePercent: 150
+        });
         const breath = (hp: number) => resolveRound(battle([unit('p', 'player', { s: { magic: 30 } }), boss(hp)]),
             [{ type: 'skill', actorId: 'p', skillId: 'fire_breath', targetId: 'roncier' }], rules).events.find(e => e.type === 'damage')?.amount;
         expect(breath(400)).toBe(30); // floor((30 - 5) * 120 / 100)

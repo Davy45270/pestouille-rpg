@@ -17,6 +17,10 @@ describe('niveaux', () => {
     it('[E070][E248] plafond de niveau 50 et de statistique 9999', () => {
         expect(gainXp({ level: 49, xp: xpForLevel(49) }, 10 ** 7).level).toBe(50);
         expect(statsAt(stats({ hp: 9990 }), stats({ hp: 50 }), 50).hp).toBe(9999);
+        expect(computeStats(stats(), stats(), 0)).toMatchObject({ ok: false, error: { code: 'invalid_level' } });
+        expect(computeStats(stats(), stats(), 1).ok).toBe(true);
+        expect(computeStats(stats(), stats(), 50).ok).toBe(true);
+        expect(computeStats(stats(), stats(), 51)).toMatchObject({ ok: false, error: { code: 'invalid_level' } });
     });
 });
 

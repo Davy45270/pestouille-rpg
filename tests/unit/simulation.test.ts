@@ -29,6 +29,7 @@ it('[E198] mille combats par rencontre du slice pour le groupe de référence', 
         })),
         { id: data.boss.unit.definitionId, enemies: [data.boss.unit], boss: data.boss.def }
     ];
+    expect(encounters.map(encounter => encounter.id).sort()).toEqual(['forest_glade', 'forest_intro', 'forest_spring', 'roncier']);
     for (const encounter of encounters) {
         for (const difficulty of ['story', 'tactical'] as const) {
             const totals = simulateEncounter({
