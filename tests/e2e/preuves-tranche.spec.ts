@@ -144,7 +144,7 @@ test('[E387] forêt : trois rencontres jouées et gagnées, et le recrutement du
     expect(releves.at(-1)!.bourse).toContain('Moussin');
 });
 
-test('[E388] temple : bloc poussé, lanternes allumées, clé trouvée, puis seulement l’antichambre', () => {
+test('temple : bloc poussé, lanternes allumées, clé trouvée, puis seulement l’antichambre', () => {
     const hall = premier('temple.hall');
     const cle = premier('temple.key');
     const avantCle = releves.slice(hall.index, cle.index);

@@ -370,6 +370,23 @@ describe('remplissage : la profondeur vient du contenu', () => {
     });
 });
 
+// E388 exige trois énigmes au temple ; la tranche n'en résout que deux (blocs, interrupteurs). La troisième est la
+// fresque du plan de contenu.
+const RESOLUE = 'Énigme résolue : un passage s\'ouvre.';
+export const enigmesResolues = (journal: Pas[]): string[] =>
+    [...new Set(journal.filter(p => p.noeud.startsWith('temple.') && p.lignes.includes(RESOLUE)).map(p => p.noeud))].sort();
+
+describe('le temple et ses énigmes', () => {
+    it.fails('[E388 à coder] le bot résout trois énigmes distinctes au temple', () => {
+        expect(enigmesResolues(parcours().journal)).toHaveLength(3);
+    });
+    it('contre-épreuve inverse : trois résolutions sur trois salles passent, deux non', () => {
+        const pas = (noeud: string) => ({ noeud, lignes: [RESOLUE], poste: 'menus_s' }) as unknown as Pas;
+        expect(enigmesResolues([pas('temple.blocks'), pas('temple.switches'), pas('temple.hall')])).toHaveLength(3);
+        expect(enigmesResolues([pas('temple.blocks'), pas('temple.switches'), pas('temple.blocks')])).toHaveLength(2);
+    });
+});
+
 describe('cohérence du contenu', () => {
     it('chaque dialogue existe en français et en anglais, et chaque locuteur appartient à la distribution', () => {
         expect(erreursDialogues(scene, dico, habitants)).toEqual([]);
