@@ -1,6 +1,7 @@
 // Contrôles du build (dist/ produit par `npm run build`) : CSP stricte (G6 sécurité) et budgets de taille (G6).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 const DIST = 'dist';
@@ -59,6 +60,23 @@ describe('build', () => {
         expect(cspProblems(page(strict, '<script>alert(1)</script>'))).not.toEqual([]);
         expect(cspProblems(page(strict, '<script src="https://cdn.example/a.js"></script>'))).not.toEqual([]);
         expect(cspProblems(page(strict, '<div onclick="x()"></div>'))).not.toEqual([]);
+    });
+    it('[E139] les scripts livrés n’exécutent pas de code dynamique via eval ou Function', () => {
+        const dynamicCode: string[] = [];
+        for (const file of files(DIST).filter(path => path.endsWith('.js'))) {
+            const script = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+            const walk = (node: ts.Node): void => {
+                if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
+                    const called = node.expression;
+                    if (ts.isIdentifier(called) && (called.text === 'eval' || called.text === 'Function')) {
+                        dynamicCode.push(`${file}:${node.getStart(script)} ${called.text}`);
+                    }
+                }
+                ts.forEachChild(node, walk);
+            };
+            walk(script);
+        }
+        expect(dynamicCode).toEqual([]);
     });
     it('[E907] budgets de taille : total, scripts et images', () => {
         const all = files(DIST).map(f => ({ f, size: statSync(f).size }));

@@ -1,27 +1,18 @@
 import { validateQuestDependencies, type Failure, type Result } from '@pestouille/engine';
 // Validation du contenu : schémas JSON (ajv, brouillon 2020-12, propriétés inconnues refusées) puis références croisées.
-import { Ajv2020 } from 'ajv/dist/2020.js';
-import creature from './schemas/creature.schema.json' with { type: 'json' };
-import skill from './schemas/skill.schema.json' with { type: 'json' };
-import item from './schemas/item.schema.json' with { type: 'json' };
-import job from './schemas/job.schema.json' with { type: 'json' };
-import encounter from './schemas/encounter.schema.json' with { type: 'json' };
-import quest from './schemas/quest.schema.json' with { type: 'json' };
-import dialogues from './schemas/dialogues.schema.json' with { type: 'json' };
-import balance from './schemas/encounter-balance.schema.json' with { type: 'json' };
-import mvpEncounter from './schemas/mvp-encounter.schema.json' with { type: 'json' };
-import sceneEvent from './schemas/scene-event.schema.json' with { type: 'json' };
-import boss from './schemas/boss.schema.json' with { type: 'json' };
+import {
+    boss, creature, dialogues as checkDialogues, encounter, encounterBalance as checkBalance,
+    item, job, mvpEncounter as checkMvp, quest, sceneEvent as checkEvent, skill
+} from './generated/validators.mjs';
 
 export interface ContentBundle {
     creatures: unknown[]; skills: unknown[]; items: unknown[]; jobs: unknown[];
     encounters: unknown[]; quests: unknown[]; bosses: unknown[];
 }
 
-const ajv = new Ajv2020({ allErrors: true, strict: true });
 const validators = {
-    creatures: ajv.compile(creature), skills: ajv.compile(skill), items: ajv.compile(item), jobs: ajv.compile(job),
-    encounters: ajv.compile(encounter), quests: ajv.compile(quest), bosses: ajv.compile(boss)
+    creatures: creature, skills: skill, items: item, jobs: job,
+    encounters: encounter, quests: quest, bosses: boss
 };
 
 type Rec = Record<string, unknown>;
@@ -82,12 +73,6 @@ export function validateContent(bundle: ContentBundle): Result<ContentBundle> | 
         ? { ok: true, value: structuredClone(bundle), events: [] }
         : { ok: false, error: { code: 'invalid_content', message: errors.join('\n') } };
 }
-
-const checkDialogues = ajv.compile(dialogues);
-ajv.addSchema(balance, 'encounter-balance.schema.json');
-const checkBalance = ajv.compile({ $ref: 'encounter-balance.schema.json' });
-const checkMvp = ajv.compile(mvpEncounter);
-const checkEvent = ajv.compile(sceneEvent);
 
 export function sceneContentErrors(scene: unknown, script: unknown, bundle?: ContentBundle): string[] {
     const errors: string[] = [];

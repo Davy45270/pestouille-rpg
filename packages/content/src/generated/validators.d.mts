@@ -1,0 +1,24 @@
+// Généré par npm run generate:validators.
+import type { ValidateFunction } from 'ajv';
+export const boss: ValidateFunction<unknown>;
+export const creature: ValidateFunction<unknown>;
+export const dialogues: ValidateFunction<unknown>;
+export const encounterBalance: ValidateFunction<unknown>;
+export const encounter: ValidateFunction<unknown>;
+export const item: ValidateFunction<unknown>;
+export const job: ValidateFunction<unknown>;
+export const mapDecor: ValidateFunction<unknown>;
+export const mapLocations: ValidateFunction<unknown>;
+export const mvpEncounter: ValidateFunction<unknown>;
+export const quest: ValidateFunction<unknown>;
+export const sceneEvent: ValidateFunction<unknown>;
+export const skill: ValidateFunction<unknown>;
+export const sourceCreature: ValidateFunction<unknown>;
+export const sourceEncounter: ValidateFunction<unknown>;
+export const sourceItem: ValidateFunction<unknown>;
+export const sourceJob: ValidateFunction<unknown>;
+export const sourceMap: ValidateFunction<unknown>;
+export const sourcePoint: ValidateFunction<unknown>;
+export const sourceQuest: ValidateFunction<unknown>;
+export const sourceSkill: ValidateFunction<unknown>;
+export const sourceStats: ValidateFunction<unknown>;

@@ -1,11 +1,10 @@
 // Assemble les données de la partie à partir des fichiers de contenu validés.
 import originalGraph from '../../../content/world/world_graph.json' with { type: 'json' };
-import { Ajv2020 } from 'ajv/dist/2020.js';
+import type { ValidateFunction } from 'ajv';
+import { mapDecor as validateDecor, mapLocations as validateLocations } from './generated/validators.mjs';
 import { compileSourceQuest } from './source-content.ts';
 import decor from '../../../content/world/mvp-decor.json' with { type: 'json' };
-import decorSchema from './schemas/map-decor.schema.json' with { type: 'json' };
 import { parseSourceMap } from './map-validation.ts';
-import locationSchema from './schemas/map-locations.schema.json' with { type: 'json' };
 import locations from '../../../content/world/mvp-locations.json' with { type: 'json' };
 import villageMap from '../../../content/maps/village_lucioles/overworld.json' with { type: 'json' };
 import forestMap from '../../../content/maps/foret_murmures/overworld.json' with { type: 'json' };
@@ -61,11 +60,9 @@ export function toWorld(w: WorldFile): WorldGraph {
 }
 
 const sideQuests = [quest_blocs, quest_camp, quest_clairiere, quest_lanternes, quest_moussin, quest_oree, quest_potager, quest_provisions, quest_retour, quest_reunion, quest_sanctuaire, quest_source, quest_vigie].map(compileSourceQuest);
-const ajv = new Ajv2020();
-const validateLocations = ajv.compile<Record<string, MapLocation>>(locationSchema);
-if (!validateLocations(locations)) throw new Error('Lieux du MVP invalides');
+const checkLocations = validateLocations as ValidateFunction<Record<string, MapLocation>>;
+if (!checkLocations(locations)) throw new Error('Lieux du MVP invalides');
 const mapLocations: Record<string, MapLocation> = locations;
-const validateDecor = ajv.compile<Record<string, { x: number; y: number; width: number; height: number }[]>>(decorSchema);
 if (!validateDecor(decor)) throw new Error('Décor du MVP invalide');
 const footprintsByMap: Record<string, { x: number; y: number; width: number; height: number }[]> = decor;
 const maps = Object.fromEntries([villageMap, forestMap, templeMap].map(raw => {

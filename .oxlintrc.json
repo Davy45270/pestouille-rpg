@@ -18,6 +18,7 @@
   },
   "ignorePatterns": [
     "dist/**",
+    "packages/content/src/generated/validators.mjs",
     "node_modules/**",
     "test-results/**",
     "playwright-report/**"

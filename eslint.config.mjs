@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-    globalIgnores(['**/dist/**', '**/test-results/**', '**/playwright-report/**', '**/.codex-logs/**', '**/.npm-cache/**']),
+    globalIgnores(['packages/content/src/generated/validators.mjs', '**/dist/**', '**/test-results/**', '**/playwright-report/**', '**/.codex-logs/**', '**/.npm-cache/**']),
     {
         files: ['**/*.ts'],
         languageOptions: { parser: tseslint.parser },
