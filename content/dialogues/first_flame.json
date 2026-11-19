@@ -1,0 +1,44 @@
+{
+  "appel_eglantine": {
+    "fr": [
+      "Pestouille ! Le Seigneur des Brumes a dispersé les Sept Flammes et me retient loin du village. Aide-moi à les restaurer pour me libérer.",
+      "Le Roncier étouffe le sanctuaire de la forêt. Réunis Lila, Borin et Nox, puis rapporte la première flamme."
+    ],
+    "en": [
+      "Pestouille! The Lord of Mists has scattered the Seven Flames and is holding me far from the village. Help me restore them and set me free.",
+      "The Bramble chokes the forest shrine. Gather Lila, Borin and Nox, then bring back the first flame."
+    ]
+  },
+  "alliage_nox": {
+    "fr": [
+      "Nox : Je connais les sentiers. Je viens !"
+    ],
+    "en": [
+      "Nox: I know the trails. I’m coming!"
+    ]
+  },
+  "alliage_borin": {
+    "fr": [
+      "Borin : Mon bouclier est prêt."
+    ],
+    "en": [
+      "Borin: My shield is ready."
+    ]
+  },
+  "alliage_lila": {
+    "fr": [
+      "Lila : Mes sorts soignent les blessures. Je t'accompagne."
+    ],
+    "en": [
+      "Lila: My spells heal wounds. I’ll come with you."
+    ]
+  },
+  "porte_sanctuaire": {
+    "fr": [
+      "La porte ne s'ouvre qu'à un groupe de quatre."
+    ],
+    "en": [
+      "The gate only opens for a party of four."
+    ]
+  }
+}

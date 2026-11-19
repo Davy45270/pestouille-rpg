@@ -3,12 +3,26 @@ import { nextU32, rollPercent, seedRng } from './rng.ts';
 import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, SkillDef, Status, Unit } from './types.ts';
 import { bossPhaseFor, phaseMultiplier } from './boss.ts';
 import { resolveRecruit } from './recruit.ts';
+import { enemyStatsForDifficulty, type DifficultyId } from './progression.ts';
 
 export function physicalDamage(attack: number, defense: number, power: number): number {
     return Math.max(1, Math.floor((attack - Math.floor(defense / 2)) * power / 100));
 }
 
-export interface NewBattle { seed: string; rulesetVersion?: RulesetVersion; units: Unit[]; inventory?: Record<string, number>; tutorialRecruitDone?: boolean }
+export interface EncounterBalance {
+    offense: readonly [min: number, max: number];
+    health: readonly number[];
+}
+
+export interface NewBattle {
+    seed: string;
+    rulesetVersion?: RulesetVersion;
+    units: Unit[];
+    inventory?: Record<string, number>;
+    tutorialRecruitDone?: boolean;
+    difficulty?: DifficultyId;
+    balance?: EncounterBalance;
+}
 
 function initialPhase(units: Unit[]): Battle['bossPhase'] {
     const boss = units.find(u => u.boss && u.team === 'enemy');
@@ -16,9 +30,29 @@ function initialPhase(units: Unit[]): Battle['bossPhase'] {
 }
 
 export function createBattle(init: NewBattle): Battle {
+    let rng = seedRng(init.seed);
+    const units = structuredClone(init.units);
+    const enemies = units.filter(unit => unit.team === 'enemy');
+    const balance = init.balance;
+    if (balance) {
+        const [min, max] = balance.offense;
+        const [word, next] = nextU32(rng);
+        rng = next;
+        const offset = min + word % (max - min + 1);
+        for (const [index, enemy] of enemies.entries()) {
+            const health = balance.health[index] ?? 0;
+            const hp = Math.min(9999, enemy.stats.hp + health);
+            enemy.hp = Math.min(hp, enemy.hp + health);
+            enemy.stats = {
+                ...enemy.stats, hp,
+                attack: clamp(0, 9999, enemy.stats.attack + offset), magic: clamp(0, 9999, enemy.stats.magic + offset)
+            };
+        }
+    }
+    if (init.difficulty) for (const enemy of enemies) enemy.stats = enemyStatsForDifficulty(enemy.stats, init.difficulty);
     return {
         rulesetVersion: init.rulesetVersion ?? 'slice-1.1', seed: init.seed,
-        round: 1, rng: seedRng(init.seed), units: structuredClone(init.units), inventory: { ...init.inventory },
+        round: 1, rng, units, inventory: { ...init.inventory },
         outcome: 'ongoing', defending: [], tutorialRecruitDone: init.tutorialRecruitDone ?? false,
         recruited: [], recruitCount: 0, bossPhase: initialPhase(init.units), summonCount: 0, telegraph: null
     };
@@ -97,7 +131,7 @@ function act(b: Battle, cmd: Command, rules: Rules, events: BattleEvent[]): void
             if (!target) return reject('invalid_target');
             if (!alive(target)) return cancel();
             if (target.team === actor.team) return reject('invalid_target');
-            return hit(b, target, damage(b, actor, target, { power: 100, element: 'neutral' }), events, actor.id);
+            return hit(b, target, damage(b, actor, target, { power: rules.attackPower?.[b.rulesetVersion] ?? 100, element: 'neutral' }), events, actor.id);
         }
         case 'telegraph':
             b.telegraph = { actorId: actor.id, skillId: cmd.skillId };

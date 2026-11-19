@@ -1,9 +1,9 @@
 // La partie : exploration du graphe, événements de lieux, combats, énigmes, quête. Pur et déterministe :
 // step(état, données, action) rend un nouvel état et les lignes à afficher. L'interface ne fait qu'appeler step.
 import { enemyCommands, type BossDef } from './ai.ts';
-import { createBattle, resolveRound } from './combat.ts';
+import { createBattle, resolveRound, type EncounterBalance } from './combat.ts';
 import { awardEncounter, type EncounterReward, type ShopItem } from './inventory.ts';
-import { enemyStatsForDifficulty, gainXp, statsAt, xpForLevel, type DifficultyId } from './progression.ts';
+import { gainXp, statsAt, xpForLevel, type DifficultyId } from './progression.ts';
 import { newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from './puzzles.ts';
 import { applyQuestEvent, startQuest, type QuestDef, type QuestState } from './quests.ts';
 import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from './types.ts';
@@ -12,7 +12,12 @@ import { transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts
 type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
 export interface HeroDef { recruitmentMastery?: number; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
 export interface FoeDef extends CreatureTraits { baseChance?: number; definitionId: string; name: string; level: number; recruitable: boolean; affinity: number }
-export interface EncounterDef extends EncounterReward { foes: FoeDef[] }
+export interface EncounterDef extends EncounterReward { foes: FoeDef[]; balance?: EncounterBalance }
+export interface MvpEncounter {
+    reinforcements: FoeDef[];
+    balance: EncounterBalance;
+    tacticalBalance?: EncounterBalance;
+}
 export interface DialogueChoice { id: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
 export type NodeEvent =
     | { kind: 'talk'; speaker: string; lines: string[]; choices?: readonly DialogueChoice[] }
@@ -24,10 +29,12 @@ export type NodeEvent =
     | { kind: 'boss'; step: string; then: string; lines: string[] };
 export interface GameData {
     world: WorldGraph; quest: QuestDef; rules: Rules;
+    mvpQuest?: QuestDef & { entry: { node: string; step: string }; boss: { id: string; step: string } };
     heroes: Record<string, HeroDef>; startParty: string[]; partyFlag: { flag: string; members: string[] };
     nodes: Record<string, { name: string; event?: NodeEvent }>;
     encounters: Record<string, EncounterDef>;
-    boss: { unit: Unit; def: BossDef; name: string };
+    mvpEncounters?: Record<string, MvpEncounter>;
+    boss: { unit: Unit; def: BossDef; name: string; balance?: EncounterBalance };
     names: Record<string, string>; shopItems?: Record<string, ShopItem>;
 }
 export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; creature?: CreatureTraits }
@@ -83,6 +90,23 @@ const traits = (definition: CreatureTraits | undefined): Pick<Unit, 'statusImmun
 const foeUnit = (f: FoeDef, i: number): Unit => ({ id: `${f.definitionId}-${i + 1}`, definitionId: f.definitionId, team: 'enemy', level: f.level,
     ...traits(f), ...(f.baseChance === undefined ? {} : { baseChance: f.baseChance }), stats: f.stats, hp: f.stats.hp, mp: f.stats.mp, element: f.element, recruitable: f.recruitable, boss: false, affinity: f.affinity });
 
+export function campaignEncounter(
+    data: GameData, id: string, rulesetVersion: RulesetVersion, fullParty: boolean, difficulty: DifficultyId = 'story'
+): { enemies: Unit[]; balance?: EncounterBalance; boss?: BossDef } {
+    const boss = data.boss.unit.definitionId === id ? data.boss : undefined;
+    const encounter = data.encounters[id];
+    const mvp = rulesetVersion === 'v1.0' && fullParty ? data.mvpEncounters?.[id] : undefined;
+    const foes = [...(encounter?.foes ?? []), ...(mvp?.reinforcements ?? [])];
+    const enemies = foes.map((foe, index) => foeUnit(
+        rulesetVersion === 'v1.0' && foe.baseChance !== undefined ? { ...foe, affinity: 0 } : foe,
+        index + (boss === undefined ? 0 : 1)
+    ));
+    if (boss) enemies.unshift(structuredClone(boss.unit));
+    const balance = (difficulty === 'tactical' ? mvp?.tacticalBalance : undefined)
+        ?? mvp?.balance ?? (fullParty ? boss?.balance ?? encounter?.balance : undefined);
+    return { enemies, ...(balance === undefined ? {} : { balance }), ...(boss === undefined ? {} : { boss: boss.def }) };
+}
+
 export function newGame(
     data: GameData, seed: string, rulesetVersion: RulesetVersion = 'slice-1.1', difficulty: DifficultyId = 'story'
 ): GameState {
@@ -92,25 +116,43 @@ export function newGame(
     const s: GameState = {
         version: 1, rulesetVersion, difficulty, seed, node: data.world.start, flags: [], visited: [data.world.start], cleared: [],
         party: data.startParty.map(id => newMember(data, id)), reserve: [], bestiary: [], inventory: { healing_herb: 3 }, gold: 0,
-        quest: startQuest(data.quest), achieved: [], rewardedEncounters: [], dialogueChoices: {}, battle: null, battleNode: null, battles: 0, puzzle: null, finished: false
+        quest: startQuest(rulesetVersion === 'v1.0' ? data.mvpQuest ?? data.quest : data.quest), achieved: [], rewardedEncounters: [], dialogueChoices: {}, battle: null, battleNode: null, battles: 0, puzzle: null, finished: false
     };
     return enter(s, data, data.world.start, []).state;
 }
 
-function achieve(s: GameState, data: GameData, step: string, lines: string[]): void {
-    if (!s.achieved.includes(step)) s.achieved.push(step);
+function progressQuest(s: GameState, data: GameData, lines: string[]): void {
+    const quest = data.mvpQuest?.id === s.quest.questId ? data.mvpQuest : data.quest;
     for (;;) {
-        const next = data.quest.steps[s.quest.done.length];
+        const next = quest.steps[s.quest.done.length];
         if (next === undefined || !s.achieved.includes(next)) return;
-        const r = applyQuestEvent(s.quest, data.quest, { eventId: `step:${next}`, stepId: next });
-        s.quest = r.quest;
-        if (r.rewards) {
-            lines.push(`Quête « ${data.quest.id} » accomplie : ${r.rewards.xp} XP.`);
-            for (const it of r.rewards.items) { s.inventory[it] = (s.inventory[it] ?? 0) + 1; lines.push(`Objet obtenu : ${data.names[it] ?? it}.`); }
-            grantXp(s, r.rewards.xp, lines);
+        const result = applyQuestEvent(s.quest, quest, { eventId: `step:${next}`, stepId: next });
+        if (result.quest === s.quest) return;
+        if (result.rewards) {
+            const { xp, items, itemStacks, gold } = result.rewards;
+            const stacks = new Map<string, number>();
+            for (const itemId of items) stacks.set(itemId, (stacks.get(itemId) ?? 0) + 1);
+            for (const { itemId, quantity } of itemStacks ?? []) stacks.set(itemId, (stacks.get(itemId) ?? 0) + quantity);
+            const loot = Object.fromEntries(stacks);
+            const reward = awardEncounter({ gold: s.gold, items: s.inventory }, [], quest.id, { xp, gold: gold ?? 0, loot }, data.shopItems ?? {});
+            if (!reward.ok) {
+                lines.push(reward.error.message);
+                return;
+            }
+            s.gold = reward.value.inventory.gold;
+            s.inventory = reward.value.inventory.items;
+            lines.push(`Quête « ${quest.id} » accomplie : ${xp} XP.`);
+            for (const itemId of Object.keys(loot)) lines.push(`Objet obtenu : ${data.names[itemId] ?? itemId}.`);
+            grantXp(s, xp, lines);
             s.finished = true;
         }
+        s.quest = result.quest;
     }
+}
+
+function achieve(s: GameState, data: GameData, step: string, lines: string[]): void {
+    if (!s.achieved.includes(step)) s.achieved.push(step);
+    progressQuest(s, data, lines);
 }
 function grantXp(s: GameState, xp: number, lines: string[]): void {
     for (const m of s.party) {
@@ -131,6 +173,9 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
     if (data.world.checkpoints.includes(node)) s.visited = s.visited.filter(previous => previous !== node);
     if (!s.visited.includes(node)) s.visited.push(node);
     lines.push(data.nodes[node]?.name ?? node);
+    const mvpQuest = data.mvpQuest?.id === s.quest.questId ? data.mvpQuest : undefined;
+    if (mvpQuest?.entry.node === node) achieve(s, data, mvpQuest.entry.step, lines);
+    else progressQuest(s, data, lines);
     const ev = data.nodes[node]?.event;
     if (!ev || (s.cleared.includes(node) && ev.kind !== 'rest')) return { state: s, lines, events };
     const said: string[] | undefined = 'lines' in ev ? ev.lines : undefined;
@@ -153,11 +198,15 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
             break;
         case 'puzzle': s.puzzle = newPuzzle(ev.puzzle); break;
         case 'battle': case 'boss': {
-            const foes = ev.kind === 'boss' ? [structuredClone(data.boss.unit)] : (data.encounters[ev.encounter]?.foes ?? []).map((f, i) =>
-                foeUnit(s.rulesetVersion === 'v1.0' && f.baseChance !== undefined ? { ...f, affinity: 0 } : f, i));
+            const id = ev.kind === 'boss' ? data.boss.unit.definitionId : ev.encounter;
+            const { enemies, balance } = campaignEncounter(data, id, s.rulesetVersion, s.party.length === 4, s.difficulty);
+            const tutorial = mvpQuest === undefined && ev.kind === 'battle' && ev.tutorialRecruit === true;
             s.battles += 1;
-            s.battle = createBattle({ rulesetVersion: s.rulesetVersion, seed: `${s.seed}#${s.battles}`, units: [...s.party.map(m => heroUnit(data, m)), ...foes.map(foe => ({ ...foe, stats: enemyStatsForDifficulty(foe.stats, s.difficulty) }))],
-                inventory: s.inventory, tutorialRecruitDone: !(ev.kind === 'battle' && ev.tutorialRecruit === true) });
+            s.battle = createBattle({
+                rulesetVersion: s.rulesetVersion, seed: `${s.seed}#${s.battles}`,
+                units: [...s.party.map(m => heroUnit(data, m)), ...enemies], difficulty: s.difficulty,
+                inventory: s.inventory, ...(balance === undefined ? {} : { balance }), tutorialRecruitDone: !tutorial
+            });
             s.battleNode = node;
             break;
         }
@@ -183,16 +232,25 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
     if (b.outcome === 'escaped') { lines.push('Le groupe a fui.'); return; }
     for (const m of s.party) if (m.hp <= 0) m.hp = 1;
     for (const r of b.recruited) {
-        s.reserve.push({ id: r.id, definitionId: r.definitionId, name: data.names[r.definitionId] ?? r.definitionId, level: r.level, xp: xpForLevel(r.level), hp: r.stats.hp, mp: r.stats.mp,
-            creature: { ...traits(r), element: r.element, stats: { ...r.stats } } });
+        const id = ev?.kind === 'battle' ? ev.encounter : data.boss.unit.definitionId;
+        const targets = [...(data.encounters[id]?.foes ?? []), ...(data.mvpEncounters?.[id]?.reinforcements ?? [])];
+        const original = targets.find(foe => foe.definitionId === r.definitionId && foe.level === r.level);
+        const stats = original?.stats ?? r.stats;
+        s.reserve.push({ id: r.id, definitionId: r.definitionId, name: data.names[r.definitionId] ?? r.definitionId, level: r.level, xp: xpForLevel(r.level), hp: stats.hp, mp: stats.mp,
+            creature: { ...traits(r), element: r.element, stats: { ...stats } } });
         if (!s.bestiary.includes(r.definitionId)) s.bestiary.push(r.definitionId);
         lines.push(`${data.names[r.definitionId] ?? r.definitionId} rejoint la réserve !`);
     }
     lines.push('Victoire !');
     if (ev?.kind === 'boss') {
         s.cleared.push(node);
-        achieve(s, data, ev.step, lines);
-        achieve(s, data, ev.then, lines);
+        const quest = data.mvpQuest?.id === s.quest.questId ? data.mvpQuest : undefined;
+        if (quest) {
+            if (quest.boss.id === data.boss.unit.definitionId) achieve(s, data, quest.boss.step, lines);
+        } else {
+            achieve(s, data, ev.step, lines);
+            achieve(s, data, ev.then, lines);
+        }
         return;
     }
     const enc = ev?.kind === 'battle' ? data.encounters[ev.encounter] : undefined;
@@ -215,7 +273,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
             return;
         }
     }
-    const needsRecruit = ev?.kind === 'battle' && ev.tutorialRecruit === true;
+    const needsRecruit = data.mvpQuest?.id !== s.quest.questId && ev?.kind === 'battle' && ev.tutorialRecruit === true;
     if (needsRecruit && b.recruited.length === 0) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
     if (needsRecruit) achieve(s, data, 'recruit_mossling', lines);
     s.cleared.push(node);

@@ -1,12 +1,28 @@
 // Chargement Node du dossier content/ (tests et outillage seulement ; le jeu chargera le contenu par Vite).
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ContentBundle } from '@pestouille/content';
+import type { ContentBundle, SourceContent } from '@pestouille/content';
 
 const kinds = ['creatures', 'skills', 'items', 'jobs', 'encounters', 'quests', 'bosses'] as const;
 
+const MAX_CONTENT_FILE_BYTES = 256 * 1024;
+
+export function readContent(path: string): unknown {
+    if (statSync(path).size > MAX_CONTENT_FILE_BYTES) throw new Error(`${path} : fichier de contenu trop volumineux (limite 256 Kio)`);
+    return JSON.parse(readFileSync(path, 'utf8')) as unknown;
+}
+
+function loadCollections<const K extends readonly string[]>(root: string, collections: K): Record<K[number], unknown[]> {
+    return Object.fromEntries(collections.map(kind => [
+        kind, readdirSync(join(root, kind)).filter(file => file.endsWith('.json')).sort()
+            .map(file => readContent(join(root, kind, file)))
+    ])) as Record<K[number], unknown[]>;
+}
+
 export function loadContent(root: string): ContentBundle {
-    const read = (kind: string): unknown[] => readdirSync(join(root, kind)).filter(f => f.endsWith('.json')).sort()
-        .map((f): unknown => JSON.parse(readFileSync(join(root, kind, f), 'utf8')));
-    return Object.fromEntries(kinds.map(k => [k, read(k)])) as unknown as ContentBundle;
+    return loadCollections(root, kinds);
+}
+
+export function loadSourceContent(root: string): SourceContent {
+    return loadCollections(root, ['creatures', 'skills', 'items', 'jobs', 'encounters', 'quests']);
 }

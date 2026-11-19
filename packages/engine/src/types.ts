@@ -17,7 +17,7 @@ export interface Unit {
 }
 export interface SkillDef { id: string; mpCost: number; power: number; kind: 'damage' | 'heal' | 'summon'; element: Element; target: 'enemy' | 'ally' | 'all_enemies'; damageType?: 'physical' | 'magic'; status?: Status }
 export interface ItemDef { id: string; heal: number; recruitBonus?: number }
-export interface Rules { skills: Record<string, SkillDef>; items: Record<string, ItemDef>; tutorialRecruit?: boolean; summons?: Record<string, Unit>; reserveCapacity?: number; reserveIds?: readonly string[]; recruitment?: { allowed: boolean; minMastery: number } }
+export interface Rules { attackPower?: Partial<Record<RulesetVersion, number>>; skills: Record<string, SkillDef>; items: Record<string, ItemDef>; tutorialRecruit?: boolean; summons?: Record<string, Unit>; reserveCapacity?: number; reserveIds?: readonly string[]; recruitment?: { allowed: boolean; minMastery: number } }
 
 export interface Battle {
     rulesetVersion: RulesetVersion; seed: string;

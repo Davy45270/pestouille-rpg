@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["balance", "reinforcements"],
+  "properties": {
+    "balance": { "$ref": "encounter-balance.schema.json" },
+    "tacticalBalance": { "$ref": "encounter-balance.schema.json" },
+    "reinforcements": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["creatureId", "level"],
+        "properties": {
+          "creatureId": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 50 }
+        }
+      }
+    }
+  }
+}

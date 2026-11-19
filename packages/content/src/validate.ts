@@ -7,6 +7,10 @@ import item from './schemas/item.schema.json' with { type: 'json' };
 import job from './schemas/job.schema.json' with { type: 'json' };
 import encounter from './schemas/encounter.schema.json' with { type: 'json' };
 import quest from './schemas/quest.schema.json' with { type: 'json' };
+import dialogues from './schemas/dialogues.schema.json' with { type: 'json' };
+import balance from './schemas/encounter-balance.schema.json' with { type: 'json' };
+import mvpEncounter from './schemas/mvp-encounter.schema.json' with { type: 'json' };
+import sceneEvent from './schemas/scene-event.schema.json' with { type: 'json' };
 import boss from './schemas/boss.schema.json' with { type: 'json' };
 
 export interface ContentBundle {
@@ -77,4 +81,60 @@ export function validateContent(bundle: ContentBundle): Result<ContentBundle> | 
     return errors.length === 0
         ? { ok: true, value: structuredClone(bundle), events: [] }
         : { ok: false, error: { code: 'invalid_content', message: errors.join('\n') } };
+}
+
+const checkDialogues = ajv.compile(dialogues);
+ajv.addSchema(balance, 'encounter-balance.schema.json');
+const checkBalance = ajv.compile({ $ref: 'encounter-balance.schema.json' });
+const checkMvp = ajv.compile(mvpEncounter);
+const checkEvent = ajv.compile(sceneEvent);
+
+export function sceneContentErrors(scene: unknown, script: unknown, bundle?: ContentBundle): string[] {
+    const errors: string[] = [];
+    const knownEncounters = bundle && new Set([...bundle.encounters, ...bundle.bosses].map(idOf));
+    const knownCreatures = bundle && new Set(bundle.creatures.map(idOf));
+    if (!checkDialogues(script)) for (const error of checkDialogues.errors ?? []) {
+        errors.push(`dialogues${error.instancePath}: ${error.message ?? ''}`);
+    }
+    for (const [node, definition] of Object.entries((field(scene, 'nodes') ?? {}) as Rec)) {
+        const dialogueId = field(definition, 'dialogueId');
+        if (dialogueId !== undefined && (typeof dialogueId !== 'string' || field(script, dialogueId) === undefined || field(definition, 'event') === undefined)) {
+            errors.push(`scène/${node}: dialogue inconnu`);
+        }
+        const event = field(definition, 'event');
+        if (event !== undefined && !checkEvent(event)) errors.push(`scène/${node}: événement déclaratif invalide`);
+        const encounter = field(event, 'encounter');
+        if (typeof encounter === 'string' && knownEncounters && !knownEncounters.has(encounter)) {
+            errors.push(`scène/${node}: rencontre inconnue ${encounter}`);
+        }
+    }
+    const bounds = (id: string, profile: { offense: [number, number] }): void => {
+        const [min, max] = profile.offense;
+        if (min > max) errors.push(`équilibrage/${id}: bornes inversées`);
+    };
+    for (const [id, profile] of Object.entries((field(scene, 'balance') ?? {}) as Rec)) {
+        if (knownEncounters && !knownEncounters.has(id)) errors.push(`équilibrage/${id}: rencontre inconnue`);
+        if (!checkBalance(profile)) {
+            for (const error of checkBalance.errors ?? []) errors.push(`équilibrage/${id}${error.instancePath}: ${error.message ?? ''}`);
+            continue;
+        }
+        bounds(id, profile as { offense: [number, number] });
+    }
+    type Profile = { offense: [number, number] };
+    for (const [id, entry] of Object.entries((field(scene, 'mvpEncounters') ?? {}) as Rec)) {
+        if (knownEncounters && !knownEncounters.has(id)) errors.push(`MVP/${id}: rencontre inconnue`);
+        if (!checkMvp(entry)) {
+            for (const error of checkMvp.errors ?? []) errors.push(`MVP/${id}${error.instancePath}: ${error.message ?? ''}`);
+            continue;
+        }
+        const { balance, tacticalBalance, reinforcements } = entry as {
+            balance: Profile; tacticalBalance?: Profile; reinforcements: { creatureId: string }[]
+        };
+        bounds(id, balance);
+        if (tacticalBalance) bounds(`${id}/tactique`, tacticalBalance);
+        for (const { creatureId } of reinforcements) if (knownCreatures && !knownCreatures.has(creatureId)) {
+            errors.push(`MVP/${id}: renfort inconnu ${creatureId}`);
+        }
+    }
+    return errors;
 }

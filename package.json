@@ -14,13 +14,14 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && npm run validate:content && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --max-warnings=0 && eslint --max-warnings=0 .",
     "test": "vitest run --pool=threads --maxWorkers=2",
     "test:e2e": "playwright test",
-    "sbom": "npm sbom --sbom-format cyclonedx --omit dev"
+    "sbom": "npm sbom --sbom-format cyclonedx --omit dev",
+    "validate:content": "node scripts/validate-content.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

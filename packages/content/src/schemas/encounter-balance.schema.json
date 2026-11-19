@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["offense", "health"],
+  "properties": {
+    "offense": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": -9999, "maximum": 9999 }
+    },
+    "health": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "integer", "minimum": 0, "maximum": 9998 }
+    }
+  }
+}
