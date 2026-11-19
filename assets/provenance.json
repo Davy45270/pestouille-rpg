@@ -2,7 +2,13 @@
  "schemaVersion": 1,
  "outils": {
   "magick": "7.1.2-35",
-  "aseprite": "Aseprite 1.3.18.6-dev"
+  "aseprite": "Aseprite 1.3.18.6-dev",
+  "cwebp": "1.6.0"
+ },
+ "livraison": {
+  "atlas": "public/assets/<table>.webp, encodé depuis assets/export/<table>.png (référence oxipng, hors build)",
+  "encodage": "cwebp -lossless -near_lossless 40 -m 6 -q 100 (VP8L quasi sans perte, docs/adr/0009-budgets-des-planches.md)",
+  "controle": "verifier-decoupe.py sur le WebP décodé, contre la planche : RMSE max 0,0159 sur 206 cadres, seuil 0,02"
  },
  "assets": [
   {
@@ -2950,7 +2956,7 @@
   },
   {
    "id": "sprite-fond-village",
-   "origine": "planche",
+   "origine": "dérivé",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
@@ -2962,6 +2968,12 @@
    "marge": 0,
    "ancre": "centre",
    "transformations": [
+    "effacement clonage : zone 26x40+224+331 <- source +224+373, plume 3 px (villageoise en violet, en haut du chemin (pavés au-dessous))",
+    "effacement clonage : zone 30x46+163+385 <- source +163+339, plume 3 px (villageois en vert près de la maison (buisson au-dessus))",
+    "effacement clonage : zone 26x40+197+427 <- source +197+385, plume 3 px (villageois en violet devant la fontaine (pavés au-dessus))",
+    "effacement clonage : zone 26x42+429+469 <- source +455+469, plume 3 px (villageois en vert sur la place (pavés à droite))",
+    "effacement clonage : zone 26x36+294+518 <- source +321+518, plume 3 px (villageois en bas à gauche (pavés à droite))",
+    "effacement clonage : zone 16x26+512+430 <- source +530+430, plume 3 px (petite silhouette rose devant la maison (massif à droite))",
     "crop",
     "alpha<4%=0",
     "trim",
@@ -2970,11 +2982,105 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "CC-BY-4.0"
+   "licence": "CC-BY-4.0",
+   "derive": "les villageois peints sont effacés (le jeu dessine ses PNJ par-dessus) ; aucune autre planche ne montre ce village sans personnage",
+   "effacements": [
+    {
+     "zone": [
+      26,
+      40,
+      224,
+      331
+     ],
+     "source": [
+      224,
+      373
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageoise en violet, en haut du chemin (pavés au-dessous)"
+    },
+    {
+     "zone": [
+      30,
+      46,
+      163,
+      385
+     ],
+     "source": [
+      163,
+      339
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en vert près de la maison (buisson au-dessus)"
+    },
+    {
+     "zone": [
+      26,
+      40,
+      197,
+      427
+     ],
+     "source": [
+      197,
+      385
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en violet devant la fontaine (pavés au-dessus)"
+    },
+    {
+     "zone": [
+      26,
+      42,
+      429,
+      469
+     ],
+     "source": [
+      455,
+      469
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en vert sur la place (pavés à droite)"
+    },
+    {
+     "zone": [
+      26,
+      36,
+      294,
+      518
+     ],
+     "source": [
+      321,
+      518
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "villageois en bas à gauche (pavés à droite)"
+    },
+    {
+     "zone": [
+      16,
+      26,
+      512,
+      430
+     ],
+     "source": [
+      530,
+      430
+     ],
+     "methode": "clonage",
+     "plume": 3,
+     "motif": "petite silhouette rose devant la maison (massif à droite)"
+    }
+   ],
+   "controle": "verifier-decoupe.py : RMSE hors zones effacées (masquées), seuil 0,02"
   },
   {
    "id": "sprite-fond-foret",
-   "origine": "planche",
+   "origine": "dérivé",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
@@ -2986,6 +3092,9 @@
    "marge": 0,
    "ancre": "centre",
    "transformations": [
+    "effacement clonage : zone 44x34+793+452 <- source +793+418, plume 4 px (tête du petit dragon (herbe au-dessus))",
+    "effacement clonage : zone 52x34+778+478 <- source +778+512, plume 4 px (corps du petit dragon (chemin de pierres au-dessous))",
+    "effacement clonage : zone 14x36+826+476 <- source +852+476, plume 4 px (ombre du petit dragon (chemin à droite))",
     "crop",
     "alpha<4%=0",
     "trim",
@@ -2994,7 +3103,56 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "CC-BY-4.0"
+   "licence": "CC-BY-4.0",
+   "derive": "même zone que fond-combat-foret : le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
+   "effacements": [
+    {
+     "zone": [
+      44,
+      34,
+      793,
+      452
+     ],
+     "source": [
+      793,
+      418
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "tête du petit dragon (herbe au-dessus)"
+    },
+    {
+     "zone": [
+      52,
+      34,
+      778,
+      478
+     ],
+     "source": [
+      778,
+      512
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "corps du petit dragon (chemin de pierres au-dessous)"
+    },
+    {
+     "zone": [
+      14,
+      36,
+      826,
+      476
+     ],
+     "source": [
+      852,
+      476
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "ombre du petit dragon (chemin à droite)"
+    }
+   ],
+   "controle": "verifier-decoupe.py : RMSE hors zones effacées (masquées), seuil 0,02"
   },
   {
    "id": "sprite-fond-temple",
@@ -3022,18 +3180,21 @@
   },
   {
    "id": "sprite-fond-combat-foret",
-   "origine": "planche",
+   "origine": "dérivé",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    424,
-    222,
-    16,
-    586
+    530,
+    234,
+    588,
+    320
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
+    "effacement clonage : zone 44x34+793+452 <- source +793+418, plume 4 px (tête du petit dragon (herbe au-dessus))",
+    "effacement clonage : zone 52x34+778+478 <- source +778+512, plume 4 px (corps du petit dragon (chemin de pierres au-dessous))",
+    "effacement clonage : zone 14x36+826+476 <- source +852+476, plume 4 px (ombre du petit dragon (chemin à droite))",
     "crop",
     "alpha<4%=0",
     "trim",
@@ -3042,6 +3203,55 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
+   "derive": "zone « Forêt » de la maquette (seule forêt de combat sans les combattants) ; la maquette de combat 424x222+16+586 montrait la plante carnivore, deux souches et trois héros",
+   "effacements": [
+    {
+     "zone": [
+      44,
+      34,
+      793,
+      452
+     ],
+     "source": [
+      793,
+      418
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "tête du petit dragon (herbe au-dessus)"
+    },
+    {
+     "zone": [
+      52,
+      34,
+      778,
+      478
+     ],
+     "source": [
+      778,
+      512
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "corps du petit dragon (chemin de pierres au-dessous)"
+    },
+    {
+     "zone": [
+      14,
+      36,
+      826,
+      476
+     ],
+     "source": [
+      852,
+      476
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "motif": "ombre du petit dragon (chemin à droite)"
+    }
+   ],
+   "controle": "verifier-decoupe.py : RMSE hors zones effacées (masquées), seuil 0,02",
    "licence": "CC-BY-4.0"
   },
   {
@@ -4215,10 +4425,10 @@
    "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
    "planche_sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477",
    "boite": [
-    532,
-    168,
-    148,
-    680
+    290,
+    134,
+    1043,
+    660
    ],
    "marge": 0,
    "ancre": "centre",
@@ -5064,6 +5274,54 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-menu-objets",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    26,
+    24,
+    1524,
+    796
+   ],
+   "marge": 1,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-menu.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-commande-competence",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    31,
+    20,
+    343,
+    496
+   ],
+   "marge": 2,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-icones.png",
    "licence": "CC-BY-4.0"
   }
  ]

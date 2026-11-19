@@ -6,7 +6,7 @@
 
 Pour chaque table `assets/source/<table>.decoupe.json` (format de verifier-decoupe.py) :
   crop (boîte + marge) -> alpha<4 % = 0 -> -trim -> -resize -> -extent (ancre) -> rembg si "detoure"
-  -> atlas Aseprite JSON hash ('{title}') -> oxipng (+ WebP sans perte s'il est plus léger) ; puis le manifeste `assets/manifests/<table>.json`.
+  -> atlas Aseprite JSON hash ('{title}') -> oxipng (PNG de référence) -> WebP quasi sans perte (ADR 0009) ; puis le manifeste `assets/manifests/<table>.json`.
 Les planches n'entrent pas dans le dépôt : leur chemin est un argument (vérifié par SHA-256 si
 `empreintes.sha256` est présent à côté d'elles).
 
@@ -15,10 +15,17 @@ Options de table (en plus de celles du vérificateur) :
            "fond[:seuil][:plein]"       repli sans rembg (objet sur fond uni de panneau que rembg vide) :
                                         retire depuis le bord ce qui est à moins de <seuil> du fond médian
                                         (et les trous ≥ 1 %, sauf « plein » : bouton dont l'intérieur a la couleur du fond).
+           "lueur:t0:t1"                objet LUMINEUX sur fond sombre uni (étincelle, rayons) : alpha progressif selon la
+                                        distance RGB au fond médian du bord (0 sous t0, 1 au-delà de t1), couleur « dé-mélangée »
+                                        du fond ; seules les taches d'au moins 15 % de la plus grande sont gardées (léger halo).
   (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
   "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
   "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
+  "effacements": [{"zone": [w,h,x,y], "source": [x,y], "methode": "clonage", "plume": n}, ...]
+                                        DÉRIVÉ DÉCLARÉ (par élément) : personnage peint effacé d'un fond par clonage
+                                        d'une zone voisine de la même planche ; verifier-decoupe.py masque ces zones.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
+  python3 tools/assets/decouper.py --webp [table ...]   ré-encode seulement les WebP (NEAR_LOSSLESS, défaut 40)
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
 """
 import glob, hashlib, json, os, shutil, subprocess, sys, tempfile
@@ -54,7 +61,10 @@ def detourer(travaux):
     sessions = {}
     for src, dst, modele, ero, unique in travaux:
         im = Image.open(src).convert("RGBA")
-        if modele.startswith("fond"):
+        if modele.startswith("lueur"):
+            p = modele.split(":"); im, masque = lueur(im, float(p[1]), float(p[2]))
+            unique = False   # la sélection des taches est faite par lueur()
+        elif modele.startswith("fond"):
             p = modele.split(":"); masque = masque_fond(im, float(p[1]) if len(p) > 1 else 40, trous="plein" not in p)
         else:
             s = sessions.setdefault(modele, new_session(modele))
@@ -83,6 +93,30 @@ def garder_principal(masque):
         return masque
     aires = ndimage.sum(m, lab, range(1, n + 1)); garde = [i + 1 for i, a in enumerate(aires) if a >= 0.15 * aires.max()]
     return Image.fromarray(np.where(np.isin(lab, garde), np.asarray(masque), 0).astype("uint8"), "L")
+
+
+def lueur(im, t0, t1):
+    """Option "lueur:t0:t1" : objet lumineux (rayons, halo) sur fond sombre uni, que le seuil binaire de masque_fond coupe.
+    alpha = (distance RGB au fond médian du bord - t0) / (t1 - t0), borné à [0, 1] ; les couleurs restent celles de la planche
+    (un dé-mélange du fond s'écarte de la planche : RMSE 0,0278 mesuré, refusé) : léger halo. On ne garde que les taches
+    (alpha > 0) d'au moins 15 % de la plus grande, après avoir éteint, dans les trois rangées du haut et du bas allumées à
+    60 % ou plus, les pixels qui ne sont pas à pleine intensité (trait de cadre ou barre voisine entrés par la marge)."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    a = np.asarray(im).astype(float); rgb, al = a[..., :3], a[..., 3]
+    bord = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]); ab = np.concatenate([al[0], al[-1], al[:, 0], al[:, -1]])
+    fond = np.median(bord[ab >= 128], axis=0)
+    alpha = np.clip((np.sqrt(((rgb - fond) ** 2).sum(-1)) - t0) / (t1 - t0), 0, 1)
+    lignes = np.where((al >= 128).any(1))[0]   # trait de cadre voisin entré par la marge : rangée du bord allumée à ≥ 60 %
+    for y in [*lignes[:3], *lignes[-3:]]:
+        if (alpha[y][al[y] >= 128] > 0).mean() >= 0.6:
+            alpha[y][alpha[y] < 1] = 0   # le trait s'éteint ; la pointe d'un rayon (pleine intensité) reste
+    lab, n = ndimage.label(alpha > 0, structure=np.ones((3, 3)))
+    if n > 1:
+        aires = ndimage.sum(alpha > 0, lab, range(1, n + 1)); garde = [i + 1 for i, s in enumerate(aires) if s >= 0.15 * aires.max()]
+        alpha = np.where(np.isin(lab, garde), alpha, 0)
+    return im, Image.fromarray((alpha * 255).round().astype("uint8"), "L")
 
 
 def masque_fond(im, seuil, trous=True):
@@ -115,6 +149,25 @@ def masque_fond(im, seuil, trous=True):
             atteint |= z
         reste &= ~z
     return Image.fromarray(np.where(atteint, 0, 255).astype("uint8"), "L")
+
+
+def effacer(planche, effacements, dst):
+    """Dérivé déclaré : efface un personnage peint dans un fond en clonant une zone voisine de la MÊME planche.
+    Chaque effacement : {"zone": [w, h, x, y], "source": [x, y], "methode": "clonage", "plume": n} (coordonnées de
+    planche). Le rectangle source (même taille) est collé sur la zone, fondu sur <plume> px (flou gaussien du masque).
+    verifier-decoupe.py masque ces zones et prouve que tout le reste du cadre vient de la planche."""
+    cmd = ["magick", planche]
+    for z in effacements:
+        if z.get("methode", "clonage") != "clonage":
+            sys.exit(f"méthode d'effacement inconnue : {z.get('methode')}")
+        (w, h, x, y), (sx, sy), p = z["zone"], z["source"], int(z.get("plume", 4))
+        W, H = w + 2 * p, h + 2 * p
+        cmd += ["(", planche, "-crop", f"{W}x{H}+{sx - p}+{sy - p}", "+repage",
+                "(", "-size", f"{W}x{H}", "xc:black", "-fill", "white", "-draw", f"rectangle {p},{p} {p + w - 1},{p + h - 1}",
+                *(["-blur", f"0x{p / 2:g}"] if p else []), ")",
+                "-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
+                "-geometry", f"+{x - p}+{y - p}", "-compose", "Over", "-composite"]
+    subprocess.run([*cmd, dst], check=True)
 
 
 def normaliser(planche, e, d, dst):
@@ -154,9 +207,27 @@ def verifier_planches(dossier):
             sys.exit(f"empreinte fausse : {f}")
 
 
+# WebP livré (ADR 0009) : VP8L quasi sans perte, mesuré contre la planche par verifier-decoupe.py (seuil 0,02).
+# Le PNG oxipng (assets/export/) reste la référence exacte, hors build.
+WEBP = ["-lossless", "-near_lossless", os.environ.get("NEAR_LOSSLESS", "40"), "-m", "6", "-q", "100"]
+
+
+def encoder_webp(png, webp):
+    if not shutil.which("cwebp"):
+        sys.exit("cwebp introuvable")
+    subprocess.run(["cwebp", "-quiet", *WEBP, png, "-o", webp], check=True)
+    if os.path.getsize(webp) >= os.path.getsize(png):
+        sys.exit(f"{webp} : WebP plus lourd que le PNG")
+
+
 def main(args):
     if args[:1] == ["--rembg"]:
         return detourer(json.load(open(args[1])))
+    if args[:1] == ["--webp"]:   # ré-encode seulement les WebP depuis les PNG d'atlas existants
+        for png in sorted(glob.glob(os.path.join(SORTIE, "*.png"))):
+            if len(args) == 1 or os.path.basename(png)[:-4] in args[1:]:
+                encoder_webp(png, png[:-4] + ".webp"); print(f"{os.path.basename(png)[:-4]}.webp : {os.path.getsize(png[:-4] + '.webp')} o")
+        return
     planches = os.environ.get("PLANCHES")
     if args[:1] == ["--planches"]:
         planches, args = args[1], args[2:]
@@ -175,7 +246,10 @@ def main(args):
         os.makedirs(norm); os.makedirs(spr); travaux = []
         for e in d["elements"]:
             n, s = os.path.join(norm, f"sprite-{e['id']}.png"), os.path.join(spr, f"sprite-{e['id']}.png")
-            normaliser(P, e, d, n)
+            if e.get("effacements"):   # dérivé déclaré : planche retouchée dans le dossier temporaire, jamais en place
+                pe = os.path.join(tmp, f"planche-{e['id']}.png"); effacer(P, e["effacements"], pe); normaliser(pe, e, d, n)
+            else:
+                normaliser(P, e, d, n)
             if e.get("detoure", d.get("detoure", False)):
                 travaux.append([n, s, e.get("modele", d.get("modele", "u2netp")), int(e.get("erosion", d.get("erosion", 0))),
                                 bool(e.get("unique", d.get("unique", False)))])
@@ -190,10 +264,7 @@ def main(args):
         if os.environ.get("OXIPNG", "1") != "0":
             subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(SORTIE, f"{nom}.png")], check=True)
         png, webp = os.path.join(SORTIE, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
-        if shutil.which("cwebp"):   # WebP sans perte livré seulement s'il est plus léger que le PNG oxipng
-            subprocess.run(["cwebp", "-quiet", "-lossless", "-exact", png, "-o", webp], check=True)
-            if os.path.getsize(webp) >= os.path.getsize(png):
-                os.remove(webp)
+        encoder_webp(png, webp)
         frames = json.load(open(os.path.join(SORTIE, f"{nom}.json")))["frames"]
         manifeste(nom, d, frames)
         if os.environ.get("GARDER"):

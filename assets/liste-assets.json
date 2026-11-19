@@ -39,8 +39,8 @@
   },
   {
    "fichier": "public/assets/e03-interface.webp",
-   "sha256": "68d3bfd7159be5275053a63b22fbf10a45524ea567d3712e32aab1352817b7d6",
-   "octets": 42054,
+   "sha256": "a777717a7af13284d7d9dc40f22763f1e7f6e67814006bf7b99ab447b54362c8",
+   "octets": 22136,
    "origine": [
     "planche"
    ],
@@ -57,8 +57,8 @@
   },
   {
    "fichier": "public/assets/e03-menu.json",
-   "sha256": "baf2388de0f74b1fef3cb4a520bc7e35d0f15f0d2ad79886aeaf43c8d7ddcb89",
-   "octets": 1458,
+   "sha256": "2e9a8736af149e83420f87bba85a8cf079141fc3a4884e22478a830d5add71e8",
+   "octets": 1710,
    "origine": [
     "planche"
    ],
@@ -71,12 +71,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 5
+   "cadres": 6
   },
   {
    "fichier": "public/assets/e03-menu.png",
-   "sha256": "ea2b2c9232e2e12534a99f186fc179904a2991e2bd5f014ec6263eb6df49381b",
-   "octets": 11025,
+   "sha256": "1db6581d25ff2a4b4cbf69cf1d86a1d4ede80b9cfc5dbad4c25b429cc02414ad",
+   "octets": 13642,
    "origine": [
     "planche"
    ],
@@ -89,12 +89,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 5
+   "cadres": 6
   },
   {
    "fichier": "public/assets/e03-menu.webp",
-   "sha256": "c8cae169a331ba58b27f7f1a705cf30e9e4c8bf85a94f6f634d3f8c03f6f5401",
-   "octets": 8498,
+   "sha256": "6258ef643b8e95bbd97399c50ec115357bf941ca10ef5022278b4b6958c6fcba",
+   "octets": 4656,
    "origine": [
     "planche"
    ],
@@ -107,7 +107,7 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 5
+   "cadres": 6
   },
   {
    "fichier": "public/assets/e03-objets.json",
@@ -147,8 +147,8 @@
   },
   {
    "fichier": "public/assets/e03-objets.webp",
-   "sha256": "4dd331fc5def00d1653024fb31e3aae684876900cf89e4d82c6566907d161119",
-   "octets": 150428,
+   "sha256": "ee125257bfcd022e5d820b7e366b730d8d1e47d788bf58f507cbb0aa939f24fd",
+   "octets": 57340,
    "origine": [
     "planche"
    ],
@@ -201,8 +201,8 @@
   },
   {
    "fichier": "public/assets/e03-personnages.webp",
-   "sha256": "604bff86b0e8731c72fac7b6f2cd43b94f632de8cdf3f11da4bf2c6fcaa4c3b3",
-   "octets": 143970,
+   "sha256": "87c34769138b60bee87c0f882afc26ef3b5cd7ebc985b80ca9408bb0e6cc747c",
+   "octets": 60558,
    "origine": [
     "planche"
    ],
@@ -259,8 +259,8 @@
   },
   {
    "fichier": "public/assets/e03-portraits.webp",
-   "sha256": "f318922c889d518296a27656e1d50d34ad1d2658fb0cc44c4983e34557d99576",
-   "octets": 503576,
+   "sha256": "cbf7e99bc6c8a5e3157c84742948b7ec5aafe94986adede65db140e3b9db5d7c",
+   "octets": 223902,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -319,8 +319,8 @@
   },
   {
    "fichier": "public/assets/e04-boss.webp",
-   "sha256": "f49dc398dff8d78cedb802bea79b635627353fce15abe9c17f83b87182d6e93d",
-   "octets": 143302,
+   "sha256": "4c5d4f01b13ee59b4eba61a12ee8dbdab63785c5028ea6446d452c4692ed5391",
+   "octets": 60758,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -375,8 +375,8 @@
   },
   {
    "fichier": "public/assets/e04-heros.webp",
-   "sha256": "31720ba3b0afd8d0e35e6fe90d5cd5dfcf3b0ab896c548ba0d17be05a873b3b8",
-   "octets": 160136,
+   "sha256": "75d853d824bfe085aa819e2926fa6be11b5f847b23f03901a8dadb29868babf0",
+   "octets": 64992,
    "origine": [
     "planche"
    ],
@@ -393,8 +393,8 @@
   },
   {
    "fichier": "public/assets/e04-icones.json",
-   "sha256": "52701e0df8bca690a044f6713930619501a955a6dee2dc4101196ab96a6d4db5",
-   "octets": 4036,
+   "sha256": "80f6102a9362edbc1a224bb055d8d2074f629bd6335c756740f2cdc3b1c0897b",
+   "octets": 4298,
    "origine": [
     "planche"
    ],
@@ -407,12 +407,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 15
+   "cadres": 16
   },
   {
    "fichier": "public/assets/e04-icones.png",
-   "sha256": "d5467b3eed8485c49d792b39106031fced3f3f32be1299cb9bea5110c4894105",
-   "octets": 59726,
+   "sha256": "dedc1417633c9b11d795ee28fa606ce0a3c15371a50675e7197f8edb16278998",
+   "octets": 63267,
    "origine": [
     "planche"
    ],
@@ -425,12 +425,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 15
+   "cadres": 16
   },
   {
    "fichier": "public/assets/e04-icones.webp",
-   "sha256": "a5059b58a4992222c063ec7c34977c77905b85ab9d7b2cf2b2456b04734a93c9",
-   "octets": 47486,
+   "sha256": "16c2c4d32a12e586dfa7f085d7c56e45d92e75ccecda3f99137e98e2f97cca24",
+   "octets": 17656,
    "origine": [
     "planche"
    ],
@@ -443,7 +443,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 15
+   "cadres": 16
   },
   {
    "fichier": "public/assets/e04-monstres.json",
@@ -483,8 +483,8 @@
   },
   {
    "fichier": "public/assets/e04-monstres.webp",
-   "sha256": "ca3ceb7b115bc9b8e95170c523d535b2a2f973346f6dc4e024d5c85a97fc3b0d",
-   "octets": 126938,
+   "sha256": "8a4218e180a5bbfc0a51a80173596eb83d54cbd10e4a53342732b9acec898e25",
+   "octets": 50092,
    "origine": [
     "planche"
    ],
@@ -537,8 +537,8 @@
   },
   {
    "fichier": "public/assets/e04-portraits.webp",
-   "sha256": "0668ffb6eee047d49e7932a0b3776d4dd70f0b9f6ea7c9cbb4834018ccc4e705",
-   "octets": 22778,
+   "sha256": "baea038abc7afc1a1ba1b6728d9cd444804d9bf1b3c7d3b921c68ed155096329",
+   "octets": 12562,
    "origine": [
     "planche"
    ],
@@ -591,8 +591,8 @@
   },
   {
    "fichier": "public/assets/m01-boutons.webp",
-   "sha256": "02c4df2e440c3e51e3c55475a96b7e93136d4c265231c192ac35a830c3253d69",
-   "octets": 49900,
+   "sha256": "14e139334b7601fbd2c3be85e4a1353b2d835cbcaf265bf5c5a78cf1a2885683",
+   "octets": 25118,
    "origine": [
     "planche"
    ],
@@ -645,8 +645,8 @@
   },
   {
    "fichier": "public/assets/m01-ennemis.webp",
-   "sha256": "d1078d06ec25208d3c33acc373e4137e4645a9f6765f39c565c337274eaf3b16",
-   "octets": 14096,
+   "sha256": "18b6ec975da1c8d63b41a4f44a952ee4190de57c114f9c7d7f845bea1ca58b1f",
+   "octets": 4760,
    "origine": [
     "planche"
    ],
@@ -663,9 +663,10 @@
   },
   {
    "fichier": "public/assets/m01-fonds.json",
-   "sha256": "b273b9455ce4e8081a15fe6a0ca42e9579a5ca4cbd5ebb9660fe198be74219dd",
-   "octets": 1760,
+   "sha256": "2823ebcbd5628947eb14ff5763dfeb60854f69d2a7a1ef72f5ebdfbaa1cb7fe6",
+   "octets": 1757,
    "origine": [
+    "dérivé",
     "planche"
    ],
    "licence": [
@@ -681,9 +682,10 @@
   },
   {
    "fichier": "public/assets/m01-fonds.png",
-   "sha256": "b1e25f2c2fdee98a1831a322bf3670bb78eb1149cdf442cef9e8e82010fec973",
-   "octets": 1532444,
+   "sha256": "35a9e5c6bfea90417cef0f5e5e2c050ffc75496b7983bb24c8d7ef2849d05438",
+   "octets": 1291100,
    "origine": [
+    "dérivé",
     "planche"
    ],
    "licence": [
@@ -699,9 +701,10 @@
   },
   {
    "fichier": "public/assets/m01-fonds.webp",
-   "sha256": "b1518cff6239abccd41eea04b4709ed0a036344e2ad6917b654c15e1d3f7e883",
-   "octets": 1265290,
+   "sha256": "135c0a93010590cf1712a163318481569b4db9453d4652b2ecd1c22dd907f8c2",
+   "octets": 554900,
    "origine": [
+    "dérivé",
     "planche"
    ],
    "licence": [
@@ -753,8 +756,8 @@
   },
   {
    "fichier": "public/assets/m01-heros.webp",
-   "sha256": "2949794a5648224f3fd7c132366cca29e37d07849d4368e24ed587d528dd7709",
-   "octets": 160174,
+   "sha256": "f22853a130c1f80e961e68b2bb28fd7025e0354cfb622e386f432411c6c75ee7",
+   "octets": 68574,
    "origine": [
     "planche"
    ],
@@ -807,8 +810,8 @@
   },
   {
    "fichier": "public/assets/m01-icones.webp",
-   "sha256": "5c4f7b273dc2a8e2407fa6084319e7bbc82f917b6d04c727cc2bcf027ab023b1",
-   "octets": 85442,
+   "sha256": "ff7e4d481b9314f554d19192fc07e241d6b4082cc76a6c679f8c36a5496d4efb",
+   "octets": 31904,
    "origine": [
     "planche"
    ],
@@ -865,8 +868,8 @@
   },
   {
    "fichier": "public/assets/m02-creatures.webp",
-   "sha256": "41f5124c1160a44896c2fb8c609b52f118693462b23293c39642ee324041b757",
-   "octets": 104914,
+   "sha256": "ff6056bf4d44b4139e18bb80db6cffa6de7e64588af754b386d22896c36d8937",
+   "octets": 45348,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -885,7 +888,7 @@
   },
   {
    "fichier": "public/assets/m02-fonds.json",
-   "sha256": "fdc2c69d1c480d09b6865547069f902b0307ef0dc44dca0d2fe6f72a46fddbc3",
+   "sha256": "2c8507d98f67a4d83dfa4c3f1e3b61462817d4376139a3849ef51104bb1509de",
    "octets": 725,
    "origine": [
     "planche"
@@ -903,8 +906,8 @@
   },
   {
    "fichier": "public/assets/m02-fonds.png",
-   "sha256": "8f06aa34df337867e4528d5097d1bb9c215ea4df916ac2aedcd18637e009472d",
-   "octets": 335817,
+   "sha256": "5fdf6b89ea81d8b10842341b23d42a89bc2981f8dc8d217f9b4659178ff0db97",
+   "octets": 202128,
    "origine": [
     "planche"
    ],
@@ -921,8 +924,8 @@
   },
   {
    "fichier": "public/assets/m02-fonds.webp",
-   "sha256": "a12e917ad447ac8eba7f211e1b36c85c8a2f41e71119df6c38e1326f8f046c3f",
-   "octets": 262750,
+   "sha256": "c57edc028475941df1145fdeb635e0b32af455caf54b092f82b2211cb33fe453",
+   "octets": 85898,
    "origine": [
     "planche"
    ],
@@ -979,8 +982,8 @@
   },
   {
    "fichier": "public/assets/p02-objets.webp",
-   "sha256": "83a6c316234e4f183ddf4a0695e023be88e038e0c0a001f5e02a4d118d7adf5e",
-   "octets": 15682,
+   "sha256": "6301041e7e60975654dd220fc52f74faf103223e30a62fd84e36895335a60952",
+   "octets": 6434,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1035,8 +1038,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.webp",
-   "sha256": "1a023e22f8624aa4de995d4ada1b5fb20006dee2df86b4a6e2866c60ecec7417",
-   "octets": 207188,
+   "sha256": "53c8fac46ecbc377207c33b7a0277ce7f00952bdafc7522daf5d3b0f314f6001",
+   "octets": 98362,
    "origine": [
     "planche"
    ],

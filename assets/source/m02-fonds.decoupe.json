@@ -17,13 +17,14 @@
   {
    "id": "fond-combat-roncier",
    "boite": [
-    532,
-    168,
-    148,
-    680
+    290,
+    134,
+    1043,
+    660
    ],
    "ancre": "centre",
-   "taille": "532x168"
+   "taille": "290x134",
+   "note": "ruines du temple envahies par la forêt, sans personnage (intérieur de la vignette, cadre doré exclu) ; la scène de combat 532x168+148+680 montrait les quatre héros et le Roncier"
   }
  ],
  "licence": "CC-BY-4.0"

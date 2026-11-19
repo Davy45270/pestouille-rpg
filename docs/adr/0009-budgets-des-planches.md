@@ -1,14 +1,101 @@
 # 0009 — Budgets du build avec les atlas des planches
 
 - Date : 2026-11-19
+- Statut : acceptée (remplace la version du même jour qui relevait les plafonds sans mesure)
 
-Les dix-neuf atlas WebP sans perte livrés totalisent 3 514 602 octets, dont 1 265 290 pour
-les fonds de la première maquette. Le brief demande de distribuer tous ces fichiers en
-conservant leur empreinte. Le premier build intégré atteint 5,32 Mo, dont 3,57 Mo d’images
-et 1,68 Mo de JavaScript. Les PNG de référence restent hors distribution.
+## Contexte
 
-La porte de taille vérifie un plafond de 5 500 000 octets pour la distribution et de
-3 700 000 octets pour les images. Le plafond JavaScript reste à 2 Mio. En plus de ces
-plafonds, le validateur vérifie l’empreinte de chaque fichier livré et applique le budget
-spécifique des WebP dans `assets-budget.json`. Les atlas sont inclus dans le précache
-pour que le jeu reste jouable hors ligne après son premier chargement.
+Les dix-neuf atlas découpés dans les planches de David étaient livrés en WebP sans perte
+(`cwebp -lossless -exact`) : 3 474 314 octets, dont 1 322 908 pour les fonds de la première maquette.
+Le premier build intégré pesait 5 287 350 octets, dont 3 533 935 d’images et 1 688 421 de JavaScript.
+La première version de cette décision relevait les plafonds (5 500 000 octets pour `dist/`, 3 700 000
+pour les images) sans aucune mesure d’optimisation. La spécification ne fixe pas de limite de poids.
+Un plafond ne se relève pas sans mesure.
+
+Le critère de qualité est celui de la chaîne graphique : `verifier-decoupe.py` compare chaque cadre
+de l’atlas, une fois le WebP décodé, à la planche recadrée. Le RMSE, aplati sur gris, doit rester
+inférieur ou égal à 0,02. La normalisation (redimensionnement, détourage) en consomme déjà une part :
+le RMSE maximal est de 0,0132 en sans perte. Une option qui dépasse le seuil sur un seul cadre est refusée.
+
+Mesures du 2026-11-19 sur les 206 cadres (cwebp 1.6.0, oxipng 10.2.1). Le PNG de référence est le
+PNG `oxipng -o 4` de `assets/export/`.
+
+| Option | Total des 19 atlas (octets) | Écart au WebP actuel | RMSE max | Cadres conformes |
+|---|---:|---:|---:|---:|
+| PNG `oxipng -o 4` (référence, hors build) | 4 358 027 | +25 % | 0,0132 | 206/206 |
+| PNG `oxipng -o max` | 4 357 453 | +25 % | 0,0132 | 206/206 |
+| WebP `-lossless -exact` (avant) | 3 474 314 | — | 0,0132 | 206/206 |
+| WebP `-lossless -exact -z 9` | 3 308 484 | −5 % | 0,0132 | 206/206 |
+| WebP `-lossless -z 9` (RVB libre sous l’alpha nul) | 2 997 196 | −14 % | 0,0132 | 206/206 |
+| WebP `-near_lossless 60 -m 6 -q 100` | 2 079 768 | −40 % | 0,0139 | 206/206 |
+| **WebP `-near_lossless 40 -m 6 -q 100` (retenu)** | **1 642 602** | **−53 %** | **0,0159** | **206/206** |
+| WebP avec perte `-q 90 -alpha_q 100 -sharp_yuv`, fonds seuls | 420 102 (fonds) | −72 % sur les fonds | 0,0351 | 1/8 fonds |
+| WebP avec perte `-q 85`, fonds seuls | 356 554 (fonds) | −76 % sur les fonds | 0,0367 | 1/8 fonds |
+
+Le WebP avec perte ne tient pas le seuil : il dépasse 0,02 sur sept des huit fonds peints (RMSE max par atlas de
+0,0296 à 0,0367). Il est donc refusé, même pour les seuls fonds. Ramener les fonds à leur taille
+d’affichage maximale (scène logique de 960×540) ne fait rien gagner. Les cadres de fond mesurent au
+plus 541×234 et sont déjà plus petits que la scène. Les réduire reviendrait à les agrandir.
+
+Détail par atlas (octets ; RMSE max) :
+
+| Atlas | PNG référence | WebP sans perte (avant) | `near_lossless 60` | `near_lossless 40` (retenu) |
+|---|---:|---:|---:|---:|
+| e03-interface | 50 313 | 42 054 ; 0,0000 | 26 680 ; 0,0049 | 22 136 ; 0,0089 |
+| e03-menu | 13 642 | 10 854 ; 0,0090 | 5 856 ; 0,0099 | 4 656 ; 0,0123 |
+| e03-objets | 198 173 | 150 428 ; 0,0126 | 73 506 ; 0,0131 | 57 340 ; 0,0156 |
+| e03-personnages | 186 025 | 143 970 ; 0,0103 | 77 636 ; 0,0111 | 60 558 ; 0,0135 |
+| e03-portraits | 648 708 | 503 576 ; 0,0105 | 277 768 ; 0,0110 | 223 902 ; 0,0130 |
+| e04-boss | 192 872 | 143 302 ; 0,0101 | 80 376 ; 0,0110 | 60 758 ; 0,0132 |
+| e04-heros | 196 937 | 160 136 ; 0,0114 | 83 474 ; 0,0122 | 64 992 ; 0,0141 |
+| e04-icones | 63 098 | 50 230 ; 0,0132 | 21 996 ; 0,0139 | 17 290 ; 0,0159 |
+| e04-monstres | 168 725 | 126 938 ; 0,0104 | 64 980 ; 0,0111 | 50 092 ; 0,0136 |
+| e04-portraits | 26 970 | 22 778 ; 0,0000 | 15 444 ; 0,0052 | 12 562 ; 0,0091 |
+| m01-boutons | 63 871 | 49 900 ; 0,0000 | 30 534 ; 0,0043 | 25 118 ; 0,0079 |
+| m01-ennemis | 17 579 | 14 096 ; 0,0000 | 6 144 ; 0,0048 | 4 760 ; 0,0091 |
+| m01-fonds | 1 613 561 | 1 322 908 ; 0,0000 | 886 930 ; 0,0047 | 701 918 ; 0,0089 |
+| m01-heros | 197 772 | 160 174 ; 0,0000 | 85 654 ; 0,0048 | 68 574 ; 0,0091 |
+| m01-icones | 108 425 | 85 442 ; 0,0000 | 41 090 ; 0,0049 | 31 904 ; 0,0091 |
+| m02-creatures | 137 639 | 104 914 ; 0,0000 | 58 128 ; 0,0048 | 45 348 ; 0,0090 |
+| m02-fonds | 202 128 | 159 744 ; 0,0000 | 108 580 ; 0,0047 | 85 898 ; 0,0090 |
+| p02-objets | 19 752 | 15 682 ; 0,0093 | 8 296 ; 0,0099 | 6 434 ; 0,0129 |
+| p02-pestouille | 251 837 | 207 188 ; 0,0021 | 126 696 ; 0,0050 | 98 362 ; 0,0085 |
+
+## Décision
+
+Les atlas sont livrés en WebP VP8L quasi sans perte :
+`cwebp -lossless -near_lossless 40 -m 6 -q 100`. C’est l’option la plus légère qui tient le seuil
+sur tous les cadres. `tools/assets/decouper.py` l’applique, et `decouper.py --webp` réencode les seuls
+WebP depuis les PNG d’atlas. Le PNG oxipng reste la référence exacte dans `assets/export/`, hors build.
+
+Plafonds ajustés sur la mesure, avec une marge d’environ 5 % :
+
+| Plafond | Avant | Mesuré après | Nouveau plafond |
+|---|---:|---:|---:|
+| Total des WebP (`assets-budget.json`) | 3 600 000 | 1 642 602 | 1 725 000 |
+| Chaque WebP (`assets-budget.json`) | relevés au cas par cas | taille de l’atlas | taille × 1,05, arrondie au Kio supérieur |
+| `dist/` entier (`tests/ci/dist.test.ts`) | 5 500 000 | 3 456 060 | 3 630 000 |
+| Images de `dist/` | 3 700 000 | 1 702 223 | 1 790 000 |
+| Scripts de `dist/` | 2 Mio | 1 688 843 | 2 Mio (inchangé, ADR 0003) |
+
+`dist/` passe de 5 287 350 à 3 456 060 octets (−35 %), et ses images de 3 533 935 à 1 702 223 (−52 %).
+Les atlas restent dans le précache pour que le jeu reste jouable hors ligne après son premier
+chargement. Le validateur vérifie toujours l’empreinte de chaque fichier livré et l’en-tête VP8L
+avec alpha de chaque WebP.
+
+Mesure suivante, le même jour : les personnages peints des fonds d’exploration sont effacés (dérivés
+déclarés) et `fond-foret` reprend exactement le cadre de `fond-combat-foret`. Aseprite fusionne alors ces
+deux cadres identiques en un seul rectangle de l’atlas. `m01-fonds.webp` passe de 701 918 à 554 900 octets,
+et `e04-icones.webp` de 17 290 à 17 656 octets, une fois l’étincelle redétourée. Le total des WebP est de
+1 495 950 octets, `dist/` de 3 309 407 octets, et ses images de 1 555 571 octets. Ces poids restent sous
+les plafonds, qui sont donc inchangés.
+
+## Conséquences
+
+- Les pixels des WebP livrés ne sont plus identiques au PNG de référence. L’écart est borné par la
+  mesure contre la planche (RMSE max 0,0159 pour un seuil de 0,02). Toute nouvelle table de découpe se
+  vérifie sur le WebP décodé, pas seulement sur le PNG.
+- La marge sous le seuil est étroite sur les icônes détourées (0,0159 pour `e04-icones`). Si un nouvel
+  atlas dépasse 0,02, il faut repasser à `-near_lossless 60` pour cet atlas, pas relever le seuil.
+- Un atlas ajouté ou agrandi fait échouer `npm run assets:check` ou `tests/ci/dist.test.ts`. On relève
+  alors le plafond par une nouvelle mesure consignée ici.
