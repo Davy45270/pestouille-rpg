@@ -18,3 +18,4 @@ export * from './evolution.ts';
 export * from './simulation.ts';
 export * from './jobs.ts';
 export * from './replay.ts';
+export * from './tile-map.ts';
