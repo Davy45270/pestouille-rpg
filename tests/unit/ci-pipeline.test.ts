@@ -40,6 +40,22 @@ describe('pipeline Woodpecker', () => {
         expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual(['npm run test:suite -- simulation']);
         expect(checks.find(s => s.name.startsWith('G6'))?.commands).toEqual(['npm run test:ci -- tests/ci/dist.test.ts']);
     });
+    it('[E139] le démarrage sous la CSP de production a son étape, avant les autres e2e, sur la même image préparée', () => {
+        const e2eSteps = steps(e2e);
+        expect(e2eSteps.map(s => s.name)).toEqual(['G5 démarrage sous CSP', 'G5 e2e et captures']);
+        const [csp, g5] = e2eSteps as [Step, Step];
+        expect(csp.commands.slice(1)).toEqual(['npm run build', 'npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier']);
+        expect(csp.body).toMatch(/image: &playwright mcr\.microsoft\.com\/playwright:v\d+\.\d+\.\d+-noble\n/);
+        expect(csp.body).toMatch(/PW_IMAGE: \*playwright/);
+        // Mêmes polices et même contrôle de version que G5 : une seule préparation, partagée par ancre.
+        expect(csp.commands[0]).toBe('&preparer |');
+        for (const attendu of [/dejavu-fonts-ttf@2\.37\.3/, /fc-match/, /npm ci/, /versions divergentes/]) expect(csp.body).toMatch(attendu);
+        expect(csp.body.indexOf('npm ci')).toBeLessThan(csp.body.indexOf('versions divergentes'));
+        expect(g5.body).toMatch(/image: \*playwright/);
+        expect(g5.commands).toEqual(['*preparer', 'npm run build', 'npm run test:e2e']);
+        // Aucun échec ignoré : le rouge de l'étape CSP arrête les e2e.
+        expect(e2e).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e|status: \[success, failure\]/);
+    });
     it('[E910][E238] une porte rouge rend le pipeline rouge : aucun échec ignoré, les e2e attendent les contrôles', () => {
         const all = readFileSync('.woodpecker/checks.yml', 'utf8');
         expect(all).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e/);
