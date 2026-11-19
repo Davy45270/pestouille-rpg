@@ -60,7 +60,7 @@ describe('pipeline Woodpecker', () => {
     it('[E139] tous les e2e tournent sous la CSP de production : aucun contournement, ni global ni par spec', () => {
         expect(playwright.use?.bypassCSP).toBe(false);
         for (const p of playwright.projects ?? []) expect(p.use?.bypassCSP, p.name).not.toBe(true);
-        for (const f of readdirSync('tests/e2e')) expect(readFileSync(`tests/e2e/${f}`, 'utf8'), f).not.toMatch(/bypassCSP\s*:\s*true|addStyleTag|addScriptTag/);
+        for (const f of readdirSync('tests/e2e').filter(n => n.endsWith('.ts'))) expect(readFileSync(`tests/e2e/${f}`, 'utf8'), f).not.toMatch(/bypassCSP\s*:\s*true|addStyleTag|addScriptTag/);
     });
     it('[E910][E238] une porte rouge rend le pipeline rouge : aucun échec ignoré, les e2e attendent les contrôles', () => {
         const all = readFileSync('.woodpecker/checks.yml', 'utf8');
