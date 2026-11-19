@@ -171,7 +171,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             balance: entry.balance, ...(entry.tacticalBalance === undefined ? {} : { tacticalBalance: entry.tacticalBalance }),
             reinforcements: entry.reinforcements.map(enemy => foe(enemy.creatureId, enemy.level))
         } satisfies MvpEncounter])),
-        boss: { unit: { id: boss.id, definitionId: boss.id, team: 'enemy', level: 8, stats: scene.bossStats, hp: scene.bossStats.hp, mp: scene.bossStats.mp, element: 'earth', recruitable: false, boss: true, affinity: 0 }, def, name: 'Roncier', ...encounterBalance(boss.id) },
+        boss: { unit: { id: boss.id, definitionId: boss.id, team: 'enemy', level: 8, stats: scene.bossStats, hp: scene.bossStats.hp, mp: scene.bossStats.mp, element: 'earth', skills: [...new Set(Object.values(def.phases).flat())], recruitable: false, boss: true, affinity: 0 }, def, name: 'Roncier', ...encounterBalance(boss.id) },
         names, shopItems: Object.fromEntries(Object.values(items).map(i => [i.id, { id: i.id, price: i.price, stackMax: i.stackMax }]))
     };
     return freezeData(structuredClone(data));

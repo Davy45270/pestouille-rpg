@@ -13,7 +13,7 @@ const rules: Rules = {
     summons: { summon_sprout: unit('sprout', 'enemy', { s: { hp: 30, speed: 1 } }) }
 };
 const roncierDef: BossDef = { phases: { A: ['thorn_strike'], B: ['thorn_strike', 'summon_sprout'], C: ['thorn_strike', 'bramble_storm'] } };
-const boss = (hp: number) => unit('roncier', 'enemy', { hp, boss: true, s: { hp: 420, magic: 20 } });
+const boss = (hp: number) => unit('roncier', 'enemy', { hp, boss: true, skills: [...new Set(Object.values(roncierDef.phases).flat())], s: { hp: 420, magic: 20 } });
 
 describe('IA ennemie', () => {
     it('un ennemi ordinaire attaque le joueur vivant le plus faible (départage par id)', () => {

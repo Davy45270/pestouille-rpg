@@ -122,7 +122,7 @@ it('[E065][E317] les six commandes publiques atteignent le réducteur', () => {
 
 it('[E380] file simultanée avec statut, compétence à plusieurs cibles et validation sous le contrat public', () => {
     const input = battle([
-        unit('hero', 'player', { s: { speed: 30 } }),
+        unit('hero', 'player', { skills: ['burning'], s: { speed: 30 } }),
         unit('a', 'enemy', { s: { speed: 20, hp: 300 } }),
         unit('b', 'enemy', { s: { speed: 20, hp: 300 } })
     ]);

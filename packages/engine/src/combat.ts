@@ -140,7 +140,7 @@ function act(b: Battle, cmd: Command, rules: Rules, events: BattleEvent[]): void
         case 'skill': {
             const skill = Object.hasOwn(rules.skills, cmd.skillId) ? rules.skills[cmd.skillId] : undefined;
             if (!skill) return reject('unknown_skill');
-            if (actor.skills && !actor.skills.includes(skill.id)) return reject('locked_skill');
+            if (!actor.skills?.includes(skill.id)) return reject('locked_skill');
             if (actor.mp < skill.mpCost) return reject('no_mp');
             const targets = skill.target === 'all_enemies'
                 ? b.units.filter(u => u.team !== actor.team && u.hp > 0

@@ -79,13 +79,16 @@ function creatureDefinition(data: GameData, member: Member): CreatureTraits | un
 const selectedJob = (data: GameData, member: Member): StartingJob | undefined =>
     member.job === undefined ? undefined : data.startingJobs?.[member.id]?.[member.job];
 
+export const memberSkills = (data: GameData, member: Member): readonly string[] =>
+    [...(selectedJob(data, member)?.skills ?? data.heroes[member.id]?.skills ?? [])];
+
 function heroUnit(data: GameData, member: Member): Unit {
     const hero = data.heroes[member.id];
     const creature = hero ? undefined : creatureDefinition(data, member);
     const element = hero?.element ?? creature?.element;
     if (!element) throw new Error(`membre inconnu : ${member.id}`);
     return { id: member.id, definitionId: member.definitionId, team: 'player', level: member.level, stats: maxStats(data, member),
-        ...traits(creature), skills: selectedJob(data, member)?.skills ?? hero?.skills ?? [],
+        ...traits(creature), skills: memberSkills(data, member),
         ...(hero?.recruitmentMastery === undefined ? {} : { recruitmentMastery: hero.recruitmentMastery }),
         hp: member.hp, mp: member.mp, element, recruitable: false, boss: false, affinity: 0 };
 }
@@ -401,7 +404,12 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         if (!input.battle) return { state: input, lines: [], events: [] };
         const s = structuredClone(input);
         const b = s.battle as Battle;
-        const bossDef = b.units.some(u => u.boss) ? data.boss.def : undefined;
+        const boss = b.units.find(u => u.boss);
+        const bossDef = boss ? data.boss.def : undefined;
+        // Les parties sauvegardées en plein combat peuvent précéder la liste de compétences du boss.
+        if (boss && bossDef && boss.skills === undefined && boss.definitionId === data.boss.unit.definitionId) {
+            boss.skills = [...new Set(Object.values(bossDef.phases).flat())];
+        }
         const event = s.battleNode === null ? undefined : data.nodes[s.battleNode]?.event;
         const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
         const rules: Rules = {

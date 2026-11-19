@@ -6,8 +6,9 @@ export const stats = (over: Partial<Stats> = {}): Stats =>
 export function unit(id: string, team: Unit['team'], over: Partial<Unit> & { s?: Partial<Stats> } = {}): Unit {
     const { s, ...rest } = over;
     const st = stats(s);
+    const skills = team === 'player' ? ['fire_breath', 'heal', 'flame', 'mend'] : ['quake'];
     return { id, definitionId: id, team, level: 1, stats: st, hp: st.hp, mp: st.mp, element: 'neutral',
-        recruitable: false, boss: false, affinity: 0, ...rest };
+        recruitable: false, boss: false, affinity: 0, skills, ...rest };
 }
 
 export const rules: Rules = {
