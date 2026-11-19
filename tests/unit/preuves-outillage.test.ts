@@ -64,6 +64,8 @@ const INTERACTIONS: Record<string, RegExp> = {
     'data-starting-job': /data-starting-job/,
     'data-claim': /data-claim/,
     'data-lanterne': /data-lanterne/,
+    'data-interagir': /data-interagir/,
+    'data-choix': /data-choix/,
     'data-target': /data-target/,
     'data-skill': /data-skill/,
     'data-item': /data-item/,

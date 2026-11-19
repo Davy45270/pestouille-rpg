@@ -184,15 +184,16 @@ export class Panel {
             const pending = nextQuestEvent(s, d)?.event;
             if (canInteract(s, d)) {
                 if (pending?.kind === 'battle' || pending?.kind === 'puzzle') {
+                    const attrs = pending.kind === 'battle' ? { 'data-interagir': 'affronter' } : { 'data-interagir': 'examiner' };
                     other.append(button(pending.kind === 'battle' ? 'Affronter' : 'Examiner', () => {
                         this.act({ type: 'interact' });
-                    }));
+                    }, attrs));
                 } else if (event?.kind === 'talk' || event?.kind === 'join' || s.activeQuestEvent || pending) {
                     const dialogue = button('Parler', () => {
                         this.opener = dialogue;
                         this.ouvrir('dialogue', s, d);
                         this.act({ type: 'interact' });
-                    });
+                    }, { 'data-interagir': 'parler' });
                     other.append(dialogue);
                 }
                 if (event?.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== 'village.clinic') {
@@ -338,7 +339,7 @@ export class Panel {
         if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)) {
             for (const choice of event.choices ?? []) {
                 if ((choice.requires ?? []).every(flag => s.flags.includes(flag))) {
-                    p.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }));
+                    p.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }, { 'data-choix': choice.id }));
                 }
             }
         }

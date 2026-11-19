@@ -53,6 +53,8 @@ export async function jouerCommande(page: Page, info: TestInfo, action: GameActi
                 if (command.type === 'soothe') await click('[data-recruter="oui"]');
             }
             return;
+        case 'interact': await click('#actions [data-interagir]'); return;
+        case 'choose_dialogue': await click(`[data-choix="${action.choiceId}"]`); return;
         default: throw new Error(`Action de rejeu sans bouton : ${action.type}`);
     }
 }
