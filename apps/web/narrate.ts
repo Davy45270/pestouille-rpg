@@ -11,7 +11,8 @@ export function narrate(events: readonly BattleEvent[], d: GameData): string[] {
             case 'ko': out.push(`${n(e.targetId)} est hors de combat.`); break;
             case 'telegraph': out.push(`${n(e.actorId)} prépare ${n(e.reason)} !`); break;
             case 'summon': out.push(`${n(e.actorId)} fait pousser un rejeton !`); break;
-            case 'boss_phase': out.push(`${n(e.actorId)} change de forme (phase ${e.reason ?? '?'}) !`); break;
+            case 'boss_phase': out.push(`${e.actorId ?? e.targetId ? n(e.actorId ?? e.targetId) : d.boss.name} change de forme (phase ${e.reason ?? '?'}) !`); break;
+            case 'soothed':
             case 'recruited': out.push(`${n(e.targetId)} est apaisé.`); break;
             case 'soothe_failed': out.push(`${n(e.targetId)} ne se laisse pas apaiser.`); break;
             case 'flee_failed': out.push('La fuite échoue !'); break;
