@@ -10,7 +10,8 @@
     "node": ">=22.12"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/web"
   ],
   "scripts": {
     "dev": "vite",
@@ -35,6 +36,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@jsquash/webp": "1.5.0",
+    "@pestouille/assets-pipeline": "0.1.0",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
     "@vitest/coverage-v8": "5.1.0",
@@ -50,9 +52,7 @@
     "vitest": "5.1.0"
   },
   "dependencies": {
-    "@pestouille/content": "0.1.0",
-    "@pestouille/engine": "0.1.0",
-    "phaser": "4.2.1"
+    "@pestouille/web": "0.1.0"
   },
   "overrides": {
     "wasm-feature-detect": "1.9.0"

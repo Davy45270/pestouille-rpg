@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import fc from 'fast-check';
-import { canonical } from '../../packages/engine/src/hash';
-import { sha256 } from '../../packages/engine/src/sha256';
+import { canonical } from '@pestouille/core';
+import { sha256 } from '@pestouille/core';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { computeStats, CONTENT_VERSION, deserialize, loadSnapshot, newGame, SaveError, saveSnapshot, seedRng, serialize, stateHash, step, type Actor, type GameSave, type GameState } from '@pestouille/engine';
 import { data, partyCommands } from './slice-bot';

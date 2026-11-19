@@ -1,5 +1,5 @@
 import { step, type GameAction, type GameData, type GameState, type StepResult } from './game.ts';
-import { stateHash } from './hash.ts';
+import { stateHash } from '@pestouille/core';
 
 export interface ReplayLog {
     initialHash: string; actions: readonly GameAction[];

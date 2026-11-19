@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commands, menuArt, texture } from '../../web/sprites';
+import { commands, menuArt, texture } from '@pestouille/renderer-phaser/sprites';
 
 // Les icônes découpées de la planche des menus et de celle des commandes de combat sont celles que l'interface affiche :
 // `menuArt` alimente les boutons de `#menus`, `commands` les commandes de combat (ui.ts, `button`).

@@ -1,0 +1,14 @@
+{
+  "name": "@pestouille/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./main.ts",
+  "dependencies": {
+    "@pestouille/content": "0.1.0",
+    "@pestouille/engine": "0.1.0",
+    "@pestouille/renderer-phaser": "0.1.0",
+    "@pestouille/world": "0.1.0"
+  }
+}

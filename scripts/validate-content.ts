@@ -1,5 +1,5 @@
 import { contentErrors, sceneContentErrors, sourceContentErrors, toWorld } from '../packages/content/src/index.ts';
-import { validateWorld } from '../packages/engine/src/index.ts';
+import { validateWorld } from '@pestouille/world';
 import scene from '../content/scenes/first_flame.json' with { type: 'json' };
 import dialogues from '../content/dialogues/first_flame.json' with { type: 'json' };
 import references from '../content/v1.0/references.json' with { type: 'json' };

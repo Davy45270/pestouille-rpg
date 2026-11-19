@@ -8,11 +8,11 @@ Seigneur des Brumes. Un RPG solo au tour par tour, hors ligne, avec métiers, cr
 Premier jalon : la **tranche verticale** (village, forêt, temple, boss Roncier, première flamme), jouable dans le
 navigateur. Le contenu complet de la campagne est une cible, pas un engagement de livraison.
 
-- `packages/engine` : règles pures et déterministes (graine, combat, recrutement, boss, quêtes, monde, progression).
+- `packages/engine` compose les règles déterministes des workspaces du [DAT](docs/architecture.md).
 - `packages/content` : schémas JSON et validation du contenu.
 - `content/` : données du jeu. `contracts/` : contrats JSON échangés avec l'outillage externe.
-- `web/` : interface Phaser 4, PWA hors ligne.
-- `tests/unit/` (Vitest, fast-check), `tests/fixtures/golden/` (replays), `tests/e2e/` (Playwright), `tests/ci/`
+- `packages/renderer-phaser/` : adaptateur Phaser 4. `apps/web/` : entrées, menus, sauvegarde et PWA hors ligne.
+- `tests/unit/` (Vitest, fast-check), `tests/integration/` (flux local), `tests/fixtures/golden/` (replays), `tests/e2e/` (Playwright), `tests/ci/`
   (contrôles du build et du scanner de secrets), `tests/acceptance.json` (40 scénarios d'acceptation).
 
 ## Démarrer

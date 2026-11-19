@@ -1,6 +1,6 @@
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, expect, it, vi } from 'vitest';
-import { loadSave, writeSave } from '../../web/store';
+import { loadSave, writeSave } from '../../apps/web/store';
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 

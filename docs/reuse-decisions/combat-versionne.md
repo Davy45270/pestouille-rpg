@@ -13,7 +13,7 @@ liste de commandes, sans dépendre du rendu.
 | `boardgame.io` (npm) | 0.50.2 | MIT | moteur de jeux au tour par tour complet (phases, tours, rejeu) ; impose son client, son serveur et son état ; aucune règle de combat fournie |
 | `xstate` (npm) | 5.33.4 | MIT | machines à états typées ; décrit bien les phases, pas les calculs de dégâts ni le PRNG ; ajoute une dépendance d'exécution |
 | `immer` (npm) | 11.2.10 | MIT | copies immuables commodes ; `structuredClone` du langage suffit pour un état de cette taille |
-| Réducteur du dépôt `packages/engine/src/combat.ts` | — | MIT | `resolveRound(combat, commandes, règles)` déjà écrit pour le slice, branché sur le PRNG du moteur |
+| Réducteur du dépôt `packages/combat/src/combat.ts` | — | MIT | `resolveRound(combat, commandes, règles)` déjà écrit pour le slice, branché sur le PRNG du moteur |
 
 ## Choix
 

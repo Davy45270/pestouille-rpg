@@ -1,16 +1,16 @@
 // La partie : exploration du graphe, événements de lieux, combats, énigmes, quête. Pur et déterministe :
 // step(état, données, action) rend un nouvel état et les lignes à afficher. L'interface ne fait qu'appeler step.
-import { enemyCommands, type BossDef } from './ai.ts';
-import { createBattle, resolveRound, type EncounterBalance } from './combat.ts';
-import { awardEncounter, changeInventory, type EncounterReward, type ShopItem } from './inventory.ts';
-import { gainXp, statsAt, xpForLevel, type DifficultyId } from './progression.ts';
-import { blockTile, newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from './puzzles.ts';
-import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from './quests.ts';
-import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from './types.ts';
+import { enemyCommands, type BossDef } from '@pestouille/combat';
+import { createBattle, resolveRound, type EncounterBalance } from '@pestouille/combat';
+import { awardEncounter, changeInventory, type EncounterReward, type ShopItem } from '@pestouille/inventory';
+import { gainXp, statsAt, xpForLevel, type DifficultyId } from '@pestouille/characters';
+import { blockTile, newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from '@pestouille/world';
+import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from '@pestouille/quests';
+import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from '@pestouille/core';
 import { gridExits, gridNode, gridPosition, type GridPosition } from './exploration.ts';
-import { canUseMapExit, samePoint, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from './tile-map.ts';
+import { canUseMapExit, samePoint, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from '@pestouille/world';
 import { observeLocation, questItemCollections } from './world-quests.ts';
-import { canEnter, transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts';
+import { canEnter, transitionWorld, respawnAfterDefeat, type WorldGraph } from '@pestouille/world';
 
 type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
 export interface HeroDef { recruitmentMastery?: number; job?: string; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }

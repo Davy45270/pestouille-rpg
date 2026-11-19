@@ -1,7 +1,7 @@
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { deserialize, newGame, serialize, stateHash, step } from '@pestouille/engine';
-import { loadSave, writeSave } from '../../web/store';
+import { loadSave, writeSave } from '../../apps/web/store';
 import { data, partyCommands } from './slice-bot';
 
 beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()));
@@ -39,7 +39,7 @@ it('[E132][E512] IndexedDB conserve un instantané complet après abandon de la 
     expect(() => deserialize(stored)).toThrow('empreinte différente');
 });
 
-it('[E338] IndexedDB restitue l’état en plein combat et la version future est refusée à la reprise', async () => {
+it('[E338][E511] IndexedDB restitue l’état en plein combat et la version future est refusée à la reprise', async () => {
     let state = newGame(data, 'reprise');
     for (const to of ['village.inn', 'village.place', 'village.forest_gate', 'forest.entry']) {
         state = step(state, data, { type: 'move', to }).state;

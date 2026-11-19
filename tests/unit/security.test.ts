@@ -10,10 +10,10 @@ const lint = async (code: string, filePath: string): Promise<string[]> => {
 
 describe('aucun eval', () => {
     it('[E137] le lint refuse eval et new Function, en TypeScript comme en JavaScript', async () => {
-        expect(await lint("eval('1');\n", 'web/essai.ts')).toContain('no-eval');
-        expect(await lint("export const f = new Function('return 1');\n", 'packages/engine/src/essai.ts')).toContain('no-new-func');
+        expect(await lint("eval('1');\n", 'apps/web/essai.ts')).toContain('no-eval');
+        expect(await lint("export const f = new Function('return 1');\n", 'packages/core/src/essai.ts')).toContain('no-new-func');
         expect(await lint("eval('1');\n", 'scripts/essai.mjs')).toContain('no-eval');
-        expect(await lint('export const x = 1;\n', 'web/essai.ts')).toEqual([]);
+        expect(await lint('export const x = 1;\n', 'apps/web/essai.ts')).toEqual([]);
     });
     it('[E137] aucune source suivie n’appelle eval ou new Function', () => {
         const code = publicLines(process.cwd()).filter(({ file }) => /\.(?:[cm]?[jt]s)$/.test(file) && !file.startsWith('tests/'));

@@ -13,6 +13,36 @@
   "components": [
     {
       "type": "library",
+      "bom-ref": "@pestouille/characters@0.1.0",
+      "name": "@pestouille/characters",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/characters@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/combat@0.1.0",
+      "name": "@pestouille/combat",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/combat@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "@pestouille/content@0.1.0",
       "name": "@pestouille/content",
       "version": "0.1.0",
@@ -28,11 +58,131 @@
     },
     {
       "type": "library",
+      "bom-ref": "@pestouille/core@0.1.0",
+      "name": "@pestouille/core",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/core@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/creatures@0.1.0",
+      "name": "@pestouille/creatures",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/creatures@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "@pestouille/engine@0.1.0",
       "name": "@pestouille/engine",
       "version": "0.1.0",
       "scope": "required",
       "purl": "pkg:npm/%40pestouille/engine@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/inventory@0.1.0",
+      "name": "@pestouille/inventory",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/inventory@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/quests@0.1.0",
+      "name": "@pestouille/quests",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/quests@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/renderer-phaser@0.1.0",
+      "name": "@pestouille/renderer-phaser",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/renderer-phaser@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/solver@0.1.0",
+      "name": "@pestouille/solver",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/solver@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/web@0.1.0",
+      "name": "@pestouille/web",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/web@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@pestouille/world@0.1.0",
+      "name": "@pestouille/world",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40pestouille/world@0.1.0",
       "licenses": [
         {
           "license": {
@@ -191,6 +341,20 @@
   ],
   "dependencies": [
     {
+      "ref": "@pestouille/characters@0.1.0",
+      "dependsOn": [
+        "@pestouille/core@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/combat@0.1.0",
+      "dependsOn": [
+        "@pestouille/characters@0.1.0",
+        "@pestouille/core@0.1.0",
+        "@pestouille/creatures@0.1.0"
+      ]
+    },
+    {
       "ref": "@pestouille/content@0.1.0",
       "dependsOn": [
         "@pestouille/engine@0.1.0",
@@ -198,8 +362,70 @@
       ]
     },
     {
-      "ref": "@pestouille/engine@0.1.0",
+      "ref": "@pestouille/core@0.1.0",
       "dependsOn": []
+    },
+    {
+      "ref": "@pestouille/creatures@0.1.0",
+      "dependsOn": [
+        "@pestouille/characters@0.1.0",
+        "@pestouille/core@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/engine@0.1.0",
+      "dependsOn": [
+        "@pestouille/characters@0.1.0",
+        "@pestouille/combat@0.1.0",
+        "@pestouille/core@0.1.0",
+        "@pestouille/creatures@0.1.0",
+        "@pestouille/inventory@0.1.0",
+        "@pestouille/quests@0.1.0",
+        "@pestouille/solver@0.1.0",
+        "@pestouille/world@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/inventory@0.1.0",
+      "dependsOn": [
+        "@pestouille/core@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/quests@0.1.0",
+      "dependsOn": [
+        "@pestouille/core@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/renderer-phaser@0.1.0",
+      "dependsOn": [
+        "@pestouille/engine@0.1.0",
+        "phaser@4.2.1"
+      ]
+    },
+    {
+      "ref": "@pestouille/solver@0.1.0",
+      "dependsOn": [
+        "@pestouille/combat@0.1.0",
+        "@pestouille/core@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/web@0.1.0",
+      "dependsOn": [
+        "@pestouille/content@0.1.0",
+        "@pestouille/engine@0.1.0",
+        "@pestouille/renderer-phaser@0.1.0",
+        "@pestouille/world@0.1.0"
+      ]
+    },
+    {
+      "ref": "@pestouille/world@0.1.0",
+      "dependsOn": [
+        "@pestouille/core@0.1.0",
+        "@pestouille/quests@0.1.0"
+      ]
     },
     {
       "ref": "ajv@8.20.0",
@@ -229,9 +455,7 @@
     {
       "ref": "pestouille-rpg@0.1.0",
       "dependsOn": [
-        "@pestouille/content@0.1.0",
-        "@pestouille/engine@0.1.0",
-        "phaser@4.2.1"
+        "@pestouille/web@0.1.0"
       ]
     },
     {

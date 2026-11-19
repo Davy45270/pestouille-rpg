@@ -1,0 +1,17 @@
+{
+  "name": "@pestouille/renderer-phaser",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/view.ts",
+    "./animation-check": "./src/animation-check.ts",
+    "./layout": "./src/layout.ts",
+    "./sprites": "./src/sprites.ts"
+  },
+  "dependencies": {
+    "@pestouille/engine": "0.1.0",
+    "phaser": "4.2.1"
+  }
+}

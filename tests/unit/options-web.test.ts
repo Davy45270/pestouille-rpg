@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { defaults, directionPour, lireOptions, remapper, sauverOptions, type Options } from '../../web/options';
-import { commands, menuArt } from '../../web/sprites';
+import { defaults, directionPour, lireOptions, remapper, sauverOptions, type Options } from '../../apps/web/options';
+import { commands, menuArt } from '@pestouille/renderer-phaser/sprites';
 
 function persisted(patch: Partial<Options>): Options {
     let raw: string | null = null;

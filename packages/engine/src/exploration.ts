@@ -1,7 +1,7 @@
-import { blockTile } from './puzzles.ts';
+import { blockTile } from '@pestouille/world';
 import type { GameData, GameState, GridAction } from './game.ts';
-import { canUseMapExit, samePoint, solveMap, type TileExit, type TileMap, type TilePoint } from './tile-map.ts';
-import { canEnter, transitionWorld } from './world.ts';
+import { canUseMapExit, samePoint, solveMap, type TileExit, type TileMap, type TilePoint } from '@pestouille/world';
+import { canEnter, transitionWorld } from '@pestouille/world';
 
 export interface GridPosition { mapId: string; at: TilePoint }
 

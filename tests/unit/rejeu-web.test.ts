@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { data } from '../../web/content';
-import { etapes, graineSlice, journalSlice, rejeu } from '../../web/rejeu';
+import { data } from '../../apps/web/content';
+import { etapes, graineSlice, journalSlice, rejeu } from '../../apps/web/rejeu';
 import { playSlice } from './slice-bot';
 
 describe('écrans de contrôle', () => {

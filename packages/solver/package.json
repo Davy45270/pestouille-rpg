@@ -1,0 +1,12 @@
+{
+  "name": "@pestouille/solver",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@pestouille/combat": "0.1.0",
+    "@pestouille/core": "0.1.0"
+  }
+}

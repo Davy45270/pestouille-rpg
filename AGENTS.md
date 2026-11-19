@@ -5,9 +5,9 @@ la conception détaillée et les plans de travail sont tenus hors de ce dépôt.
 
 ## Contraintes
 
-- **Moteur pur** : `packages/engine/**` et `packages/content/src/**` n'utilisent ni `window`, `document`, `navigator`,
+- **Moteur pur** : les workspaces métier et `packages/content/src/**` n'utilisent ni `window`, `document`, `navigator`,
   `Date`, `localStorage`, `indexedDB`, `fetch`, `performance`, `requestAnimationFrame`, ni `Math.random` (oxlint).
-  Le hasard passe par l'état RNG explicite (`packages/engine/src/rng.ts`). Aucune fonction publique ne modifie son
+  Le hasard passe par l'état RNG explicite (`packages/core/src/rng.ts`). Aucune fonction publique ne modifie son
   argument.
 - **Règles** : tout nouveau contenu respecte les schémas de `packages/content/src/schemas/` ; chaque changement de
   règle ajoute un test.
@@ -15,8 +15,7 @@ la conception détaillée et les plans de travail sont tenus hors de ce dépôt.
   fichiers suivis (`tests/unit/brand-guard.test.ts`). Personnages, textes et images originaux.
 - **Réutiliser d'abord** : avant un composant non trivial, une fiche `docs/reuse-decisions/<composant>.md`
   (au moins deux candidats, licence, choix).
-- **Dépendances** : d'exécution, seulement `ajv` (`packages/content`) et `phaser` (rendu de l'interface `web/`, jamais
-  dans le moteur). Licence MIT ; aucune dépendance GPL, AGPL,
+- **Dépendances** : d'exécution, seulement `ajv` (`packages/content`) et `phaser` (adaptateur `packages/renderer-phaser/`, jamais dans le moteur). Licence MIT ; aucune dépendance GPL, AGPL,
   LGPL, CC BY-SA ou SSPL.
 
 ## Sprites

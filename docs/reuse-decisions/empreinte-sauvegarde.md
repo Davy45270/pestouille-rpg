@@ -12,7 +12,7 @@ garder l'empreinte FNV-1a des journaux de rejeu existants.
 | `@noble/hashes` (npm) | 2.4.0 | MIT | implémentation auditée et synchrone ; dépendance d'exécution pour une seule fonction |
 | `js-sha256` (npm) | 1.1.0 | MIT | synchrone et petit ; dépendance d'exécution, maintenance espacée |
 | Web Crypto `crypto.subtle.digest` | API standard | — | rien à distribuer, mais asynchrone : incompatible avec l'interface synchrone du moteur |
-| Implémentation du dépôt `packages/engine/src/sha256.ts` | — | MIT | une cinquantaine de lignes, vérifiée contre `node:crypto` |
+| Implémentation du dépôt `packages/core/src/sha256.ts` | — | MIT | une cinquantaine de lignes, vérifiée contre `node:crypto` |
 
 ## Choix
 

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { startReplayLog, replayGame, step } from '@pestouille/engine';
-import { campaignRuleset, newCampaign } from '../../web/campaign';
+import { campaignRuleset, newCampaign } from '../../apps/web/campaign';
 import { data, playSlice } from './slice-bot';
 
 it('[E222][E223] le parcours du jeu rencontre douze ennemis ordinaires dont six espèces recrutables', () => {

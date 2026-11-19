@@ -12,7 +12,7 @@ transaction soit validée ; et tester cet adaptateur sous Node, sans navigateur.
 | `dexie` (npm) | 4.4.7 | Apache-2.0 | enrobage complet d'IndexedDB (schémas, requêtes) ; démesuré pour une seule clé |
 | `idb` (npm) | 8.0.4 | ISC | promesses autour d'IndexedDB, fin et fidèle à l'API ; dépendance d'exécution |
 | `idb-keyval` (npm) | 6.3.0 | Apache-2.0 | magasin clé-valeur en trente lignes ; ne laisse pas attendre la fin de transaction |
-| IndexedDB natif, adaptateur `web/store.ts` | API standard | — | rien à distribuer ; la fin de transaction (`oncomplete`) est sous notre contrôle |
+| IndexedDB natif, adaptateur `apps/web/store.ts` | API standard | — | rien à distribuer ; la fin de transaction (`oncomplete`) est sous notre contrôle |
 | `fake-indexeddb` (npm, tests seulement) | 6.2.8 | Apache-2.0 | IndexedDB en mémoire sous Node, transactions et abandons compris |
 
 ## Choix

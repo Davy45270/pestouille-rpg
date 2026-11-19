@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { expect, it } from 'vitest';
 import { campaignEncounter, createBattle, seedRng, nextU32, resolveRound, simulateEncounter, stateHash, type Command, type GameState } from '@pestouille/engine';
-import { campaignRuleset } from '../../web/campaign';
+import { campaignRuleset } from '../../apps/web/campaign';
 import { rules, unit } from './helpers';
 import { data, partyCommands, playSlice } from './slice-bot';
 
@@ -22,7 +22,7 @@ const referenceBuilds = [
     ['story', 'mage'], ['story', 'healer'], ['tactical', 'mage'], ['tactical', 'healer']
 ] as const;
 
-it.each(referenceBuilds)('[E198][E199][E200] mille combats par rencontre du parcours réel en %s avec Lila %s', (difficulty, job) => {
+it.each(referenceBuilds)('[E237][E921][E198][E199][E200] mille combats par rencontre du parcours réel en %s avec Lila %s', (difficulty, job) => {
     const seen = new Set<string>();
     const simulate = (game: GameState, strategy: Parameters<typeof partyCommands>[2]): void => {
         const battle = game.battle;

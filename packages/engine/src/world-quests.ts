@@ -1,5 +1,5 @@
 import type { GameData, GameState } from './game.ts';
-import { advanceQuest, type ObjectiveKind, type QuestProgress } from './quests.ts';
+import { advanceQuest, type ObjectiveKind, type QuestProgress } from '@pestouille/quests';
 
 export function observeLocation(state: GameState, data: GameData, action: 'visit' | { collect: string; eventId: string }): Record<string, QuestProgress> | undefined {
     const location = data.mapLocations?.[state.node];

@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { brancherManette } from '../../web/manette';
+import { brancherManette } from '../../apps/web/manette';
 
 it('le stick gauche avance d’une case par front et ignore la zone morte', () => {
     const frames: FrameRequestCallback[] = [];

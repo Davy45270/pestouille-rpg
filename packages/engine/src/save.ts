@@ -1,9 +1,9 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
-import { failure, isRuleset } from './result.ts';
-import type { Failure, GameSave, Result } from './contracts.ts';
+import { failure, isRuleset } from '@pestouille/core';
+import type { Failure, GameSave, Result } from '@pestouille/core';
 import { SAVE_VERSION, type GameState } from './game.ts';
-import { canonical, stateHash } from './hash.ts';
-import { sha256 } from './sha256.ts';
+import { canonical, stateHash } from '@pestouille/core';
+import { sha256 } from '@pestouille/core';
 
 const checksum = (value: unknown): string => sha256(canonical(value));
 

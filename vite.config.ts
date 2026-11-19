@@ -10,7 +10,7 @@ function phaserGlobal(): Plugin {
         enforce: 'pre',
         transform(source, id) {
             if (!id.endsWith('/phaser/dist/phaser.esm.js')) return;
-            const fallback = "this || new Function('return this')()";
+            const fallback = /this \|\| new Function\('return this'\)\(\)/;
             return source.replace(fallback, 'globalThis');
         }
     };

@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkAssets, budgetProblems } from '../../scripts/assets-check';
-import { HEIGHT, mapProjection, WIDTH } from '../../web/layout';
-import { atlases, backgrounds, heroArt, heroes, texture, usedTextures } from '../../web/sprites';
+import { HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
+import { atlases, backgrounds, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 import { data } from './slice-bot';
 
 const checks = checkAssets(process.cwd());
@@ -28,11 +28,11 @@ describe('ressources de l’interface', () => {
     });
     it('[E013] les images des planches sont attribuées sous licence CC-BY-4.0', () => { expect(checks.licences).toEqual([]); });
     it('[E1046] les fichiers livrés ont des empreintes exactes dans les deux sens', () => { expect(checks.empreintes).toEqual([]); });
-    it('[E264] chaque cadre a une provenance dans son atlas', () => { expect(checks.provenance).toEqual([]); });
-    it('[E289] tous les manifestes respectent le contrat minimal', () => { expect(checks.manifestes).toEqual([]); });
-    it('[E295] chaque sprite détouré a des pixels transparents et opaques', () => { expect(checks.alpha).toEqual([]); });
+    it('[E941][E264] chaque cadre a une provenance dans son atlas', () => { expect(checks.provenance).toEqual([]); });
+    it('[E932][E289] tous les manifestes respectent le contrat minimal', () => { expect(checks.manifestes).toEqual([]); });
+    it('[E932][E295] chaque sprite détouré a des pixels transparents et opaques', () => { expect(checks.alpha).toEqual([]); });
     it('[E296] les tags désignent des cadres avec des durées positives', () => { expect(checks.tags).toEqual([]); });
-    it('[E297] aucun cadre ne sort de son atlas', () => { expect(checks.cadres).toEqual([]); });
+    it('[E932][E297] aucun cadre ne sort de son atlas', () => { expect(checks.cadres).toEqual([]); });
     it('les WebP livrés respectent les plafonds individuels et le plafond global', () => { expect(checks.budget).toEqual([]); });
     it('[E300] le validateur identifie un asset absent et un atlas sans alpha', () => {
         const root = mkdtempSync(join(tmpdir(), 'pestouille-assets-'));
@@ -56,7 +56,7 @@ describe('ressources de l’interface', () => {
     });
     it('chaque clé employée est chargée et la vue ne dessine que des sprites', () => {
         for (const name of usedTextures) expect(texture(name).key, name).toBeTruthy();
-        expect(readFileSync('web/view.ts', 'utf8')).not.toMatch(/fillRect|\bGraphics\b|\.add\.graphics/);
+        expect(readFileSync('packages/renderer-phaser/src/view.ts', 'utf8')).not.toMatch(/fillRect|\bGraphics\b|\.add\.graphics/);
         const tags = new Set(atlases.flatMap(({ key, tags }) => Object.keys(tags).map(tag => `${key}/${tag}`)));
         for (const id of Object.keys(data.heroes)) {
             const hero = heroArt(id);

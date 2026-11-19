@@ -322,7 +322,15 @@
     },
     {
       "files": [
-        "packages/engine/**",
+        "packages/core/src/**",
+        "packages/combat/src/**",
+        "packages/characters/src/**",
+        "packages/creatures/src/**",
+        "packages/quests/src/**",
+        "packages/world/src/**",
+        "packages/inventory/src/**",
+        "packages/solver/src/**",
+        "packages/engine/src/**",
         "packages/content/src/**"
       ],
       "rules": {

@@ -16,7 +16,7 @@ Un hasard reproductible (même graine et mêmes commandes donnent le même état
 
 ## Choix
 
-Les deux algorithmes publiés, réécrits dans `packages/engine/src/rng.ts` et `hash.ts`. Une dépendance pour vingt
+Les deux algorithmes publiés, réécrits dans `packages/core/src/rng.ts` et `hash.ts`. Une dépendance pour vingt
 lignes coûte plus (SBOM, audit, mises à jour) qu'elle n'apporte. L'empreinte FNV-1a est un contrôle d'intégrité,
 pas une protection contre un adversaire.
 

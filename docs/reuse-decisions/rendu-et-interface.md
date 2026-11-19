@@ -18,7 +18,7 @@ jouable au clavier et au doigt, hors ligne après un premier chargement, avec un
 ## Choix
 
 Phaser pour la scène (même version qu'Opencade), boutons HTML natifs pour les commandes (clavier, tactile et
-lecteur d'écran sans code dédié), vite-plugin-pwa pour le hors-ligne, IndexedDB natif enrobé dans `web/store.ts`.
+lecteur d'écran sans code dédié), vite-plugin-pwa pour le hors-ligne, IndexedDB natif enrobé dans `apps/web/store.ts`.
 La sauvegarde elle-même (enveloppe versionnée et scellée) est dans le moteur (`packages/engine/src/save.ts`) et
 testée en unitaire.
 

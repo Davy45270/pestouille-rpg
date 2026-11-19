@@ -1,0 +1,12 @@
+{
+  "name": "@pestouille/world",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@pestouille/core": "0.1.0",
+    "@pestouille/quests": "0.1.0"
+  }
+}

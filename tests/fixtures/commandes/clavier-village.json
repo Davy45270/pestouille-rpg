@@ -1,0 +1,7 @@
+{
+  "seed": "village-clavier",
+  "key": "ArrowRight",
+  "from": { "x": 15, "y": 12 },
+  "to": { "x": 16, "y": 12 },
+  "invalid": { "x": 16, "y": 13 }
+}
