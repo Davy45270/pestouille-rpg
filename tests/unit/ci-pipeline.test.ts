@@ -1,7 +1,8 @@
 // Structure de la CI Woodpecker : ordre de la stratégie de tests, une étape par porte G0–G6, porte rouge = pipeline rouge.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import config, { COVERAGE_TARGETS } from '../../vitest.config';
+import playwright from '../../playwright.config';
 import { classify, COVERED, SUITES, suiteFiles } from '../../scripts/ci-suite';
 
 interface Step { name: string; body: string; commands: string[] }
@@ -39,6 +40,27 @@ describe('pipeline Woodpecker', () => {
         expect(checks.find(s => s.name.startsWith('G3'))?.commands).toEqual(['npm run test:suite -- atlas']);
         expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual(['npm run test:suite -- simulation']);
         expect(checks.find(s => s.name.startsWith('G6'))?.commands).toEqual(['npm run test:ci -- tests/ci/dist.test.ts']);
+    });
+    it('[E139] le démarrage sous la CSP de production a son étape, avant les autres e2e, sur la même image préparée', () => {
+        const e2eSteps = steps(e2e);
+        expect(e2eSteps.map(s => s.name)).toEqual(['G5 démarrage sous CSP', 'G5 e2e et captures']);
+        const [csp, g5] = e2eSteps as [Step, Step];
+        expect(csp.commands.slice(1)).toEqual(['npm run build', 'npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier']);
+        expect(csp.body).toMatch(/image: &playwright mcr\.microsoft\.com\/playwright:v\d+\.\d+\.\d+-noble\n/);
+        expect(csp.body).toMatch(/PW_IMAGE: \*playwright/);
+        // Mêmes polices et même contrôle de version que G5 : une seule préparation, partagée par ancre.
+        expect(csp.commands[0]).toBe('&preparer |');
+        for (const attendu of [/dejavu-fonts-ttf@2\.37\.3/, /fc-match/, /npm ci/, /versions divergentes/]) expect(csp.body).toMatch(attendu);
+        expect(csp.body.indexOf('npm ci')).toBeLessThan(csp.body.indexOf('versions divergentes'));
+        expect(g5.body).toMatch(/image: \*playwright/);
+        expect(g5.commands).toEqual(['*preparer', 'npm run build', 'npm run test:e2e']);
+        // Aucun échec ignoré : le rouge de l'étape CSP arrête les e2e.
+        expect(e2e).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e|status: \[success, failure\]/);
+    });
+    it('[E139] tous les e2e tournent sous la CSP de production : aucun contournement, ni global ni par spec', () => {
+        expect(playwright.use?.bypassCSP).toBe(false);
+        for (const p of playwright.projects ?? []) expect(p.use?.bypassCSP, p.name).not.toBe(true);
+        for (const f of readdirSync('tests/e2e')) expect(readFileSync(`tests/e2e/${f}`, 'utf8'), f).not.toMatch(/bypassCSP\s*:\s*true|addStyleTag|addScriptTag/);
     });
     it('[E910][E238] une porte rouge rend le pipeline rouge : aucun échec ignoré, les e2e attendent les contrôles', () => {
         const all = readFileSync('.woodpecker/checks.yml', 'utf8');

@@ -1,5 +1,7 @@
-# Repris d'echecs-kid (.woodpecker/e2e.yml), image Playwright alignée sur @playwright/test 1.65.1. Deux specs (T21, T22) :
-# elles sont jouées en entier, sur les deux projets (clavier, tactile).
+# Repris d'echecs-kid (.woodpecker/e2e.yml), image Playwright alignée sur @playwright/test 1.65.1. Tous les specs de
+# tests/e2e sont joués en entier (npm run test:e2e), sur les deux projets (clavier, tactile), sous la CSP de production.
+# Avant elles, une étape à part joue le seul démarrage sous la CSP de production (demarrage-csp.spec.ts, clavier) :
+# un jeu qui ne démarre pas dans un navigateur rougit tout de suite, sous son nom, et les autres e2e ne tournent pas.
 depends_on: [checks]
 
 when:
@@ -14,12 +16,12 @@ clone:
       depth: 1
 
 steps:
-  - name: G5 e2e et captures
+  - name: G5 démarrage sous CSP
     image: &playwright mcr.microsoft.com/playwright:v1.65.1-noble
     environment:
       PW_IMAGE: *playwright
     commands:
-      - |
+      - &preparer |
         # DejaVu fonts: the image has none (sans-serif = WenQuanYi), the GitHub runners have them.
         # npm package checked against its registry integrity, no apt.
         npm pack --silent --pack-destination /tmp dejavu-fonts-ttf@2.37.3 >/dev/null
@@ -44,5 +46,14 @@ steps:
         GOT=$(node -p "require('@playwright/test/package.json').version")
         echo "Playwright : image $$WANT, dépôt $$GOT"
         [ -n "$$WANT" ] && [ "$$WANT" = "$$GOT" ] || { echo "versions divergentes : changer l'image de .woodpecker/e2e.yml"; exit 1; }
-        npm run build
-        npm run test:e2e
+      - npm run build
+      - npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier
+
+  - name: G5 e2e et captures
+    image: *playwright
+    environment:
+      PW_IMAGE: *playwright
+    commands:
+      - *preparer
+      - npm run build
+      - npm run test:e2e

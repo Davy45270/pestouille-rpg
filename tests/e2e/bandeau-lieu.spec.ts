@@ -11,7 +11,7 @@
 //   dans la boîte de chaque ancêtre qui découpe (`overflow` non visible) ; la boîte du bandeau est dans le viewport.
 // Police : comme en CI (DejaVu), sauf si le jeu charge sa propre police web pour le bandeau.
 import { expect, test } from '@playwright/test';
-import { ecran, ouvrir } from './ecrans-outils';
+import { ecran, feuilleE2e, ouvrir } from './ecrans-outils';
 
 const LIEUX = [
     { id: 'village', nom: 'Village des Lucioles' },
@@ -31,14 +31,12 @@ test.describe('bandeau de lieu en 390×844', () => {
             await expect(bandeau).toBeVisible();
             await expect(bandeau).toHaveText(lieu.nom);
             // Police de la CI, sauf police web chargée par le jeu pour ce bandeau (runbook : débordement DejaVu).
-            await bandeau.evaluate(el => {
+            const policeWeb = await bandeau.evaluate(el => {
                 const premiere = (getComputedStyle(el).fontFamily.split(',')[0] ?? '').replace(/["']/g, '').trim();
                 const chargees = new Set(Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '').trim()));
-                if (chargees.has(premiere)) return;
-                const s = document.createElement('style');
-                s.textContent = '[data-bandeau-lieu],[data-bandeau-lieu] *{font-family:"DejaVu Sans",Verdana,sans-serif !important}';
-                document.head.append(s);
+                return chargees.has(premiere);
             });
+            if (!policeWeb) await feuilleE2e(page, '[data-bandeau-lieu],[data-bandeau-lieu] *{font-family:"DejaVu Sans",Verdana,sans-serif !important}');
             const m = await bandeau.evaluate(el => {
                 const h = el as HTMLElement;
                 const r = h.getBoundingClientRect();

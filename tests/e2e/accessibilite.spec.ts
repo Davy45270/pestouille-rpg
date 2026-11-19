@@ -19,7 +19,7 @@
 //   ÷ `largeurLogique` (voir ecrans-outils.ts).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { ECRANS, ouvrir } from './ecrans-outils';
+import { ECRANS, feuilleE2e, ouvrir } from './ecrans-outils';
 
 const INTERACTIFS = 'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], '
     + '[role="menuitem"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"], [tabindex]:not([tabindex="-1"])';
@@ -104,8 +104,8 @@ async function mesurer(page: Page, png: Buffer, boites: { i: number; x: number; 
 async function contrastes(page: Page): Promise<{ texte: string; ratio: number }[]> {
     await page.evaluate(() => { scrollTo(0, 0); });
     const tous = await textesVisibles(page);
-    const style = await page.addStyleTag({ content: '[data-e2e-texte],[data-e2e-texte] *{color:transparent !important;text-shadow:none !important;'
-        + '-webkit-text-stroke:0 !important;text-decoration-color:transparent !important;caret-color:transparent !important}' });
+    const retirer = await feuilleE2e(page, '[data-e2e-texte],[data-e2e-texte] *{color:transparent !important;text-shadow:none !important;'
+        + '-webkit-text-stroke:0 !important;text-decoration-color:transparent !important;caret-color:transparent !important}');
     const vue = page.viewportSize() ?? { width: 0, height: 0 };
     const resultats: Record<number, number> = {};
     let restants = tous.filter(t => !t.fixe || t.y + t.h <= vue.height);
@@ -123,7 +123,7 @@ async function contrastes(page: Page): Promise<{ texte: string; ratio: number }[
         const faits = new Set(boites.map(b => b.i));
         restants = restants.filter(t => !faits.has(t.i));
     }
-    await style.evaluate(s => { (s as HTMLStyleElement).remove(); });
+    await retirer();
     await page.evaluate(() => { scrollTo(0, 0); });
     return tous.filter(t => t.i in resultats).map(t => ({ texte: t.texte, ratio: Math.round((resultats[t.i] ?? 0) * 100) / 100 }));
 }
