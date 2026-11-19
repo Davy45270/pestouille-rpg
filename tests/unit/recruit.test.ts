@@ -42,6 +42,7 @@ describe('issue', () => {
         const first = soothe(input, true);
         expect(first.battle.rng).toEqual(rollPercent(input.rng)[1]);
         expect(first.events).toContainEqual(expect.objectContaining({ type: 'soothed', targetId: 'mossling' }));
+        expect(first.events).toContainEqual({ type: 'recruited', actorId: 'pestouille', targetId: 'mossling' });
         expect(first.battle.tutorialRecruitDone).toBe(true);
         // affinité -35 : chance 0 ; hors tutoriel l'échec est certain
         const again = soothe(battle(units, { tutorialRecruitDone: true }), true);

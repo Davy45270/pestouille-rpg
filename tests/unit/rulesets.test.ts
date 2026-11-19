@@ -156,7 +156,7 @@ it('[E514][E176][E436] chance de recrutement avec tous les termes et les deux bo
     expect(recruitChance({ ...hero, level: 50 }, foe, 4)).toBe(63);
     const input = v1(hero, { ...foe, recruitable: true });
     const bonuses = { ...rules, items: { healing_herb: { ...rules.items.healing_herb!, recruitBonus: 4 } } };
-    for (const [word, event] of [[3581173236, 'soothed'], [2833374592, 'soothe_failed']] as const) {
+    for (const [word, event] of [[3581173236, 'recruited'], [2833374592, 'soothe_failed']] as const) {
         const result = resolveRound({ ...input, rng: [1, word, 1, 1] }, [recruit], bonuses);
         expect(result.events[0]?.type).toBe(event);
         expect(result.battle.inventory.healing_herb).toBe(0);
@@ -193,7 +193,7 @@ it('[E178][E179][E438][E515][E516] réussite à pleine santé grâce au bonus, s
     const r = resolveRound(b, [recruit], { ...rules, reserveIds: ['enemy#1'], items: {
         healing_herb: { ...rules.items.healing_herb!, recruitBonus: 6 }
     } });
-    expect(r.events[0]?.type).toBe('soothed');
+    expect(r.events[0]?.type).toBe('recruited');
     expect(r.battle.units.map(u => u.id)).toEqual(['hero']);
     expect(r.battle.recruited).toEqual([expect.objectContaining({ id: 'enemy#2', team: 'player' })]);
 });

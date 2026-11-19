@@ -99,7 +99,7 @@ function hit(b: Battle, target: Unit, raw: number, events: BattleEvent[], actorI
     if (target.hp === 0) events.push({ type: 'ko', targetId: target.id });
     if (target.boss && b.bossPhase !== null) {
         const next = bossPhaseFor(target.hp, target.stats.hp, b.bossPhase);
-        if (next !== b.bossPhase) { b.bossPhase = next; events.push({ type: 'boss_phase', targetId: target.id, reason: next }); }
+        if (next !== b.bossPhase) { b.bossPhase = next; events.push({ type: 'boss_phase', actorId: target.id, targetId: target.id, reason: next }); }
     }
 }
 
@@ -193,6 +193,9 @@ function act(b: Battle, cmd: Command, rules: Rules, events: BattleEvent[]): void
         case 'soothe': {
             const result = resolveRecruit(b, actor, cmd.targetId, rules, cmd.type === 'recruit' ? cmd.itemId : undefined);
             Object.assign(b, result.battle);
+            if (cmd.type === 'soothe' && result.event.type === 'recruited') {
+                events.push({ ...result.event, type: 'soothed' });
+            }
             events.push(result.event);
             return;
         }

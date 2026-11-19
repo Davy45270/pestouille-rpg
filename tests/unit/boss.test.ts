@@ -26,7 +26,7 @@ describe('phases de Roncier', () => {
         const b = battle([unit('h', 'player', { s: { attack: 30 } }), boss(135)]);
         const r = resolveRound(b, [{ type: 'attack', actorId: 'h', targetId: 'roncier' }], rules);
         expect(r.battle.bossPhase).toBe('C');
-        expect(r.events).toContainEqual({ type: 'boss_phase', targetId: 'roncier', reason: 'C' });
+        expect(r.events).toContainEqual({ type: 'boss_phase', actorId: 'roncier', targetId: 'roncier', reason: 'C' });
     });
     it('[E401] feu x1,5 en phase C seulement ; résistance physique en phase B (dégâts / 2)', () => {
         expect(roncier.phases.find(phase => phase.id === 'C')).toEqual({

@@ -57,5 +57,5 @@ export function resolveRecruit(
     do { id = `${target.definitionId}#${++battle.recruitCount}`; } while (reserved.has(id));
     battle.units = battle.units.filter(u => u.id !== targetId);
     battle.recruited.push({ ...structuredClone(target), id, team: 'player' });
-    return { battle, event: event('soothed') };
+    return { battle, event: event('recruited') };
 }

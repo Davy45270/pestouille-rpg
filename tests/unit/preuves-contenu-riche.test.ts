@@ -482,13 +482,13 @@ const apaisement = () => resolveRound(battle([unit('pestouille', 'player'),
 [{ type: 'soothe', actorId: 'pestouille', targetId: 'mossling' }], { ...rules, tutorialRecruit: true });
 
 describe('contrat du moteur', () => {
-    it.fails('[E123 à coder] boss_phase porte actorId, l\'identifiant du boss', () => {
+    it('[E123] boss_phase porte actorId, l\'identifiant du boss', () => {
         expect(phaseC().events).toContainEqual(expect.objectContaining({ type: 'boss_phase', actorId: BOSS, targetId: BOSS, reason: 'C' }));
     });
     it('contre-épreuve : le changement de phase est bien émis ; l\'oracle ne rougit que pour actorId', () => {
         expect(phaseC().events).toContainEqual(expect.objectContaining({ type: 'boss_phase', targetId: BOSS, reason: 'C' }));
     });
-    it.fails('[E178 à coder] une créature qui entre en réserve émet recruited ; Apaiser émet soothed puis recruited', () => {
+    it('[E178] une créature qui entre en réserve émet recruited ; Apaiser émet soothed puis recruited', () => {
         const r = recrue().events.map(e => e.type);
         expect(r).toContain('recruited');
         expect(r).not.toContain('soothed');
