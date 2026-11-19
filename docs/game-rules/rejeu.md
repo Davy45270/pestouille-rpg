@@ -45,6 +45,19 @@ Voir [les vecteurs RNG](../../tests/unit/rng.test.ts), [les données de sauvegar
 
 ## Mesure des rencontres
 
+Le bot joue le parcours principal v1.0 depuis le village avec quatre héros. Il choisit Mage ou Guérisseur pour Lila, passe par les lieux de repos et utilise les compétences apprises et les objets de son sac. Les quêtes secondaires restent facultatives pour ces deux groupes de référence. La simulation reprend les états des héros et l’inventaire au premier engagement de chaque rencontre, puis rejoue cette rencontre sur 1 000 graines.
+
+| Rencontre | Normal, Mage | Normal, Guérisseur | Tactique, Mage | Tactique, Guérisseur |
+| --- | ---: | ---: | ---: | ---: |
+| Orée | 88,5 % | 85,5 % | 67,8 % | 66,1 % |
+| Clairière | 86,9 % | 86,9 % | 64,9 % | 65,0 % |
+| Source | 85,0 % | 85,8 % | 66,2 % | 65,1 % |
+| Roncier | 82,4 % | 85,1 % | 64,9 % | 60,3 % |
+
+Les seize cas respectent les plages de 75 à 95 % en normal et de 50 à 80 % en tactique. Les 16 000 essais se terminent en victoire ou en défaite. Les profils de la tranche verticale restent disponibles pour rejouer son journal historique.
+
+### Mesure antérieure sur groupes assemblés pour la simulation
+
 Chaque cellule donne les victoires sur 1 000 essais. Les héros commencent
 aux niveaux déclarés. La composition avec recrue remplace Borin par Moussin
 dans le slice et par Gouttine dans le MVP. À l’orée, la simulation du slice

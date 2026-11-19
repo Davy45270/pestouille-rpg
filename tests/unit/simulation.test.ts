@@ -1,8 +1,9 @@
 import fc from 'fast-check';
 import { expect, it } from 'vitest';
-import { campaignEncounter, createBattle, newGame, seedRng, nextU32, resolveRound, simulateEncounter, stateHash, statsAt, type Command, type Unit } from '@pestouille/engine';
+import { campaignEncounter, createBattle, seedRng, nextU32, resolveRound, simulateEncounter, stateHash, type Command, type GameState } from '@pestouille/engine';
+import { campaignRuleset } from '../../web/campaign';
 import { rules, unit } from './helpers';
-import { data, partyCommands } from './slice-bot';
+import { data, partyCommands, playSlice } from './slice-bot';
 
 it('[E394][E530] simulateur rejoue mille combats de référence par défaut', () => {
     const init = { seed: 'simulation', rulesetVersion: 'v1.0' as const, units: [
@@ -17,41 +18,45 @@ it('[E394][E530] simulateur rejoue mille combats de référence par défaut', ()
     expect(init.units[1]?.hp).toBe(1);
 });
 
-it('[E198][E199][E200] mille combats par rencontre, version, mode et composition de référence', () => {
-    const game = newGame(data, 'balance');
-    const party: Unit[] = Object.entries(data.heroes).map(([id, hero]) =>
-        unit(id, 'player', { level: hero.level, element: hero.element,
-            s: statsAt(hero.baseStats, hero.growth, hero.level) }));
-    const encounterIds = [...Object.keys(data.encounters), data.boss.unit.definitionId].sort();
-    expect(encounterIds).toEqual(['forest_glade', 'forest_intro', 'forest_spring', 'roncier']);
-    for (const rulesetVersion of ['slice-1.1', 'v1.0'] as const) {
-        const recruit = rulesetVersion === 'slice-1.1'
-            ? data.encounters.forest_intro?.foes.find(foe => foe.definitionId === 'mossling')
-            : data.encounters.forest_spring?.foes.find(foe => foe.definitionId === 'dewdrop');
-        if (!recruit) throw new Error('Recrue attendue');
-        const withRecruit = party.map(hero => hero.id === 'borin' ? unit(`${recruit.definitionId}#1`, 'player', {
-            definitionId: recruit.definitionId, level: recruit.level, element: recruit.element, s: recruit.stats
-        }) : hero);
-        for (const id of encounterIds) for (const [build, group] of [['sans recrue', party], ['recrue active', withRecruit]] as const) {
-            const tutorial = rulesetVersion === 'slice-1.1' && id === 'forest_intro';
-            for (const difficulty of ['story', 'tactical'] as const) {
-                const { enemies, balance, boss } = campaignEncounter(data, id, rulesetVersion, true, difficulty);
-                const totals = simulateEncounter({
-                    seed: `${rulesetVersion}:${id}:${difficulty}:${build}`, rulesetVersion, units: [...group, ...enemies],
-                    tutorialRecruitDone: !tutorial, difficulty, ...(balance === undefined ? {} : { balance })
-                }, { ...data.rules, tutorialRecruit: tutorial }, {
-                    ...(boss === undefined ? {} : { boss }),
-                    player: battle => partyCommands({ ...game, battle }, data)
-                });
-                expect(Object.values(totals).reduce((a, b) => a + b, 0)).toBe(1000);
-                const [min, max] = difficulty === 'story' ? [750, 950] : [500, 800];
-                const label = `${rulesetVersion} · ${id} · ${difficulty} · ${build}`;
-                expect.soft(totals.victory, label).toBeGreaterThanOrEqual(min);
-                expect.soft(totals.victory, label).toBeLessThanOrEqual(max);
-                console.info(label, totals);
-            }
-        }
-    }
+const referenceBuilds = [
+    ['story', 'mage'], ['story', 'healer'], ['tactical', 'mage'], ['tactical', 'healer']
+] as const;
+
+it.each(referenceBuilds)('[E198][E199][E200] mille combats par rencontre du parcours réel en %s avec Lila %s', (difficulty, job) => {
+    const seen = new Set<string>();
+    const simulate = (game: GameState, strategy: Parameters<typeof partyCommands>[2]): void => {
+        const battle = game.battle;
+        const event = data.nodes[game.node]?.event;
+        const id = event?.kind === 'battle' ? event.encounter : data.boss.unit.definitionId;
+        if (!battle || seen.has(id)) return;
+        seen.add(id);
+
+        const players = battle.units.filter(unit => unit.team === 'player');
+        expect(players.map(unit => unit.id).sort()).toEqual(['borin', 'lila', 'nox', 'pestouille']);
+        expect(players.find(unit => unit.id === 'lila')?.skills).toEqual(data.startingJobs?.['lila']?.[job]?.skills);
+        expect(battle.inventory).toEqual(game.inventory);
+        const { enemies, balance, boss } = campaignEncounter(data, id, game.rulesetVersion, players.length === 4, difficulty);
+        const totals = simulateEncounter({
+            seed: `${game.rulesetVersion}:${id}:${difficulty}:${job}`, rulesetVersion: game.rulesetVersion, units: [...players, ...enemies],
+            inventory: battle.inventory, tutorialRecruitDone: battle.tutorialRecruitDone, difficulty,
+            ...(balance === undefined ? {} : { balance })
+        }, { ...data.rules, tutorialRecruit: !battle.tutorialRecruitDone, reserveIds: game.reserve.map(member => member.id) }, {
+            ...(boss === undefined ? {} : { boss }),
+            player: current => partyCommands({ ...game, battle: current }, data, strategy)
+        });
+        expect(totals.unfinished).toBe(0);
+        expect(Object.values(totals).reduce((a, b) => a + b, 0)).toBe(1000);
+        const [min, max] = difficulty === 'story' ? [750, 950] : [500, 800];
+        const label = `${game.rulesetVersion} · ${id} · ${difficulty} · ${job}`;
+        expect.soft(totals.victory, label).toBeGreaterThanOrEqual(min);
+        expect.soft(totals.victory, label).toBeLessThanOrEqual(max);
+        console.info(label, totals);
+    };
+    const run = playSlice(`balance:${campaignRuleset}:${difficulty}:${job}`, data, campaignRuleset, false, {
+        difficulty, job, useResources: true, restBeforeBattle: true, onBattle: simulate
+    });
+    expect(run.state.finished).toBe(true);
+    expect([...seen].sort()).toEqual(['forest_glade', 'forest_intro', 'forest_spring', 'roncier']);
 }, 90000);
 
 it('la variation de rencontre est bornée, rejouable et découplée des statistiques du groupe', () => {
