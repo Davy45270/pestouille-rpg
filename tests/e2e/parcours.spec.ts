@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { ReplayLog } from '@pestouille/engine';
-import { capture, demarrer, jouerCommande, lancer } from './outils';
+import { activer, capture, demarrer, jouerCommande, lancer } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 const { checkpoints } = JSON.parse(readFileSync('content/world/world_graph.json', 'utf8')) as { checkpoints: string[] };
@@ -12,6 +12,16 @@ test.use({ bypassCSP: false });
 test('[E374] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
     await demarrer(page, info, '/?graine=slice');
     const body = page.locator('body');
+    await expect(body).toHaveAttribute('data-x', '16');
+    const pas = async (dir: 'left' | 'right', key: string): Promise<void> => {
+        if (info.project.use.hasTouch) await activer(page, info, page.locator(`#actions [data-dir="${dir}"]`));
+        else await page.keyboard.press(key);
+    };
+    await pas('right', 'ArrowRight');
+    await expect(body).toHaveAttribute('data-x', '17');
+    await pas('left', 'ArrowLeft');
+    await expect(body).toHaveAttribute('data-x', '16');
+
     let defeats = 0;
     let repos = await body.getAttribute('data-node');
     for (const action of log.actions) {
@@ -46,4 +56,15 @@ test('[E374] de la place du village au Roncier, clavier et tactile avec reprise 
     await expect(page.locator('#journal')).toContainText('Objet obtenu : Première flamme');
     await expect(page.locator('#hud [aria-label="première flamme"]')).toBeVisible();
     await info.attach('fin-premiere-flamme', { path: await capture(page, info.outputPath('fin-premiere-flamme.png')), contentType: 'image/png' });
+    await activer(page, info, page.getByRole('button', { name: 'Fermer', exact: true }));
+    for (const to of ['temple.antechamber', 'temple.key', 'temple.switches', 'temple.blocks', 'temple.hall',
+        'forest.temple_gate', 'forest.entry', 'village.forest_gate', 'village.place']) {
+        await jouerCommande(page, info, { type: 'move', to });
+        await expect(body).toHaveAttribute('data-node', to);
+    }
+    await expect(body).toHaveAttribute('data-sauvegarde', 'ok');
+    await page.reload();
+    await lancer(page, info, true);
+    await expect(body).toHaveAttribute('data-node', 'village.place');
+    await expect(page.locator('#hud [aria-label="première flamme"]')).toBeVisible();
 });

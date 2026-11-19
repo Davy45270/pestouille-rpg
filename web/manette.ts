@@ -1,9 +1,12 @@
-export function brancherManette(): void {
+import type { Dir } from '@pestouille/engine';
+
+export function brancherManette(move: (dir: Dir) => boolean): void {
     let previous = new Set<number>();
+    let previousStick: Dir | undefined;
     const poll = (): void => {
         let pad: Gamepad | null | undefined;
         try { pad = navigator.getGamepads().find(g => g?.mapping === 'standard'); }
-        catch { return; }
+        catch { /* Le navigateur peut refuser temporairement l’accès à la manette. */ }
         const pressed = new Set([0, 12, 13, 14, 15].filter(i => pad?.buttons[i]?.pressed));
         const direction = [12, 13, 14, 15].find(i => pressed.has(i) && !previous.has(i));
         if (direction !== undefined) {
@@ -15,6 +18,11 @@ export function brancherManette(): void {
             all[next]?.focus();
         }
         if (pressed.has(0) && !previous.has(0) && document.activeElement instanceof HTMLButtonElement) document.activeElement.click();
+        const x = pad?.axes[0] ?? 0, y = pad?.axes[1] ?? 0;
+        const stick = Math.abs(x) > Math.abs(y) && Math.abs(x) > 0.55 ? (x < 0 ? 'left' : 'right')
+            : Math.abs(y) > 0.55 ? (y < 0 ? 'up' : 'down') : undefined;
+        if (stick && stick !== previousStick) move(stick);
+        previousStick = stick;
         previous = pressed;
         requestAnimationFrame(poll);
     };

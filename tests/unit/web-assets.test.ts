@@ -3,17 +3,28 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkAssets, budgetProblems } from '../../scripts/assets-check';
-import { POSITIONS, paths } from '../../web/layout';
-import { atlases, heroArt, heroes, texture, usedTextures } from '../../web/sprites';
+import { HEIGHT, mapProjection, WIDTH } from '../../web/layout';
+import { atlases, backgrounds, heroArt, heroes, texture, usedTextures } from '../../web/sprites';
 import { data } from './slice-bot';
 
 const checks = checkAssets(process.cwd());
 
 describe('ressources de l’interface', () => {
-    it('chaque lieu du monde a une position et chaque chemin relie deux lieux placés', () => {
-        const nodes = Object.entries(data.world.regions).flatMap(([r, ns]) => ns.map(n => `${r}.${n}`));
-        expect(nodes.filter(n => !POSITIONS[n])).toEqual([]);
-        for (const r of Object.keys(data.world.regions)) for (const [a, b] of paths(data.world, r)) expect([POSITIONS[a], POSITIONS[b]].every(Boolean)).toBe(true);
+    it('projette les cases dans le cadre entier du fond avec une seule échelle', () => {
+        for (const background of [backgrounds.village, backgrounds.forest, backgrounds.temple]) {
+            const { atlas, frame } = texture(background);
+            const box = atlas?.frames[frame]?.frame;
+            if (!box) throw new Error(`Fond absent de son atlas : ${background}`);
+            const { scale, cellWidth, cellHeight, point } = mapProjection({ width: 32, height: 24 }, { width: box.w, height: box.h });
+            expect(cellWidth * 32).toBeCloseTo(box.w * scale);
+            expect(cellHeight * 24).toBeCloseTo(box.h * scale);
+            expect(cellWidth * 32).toBeLessThanOrEqual(WIDTH);
+            expect(cellHeight * 24).toBeLessThanOrEqual(HEIGHT);
+            const [x, y] = point({ x: 0, y: 0 });
+            const [nextX, nextY] = point({ x: 1, y: 1 });
+            expect(nextX - x).toBeCloseTo(cellWidth);
+            expect(nextY - y).toBeCloseTo(cellHeight);
+        }
     });
     it('[E013] les images des planches sont attribuées sous licence CC-BY-4.0', () => { expect(checks.licences).toEqual([]); });
     it('[E1046] les fichiers livrés ont des empreintes exactes dans les deux sens', () => { expect(checks.empreintes).toEqual([]); });

@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
-import { deserialize, newGame, SaveError, serialize, step, type BattleEvent, type GameAction, type GameState } from '@pestouille/engine';
+import { adjacentTile, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, solved, step, type BattleEvent, type Dir, type GameAction, type GameState } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from './animation-check';
 import { data } from './content';
-import { HEIGHT, WIDTH } from './layout';
+import { HEIGHT, STEP_MS, WIDTH } from './layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
@@ -25,6 +25,7 @@ if (!etape) {
 }
 let pending = Promise.resolve();
 let saveVersion = 0;
+let walking = false;
 
 const view = new GameView(() => {
     ready = true;
@@ -33,7 +34,7 @@ const view = new GameView(() => {
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     document.body.dataset.pret = 'oui';
 });
-const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, restart, options, configure);
+const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, restart, options, configure);
 
 function configure(next: Options): void {
     options = next;
@@ -54,15 +55,51 @@ function draw(action?: GameAction, events?: readonly BattleEvent[]): void {
 }
 
 function apply(action: GameAction): void {
-    if (!state) return;
+    if (!state || walking) return;
+    if (action.type === 'move') {
+        const route = gridRoute(state, data, action.to);
+        if (route?.length) { void follow(route); }
+        else if (!route) panel.log(['Passage fermé.']);
+        return;
+    }
+    if (dispatch(action)) save();
+}
+
+async function follow(route: readonly GameAction[]): Promise<void> {
+    walking = true;
+    if (!etape) {
+        saveVersion++;
+        document.body.dataset.sauvegarde = 'en-cours';
+    }
+    try {
+        for (const [index, action] of route.entries()) {
+            if (!dispatch(action) || state?.battle) break;
+            if (index < route.length - 1 && !options.mouvementReduit) {
+                await new Promise<void>(resolve => { window.setTimeout(resolve, STEP_MS); });
+            }
+        }
+    } finally {
+        walking = false;
+        save();
+    }
+}
+
+function dispatch(action: GameAction): boolean {
+    if (!state) return false;
+    const previous = state;
     const wasFinished = state.finished;
     const r = step(state, data, action);
     state = r.state;
     panel.log([...narrate(r.events, data), ...r.lines]);
+    if (state === previous) return false;
     draw(action, r.events);
     if (!wasFinished && state.finished) panel.ouvrir('victoire', state, data);
-    if (etape) return;
-    const snapshot = serialize(r.state);
+    return true;
+}
+
+function save(): void {
+    if (etape || !state) return;
+    const snapshot = serialize(state);
     const version = ++saveVersion;
     document.body.dataset.sauvegarde = 'en-cours';
     pending = pending.then(async () => {
@@ -74,6 +111,7 @@ function apply(action: GameAction): void {
 }
 
 function restart(): void {
+    if (walking) return;
     if (!etape) {
         saveVersion++;
         delete document.body.dataset.sauvegarde;
@@ -82,6 +120,9 @@ function restart(): void {
     }
     panel.resetDraft();
     state = newGame(data, seed());
+    const initial = gridPosition(state, data);
+    const map = initial && data.maps?.[initial.mapId];
+    if (map) state.grid = { mapId: map.id, at: { ...map.spawn } };
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
 }
@@ -137,11 +178,23 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     animations: () => structuredClone(animationChecks)
 }) });
 
+function moveDirection(dir: Dir): boolean {
+    if (!state || state.battle || panel.ficheOuverte) return false;
+    if (state.puzzle?.kind === 'blocks' && !solved(state.puzzle)) {
+        apply({ type: 'push', dir });
+        return true;
+    }
+    const position = gridPosition(state, data);
+    if (!position) return false;
+    apply({ type: 'walk', to: adjacentTile(position.at, dir) });
+    return true;
+}
+
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.fermerFiche()) { event.preventDefault(); return; }
-    if (state?.puzzle?.kind !== 'blocks' || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
     const dir = directionPour(options, event.key);
-    if (dir) { event.preventDefault(); apply({ type: 'push', dir }); }
+    if (dir && moveDirection(dir)) event.preventDefault();
 });
-brancherManette();
+brancherManette(moveDirection);
 void boot();

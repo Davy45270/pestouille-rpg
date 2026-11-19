@@ -1,4 +1,4 @@
-import { exits, maxStats, type Command, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
+import { exits, gridExits, gridPosition, maxStats, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
 import { REGION_LABELS, regionOf } from './layout';
 import { directions, remapper, type Options } from './options';
 import { commands, foeArt, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from './sprites';
@@ -58,7 +58,7 @@ export class Panel {
     private opener: HTMLElement | undefined;
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
-        private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {}
+        private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {}
 
     resetDraft(): void {
         this.draft = { chosen: [], pick: null };
@@ -103,6 +103,8 @@ export class Panel {
         this.root.querySelector<HTMLElement>('#fiche button, #fiche select')?.focus({ preventScroll: true });
     }
 
+    get ficheOuverte(): boolean { return this.fiche !== undefined; }
+
     fermerFiche(): boolean {
         const p = this.root.querySelector<HTMLElement>('#fiche');
         if (!this.fiche || !p) return false;
@@ -114,6 +116,12 @@ export class Panel {
         const region = regionOf(s.node);
         document.body.dataset.mode = s.battle ? 'combat' : s.puzzle ? 'enigme' : s.finished ? 'fin' : 'exploration';
         document.body.dataset.node = s.node;
+        const position = gridPosition(s, d);
+        if (position) {
+            document.body.dataset.map = position.mapId;
+            document.body.dataset.x = String(position.at.x);
+            document.body.dataset.y = String(position.at.y);
+        }
         const jeu = document.querySelector<HTMLElement>('#jeu');
         if (jeu) {
             if (!s.battle) jeu.dataset.lieu = regionDom(s.node);
@@ -139,18 +147,40 @@ export class Panel {
         const a = this.root.querySelector<HTMLElement>('#actions');
         if (!a) return;
         a.hidden = false;
-        const focus = a.contains(document.activeElement);
+        const previous = document.activeElement instanceof HTMLElement && a.contains(document.activeElement) ? document.activeElement : undefined;
+        const direction = previous?.dataset.dir;
         a.replaceChildren();
         if (s.battle) this.battle(a, s, d);
         else {
             if (s.puzzle) this.puzzle(a, s);
+            if (position && (s.puzzle?.kind !== 'blocks' || solved(s.puzzle))) {
+                const movement = node('div', undefined, 'rangee');
+                for (const dir of directions) {
+                    movement.append(button(directionsFr[dir], () => { this.move(dir); }, { 'data-dir': dir }));
+                }
+                a.append(movement);
+            }
+            const passages = gridExits(s, d);
+            if (passages.length) {
+                const links = node('div', undefined, 'rangee');
+                for (const { id, to, open } of passages) {
+                    const destination = REGION_LABELS[regionOf(to)] ?? d.nodes[to]?.name ?? to;
+                    const label = open ? `Passer vers ${destination}` : `Passage fermé vers ${destination}`;
+                    const control = button(label, () => { this.act({ type: 'use_exit', id }); }, { 'data-exit': id });
+                    control.disabled = !open;
+                    links.append(control);
+                }
+                a.append(links);
+            }
             a.append(node('h2', 'Aller vers'));
             const row = node('div', undefined, 'rangee');
             for (const n of exits(d.world, s.node, s.flags)) row.append(button(d.nodes[n]?.name ?? n, () => { this.act({ type: 'move', to: n }); }, { 'data-go': n }));
             a.append(row);
             const other = node('div', undefined, 'rangee discret');
             const event = d.nodes[s.node]?.event;
-            if (event?.kind === 'talk' || event?.kind === 'join') {
+            const at = d.mapLocations?.[s.node]?.at;
+            const close = at && position && Math.abs(at.x - position.at.x) + Math.abs(at.y - position.at.y) <= 1;
+            if ((!position || close) && (event?.kind === 'talk' || event?.kind === 'join')) {
                 const dialogue = button('Parler', () => { this.opener = dialogue; this.ouvrir('dialogue', s, d); });
                 other.append(dialogue);
             }
@@ -158,7 +188,11 @@ export class Panel {
             a.append(other);
         }
         this.renderFiche(s, d);
-        if (focus && !this.fiche) a.querySelector<HTMLElement>('button:not(:disabled)')?.focus({ preventScroll: true });
+        if (previous && !this.fiche) {
+            const next = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
+                .find(b => direction !== undefined && b.dataset.dir === direction);
+            (next ?? a.querySelector<HTMLElement>('button:not(:disabled)'))?.focus({ preventScroll: true });
+        }
     }
 
     private hud(s: GameState, d: GameData): void {
@@ -348,7 +382,7 @@ export class Panel {
         check('Contraste renforcé', this.options.contraste, contraste => { change({ contraste }); });
         select('Vitesse des messages', 'vitesse-messages', [[0, 'Instantanée'], [350, 'Rapide'], [750, 'Lente']], this.options.messages, messages => { change({ messages }); });
         const fieldset = node('fieldset');
-        fieldset.append(node('legend', 'Touches de l’énigme'));
+        fieldset.append(node('legend', 'Touches de déplacement'));
         const fields = new Map(directions.map(dir => {
             const field = node('label', directionsFr[dir]);
             const input = node('input');
@@ -376,6 +410,7 @@ export class Panel {
         const row = document.createElement('div');
         row.className = 'rangee';
         if (p.kind === 'blocks') {
+            if (solved(p)) return;
             for (const [dir, t] of [['up', '↑ Haut'], ['left', '← Gauche'], ['down', '↓ Bas'], ['right', '→ Droite']] as const) {
                 row.append(button(t, () => { this.act({ type: 'push', dir }); }, { 'data-dir': dir }));
             }

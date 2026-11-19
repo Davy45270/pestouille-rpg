@@ -1,11 +1,15 @@
 // La scène affiche uniquement des illustrations livrées et lit l'état produit par le moteur.
 import Phaser from 'phaser';
-import type { BattleEvent, GameAction, GameState } from '@pestouille/engine';
-import { HEIGHT, POSITIONS, regionOf, WIDTH } from './layout';
+import { blockTile, canEnter, exitDestination, gridNode, gridPosition, samePoint,
+    type BattleEvent, type GameAction, type GameState, type GridPosition, type TilePoint
+} from '@pestouille/engine';
+import { data } from './content';
+import { HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
 import { assetUrl, atlases, backgrounds, foeArt, heroArt, landmarks, redrawn, texture } from './sprites';
 
 export class GameView extends Phaser.Scene {
-    private previousNode: string | undefined;
+    private previousPosition: GridPosition | undefined;
+    private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
     reduced = false;
 
     constructor(private readonly ready: () => void) { super('vue'); }
@@ -59,46 +63,88 @@ export class GameView extends Phaser.Scene {
         image.setScale(scale);
     }
 
-    private hero(id: string, definition: string, x: number, y: number, moving: boolean, old?: [number, number]): Phaser.GameObjects.Sprite {
+    private hero(id: string, definition: string, x: number, y: number): Phaser.GameObjects.Sprite {
         const art = heroArt(id);
         const hero = this.sprite(art?.face ?? foeArt(definition), x, y, 83);
-        if (!art || this.reduced) return hero;
-        hero.play(moving ? art.walk : art.idle);
-        if (moving && old) {
-            hero.setPosition(...old);
-            this.tweens.add({ targets: hero, x, y, duration: 470, onComplete: () => { hero.play(art.idle); } });
-        }
+        if (art && !this.reduced) hero.play(art.idle);
         return hero;
     }
 
     render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = []): void {
+        const position = s && !s.battle ? gridPosition(s, data) : undefined;
+        const sameMap = position && position.mapId === this.previousPosition?.mapId;
+        const party = new Set(sameMap ? s?.party.map(member => member.id) : []);
+        for (const id of this.partySprites.keys()) {
+            if (!party.has(id)) this.partySprites.delete(id);
+        }
+        const retained = new Set(this.partySprites.values());
         this.tweens.killAll();
-        this.children.removeAll(true);
-        if (!s) { this.backdrop(backgrounds.village); return; }
-        if (s.battle) this.battle(s, action, events);
-        else this.world(s, action?.type === 'battle' && s.finished);
-        this.previousNode = s.node;
+        for (const child of [...this.children.list]) {
+            if (!(child instanceof Phaser.GameObjects.Sprite) || !retained.has(child) || this.reduced) {
+                child.destroy();
+            }
+        }
+        if (this.reduced) this.partySprites.clear();
+        if (!s) this.backdrop(backgrounds.village);
+        else if (s.battle) this.battle(s, action, events);
+        else if (position) this.world(s, position, action?.type === 'battle' && s.finished);
+        this.previousPosition = position;
     }
 
-    private world(s: GameState, victory: boolean): void {
+    private world(s: GameState, position: GridPosition, victory: boolean): void {
         const region = regionOf(s.node);
         const background = region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
-        this.backdrop(background);
-        const [x, y] = POSITIONS[s.node] ?? [240, 180];
-        const sameRegion = this.previousNode !== undefined && regionOf(this.previousNode) === region;
-        const old = sameRegion && this.previousNode ? POSITIONS[this.previousNode] : undefined;
-        if (s.puzzle) { this.puzzle(s); return; }
-        for (const [node, names] of Object.entries(landmarks)) {
-            if (regionOf(node) !== region) continue;
-            const [nx, ny] = POSITIONS[node] ?? [240, 180];
-            names.forEach((name, i) => this.sprite(name, nx * 2 + (i - (names.length - 1) / 2) * 42, ny * 2 - 30, 68));
+        const { key, frame } = texture(background);
+        const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
+        const map = data.maps?.[position.mapId];
+        if (!map) return;
+        const projection = mapProjection(map, image);
+        image.setScale(projection.scale);
+        const { point, cellWidth, cellHeight } = projection;
+
+        for (const [node, location] of Object.entries(data.mapLocations ?? {})) {
+            if (location.mapId !== map.id || !node.startsWith(`${region}.`)) continue;
+            const active = !s.cleared.includes(node);
+            const event = data.nodes[node]?.event;
+            const foe = event?.kind === 'battle' ? data.encounters[event.encounter]?.foes[0]?.definitionId
+                : event?.kind === 'boss' ? data.boss.unit.definitionId : undefined;
+            if ((foe && !active) || (event?.kind === 'chest' && !active)
+                || (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle))) continue;
+            const [x, y] = point(location.at);
+            const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
+            art.forEach((name, i) => this.sprite(name, x + (i - (art.length - 1) / 2) * 18, y, foe ? 54 : 42).setDepth(y));
+            if (art.length && !canEnter(data.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);
         }
-        s.party.forEach((m, i) => {
-            const offset = (i - (s.party.length - 1) / 2) * 46;
-            const target = Math.max(42, Math.min(WIDTH - 42, x * 2 + offset));
-            const hero = this.hero(m.id, m.definitionId, target, y * 2 + 45, !!old && this.previousNode !== s.node,
-                old ? [old[0] * 2 + offset, old[1] * 2 + 45] : undefined);
-            if (victory && !this.reduced && m.id === 'pestouille') hero.play('p02-pestouille/pestouille/victory');
+        for (const exit of map.exits) {
+            if (gridNode(data, map.id, exit.at) || !exitDestination(data, map.id, exit)) continue;
+            const [x, y] = point(exit.at);
+            this.sprite('panneau', x, y, 38).setDepth(y);
+        }
+
+        if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));
+        const [x, y] = point(position.at);
+        const previous = this.previousPosition;
+        const moving = previous?.mapId === map.id && !samePoint(previous.at, position.at);
+        s.party.forEach((member, index) => {
+            const offset = (index - (s.party.length - 1) / 2) * cellWidth * 0.63;
+            const targetX = Phaser.Math.Clamp(x + offset, 20, WIDTH - 20), targetY = y + 3;
+            const art = heroArt(member.id);
+            let hero = this.partySprites.get(member.id);
+            if (!hero) {
+                hero = this.sprite(art?.face ?? foeArt(member.definitionId), targetX, targetY, 44);
+                this.partySprites.set(member.id, hero);
+            }
+            const sprite = hero.setDepth(targetY);
+            if (moving && !this.reduced) {
+                if (position.at.x !== previous.at.x) sprite.setFlipX(position.at.x < previous.at.x);
+                if (art) sprite.play(art.walk, true);
+                this.tweens.add({ targets: sprite, x: targetX, y: targetY, duration: STEP_MS + 20,
+                    onComplete: () => { if (art) sprite.play(art.idle, true); } });
+            } else {
+                sprite.setPosition(targetX, targetY);
+                if (art && !this.reduced) sprite.play(art.idle, true);
+            }
+            if (victory && !this.reduced && member.id === 'pestouille') sprite.play('p02-pestouille/pestouille/victory');
         });
     }
 
@@ -107,7 +153,7 @@ export class GameView extends Phaser.Scene {
         if (!battle) return;
         this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
         battle.units.filter(u => u.team === 'player').forEach((u, i) => {
-            const sprite = this.hero(u.id, u.definitionId, 210 + (i % 2) * 90, 305 + i * 57, false);
+            const sprite = this.hero(u.id, u.definitionId, 210 + (i % 2) * 90, 305 + i * 57);
             if (u.hp <= 0) { sprite.setAlpha(0.3).stop(); return; }
             if (this.reduced || action?.type !== 'battle') return;
             const art = heroArt(u.id);
@@ -129,21 +175,26 @@ export class GameView extends Phaser.Scene {
         });
     }
 
-    private puzzle(s: GameState): void {
+    private puzzle(s: GameState, point: (at: TilePoint) => [number, number], tile: number): void {
         const puzzle = s.puzzle;
-        if (!puzzle) return;
+        const anchor = data.mapLocations?.[s.node]?.at;
+        if (!puzzle || !anchor) return;
         if (puzzle.kind === 'switches') {
-            puzzle.on.forEach((on, i) => this.sprite('lanterne', 270 + i * 140, 340, 120).setAlpha(on ? 1 : 0.5));
+            puzzle.on.forEach((on, i) => {
+                const [x, y] = point({ x: anchor.x - 1 + i, y: anchor.y - 1 });
+                this.sprite('lanterne', x, y, tile * 1.5).setAlpha(on ? 1 : 0.45).setDepth(y);
+            });
             return;
         }
-        const tile = 72;
-        const x = (column: number): number => WIDTH / 2 + (column + 0.5 - (puzzle.map[0]?.length ?? 0) / 2) * tile;
-        const y = (row: number): number => 115 + (row + 1) * tile;
-        puzzle.map.forEach((row, j) => row.split('').forEach((cell, i) => {
-            this.sprite(cell === '#' ? 'bloc-pierre' : 'dalles', x(i), y(j), tile);
-        }));
-        this.sprite('plaque-pression', x(puzzle.plate[0]), y(puzzle.plate[1]), tile);
-        this.sprite('bloc-pousser', x(puzzle.block[0]), y(puzzle.block[1]), tile);
-        this.hero('pestouille', 'pestouille', x(puzzle.player[0]), y(puzzle.player[1]), false);
+        const cell = (column: number, row: number): [number, number] => point(blockTile(anchor, column, row));
+        for (const [row, cells] of puzzle.map.entries()) {
+            for (const [column, terrain] of Array.from(cells).entries()) {
+                const [x, y] = cell(column, row);
+                this.sprite(terrain === '#' ? 'bloc-pierre' : 'dalles', x, y, tile);
+            }
+        }
+        this.sprite('plaque-pression', ...cell(...puzzle.plate), tile);
+        const [x, y] = cell(...puzzle.block);
+        this.sprite('bloc-pousser', x, y, tile * 1.35).setDepth(y + 1);
     }
 }
