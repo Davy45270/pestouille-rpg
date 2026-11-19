@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { activer, demarrer, lancer } from './outils';
 
-test.use({ bypassCSP: false });
-
 test('[E087] le réglage agrandit le texte et persiste après rechargement', async ({ page }, info) => {
     await demarrer(page, info);
     const options = page.getByRole('button', { name: 'Options' });

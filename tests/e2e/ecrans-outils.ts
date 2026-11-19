@@ -56,6 +56,27 @@ export async function ouvrir(page: Page, e: Ecran): Promise<void> {
     expect(erreurs, `écran ${e.id} : exceptions de page`).toEqual([]);
 }
 
+/**
+ * Ajoute une feuille de style temporaire de mesure sans relâcher la CSP : un `<style>` ajouté par le test serait refusé
+ * par `style-src 'self'`, une feuille construite (CSSOM, `adoptedStyleSheets`) ne l'est pas. Rend la fonction qui la retire.
+ */
+export async function feuilleE2e(page: Page, css: string): Promise<() => Promise<void>> {
+    const id = await page.evaluate(texte => {
+        const f = new CSSStyleSheet();
+        f.replaceSync(texte);
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, f];
+        const w = window as unknown as { __feuillesE2e?: CSSStyleSheet[] };
+        w.__feuillesE2e = [...(w.__feuillesE2e ?? []), f];
+        return w.__feuillesE2e.length - 1;
+    }, css);
+    return async () => {
+        await page.evaluate(i => {
+            const f = (window as unknown as { __feuillesE2e?: CSSStyleSheet[] }).__feuillesE2e?.[i];
+            document.adoptedStyleSheets = document.adoptedStyleSheets.filter(x => x !== f);
+        }, id);
+    };
+}
+
 export interface CrochetTest {
     largeurLogique: number;
     sprites(): { cle: string }[];

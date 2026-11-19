@@ -3,15 +3,13 @@
 //
 // - CSP appliquée deux fois, comme en production : le `<meta>` injecté au build par `csp.ts` et l'en-tête HTTP
 //   `Content-Security-Policy` posé par `preview.headers` dans `vite.config.ts`, de valeur `CSP` importée de `csp.ts`.
-// - `bypassCSP: false` : la configuration Playwright la contourne par défaut pour les mesures de contraste.
+// - Aucun contournement : `bypassCSP: false` est la configuration globale de Playwright (exigé par ci-pipeline.test.ts).
 // - Premier écran jouable : `#jouer` visible et actif (contrat DOM de `ecrans.spec.ts`). `#titre` est `hidden` dans
 //   `index.html` et n'est montré que par le script du jeu : un script refusé ou planté laisse `#jouer` invisible.
 // - Échec sur toute erreur de console qui parle de CSP, d'`EvalError` ou d'`unsafe-eval`, sur tout
 //   `securitypolicyviolation` (écouteur posé avant le premier script par `addInitScript`) et sur tout `pageerror`.
 import { expect, test, type Page } from '@playwright/test';
 import { CSP } from '../../csp.ts';
-
-test.use({ bypassCSP: false });
 
 const MOTIFS_CSP = /Content Security Policy|EvalError|unsafe-eval/i;
 const DELAI_DEMARRAGE = 60_000;

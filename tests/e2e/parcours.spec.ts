@@ -7,8 +7,6 @@ import { capture, demarrer, jouerCommande, lancer } from './outils';
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 const { checkpoints } = JSON.parse(readFileSync('content/world/world_graph.json', 'utf8')) as { checkpoints: string[] };
 
-test.use({ bypassCSP: false });
-
 test('[E374] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
     await demarrer(page, info, '/?graine=slice');
     const body = page.locator('body');

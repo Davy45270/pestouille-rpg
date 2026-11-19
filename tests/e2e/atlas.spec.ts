@@ -3,8 +3,6 @@ import { expect, test } from '@playwright/test';
 import type { AnimationChecks } from '../../web/animation-check';
 import type { CrochetTest } from './ecrans-outils';
 
-test.use({ bypassCSP: false });
-
 test('[E299] Phaser charge les atlas, joue chaque cadre de chaque tag et conserve son pivot', async ({ page }) => {
     const expected: AnimationChecks = { atlasManquants: [], animations: {} };
     for (const file of readdirSync('assets/manifests').filter(file => file.endsWith('.json'))) {

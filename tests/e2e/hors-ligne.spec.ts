@@ -2,8 +2,6 @@
 import { expect, test } from '@playwright/test';
 import { activer, demarrer, lancer } from './outils';
 
-test.use({ bypassCSP: false });
-
 test('[E375] T22 : hors ligne, le jeu se recharge et se joue', async ({ page, context }, info) => {
     await demarrer(page, info);
     await page.evaluate(async () => {

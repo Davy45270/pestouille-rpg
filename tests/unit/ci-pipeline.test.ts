@@ -1,7 +1,8 @@
 // Structure de la CI Woodpecker : ordre de la stratégie de tests, une étape par porte G0–G6, porte rouge = pipeline rouge.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import config, { COVERAGE_TARGETS } from '../../vitest.config';
+import playwright from '../../playwright.config';
 import { classify, COVERED, SUITES, suiteFiles } from '../../scripts/ci-suite';
 
 interface Step { name: string; body: string; commands: string[] }
@@ -55,6 +56,11 @@ describe('pipeline Woodpecker', () => {
         expect(g5.commands).toEqual(['*preparer', 'npm run build', 'npm run test:e2e']);
         // Aucun échec ignoré : le rouge de l'étape CSP arrête les e2e.
         expect(e2e).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e|status: \[success, failure\]/);
+    });
+    it('[E139] tous les e2e tournent sous la CSP de production : aucun contournement, ni global ni par spec', () => {
+        expect(playwright.use?.bypassCSP).toBe(false);
+        for (const p of playwright.projects ?? []) expect(p.use?.bypassCSP, p.name).not.toBe(true);
+        for (const f of readdirSync('tests/e2e')) expect(readFileSync(`tests/e2e/${f}`, 'utf8'), f).not.toMatch(/bypassCSP\s*:\s*true|addStyleTag|addScriptTag/);
     });
     it('[E910][E238] une porte rouge rend le pipeline rouge : aucun échec ignoré, les e2e attendent les contrôles', () => {
         const all = readFileSync('.woodpecker/checks.yml', 'utf8');
