@@ -8,6 +8,12 @@
       "kind": "talk",
       "targetId": "eglantine",
       "count": 1
+    },
+    {
+      "id": "objectif_mirabelle",
+      "kind": "talk",
+      "targetId": "mirabelle",
+      "count": 1
     }
   ],
   "rewards": {

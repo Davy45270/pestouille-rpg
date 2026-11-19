@@ -10,6 +10,12 @@
       "kind": "visit",
       "targetId": "forest_camp",
       "count": 1
+    },
+    {
+      "id": "objectif_camp_braises",
+      "kind": "defeat",
+      "targetId": "camp_braises",
+      "count": 1
     }
   ],
   "rewards": {

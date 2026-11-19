@@ -1,0 +1,23 @@
+{
+  "id": "blocs_racines",
+  "regionId": "foret_murmures",
+  "enemies": [
+    {
+      "creatureId": "groveguard",
+      "level": 6
+    },
+    {
+      "creatureId": "mossling",
+      "level": 6
+    },
+    {
+      "creatureId": "moonmoth",
+      "level": 6
+    }
+  ],
+  "rewards": {
+    "xp": 24,
+    "gold": 10
+  },
+  "boss": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "clairiere_phalenes",
+  "regionId": "foret_murmures",
+  "enemies": [
+    {
+      "creatureId": "moonmoth",
+      "level": 5
+    },
+    {
+      "creatureId": "nightmoth",
+      "level": 5
+    }
+  ],
+  "rewards": {
+    "xp": 24,
+    "gold": 10
+  },
+  "boss": false
+}

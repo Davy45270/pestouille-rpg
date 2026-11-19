@@ -10,6 +10,12 @@
       "kind": "defeat",
       "targetId": "forest_glade",
       "count": 1
+    },
+    {
+      "id": "objectif_clairiere_phalenes",
+      "kind": "defeat",
+      "targetId": "clairiere_phalenes",
+      "count": 1
     }
   ],
   "rewards": {

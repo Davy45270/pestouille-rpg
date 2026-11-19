@@ -1,6 +1,38 @@
 {
-  "maps": ["village_lucioles", "foret_murmures_overworld", "forest_camp", "sanctuaire_racines"],
-  "bosses": ["roncier"],
-  "speakers": ["pestouille", "eglantine", "lila", "borin", "nox"],
-  "puzzles": ["blocks", "switches"]
+  "maps": [
+    "village_lucioles",
+    "foret_murmures_overworld",
+    "forest_camp",
+    "sanctuaire_racines"
+  ],
+  "bosses": [
+    "roncier"
+  ],
+  "speakers": [
+    "pestouille",
+    "eglantine",
+    "lila",
+    "borin",
+    "nox",
+    "mirabelle",
+    "sauge",
+    "aubepin",
+    "brioche"
+  ],
+  "puzzles": [
+    "blocks",
+    "switches",
+    "fresque"
+  ],
+  "encounters": [
+    "oree_sentier",
+    "clairiere_phalenes",
+    "moussin_givre",
+    "source_rafales",
+    "camp_braises",
+    "potager_gouttes",
+    "blocs_racines",
+    "lanternes_ombres",
+    "relais_gardiens"
+  ]
 }

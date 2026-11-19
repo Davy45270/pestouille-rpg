@@ -1,0 +1,19 @@
+{
+  "id": "relais_gardiens",
+  "regionId": "foret_murmures",
+  "enemies": [
+    {
+      "creatureId": "emberdrake",
+      "level": 6
+    },
+    {
+      "creatureId": "prismite",
+      "level": 6
+    }
+  ],
+  "rewards": {
+    "xp": 24,
+    "gold": 10
+  },
+  "boss": false
+}

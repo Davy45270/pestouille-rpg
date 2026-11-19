@@ -10,6 +10,12 @@
       "kind": "solve",
       "targetId": "switches",
       "count": 1
+    },
+    {
+      "id": "objectif_lanternes_ombres",
+      "kind": "defeat",
+      "targetId": "lanternes_ombres",
+      "count": 1
     }
   ],
   "rewards": {

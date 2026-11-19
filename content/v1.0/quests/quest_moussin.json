@@ -10,6 +10,12 @@
       "kind": "recruit",
       "targetId": "mossling",
       "count": 1
+    },
+    {
+      "id": "objectif_moussin_givre",
+      "kind": "defeat",
+      "targetId": "moussin_givre",
+      "count": 1
     }
   ],
   "rewards": {

@@ -10,6 +10,12 @@
       "kind": "visit",
       "targetId": "foret_murmures_overworld",
       "count": 1
+    },
+    {
+      "id": "objectif_oree_sentier",
+      "kind": "defeat",
+      "targetId": "oree_sentier",
+      "count": 1
     }
   ],
   "rewards": {

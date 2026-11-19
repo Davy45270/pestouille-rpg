@@ -1,0 +1,19 @@
+{
+  "id": "potager_gouttes",
+  "regionId": "foret_murmures",
+  "enemies": [
+    {
+      "creatureId": "dewdrop",
+      "level": 5
+    },
+    {
+      "creatureId": "riverwisp",
+      "level": 5
+    }
+  ],
+  "rewards": {
+    "xp": 24,
+    "gold": 10
+  },
+  "boss": false
+}

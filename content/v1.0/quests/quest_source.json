@@ -10,6 +10,12 @@
       "kind": "defeat",
       "targetId": "forest_spring",
       "count": 1
+    },
+    {
+      "id": "objectif_source_rafales",
+      "kind": "defeat",
+      "targetId": "source_rafales",
+      "count": 1
     }
   ],
   "rewards": {

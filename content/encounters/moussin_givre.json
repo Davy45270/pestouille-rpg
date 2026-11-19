@@ -1,0 +1,19 @@
+{
+  "id": "moussin_givre",
+  "regionId": "foret_murmures",
+  "enemies": [
+    {
+      "creatureId": "crystalimp",
+      "level": 5
+    },
+    {
+      "creatureId": "prismite",
+      "level": 5
+    }
+  ],
+  "rewards": {
+    "xp": 24,
+    "gold": 10
+  },
+  "boss": false
+}

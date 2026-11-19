@@ -6,6 +6,12 @@
   ],
   "objectives": [
     {
+      "id": "objectif_potager_gouttes",
+      "kind": "defeat",
+      "targetId": "potager_gouttes",
+      "count": 1
+    },
+    {
       "id": "objectif_healing_herb",
       "kind": "collect",
       "targetId": "healing_herb",

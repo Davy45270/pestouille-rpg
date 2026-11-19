@@ -1,0 +1,22 @@
+{
+  "aubepin": {
+    "nom": "Aubépin",
+    "lieu": "village.place",
+    "role": "doyen du village"
+  },
+  "brioche": {
+    "nom": "Brioche",
+    "lieu": "village.inn",
+    "role": "aubergiste"
+  },
+  "sauge": {
+    "nom": "Sauge",
+    "lieu": "village.clinic",
+    "role": "soigneuse du dispensaire"
+  },
+  "mirabelle": {
+    "nom": "Mirabelle",
+    "lieu": "village.place",
+    "role": "guetteuse des lucioles"
+  }
+}

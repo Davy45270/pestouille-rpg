@@ -10,6 +10,12 @@
       "kind": "visit",
       "targetId": "sanctuaire_racines",
       "count": 1
+    },
+    {
+      "id": "objectif_fresque",
+      "kind": "solve",
+      "targetId": "fresque",
+      "count": 1
     }
   ],
   "rewards": {

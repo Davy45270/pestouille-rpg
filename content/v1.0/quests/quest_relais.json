@@ -4,6 +4,12 @@
   "prerequisites": ["quest_lanternes"],
   "objectives": [
     {
+      "id": "objectif_relais_gardiens",
+      "kind": "defeat",
+      "targetId": "relais_gardiens",
+      "count": 1
+    },
+    {
       "id": "objectif_herbes_du_relais",
       "kind": "collect",
       "targetId": "healing_herb",

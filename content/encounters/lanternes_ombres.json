@@ -1,0 +1,19 @@
+{
+  "id": "lanternes_ombres",
+  "regionId": "foret_murmures",
+  "enemies": [
+    {
+      "creatureId": "nightmoth",
+      "level": 6
+    },
+    {
+      "creatureId": "crystalimp",
+      "level": 6
+    }
+  ],
+  "rewards": {
+    "xp": 24,
+    "gold": 10
+  },
+  "boss": false
+}

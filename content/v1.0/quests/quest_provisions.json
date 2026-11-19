@@ -6,6 +6,12 @@
   ],
   "objectives": [
     {
+      "id": "objectif_sauge",
+      "kind": "talk",
+      "targetId": "sauge",
+      "count": 1
+    },
+    {
       "id": "objectif_healing_herb",
       "kind": "collect",
       "targetId": "healing_herb",

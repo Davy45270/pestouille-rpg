@@ -10,6 +10,12 @@
       "kind": "solve",
       "targetId": "blocks",
       "count": 1
+    },
+    {
+      "id": "objectif_blocs_racines",
+      "kind": "defeat",
+      "targetId": "blocs_racines",
+      "count": 1
     }
   ],
   "rewards": {
