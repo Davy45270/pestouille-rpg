@@ -1,6 +1,6 @@
 // Chaîne d'assets : contrat des manifestes, export Aseprite, validateur et détourage, mesurés sur les fichiers livrés.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -194,7 +194,17 @@ describe('export Aseprite et intégration Phaser', () => {
         expect(Object.keys(lock.packages).length).toBeGreaterThan(100);
     });
     it('[E879] aucun exécutable (Aseprite compris) n’est suivi dans le dépôt', () => {
-        const suivis = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+        // Dans un clone, les fichiers suivis ; dans une archive du commit (créneau E2E, sans .git), l'arbre lui-même,
+        // hors dépendances et sorties installées ou produites par la CI : une archive ne contient que des fichiers suivis.
+        const horsDepot = /^(node_modules|dist|\.npm-cache|\.pw-browsers|test-results|playwright-report|coverage)(\/|$)|\/node_modules\//;
+        const arbre = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap(e => {
+            const f = d === '.' ? e.name : `${d}/${e.name}`;
+            if (horsDepot.test(f) || e.name === '.git') return [];
+            return e.isDirectory() ? arbre(f) : [f];
+        });
+        const suivis = existsSync('.git')
+            ? execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean)
+            : arbre('.');
         expect(suivis.length).toBeGreaterThan(100);
         const binaires = suivis.filter(f => {
             if (/aseprite(\.exe)?$/i.test(f)) return true;
