@@ -2,15 +2,17 @@
 // step(état, données, action) rend un nouvel état et les lignes à afficher. L'interface ne fait qu'appeler step.
 import { enemyCommands, type BossDef } from './ai.ts';
 import { createBattle, resolveRound, type EncounterBalance } from './combat.ts';
-import { awardEncounter, type EncounterReward, type ShopItem } from './inventory.ts';
+import { awardEncounter, changeInventory, type EncounterReward, type ShopItem } from './inventory.ts';
 import { gainXp, statsAt, xpForLevel, type DifficultyId } from './progression.ts';
 import { newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from './puzzles.ts';
-import { applyQuestEvent, startQuest, type QuestDef, type QuestState } from './quests.ts';
+import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from './quests.ts';
 import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from './types.ts';
+import { canUseMapExit, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from './tile-map.ts';
+import { observeLocation } from './world-quests.ts';
 import { transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts';
 
 type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
-export interface HeroDef { recruitmentMastery?: number; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
+export interface HeroDef { recruitmentMastery?: number; job?: string; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
 export interface FoeDef extends CreatureTraits { baseChance?: number; definitionId: string; name: string; level: number; recruitable: boolean; affinity: number }
 export interface EncounterDef extends EncounterReward { foes: FoeDef[]; balance?: EncounterBalance }
 export interface MvpEncounter {
@@ -27,7 +29,13 @@ export type NodeEvent =
     | { kind: 'puzzle'; puzzle: 'blocks' | 'switches'; step: string; flag: string; lines: string[] }
     | { kind: 'chest'; item: string; flag: string; step: string; lines: string[] }
     | { kind: 'boss'; step: string; then: string; lines: string[] };
+interface StartingJob { growth: Stats; skills: string[] }
+
 export interface GameData {
+    maps?: Record<string, TileMap>; mapLocations?: Record<string, MapLocation>;
+    sideQuests?: readonly QuestPlan[];
+    startingJobs?: Record<string, Record<string, StartingJob>>;
+    flameEpilogue?: string;
     world: WorldGraph; quest: QuestDef; rules: Rules;
     mvpQuest?: QuestDef & { entry: { node: string; step: string }; boss: { id: string; step: string } };
     heroes: Record<string, HeroDef>; startParty: string[]; partyFlag: { flag: string; members: string[] };
@@ -37,16 +45,20 @@ export interface GameData {
     boss: { unit: Unit; def: BossDef; name: string; balance?: EncounterBalance };
     names: Record<string, string>; shopItems?: Record<string, ShopItem>;
 }
-export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; creature?: CreatureTraits }
+export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; job?: string; creature?: CreatureTraits }
 export interface GameState {
     version: 1; rulesetVersion: RulesetVersion; difficulty: DifficultyId; seed: string; node: string; flags: string[]; visited: string[]; cleared: string[];
     party: Member[]; reserve: Member[]; bestiary: string[]; inventory: Record<string, number>; gold: number;
+    sideQuests?: Record<string, QuestProgress>;
     quest: QuestState; achieved: string[]; rewardedEncounters: string[]; dialogueChoices: Record<string, string>;
     battle: Battle | null; battleNode: string | null; battles: number;
     puzzle: PuzzleState | null; finished: boolean;
 }
 export type GameAction =
     | { type: 'move'; to: string }
+    | { type: 'collect_quest_item' }
+    | { type: 'claim_quest'; questId: string }
+    | { type: 'choose_starting_job'; heroId: string; job: string }
     | { type: 'choose_dialogue'; choiceId: string }
     | { type: 'swap'; activeId: string; reserveId: string }
     | { type: 'battle'; commands: Command[] }
@@ -61,19 +73,22 @@ function creatureDefinition(data: GameData, member: Member): CreatureTraits | un
     return member.creature ?? Object.values(data.encounters).flatMap(encounter => encounter.foes)
         .find(foe => foe.definitionId === member.definitionId);
 }
+const selectedJob = (data: GameData, member: Member): StartingJob | undefined =>
+    member.job === undefined ? undefined : data.startingJobs?.[member.id]?.[member.job];
+
 function heroUnit(data: GameData, member: Member): Unit {
     const hero = data.heroes[member.id];
     const creature = hero ? undefined : creatureDefinition(data, member);
     const element = hero?.element ?? creature?.element;
     if (!element) throw new Error(`membre inconnu : ${member.id}`);
     return { id: member.id, definitionId: member.definitionId, team: 'player', level: member.level, stats: maxStats(data, member),
-        ...traits(creature), skills: hero?.skills ?? [],
+        ...traits(creature), skills: selectedJob(data, member)?.skills ?? hero?.skills ?? [],
         ...(hero?.recruitmentMastery === undefined ? {} : { recruitmentMastery: hero.recruitmentMastery }),
         hp: member.hp, mp: member.mp, element, recruitable: false, boss: false, affinity: 0 };
 }
 export const maxStats = (data: GameData, member: Member): Stats => {
     const hero = data.heroes[member.id];
-    if (hero) return statsAt(hero.baseStats, hero.growth, member.level);
+    if (hero) return statsAt(hero.baseStats, selectedJob(data, member)?.growth ?? hero.growth, member.level);
     return { ...(creatureDefinition(data, member)?.stats
         ?? { hp: member.hp, mp: member.mp, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 }) };
 };
@@ -118,7 +133,16 @@ export function newGame(
         party: data.startParty.map(id => newMember(data, id)), reserve: [], bestiary: [], inventory: { healing_herb: 3 }, gold: 0,
         quest: startQuest(rulesetVersion === 'v1.0' ? data.mvpQuest ?? data.quest : data.quest), achieved: [], rewardedEncounters: [], dialogueChoices: {}, battle: null, battleNode: null, battles: 0, puzzle: null, finished: false
     };
-    return enter(s, data, data.world.start, []).state;
+    const state = enter(s, data, data.world.start, []).state;
+    updateLocationObjectives(state, data);
+    return state;
+}
+
+function questLoot({ items, itemStacks }: QuestRewards): Record<string, number> {
+    const stacks = new Map<string, number>();
+    for (const itemId of items) stacks.set(itemId, (stacks.get(itemId) ?? 0) + 1);
+    for (const { itemId, quantity } of itemStacks ?? []) stacks.set(itemId, (stacks.get(itemId) ?? 0) + quantity);
+    return Object.fromEntries(stacks);
 }
 
 function progressQuest(s: GameState, data: GameData, lines: string[]): void {
@@ -129,11 +153,8 @@ function progressQuest(s: GameState, data: GameData, lines: string[]): void {
         const result = applyQuestEvent(s.quest, quest, { eventId: `step:${next}`, stepId: next });
         if (result.quest === s.quest) return;
         if (result.rewards) {
-            const { xp, items, itemStacks, gold } = result.rewards;
-            const stacks = new Map<string, number>();
-            for (const itemId of items) stacks.set(itemId, (stacks.get(itemId) ?? 0) + 1);
-            for (const { itemId, quantity } of itemStacks ?? []) stacks.set(itemId, (stacks.get(itemId) ?? 0) + quantity);
-            const loot = Object.fromEntries(stacks);
+            const { xp, gold } = result.rewards;
+            const loot = questLoot(result.rewards);
             const reward = awardEncounter({ gold: s.gold, items: s.inventory }, [], quest.id, { xp, gold: gold ?? 0, loot }, data.shopItems ?? {});
             if (!reward.ok) {
                 lines.push(reward.error.message);
@@ -144,6 +165,10 @@ function progressQuest(s: GameState, data: GameData, lines: string[]): void {
             lines.push(`Quête « ${quest.id} » accomplie : ${xp} XP.`);
             for (const itemId of Object.keys(loot)) lines.push(`Objet obtenu : ${data.names[itemId] ?? itemId}.`);
             grantXp(s, xp, lines);
+            if (data.flameEpilogue) {
+                setFlag(s, 'flame_1');
+                lines.push(data.flameEpilogue);
+            }
             s.finished = true;
         }
         s.quest = result.quest;
@@ -169,6 +194,12 @@ function restore(s: GameState, data: GameData): void {
 function enter(input: GameState, data: GameData, node: string, events: BattleEvent[]): StepResult {
     const s = structuredClone(input);
     const lines: string[] = [];
+    const origin = data.nodes[s.node]?.event;
+    if (s.node !== node && origin?.kind === 'join' && data.startingJobs?.[origin.hero]) {
+        const member = [...s.party, ...s.reserve].find(m => m.id === origin.hero);
+        const defaultJob = data.heroes[origin.hero]?.job;
+        if (member && defaultJob !== undefined) member.job ??= defaultJob;
+    }
     s.node = node; s.puzzle = null;
     if (data.world.checkpoints.includes(node)) s.visited = s.visited.filter(previous => previous !== node);
     if (!s.visited.includes(node)) s.visited.push(node);
@@ -279,7 +310,28 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
     s.cleared.push(node);
 }
 
-export function step(input: GameState, data: GameData, a: GameAction): StepResult {
+function replayTiles(map: TileMap, from: TilePoint, to: TilePoint): boolean {
+    const route = solveMap(map, from, to);
+    if (route.status !== 'solved') return false;
+    const end = route.moves.reduce<TilePosition>((position, at) => moveOnMap(map, position, at), { at: from, opened: [] });
+    return end.at.x === to.x && end.at.y === to.y;
+}
+
+function canTraverseMaps(state: GameState, data: GameData, destination: string): boolean {
+    const from = data.mapLocations?.[state.node];
+    const to = data.mapLocations?.[destination];
+    // Les graphes personnalisés peuvent fonctionner sans grille.
+    if (!from || !to) return true;
+    const map = data.maps?.[from.mapId];
+    const target = data.maps?.[to.mapId];
+    if (!map || !target) return false;
+    if (map.id === target.id) return replayTiles(map, from.at, to.at);
+    return map.exits.some(exit => exit.targetMapId === target.id && exit.targetSpawn === 'main'
+        && canUseMapExit(exit, state.flags) && replayTiles(map, from.at, exit.at))
+        && replayTiles(target, target.spawn, to.at);
+}
+
+function playAction(input: GameState, data: GameData, a: GameAction): StepResult {
     if (a.type === 'choose_dialogue') {
         const dialogue = data.nodes[input.node]?.event;
         const choice = dialogue?.kind === 'talk' ? dialogue.choices?.find(entry => entry.id === a.choiceId) : undefined;
@@ -307,6 +359,7 @@ export function step(input: GameState, data: GameData, a: GameAction): StepResul
     if (a.type === 'move') {
         if (input.battle) return { state: input, lines: ['Impossible : un combat est en cours.'], events: [] };
         if (!transitionWorld(input, data.world, a.to).ok) return { state: input, lines: ['Passage fermé.'], events: [] };
+        if (!canTraverseMaps(input, data, a.to)) return { state: input, lines: ['Passage fermé.'], events: [] };
         return enter(input, data, a.to, []);
     }
     if (a.type === 'battle') {
@@ -329,6 +382,22 @@ export function step(input: GameState, data: GameData, a: GameAction): StepResul
         if (r.battle.outcome !== 'ongoing') endBattle(s, data, lines);
         return { state: s, lines, events: r.events };
     }
+    if (a.type === 'choose_starting_job') {
+        const event = data.nodes[input.node]?.event;
+        const jobs = data.startingJobs?.[a.heroId];
+        if (input.battle || event?.kind !== 'join' || event.hero !== a.heroId
+            || !jobs || !Object.hasOwn(jobs, a.job)) return { state: input, lines: [], events: [] };
+        const state = structuredClone(input);
+        const member = [...state.party, ...state.reserve].find(m => m.id === a.heroId);
+        if (!member || member.job !== undefined) return { state: input, lines: [], events: [] };
+        member.job = a.job;
+        const stats = maxStats(data, member);
+        member.hp = Math.min(member.hp, stats.hp);
+        member.mp = Math.min(member.mp, stats.mp);
+        return { state, lines: [], events: [] };
+    }
+    if (a.type === 'collect_quest_item') return collectQuestItem(input, data);
+    if (a.type === 'claim_quest') return claimSideQuest(input, data, a.questId);
     if (!input.puzzle) return { state: input, lines: [], events: [] };
     const s = structuredClone(input);
     const p = s.puzzle as PuzzleState;
@@ -342,4 +411,52 @@ export function step(input: GameState, data: GameData, a: GameAction): StepResul
         lines.push('Énigme résolue : un passage s\'ouvre.');
     }
     return { state: s, lines, events: [] };
+}
+
+function collectQuestItem(input: GameState, data: GameData): StepResult {
+    const target = data.mapLocations?.[input.node]?.objectives.find(objective => objective.kind === 'collect');
+    if (input.battle || !target) return { state: input, lines: [], events: [] };
+    const ledger = observeLocation(input, data, { collect: target.targetId });
+    const eventId = JSON.stringify([input.node, 'collect', target.targetId]);
+    if (!ledger || !Object.values(ledger).some(progress => progress.seenEvents.includes(eventId)
+        && !input.sideQuests?.[progress.questId]?.seenEvents.includes(eventId))) {
+        return { state: input, lines: [], events: [] };
+    }
+    const inventory = changeInventory({ gold: input.gold, items: input.inventory },
+        [{ itemId: target.targetId, quantity: 1 }], data.shopItems ?? {});
+    if (!inventory.ok) return { state: input, lines: [inventory.error.message], events: [] };
+    const state = structuredClone(input);
+    state.sideQuests = structuredClone(ledger);
+    state.inventory = inventory.value.items;
+    return { state, lines: [`Objet obtenu : ${data.names[target.targetId] ?? target.targetId}.`], events: [] };
+}
+
+function updateLocationObjectives(state: GameState, data: GameData): void {
+    const ledger = observeLocation(state, data, 'visit');
+    if (ledger !== undefined) state.sideQuests = ledger;
+}
+
+function claimSideQuest(input: GameState, data: GameData, id: string): StepResult {
+    const plan = data.sideQuests?.find(entry => entry.id === id);
+    const progress = input.sideQuests?.[id];
+    if (input.battle || !plan || progress?.phase !== 'READY') return { state: input, lines: [], events: [] };
+    const claim = advanceQuest(progress, plan, { type: 'claim', eventId: `${id}:claim` });
+    if (!claim.ok) return { state: input, lines: [], events: [] };
+    const { xp, gold } = plan.rewards;
+    const reward = awardEncounter({ gold: input.gold, items: input.inventory }, [], id,
+        { xp, gold: gold ?? 0, loot: questLoot(plan.rewards) }, data.shopItems ?? {});
+    if (!reward.ok) return { state: input, lines: [reward.error.message], events: [] };
+    const state = structuredClone(input);
+    state.sideQuests = { ...state.sideQuests, [id]: claim.value };
+    state.gold = reward.value.inventory.gold;
+    state.inventory = reward.value.inventory.items;
+    const lines = [`Quête « ${id} » accomplie : ${xp} XP.`];
+    grantXp(state, xp, lines);
+    return { state, lines, events: [] };
+}
+
+export function step(input: GameState, data: GameData, action: GameAction): StepResult {
+    const result = playAction(input, data, action);
+    if (result.state !== input && (action.type === 'move' || !result.state.battle) && action.type !== 'collect_quest_item') updateLocationObjectives(result.state, data);
+    return result;
 }

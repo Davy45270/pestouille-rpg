@@ -83,3 +83,32 @@ export function reduceWorld(state: WorldPosition, graph: WorldGraph, command: { 
     const result = transitionWorld(state, graph, command.to);
     return result.ok ? { state: result.value, events: result.events } : { state, events: [], error: result.error };
 }
+
+export type WorldRoute =
+    | { status: 'solved'; moves: string[] }
+    | { status: 'unsolvable' | 'unknown' };
+
+/** Recherche une destination avec les drapeaux que le groupe possède déjà. */
+export function solveWorldRoute(
+    graph: WorldGraph, start: string, goal: string, flags: readonly string[], budget = Infinity,
+    avoid: readonly string[] = []
+): WorldRoute {
+    const known = nodesOf(graph);
+    if (!known.includes(start) || !known.includes(goal)) return { status: 'unsolvable' };
+    const parent = new Map<string, string | null>([[start, null]]);
+    const queue = [start];
+    for (const [index, node] of queue.entries()) {
+        if (index >= budget) return { status: 'unknown' };
+        if (node === goal) {
+            const moves: string[] = [];
+            for (let at = node; at !== start; at = parent.get(at)!) moves.push(at);
+            return { status: 'solved', moves: moves.reverse() };
+        }
+        for (const next of exits(graph, node, flags)) {
+            if (parent.has(next) || avoid.includes(next) && next !== goal) continue;
+            parent.set(next, node);
+            queue.push(next);
+        }
+    }
+    return { status: 'unsolvable' };
+}

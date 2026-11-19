@@ -1,0 +1,19 @@
+{
+  "village.place": { "mapId": "village_lucioles_overworld", "at": { "x": 15, "y": 12 }, "objectives": [{ "kind": "talk", "targetId": "eglantine" }] },
+  "village.home": { "mapId": "village_lucioles_overworld", "at": { "x": 10, "y": 8 }, "objectives": [{ "kind": "talk", "targetId": "nox" }] },
+  "village.clinic": { "mapId": "village_lucioles_overworld", "at": { "x": 13, "y": 10 }, "objectives": [{ "kind": "collect", "targetId": "healing_herb", "questId": "quest_provisions" }] },
+  "village.forge": { "mapId": "village_lucioles_overworld", "at": { "x": 22, "y": 8 }, "objectives": [{ "kind": "talk", "targetId": "borin" }] },
+  "village.inn": { "mapId": "village_lucioles_overworld", "at": { "x": 22, "y": 16 }, "objectives": [{ "kind": "talk", "targetId": "lila" }] },
+  "village.forest_gate": { "mapId": "village_lucioles_overworld", "at": { "x": 30, "y": 12 }, "objectives": [] },
+  "forest.entry": { "mapId": "foret_murmures_overworld", "at": { "x": 16, "y": 12 }, "objectives": [{ "kind": "explore", "targetId": "foret_murmures_overworld" }, { "kind": "recruit", "targetId": "mossling" }] },
+  "forest.glade": { "mapId": "foret_murmures_overworld", "at": { "x": 20, "y": 8 }, "objectives": [{ "kind": "kill", "targetId": "forest_glade" }] },
+  "forest.spring": { "mapId": "foret_murmures_overworld", "at": { "x": 23, "y": 16 }, "objectives": [{ "kind": "kill", "targetId": "forest_spring" }] },
+  "forest.camp": { "mapId": "foret_murmures_overworld", "at": { "x": 15, "y": 12 }, "objectives": [{ "kind": "explore", "targetId": "forest_camp" }, { "kind": "collect", "targetId": "healing_herb", "questId": "quest_potager" }] },
+  "forest.temple_gate": { "mapId": "foret_murmures_overworld", "at": { "x": 16, "y": 2 }, "objectives": [] },
+  "temple.hall": { "mapId": "foret_murmures_dungeon", "at": { "x": 16, "y": 12 }, "objectives": [{ "kind": "explore", "targetId": "sanctuaire_racines" }] },
+  "temple.blocks": { "mapId": "foret_murmures_dungeon", "at": { "x": 11, "y": 10 }, "objectives": [{ "kind": "solve", "targetId": "blocks" }] },
+  "temple.switches": { "mapId": "foret_murmures_dungeon", "at": { "x": 12, "y": 8 }, "objectives": [{ "kind": "solve", "targetId": "switches" }] },
+  "temple.key": { "mapId": "foret_murmures_dungeon", "at": { "x": 11, "y": 6 }, "objectives": [] },
+  "temple.antechamber": { "mapId": "foret_murmures_dungeon", "at": { "x": 15, "y": 12 }, "objectives": [] },
+  "temple.boss": { "mapId": "foret_murmures_dungeon", "at": { "x": 16, "y": 4 }, "objectives": [] }
+}

@@ -1,12 +1,12 @@
-import { validateContent } from '@pestouille/content';
+import { toWorld, validateContent } from '@pestouille/content';
 import { describe, expect, it } from 'vitest';
 import { canEnter, evaluateQuest, reachable, reduceWorld, respawnAfterDefeat, solve, startQuest, transitionWorld, validateWorld, type WorldGraph } from '@pestouille/engine';
 import data from '../../content/world/first_flame.json';
 
-const g: WorldGraph = { ...data, transitions: data.transitions.map(t => [t[0] ?? '', t[1] ?? ''] as [string, string]) };
+const g = toWorld(data);
 
 describe('graphe de la première flamme', () => {
-    it('T11 temple avant le groupe complet : porte fermée', () => {
+    it('[E082][E364][E414] T11 temple avant le groupe complet : porte fermée', () => {
         expect(canEnter(g, 'temple.hall', [])).toBe(false);
         expect(reachable(g, g.start, [])).not.toContain('temple.hall');
         expect(reachable(g, g.start, [])).toContain('forest.temple_gate');
@@ -28,7 +28,7 @@ describe('graphe de la première flamme', () => {
         const unknown: WorldGraph = { ...g, transitions: [...g.transitions, ['temple.boss', 'nowhere.room']] };
         expect(validateWorld(unknown)).toContain('nœud inconnu : nowhere.room');
     });
-    it('T14 défaite : retour au dernier checkpoint visité', () => {
+    it('[E343] T14 défaite : retour au dernier checkpoint visité', () => {
         expect(respawnAfterDefeat(g, ['village.place', 'village.forest_gate', 'forest.entry', 'forest.camp', 'forest.temple_gate'])).toBe('forest.camp');
         expect(respawnAfterDefeat(g, [])).toBe('village.place');
     });
@@ -45,7 +45,7 @@ it('énigmes du temple : interrupteurs fermés avant les blocs, clé fermée ava
     expect(reachable(g, g.start, ['party_four', 'blocks_solved'])).not.toContain('temple.key');
 });
 
-it('[E337] transition publique applique les portes et retourne les événements', () => {
+it('[E115][E152][E337] transition publique applique les portes et retourne les événements', () => {
     const before = { node: 'forest.temple_gate', flags: [] };
     expect(transitionWorld(before, g, 'temple.hall')).toMatchObject({ ok: false, error: { code: 'blocked_exit' } });
     expect(reduceWorld(before, g, { type: 'move', to: 'temple.hall' })).toMatchObject({ state: before, events: [] });
@@ -59,4 +59,18 @@ it('[E337] transition publique applique les portes et retourne les événements'
         { id: 'opening', steps: ['enter'], rewards: { xp: 1, items: [] } }, { eventId: 'move', stepId: 'enter' }))
         .toMatchObject({ quest: { status: 'completed' }, rewards: { xp: 1 } });
     expect(validateContent({ creatures: [], skills: [], items: [], jobs: [], encounters: [], quests: [], bosses: [] }).ok).toBe(true);
+});
+
+it('[E410][E411][E412][E413][E416][E503][E504] le graphe utilisé conserve les liaisons et checkpoints de la source', async () => {
+    const { default: source } = await import('../../content/world/world_graph.json');
+    expect(g.regions).toEqual(source.regions);
+    expect(g.transitions).toEqual([
+        ['village.forest_gate', 'forest.entry'], ['forest.temple_gate', 'temple.hall'],
+        ['temple.hall', 'temple.blocks'], ['temple.blocks', 'temple.switches'], ['temple.switches', 'temple.key'],
+        ['temple.key', 'temple.antechamber'], ['temple.antechamber', 'temple.boss']
+    ]);
+    expect(g.transitions).toEqual(source.transitions);
+    expect(g.gates).toEqual(expect.arrayContaining(source.gates));
+    expect(g.checkpoints).toEqual(['village.place', 'forest.camp', 'temple.antechamber']);
+    expect(g.checkpoints).toEqual(source.checkpoints);
 });

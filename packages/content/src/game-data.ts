@@ -1,5 +1,27 @@
-// Assemble les données de la partie (GameData du moteur) à partir des fichiers de contenu validés.
-import { statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type SkillDef, type Stats, type Unit, type WorldGraph } from '@pestouille/engine';
+// Assemble les données de la partie à partir des fichiers de contenu validés.
+import originalGraph from '../../../content/world/world_graph.json' with { type: 'json' };
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import { compileSourceQuest } from './source-content.ts';
+import { parseSourceMap } from './map-validation.ts';
+import locationSchema from './schemas/map-locations.schema.json' with { type: 'json' };
+import locations from '../../../content/world/mvp-locations.json' with { type: 'json' };
+import villageMap from '../../../content/maps/village_lucioles/overworld.json' with { type: 'json' };
+import forestMap from '../../../content/maps/foret_murmures/overworld.json' with { type: 'json' };
+import templeMap from '../../../content/maps/foret_murmures/dungeon.json' with { type: 'json' };
+import quest_blocs from '../../../content/v1.0/quests/quest_blocs.json' with { type: 'json' };
+import quest_camp from '../../../content/v1.0/quests/quest_camp.json' with { type: 'json' };
+import quest_clairiere from '../../../content/v1.0/quests/quest_clairiere.json' with { type: 'json' };
+import quest_lanternes from '../../../content/v1.0/quests/quest_lanternes.json' with { type: 'json' };
+import quest_moussin from '../../../content/v1.0/quests/quest_moussin.json' with { type: 'json' };
+import quest_oree from '../../../content/v1.0/quests/quest_oree.json' with { type: 'json' };
+import quest_potager from '../../../content/v1.0/quests/quest_potager.json' with { type: 'json' };
+import quest_provisions from '../../../content/v1.0/quests/quest_provisions.json' with { type: 'json' };
+import quest_retour from '../../../content/v1.0/quests/quest_retour.json' with { type: 'json' };
+import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with { type: 'json' };
+import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
+import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
+import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
+import { statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
 import mvpQuestSource from '../../../content/v1.0/quests/quest_first_flame.json' with { type: 'json' };
@@ -22,15 +44,28 @@ export interface Scene {
     heroes: Record<string, HeroScene>; startParty: string[]; partyFlag: { flag: string; members: string[] };
     nodes: Record<string, { name: string; dialogueId?: string; event?: NodeEvent }>;
 }
-export interface WorldFile { start: string; regions: Record<string, string[]>; transitions: string[][]; gates: { target: string; requires: string }[]; checkpoints: string[]; grants: Record<string, string> }
+type GraphOverlay = Pick<WorldGraph, 'start' | 'gates' | 'grants'>;
+export type WorldFile = GraphOverlay | (GraphOverlay & {
+    regions: WorldGraph['regions']; transitions: string[][]; checkpoints: string[];
+});
 
 const byId = <T extends { id: string }>(xs: unknown[]): Record<string, T> => Object.fromEntries((xs as T[]).map(x => [x.id, x]));
 const growthOf = (b: Stats): Stats => ({ hp: Math.floor(b.hp / 10), mp: Math.floor(b.mp / 10), attack: Math.floor(b.attack / 10),
     defense: Math.floor(b.defense / 10), magic: Math.floor(b.magic / 10), resistance: Math.floor(b.resistance / 10), speed: Math.floor(b.speed / 10), luck: Math.floor(b.luck / 10) });
 
 export function toWorld(w: WorldFile): WorldGraph {
-    return { ...w, transitions: w.transitions.map(t => [t[0] ?? '', t[1] ?? ''] as [string, string]) };
+    const graph = 'regions' in w ? w : { ...originalGraph, ...w, gates: [...originalGraph.gates, ...w.gates] };
+    return { ...graph, transitions: graph.transitions.map(([from, to]) => [from ?? '', to ?? '']) };
 }
+
+const sideQuests = [quest_blocs, quest_camp, quest_clairiere, quest_lanternes, quest_moussin, quest_oree, quest_potager, quest_provisions, quest_retour, quest_reunion, quest_sanctuaire, quest_source, quest_vigie].map(compileSourceQuest);
+const maps = Object.fromEntries([villageMap, forestMap, templeMap].map(raw => {
+    const map = parseSourceMap(raw);
+    return [map.id, map];
+}));
+const validateLocations = new Ajv2020().compile<Record<string, MapLocation>>(locationSchema);
+if (!validateLocations(locations)) throw new Error('Lieux du MVP invalides');
+const mapLocations: Record<string, MapLocation> = locations;
 
 type Locale = 'fr' | 'en';
 const dictionary: Readonly<Record<string, Readonly<Record<Locale, readonly string[]>>>> = dialogues;
@@ -60,7 +95,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     const heroes: Record<string, HeroDef> = Object.fromEntries(Object.entries(scene.heroes).map(([id, h]) => {
         const job = jobs[h.job];
         if (!job) throw new Error(`métier inconnu : ${h.job}`);
-        return [id, { name: h.name, level: h.level, element: h.element, baseStats: h.baseStats, growth: job.growth, skills: [...job.skills],
+        return [id, { name: h.name, job: h.job, level: h.level, element: h.element, baseStats: h.baseStats, growth: job.growth, skills: [...job.skills],
             ...(h.recruitmentMastery === undefined ? {} : { recruitmentMastery: h.recruitmentMastery }) }];
     }));
     const summons: Record<string, Unit> = Object.fromEntries(Object.entries(scene.summons).map(([skill, s]) => {
@@ -94,8 +129,13 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         if (lines === undefined || event === undefined) throw new Error(`Dialogue inconnu ou sans événement : ${dialogueId}`);
         return [id, { name: node.name, dialogueId, event: { ...event, lines: [...lines] } }];
     }));
+    const mage = jobs['mage'], healer = jobs['healer'];
+    const startingJobs = mage && healer ? { lila: { mage, healer } } : {};
     const data: GameData = {
-        world: toWorld(world), mvpQuest, quest: { id: quest.id, steps: quest.steps, rewards: quest.rewards },
+        world: toWorld(world), mvpQuest, sideQuests, maps, mapLocations, startingJobs,
+        flameEpilogue: locale === 'fr' ? 'La première flamme est revenue. Il en reste six à rallumer.'
+            : 'The first flame has returned. Six more remain to be lit.',
+        quest: { id: quest.id, steps: quest.steps, rewards: quest.rewards },
         rules: {
             attackPower: { 'v1.0': mvpAttack.power },
             skills: Object.fromEntries(Object.values(skills).map(k => [k.id, { id: k.id, mpCost: k.mpCost, power: k.power, kind: k.kind, element: k.element, target: k.target,
