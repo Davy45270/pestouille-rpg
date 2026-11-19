@@ -20,10 +20,10 @@ const damage = (b: Battle, action: Command) => {
 };
 
 it('[E126][E161][E162][E165][E473] applique les bases physique et magique et la variance du PRNG', () => {
-    const b = v1();
+    const b = v1(undefined, unit('enemy', 'enemy', { s: { hp: 20000, defense: 10, resistance: 20 } }));
     // Le mot du deuxième tirage vaut 5760, soit une variance de 102 %.
     expect(damage(b, attack)).toBe(169);
-    expect(damage(b, fire)).toBe(163);
+    expect(damage(b, fire)).toBe(122);
     expect(b.rng).toEqual([1, 1, 1, 1]);
     expect(resolveRound(b, [attack], rules).battle.rng).toEqual(nextU32(nextU32(b.rng)[1])[1]);
     const samples = fc.sample(fc.integer({ min: 1, max: 1000 }), { seed: 17, numRuns: 64 });
@@ -80,7 +80,7 @@ it('[E173][E174][E428] fuite selon les vitesses moyennes, bornes et tirage uniqu
     });
     const mixed = match(30, 10, 1);
     mixed.units.push(unit('ally', 'player', { s: { speed: 4 } }));
-    for (const [b, escaped] of [[mixed, true], [match(10, 10, 1), false],
+    for (const [b, escaped] of [[mixed, true], [match(10, 10, 3824817522), true], [match(10, 10, 1576586249), false],
         [match(1, 100, 4022742256), true], [match(1, 100, 2607296630), false],
         [match(100, 1, 1786949962), true], [match(100, 1, 772220757), false]] as const) {
         const result = resolveRound(b, [flee], rules);
@@ -150,6 +150,13 @@ it('[E176][E436] chance de recrutement avec tous les termes et les deux bornes',
     expect(recruitChance(hero, { ...foe, affinity: 200 }, 4)).toBe(85);
     expect(recruitChance(hero, { ...foe, affinity: -100 }, 4)).toBe(5);
     expect(recruitChance({ ...hero, level: 50 }, foe, 4)).toBe(63);
+    const input = v1(hero, { ...foe, recruitable: true });
+    const bonuses = { ...rules, items: { healing_herb: { ...rules.items.healing_herb!, recruitBonus: 4 } } };
+    for (const [word, event] of [[3581173236, 'soothed'], [2833374592, 'soothe_failed']] as const) {
+        const result = resolveRound({ ...input, rng: [1, word, 1, 1] }, [recruit], bonuses);
+        expect(result.events[0]?.type).toBe(event);
+        expect(result.battle.inventory.healing_herb).toBe(0);
+    }
 });
 
 it('[E175][E435] recrutement réservé à une cible vivante, ennemie, recrutable et hors boss', () => {

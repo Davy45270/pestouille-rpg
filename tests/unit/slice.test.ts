@@ -186,3 +186,30 @@ it('[E185] deux lieux du même encounter ne dupliquent ni or, ni XP, ni butin da
     expect(second.gold).toBe(first.gold);
     expect(second.party[0]?.xp).toBe(first.party[0]?.xp);
 });
+
+it('[E055] le lieu de rencontre relie un drapeau de scénario et la maîtrise du héros au recrutement', () => {
+    const origin = data.nodes['forest.entry'];
+    const hero = data.heroes.pestouille;
+    if (!origin || !hero || origin.event?.kind !== 'battle') throw new Error('Scène de test attendue');
+    const scenario = {
+        ...data,
+        heroes: { ...data.heroes, pestouille: { ...hero, recruitmentMastery: 2 } },
+        nodes: { ...data.nodes, 'forest.entry': { ...origin, event: { ...origin.event,
+            recruitment: { flag: 'recruit_training', minMastery: 2 } } } }
+    };
+    const fresh = newGame(scenario, 'training');
+    const gate = step(fresh, scenario, { type: 'move', to: 'village.forest_gate' }).state;
+    const encounter = (state: GameState, gameData = scenario) => {
+        const fight = step(state, gameData, { type: 'move', to: 'forest.entry' }).state;
+        const target = fight.battle?.units.find(u => u.team === 'enemy' && u.recruitable);
+        if (!target) throw new Error('Cible de recrutement attendue');
+        target.hp = Math.floor(target.stats.hp * 0.3);
+        return step(fight, gameData, { type: 'battle', commands: [{ type: 'soothe', actorId: 'pestouille', targetId: target.id }] });
+    };
+    const trained = { ...gate, flags: ['recruit_training'] };
+    const inexperienced = { ...scenario, heroes: { ...scenario.heroes, pestouille: { ...hero, recruitmentMastery: 1 } } };
+    for (const invalid of [encounter(gate), encounter(trained, inexperienced)]) {
+        expect(invalid.events.some(e => e.type === 'rejected' && e.reason === 'recruitment_locked')).toBe(true);
+    }
+    expect(encounter(trained).events.some(e => e.type === 'soothed')).toBe(true);
+});

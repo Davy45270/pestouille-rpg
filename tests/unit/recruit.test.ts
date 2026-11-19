@@ -38,7 +38,9 @@ describe('conditions', () => {
 describe('issue', () => {
     it('[E327][E362] T09 tutoriel : succès garanti une seule fois, puis chance normale', () => {
         const units = [unit('pestouille', 'player'), moss(10, { affinity: -35 }), unit('other', 'enemy')];
-        const first = soothe(battle(units), true);
+        const input = battle(units);
+        const first = soothe(input, true);
+        expect(first.battle.rng).toEqual(rollPercent(input.rng)[1]);
         expect(first.events).toContainEqual(expect.objectContaining({ type: 'soothed', targetId: 'mossling' }));
         expect(first.battle.tutorialRecruitDone).toBe(true);
         // affinité -35 : chance 0 ; hors tutoriel l'échec est certain
@@ -76,5 +78,17 @@ it('[E324][E382] en slice, seuls les ennemis vivants et recrutables jusqu’à 3
         const result = soothe(state);
         expect(result.battle.rng).toEqual(state.rng);
         expect(result.battle.recruited).toEqual([]);
+    }
+});
+
+it('[E325] la chance d’apaisement est appliquée au tirage et aux seuils exacts', () => {
+    for (const [affinity, word, event] of [
+        [0, 3158517242, 'soothed'], [0, 3730255309, 'soothe_failed'],
+        [0, 4, 'soothe_failed'], [20, 4, 'soothed'],
+        [100, 3449114438, 'soothed'], [100, 3719743066, 'soothe_failed']
+    ] as const) {
+        const input = battle([unit('pestouille', 'player'), moss(30, { affinity }), unit('other', 'enemy')]);
+        const result = soothe({ ...input, rng: [1, word, 1, 1] });
+        expect(result.events[0]?.type).toBe(event);
     }
 });
