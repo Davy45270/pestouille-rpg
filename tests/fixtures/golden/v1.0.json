@@ -243,15 +243,10 @@
    "commands": [
     {
      "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
      "targetId": "gustling-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
+    },
     {
      "type": "skill",
      "actorId": "borin",
@@ -349,110 +344,10 @@
    "commands": [
     {
      "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "moonmoth-4"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "moonmoth-4"
-    }
-   ]
-  },
-  {
-   "type": "move",
-   "to": "forest.spring"
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "skill",
-     "actorId": "lila",
-     "skillId": "spark",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "skill",
-     "actorId": "nox",
-     "skillId": "aimed_shot",
-     "targetId": "mossling-1"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "dewdrop-2"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "dewdrop-2"
-    },
-    {
-     "type": "skill",
-     "actorId": "nox",
-     "skillId": "aimed_shot",
-     "targetId": "dewdrop-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "stormwing-3"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "stormwing-3"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
      "targetId": "moonmoth-4"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
+    },
     {
      "type": "skill",
      "actorId": "borin",
@@ -598,112 +493,6 @@
      "actorId": "borin",
      "skillId": "shield_bash",
      "targetId": "roncier"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "roncier"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "roncier"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "rejeton#1"
-    }
-   ]
-  },
-  {
-   "type": "move",
-   "to": "temple.boss"
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "riverwisp-2"
-    },
-    {
-     "type": "skill",
-     "actorId": "lila",
-     "skillId": "spark",
-     "targetId": "riverwisp-2"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "riverwisp-2"
-    },
-    {
-     "type": "skill",
-     "actorId": "nox",
-     "skillId": "aimed_shot",
-     "targetId": "riverwisp-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "prismite-3"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "prismite-3"
-    },
-    {
-     "type": "skill",
-     "actorId": "nox",
-     "skillId": "aimed_shot",
-     "targetId": "prismite-3"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "roncier"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "roncier"
     },
     {
      "type": "skill",
@@ -766,9 +555,9 @@
   }
  ],
  "expected": {
-  "hash": "8a5c0d75e4d56702",
+  "hash": "ada7a7e4fa15bddc",
   "node": "temple.boss",
   "quest": "completed",
-  "steps": 69
+  "steps": 54
  }
 }
