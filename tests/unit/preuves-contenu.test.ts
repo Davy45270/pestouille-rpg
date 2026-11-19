@@ -13,7 +13,7 @@ import references from '../../content/v1.0/references.json' with { type: 'json' 
 import world from '../../content/world/first_flame.json' with { type: 'json' };
 import { loadContent, loadSourceContent } from '../../scripts/load-content.ts';
 import { CSP } from '../../csp.ts';
-import { defaults, lireOptions, remapper } from '../../web/options.ts';
+import { defaults, lireOptions, remapper } from '../../apps/web/options.ts';
 
 const lire = (chemin: string): string => readFileSync(chemin, 'utf8');
 const json = (chemin: string): unknown => JSON.parse(lire(chemin)) as unknown;
@@ -24,9 +24,10 @@ function fichiers(racine: string, extensions: RegExp): string[] {
         return extensions.test(nom) ? [chemin] : [];
     });
 }
-/** Le code qui part dans le jeu : interface web, paquets de l'espace de travail, page d'entrée. */
+/** Le code qui part dans le jeu : interface web (apps et web), paquets de l'espace de travail, page d'entrée. */
 const codeDuJeu = (): string[] => [
     ...fichiers('web', /\.(ts|js|mjs|css|json)$/),
+    ...fichiers('apps', /\.(ts|js|mjs|css|json)$/),
     ...readdirSync('packages').flatMap(p => fichiers(join('packages', p), /\.(ts|js|mjs)$/)),
     'index.html'
 ];

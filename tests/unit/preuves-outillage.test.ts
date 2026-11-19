@@ -47,7 +47,7 @@ describe('Playwright', () => {
 
 /**
  * Chaque interaction que l'interface propose au joueur, et la marque qu'un spec e2e doit porter pour l'exercer.
- * La liste est confrontée à web/ui.ts et web/main.ts : une interaction ajoutée à l'interface sans entrée ici fait rougir.
+ * La liste est confrontée à apps/web/ui.ts : une interaction ajoutée à l'interface sans entrée ici fait rougir.
  */
 const INTERACTIONS: Record<string, RegExp> = {
     'data-dir': /data-dir|keyboard\.press\('Arrow/,
@@ -89,16 +89,40 @@ const INTERACTIONS: Record<string, RegExp> = {
     'Échap ferme la fiche': /press\('Escape'\)/
 };
 
+describe('paquets de l’architecture', () => {
+    const manifeste = (dossier: string): { name: string; exports: unknown; dependencies?: Record<string, string> } => JSON.parse(lire(`${dossier}/package.json`));
+
+    it('[E119] le paquet renderer-phaser est l’adaptateur : lui seul dépend de Phaser et porte la scène', () => {
+        const rendu = manifeste('packages/renderer-phaser');
+        expect(rendu.name).toBe('@pestouille/renderer-phaser');
+        expect(rendu.dependencies).toHaveProperty('phaser');
+        expect(rendu.exports).toMatchObject({ '.': './src/view.ts' });
+        expect(lire('packages/renderer-phaser/src/view.ts')).toMatch(/extends Phaser\.Scene/);
+        // L'interface ne parle à Phaser que par l'adaptateur.
+        const web = readdirSync('apps/web').filter(f => f.endsWith('.ts')).map(f => lire(`apps/web/${f}`));
+        expect(web.filter(t => /from 'phaser'/.test(t))).toEqual([]);
+        expect(web.some(t => /from '@pestouille\/renderer-phaser'/.test(t))).toBe(true);
+    });
+
+    it('[E120] le paquet web porte la PWA : page d’entrée, manifeste et service worker générés par le build', () => {
+        expect(manifeste('apps/web').name).toBe('@pestouille/web');
+        expect(lire('index.html')).toMatch(/<script type="module" src="\/apps\/web\/main\.ts"><\/script>/);
+        const vite = lire('vite.config.ts');
+        expect(vite).toMatch(/import \{ VitePWA \} from 'vite-plugin-pwa'/);
+        expect(vite).toMatch(/VitePWA\(\{[\s\S]*strategies: 'generateSW'[\s\S]*manifest/);
+    });
+});
+
 describe('interactions', () => {
     it('[E038] chaque interaction proposée par l’interface est exercée par un spec e2e', () => {
-        const ui = lire('web/ui.ts');
+        const ui = lire('apps/web/ui.ts');
         // Boutons de l'interface : attributs data-* posés par button(…, { 'data-…': … }).
         const attributs = new Set([...ui.matchAll(/\{\s*'(data-[a-z-]+)'\s*:\s*('[^']*'|[a-zA-Z.]+)/g)].map(m => {
             const valeur = m[2]!.startsWith("'") ? m[2]!.slice(1, -1) : '';
             return m[1] === 'data-cmd' || m[1] === 'data-recruter' ? `${m[1]}=${valeur}` : m[1]!;
         }));
         expect(attributs.size).toBeGreaterThan(10);
-        expect([...attributs].filter(a => !(a in INTERACTIONS)), 'interaction de web/ui.ts absente du catalogue').toEqual([]);
+        expect([...attributs].filter(a => !(a in INTERACTIONS)), 'interaction de apps/web/ui.ts absente du catalogue').toEqual([]);
         // Menus de l'en-tête : leurs libellés.
         const menus = /const labels[^}]*\{([^}]*)\}/.exec(ui)?.[1] ?? '';
         for (const libelle of [...menus.matchAll(/:\s*'([^']+)'/g)].map(m => m[1]!)) expect(INTERACTIONS, libelle).toHaveProperty([`menu ${libelle}`]);

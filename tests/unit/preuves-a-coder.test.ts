@@ -18,26 +18,9 @@ const ids = (dossier: string): string[] => readdirSync(dossier).filter(f => f.en
 
 describe('architecture attendue', () => {
     it.fails('[E103 à coder] la scène d’exploration est construite avec les tilemaps de Phaser', () => {
-        const rendu = ['web', ...readdirSync('packages').map(p => join('packages', p))].flatMap(d => existsSync(d) ? fichiers(d) : [])
+        const rendu = ['web', 'apps', ...readdirSync('packages').map(p => join('packages', p))].flatMap(d => existsSync(d) ? fichiers(d) : [])
             .filter(f => /\.(ts|js)$/.test(f) && !f.includes('node_modules')).map(lire).join('\n');
         expect(rendu).toMatch(/\.(make|add)\.tilemap\(|tilemapTiledJSON\(/);
-    });
-
-    it.fails('[E119 à coder] un paquet renderer-phaser porte l’adaptateur Phaser', () => {
-        const manifeste = json<{ name: string; dependencies?: Record<string, string> }>('packages/renderer-phaser/package.json');
-        expect(manifeste.name).toBe('@pestouille/renderer-phaser');
-        expect(manifeste.dependencies).toHaveProperty('phaser');
-        const source = fichiers('packages/renderer-phaser').filter(f => f.endsWith('.ts')).map(lire).join('\n');
-        expect(source).toMatch(/extends Phaser\.Scene/);
-        // Le reste de l'interface ne parle plus à Phaser que par cet adaptateur.
-        expect(fichiers('web').filter(f => f.endsWith('.ts') && /from 'phaser'/.test(lire(f)))).toEqual([]);
-    });
-
-    it.fails('[E120 à coder] un paquet web (apps/web ou packages/web) porte la PWA', () => {
-        const dossier = ['apps/web', 'packages/web'].find(d => existsSync(join(d, 'package.json')));
-        expect(dossier).toBeDefined();
-        const source = fichiers(dossier!).filter(f => /\.(ts|json|html)$/.test(f)).map(lire).join('\n');
-        expect(source).toMatch(/vite-plugin-pwa|VitePWA|manifest/);
     });
 });
 
@@ -48,7 +31,7 @@ describe('contenu attendu', () => {
             ...Object.keys(json<{ heroes: Record<string, unknown> }>('content/scenes/first_flame.json').heroes)]);
         const noms = ['Roncier', 'Églantine', 'Moussin', 'Lila', 'Borin', 'Nox'];
         const fautes: string[] = [];
-        for (const f of ['web/ui.ts', 'web/view.ts', 'web/main.ts']) {
+        for (const f of ['apps/web/ui.ts', 'packages/renderer-phaser/src/view.ts', 'apps/web/main.ts']) {
             const texte = lire(f).replace(/^\s*\/\/.*$/gm, '');
             for (const [, litteral] of texte.matchAll(/'([^'\n]+)'/g)) {
                 if (donnees.has(litteral!) || noms.some(n => litteral!.includes(n))) fautes.push(`${f} : '${litteral}'`);
