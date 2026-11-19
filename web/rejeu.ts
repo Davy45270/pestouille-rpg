@@ -1,0 +1,43 @@
+import { newGame, replayGame, step, type GameAction, type GameData, type GameState, type ReplayLog, type Unit } from '@pestouille/engine';
+import journal from './journal-slice.json';
+
+export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'inventaire', 'carte', 'victoire'] as const;
+export type Etape = typeof etapes[number];
+export const graineSlice = journal.seed;
+export const journalSlice = journal.log as ReplayLog;
+
+function cibleApaisee(s: GameState, action: GameAction | undefined): Unit | undefined {
+    if (action?.type !== 'battle') return undefined;
+    const command = action.commands.find(c => c.type === 'soothe');
+    return command?.type === 'soothe' ? s.battle?.units.find(u => u.id === command.targetId) : undefined;
+}
+
+function correspond(etape: Etape, s: GameState, next: GameAction | undefined): boolean {
+    switch (etape) {
+        case 'dialogue':
+        case 'village':
+        case 'carte': return s.node === 'village.place' && s.party.length === 4;
+        case 'inventaire': return s.node === 'temple.key' && !!s.inventory.root_key;
+        case 'foret': return s.node === 'forest.camp' && !s.battle;
+        case 'temple': return s.node === 'temple.hall';
+        case 'combat': return !!s.battle && !s.battle.units.some(u => u.boss);
+        case 'boss': return !!s.battle?.units.some(u => u.boss);
+        case 'recrutement': return cibleApaisee(s, next) !== undefined;
+        case 'victoire': return s.finished;
+    }
+}
+
+export function rejeu(etape: Etape, data: GameData) {
+    const initial = newGame(data, graineSlice);
+    let state = initial;
+    for (const [index, next] of [...journalSlice.actions, undefined].entries()) {
+        if (correspond(etape, state, next)) {
+            const result = replayGame(initial, data, { ...journalSlice, actions: journalSlice.actions.slice(0, index) });
+            return { ...result, cible: cibleApaisee(result.state, next), action: next };
+        }
+        if (next) state = step(state, data, next).state;
+    }
+    throw new Error(`Le journal du slice n’atteint pas « ${etape} ».`);
+}
+
+export const lireEtape = (value: string | null): Etape | undefined => etapes.find(etape => etape === value);
