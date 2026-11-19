@@ -33,7 +33,7 @@ export type MapSolution =
     | { status: 'solved'; moves: TilePoint[] }
     | { status: 'unknown' | 'unsolvable' };
 
-const samePoint = (a: TilePoint, b: TilePoint) => a.x === b.x && a.y === b.y;
+export const samePoint = (a: TilePoint, b: TilePoint) => a.x === b.x && a.y === b.y;
 
 export function moveOnMap(map: TileMap, state: TilePosition, to: TilePoint): TilePosition {
     if (Math.abs(state.at.x - to.x) + Math.abs(state.at.y - to.y) !== 1

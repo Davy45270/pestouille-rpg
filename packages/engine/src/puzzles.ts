@@ -1,10 +1,22 @@
 // Énigmes du temple, pures : les blocs (pousser un bloc sur une dalle) et les interrupteurs (chacun bascule aussi ses voisins).
+import type { TilePoint } from './tile-map.ts';
+
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export interface BlocksState { kind: 'blocks'; map: string[]; player: [number, number]; block: [number, number]; plate: [number, number]; moves: number }
 export interface SwitchesState { kind: 'switches'; on: boolean[]; presses: number }
 export type PuzzleState = BlocksState | SwitchesState;
 
-const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const directionDelta: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+/** L'entrée de la salle correspond au point (1, 1) de l'énigme de blocs. */
+export function blockTile(anchor: TilePoint, column: number, row: number) {
+    return { x: anchor.x + column - 1, y: anchor.y + row - 1 };
+}
+
+export function adjacentTile(at: TilePoint, dir: Dir) {
+    const [dx, dy] = directionDelta[dir];
+    return { x: at.x + dx, y: at.y + dy };
+}
 
 /** Carte : `#` mur, `.` sol. Coordonnées [x, y]. */
 export const newBlocks = (): BlocksState => ({
@@ -16,7 +28,7 @@ export const newPuzzle = (id: 'blocks' | 'switches'): PuzzleState => (id === 'bl
 const floor = (s: BlocksState, x: number, y: number): boolean => s.map[y]?.[x] === '.';
 
 export function pushMove(s: BlocksState, dir: Dir): BlocksState {
-    const [dx, dy] = DELTA[dir];
+    const [dx, dy] = directionDelta[dir];
     const nx = s.player[0] + dx, ny = s.player[1] + dy;
     if (!floor(s, nx, ny) || solved(s)) return s;
     if (nx === s.block[0] && ny === s.block[1]) {

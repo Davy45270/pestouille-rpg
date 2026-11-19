@@ -9,6 +9,10 @@
     {
       "target": "temple.key",
       "requires": "switches_solved"
+    },
+    {
+      "target": "temple.boss",
+      "requires": "root_key"
     }
   ],
   "start": "village.place",

@@ -2,6 +2,8 @@
 import originalGraph from '../../../content/world/world_graph.json' with { type: 'json' };
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { compileSourceQuest } from './source-content.ts';
+import decor from '../../../content/world/mvp-decor.json' with { type: 'json' };
+import decorSchema from './schemas/map-decor.schema.json' with { type: 'json' };
 import { parseSourceMap } from './map-validation.ts';
 import locationSchema from './schemas/map-locations.schema.json' with { type: 'json' };
 import locations from '../../../content/world/mvp-locations.json' with { type: 'json' };
@@ -21,7 +23,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { solveMap, statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
 import mvpQuestSource from '../../../content/v1.0/quests/quest_first_flame.json' with { type: 'json' };
@@ -59,13 +61,27 @@ export function toWorld(w: WorldFile): WorldGraph {
 }
 
 const sideQuests = [quest_blocs, quest_camp, quest_clairiere, quest_lanternes, quest_moussin, quest_oree, quest_potager, quest_provisions, quest_retour, quest_reunion, quest_sanctuaire, quest_source, quest_vigie].map(compileSourceQuest);
-const maps = Object.fromEntries([villageMap, forestMap, templeMap].map(raw => {
-    const map = parseSourceMap(raw);
-    return [map.id, map];
-}));
-const validateLocations = new Ajv2020().compile<Record<string, MapLocation>>(locationSchema);
+const ajv = new Ajv2020();
+const validateLocations = ajv.compile<Record<string, MapLocation>>(locationSchema);
 if (!validateLocations(locations)) throw new Error('Lieux du MVP invalides');
 const mapLocations: Record<string, MapLocation> = locations;
+const validateDecor = ajv.compile<Record<string, { x: number; y: number; width: number; height: number }[]>>(decorSchema);
+if (!validateDecor(decor)) throw new Error('Décor du MVP invalide');
+const footprintsByMap: Record<string, { x: number; y: number; width: number; height: number }[]> = decor;
+const maps = Object.fromEntries([villageMap, forestMap, templeMap].map(raw => {
+    const footprints = footprintsByMap[raw.id];
+    if (!footprints || footprints.some(({ x, y, width, height }) => x + width >= raw.width || y + height >= raw.height)) {
+        throw new Error(`Décor absent ou hors carte : ${raw.id}`);
+    }
+    const terrain = raw.terrain.map((row, y) => Array.from(row, (cell, x) =>
+        footprints.some(f => x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height) ? '#' : cell).join(''));
+    return [raw.id, parseSourceMap({ ...raw, terrain })];
+}));
+if (Object.keys(decor).some(id => !Object.hasOwn(maps, id))) throw new Error('Décor associé à une carte inconnue');
+for (const [node, location] of Object.entries(mapLocations)) {
+    const map = maps[location.mapId];
+    if (!map || solveMap(map, map.spawn, location.at).status !== 'solved') throw new Error(`Lieu inaccessible : ${node}`);
+}
 
 type Locale = 'fr' | 'en';
 const dictionary: Readonly<Record<string, Readonly<Record<Locale, readonly string[]>>>> = dialogues;

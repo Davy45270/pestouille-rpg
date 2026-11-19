@@ -4,12 +4,13 @@ import { enemyCommands, type BossDef } from './ai.ts';
 import { createBattle, resolveRound, type EncounterBalance } from './combat.ts';
 import { awardEncounter, changeInventory, type EncounterReward, type ShopItem } from './inventory.ts';
 import { gainXp, statsAt, xpForLevel, type DifficultyId } from './progression.ts';
-import { newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from './puzzles.ts';
+import { blockTile, newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from './puzzles.ts';
 import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from './quests.ts';
 import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from './types.ts';
-import { canUseMapExit, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from './tile-map.ts';
+import { gridExits, gridNode, gridPosition, type GridPosition } from './exploration.ts';
+import { canUseMapExit, samePoint, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from './tile-map.ts';
 import { observeLocation } from './world-quests.ts';
-import { transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts';
+import { canEnter, transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts';
 
 type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
 export interface HeroDef { recruitmentMastery?: number; job?: string; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
@@ -49,12 +50,14 @@ export interface Member { id: string; definitionId: string; name: string; level:
 export interface GameState {
     version: 1; rulesetVersion: RulesetVersion; difficulty: DifficultyId; seed: string; node: string; flags: string[]; visited: string[]; cleared: string[];
     party: Member[]; reserve: Member[]; bestiary: string[]; inventory: Record<string, number>; gold: number;
+    grid?: GridPosition;
     sideQuests?: Record<string, QuestProgress>;
     quest: QuestState; achieved: string[]; rewardedEncounters: string[]; dialogueChoices: Record<string, string>;
     battle: Battle | null; battleNode: string | null; battles: number;
     puzzle: PuzzleState | null; finished: boolean;
 }
-export type GameAction =
+export type GridAction = { type: 'walk'; to: TilePoint } | { type: 'use_exit'; id: string };
+export type GameAction = GridAction
     | { type: 'move'; to: string }
     | { type: 'collect_quest_item' }
     | { type: 'claim_quest'; questId: string }
@@ -257,6 +260,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
         const back = respawnAfterDefeat(data.world, s.visited);
         restore(s, data);
         s.node = back;
+        delete s.grid;
         lines.push('Le groupe est vaincu…', `Retour à : ${data.nodes[back]?.name ?? back}.`);
         return;
     }
@@ -318,7 +322,7 @@ function replayTiles(map: TileMap, from: TilePoint, to: TilePoint): boolean {
 }
 
 function canTraverseMaps(state: GameState, data: GameData, destination: string): boolean {
-    const from = data.mapLocations?.[state.node];
+    const from = gridPosition(state, data);
     const to = data.mapLocations?.[destination];
     // Les graphes personnalisés peuvent fonctionner sans grille.
     if (!from || !to) return true;
@@ -331,7 +335,36 @@ function canTraverseMaps(state: GameState, data: GameData, destination: string):
         && replayTiles(target, target.spawn, to.at);
 }
 
+function gridAction(input: GameState, data: GameData, action: GridAction): StepResult {
+    const blocked = { state: input, lines: ['Passage fermé.'], events: [] };
+    const position = gridPosition(input, data);
+    if (!position || input.battle) return blocked;
+    if (action.type === 'use_exit') {
+        const passage = gridExits(input, data).find(passage => passage.id === action.id && passage.open);
+        const target = passage && data.maps?.[passage.targetMapId];
+        if (!passage || !target) return blocked;
+        const state = { ...input, grid: { mapId: target.id, at: { ...target.spawn } } };
+        const arrival = gridNode(data, target.id, target.spawn);
+        if (arrival) return enter(state, data, arrival, []);
+        // Au village, le point d'arrivée est à côté de la place.
+        const regionStart = data.mapLocations?.[data.world.start]?.mapId === target.id ? data.world.start : passage.to;
+        return { state: structuredClone({ ...state, node: regionStart, puzzle: null }), lines: [], events: [] };
+    }
+    const map = data.maps?.[position.mapId];
+    if (!map) return blocked;
+    const current = { at: position.at, opened: [] };
+    const moved = moveOnMap(map, current, action.to);
+    if (moved === current) return blocked;
+    const node = gridNode(data, map.id, moved.at);
+    if (node && !canEnter(data.world, node, input.flags)) return blocked;
+    const state = { ...input, grid: { mapId: map.id, at: moved.at } };
+    if (node) return enter(state, data, node, []);
+    // Le dernier repère sert encore aux anciens menus. Aucun objectif ne se déclenche ici.
+    return { state: structuredClone({ ...state, puzzle: null }), lines: [], events: [] };
+}
+
 function playAction(input: GameState, data: GameData, a: GameAction): StepResult {
+    if (a.type === 'walk' || a.type === 'use_exit') return gridAction(input, data, a);
     if (a.type === 'choose_dialogue') {
         const dialogue = data.nodes[input.node]?.event;
         const choice = dialogue?.kind === 'talk' ? dialogue.choices?.find(entry => entry.id === a.choiceId) : undefined;
@@ -360,7 +393,9 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         if (input.battle) return { state: input, lines: ['Impossible : un combat est en cours.'], events: [] };
         if (!transitionWorld(input, data.world, a.to).ok) return { state: input, lines: ['Passage fermé.'], events: [] };
         if (!canTraverseMaps(input, data, a.to)) return { state: input, lines: ['Passage fermé.'], events: [] };
-        return enter(input, data, a.to, []);
+        const result = enter(input, data, a.to, []);
+        delete result.state.grid;
+        return result;
     }
     if (a.type === 'battle') {
         if (!input.battle) return { state: input, lines: [], events: [] };
@@ -396,7 +431,12 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         member.mp = Math.min(member.mp, stats.mp);
         return { state, lines: [], events: [] };
     }
-    if (a.type === 'collect_quest_item') return collectQuestItem(input, data);
+    if (a.type === 'collect_quest_item') {
+        const at = gridPosition(input, data)?.at;
+        const location = data.mapLocations?.[input.node];
+        if (input.grid && (!location || !at || !samePoint(at, location.at))) return { state: input, lines: [], events: [] };
+        return collectQuestItem(input, data);
+    }
     if (a.type === 'claim_quest') return claimSideQuest(input, data, a.questId);
     if (!input.puzzle) return { state: input, lines: [], events: [] };
     const s = structuredClone(input);
@@ -404,6 +444,10 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
     if (a.type === 'reset_puzzle') s.puzzle = newPuzzle(p.kind);
     else if (a.type === 'push' && p.kind === 'blocks') s.puzzle = pushMove(p, a.dir);
     else if (a.type === 'press' && p.kind === 'switches') s.puzzle = press(p, a.index);
+    const anchor = data.mapLocations?.[s.node];
+    if (s.grid && anchor && s.puzzle?.kind === 'blocks') {
+        s.grid.at = blockTile(anchor.at, ...s.puzzle.player);
+    }
     const lines: string[] = [];
     const ev = data.nodes[s.node]?.event;
     if (s.puzzle && solved(s.puzzle) && ev?.kind === 'puzzle' && !s.cleared.includes(s.node)) {
@@ -457,7 +501,11 @@ function claimSideQuest(input: GameState, data: GameData, id: string): StepResul
 
 export function step(input: GameState, data: GameData, action: GameAction): StepResult {
     const result = playAction(input, data, action);
-    if (result.state !== input && (action.type === 'move' || !result.state.battle) && action.type !== 'collect_quest_item') {
+    const position = gridPosition(result.state, data);
+    const location = data.mapLocations?.[result.state.node];
+    const atLocation = !result.state.grid || action.type === 'push' || (position && location?.mapId === position.mapId && samePoint(location.at, position.at));
+    if (result.state !== input && atLocation && (action.type === 'move' || action.type === 'walk' || action.type === 'use_exit'
+        || !result.state.battle) && action.type !== 'collect_quest_item') {
         updateLocationObjectives(result.state, data);
         if (data.flameReturn && result.state.sideQuests?.['quest_retour']?.phase === 'READY'
             && input.sideQuests?.['quest_retour']?.phase !== 'READY') {
