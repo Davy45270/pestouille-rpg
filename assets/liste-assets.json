@@ -1098,8 +1098,8 @@
   },
   {
    "fichier": "public/assets/redessine/eglantine-terrain.png",
-   "sha256": "fe2c03d6e6789492e556dff9282f4c6245a8056545bd7a5ccbd68e1be184ee68",
-   "octets": 5839,
+   "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8",
+   "octets": 6124,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1115,7 +1115,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/eglantine-terrain.svg",
-   "source_sha256": "5b6262908075f9db4acf57822c162bdb8be48142116344e02a22e906f265551e"
+   "source_sha256": "ba1913287ef96256a87a5d701d8e5651de9b1261475ea15326495a1cc5ce2799"
   },
   {
    "fichier": "public/assets/redessine/flammeche-pleine.png",
