@@ -211,7 +211,21 @@ for (const e of ECRANS) {
                 .filter(el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
                 .map(el => {
                     const r = el.getBoundingClientRect();
-                    const echelle = el.offsetWidth > 0 ? r.width / el.offsetWidth : 1;
+                    // Échelle des transformations par deux boîtes non arrondies (getBoundingClientRect) : une sonde de 100 px
+                    // posée dans l'élément, rapportée à la même sonde posée à la racine. `offsetWidth`, arrondi à l'entier,
+                    // ferait lire 15,9 px pour un texte de 16 px dans une boîte de 76,72 px.
+                    const sonde = (parent: Element): number => {
+                        const s = document.createElement('span');
+                        for (const [k, v] of Object.entries({ position: 'absolute', display: 'block', width: '100px', height: '0', margin: '0',
+                            padding: '0', border: '0', 'min-width': '0', 'max-width': 'none', visibility: 'hidden' })) s.style.setProperty(k, v, 'important');
+                        parent.append(s);
+                        const w = s.getBoundingClientRect().width;
+                        s.remove();
+                        return w;
+                    };
+                    const reference = sonde(document.documentElement);
+                    const dedans = sonde(el); // 0 si l'élément ne rend pas d'enfant (option d'un select) : pas de transformation lisible
+                    const echelle = reference > 0 && dedans > 0 ? dedans / reference : 1;
                     const t = parseFloat(getComputedStyle(el).fontSize);
                     return { texte: el.textContent.trim().slice(0, 40), calculee: t, rendue: Math.round(t * echelle * 10) / 10, w: r.width, h: r.height };
                 })
