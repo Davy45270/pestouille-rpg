@@ -36,11 +36,14 @@ async function surveiller(page: Page): Promise<{ console: string[]; exceptions: 
     return { console, exceptions, violations };
 }
 
-test('[E139] le serveur de prévisualisation sert l’en-tête CSP de production', async ({ request }) => {
+test('[E139] le serveur de prévisualisation sert l’en-tête CSP de production, et le build garde son <meta>', async ({ request, page }) => {
     const r = await request.get('/');
     expect(r.ok()).toBe(true);
     expect(r.headers()['content-security-policy']).toBe(CSP);
-    expect(await r.text()).toContain(`<meta http-equiv="Content-Security-Policy" content="${CSP}">`);
+    // Le <meta> est lu dans le DOM : le build échappe les apostrophes de l'attribut (&#39;).
+    await page.route('**/*', route => route.request().resourceType() === 'document' ? route.continue() : route.abort());
+    await page.goto('/');
+    await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', CSP);
 });
 
 test('[E139] le jeu atteint son premier écran jouable sous la CSP de production', async ({ page }) => {
