@@ -5,7 +5,8 @@ export default defineConfig({
     fullyParallel: false,
     timeout: 180_000,
     forbidOnly: Boolean(process.env.CI),
-    use: { locale: 'fr-FR', baseURL: 'http://127.0.0.1:4173', browserName: 'chromium' },
+    // Les mesures de contraste et de police injectent une feuille temporaire dans Chromium. La CSP du build est vérifiée en CI.
+    use: { bypassCSP: true, locale: 'fr-FR', baseURL: 'http://127.0.0.1:4173', browserName: 'chromium' },
     projects: [
         { name: 'clavier', use: { viewport: { width: 1280, height: 900 } } },
         { name: 'tactile', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } }

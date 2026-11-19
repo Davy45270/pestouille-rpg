@@ -1,111 +1,149 @@
-// Vue Phaser : redessine la scène à chaque état (exploration, combat, énigme). Aucune règle ici : la vue lit l'état.
+// La scène affiche uniquement des illustrations livrées et lit l'état produit par le moteur.
 import Phaser from 'phaser';
-import type { GameData, GameState, Unit } from '@pestouille/engine';
-import { exits } from '@pestouille/engine';
-import { HEIGHT, paths, POSITIONS, REGION_COLORS, regionOf, WIDTH } from './layout';
-
-const SPRITE: Record<string, string> = { mossling: 'mossling', flameling: 'flameling', dewdrop: 'dewdrop', gustling: 'gustling', roncier: 'roncier' };
-const spriteFor = (u: Pick<Unit, 'id' | 'definitionId'>): string => (u.id.startsWith('rejeton') ? 'rejeton' : SPRITE[u.definitionId] ?? u.definitionId);
-const LANDMARK: Record<string, string> = { 'village.place': 'eglantine' };
+import type { BattleEvent, GameAction, GameState } from '@pestouille/engine';
+import { HEIGHT, POSITIONS, regionOf, WIDTH } from './layout';
+import { assetUrl, atlases, backgrounds, foeArt, heroArt, landmarks, redrawn, texture } from './sprites';
 
 export class GameView extends Phaser.Scene {
-    private ready: (() => void) | undefined;
-    onNode: (node: string) => void = () => {};
-    constructor(ready: () => void) { super('vue'); this.ready = ready; }
-    preload(): void { this.load.atlas('atlas', 'assets/atlas.png', 'assets/atlas.json'); }
+    private previousNode: string | undefined;
+    reduced = false;
+
+    constructor(private readonly ready: () => void) { super('vue'); }
+
+    preload(): void {
+        for (const { key } of atlases) this.load.atlas(key, assetUrl(`${key}.webp`), assetUrl(`${key}.json`));
+        for (const key of redrawn) this.load.image(key, assetUrl(`redessine/${key}.png`));
+    }
+
     create(): void {
-        const names = new Set(this.textures.get('atlas').getFrameNames().map(f => f.split('#')[0] ?? f));
-        for (const n of names) this.anims.create({ key: n, frames: [0, 1].map(i => ({ key: 'atlas', frame: `${n}#${i}` })), frameRate: 2, repeat: -1 });
-        this.ready?.(); this.ready = undefined;
+        for (const atlas of atlases) {
+            if (this.textures.exists(atlas.key)) {
+                const sheet = this.textures.get(atlas.key);
+                for (const id of sheet.getFrameNames()) {
+                    const frame = sheet.get(id);
+                    frame.customPivot = true;
+                    frame.pivotX = atlas.pivot.x;
+                    frame.pivotY = atlas.pivot.y;
+                }
+            }
+            for (const [tag, animation] of Object.entries(atlas.tags)) {
+                this.anims.create({
+                    key: `${atlas.key}/${tag}`,
+                    frames: animation.frames.map((frame, index) => ({ key: atlas.key, frame, duration: animation.durations[index] ?? 100 })),
+                    duration: animation.durations.reduce((sum, duration) => sum + duration, 0),
+                    repeat: -1
+                });
+            }
+        }
+        this.ready();
     }
-    private sprite(name: string, x: number, y: number, scale = 2): Phaser.GameObjects.Sprite {
-        const s = this.add.sprite(x, y, 'atlas', `${name}#0`).setScale(scale);
-        if (this.anims.exists(name)) s.play(name);
-        return s;
+
+    visibleSprites(): { cle: string }[] {
+        return this.children.list.flatMap(child => {
+            if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || child.alpha === 0) return [];
+            return [{ cle: child.frame.name === '__BASE' ? child.texture.key : child.frame.name }];
+        });
     }
-    private label(x: number, y: number, text: string, size = 9, color = '#1d1a16'): void {
-        this.add.text(x, y, text, { fontFamily: 'DejaVu Sans, sans-serif', fontSize: `${size}px`, color, align: 'center', resolution: 3 }).setOrigin(0.5, 0);
+
+    private sprite(name: string, x: number, y: number, size: number): Phaser.GameObjects.Sprite {
+        const { key, frame, atlas } = texture(name);
+        const sprite = this.add.sprite(x, y, key, frame);
+        const pivot = atlas?.pivot ?? { x: 0.5, y: 1 };
+        return sprite.setOrigin(pivot.x, pivot.y).setScale(size / Math.max(sprite.width, sprite.height));
     }
-    render(s: GameState, d: GameData): void {
+
+    private backdrop(name: string): void {
+        const { key, frame } = texture(name);
+        const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5);
+        const scale = name === backgrounds.boss ? WIDTH / image.width : Math.max(WIDTH / image.width, HEIGHT / image.height);
+        image.setScale(scale);
+    }
+
+    private hero(id: string, definition: string, x: number, y: number, moving: boolean, old?: [number, number]): Phaser.GameObjects.Sprite {
+        const art = heroArt(id);
+        const hero = this.sprite(art?.face ?? foeArt(definition), x, y, 83);
+        if (!art || this.reduced) return hero;
+        hero.play(moving ? art.walk : art.idle);
+        if (moving && old) {
+            hero.setPosition(...old);
+            this.tweens.add({ targets: hero, x, y, duration: 470, onComplete: () => { hero.play(art.idle); } });
+        }
+        return hero;
+    }
+
+    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = []): void {
+        this.tweens.killAll();
         this.children.removeAll(true);
-        if (s.battle) this.drawBattle(s, d);
-        else if (s.puzzle) this.drawPuzzle(s);
-        else this.drawWorld(s, d);
+        if (!s) { this.backdrop(backgrounds.village); return; }
+        if (s.battle) this.battle(s, action, events);
+        else this.world(s, action?.type === 'battle' && s.finished);
+        this.previousNode = s.node;
     }
-    private drawWorld(s: GameState, d: GameData): void {
+
+    private world(s: GameState, victory: boolean): void {
         const region = regionOf(s.node);
-        const col = REGION_COLORS[region] ?? { ground: 0x777777, path: 0xaaaaaa, label: region };
-        const g = this.add.graphics();
-        g.fillStyle(col.ground).fillRect(0, 0, WIDTH, HEIGHT);
-        g.lineStyle(10, col.path);
-        for (const [a, b] of paths(d.world, region)) {
-            const pa = POSITIONS[a], pb = POSITIONS[b];
-            if (pa && pb) g.lineBetween(pa[0], pa[1], pb[0], pb[1]);
+        const background = region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
+        this.backdrop(background);
+        const [x, y] = POSITIONS[s.node] ?? [240, 180];
+        const sameRegion = this.previousNode !== undefined && regionOf(this.previousNode) === region;
+        const old = sameRegion && this.previousNode ? POSITIONS[this.previousNode] : undefined;
+        if (s.puzzle) { this.puzzle(s); return; }
+        for (const [node, names] of Object.entries(landmarks)) {
+            if (regionOf(node) !== region) continue;
+            const [nx, ny] = POSITIONS[node] ?? [240, 180];
+            names.forEach((name, i) => this.sprite(name, nx * 2 + (i - (names.length - 1) / 2) * 42, ny * 2 - 30, 68));
         }
-        this.label(WIDTH / 2, 4, col.label, 11, '#ffffff');
-        const open = new Set(exits(d.world, s.node, s.flags));
-        for (const n of (d.world.regions[region] ?? []).map(x => `${region}.${x}`)) {
-            const p = POSITIONS[n];
-            if (!p) continue;
-            const here = n === s.node, can = open.has(n);
-            g.fillStyle(here ? 0xffe9a8 : can ? 0xfff7e0 : 0x8b8378).fillCircle(p[0], p[1], 13);
-            g.lineStyle(2, d.world.checkpoints.includes(n) ? 0xf5b942 : 0x3b3229).strokeCircle(p[0], p[1], 13);
-            if (can) this.add.zone(p[0], p[1], 34, 34).setInteractive({ useHandCursor: true }).on('pointerdown', () => { this.onNode(n); });
-            this.label(p[0], p[1] + 15, d.nodes[n]?.name ?? n, 10, '#ffffff');
-            const lm = LANDMARK[n];
-            if (lm && !here) this.sprite(lm, p[0], p[1] - 4, 1);
-        }
-        const p = POSITIONS[s.node];
-        if (p) {
-            s.party.forEach((m, i) => this.sprite(m.id, p[0] - 10 * (s.party.length - 1) / 2 + 10 * i, p[1] - 8, i === 0 ? 1.4 : 1));
-        }
+        s.party.forEach((m, i) => {
+            const offset = (i - (s.party.length - 1) / 2) * 46;
+            const target = Math.max(42, Math.min(WIDTH - 42, x * 2 + offset));
+            const hero = this.hero(m.id, m.definitionId, target, y * 2 + 45, !!old && this.previousNode !== s.node,
+                old ? [old[0] * 2 + offset, old[1] * 2 + 45] : undefined);
+            if (victory && !this.reduced && m.id === 'pestouille') hero.play('p02-pestouille/pestouille/victory');
+        });
     }
-    private drawBattle(s: GameState, d: GameData): void {
-        const b = s.battle;
-        if (!b) return;
-        const g = this.add.graphics();
-        const boss = b.units.some(u => u.boss);
-        g.fillStyle(boss ? 0x3e3a48 : 0x5f9a4f).fillRect(0, 0, WIDTH, HEIGHT);
-        g.fillStyle(boss ? 0x2b2833 : 0x4a7d3e).fillRect(0, 175, WIDTH, HEIGHT - 175);
-        const place = (units: Unit[], x0: number, dir: number): void => {
-            units.forEach((u, i) => {
-                const x = x0 + dir * (i % 2) * 40, y = 70 + i * 42;
-                const big = u.boss ? 4 : 2;
-                const sp = this.sprite(spriteFor(u), x, u.boss ? 130 : y, big);
-                if (u.hp <= 0) sp.setAlpha(0.25).stop();
-                if (dir > 0 && !u.boss) sp.setFlipX(true);
-                const bw = 40, by = (u.boss ? 130 : y) + (u.boss ? 66 : 22);
-                g.fillStyle(0x1d1a16).fillRect(x - bw / 2, by, bw, 5);
-                g.fillStyle(u.team === 'player' ? 0xf08a24 : 0xd94a3a).fillRect(x - bw / 2, by, Math.max(0, bw * u.hp / u.stats.hp), 5);
-                this.label(x, by + 6, `${d.names[u.id] ?? d.names[u.definitionId] ?? u.id} ${u.hp}`, 8, '#ffffff');
-            });
-        };
-        place(b.units.filter(u => u.team === 'player'), 120, -1);
-        place(b.units.filter(u => u.team === 'enemy'), 340, 1);
-        if (b.telegraph) this.label(WIDTH / 2, 8, '⚠ La tempête de ronces se prépare : défendez-vous !', 10, '#ffd34d');
+
+    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[]): void {
+        const battle = s.battle;
+        if (!battle) return;
+        this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
+        battle.units.filter(u => u.team === 'player').forEach((u, i) => {
+            const sprite = this.hero(u.id, u.definitionId, 210 + (i % 2) * 90, 305 + i * 57, false);
+            if (u.hp <= 0) { sprite.setAlpha(0.3).stop(); return; }
+            if (this.reduced || action?.type !== 'battle') return;
+            const art = heroArt(u.id);
+            if (!art) return;
+            const strikes = events.some(e => e.actorId === u.id && (e.type === 'damage' || e.type === 'heal'));
+            const hit = events.some(e => e.targetId === u.id && e.type === 'damage');
+            const breath = action.commands.some(c => c.actorId === u.id && c.type === 'skill' && c.skillId === 'fire_breath');
+            const animation = u.id === 'pestouille'
+                ? strikes ? `p02-pestouille/pestouille/${breath ? 'breath' : 'attack'}` : hit ? 'p02-pestouille/pestouille/hurt' : undefined
+                : strikes ? `m01-heros/${u.id}/attack` : undefined;
+            if (animation) {
+                sprite.once('animationcomplete', () => { sprite.play(art.idle); });
+                sprite.play({ key: animation, repeat: 0 });
+            }
+        });
+        battle.units.filter(u => u.team === 'enemy').forEach((u, i) => {
+            if (u.hp <= 0) return;
+            this.sprite(foeArt(u.definitionId, u.id), u.boss ? 675 : 610 + (i % 2) * 108, u.boss ? 402 : 328 + i * 60, u.boss ? 340 : 105);
+        });
     }
-    private drawPuzzle(s: GameState): void {
-        const p = s.puzzle;
-        if (!p) return;
-        const g = this.add.graphics();
-        g.fillStyle(0x4c4957).fillRect(0, 0, WIDTH, HEIGHT);
-        if (p.kind === 'blocks') {
-            const t = 36, ox = WIDTH / 2 - (p.map[0]?.length ?? 0) * t / 2, oy = 40;
-            p.map.forEach((row, y) => row.split('').forEach((c, x) => {
-                g.fillStyle(c === '#' ? 0x2b2833 : 0x8d879c).fillRect(ox + x * t, oy + y * t, t - 1, t - 1);
-            }));
-            g.lineStyle(3, 0xf5b942).strokeRect(ox + p.plate[0] * t + 4, oy + p.plate[1] * t + 4, t - 9, t - 9);
-            g.fillStyle(0x8a5a33).fillRect(ox + p.block[0] * t + 5, oy + p.block[1] * t + 5, t - 11, t - 11);
-            this.sprite('pestouille', ox + p.player[0] * t + t / 2, oy + p.player[1] * t + t / 2, 1);
-            this.label(WIDTH / 2, 12, 'Pousse le bloc sur la dalle dorée', 11, '#ffffff');
-        } else {
-            p.on.forEach((on, i) => {
-                const x = 120 + i * 80;
-                g.fillStyle(0x2b2833).fillRect(x - 6, 150, 12, 60);
-                g.fillStyle(on ? 0xffd34d : 0x5b5866).fillCircle(x, 140, 20);
-                this.label(x, 215, String(i + 1), 12, '#ffffff');
-            });
-            this.label(WIDTH / 2, 30, 'Allume les quatre lanternes', 11, '#ffffff');
+
+    private puzzle(s: GameState): void {
+        const puzzle = s.puzzle;
+        if (!puzzle) return;
+        if (puzzle.kind === 'switches') {
+            puzzle.on.forEach((on, i) => this.sprite('lanterne', 270 + i * 140, 340, 120).setAlpha(on ? 1 : 0.5));
+            return;
         }
+        const tile = 72;
+        const x = (column: number): number => WIDTH / 2 + (column + 0.5 - (puzzle.map[0]?.length ?? 0) / 2) * tile;
+        const y = (row: number): number => 115 + (row + 1) * tile;
+        puzzle.map.forEach((row, j) => row.split('').forEach((cell, i) => {
+            this.sprite(cell === '#' ? 'bloc-pierre' : 'dalles', x(i), y(j), tile);
+        }));
+        this.sprite('plaque-pression', x(puzzle.plate[0]), y(puzzle.plate[1]), tile);
+        this.sprite('bloc-pousser', x(puzzle.block[0]), y(puzzle.block[1]), tile);
+        this.hero('pestouille', 'pestouille', x(puzzle.player[0]), y(puzzle.player[1]), false);
     }
 }

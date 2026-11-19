@@ -827,3 +827,42 @@ Pipeline (`.woodpecker/checks.yml`) : npm ci → lint → typecheck → G1 contr
 | E1027 | Relève de la barrière de publication et de la relecture, hors du dépôt. |
 | E1048 | Hors du périmètre outillage et CI de ce lot. |
 | E1051 | Demande un pipeline Woodpecker exécuté ; ce lot n’a rien poussé. |
+
+## Lot 2 — Planches, rejeu et interface
+
+### Preuves associées à la livraison
+
+| Exigences | Preuve |
+|---|---|
+| E013, E138, E264, E295, E296, E297, E300, E1046 | `tests/unit/web-assets.test.ts` et `npm run assets:check`. Le validateur lit les pixels alpha des PNG de référence, les en-têtes des WebP sans perte, les cadres, les durées et les empreintes livrées. |
+| E087 à E092 | `tests/unit/options-web.test.ts` et test de taille persistante dans `tests/e2e/options.spec.ts`. Les pictogrammes ont des silhouettes différentes et les contrôles portent un libellé. |
+| E213 à E217 | Registre réellement utilisé par l’interface, preuve des clés dans `tests/unit/web-assets.test.ts`. Le contrat de dialogue existant vérifie aussi le redessin d’Églantine à l’écran. |
+| E269, E271, E278 à E280, E282 à E284, E289, E899, E956, E963 | Contrat des manifestes, tags, cadres et pivots dans `tests/unit/web-assets.test.ts`, contrôlé par `assets:check` en CI. |
+| E255, E270, E287, E288, E858, E862, E897 | Chaîne Python et export Aseprite en mode batch dans `tools/assets/`. La version du binaire figure dans la provenance. La chaîne est reprise telle que livrée. |
+| E003, E022, E219, E285, E879, E878, E982, E1014 | Tables, garde de marque, licence et [provenance des illustrations](content-provenance/illustrations.md). |
+| E009, E010, E086, E105, E233, E305, E347, E351, E353, E374, E375, E392, E524 à E529, E873, E900 | Rejeu authentifié du bot et preuves d’interaction dans les specs Playwright. Le parcours de bout en bout utilise les commandes HTML, y compris après le retour au point de repos. Exécution navigateur à confirmer en CI. |
+| E265, E267, E272, E277, E299, E506, E509, E510, E859, E860, E861, E863 | Vérification des atlas et E2E Phaser pour observer les animations. Le rendu utilise l’échantillonnage nearest-neighbor. La revue de silhouette et la comparaison des captures restent à faire. |
+| E866 | Ensemble des dépendances inchangé, vérifié par l’outillage de licence du dépôt. |
+
+### Exigences à compléter ou hors du périmètre de cette livraison
+
+| Exigences | Motif |
+|---|---|
+| E017, E253, E257, E274, E291, E874, E875 | Validation artistique, captures côte à côte et archivage CI à confirmer au créneau navigateur. |
+| E019 | Les chiffres et règles de jeu viennent de l’état et du contenu. Les associations entre lieux, éléments d’interface et découpes sont des données de présentation dans le code web. |
+| E028 | L’historique du chantier conserve l’ordre des lots déjà réalisés. |
+| E038, E047, E306 à E309, E311, E386 à E389, E505, E507, E508 | Le périmètre de cette passe couvre la présentation et le parcours existant. La totalité des interactions, la caméra de suivi, le retour final au village et toutes les preuves du parcours étendu restent à vérifier au-delà des captures du slice. |
+| E046, E095, E304 | Durée humaine et fréquence d’images à mesurer sur une session complète. Aucun navigateur exécuté localement sur ce lot. |
+| E103, E119, E120 | Le brief impose Phaser 4 et conserve la structure existante dans `web/`. |
+| E230 | Cinématiques hors de cette livraison. |
+| E254, E864, E865, E898 | Jeu d’action, autre packer et filière 3D hors du périmètre du lot. |
+| E256, E276, E298, E302, E303 | Sources et journaux du découpage fournis par la chaîne graphique. Le brief interdit de relancer le découpage. La reproductibilité des sorties de la chaîne reste à vérifier séparément. |
+| E258 à E263, E962, E967 | Les planches, détourages individuels et projets de travail ne sont pas livrés. Le brief fixe les PNG dans `assets/export/`, les JSON de cadres avec les WebP dans `public/assets/` et les manifestes dans `assets/manifests/`. Il retient le contrat minimal et les empreintes de la liste livrée, sans métadonnées de collision. |
+| E266, E867 | Le contrôle d’alpha vérifie les pixels. La détection des faux damiers et la qualification des éléments provisoires relèvent du contrôle artistique. |
+| E268, E275, E846, E988 | La chaîne livrée importe les PNG par l’interface batch d’Aseprite au format JSON hash. Les scripts Lua et les évaluations complémentaires des outils de production ne font pas partie du lot. |
+| E281, E290, E957 à E961 | Les directions, tailles, pivots, nombres d’images et durées sont ceux des atlas immuables livrés. Les animations manquantes ne peuvent pas être produites sans reprendre la chaîne. |
+
+Les preuves pour les éléments et écrans à partir de E1300 restent les découpes livrées et
+les captures côte à côte. Les fonds de combat portent déjà des personnages dans l’image source.
+Le jeu rend aussi ses propres combattants à partir de l’état courant. Les panneaux de recrutement
+et de victoire reprennent la typographie, les fonds et les liserés de la planche en HTML.

@@ -1,0 +1,24 @@
+{
+  "totalWebpOctets": 3600000,
+  "maxWebpOctets": {
+    "e03-interface.webp": 45056,
+    "e03-menu.webp": 12288,
+    "e03-objets.webp": 151552,
+    "e03-personnages.webp": 147456,
+    "e03-portraits.webp": 503808,
+    "e04-boss.webp": 143360,
+    "e04-heros.webp": 163840,
+    "e04-icones.webp": 49152,
+    "e04-monstres.webp": 126976,
+    "e04-portraits.webp": 24576,
+    "m01-boutons.webp": 53248,
+    "m01-ennemis.webp": 16384,
+    "m01-fonds.webp": 1265664,
+    "m01-heros.webp": 163840,
+    "m01-icones.webp": 86016,
+    "m02-creatures.webp": 106496,
+    "m02-fonds.webp": 266240,
+    "p02-objets.webp": 16384,
+    "p02-pestouille.webp": 208896
+  }
+}

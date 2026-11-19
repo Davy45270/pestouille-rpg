@@ -1,0 +1,198 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e04-heros",
+ "source": "assets/source/e04-heros.decoupe.json",
+ "atlas": "public/assets/e04-heros.png",
+ "frames": "public/assets/e04-heros.json",
+ "pixelScale": 1,
+ "directions": [
+  "south",
+  "north",
+  "east"
+ ],
+ "animations": [
+  "borin/idle-north",
+  "borin/idle-south",
+  "lila/idle-north",
+  "lila/idle-south",
+  "nox/idle-north",
+  "nox/idle-south",
+  "pestouille/attack-east",
+  "pestouille/fly-east",
+  "pestouille/idle-east",
+  "pestouille/idle-north",
+  "pestouille/idle-south",
+  "pestouille/run-east",
+  "pestouille/sleep",
+  "pestouille/walk-east"
+ ],
+ "tags": {
+  "pestouille/idle-south": {
+   "frames": [
+    "sprite-pestouille-face"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "pestouille/idle-north": {
+   "frames": [
+    "sprite-pestouille-dos"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "lila/idle-south": {
+   "frames": [
+    "sprite-lila-face"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "lila/idle-north": {
+   "frames": [
+    "sprite-lila-dos"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "borin/idle-south": {
+   "frames": [
+    "sprite-borin-face"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "borin/idle-north": {
+   "frames": [
+    "sprite-borin-dos"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "nox/idle-south": {
+   "frames": [
+    "sprite-nox-face"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "nox/idle-north": {
+   "frames": [
+    "sprite-nox-dos"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "pestouille/walk-east": {
+   "frames": [
+    "sprite-pestouille-marche-a",
+    "sprite-pestouille-marche-b",
+    "sprite-pestouille-marche-c",
+    "sprite-pestouille-marche-d",
+    "sprite-pestouille-marche-e"
+   ],
+   "durations": [
+    120,
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "pestouille/run-east": {
+   "frames": [
+    "sprite-pestouille-course-a",
+    "sprite-pestouille-course-b",
+    "sprite-pestouille-course-c",
+    "sprite-pestouille-course-d",
+    "sprite-pestouille-course-e"
+   ],
+   "durations": [
+    90,
+    90,
+    90,
+    90,
+    90
+   ]
+  },
+  "pestouille/attack-east": {
+   "frames": [
+    "sprite-pestouille-attaque-a",
+    "sprite-pestouille-attaque-b",
+    "sprite-pestouille-attaque-c"
+   ],
+   "durations": [
+    100,
+    100,
+    100
+   ]
+  },
+  "pestouille/fly-east": {
+   "frames": [
+    "sprite-pestouille-vol-a",
+    "sprite-pestouille-vol-b"
+   ],
+   "durations": [
+    120,
+    120
+   ]
+  },
+  "pestouille/idle-east": {
+   "frames": [
+    "sprite-pestouille-pose-cote"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "pestouille/sleep": {
+   "frames": [
+    "sprite-pestouille-sommeil"
+   ],
+   "durations": [
+    600
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-borin-dos",
+  "sprite-borin-face",
+  "sprite-boule-de-feu",
+  "sprite-lila-dos",
+  "sprite-lila-face",
+  "sprite-nox-dos",
+  "sprite-nox-face",
+  "sprite-pestouille-attaque-a",
+  "sprite-pestouille-attaque-b",
+  "sprite-pestouille-attaque-c",
+  "sprite-pestouille-course-a",
+  "sprite-pestouille-course-b",
+  "sprite-pestouille-course-c",
+  "sprite-pestouille-course-d",
+  "sprite-pestouille-course-e",
+  "sprite-pestouille-dos",
+  "sprite-pestouille-face",
+  "sprite-pestouille-marche-a",
+  "sprite-pestouille-marche-b",
+  "sprite-pestouille-marche-c",
+  "sprite-pestouille-marche-d",
+  "sprite-pestouille-marche-e",
+  "sprite-pestouille-pose-cote",
+  "sprite-pestouille-sommeil",
+  "sprite-pestouille-vol-a",
+  "sprite-pestouille-vol-b"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

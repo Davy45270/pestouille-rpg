@@ -1,95 +1,373 @@
-// Panneau HTML sous la scène : HUD, journal, boutons d'action. Des boutons natifs : clavier, tactile et lecteur
-// d'écran fonctionnent sans code dédié (T21). Les attributs data-* servent aussi aux tests de bout en bout.
 import { exits, maxStats, type Command, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
-import atlas from '../public/assets/atlas.json';
+import { REGION_LABELS, regionOf } from './layout';
+import { directions, remapper, type Options } from './options';
+import { commands, foeArt, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from './sprites';
 
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
-export interface BattleDraft { chosen: Command[]; pick: Pick | null }
+interface Draft { chosen: Command[]; pick: Pick | null }
+export type PageMenu = keyof typeof menuArt;
+type Fiche = PageMenu | 'dialogue' | 'recrutement' | 'victoire';
 
-const frames = atlas.frames as Record<string, { frame: { x: number; y: number; w: number; h: number } }>;
-export function icon(name: string, label: string): HTMLElement {
-    const f = frames[`${name}#0`]?.frame;
-    const el = document.createElement('span');
-    el.className = 'icone';
-    el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', label);
-    if (f) el.style.cssText = `width:${f.w}px;height:${f.h}px;background-image:url(${import.meta.env.BASE_URL}assets/atlas.png);background-position:-${f.x}px -${f.y}px`;
+const labels: Record<PageMenu, string> = {
+    inventaire: 'Objets', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options'
+};
+const regionDom = (node: string): string => regionOf(node) === 'forest' ? 'foret' : regionOf(node);
+const elements: Record<string, string> = { fire: 'Feu', water: 'Eau', earth: 'Terre', wind: 'Vent', ice: 'Glace', light: 'Lumière', shadow: 'Ombre', neutral: 'Neutre' };
+const directionsFr = { up: 'Haut', down: 'Bas', left: 'Gauche', right: 'Droite' };
+
+function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (className) el.className = className;
     return el;
 }
 function button(text: string, onClick: () => void, attrs: Record<string, string> = {}): HTMLButtonElement {
-    const b = document.createElement('button');
+    const b = node('button', text);
     b.type = 'button';
-    b.textContent = text;
-    for (const [k, v] of Object.entries(attrs)) b.setAttribute(k, v);
+    for (const [key, value] of Object.entries(attrs)) b.setAttribute(key, value);
     b.addEventListener('click', onClick);
+    const art = commands[attrs['data-cmd'] ?? ''] ?? (attrs['data-skill'] ? [skillArt[attrs['data-skill']] ?? 'competence-etincelle'] : []);
+    if (art.length) b.prepend(...art.map(name => spriteImage(name)));
     return b;
 }
 
+function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, heros?: string): HTMLElement {
+    const libelle = type.toUpperCase();
+    const g = node('div', undefined, 'jauge');
+    g.dataset.jauge = type;
+    if (heros) g.dataset.heros = heros;
+    g.setAttribute('role', 'progressbar');
+    g.setAttribute('aria-label', `${nom} — ${libelle}`);
+    g.setAttribute('aria-valuemin', '0');
+    g.setAttribute('aria-valuemax', String(max));
+    g.setAttribute('aria-valuenow', String(valeur));
+    const rail = node('span', undefined, 'rail');
+    rail.style.setProperty('--niveau', `${100 * valeur / Math.max(max, 1)}%`);
+    rail.append(spriteImage(type === 'pv' ? 'barre-pv' : 'barre-pm'));
+    g.append(node('span', `${libelle} ${valeur}/${max}`), rail);
+    return g;
+}
+
 export class Panel {
-    draft: BattleDraft = { chosen: [], pick: null };
-    constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void, private readonly reset: () => void) {}
+    private draft: Draft = { chosen: [], pick: null };
+    private fiche: Fiche | undefined;
+    private target: Unit | undefined;
+    private onRecruit: (() => void) | undefined;
+    private messages: string[] = [];
+    private timer: number | undefined;
+    private opener: HTMLElement | undefined;
+
+    constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
+        private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {}
+
+    resetDraft(): void {
+        this.draft = { chosen: [], pick: null };
+        this.fiche = undefined;
+        this.target = undefined;
+        this.onRecruit = undefined;
+        window.clearTimeout(this.timer);
+        this.timer = undefined;
+        this.messages.length = 0;
+        this.root.querySelector('#journal')?.replaceChildren();
+    }
 
     log(lines: readonly string[]): void {
-        const j = this.root.querySelector('#journal');
-        if (!j) return;
-        for (const l of lines) { const p = document.createElement('p'); p.textContent = l; j.append(p); }
-        while (j.childElementCount > 40) j.firstElementChild?.remove();
-        j.scrollTop = j.scrollHeight;
+        this.messages.push(...lines);
+        if (this.timer === undefined) this.flushMessages();
+    }
+
+    private flushMessages(): void {
+        this.timer = undefined;
+        const journal = this.root.querySelector<HTMLElement>('#journal');
+        if (!journal) return;
+        const lines = this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1);
+        for (const line of lines) journal.append(node('p', line));
+        while (journal.childElementCount > 40) journal.firstElementChild?.remove();
+        journal.scrollTop = journal.scrollHeight;
+        if (this.messages.length) this.timer = window.setTimeout(() => { this.flushMessages(); }, this.options.messages);
+    }
+
+    saveStatus(ok: boolean): void {
+        const status = this.root.querySelector<HTMLElement>('#etat-sauvegarde');
+        if (status) {
+            status.hidden = ok;
+            status.textContent = ok ? '' : 'Sauvegarde indisponible. La dernière sauvegarde validée est conservée.';
+        }
+    }
+
+    ouvrir(fiche: Fiche, s: GameState, d: GameData, target?: Unit, onRecruit?: () => void): void {
+        this.fiche = fiche;
+        this.target = target;
+        this.onRecruit = onRecruit;
+        this.renderFiche(s, d);
+        this.root.querySelector<HTMLElement>('#fiche button, #fiche select')?.focus({ preventScroll: true });
+    }
+
+    fermerFiche(): boolean {
+        const p = this.root.querySelector<HTMLElement>('#fiche');
+        if (!this.fiche || !p) return false;
+        this.fermer(p);
+        return true;
     }
 
     render(s: GameState, d: GameData): void {
+        const region = regionOf(s.node);
         document.body.dataset.mode = s.battle ? 'combat' : s.puzzle ? 'enigme' : s.finished ? 'fin' : 'exploration';
         document.body.dataset.node = s.node;
+        const jeu = document.querySelector<HTMLElement>('#jeu');
+        if (jeu) {
+            if (!s.battle) jeu.dataset.lieu = regionDom(s.node);
+            else delete jeu.dataset.lieu;
+        }
+        if (s.battle) this.root.dataset.ecran = 'combat';
+        else delete this.root.dataset.ecran;
+        const header = document.querySelector<HTMLElement>('#entete');
+        if (header) header.hidden = !!s.battle;
+        const banner = document.querySelector<HTMLElement>('[data-bandeau-lieu]');
+        if (banner) banner.textContent = REGION_LABELS[region] ?? s.node;
+        const menus = document.querySelector<HTMLElement>('#menus');
+        menus?.replaceChildren(...Object.entries(labels).map(([page, label]) => {
+            const key = page as PageMenu;
+            const b = button(label, () => { this.opener = b; this.ouvrir(key, s, d); });
+            b.prepend(spriteImage(menuArt[key]));
+            return b;
+        }));
+
         this.hud(s, d);
-        const a = this.root.querySelector('#actions');
+        const journal = this.root.querySelector<HTMLElement>('#journal');
+        if (journal) journal.hidden = false;
+        const a = this.root.querySelector<HTMLElement>('#actions');
         if (!a) return;
+        a.hidden = false;
+        const focus = a.contains(document.activeElement);
         a.replaceChildren();
         if (s.battle) this.battle(a, s, d);
         else {
             if (s.puzzle) this.puzzle(a, s);
-            const title = document.createElement('h2');
-            title.textContent = 'Aller vers';
-            a.append(title);
-            const row = document.createElement('div');
-            row.className = 'rangee';
+            a.append(node('h2', 'Aller vers'));
+            const row = node('div', undefined, 'rangee');
             for (const n of exits(d.world, s.node, s.flags)) row.append(button(d.nodes[n]?.name ?? n, () => { this.act({ type: 'move', to: n }); }, { 'data-go': n }));
             a.append(row);
-            const other = document.createElement('div');
-            other.className = 'rangee discret';
+            const other = node('div', undefined, 'rangee discret');
+            const event = d.nodes[s.node]?.event;
+            if (event?.kind === 'talk' || event?.kind === 'join') {
+                const dialogue = button('Parler', () => { this.opener = dialogue; this.ouvrir('dialogue', s, d); });
+                other.append(dialogue);
+            }
             other.append(button('Nouvelle partie', () => { if (confirm('Recommencer depuis le début ?')) this.reset(); }, { 'data-cmd': 'reset' }));
             a.append(other);
         }
+        this.renderFiche(s, d);
+        if (focus && !this.fiche) a.querySelector<HTMLElement>('button:not(:disabled)')?.focus({ preventScroll: true });
     }
 
     private hud(s: GameState, d: GameData): void {
-        const h = this.root.querySelector('#hud');
+        const h = this.root.querySelector<HTMLElement>('#hud');
+        const boss = this.root.querySelector<HTMLElement>('#boss');
+        boss?.replaceChildren();
         if (!h) return;
+        h.hidden = false;
         h.replaceChildren();
         for (const m of s.party) {
             const max = maxStats(d, m);
-            const card = document.createElement('div');
-            card.className = 'membre';
+            const unit = s.battle?.units.find(u => u.id === m.id);
+            const card = node('div', undefined, 'membre');
             card.dataset.membre = m.id;
-            const name = document.createElement('strong');
-            name.textContent = `${m.name} niv. ${m.level}`;
-            const flames = document.createElement('span');
-            flames.className = 'pv';
-            const n = Math.ceil(5 * m.hp / Math.max(1, max.hp));
-            for (let i = 0; i < 5; i++) { const f = icon('icon_pv', ''); if (i >= n) f.classList.add('eteinte'); f.setAttribute('aria-hidden', 'true'); flames.append(f); }
-            const txt = document.createElement('span');
-            txt.textContent = `PV ${m.hp}/${max.hp} · PM ${m.mp}/${max.mp}`;
-            card.append(name, flames, txt);
+            const art = heroArt(m.id);
+            card.append(spriteImage(s.battle ? art?.mini ?? foeArt(m.definitionId) : m.id === 'pestouille' ? 'portrait-hud' : art?.mini ?? foeArt(m.definitionId)));
+            const stats = node('div');
+            stats.append(node('strong', `${m.name} · Niv. ${m.level}`),
+                jauge('pv', m.name, unit?.hp ?? m.hp, unit?.stats.hp ?? max.hp, m.id),
+                jauge('pm', m.name, unit?.mp ?? m.mp, unit?.stats.mp ?? max.mp, m.id));
+            card.append(stats);
             h.append(card);
         }
-        const purse = document.createElement('div');
-        purse.className = 'bourse';
-        purse.append(icon('icon_cristal', 'cristaux de luciole'), document.createTextNode(` ${s.gold}`));
-        const herbs = s.inventory.healing_herb ?? 0;
-        purse.append(icon('icon_herbe', 'herbes soignantes'), document.createTextNode(` ${herbs}`));
-        if (s.inventory.root_key) purse.append(icon('icon_cle', 'clé de racine'));
-        if (s.inventory.first_flame) purse.append(icon('icon_flamme', 'première flamme'));
-        if (s.reserve.length > 0) purse.append(document.createTextNode(` · Réserve : ${s.reserve.map(r => r.name).join(', ')}`));
+        const roncier = s.battle?.units.find(u => u.boss);
+        if (roncier && boss) {
+            const health = jauge('pv', d.boss.name, roncier.hp, roncier.stats.hp);
+            health.dataset.boss = '';
+            boss.append(node('strong', `${d.boss.name} · Niv. ${roncier.level}`), health);
+        }
+        const purse = node('div', undefined, 'bourse');
+        purse.append(spriteImage('cristal-luciole', 'Cristaux de luciole'), node('span', String(s.gold)));
+        if (s.inventory.first_flame) purse.append(spriteImage(itemArt('first_flame'), 'première flamme'));
+        if (s.reserve.length) purse.append(node('span', `Réserve : ${s.reserve.map(r => r.name).join(', ')}`));
+        if (!s.battle) purse.append(spriteImage('minicarte', 'Mini-carte'));
         h.append(purse);
+    }
+
+    private renderFiche(s: GameState, d: GameData): void {
+        const p = this.root.querySelector<HTMLElement>('#fiche');
+        if (!p) return;
+        p.replaceChildren();
+        p.hidden = !this.fiche;
+        delete p.dataset.ecran;
+        delete p.dataset.interlocuteur;
+        if (!this.fiche) return;
+        p.dataset.ecran = this.fiche;
+        const title = this.fiche === 'recrutement' ? 'Recrutement de créature' : this.fiche === 'victoire' ? 'Quête terminée !'
+            : this.fiche === 'dialogue' ? 'Dialogue' : this.fiche === 'inventaire' ? 'Inventaire' : labels[this.fiche];
+        const titleElement = node('h2', title);
+        titleElement.id = 'titre-fiche';
+        p.setAttribute('aria-labelledby', titleElement.id);
+        p.append(titleElement);
+        if (this.fiche === 'dialogue') this.dialogue(p, s, d);
+        else if (this.fiche === 'inventaire') this.inventaire(p, s, d);
+        else if (this.fiche === 'carte') {
+            const map = node('div', undefined, 'carte');
+            map.dataset.region = regionDom(s.node);
+            const marker = node('span', '◆', 'repere');
+            marker.setAttribute('aria-hidden', 'true');
+            map.append(spriteImage('carte-monde', 'Carte du monde'), marker);
+            p.append(map, node('p', `Lieu actuel : ${d.nodes[s.node]?.name ?? s.node}`));
+        } else if (this.fiche === 'recrutement') { this.recrutement(p, d); return; }
+        else if (this.fiche === 'victoire') this.victoire(p, d);
+        else if (this.fiche === 'options') this.reglages(p);
+        else if (this.fiche === 'quetes') {
+            p.append(node('p', `${d.names[s.quest.questId] ?? 'La première flamme'} · ${s.quest.done.length}/${d.quest.steps.length}`));
+        } else if (this.fiche === 'metiers') {
+            const art: Readonly<Record<string, string>> = { guardian: 'metier-guerrier', mage: 'metier-mage', scout: 'metier-eclaireur', dragon: 'metier-sage' };
+            for (const m of s.party) {
+                const row = node('p');
+                const image = art[m.job ?? ''];
+                if (image) row.append(spriteImage(image));
+                row.append(`${m.name} — ${d.names[m.job ?? ''] ?? m.job ?? 'Sans métier'}`);
+                p.append(row);
+            }
+        } else {
+            for (const m of s.party) for (const k of d.heroes[m.id]?.skills ?? []) {
+                const row = node('p');
+                row.append(spriteImage(skillArt[k] ?? 'competence-etincelle'), `${d.names[k] ?? k} · ${d.rules.skills[k]?.mpCost ?? 0} PM`);
+                p.append(row);
+            }
+        }
+        p.append(button('Fermer', () => { this.fermer(p); }));
+    }
+
+    private fermer(p: HTMLElement): void {
+        this.fiche = undefined;
+        this.target = undefined;
+        this.onRecruit = undefined;
+        p.hidden = true;
+        delete p.dataset.ecran;
+        if (this.opener?.isConnected) this.opener.focus();
+        this.opener = undefined;
+    }
+
+    private dialogue(p: HTMLElement, s: GameState, d: GameData): void {
+        const event = d.nodes[s.node]?.event;
+        const intro = d.nodes[d.world.start]?.event;
+        const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
+        const eglantine = speaker === 'Églantine' || !speaker;
+        p.dataset.interlocuteur = eglantine ? 'eglantine' : speaker.toLowerCase();
+        const card = node('div', undefined, 'dialogue');
+        const art = eglantine ? 'eglantine-portrait' : heroArt(speaker.toLowerCase())?.portrait ?? 'pnj-sage';
+        const words = node('div', undefined, 'paroles');
+        words.append(node('strong', speaker ?? 'Églantine'));
+        const lines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
+        for (const line of lines) words.append(node('p', line));
+        card.append(spriteImage('panneau-dialogue'), spriteImage(art, speaker ?? 'Églantine'), words);
+        p.append(card);
+        if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, s.node)) {
+            for (const choice of event.choices ?? []) {
+                if ((choice.requires ?? []).every(flag => s.flags.includes(flag))) {
+                    p.append(button(d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }));
+                }
+            }
+        }
+    }
+
+    private inventaire(p: HTMLElement, s: GameState, d: GameData): void {
+        const grid = node('ul', undefined, 'inventaire');
+        for (const [id, count] of Object.entries(s.inventory).filter(([, n]) => n > 0)) {
+            const item = node('li');
+            const images = node('span', undefined, 'case');
+            images.append(spriteImage('case-inventaire'), spriteImage(itemArt(id)));
+            item.append(images, node('span', `${d.names[id] ?? id} × ${count}`));
+            grid.append(item);
+        }
+        p.append(grid);
+    }
+
+    private recrutement(p: HTMLElement, d: GameData): void {
+        const target = this.target;
+        if (!target) return;
+        const name = d.names[target.definitionId] ?? target.definitionId;
+        const reactions = { immune: 'Immunisé', resistant: 'Résiste', neutral: 'Neutre', weak: 'Vulnérable' };
+        p.append(spriteImage(foeArt(target.definitionId), name), node('p', `Apaiser ${name} ?`),
+            node('p', `Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`));
+        if (target.elements) {
+            const affinities = Object.entries(target.elements).map(([element, response]) => `${elements[element] ?? element} : ${reactions[response]}`);
+            if (affinities.length) p.append(node('p', affinities.join(' · ')));
+        }
+        const row = node('div', undefined, 'rangee');
+        row.append(button('Oui', () => { const accept = this.onRecruit; this.fermer(p); accept?.(); }, { 'data-recruter': 'oui' }),
+            button('Non', () => { this.fermer(p); }, { 'data-recruter': 'non' }));
+        p.append(row);
+    }
+
+    private victoire(p: HTMLElement, d: GameData): void {
+        const rewards = d.quest.rewards;
+        p.append(node('p', 'La première flamme'), node('p', `${rewards.xp} XP`));
+        const crystals = node('p');
+        crystals.append(spriteImage('cristal-luciole'), `${rewards.gold ?? 0} cristaux`);
+        p.append(crystals);
+        for (const item of rewards.items) {
+            const row = node('p');
+            row.append(spriteImage(itemArt(item)), d.names[item] ?? item);
+            p.append(row);
+        }
+    }
+
+    private reglages(p: HTMLElement): void {
+        const change = (patch: Partial<Options>): void => {
+            this.options = { ...this.options, ...patch };
+            this.changeOptions(this.options);
+        };
+        const select = (label: string, id: string, values: [number, string][], selected: number, update: (n: number) => void): void => {
+            const field = node('label', label);
+            const input = node('select');
+            input.id = id;
+            for (const [v, text] of values) { const option = node('option', text); option.value = String(v); input.append(option); }
+            input.value = String(selected);
+            input.addEventListener('change', () => { update(Number(input.value)); });
+            field.append(input);
+            p.append(field);
+        };
+        const check = (label: string, checked: boolean, update: (value: boolean) => void): void => {
+            const field = node('label', label);
+            const input = node('input');
+            input.type = 'checkbox';
+            input.checked = checked;
+            input.addEventListener('change', () => { update(input.checked); });
+            field.append(input);
+            p.append(field);
+        };
+        select('Taille du texte', 'taille-texte', [[16, 'Normale'], [19, 'Grande'], [22, 'Très grande']], this.options.taille, taille => { change({ taille }); });
+        check('Réduire les animations', this.options.mouvementReduit, mouvementReduit => { change({ mouvementReduit }); });
+        check('Contraste renforcé', this.options.contraste, contraste => { change({ contraste }); });
+        select('Vitesse des messages', 'vitesse-messages', [[0, 'Instantanée'], [350, 'Rapide'], [750, 'Lente']], this.options.messages, messages => { change({ messages }); });
+        const fieldset = node('fieldset');
+        fieldset.append(node('legend', 'Touches de l’énigme'));
+        const fields = new Map(directions.map(dir => {
+            const field = node('label', directionsFr[dir]);
+            const input = node('input');
+            input.type = 'text';
+            input.readOnly = true;
+            input.value = this.options.touches[dir];
+            input.addEventListener('keydown', event => {
+                if (['Tab', 'Escape', 'Enter'].includes(event.key)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const next = remapper(this.options, dir, event.key);
+                change({ touches: next.touches });
+                for (const [d, control] of fields) control.value = next.touches[d];
+            });
+            field.append(input);
+            fieldset.append(field);
+            return [dir, input] as const;
+        }));
+        p.append(fieldset);
     }
 
     private puzzle(a: Element, s: GameState): void {
@@ -142,14 +420,14 @@ export class Panel {
         };
         if (!pick) {
             const skills = (d.heroes[hero.id]?.skills ?? []).filter(k => k !== 'basic_attack');
-            row.append(button('Attaquer', () => { this.draft.pick = { kind: 'attack' }; this.render(s, d); }, { 'data-cmd': 'attack' }));
-            if (skills.length > 0) row.append(button('Compétences', () => { this.draft.pick = { kind: 'menu', menu: 'skill' }; this.render(s, d); }, { 'data-cmd': 'skills' }));
-            if ((b.inventory.healing_herb ?? 0) > 0) row.append(button(`Objets (${b.inventory.healing_herb ?? 0})`, () => { this.draft.pick = { kind: 'menu', menu: 'item' }; this.render(s, d); }, { 'data-cmd': 'items' }));
-            row.append(button('Défendre', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
+            row.append(button('Attaque', () => { this.draft.pick = { kind: 'attack' }; this.render(s, d); }, { 'data-cmd': 'attack' }));
+            if (skills.length > 0) row.append(button('Compétence', () => { this.draft.pick = { kind: 'menu', menu: 'skill' }; this.render(s, d); }, { 'data-cmd': 'skills' }));
+            if ((b.inventory.healing_herb ?? 0) > 0) row.append(button(`Objet (${b.inventory.healing_herb ?? 0})`, () => { this.draft.pick = { kind: 'menu', menu: 'item' }; this.render(s, d); }, { 'data-cmd': 'items' }));
+            row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
             if (hero.id === 'pestouille' && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
                 row.append(button('Apaiser', () => { this.draft.pick = { kind: 'soothe' }; this.render(s, d); }, { 'data-cmd': 'soothe' }));
             }
-            if (!b.units.some(u => u.boss)) row.append(button('Fuir', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
+            if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
             for (const k of (d.heroes[hero.id]?.skills ?? []).filter(x => x !== 'basic_attack')) {
                 const def = d.rules.skills[k];
@@ -161,7 +439,15 @@ export class Panel {
         } else if (pick.kind === 'menu') {
             row.append(button(`${d.names.healing_herb ?? 'Herbe'} (+${d.rules.items.healing_herb?.heal ?? 0} PV)`, () => { this.draft.pick = { kind: 'item', itemId: 'healing_herb' }; this.render(s, d); }, { 'data-item': 'healing_herb' }));
         } else if (pick.kind === 'attack') targets('enemy', t => ({ type: 'attack', actorId: hero.id, targetId: t.id }));
-        else if (pick.kind === 'soothe') targets('enemy', t => ({ type: 'soothe', actorId: hero.id, targetId: t.id }));
+        else if (pick.kind === 'soothe') {
+            for (const t of b.units.filter(u => u.team === 'enemy' && u.hp > 0 && u.recruitable)) {
+                const target = button(d.names[t.definitionId] ?? t.definitionId, () => {
+                    this.opener = target;
+                    this.ouvrir('recrutement', s, d, t, () => { choose({ type: 'soothe', actorId: hero.id, targetId: t.id }); });
+                }, { 'data-target': t.id });
+                row.append(target);
+            }
+        }
         else if (pick.kind === 'item') targets('player', t => ({ type: 'item', actorId: hero.id, itemId: pick.itemId, targetId: t.id }));
         else {
             const def = d.rules.skills[pick.skillId];

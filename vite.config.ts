@@ -8,6 +8,6 @@ export default defineConfig({
     build: { chunkSizeWarningLimit: 2000 },
     plugins: [cspPlugin(), VitePWA({
         strategies: 'generateSW', registerType: 'autoUpdate', manifest,
-        workbox: { cacheId: 'pestouille-rpg', clientsClaim: true, cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, globPatterns: ['**/*.{html,js,css,png,json,webmanifest}'] }
+        workbox: { cacheId: 'pestouille-rpg', clientsClaim: true, cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, globPatterns: ['**/*.{html,js,css,png,webp,json,webmanifest}'] }
     })]
 });

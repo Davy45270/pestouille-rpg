@@ -1,0 +1,30 @@
+{
+ "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+ "marge": 0,
+ "taille": "295x132",
+ "detoure": false,
+ "elements": [
+  {
+   "id": "fond-campement",
+   "boite": [
+    295,
+    132,
+    1363,
+    659
+   ],
+   "ancre": "centre"
+  },
+  {
+   "id": "fond-combat-roncier",
+   "boite": [
+    532,
+    168,
+    148,
+    680
+   ],
+   "ancre": "centre",
+   "taille": "532x168"
+  }
+ ],
+ "licence": "CC-BY-4.0"
+}

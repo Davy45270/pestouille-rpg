@@ -1,18 +1,83 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { checkAssets, budgetProblems } from '../../scripts/assets-check';
 import { POSITIONS, paths } from '../../web/layout';
-import atlas from '../../public/assets/atlas.json';
+import { atlases, heroArt, heroes, texture, usedTextures } from '../../web/sprites';
 import { data } from './slice-bot';
 
-describe('ressources de l\'interface', () => {
-    it('chaque lieu du monde a une position à l\'écran, et chaque chemin relie deux lieux placés', () => {
+const checks = checkAssets(process.cwd());
+
+describe('ressources de l’interface', () => {
+    it('chaque lieu du monde a une position et chaque chemin relie deux lieux placés', () => {
         const nodes = Object.entries(data.world.regions).flatMap(([r, ns]) => ns.map(n => `${r}.${n}`));
         expect(nodes.filter(n => !POSITIONS[n])).toEqual([]);
         for (const r of Object.keys(data.world.regions)) for (const [a, b] of paths(data.world, r)) expect([POSITIONS[a], POSITIONS[b]].every(Boolean)).toBe(true);
     });
-    it('l\'atlas Aseprite a les deux cadres de chaque héros, créature du slice, boss et icône du HUD', () => {
-        const creatures = Object.values(data.encounters).flatMap(e => e.foes.map(f => f.definitionId));
-        const needed = [...Object.keys(data.heroes), ...creatures, 'roncier', 'rejeton', 'eglantine', 'icon_pv', 'icon_cristal', 'icon_herbe', 'icon_cle', 'icon_flamme'];
-        const frames = Object.keys(atlas.frames);
-        expect(needed.flatMap(n => [`${n}#0`, `${n}#1`]).filter(f => !frames.includes(f))).toEqual([]);
+    it('[E013] les images des planches sont attribuées sous licence CC-BY-4.0', () => { expect(checks.licences).toEqual([]); });
+    it('[E1046] les fichiers livrés ont des empreintes exactes dans les deux sens', () => { expect(checks.empreintes).toEqual([]); });
+    it('[E264] chaque cadre a une provenance dans son atlas', () => { expect(checks.provenance).toEqual([]); });
+    it('[E289] tous les manifestes respectent le contrat minimal', () => { expect(checks.manifestes).toEqual([]); });
+    it('[E295] chaque sprite détouré a des pixels transparents et opaques', () => { expect(checks.alpha).toEqual([]); });
+    it('[E296] les tags désignent des cadres avec des durées positives', () => { expect(checks.tags).toEqual([]); });
+    it('[E297] aucun cadre ne sort de son atlas', () => { expect(checks.cadres).toEqual([]); });
+    it('les WebP livrés respectent les plafonds individuels et le plafond global', () => { expect(checks.budget).toEqual([]); });
+    it('[E300] le validateur identifie un asset absent et un atlas sans alpha', () => {
+        const root = mkdtempSync(join(tmpdir(), 'pestouille-assets-'));
+        try {
+            cpSync('assets', join(root, 'assets'), { recursive: true });
+            cpSync('public', join(root, 'public'), { recursive: true });
+            cpSync('assets-budget.json', join(root, 'assets-budget.json'));
+            rmSync(join(root, 'public/assets/e03-interface.webp'));
+            const exportPath = join(root, 'assets/export/e03-menu.png');
+            const sansAlpha = readFileSync(exportPath);
+            sansAlpha[25] = 2;
+            writeFileSync(exportPath, sansAlpha);
+            const errors = checkAssets(root);
+            expect(errors.empreintes).toContain('public/assets/e03-interface.webp : fichier de la liste livré absent');
+            expect(errors.alpha).toContainEqual(expect.stringMatching(/^e03-menu\.png : .*canal alpha/));
+        } finally { rmSync(root, { recursive: true, force: true }); }
+    });
+    it('un dépassement individuel ou global est détecté', () => {
+        expect(budgetProblems({ 'a.webp': 2, 'b.webp': 5 }, { totalWebpOctets: 6, maxWebpOctets: { 'a.webp': 1, 'b.webp': 8 } }))
+            .toEqual(['a.webp : 2 octets, plafond 1', 'Total WebP : 7 octets, plafond 6']);
+    });
+    it('chaque clé employée est chargée et la vue ne dessine que des sprites', () => {
+        for (const name of usedTextures) expect(texture(name).key, name).toBeTruthy();
+        expect(readFileSync('web/view.ts', 'utf8')).not.toMatch(/fillRect|\bGraphics\b|\.add\.graphics/);
+        const tags = new Set(atlases.flatMap(({ key, tags }) => Object.keys(tags).map(tag => `${key}/${tag}`)));
+        for (const id of Object.keys(data.heroes)) {
+            const hero = heroArt(id);
+            expect(hero, id).toBeDefined();
+            expect(hero && tags.has(hero.idle)).toBe(true);
+            expect(hero && tags.has(hero.walk)).toBe(true);
+        }
+    });
+    it('[E213] Pestouille a un portrait, un cadre de terrain et un mini-portrait', () => {
+        expect(Object.values(heroes.pestouille).slice(0, 3).map(name => texture(name).frame)).toEqual([
+            'sprite-pestouille-face', 'sprite-pestouille-portrait', 'sprite-mini-pestouille'
+        ]);
+    });
+    it('[E214] Lila a un portrait, un cadre de terrain et un mini-portrait', () => {
+        expect(Object.values(heroes.lila).slice(0, 3).map(name => texture(name).frame)).toEqual([
+            'sprite-lila-face', 'sprite-lila-portrait', 'sprite-mini-lila'
+        ]);
+    });
+    it('[E215] Borin a un portrait, un cadre de terrain et un mini-portrait', () => {
+        expect(Object.values(heroes.borin).slice(0, 3).map(name => texture(name).frame)).toEqual([
+            'sprite-borin-face', 'sprite-borin-portrait', 'sprite-mini-borin'
+        ]);
+    });
+    it('[E216] Nox a un portrait, un cadre de terrain et un mini-portrait', () => {
+        expect(Object.values(heroes.nox).slice(0, 3).map(name => texture(name).frame)).toEqual([
+            'sprite-nox-face', 'sprite-nox-portrait', 'sprite-mini-nox'
+        ]);
+    });
+    it('[E217] Églantine a les deux fichiers redessinés', () => {
+        for (const id of ['eglantine-portrait', 'eglantine-terrain']) {
+            expect(texture(id)).toMatchObject({ key: id, frame: undefined });
+            expect(readFileSync(`public/assets/redessine/${id}.png`).length).toBeGreaterThan(0);
+        }
     });
 });

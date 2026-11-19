@@ -21,9 +21,10 @@ la conception détaillée et les plans de travail sont tenus hors de ce dépôt.
 
 ## Sprites
 
-Source texte : `art/sprites.lua`, dessinée par code et exportée par Aseprite (`art/build-art.sh`) vers
-`public/assets/atlas.png|json` et `public/icons/`. Les sorties sont versionnées ; l'outil ne l'est jamais (licence
-d'Aseprite : compilé hors dépôt, non redistribuable). Personnages originaux : Pestouille garde son look d'Opencade.
+Les sprites sont découpés dans les planches de David, conservées hors dépôt. Les tables de découpe et les
+manifestes sont versionnés dans `assets/`. La chaîne `tools/assets/` prend le dossier des planches via
+`PLANCHES=`. Les PNG de référence vont dans `assets/export/` et les WebP sans perte dans `public/assets/`.
+Les sources des éléments redessinés sont dans `assets/redessine/`. Voir `LICENSE-ASSETS.md`.
 
 ## Tests : ciblés, jamais la suite complète
 

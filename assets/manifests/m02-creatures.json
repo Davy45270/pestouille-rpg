@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.m02-creatures",
+ "source": "assets/source/m02-creatures.decoupe.json",
+ "atlas": "public/assets/m02-creatures.png",
+ "frames": "public/assets/m02-creatures.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-champignon-mignon",
+  "sprite-champignon-mignon-evolue",
+  "sprite-lapin",
+  "sprite-lapin-aile",
+  "sprite-mossling",
+  "sprite-mossling-fleuri",
+  "sprite-sanglier-brun",
+  "sprite-sanglier-brun-evolue"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

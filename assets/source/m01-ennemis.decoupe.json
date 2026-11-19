@@ -1,0 +1,22 @@
+{
+ "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+ "marge": 2,
+ "taille": 96,
+ "detoure": true,
+ "modele": "u2netp",
+ "unique": true,
+ "erosion": 1,
+ "elements": [
+  {
+   "id": "souche",
+   "boite": [
+    53,
+    71,
+    217,
+    654
+   ],
+   "ancre": "bas"
+  }
+ ],
+ "licence": "CC-BY-4.0"
+}

@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Refait toute la chaîne graphique de Pestouille RPG depuis les planches de David.
+
+  PLANCHES=<dossier des planches> python3 tools/assets/decouper.py [table ...]
+  python3 tools/assets/decouper.py --planches <dossier> [table ...]
+
+Pour chaque table `assets/source/<table>.decoupe.json` (format de verifier-decoupe.py) :
+  crop (boîte + marge) -> alpha<4 % = 0 -> -trim -> -resize -> -extent (ancre) -> rembg si "detoure"
+  -> atlas Aseprite JSON hash ('{title}') -> oxipng (+ WebP sans perte s'il est plus léger) ; puis le manifeste `assets/manifests/<table>.json`.
+Les planches n'entrent pas dans le dépôt : leur chemin est un argument (vérifié par SHA-256 si
+`empreintes.sha256` est présent à côté d'elles).
+
+Options de table (en plus de celles du vérificateur) :
+  "modele": "u2netp" | "isnet-anime"   modèle rembg (aussi par élément) ; toujours explicite.
+           "fond[:seuil][:plein]"       repli sans rembg (objet sur fond uni de panneau que rembg vide) :
+                                        retire depuis le bord ce qui est à moins de <seuil> du fond médian
+                                        (et les trous ≥ 1 %, sauf « plein » : bouton dont l'intérieur a la couleur du fond).
+  (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
+  "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
+  "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
+  "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
+Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
+"""
+import glob, hashlib, json, os, shutil, subprocess, sys, tempfile
+
+RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SOURCE, SORTIE, MANIF = (os.path.join(RACINE, p) for p in ("assets/source", "public/assets", "assets/manifests"))
+ASEPRITE = os.environ.get("ASEPRITE", os.path.expanduser("~/Projets/outils/aseprite/build/bin/aseprite"))
+DUREES = {"idle": 400, "walk": 120, "run": 90, "fly": 120, "attack": 100, "breath": 120, "hurt": 150, "victory": 200, "sleep": 600}
+
+
+def taille(v):
+    if isinstance(v, (list, tuple)):
+        return int(v[0]), int(v[1])
+    if isinstance(v, str) and "x" in v:
+        a, b = v.lower().split("x")
+        return int(a), int(b)
+    return int(v), int(v)
+
+
+def rembg_py():
+    if os.environ.get("REMBG_PY"):
+        return os.environ["REMBG_PY"]
+    for c in (sys.executable, os.path.expanduser("~/.local/share/uv/tools/rembg/bin/python")):
+        if os.path.exists(c) and subprocess.run([c, "-c", "import rembg"], capture_output=True).returncode == 0:
+            return c
+    sys.exit("rembg introuvable : définir REMBG_PY")
+
+
+def detourer(travaux):
+    """Exécuté sous le python de rembg : [[entrée, sortie, modèle, érosion], ...]. Seul l'alpha change."""
+    from PIL import Image, ImageChops, ImageFilter
+    from rembg import new_session, remove
+    sessions = {}
+    for src, dst, modele, ero, unique in travaux:
+        im = Image.open(src).convert("RGBA")
+        if modele.startswith("fond"):
+            p = modele.split(":"); masque = masque_fond(im, float(p[1]) if len(p) > 1 else 40, trous="plein" not in p)
+        else:
+            s = sessions.setdefault(modele, new_session(modele))
+            gris = Image.new("RGBA", im.size, (128, 128, 128, 255)); gris.alpha_composite(im)   # comme le vérificateur
+            masque = remove(gris.convert("RGB"), session=s, only_mask=True).convert("L")
+            masque = masque.point(lambda v: max(0, min(255, (v - 64) * 2)))   # durcir l'alpha : -level 25%,75% (recette 1 § 4)
+        if ero:
+            masque = masque.filter(ImageFilter.MinFilter(2 * ero + 1))
+        if unique:
+            masque = garder_principal(masque)
+        # alpha = masque rembg là où le pixel normalisé existe (alpha planche >= 50 %), 0 sous 4 % (comme -fx u<0.04?0:u)
+        existe = im.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
+        alpha = ImageChops.multiply(masque, existe).point(lambda v: 0 if v < 11 else v)
+        im.putalpha(alpha); im.save(dst)
+
+
+def garder_principal(masque):
+    """Option "unique" : ne garde que la plus grande tache du masque (et celles d'au moins 15 % de sa taille) ;
+    ôte les morceaux d'un voisin ou d'un cadre qui entrent dans la boîte sans toucher le sujet."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    m = np.asarray(masque) >= 128
+    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n <= 1:
+        return masque
+    aires = ndimage.sum(m, lab, range(1, n + 1)); garde = [i + 1 for i, a in enumerate(aires) if a >= 0.15 * aires.max()]
+    return Image.fromarray(np.where(np.isin(lab, garde), np.asarray(masque), 0).astype("uint8"), "L")
+
+
+def masque_fond(im, seuil, trous=True):
+    """Repli quand rembg rend un sprite vide ou troué (objet clair ou lumineux sur le fond uni d'un panneau) :
+    le fond = couleur médiane du bord ; on retire les pixels à moins de <seuil> (distance RGB) de cette couleur
+    qui touchent le bord (remplissage depuis le bord), et les plages couleur-fond enfermées d'au moins 1 % du
+    cadre (trou d'un anneau) ; un détail sombre plus petit (pupille, ombre) reste."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(im).astype(float); rgb, al = a[..., :3], a[..., 3]
+    bord = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]); ab = np.concatenate([al[0], al[-1], al[:, 0], al[:, -1]])
+    fond = np.median(bord[ab >= 128], axis=0) if (ab >= 128).any() else np.median(rgb[al >= 128], axis=0)
+    proche = (np.sqrt(((rgb - fond) ** 2).sum(-1)) < seuil) | (al < 128)
+    atteint = np.zeros_like(proche); atteint[0], atteint[-1], atteint[:, 0], atteint[:, -1] = proche[0], proche[-1], proche[:, 0], proche[:, -1]
+    def etendre(graine):
+        while True:
+            n = graine.copy()
+            n[1:] |= graine[:-1]; n[:-1] |= graine[1:]; n[:, 1:] |= graine[:, :-1]; n[:, :-1] |= graine[:, 1:]
+            n &= proche
+            if (n == graine).all():
+                return graine
+            graine = n
+    atteint = etendre(atteint)
+    # trous : une plage couleur-fond enfermée (anneau, entre les pattes) d'au moins 1 % du cadre est aussi du fond
+    reste = (proche & ~atteint) if trous else np.zeros_like(proche); aire_min = 0.01 * proche.size
+    while reste.any():
+        g = np.zeros_like(reste); i = np.argwhere(reste)[0]; g[i[0], i[1]] = True
+        z = etendre(g) & reste
+        if z.sum() >= aire_min:
+            atteint |= z
+        reste &= ~z
+    return Image.fromarray(np.where(atteint, 0, 255).astype("uint8"), "L")
+
+
+def normaliser(planche, e, d, dst):
+    W, H = taille(e.get("taille", d.get("taille", 96))); m = d["marge"]
+    w, h, x, y = e["boite"]; g = "south" if e["ancre"] == "bas" else "center"
+    subprocess.run(["magick", planche, "-crop", f"{w+2*m}x{h+2*m}+{x-m}+{y-m}", "+repage", "-channel", "A", "-fx", "u<0.04?0:u",
+                    "+channel", "-trim", "+repage", "-resize", f"{W}x{H}", "-background", "none", "-gravity", g,
+                    "-extent", f"{W}x{H}", dst], check=True)
+
+
+def manifeste(nom, d, frames):
+    anims = d.get("animations", {}); tags = {}
+    for k, v in anims.items():
+        ids = ["sprite-" + i for i in v["frames"]]
+        base = k.split("/")[-1].split("-")[0]
+        dur = v.get("duree", DUREES.get(base, 120))
+        tags[k] = {"frames": ids, "durations": [dur] * len(ids)}
+        manque = [i for i in ids if i not in frames]
+        if manque:
+            sys.exit(f"{nom}: tag {k} vise des cadres absents {manque}")
+    bas = sum(e["ancre"] == "bas" for e in d["elements"]) * 2 >= len(d["elements"])
+    m = {"schemaVersion": 1, "id": f"pestouille.{nom}", "source": f"assets/source/{nom}.decoupe.json",
+         "atlas": f"public/assets/{nom}.png", "frames": f"public/assets/{nom}.json", "pixelScale": 1,
+         "directions": d.get("directions", []), "animations": sorted(tags), "tags": tags,
+         "pivot": {"x": 0.5, "y": 1.0 if bas else 0.5}, "cadres": sorted(frames),
+         "license": "CC-BY-4.0 (dessins de David Sevin)"}
+    json.dump(m, open(os.path.join(MANIF, f"{nom}.json"), "w"), ensure_ascii=False, indent=1)
+
+
+def verifier_planches(dossier):
+    e = os.path.join(dossier, "empreintes.sha256")
+    if not os.path.exists(e):
+        return
+    for l in open(e):
+        h, f = l.split(maxsplit=1); f = f.strip().lstrip("*")
+        if os.path.exists(os.path.join(dossier, f)) and hashlib.sha256(open(os.path.join(dossier, f), "rb").read()).hexdigest() != h:
+            sys.exit(f"empreinte fausse : {f}")
+
+
+def main(args):
+    if args[:1] == ["--rembg"]:
+        return detourer(json.load(open(args[1])))
+    planches = os.environ.get("PLANCHES")
+    if args[:1] == ["--planches"]:
+        planches, args = args[1], args[2:]
+    if not planches:
+        sys.exit(__doc__)
+    verifier_planches(planches)
+    for p in (SORTIE, MANIF):
+        os.makedirs(p, exist_ok=True)
+    tables = sorted(glob.glob(os.path.join(SOURCE, "*.decoupe.json")))
+    if args:
+        tables = [t for t in tables if os.path.basename(t).split(".")[0] in args]
+    py = None
+    for t in tables:
+        nom = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
+        tmp = tempfile.mkdtemp(prefix=f"decoupe-{nom}-"); norm, spr = os.path.join(tmp, "norm"), os.path.join(tmp, "sprites")
+        os.makedirs(norm); os.makedirs(spr); travaux = []
+        for e in d["elements"]:
+            n, s = os.path.join(norm, f"sprite-{e['id']}.png"), os.path.join(spr, f"sprite-{e['id']}.png")
+            normaliser(P, e, d, n)
+            if e.get("detoure", d.get("detoure", False)):
+                travaux.append([n, s, e.get("modele", d.get("modele", "u2netp")), int(e.get("erosion", d.get("erosion", 0))),
+                                bool(e.get("unique", d.get("unique", False)))])
+            else:   # non détouré : l'alpha de la planche est gardé tel quel (fonds, panneaux, planche à vraie transparence)
+                shutil.copy(n, s)
+        if travaux:
+            py = py or rembg_py(); j = os.path.join(tmp, "travaux.json"); json.dump(travaux, open(j, "w"))
+            subprocess.run(["nice", "-n", "10", py, os.path.abspath(__file__), "--rembg", j], check=True)
+        sprites = sorted(glob.glob(os.path.join(spr, "sprite-*.png")))
+        subprocess.run([ASEPRITE, "-b", *sprites, "--sheet-pack", "--sheet", f"{nom}.png", "--data", f"{nom}.json",
+                        "--format", "json-hash", "--filename-format", "{title}"], cwd=SORTIE, check=True, capture_output=True)
+        if os.environ.get("OXIPNG", "1") != "0":
+            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(SORTIE, f"{nom}.png")], check=True)
+        png, webp = os.path.join(SORTIE, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
+        if shutil.which("cwebp"):   # WebP sans perte livré seulement s'il est plus léger que le PNG oxipng
+            subprocess.run(["cwebp", "-quiet", "-lossless", "-exact", png, "-o", webp], check=True)
+            if os.path.getsize(webp) >= os.path.getsize(png):
+                os.remove(webp)
+        frames = json.load(open(os.path.join(SORTIE, f"{nom}.json")))["frames"]
+        manifeste(nom, d, frames)
+        if os.environ.get("GARDER"):
+            dst = os.path.join(os.environ["GARDER"], nom); shutil.rmtree(dst, ignore_errors=True); shutil.copytree(spr, dst)
+        shutil.rmtree(tmp)
+        print(f"{nom}: {len(frames)} cadres -> public/assets/{nom}.png")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

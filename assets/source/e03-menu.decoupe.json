@@ -1,0 +1,61 @@
+{
+ "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+ "marge": 1,
+ "taille": 32,
+ "detoure": true,
+ "modele": "fond:30",
+ "unique": true,
+ "elements": [
+  {
+   "id": "menu-competences",
+   "boite": [
+    23,
+    18,
+    1525,
+    824
+   ],
+   "ancre": "centre"
+  },
+  {
+   "id": "menu-metiers",
+   "boite": [
+    25,
+    20,
+    1524,
+    845
+   ],
+   "ancre": "centre"
+  },
+  {
+   "id": "menu-quetes",
+   "boite": [
+    22,
+    20,
+    1526,
+    865
+   ],
+   "ancre": "centre"
+  },
+  {
+   "id": "menu-carte",
+   "boite": [
+    25,
+    20,
+    1524,
+    886
+   ],
+   "ancre": "centre"
+  },
+  {
+   "id": "menu-options",
+   "boite": [
+    24,
+    20,
+    1524,
+    906
+   ],
+   "ancre": "centre"
+  }
+ ],
+ "licence": "CC-BY-4.0"
+}

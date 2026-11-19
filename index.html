@@ -3,19 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ed4d4c">
+  <meta name="theme-color" content="#131f33">
   <title>Pestouille RPG — La première flamme</title>
   <link rel="icon" href="icons/pestouille-192.png">
 </head>
 <body>
   <main>
-    <h1>Pestouille RPG — La première flamme</h1>
-    <div id="scene" aria-label="Scène du jeu"></div>
-    <div id="panneau">
-      <div id="hud" aria-label="Groupe"></div>
-      <div id="journal" role="log" aria-live="polite"></div>
-      <div id="actions"></div>
-    </div>
+    <section id="titre" aria-label="Pestouille RPG — La première flamme" hidden>
+      <div id="embleme"></div>
+      <div id="portraits"></div>
+      <div class="rangee">
+        <button type="button" id="jouer">Jouer</button>
+        <button type="button" id="continuer" disabled>Continuer</button>
+      </div>
+    </section>
+    <section id="jeu" aria-label="Partie">
+      <header id="entete" hidden>
+        <h1 data-bandeau-lieu></h1>
+        <nav id="menus" aria-label="Menu du jeu"></nav>
+      </header>
+      <div id="panneau">
+        <div id="boss"></div>
+        <div id="scene" aria-label="Scène du jeu"></div>
+        <div id="actions" hidden></div>
+        <div id="hud" aria-label="Groupe" hidden></div>
+        <section id="fiche" hidden></section>
+        <div id="journal" role="log" aria-live="polite" hidden></div>
+        <p id="etat-sauvegarde" role="status" hidden></p>
+      </div>
+    </section>
   </main>
   <script type="module" src="/web/main.ts"></script>
 </body>

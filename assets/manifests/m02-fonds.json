@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.m02-fonds",
+ "source": "assets/source/m02-fonds.decoupe.json",
+ "atlas": "public/assets/m02-fonds.png",
+ "frames": "public/assets/m02-fonds.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-fond-campement",
+  "sprite-fond-combat-roncier"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

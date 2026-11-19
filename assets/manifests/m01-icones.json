@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.m01-icones",
+ "source": "assets/source/m01-icones.decoupe.json",
+ "atlas": "public/assets/m01-icones.png",
+ "frames": "public/assets/m01-icones.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-anneau",
+  "sprite-armure",
+  "sprite-bouclier",
+  "sprite-bourse",
+  "sprite-cle",
+  "sprite-eclat-givre",
+  "sprite-epee",
+  "sprite-feuille",
+  "sprite-feuille-doree",
+  "sprite-grimoire",
+  "sprite-livre",
+  "sprite-parchemin-quete",
+  "sprite-potion-bleue",
+  "sprite-potion-rouge"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

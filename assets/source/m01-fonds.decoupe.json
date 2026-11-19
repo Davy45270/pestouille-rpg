@@ -1,0 +1,74 @@
+{
+ "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+ "marge": 0,
+ "taille": "541x234",
+ "detoure": false,
+ "elements": [
+  {
+   "id": "fond-village",
+   "boite": [
+    541,
+    234,
+    17,
+    320
+   ],
+   "ancre": "centre"
+  },
+  {
+   "id": "fond-foret",
+   "boite": [
+    530,
+    234,
+    588,
+    320
+   ],
+   "ancre": "centre",
+   "taille": "530x234"
+  },
+  {
+   "id": "fond-temple",
+   "boite": [
+    510,
+    234,
+    1144,
+    320
+   ],
+   "ancre": "centre",
+   "taille": "510x234"
+  },
+  {
+   "id": "fond-combat-foret",
+   "boite": [
+    424,
+    222,
+    16,
+    586
+   ],
+   "ancre": "centre",
+   "taille": "424x222"
+  },
+  {
+   "id": "carte-monde",
+   "boite": [
+    390,
+    320,
+    1251,
+    584
+   ],
+   "ancre": "centre",
+   "taille": "390x320"
+  },
+  {
+   "id": "panneau-dialogue",
+   "boite": [
+    218,
+    91,
+    697,
+    797
+   ],
+   "ancre": "centre",
+   "taille": "218x91"
+  }
+ ],
+ "licence": "CC-BY-4.0"
+}

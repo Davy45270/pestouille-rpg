@@ -1,0 +1,114 @@
+interface Frame { frame: { x: number; y: number; w: number; h: number }; duration: number }
+interface Atlas { frames: Record<string, Frame>; meta: { size: { w: number; h: number } } }
+interface Manifest {
+    pivot: { x: number; y: number };
+    tags: Record<string, { frames: string[]; durations: number[] }>;
+}
+
+const manifests = import.meta.glob<Manifest>('../assets/manifests/*.json', { eager: true, import: 'default' });
+const sheets = import.meta.glob<Atlas>('../public/assets/*.json', { eager: true, import: 'default' });
+export const atlases = Object.entries(manifests).map(([path, manifest]) => {
+    const key = path.slice(path.lastIndexOf('/') + 1, -5);
+    const sheet = sheets[`../public/assets/${key}.json`];
+    if (!sheet) throw new Error(`Atlas absent : ${key}`);
+    return { key, ...sheet, pivot: manifest.pivot, tags: manifest.tags };
+});
+
+export const assetUrl = (path: string): string => `${import.meta.env.BASE_URL}assets/${path}`;
+export const redrawn = ['cristal-luciole', 'eglantine-portrait', 'eglantine-terrain', 'flammeche-pleine',
+    'flammeche-vide', 'fronde-lianes', 'graine-petard', 'nenuphine-lotus', 'nenuphine'] as const;
+const redrawnKeys = new Set<string>(redrawn);
+
+export function texture(name: string, sheet?: string) {
+    if (redrawnKeys.has(name)) return { key: name, frame: undefined, atlas: undefined };
+    const frame = `sprite-${name}`;
+    const atlas = atlases.find(a => (sheet === undefined || sheet === a.key) && Object.hasOwn(a.frames, frame));
+    if (!atlas) throw new Error(`Cadre absent : ${sheet ?? 'atlas'}/${name}`);
+    return { key: atlas.key, frame, atlas };
+}
+
+export function spriteImage(name: string, label = ''): HTMLElement {
+    const { key, frame, atlas } = texture(name);
+    const el = document.createElement(frame ? 'span' : 'img');
+    el.className = 'illustration';
+    el.dataset.sprite = name;
+    if (el instanceof HTMLImageElement) {
+        el.src = assetUrl(`redessine/${key}.png`);
+        el.alt = label;
+    } else if (atlas && frame) {
+        const rect = atlas.frames[frame]?.frame;
+        if (!rect) throw new Error(`Cadre absent : ${key}/${frame}`);
+        const { x, y, w, h } = rect;
+        const size = atlas.meta.size;
+        el.style.aspectRatio = `${w} / ${h}`;
+        el.style.backgroundImage = `url("${assetUrl(`${key}.webp`)}")`;
+        el.style.backgroundSize = `${100 * size.w / w}% ${100 * size.h / h}%`;
+        el.style.backgroundPosition = `${size.w === w ? 0 : 100 * x / (size.w - w)}% ${size.h === h ? 0 : 100 * y / (size.h - h)}%`;
+        if (label) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); }
+        else el.setAttribute('aria-hidden', 'true');
+    }
+    return el;
+}
+
+export const heroIds = ['pestouille', 'lila', 'borin', 'nox'] as const;
+export const heroes = {
+    pestouille: { face: 'pestouille-face', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'p02-pestouille/pestouille/walk', idle: 'p02-pestouille/pestouille/idle' },
+    lila: { face: 'lila-face', portrait: 'lila-portrait', mini: 'mini-lila', walk: 'm01-heros/lila/walk', idle: 'e04-heros/lila/idle-south' },
+    borin: { face: 'borin-face', portrait: 'borin-portrait', mini: 'mini-borin', walk: 'm01-heros/borin/idle', idle: 'e04-heros/borin/idle-south' },
+    nox: { face: 'nox-face', portrait: 'nox-portrait', mini: 'mini-nox', walk: 'm01-heros/nox/walk', idle: 'e04-heros/nox/idle-south' }
+} as const;
+const heroesById: Readonly<Record<string, typeof heroes[typeof heroIds[number]]>> = heroes;
+export function heroArt(id: string) { return heroesById[id]; }
+
+export const foes: Readonly<Record<string, string>> = {
+    mossling: 'mossling', dewdrop: 'nenuphine', flameling: 'bete-ecarlate', gustling: 'plumir', roncier: 'roncier',
+    groveguard: 'golem-pierre', emberdrake: 'dragon-violet', riverwisp: 'nenuphine-lotus'
+};
+export const foeArt = (id: string, unitId = id): string => unitId.startsWith('rejeton') ? 'souche' : foes[id] ?? 'mossling';
+
+export const backgrounds = {
+    village: 'fond-village', forest: 'fond-foret', temple: 'fond-temple', battle: 'fond-combat-foret', boss: 'fond-combat-roncier'
+} as const;
+
+export const landmarks: Readonly<Record<string, readonly string[]>> = {
+    'village.place': ['eglantine-terrain', 'pnj-sage', 'panneau'],
+    'village.home': ['pnj-renard', 'pot'],
+    'village.clinic': ['pnj-fillette', 'fleur-bleue'],
+    'village.inn': ['pnj-boulanger', 'tonneau'],
+    'village.forge': ['pnj-villageois', 'chaudron'],
+    'village.forest_gate': ['pnj-garde', 'panneau'],
+    'forest.entry': ['coffre'], 'forest.glade': ['fleur-bleue', 'pnj-villageoise'],
+    'forest.spring': ['cristal-socle'], 'forest.camp': ['panneau', 'lanterne'],
+    'forest.temple_gate': ['pnj-encapuchonne', 'pont-bois'],
+    'temple.hall': ['dalle-mousse'], 'temple.blocks': ['bloc-pousser', 'plaque-pression'],
+    'temple.switches': ['levier', 'interrupteur-mural'], 'temple.key': ['coffre-dore'],
+    'temple.antechamber': ['cristal-socle'], 'temple.boss': ['grille']
+};
+
+export const commands: Readonly<Record<string, readonly string[]>> = {
+    attack: ['bouton-attaque', 'commande-attaque'], skills: ['bouton-competence', 'competence-souffle'],
+    items: ['bouton-objet', 'commande-objet'], defend: ['bouton-defense', 'commande-defense'],
+    flee: ['bouton-fuite', 'commande-fuite'], soothe: ['competence-protection']
+};
+export const skills: Readonly<Record<string, string>> = {
+    fire_breath: 'competence-souffle', dragon_claw: 'competence-griffe', dragon_guard: 'competence-protection',
+    spark: 'competence-etincelle', heal: 'competence-protection'
+};
+export const items: Readonly<Record<string, string>> = {
+    healing_herb: 'feuille', root_key: 'cle', first_flame: 'flamme-orange', frost_shard: 'eclat-givre',
+    fire_seed: 'graine-petard', leaf_pollen: 'feuille-doree'
+};
+export const itemArt = (id: string): string => items[id] ?? 'bourse';
+export const menuArt = {
+    inventaire: 'bourse', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
+    carte: 'menu-carte', options: 'menu-options'
+} as const;
+export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',
+    'carte-monde', 'case-inventaire', 'panneau-dialogue', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
+    'metier-guerrier', 'metier-mage', 'metier-eclaireur', 'metier-sage'] as const;
+
+export const usedTextures: readonly string[] = [
+    ...Object.values(heroes).flatMap(h => [h.face, h.portrait, h.mini]), ...Object.values(backgrounds),
+    ...Object.values(foes), 'souche', ...Object.values(landmarks).flat(), ...Object.values(commands).flat(),
+    ...Object.values(skills), ...Object.values(items), ...Object.values(menuArt), ...interfaceArt, ...redrawn
+];

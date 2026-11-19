@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e03-personnages",
+ "source": "assets/source/e03-personnages.decoupe.json",
+ "atlas": "public/assets/e03-personnages.png",
+ "frames": "public/assets/e03-personnages.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-florifeu",
+  "sprite-givreloup",
+  "sprite-golemice",
+  "sprite-plumir",
+  "sprite-pnj-boulanger",
+  "sprite-pnj-encapuchonne",
+  "sprite-pnj-fillette",
+  "sprite-pnj-garde",
+  "sprite-pnj-renard",
+  "sprite-pnj-sage",
+  "sprite-pnj-villageois",
+  "sprite-pnj-villageoise",
+  "sprite-sanglieron"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

@@ -21,7 +21,8 @@ déclarative : étapes, déclencheurs (événements du moteur) et récompense, a
 
 ## Images
 
-Un sprite rejoint l'atlas `public/assets/atlas.png|json` (format JSON hash d'Aseprite). Toute image ajoutée est
+Un sprite rejoint l’un des atlas JSON hash d’Aseprite. Le jeu charge les WebP et les JSON dans
+`public/assets/`. Les PNG de référence restent dans `assets/export/`. Toute image ajoutée est
 originale ou sous une licence compatible avec CC BY 4.0, et sa provenance est déclarée dans `LICENSE-ASSETS.md`.
 
 ## Règles et limites

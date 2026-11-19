@@ -28,7 +28,8 @@
     "test:ci": "vitest run --config vitest.ci.config.ts",
     "check:licenses": "node scripts/check-licenses.ts",
     "check:audit": "node scripts/audit.ts",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "hooks:install": "git config core.hooksPath .githooks",
+    "assets:check": "node scripts/assets-check.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

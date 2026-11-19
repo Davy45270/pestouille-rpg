@@ -1,0 +1,155 @@
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { pngAlpha } from './assets-png.ts';
+
+interface Listed { fichier: string; sha256: string; octets: number; licence: string[] }
+interface Provenance { id: string; atlas: string; origine: string; licence: string }
+interface Rect { x: number; y: number; w: number; h: number }
+interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { size: { w: number; h: number } } }
+interface Table { detoure: boolean; animations?: Record<string, { frames: string[] }>; elements: { id: string; detoure?: boolean }[] }
+interface Manifest {
+    schemaVersion: number; id: string; source: string; atlas: string; frames: string; license?: string;
+    pixelScale: number; pivot?: { x: number; y: number }; directions: string[]; animations: string[];
+    cadres: string[]; tags?: Record<string, { frames: string[]; durations: number[] }>;
+}
+export interface Budget { totalWebpOctets: number; maxWebpOctets: Record<string, number> }
+type Checks = Record<'empreintes' | 'licences' | 'manifestes' | 'tags' | 'cadres' | 'alpha' | 'provenance' | 'budget', string[]>;
+
+const publicPath = 'public/assets';
+const exportPath = 'assets/export';
+const cc = 'CC-BY-4.0';
+const remap = (path: string): string => path.startsWith(publicPath + '/') && !path.includes('/redessine/') && path.endsWith('.png')
+    ? path.replace(publicPath, exportPath) : path;
+
+const files = (root: string, dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true })
+    .flatMap(entry => entry.isDirectory() ? files(root, `${dir}/${entry.name}`) : [`${dir}/${entry.name}`]);
+
+export function budgetProblems(weights: Record<string, number>, budget: Budget): string[] {
+    const issues: string[] = [];
+    for (const [file, weight] of Object.entries(weights)) {
+        const limit = budget.maxWebpOctets[file];
+        if (limit === undefined || !Number.isFinite(limit)) issues.push(`${file} : plafond absent du budget WebP`);
+        else if (weight > limit) issues.push(`${file} : ${weight} octets, plafond ${limit}`);
+    }
+    const total = Object.values(weights).reduce((sum, size) => sum + size, 0);
+    if (!Number.isFinite(budget.totalWebpOctets) || total > budget.totalWebpOctets) issues.push(`Total WebP : ${total} octets, plafond ${budget.totalWebpOctets}`);
+    return issues;
+}
+
+function bounds(rect: Rect, w: number, h: number): boolean {
+    const { x, y, w: width, h: height } = rect;
+    return [x, y, width, height].every(Number.isInteger) && x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= w && y + height <= h;
+}
+
+function alphaIn(rect: Rect, image: ReturnType<typeof pngAlpha>): boolean {
+    let transparent = false, opaque = false;
+    for (let y = rect.y; y < rect.y + rect.h; y++) {
+        const start = y * image.width + rect.x;
+        const row = image.alpha.subarray(start, start + rect.w);
+        transparent ||= row.includes(0);
+        opaque ||= row.includes(255);
+        if (transparent && opaque) return true;
+    }
+    return false;
+}
+
+function webpDimensions(file: Buffer): { w: number; h: number } {
+    if (file.length < 25 || file.toString('ascii', 0, 4) !== 'RIFF' || file.toString('ascii', 8, 16) !== 'WEBPVP8L' || file[20] !== 47) {
+        throw new Error('WebP sans perte attendu');
+    }
+    const bits = file.readUInt32LE(21);
+    if ((bits & (1 << 28)) === 0) throw new Error('Atlas WebP sans alpha');
+    return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+}
+
+function manifestProblems(m: Manifest, key: string): boolean {
+    return m.schemaVersion !== 1 || m.id !== `pestouille.${key}` || m.source !== `assets/source/${key}.decoupe.json`
+        || m.atlas !== `${publicPath}/${key}.png` || m.frames !== `${publicPath}/${key}.json`
+        || !Number.isFinite(m.pixelScale) || m.pixelScale <= 0 || m.pivot?.x !== 0.5 || ![0.5, 1].includes(m.pivot.y)
+        || !Array.isArray(m.directions) || m.directions.some(d => !['north', 'south', 'east', 'west'].includes(d))
+        || !Array.isArray(m.animations) || !Array.isArray(m.cadres) || !m.license?.startsWith(cc);
+}
+
+export function checkAssets(root: string): Checks {
+    const errors: Checks = { empreintes: [], licences: [], manifestes: [], tags: [], cadres: [], alpha: [], provenance: [], budget: [] };
+    const json = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
+    const listed = (json('assets/liste-assets.json') as { assets: Listed[] }).assets;
+    const provenance = (json('assets/provenance.json') as { assets: Provenance[] }).assets;
+    const locked = new Set<string>();
+    const weights: Record<string, number> = {};
+    for (const entry of listed) {
+        const path = remap(entry.fichier);
+        if (locked.has(path)) errors.empreintes.push(`${path} : doublon dans la liste livrée`);
+        locked.add(path);
+        if (!entry.licence.includes(cc)) errors.licences.push(`${path} : licence manquante`);
+        try {
+            const file = readFileSync(join(root, path));
+            if (entry.octets !== file.length || entry.sha256 !== createHash('sha256').update(file).digest('hex')) errors.empreintes.push(`${path} : empreinte ou taille modifiée`);
+            if (path.endsWith('.webp')) weights[path.slice(publicPath.length + 1)] = file.length;
+        } catch { errors.empreintes.push(`${path} : fichier de la liste livré absent`); }
+    }
+    for (const path of [...files(root, publicPath), ...files(root, exportPath)]) {
+        if (!locked.has(path)) errors.empreintes.push(`${path} : fichier absent de la liste livrée`);
+    }
+    errors.budget = budgetProblems(weights, json('assets-budget.json') as Budget);
+    for (const entry of provenance) {
+        if (entry.origine === 'planche' && entry.licence !== cc) errors.licences.push(`${entry.atlas}/${entry.id} : licence ${cc} requise`);
+    }
+    const manifests = files(root, 'assets/manifests').filter(path => path.endsWith('.json'));
+    for (const path of locked) if (path.startsWith(exportPath + '/') && !manifests.includes(`assets/manifests/${path.slice(exportPath.length + 1, -4)}.json`)) {
+        errors.manifestes.push(`${path} : manifeste absent`);
+    }
+
+    for (const path of manifests) {
+        const key = path.slice('assets/manifests/'.length, -5);
+        try {
+            const m = json(path) as Manifest;
+            if (manifestProblems(m, key)) errors.manifestes.push(`${path} : contrat du manifeste incomplet`);
+            const sheet = json(m.frames) as Sheet;
+            const table = json(m.source) as Table;
+            const frames = Object.entries(sheet.frames);
+            const { w, h } = sheet.meta.size;
+            const tags = Object.keys(m.tags ?? {}).sort();
+            if (JSON.stringify(tags) !== JSON.stringify([...m.animations].sort()) ||
+                JSON.stringify(tags) !== JSON.stringify(Object.keys(table.animations ?? {}).sort()) ||
+                (key.endsWith('-heros') || key === 'p02-pestouille') && tags.length === 0) {
+                errors.tags.push(`${key} : liste des tags incomplète`);
+            }
+            for (const [name, tag] of Object.entries(m.tags ?? {})) if (!tag.frames.length || tag.frames.length !== tag.durations.length
+                || tag.frames.some(id => !Object.hasOwn(sheet.frames, id)) || tag.durations.some(d => !Number.isFinite(d) || d <= 0) ||
+                JSON.stringify(tag.frames) !== JSON.stringify(table.animations?.[name]?.frames.map(id => `sprite-${id}`))) {
+                errors.tags.push(`${key}/${name} : cadre ou durée invalide`);
+            }
+            if (JSON.stringify(frames.map(([id]) => id).sort()) !== JSON.stringify([...m.cadres].sort())) errors.manifestes.push(`${key} : liste des cadres incohérente`);
+            let image: ReturnType<typeof pngAlpha> | undefined;
+            try { image = pngAlpha(readFileSync(join(root, remap(m.atlas)))); }
+            catch (error) { errors.alpha.push(`${key}.png : ${String(error)}`); }
+            try {
+                const webp = webpDimensions(readFileSync(join(root, publicPath, `${key}.webp`)));
+                if (webp.w !== w || webp.h !== h) errors.cadres.push(`${key}.webp : dimensions différentes du JSON`);
+            } catch (error) { errors.alpha.push(`${key}.webp : ${String(error)}`); }
+            if (image && (image.width !== w || image.height !== h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON`);
+            const origins = new Map(provenance.filter(entry => entry.atlas === m.atlas).map(entry => [entry.id, entry]));
+            const source = new Map(table.elements.map(entry => [`sprite-${entry.id}`, entry]));
+            for (const [id, frame] of frames) {
+                if (!origins.has(id) || !source.has(id)) errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
+                if (!bounds(frame.frame, w, h)) errors.cadres.push(`${key}/${id} : cadre hors atlas`);
+                else if (image && (source.get(id)?.detoure ?? table.detoure) && !alphaIn(frame.frame, image)) {
+                    errors.alpha.push(`${key}/${id} : pixels transparents et opaques attendus`);
+                }
+                if (!(frame.duration > 0)) errors.tags.push(`${key}/${id} : durée de cadre invalide`);
+            }
+        } catch (error) { errors.manifestes.push(`${path} : ${String(error)}`); }
+    }
+    return errors;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+    try {
+        const problems = Object.values(checkAssets(process.cwd())).flat();
+        if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; }
+        else console.log('Atlas, transparence, provenance, empreintes et budget vérifiés.');
+    } catch (error) { console.error(`Validation des assets : ${String(error)}`); process.exitCode = 1; }
+}

@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e04-portraits",
+ "source": "assets/source/e04-portraits.decoupe.json",
+ "atlas": "public/assets/e04-portraits.png",
+ "frames": "public/assets/e04-portraits.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-mini-borin",
+  "sprite-mini-lila",
+  "sprite-mini-nox",
+  "sprite-mini-pestouille"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

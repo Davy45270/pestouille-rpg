@@ -81,6 +81,11 @@ steps:
     when: *toujours
     commands:
       - npm run test:suite -- atlas
+  - name: ressources graphiques
+    image: *node
+    when: *toujours
+    commands:
+      - npm run assets:check
   - name: G6 budget et CSP
     image: *node
     when: *toujours

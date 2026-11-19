@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e03-interface",
+ "source": "assets/source/e03-interface.decoupe.json",
+ "atlas": "public/assets/e03-interface.png",
+ "frames": "public/assets/e03-interface.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-barre-pm",
+  "sprite-barre-pv",
+  "sprite-case-inventaire",
+  "sprite-minicarte",
+  "sprite-portrait-hud"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}
