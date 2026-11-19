@@ -1,0 +1,32 @@
+# Guide de modding
+
+Le jeu est piloté par les données : créatures, compétences, objets, métiers, rencontres, quêtes, dialogues et
+graphe du monde sont des fichiers JSON de `content/`. Un mod est une modification de ces fichiers ; le moteur n'a
+pas à changer tant que les règles restent celles du réducteur.
+
+## Ajouter une créature
+
+1. Créer `content/creatures/<id>.json` selon `packages/content/src/schemas/creature.schema.json`
+   (identifiant en minuscules, statistiques, élément, compétences existantes, recrutement).
+2. La placer dans une rencontre de `content/encounters/`.
+3. Lancer `npm run validate:content` : schéma, identifiants référencés, graphe atteignable. Un identifiant
+   inconnu ou une propriété non prévue est refusé avec le chemin fautif.
+4. Lancer `npx vitest run tests/unit/content.test.ts tests/unit/simulation.test.ts` : le contenu se charge, et la
+   simulation dit si la rencontre reste gagnable.
+
+## Ajouter une compétence, un objet ou une quête
+
+Même démarche avec `content/skills/`, `content/items/`, `content/quests/`. Une quête est une machine à états
+déclarative : étapes, déclencheurs (événements du moteur) et récompense, accordée une seule fois.
+
+## Images
+
+Un sprite rejoint l'atlas `public/assets/atlas.png|json` (format JSON hash d'Aseprite). Toute image ajoutée est
+originale ou sous une licence compatible avec CC BY 4.0, et sa provenance est déclarée dans `LICENSE-ASSETS.md`.
+
+## Règles et limites
+
+- Pas de code dans les données : aucun champ n'est évalué, les effets sont pris dans une liste fermée.
+- Les règles (formules, hasard, ordre des tours) sont documentées dans [game-rules/](game-rules/). Un mod qui
+  change une règle modifie le moteur : il ajoute un test et régénère les replays golden.
+- La garde de marque refuse les noms de jeux commerciaux ; les personnages restent originaux.
