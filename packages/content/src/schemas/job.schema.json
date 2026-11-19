@@ -81,6 +81,57 @@
           "maximum": 9999
         }
       }
+    },
+    "skillTree": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "minLevel",
+          "cost",
+          "requires",
+          "passive"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "minLevel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requires": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+            }
+          },
+          "passive": {
+            "type": "boolean"
+          },
+          "element": {
+            "enum": [
+              "fire",
+              "water",
+              "earth",
+              "wind",
+              "ice",
+              "light",
+              "shadow"
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -132,6 +132,42 @@
           }
         }
       }
+    },
+    "statusImmunities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "poison",
+          "burn",
+          "freeze",
+          "sleep",
+          "stun"
+        ]
+      }
+    },
+    "elements": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "neutral",
+          "fire",
+          "water",
+          "earth",
+          "wind",
+          "ice",
+          "light",
+          "shadow"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "immune",
+          "resistant",
+          "neutral",
+          "weak"
+        ]
+      }
     }
   }
 }

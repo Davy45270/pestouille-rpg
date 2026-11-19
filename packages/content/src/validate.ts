@@ -1,3 +1,4 @@
+import { validateQuestDependencies, type Failure, type Result } from '@pestouille/engine';
 // Validation du contenu : schémas JSON (ajv, brouillon 2020-12, propriétés inconnues refusées) puis références croisées.
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import creature from './schemas/creature.schema.json' with { type: 'json' };
@@ -25,7 +26,7 @@ const strings = (x: unknown): string[] => (Array.isArray(x) ? x.filter((v): v is
 const records = (x: unknown): Rec[] => (Array.isArray(x) ? x.filter((v): v is Rec => typeof v === 'object' && v !== null) : []);
 const field = (x: unknown, key: string): unknown => (typeof x === 'object' && x !== null ? (x as Rec)[key] : undefined);
 
-export function validateContent(bundle: ContentBundle): string[] {
+export function contentErrors(bundle: ContentBundle): string[] {
     const errors: string[] = [];
     for (const kind of Object.keys(validators) as (keyof ContentBundle)[]) {
         const seen = new Set<string>();
@@ -47,12 +48,33 @@ export function validateContent(bundle: ContentBundle): string[] {
         const target = String(en.creatureId);
         if (!creatures.has(target)) errors.push(`encounters/${idOf(e)}: créature inconnue ${target}`);
     }
-    for (const j of bundle.jobs) for (const s of strings(field(j, 'skills'))) if (!skills.has(s)) errors.push(`jobs/${idOf(j)}: compétence inconnue ${s}`);
+    for (const j of bundle.jobs) {
+        const learned = strings(field(j, 'skills'));
+        for (const s of learned) if (!skills.has(s)) errors.push(`jobs/${idOf(j)}: compétence inconnue ${s}`);
+        const tree = records(field(j, 'skillTree'));
+        const knownTree = new Set(tree.map(idOf));
+        if (knownTree.size !== tree.length) errors.push(`jobs/${idOf(j)}: compétence d’arbre en double`);
+        for (const node of tree) {
+            if (!learned.includes(idOf(node))) errors.push(`jobs/${idOf(j)}: compétence d’arbre inconnue ${idOf(node)}`);
+            for (const prerequisite of strings(node.requires)) if (!knownTree.has(prerequisite)) {
+                errors.push(`jobs/${idOf(j)}: prérequis de compétence inconnu ${prerequisite}`);
+            }
+        }
+    }
     for (const kind of ['quests', 'bosses'] as const) for (const q of bundle[kind]) {
         for (const it of strings(field(field(q, 'rewards'), 'items'))) if (!items.has(it)) errors.push(`${kind}/${idOf(q)}: objet inconnu ${it}`);
     }
     for (const b of bundle.bosses) for (const ph of records(field(b, 'phases'))) {
         for (const s of strings(ph.skills)) if (!skills.has(s)) errors.push(`bosses/${idOf(b)}: compétence inconnue ${s}`);
     }
+    errors.push(...validateQuestDependencies(bundle.quests.map(q => ({ id: idOf(q), dependencies: strings(field(q, 'dependencies')) }))));
     return errors;
+}
+
+/** Résultat métier de la validation, avec diagnostics dans le message en cas de rejet. */
+export function validateContent(bundle: ContentBundle): Result<ContentBundle> | Failure {
+    const errors = contentErrors(bundle);
+    return errors.length === 0
+        ? { ok: true, value: structuredClone(bundle), events: [] }
+        : { ok: false, error: { code: 'invalid_content', message: errors.join('\n') } };
 }

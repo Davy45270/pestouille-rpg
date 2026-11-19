@@ -1,5 +1,6 @@
+import { validateContent } from '@pestouille/content';
 import { describe, expect, it } from 'vitest';
-import { canEnter, reachable, respawnAfterDefeat, solve, validateWorld, type WorldGraph } from '@pestouille/engine';
+import { canEnter, evaluateQuest, reachable, reduceWorld, respawnAfterDefeat, solve, startQuest, transitionWorld, validateWorld, type WorldGraph } from '@pestouille/engine';
 import data from '../../content/world/first_flame.json';
 
 const g: WorldGraph = { ...data, transitions: data.transitions.map(t => [t[0] ?? '', t[1] ?? ''] as [string, string]) };
@@ -42,4 +43,20 @@ it('énigmes du temple : interrupteurs fermés avant les blocs, clé fermée ava
     expect(reachable(g, g.start, ['party_four'])).toContain('temple.blocks');
     expect(reachable(g, g.start, ['party_four'])).not.toContain('temple.switches');
     expect(reachable(g, g.start, ['party_four', 'blocks_solved'])).not.toContain('temple.key');
+});
+
+it('[E337] transition publique applique les portes et retourne les événements', () => {
+    const before = { node: 'forest.temple_gate', flags: [] };
+    expect(transitionWorld(before, g, 'temple.hall')).toMatchObject({ ok: false, error: { code: 'blocked_exit' } });
+    expect(reduceWorld(before, g, { type: 'move', to: 'temple.hall' })).toMatchObject({ state: before, events: [] });
+    const prepared = { ...before, flags: ['party_four'] };
+    expect(reduceWorld(prepared, g, { type: 'move', to: 'temple.hall' })).toMatchObject({
+        state: { node: 'temple.hall', flags: ['party_four'] },
+        events: [{ type: 'world_transition', payload: { from: 'forest.temple_gate', to: 'temple.hall' } }]
+    });
+    expect(prepared).toEqual({ node: 'forest.temple_gate', flags: ['party_four'] });
+    expect(evaluateQuest(startQuest({ id: 'opening', steps: ['enter'], rewards: { xp: 1, items: [] } }),
+        { id: 'opening', steps: ['enter'], rewards: { xp: 1, items: [] } }, { eventId: 'move', stepId: 'enter' }))
+        .toMatchObject({ quest: { status: 'completed' }, rewards: { xp: 1 } });
+    expect(validateContent({ creatures: [], skills: [], items: [], jobs: [], encounters: [], quests: [], bosses: [] }).ok).toBe(true);
 });

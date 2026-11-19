@@ -2,20 +2,23 @@
 // step(état, données, action) rend un nouvel état et les lignes à afficher. L'interface ne fait qu'appeler step.
 import { enemyCommands, type BossDef } from './ai.ts';
 import { createBattle, resolveRound } from './combat.ts';
-import { gainXp, statsAt } from './progression.ts';
+import { awardEncounter, type EncounterReward, type ShopItem } from './inventory.ts';
+import { enemyStatsForDifficulty, gainXp, statsAt, xpForLevel, type DifficultyId } from './progression.ts';
 import { newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from './puzzles.ts';
 import { applyQuestEvent, startQuest, type QuestDef, type QuestState } from './quests.ts';
-import type { Battle, BattleEvent, Command, Element, Rules, Stats, Unit } from './types.ts';
-import { exits, respawnAfterDefeat, type WorldGraph } from './world.ts';
+import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from './types.ts';
+import { transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts';
 
-export interface HeroDef { name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
-export interface FoeDef { definitionId: string; name: string; level: number; element: Element; recruitable: boolean; affinity: number; stats: Stats }
-export interface EncounterDef { foes: FoeDef[]; xp: number; gold: number }
+type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
+export interface HeroDef { recruitmentMastery?: number; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
+export interface FoeDef extends CreatureTraits { baseChance?: number; definitionId: string; name: string; level: number; recruitable: boolean; affinity: number }
+export interface EncounterDef extends EncounterReward { foes: FoeDef[] }
+export interface DialogueChoice { id: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
 export type NodeEvent =
-    | { kind: 'talk'; speaker: string; lines: string[] }
+    | { kind: 'talk'; speaker: string; lines: string[]; choices?: readonly DialogueChoice[] }
     | { kind: 'join'; hero: string; step: string; lines: string[] }
     | { kind: 'rest'; lines: string[] }
-    | { kind: 'battle'; encounter: string; tutorialRecruit?: boolean; lines?: string[] }
+    | { kind: 'battle'; encounter: string; tutorialRecruit?: boolean; recruitment?: { flag: string; minMastery: number }; lines?: string[] }
     | { kind: 'puzzle'; puzzle: 'blocks' | 'switches'; step: string; flag: string; lines: string[] }
     | { kind: 'chest'; item: string; flag: string; step: string; lines: string[] }
     | { kind: 'boss'; step: string; then: string; lines: string[] };
@@ -25,50 +28,71 @@ export interface GameData {
     nodes: Record<string, { name: string; event?: NodeEvent }>;
     encounters: Record<string, EncounterDef>;
     boss: { unit: Unit; def: BossDef; name: string };
-    names: Record<string, string>;
+    names: Record<string, string>; shopItems?: Record<string, ShopItem>;
 }
-export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number }
+export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; creature?: CreatureTraits }
 export interface GameState {
-    version: 1; seed: string; node: string; flags: string[]; visited: string[]; cleared: string[];
-    party: Member[]; reserve: Member[]; inventory: Record<string, number>; gold: number;
-    quest: QuestState; achieved: string[];
+    version: 1; rulesetVersion: RulesetVersion; difficulty: DifficultyId; seed: string; node: string; flags: string[]; visited: string[]; cleared: string[];
+    party: Member[]; reserve: Member[]; bestiary: string[]; inventory: Record<string, number>; gold: number;
+    quest: QuestState; achieved: string[]; rewardedEncounters: string[]; dialogueChoices: Record<string, string>;
     battle: Battle | null; battleNode: string | null; battles: number;
     puzzle: PuzzleState | null; finished: boolean;
 }
 export type GameAction =
     | { type: 'move'; to: string }
+    | { type: 'choose_dialogue'; choiceId: string }
+    | { type: 'swap'; activeId: string; reserveId: string }
     | { type: 'battle'; commands: Command[] }
     | { type: 'push'; dir: Dir }
     | { type: 'press'; index: number }
     | { type: 'reset_puzzle' };
 export interface StepResult { state: GameState; lines: string[]; events: BattleEvent[] }
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
-function heroUnit(data: GameData, m: Member): Unit {
-    const h = data.heroes[m.id];
-    if (!h) throw new Error(`héros inconnu : ${m.id}`);
-    return { id: m.id, definitionId: m.id, team: 'player', level: m.level, stats: statsAt(h.baseStats, h.growth, m.level),
-        hp: m.hp, mp: m.mp, element: h.element, recruitable: false, boss: false, affinity: 0 };
+function creatureDefinition(data: GameData, member: Member): CreatureTraits | undefined {
+    return member.creature ?? Object.values(data.encounters).flatMap(encounter => encounter.foes)
+        .find(foe => foe.definitionId === member.definitionId);
 }
-export const maxStats = (data: GameData, m: Member): Stats => {
-    const h = data.heroes[m.id];
-    return h ? statsAt(h.baseStats, h.growth, m.level) : { hp: m.hp, mp: m.mp, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 };
+function heroUnit(data: GameData, member: Member): Unit {
+    const hero = data.heroes[member.id];
+    const creature = hero ? undefined : creatureDefinition(data, member);
+    const element = hero?.element ?? creature?.element;
+    if (!element) throw new Error(`membre inconnu : ${member.id}`);
+    return { id: member.id, definitionId: member.definitionId, team: 'player', level: member.level, stats: maxStats(data, member),
+        ...traits(creature), skills: hero?.skills ?? [],
+        ...(hero?.recruitmentMastery === undefined ? {} : { recruitmentMastery: hero.recruitmentMastery }),
+        hp: member.hp, mp: member.mp, element, recruitable: false, boss: false, affinity: 0 };
+}
+export const maxStats = (data: GameData, member: Member): Stats => {
+    const hero = data.heroes[member.id];
+    if (hero) return statsAt(hero.baseStats, hero.growth, member.level);
+    return { ...(creatureDefinition(data, member)?.stats
+        ?? { hp: member.hp, mp: member.mp, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 }) };
 };
 function newMember(data: GameData, id: string): Member {
     const h = data.heroes[id];
     if (!h) throw new Error(`héros inconnu : ${id}`);
     const s = statsAt(h.baseStats, h.growth, h.level);
-    return { id, definitionId: id, name: h.name, level: h.level, xp: 10 * h.level * (h.level - 1), hp: s.hp, mp: s.mp };
+    return { id, definitionId: id, name: h.name, level: h.level, xp: xpForLevel(h.level), hp: s.hp, mp: s.mp };
 }
+const traits = (definition: CreatureTraits | undefined): Pick<Unit, 'statusImmunities' | 'elements'> => ({
+    ...(definition?.statusImmunities === undefined ? {} : { statusImmunities: [...definition.statusImmunities] }),
+    ...(definition?.elements === undefined ? {} : { elements: { ...definition.elements } })
+});
 const foeUnit = (f: FoeDef, i: number): Unit => ({ id: `${f.definitionId}-${i + 1}`, definitionId: f.definitionId, team: 'enemy', level: f.level,
-    stats: f.stats, hp: f.stats.hp, mp: f.stats.mp, element: f.element, recruitable: f.recruitable, boss: false, affinity: f.affinity });
+    ...traits(f), ...(f.baseChance === undefined ? {} : { baseChance: f.baseChance }), stats: f.stats, hp: f.stats.hp, mp: f.stats.mp, element: f.element, recruitable: f.recruitable, boss: false, affinity: f.affinity });
 
-export function newGame(data: GameData, seed: string): GameState {
+export function newGame(
+    data: GameData, seed: string, rulesetVersion: RulesetVersion = 'slice-1.1', difficulty: DifficultyId = 'story'
+): GameState {
+    if (data.startParty.length > 4 || !data.startParty.includes('pestouille') || new Set(data.startParty).size !== data.startParty.length) {
+        throw new RangeError('Groupe initial invalide');
+    }
     const s: GameState = {
-        version: 1, seed, node: data.world.start, flags: [], visited: [data.world.start], cleared: [],
-        party: data.startParty.map(id => newMember(data, id)), reserve: [], inventory: { healing_herb: 3 }, gold: 0,
-        quest: startQuest(data.quest), achieved: [], battle: null, battleNode: null, battles: 0, puzzle: null, finished: false
+        version: 1, rulesetVersion, difficulty, seed, node: data.world.start, flags: [], visited: [data.world.start], cleared: [],
+        party: data.startParty.map(id => newMember(data, id)), reserve: [], bestiary: [], inventory: { healing_herb: 3 }, gold: 0,
+        quest: startQuest(data.quest), achieved: [], rewardedEncounters: [], dialogueChoices: {}, battle: null, battleNode: null, battles: 0, puzzle: null, finished: false
     };
     return enter(s, data, data.world.start, []).state;
 }
@@ -104,6 +128,7 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
     const s = structuredClone(input);
     const lines: string[] = [];
     s.node = node; s.puzzle = null;
+    if (data.world.checkpoints.includes(node)) s.visited = s.visited.filter(previous => previous !== node);
     if (!s.visited.includes(node)) s.visited.push(node);
     lines.push(data.nodes[node]?.name ?? node);
     const ev = data.nodes[node]?.event;
@@ -114,10 +139,13 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
         case 'talk': s.cleared.push(node); break;
         case 'rest': restore(s, data); break;
         case 'join':
-            s.party.push(newMember(data, ev.hero));
+            if (![...s.party, ...s.reserve].some(member => member.id === ev.hero)) {
+                const member = newMember(data, ev.hero);
+                (s.party.length < 4 ? s.party : s.reserve).push(member);
+            }
             s.cleared.push(node);
             achieve(s, data, ev.step, lines);
-            if (data.partyFlag.members.every(id => s.party.some(m => m.id === id))) { setFlag(s, data.partyFlag.flag); lines.push('Le groupe est au complet.'); }
+            if (data.partyFlag.members.every(id => [...s.party, ...s.reserve].some(m => m.id === id))) { setFlag(s, data.partyFlag.flag); lines.push('Le groupe est au complet.'); }
             break;
         case 'chest':
             s.inventory[ev.item] = (s.inventory[ev.item] ?? 0) + 1;
@@ -125,9 +153,10 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
             break;
         case 'puzzle': s.puzzle = newPuzzle(ev.puzzle); break;
         case 'battle': case 'boss': {
-            const foes = ev.kind === 'boss' ? [structuredClone(data.boss.unit)] : (data.encounters[ev.encounter]?.foes ?? []).map(foeUnit);
+            const foes = ev.kind === 'boss' ? [structuredClone(data.boss.unit)] : (data.encounters[ev.encounter]?.foes ?? []).map((f, i) =>
+                foeUnit(s.rulesetVersion === 'v1.0' && f.baseChance !== undefined ? { ...f, affinity: 0 } : f, i));
             s.battles += 1;
-            s.battle = createBattle({ seed: `${s.seed}#${s.battles}`, units: [...s.party.filter(m => m.hp > 0).map(m => heroUnit(data, m)), ...foes],
+            s.battle = createBattle({ rulesetVersion: s.rulesetVersion, seed: `${s.seed}#${s.battles}`, units: [...s.party.filter(m => m.hp > 0).map(m => heroUnit(data, m)), ...foes.map(foe => ({ ...foe, stats: enemyStatsForDifficulty(foe.stats, s.difficulty) }))],
                 inventory: s.inventory, tutorialRecruitDone: !(ev.kind === 'battle' && ev.tutorialRecruit === true) });
             s.battleNode = node;
             break;
@@ -154,7 +183,9 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
     if (b.outcome === 'escaped') { lines.push('Le groupe a fui.'); return; }
     for (const m of s.party) if (m.hp <= 0) m.hp = 1;
     for (const r of b.recruited) {
-        s.reserve.push({ id: r.id, definitionId: r.definitionId, name: data.names[r.definitionId] ?? r.definitionId, level: r.level, xp: 0, hp: r.stats.hp, mp: r.stats.mp });
+        s.reserve.push({ id: r.id, definitionId: r.definitionId, name: data.names[r.definitionId] ?? r.definitionId, level: r.level, xp: xpForLevel(r.level), hp: r.stats.hp, mp: r.stats.mp,
+            creature: { ...traits(r), element: r.element, stats: { ...r.stats } } });
+        if (!s.bestiary.includes(r.definitionId)) s.bestiary.push(r.definitionId);
         lines.push(`${data.names[r.definitionId] ?? r.definitionId} rejoint la réserve !`);
     }
     lines.push('Victoire !');
@@ -165,7 +196,25 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
         return;
     }
     const enc = ev?.kind === 'battle' ? data.encounters[ev.encounter] : undefined;
-    if (enc) { s.gold += enc.gold; lines.push(`${enc.xp} XP, ${enc.gold} pièces.`); grantXp(s, enc.xp, lines); }
+    if (enc && ev?.kind === 'battle') {
+        const previouslyCleared = s.cleared.some(place => {
+            const event = data.nodes[place]?.event;
+            return event?.kind === 'battle' && event.encounter === ev.encounter;
+        });
+        const claimed = previouslyCleared && !s.rewardedEncounters.includes(ev.encounter)
+            ? [...s.rewardedEncounters, ev.encounter] : s.rewardedEncounters;
+        const reward = awardEncounter({ gold: s.gold, items: s.inventory }, claimed, ev.encounter, enc, data.shopItems ?? {});
+        if (reward.ok) {
+            s.gold = reward.value.inventory.gold;
+            s.inventory = reward.value.inventory.items;
+            s.rewardedEncounters = reward.value.claimed;
+            if (reward.events.length > 0) lines.push(`${enc.xp} XP, ${enc.gold} pièces.`);
+            grantXp(s, reward.value.xp, lines);
+        } else {
+            lines.push(reward.error.message);
+            return;
+        }
+    }
     const needsRecruit = ev?.kind === 'battle' && ev.tutorialRecruit === true;
     if (needsRecruit && b.recruited.length === 0) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
     if (needsRecruit) achieve(s, data, 'recruit_mossling', lines);
@@ -173,9 +222,33 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
 }
 
 export function step(input: GameState, data: GameData, a: GameAction): StepResult {
+    if (a.type === 'choose_dialogue') {
+        const dialogue = data.nodes[input.node]?.event;
+        const choice = dialogue?.kind === 'talk' ? dialogue.choices?.find(entry => entry.id === a.choiceId) : undefined;
+        if (input.battle || !choice || Object.hasOwn(input.dialogueChoices, input.node)
+            || (choice.requires ?? []).some(flag => !input.flags.includes(flag))) {
+            return { state: input, lines: ['Choix indisponible.'], events: [] };
+        }
+        const state = structuredClone(input);
+        const lines = [...(choice.lines ?? [])];
+        state.dialogueChoices[state.node] = choice.id;
+        setFlag(state, choice.flag);
+        if (choice.step !== undefined) achieve(state, data, choice.step, lines);
+        return { state, lines, events: [{ type: 'dialogue_choice', targetId: choice.id }] };
+    }
+    if (a.type === 'swap') {
+        const active = input.party.findIndex(member => member.id === a.activeId);
+        const reserve = input.reserve.findIndex(member => member.id === a.reserveId);
+        if (input.battle || a.activeId === 'pestouille' || active < 0 || reserve < 0) {
+            return { state: input, lines: ['Échange indisponible.'], events: [] };
+        }
+        const state = structuredClone(input);
+        [state.party[active], state.reserve[reserve]] = [state.reserve[reserve]!, state.party[active]!];
+        return { state, lines: [], events: [{ type: 'party_swap', actorId: a.activeId, targetId: a.reserveId }] };
+    }
     if (a.type === 'move') {
         if (input.battle) return { state: input, lines: ['Impossible : un combat est en cours.'], events: [] };
-        if (!exits(data.world, input.node, input.flags).includes(a.to)) return { state: input, lines: ['Passage fermé.'], events: [] };
+        if (!transitionWorld(input, data.world, a.to).ok) return { state: input, lines: ['Passage fermé.'], events: [] };
         return enter(input, data, a.to, []);
     }
     if (a.type === 'battle') {
@@ -183,7 +256,14 @@ export function step(input: GameState, data: GameData, a: GameAction): StepResul
         const s = structuredClone(input);
         const b = s.battle as Battle;
         const bossDef = b.units.some(u => u.boss) ? data.boss.def : undefined;
-        const rules: Rules = { ...data.rules, tutorialRecruit: !b.tutorialRecruitDone };
+        const event = s.battleNode === null ? undefined : data.nodes[s.battleNode]?.event;
+        const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
+        const rules: Rules = {
+            ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !b.tutorialRecruitDone,
+            ...(recruitment === undefined ? {} : {
+                recruitment: { minMastery: recruitment.minMastery, allowed: s.flags.includes(recruitment.flag) }
+            })
+        };
         const players = a.commands.filter(c => b.units.find(u => u.id === c.actorId)?.team === 'player');
         const r = resolveRound(b, [...players, ...enemyCommands(b, rules, bossDef)], rules);
         s.battle = r.battle;

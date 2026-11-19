@@ -1,3 +1,6 @@
+import type { Failure, Result } from './contracts.ts';
+import { failure } from './result.ts';
+
 // Graphe logique du monde : une région sans transition interne est un espace ouvert (ses lieux sont reliés entre eux) ;
 // une région qui en a (le temple) ne suit que ses transitions. Les transitions vont dans les deux sens ; une porte s'applique à l'entrée de son lieu. Le solveur ramasse les drapeaux (`grants`)
 // jusqu'au point fixe pour prouver qu'aucun lieu n'est hors d'atteinte.
@@ -64,4 +67,19 @@ export function validateWorld(g: WorldGraph): string[] {
 export function respawnAfterDefeat(g: WorldGraph, visited: readonly string[]): string {
     const last = [...visited].reverse().find(n => g.checkpoints.includes(n));
     return last ?? g.checkpoints[0] ?? g.start;
+}
+
+export interface WorldPosition { node: string; flags: readonly string[] }
+
+export function transitionWorld(state: WorldPosition, graph: WorldGraph, destination: string): Result<WorldPosition> | Failure {
+    if (!exits(graph, state.node, state.flags).includes(destination)) return failure('blocked_exit', 'Passage fermé');
+    return {
+        ok: true, value: { node: destination, flags: [...state.flags] },
+        events: [{ id: JSON.stringify([state.node, destination]), type: 'world_transition', payload: { from: state.node, to: destination } }]
+    };
+}
+
+export function reduceWorld(state: WorldPosition, graph: WorldGraph, command: { type: 'move'; to: string }) {
+    const result = transitionWorld(state, graph, command.to);
+    return result.ok ? { state: result.value, events: result.events } : { state, events: [], error: result.error };
 }

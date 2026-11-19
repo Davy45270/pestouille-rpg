@@ -39,6 +39,18 @@
     "heal": {
       "type": "integer",
       "minimum": 1
+    },
+    "recruitBonus": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "slot": {
+      "enum": [
+        "weapon",
+        "armor",
+        "accessory"
+      ]
     }
   }
 }

@@ -54,6 +54,36 @@
         "ally",
         "all_enemies"
       ]
+    },
+    "damageType": {
+      "enum": [
+        "physical",
+        "magic"
+      ]
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "turns"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "poison",
+            "burn",
+            "freeze",
+            "sleep",
+            "stun"
+          ]
+        },
+        "turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        }
+      }
     }
   }
 }
