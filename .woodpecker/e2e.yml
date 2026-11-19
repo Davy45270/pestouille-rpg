@@ -14,7 +14,7 @@ clone:
       depth: 1
 
 steps:
-  - name: e2e
+  - name: G5 e2e et captures
     image: &playwright mcr.microsoft.com/playwright:v1.65.1-noble
     environment:
       PW_IMAGE: *playwright

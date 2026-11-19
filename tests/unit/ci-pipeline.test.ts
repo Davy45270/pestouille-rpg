@@ -1,0 +1,97 @@
+// Structure de la CI Woodpecker : ordre de la stratégie de tests, une étape par porte G0–G6, porte rouge = pipeline rouge.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import config, { COVERAGE_TARGETS } from '../../vitest.config';
+import { classify, COVERED, SUITES, suiteFiles } from '../../scripts/ci-suite';
+
+interface Step { name: string; body: string; commands: string[] }
+export function steps(yaml: string): Step[] {
+    const section = yaml.slice(yaml.indexOf('\nsteps:'));
+    return section.split(/\n {2}- name: /).slice(1).map(chunk => {
+        const [first = '', ...rest] = chunk.split('\n');
+        const body = rest.join('\n');
+        const commands = body.split('\n').filter(l => /^ {6}- /.test(l)).map(l => l.replace(/^ {6}- /, '').trim());
+        return { name: first.trim(), body, commands };
+    });
+}
+const checks = steps(readFileSync('.woodpecker/checks.yml', 'utf8'));
+const e2e = readFileSync('.woodpecker/e2e.yml', 'utf8');
+const scripts = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts;
+const index = (pattern: RegExp): number => checks.findIndex(s => s.commands.some(c => pattern.test(c)));
+
+describe('pipeline Woodpecker', () => {
+    it('[E143][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
+        const order = [/^npm ci$/, /npm run lint$/, /npm run typecheck$/, /npm run validate:content/, /test:suite -- schemas/,
+            /test:suite -- unit$/, /test:suite -- property$/, /test:suite -- golden$/, /test:suite -- simulation$/, /npm run build$/,
+            /npm run sbom:check/, /check:licenses/, /check:audit/, /gitleaks git/];
+        const positions = order.map(index);
+        expect(positions.every(p => p >= 0), String(positions)).toBe(true);
+        expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+        expect(scripts.lint).toMatch(/^oxlint --max-warnings=0 && eslint --max-warnings=0 \.$/);
+    });
+    it('[E901][E902][E903][E904][E905][E906][E907][E909] une étape nommée par porte automatique G0–G6, aucune pour G7 (manuelle)', () => {
+        for (const gate of ['G0', 'G1', 'G2', 'G3', 'G4', 'G6']) expect(checks.filter(s => s.name.startsWith(`${gate} `)), gate).toHaveLength(1);
+        expect(e2e).toMatch(/- name: G5 /);
+        expect(checks.some(s => s.name.startsWith('G7'))).toBe(false);
+        expect(checks.find(s => s.name.startsWith('G0'))?.commands).toContain('npm run check:licenses');
+        expect(checks.find(s => s.name.startsWith('G1'))?.commands).toEqual(['npm run validate:content', 'npm run test:suite -- schemas']);
+        expect(checks.find(s => s.name.startsWith('G2'))?.commands).toEqual(['npm run test:coverage', 'npm run test:suite -- acceptance']);
+        expect(checks.find(s => s.name.startsWith('G3'))?.commands).toEqual(['npm run test:suite -- atlas']);
+        expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual(['npm run test:suite -- simulation']);
+        expect(checks.find(s => s.name.startsWith('G6'))?.commands).toEqual(['npm run test:ci -- tests/ci/dist.test.ts']);
+    });
+    it('[E910][E238] une porte rouge rend le pipeline rouge : aucun échec ignoré, les e2e attendent les contrôles', () => {
+        const all = readFileSync('.woodpecker/checks.yml', 'utf8');
+        expect(all).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e/);
+        // Après npm ci, chaque étape tourne même si une précédente a échoué : le verdict de chaque porte reste visible.
+        for (const s of checks.slice(1)) expect(s.body, s.name).toMatch(/when: \*toujours|when: &toujours/);
+        expect(all).toMatch(/when: &toujours\n\s+- status: \[success, failure\]/);
+        expect(e2e).toMatch(/^depends_on: \[checks\]$/m);
+        expect(all).toMatch(/^labels:\n\s+host: tank01$/m);
+    });
+    it('[E1037][E1052] le build est reconstruit et son empreinte comparée', () => {
+        const build = checks.find(s => s.name === 'build')?.body ?? '';
+        expect(build).toMatch(/avant=\$\(empreinte_dist\)[\s\S]*npm run build[\s\S]*apres=\$\(empreinte_dist\)[\s\S]*test "\$\$avant" = "\$\$apres"/);
+    });
+    it('[E1012][E881][E912] gitleaks scanne l’historique et les artefacts (SBOM, dist), puis sa contre-épreuve tourne', () => {
+        const secrets = checks.find(s => s.name === 'secrets')?.commands.join('\n') ?? '';
+        expect(secrets).toMatch(/gitleaks git \. .*--exit-code 1/);
+        expect(secrets).toMatch(/gitleaks dir sbom/);
+        expect(secrets).toMatch(/gitleaks dir dist/);
+        expect(checks.find(s => s.name === 'secrets, contre-épreuve')?.commands).toEqual(['sh scripts/gitleaks-install.sh', 'npm run test:ci -- tests/ci/secrets.test.ts']);
+        expect(scripts['hooks:install']).toBe('git config core.hooksPath .githooks');
+        expect(readFileSync('.githooks/pre-commit', 'utf8')).toMatch(/git --pre-commit --staged --redact/);
+    });
+    it('[E1033][E1008] le SBOM est contrôlé à chaque pipeline et son empreinte est journalisée', () => {
+        expect(checks.find(s => s.name === 'SBOM')?.commands).toEqual(['npm run sbom:check', 'sha256sum sbom/pestouille-rpg.cdx.json']);
+        expect(scripts.sbom).toBe('node scripts/sbom.ts');
+        expect(scripts['sbom:check']).toBe('node scripts/sbom.ts --check');
+    });
+    it('[E1015][E880] versions épinglées : lockfile présent, aucune plage de version dans package.json', () => {
+        const manifest = JSON.parse(readFileSync('package.json', 'utf8')) as Record<string, Record<string, string>>;
+        for (const [name, version] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) expect(version, name).toMatch(/^\d+\.\d+\.\d+$/);
+        expect((JSON.parse(readFileSync('package-lock.json', 'utf8')) as { lockfileVersion: number }).lockfileVersion).toBe(3);
+    });
+});
+
+describe('suites de tests', () => {
+    it('[E231][E232][E872] chaque fichier de tests/unit appartient à exactement une suite, aucune suite vide', () => {
+        const all = SUITES.flatMap(s => suiteFiles(s));
+        expect(new Set(all).size).toBe(all.length);
+        for (const s of SUITES) expect(suiteFiles(s).length, s).toBeGreaterThan(0);
+        expect(suiteFiles('property').length).toBeGreaterThanOrEqual(3);
+    });
+    it('[E232] un fichier qui importe fast-check va en propriétés, sauf suite déclarée', () => {
+        expect(classify('tests/unit/neuf.test.ts', "import fc from 'fast-check';")).toBe('property');
+        expect(classify('tests/unit/neuf.test.ts', "import { it } from 'vitest';")).toBe('unit');
+        expect(classify('tests/unit/simulation.test.ts', "import fc from 'fast-check';")).toBe('simulation');
+        expect(classify('tests/unit/golden.test.ts', '')).toBe('golden');
+    });
+    it('[E239] couverture de branches cœur/combat/quêtes ≥ 95 %, appliquée à la fusion des suites', () => {
+        expect(config.test?.coverage).toMatchObject({ provider: 'v8', include: COVERAGE_TARGETS, thresholds: { branches: 95 } });
+        for (const file of COVERAGE_TARGETS) expect(() => readFileSync(file)).not.toThrow();
+        expect(COVERAGE_TARGETS.filter(f => /\/(?:combat|quests|rng)\.ts$/.test(f))).toHaveLength(3);
+        expect(scripts['test:coverage']).toBe('vitest --merge-reports .vitest-reports --coverage');
+        expect(COVERED).toEqual(['schemas', 'unit', 'property', 'golden']);
+    });
+});

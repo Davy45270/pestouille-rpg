@@ -20,12 +20,20 @@
     "lint": "oxlint --max-warnings=0 && eslint --max-warnings=0 .",
     "test": "vitest run --pool=threads --maxWorkers=2",
     "test:e2e": "playwright test",
-    "sbom": "npm sbom --sbom-format cyclonedx --omit dev",
-    "validate:content": "node scripts/validate-content.ts"
+    "sbom": "node scripts/sbom.ts",
+    "validate:content": "node scripts/validate-content.ts",
+    "sbom:check": "node scripts/sbom.ts --check",
+    "test:suite": "node scripts/ci-suite.ts",
+    "test:coverage": "vitest --merge-reports .vitest-reports --coverage",
+    "test:ci": "vitest run --config vitest.ci.config.ts",
+    "check:licenses": "node scripts/check-licenses.ts",
+    "check:audit": "node scripts/audit.ts",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.0",
     "eslint": "9.39.5",
     "fake-indexeddb": "6.2.8",
     "fast-check": "4.10.3",
