@@ -58,7 +58,11 @@ describe('pipeline Woodpecker', () => {
         expect(secrets).toMatch(/gitleaks git \. .*--exit-code 1/);
         expect(secrets).toMatch(/gitleaks dir sbom/);
         expect(secrets).toMatch(/gitleaks dir dist/);
-        expect(checks.find(s => s.name === 'secrets, contre-épreuve')?.commands).toEqual(['sh scripts/gitleaks-install.sh', 'npm run test:ci -- tests/ci/secrets.test.ts']);
+        expect(secrets).toMatch(/cp "\$\(command -v gitleaks\)" \.tools\/gitleaks/);
+        expect(checks.find(s => s.name === 'secrets')?.body).toMatch(/image: harbor\.pingfr\.duckdns\.org\/dockerhub\/zricethezav\/gitleaks:v8\.30\.1/);
+        expect(checks.find(s => s.name === 'secrets, contre-épreuve')?.commands).toEqual(['GITLEAKS_BIN=.tools/gitleaks npm run test:ci -- tests/ci/secrets.test.ts']);
+        // La CI des jeux est locale : aucune étape ne télécharge depuis github.com.
+        expect(readFileSync('.woodpecker/checks.yml', 'utf8')).not.toMatch(/github\.com|gitleaks-install/);
         expect(scripts['hooks:install']).toBe('git config core.hooksPath .githooks');
         expect(readFileSync('.githooks/pre-commit', 'utf8')).toMatch(/git --pre-commit --staged --redact/);
     });

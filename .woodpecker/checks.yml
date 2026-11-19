@@ -106,6 +106,8 @@ steps:
     image: harbor.pingfr.duckdns.org/dockerhub/zricethezav/gitleaks:v8.30.1
     when: *toujours
     commands:
+      # Binaire statique de l'image, copié pour la contre-épreuve : aucun téléchargement depuis GitHub en CI.
+      - mkdir -p .tools && cp "$(command -v gitleaks)" .tools/gitleaks
       - gitleaks git . --no-banner --redact --exit-code 1
       - gitleaks dir sbom --no-banner --redact --exit-code 1
       - if [ -d dist ]; then gitleaks dir dist --no-banner --redact --exit-code 1; fi
@@ -113,5 +115,4 @@ steps:
     image: *node
     when: *toujours
     commands:
-      - sh scripts/gitleaks-install.sh
-      - npm run test:ci -- tests/ci/secrets.test.ts
+      - GITLEAKS_BIN=.tools/gitleaks npm run test:ci -- tests/ci/secrets.test.ts

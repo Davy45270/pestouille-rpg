@@ -14,8 +14,10 @@ Refuser un secret avant le commit et en CI, sur l'historique comme sur les artef
 
 ## Choix
 
-gitleaks : image Harbor en CI pour le scan, binaire épinglé (version et SHA-256) pour la contre-épreuve et le
-crochet `pre-commit`. Aucun appel sortant pendant le scan.
+gitleaks : image Harbor v8.30.1 en CI, pour le scan comme pour la contre-épreuve (le binaire statique de l'image
+est copié dans l'espace de travail) ; la CI ne télécharge rien depuis GitHub. En local, le crochet `pre-commit`
+prend gitleaks dans le PATH ou dans `.tools/` (`scripts/gitleaks-install.sh`, version et SHA-256 épinglées).
+Aucun appel sortant pendant le scan.
 
 ## Tests de qualification
 

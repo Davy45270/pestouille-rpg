@@ -1,13 +1,18 @@
 // Contre-épreuve du scanner de secrets : un secret FACTICE doit être détecté, en CI comme au pre-commit.
-// Le binaire vient de scripts/gitleaks-install.sh (version et empreinte épinglées) ou de GITLEAKS_BIN.
+// Binaire : GITLEAKS_BIN (en CI, copié depuis l'image gitleaks de Harbor), sinon le PATH, sinon .tools/gitleaks.
+// En local, sans binaire, la suite est sautée avec un message ; en CI (variable CI), l'absence est un échec.
 // Le secret factice est assemblé à l'exécution, pour que le scan du dépôt lui-même ne le voie pas.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { delimiter, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const BIN = resolve(process.env.GITLEAKS_BIN ?? '.tools/gitleaks');
+const onPath = (process.env.PATH ?? '').split(delimiter).map(dir => join(dir, 'gitleaks')).find(f => existsSync(f));
+const BIN = process.env.GITLEAKS_BIN ? resolve(process.env.GITLEAKS_BIN) : onPath ?? resolve('.tools/gitleaks');
+const AVAILABLE = existsSync(BIN);
+const IN_CI = Boolean(process.env.CI);
+if (!AVAILABLE && !IN_CI) console.warn(`gitleaks introuvable (${BIN}) : contre-épreuve sautée en local ; la CI la joue avec l'image gitleaks.`);
 const HOOK = resolve('.githooks/pre-commit');
 // Jeton au format d'un jeton GitHub personnel, visiblement faux.
 const FAKE = ['ghp', 'FactIceNePasUtiliser0123456789abcdef'].join('_');
@@ -22,9 +27,9 @@ function repo(files: Record<string, string>): string {
     return dir;
 }
 
-describe('scanner de secrets', () => {
+describe.skipIf(!AVAILABLE && !IN_CI)('scanner de secrets', () => {
     it('le binaire gitleaks épinglé est présent', () => {
-        expect(existsSync(BIN), `${BIN} absent : lancer « sh scripts/gitleaks-install.sh »`).toBe(true);
+        expect(AVAILABLE, `${BIN} absent : la CI doit le copier depuis l'image gitleaks`).toBe(true);
         expect(run(BIN, ['version'], '.').stdout.trim()).toBe('8.30.1');
     });
     it('[E1043][E881] un secret factice est détecté par le scan de la CI, un fichier propre passe', () => {
