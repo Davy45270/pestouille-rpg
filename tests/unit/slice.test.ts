@@ -213,3 +213,21 @@ it('[E055] le lieu de rencontre relie un drapeau de scénario et la maîtrise du
     }
     expect(encounter(trained).events.some(e => e.type === 'soothed')).toBe(true);
 });
+
+it('[E179] une nouvelle recrue ne reprend pas l’identifiant d’un compagnon KO', () => {
+    const { state } = playSlice('recruit instance');
+    const creature = state.reserve.find(member => member.definitionId === 'mossling');
+    if (!creature) throw new Error('Recrue attendue');
+    const fixture = {
+        ...state, node: 'village.forest_gate', cleared: state.cleared.filter(node => node !== 'forest.entry'),
+        party: state.party.map(member => member.id === 'lila' ? { ...creature, hp: 0 } : member),
+        reserve: state.reserve.filter(member => member.id !== creature.id)
+    };
+    const fight = step(fixture, data, { type: 'move', to: 'forest.entry' }).state;
+    const target = fight.battle?.units.find(unit => unit.team === 'enemy' && unit.definitionId === 'mossling');
+    if (!target) throw new Error('Cible attendue');
+    target.hp = Math.floor(target.stats.hp * 0.3);
+    const outcome = step(fight, data, { type: 'battle', commands: [{ type: 'soothe', actorId: 'pestouille', targetId: target.id }] });
+    expect(outcome.state.battle?.recruited.map(unit => unit.id)).toEqual(['mossling#2']);
+    expect(outcome.state.party.find(member => member.id === creature.id)?.hp).toBe(0);
+});

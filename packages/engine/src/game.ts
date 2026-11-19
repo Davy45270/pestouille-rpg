@@ -156,7 +156,7 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
             const foes = ev.kind === 'boss' ? [structuredClone(data.boss.unit)] : (data.encounters[ev.encounter]?.foes ?? []).map((f, i) =>
                 foeUnit(s.rulesetVersion === 'v1.0' && f.baseChance !== undefined ? { ...f, affinity: 0 } : f, i));
             s.battles += 1;
-            s.battle = createBattle({ rulesetVersion: s.rulesetVersion, seed: `${s.seed}#${s.battles}`, units: [...s.party.filter(m => m.hp > 0).map(m => heroUnit(data, m)), ...foes.map(foe => ({ ...foe, stats: enemyStatsForDifficulty(foe.stats, s.difficulty) }))],
+            s.battle = createBattle({ rulesetVersion: s.rulesetVersion, seed: `${s.seed}#${s.battles}`, units: [...s.party.map(m => heroUnit(data, m)), ...foes.map(foe => ({ ...foe, stats: enemyStatsForDifficulty(foe.stats, s.difficulty) }))],
                 inventory: s.inventory, tutorialRecruitDone: !(ev.kind === 'battle' && ev.tutorialRecruit === true) });
             s.battleNode = node;
             break;
