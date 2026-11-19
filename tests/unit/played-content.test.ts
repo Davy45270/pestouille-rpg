@@ -3,7 +3,7 @@ import { startReplayLog, replayGame, step } from '@pestouille/engine';
 import { campaignRuleset, newCampaign } from '../../web/campaign';
 import { data, playSlice } from './slice-bot';
 
-it('le parcours du jeu rencontre douze ennemis ordinaires dont six espèces recrutables', () => {
+it('[E222][E223] le parcours du jeu rencontre douze ennemis ordinaires dont six espèces recrutables', () => {
     const seed = 'graine-1';
     const run = playSlice(seed, data, campaignRuleset);
     let state = newCampaign(data, seed);
@@ -26,7 +26,7 @@ it('le parcours du jeu rencontre douze ennemis ordinaires dont six espèces recr
     expect(bosses).toEqual(new Set(['roncier']));
 });
 
-it('un seul journal du parcours joué termine la quête principale et réclame les quatorze quêtes secondaires', () => {
+it('[E224] un seul journal du parcours joué termine la quête principale et réclame les quatorze quêtes secondaires', () => {
     const seed = 'graine-1';
     const initial = newCampaign(data, seed);
     const run = playSlice(seed, data, campaignRuleset, true);
