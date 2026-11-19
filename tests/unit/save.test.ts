@@ -196,3 +196,28 @@ it('enchaîne deux choix distincts au même lieu et conserve les deux après une
     expect(step(second.state, adapted, { type: 'interact' }).state).toBe(second.state);
     expect(start.dialogueChoices).toEqual({});
 });
+
+it('la fresque se déclenche à l’entrée, se réinitialise avec trois lanternes et reste résolue après reprise', () => {
+    const initial = newGame(data, 'fresque');
+    const place = 'village.inn';
+    const adapted = { ...data, nodes: { ...data.nodes, [place]: {
+        name: 'Salle de la fresque',
+        questEvents: [{ id: 'fresque', questId: initial.quest.questId, event: {
+            kind: 'puzzle' as const, puzzle: 'switches' as const, layout: 'fresque' as const,
+            step: 'solve_fresque', flag: 'fresque_solved', lines: []
+        } }]
+    } } };
+    const enter = { type: 'move', to: place } as const;
+    const opening = step(initial, adapted, enter).state;
+    expect(opening.puzzle).toMatchObject({ kind: 'switches', on: [false, false, false] });
+    const pressed = step(opening, adapted, { type: 'press', index: 0 }).state;
+    expect(pressed.puzzle).toMatchObject({ on: [true, true, false] });
+    const reset = step(deserialize(serialize(pressed)), adapted, { type: 'reset_puzzle' }).state;
+    expect(reset.puzzle).toEqual(opening.puzzle);
+    const result = step(reset, adapted, { type: 'press', index: 1 });
+    expect(result.lines).toContain("Énigme résolue : un passage s'ouvre.");
+    const left = step(deserialize(serialize(result.state)), adapted, { type: 'move', to: initial.node }).state;
+    const back = step(left, adapted, enter).state;
+    expect(back.questEventsPlayed).toContain('fresque');
+    expect(back.puzzle).toBeNull();
+});

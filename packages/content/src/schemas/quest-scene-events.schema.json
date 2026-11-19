@@ -8,6 +8,7 @@
       "questId": { "$ref": "#/$defs/id" },
       "dialogueId": { "$ref": "#/$defs/id" },
       "targetId": { "$ref": "#/$defs/id" },
+      "requiresInteraction": { "type": "boolean" },
       "requires": { "type": "array", "items": { "$ref": "#/$defs/id" } },
       "afterObjectives": { "type": "array", "items": { "$ref": "#/$defs/id" } },
       "after": { "type": "array", "items": { "$ref": "#/$defs/id" } },

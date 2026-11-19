@@ -32,7 +32,8 @@ export type NodeEvent =
     | { kind: 'boss'; step: string; then: string; lines: string[] };
 export interface QuestSceneEvent {
     id: string; questId: string; dialogueId?: string; requires?: readonly string[];
-    targetId?: string; after?: readonly string[]; afterObjectives?: readonly string[]; event: NodeEvent;
+    targetId?: string; after?: readonly string[]; afterObjectives?: readonly string[];
+    requiresInteraction?: boolean; event: NodeEvent;
 }
 interface StartingJob { growth: Stats; skills: string[] }
 
@@ -263,7 +264,7 @@ export function nextQuestEvent(s: GameState, data: GameData): QuestSceneEvent | 
 
 function playQuestEvents(s: GameState, data: GameData, lines: string[], interact = false): void {
     for (let entry = nextQuestEvent(s, data); entry; entry = nextQuestEvent(s, data)) {
-        if (!interact && (entry.event.kind === 'battle' || entry.event.kind === 'puzzle')) break;
+        if (!interact && entry.requiresInteraction) break;
         s.activeQuestEvent = entry.id;
         playNodeEvent(s, data, entry.event, entry.id, lines);
         updateLocationObjectives(s, data);
