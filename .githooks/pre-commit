@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuse un commit dont les changements indexés contiennent un secret (gitleaks).
+# Activation, une fois par clone : npm run hooks:install
+set -eu
+BIN="${GITLEAKS_BIN:-}"
+if [ -z "$BIN" ]; then
+  if [ -x .tools/gitleaks ]; then BIN=.tools/gitleaks
+  elif command -v gitleaks >/dev/null 2>&1; then BIN=gitleaks
+  else
+    echo "pre-commit : gitleaks introuvable. Lancer « sh scripts/gitleaks-install.sh »." >&2
+    exit 1
+  fi
+fi
+exec "$BIN" git --pre-commit --staged --redact --no-banner --exit-code 1 .
