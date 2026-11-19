@@ -18,12 +18,15 @@ for (const directory of ['', 'v1.0/']) {
 }
 
 const imports = new Map();
-const body = standalone(ajv, exportsByName).replace(/\brequire\(("[^"]+")\)/g, (_, path) => {
+const body = standalone(ajv, exportsByName).replace(/\brequire\(("[^"]+")\)\.default/g, (_, path) => {
     if (!imports.has(path)) imports.set(path, `runtime${imports.size}`);
     return imports.get(path);
 });
 const header = '// Généré par npm run generate:validators.\n';
-const preamble = [...imports].map(([path, binding]) => `import ${binding} from ${path.replace(/"$/, '.js"')};\n`).join('');
+// Node expose l'objet CommonJS, alors que Vite peut déjà en extraire l'export par défaut.
+const preamble = [...imports].map(([path, binding]) =>
+    `import ${binding}Module from ${path.replace(/"$/, '.js"')};\n` +
+    `const ${binding} = typeof ${binding}Module === 'function' ? ${binding}Module : ${binding}Module.default;\n`).join('');
 const declarations = "import type { ValidateFunction } from 'ajv';\n" +
     Object.keys(exportsByName).map(name => `export const ${name}: ValidateFunction<unknown>;\n`).join('');
 for (const [file, content] of [['validators.mjs', preamble + body], ['validators.d.mts', declarations]]) {

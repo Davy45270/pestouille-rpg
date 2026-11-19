@@ -1,6 +1,8 @@
 // Généré par npm run generate:validators.
-import runtime0 from "ajv/dist/runtime/ucs2length.js";
-import runtime1 from "ajv/dist/runtime/equal.js";
+import runtime0Module from "ajv/dist/runtime/ucs2length.js";
+const runtime0 = typeof runtime0Module === 'function' ? runtime0Module : runtime0Module.default;
+import runtime1Module from "ajv/dist/runtime/equal.js";
+const runtime1 = typeof runtime1Module === 'function' ? runtime1Module : runtime1Module.default;
 "use strict";
 export const boss = validate20;
 const schema31 = {"$schema":"https://json-schema.org/draft/2020-12/schema","title":"boss","type":"object","additionalProperties":false,"required":["schemaVersion","id","recruitable","hp","phases","rewards"],"properties":{"schemaVersion":{"const":1},"id":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},"recruitable":{"const":false},"hp":{"type":"integer","minimum":1,"maximum":9999},"phases":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","hpAbovePercent","skills"],"properties":{"id":{"enum":["A","B","C"]},"hpAbovePercent":{"type":"integer","minimum":0,"maximum":100},"skills":{"type":"array","minItems":1,"items":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"}},"fireDamagePercent":{"type":"integer","minimum":0}}}},"rewards":{"type":"object","additionalProperties":false,"required":["xp","items"],"properties":{"xp":{"type":"integer","minimum":0},"items":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"}}}}}};
@@ -512,8 +514,8 @@ validate20.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 export const creature = validate21;
 const schema32 = {"$schema":"https://json-schema.org/draft/2020-12/schema","title":"creature","type":"object","additionalProperties":false,"required":["id","name","element","recruitable","baseChance","baseStats","evolutions"],"properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},"name":{"type":"string","minLength":1},"element":{"enum":["neutral","fire","water","earth","wind","ice","light","shadow"]},"recruitable":{"type":"boolean"},"baseChance":{"type":"integer","minimum":0,"maximum":85},"baseStats":{"type":"object","additionalProperties":false,"required":["hp","mp","attack","defense","magic","resistance","speed","luck"],"properties":{"hp":{"type":"integer","minimum":0,"maximum":9999},"mp":{"type":"integer","minimum":0,"maximum":9999},"attack":{"type":"integer","minimum":0,"maximum":9999},"defense":{"type":"integer","minimum":0,"maximum":9999},"magic":{"type":"integer","minimum":0,"maximum":9999},"resistance":{"type":"integer","minimum":0,"maximum":9999},"speed":{"type":"integer","minimum":0,"maximum":9999},"luck":{"type":"integer","minimum":0,"maximum":9999}}},"evolutions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["targetId","minLevel","minAffinity"],"properties":{"targetId":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},"minLevel":{"type":"integer","minimum":1,"maximum":50},"minAffinity":{"type":"integer","minimum":0,"maximum":100},"questFlag":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},"requiredItem":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"}}}},"statusImmunities":{"type":"array","uniqueItems":true,"items":{"enum":["poison","burn","freeze","sleep","stun"]}},"elements":{"type":"object","propertyNames":{"enum":["neutral","fire","water","earth","wind","ice","light","shadow"]},"additionalProperties":{"enum":["immune","resistant","neutral","weak"]}}}};
 const func1 = Object.prototype.hasOwnProperty;
-const func2 = runtime0.default;
-const func0 = runtime1.default;
+const func2 = runtime0;
+const func0 = runtime1;
 
 function validate21(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
