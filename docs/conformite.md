@@ -544,3 +544,115 @@ L’essai IndexedDB en mémoire confirme qu’une transaction interrompue laisse
 La première mesure d’équilibrage a échoué avec 1 000 victoires sur 1 000 dans les quatre rencontres du slice. Les résultats des deux versions sont archivés dans [les règles de rejeu](game-rules/rejeu.md#mesure-des-rencontres). Les journaux locaux contiennent les 96 contre-épreuves exécutées par l’auteur et le rapport du build.
 
 Le scénario navigateur existant s’arrête à la première défaite. Avec les taux mesurés, le contrôle de ce parcours devra couvrir la reprise au point de repos.
+
+## Lot 1c — Monde, cartes et quêtes
+
+73 exigences du lot prouvées sur 87, auxquelles s’ajoute la reprise E224. 14 lignes restent ouvertes.
+
+Les 16 plans JSON et le graphe original du slice proviennent de la spécification de David. Les tests régénèrent les 16 aperçus depuis les plans et comparent leurs empreintes aux fichiers texte d’origine. Trois plans sont chargés par le parcours du MVP. Le [document de règles](game-rules/cartes-et-parcours.md) précise les correspondances, les conditions de passage et les exemples de rejeu.
+
+### Preuves
+
+| Exigence | Où c’est prouvé |
+| --- | --- |
+| E027 | [Ordre de livraison](#antériorité-et-arbitrages) |
+| E082 | [world.test.ts](../tests/unit/world.test.ts#L9) |
+| E083 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L109) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L90) |
+| E115 | [world.test.ts](../tests/unit/world.test.ts#L48) |
+| E152 | [world.test.ts](../tests/unit/world.test.ts#L48) |
+| E193 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E194 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L97) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E195 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E196 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E197 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E201 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
+| E202 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
+| E209 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L55) |
+| E211 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
+| E224 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L75) |
+| E236 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L160) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E240 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
+| E252 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L97) |
+| E315 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L35) |
+| E340 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
+| E341 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
+| E342 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
+| E343 | [world.test.ts](../tests/unit/world.test.ts#L31) |
+| E364 | [world.test.ts](../tests/unit/world.test.ts#L9) |
+| E365 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L109) |
+| E366 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
+| E377 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
+| E407 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
+| E408 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
+| E409 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L7) |
+| E410 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E411 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E412 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E413 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E414 | [world.test.ts](../tests/unit/world.test.ts#L9) |
+| E415 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L109) |
+| E416 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E499 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E500 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L97) |
+| E501 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L75) |
+| E503 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L186) |
+| E504 | [world.test.ts](../tests/unit/world.test.ts#L64) |
+| E738 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E739 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E740 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E741 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L24) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E742 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E743 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E744 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E745 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E746 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E747 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E748 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L24) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E749 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E750 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E753 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L13) |
+| E760 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L14) |
+| E816 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E817 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E818 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E819 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E820 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E821 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E822 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L24) |
+| E823 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L24) |
+| E824 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L24) |
+| E825 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L24) |
+| E826 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L24) |
+| E829 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L11) |
+| E830 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L12) |
+| E841 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L23) |
+| E842 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L24) |
+| E843 | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
+| E870 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L121) |
+
+### Preuves ouvertes
+
+| Exigence | Raison |
+| --- | --- |
+| E011 | Enrichissement graphique et capture réservés au lot de rendu. |
+| E080 | Déplacements testés dans le moteur. La preuve dans l’adaptateur exige un parcours navigateur. |
+| E081 | Interactions testées dans le moteur. La preuve E2E est hors lot. |
+| E084 | Les rencontres sont associées à des lieux fixes. La visibilité à l’écran relève du lot de rendu. |
+| E097 | Le chargement réel d’une région dans le jeu et sa mesure nécessitent le navigateur. |
+| E212 | Le graphe du MVP ne spécifie aucun raccourci conditionnel distinct de ses portes. Aucun raccourci supplémentaire n’a été ajouté. |
+| E220 | Les trois cartes sont chargées et le moteur les parcourt. La preuve E2E reste à produire. |
+| E251 | Cartes Tiled et enrichissement graphique réservés au lot de rendu. |
+| E310 | Les tests de moteur rejouent l’énigme complète. La preuve E2E du temple reste à produire. |
+| E344 | Les cartes Tiled détaillées et leurs captures relèvent du lot de rendu. |
+| E498 | Cartes, collisions et déclencheurs testés localement. La validation CI reste à produire. |
+| E502 | Transitions et checkpoints testés localement. La validation CI reste à produire. |
+| E871 | Parcours en largeur prouvés. La qualification avec preuve E2E reste à produire. |
+| E999 | Le catalogue existe sous content/creatures. Le chemin content/monsters nommé dans l’addendum reste absent. |
+
+### Antériorité et arbitrages
+
+L’historique place la livraison des cartes du lot 1c après le moteur ([progression et inventaire](../packages/engine/src/progression.ts)) et les passes contenu et sauvegarde terminées au commit `48bf057`. Le premier graphe du slice avait été livré avec le moteur au commit `d033660`. Cette passe conserve le graphe original et lui adjoint les coordonnées et déclencheurs du MVP.
+
+La source du slice, section Groupe, dit « Métiers de départ : gardien, mage, guérisseur, éclaireur. » Le document fonctionnel, section Métiers, dit « autres personnages peuvent changer de métier au sanctuaire à partir du chapitre 2 ». Le choix initial de Guérisseur est proposé à Lila lors de son recrutement. Le changement de métier au sanctuaire relève du chapitre 2.
+
+Le Village des Lucioles, la Forêt des Murmures et le sanctuaire des racines forment le parcours jouable. Le sanctuaire reprend le plan du donjon de la forêt. Les autres plans restent des références de validation. Les deux recettes de première flamme, du slice et de la version classique, utilisent ce parcours et gardent chacune leurs récompenses. Les six flammes suivantes sont annoncées à la fin du récit.
