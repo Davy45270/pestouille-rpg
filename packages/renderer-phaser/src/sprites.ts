@@ -79,7 +79,7 @@ export const backgrounds = {
 } as const;
 
 export const landmarks: Readonly<Record<string, readonly string[]>> = {
-    'village.place': ['eglantine-terrain', 'pnj-sage', 'pnj-fillette', 'panneau'],
+    'village.place': ['pnj-sage', 'pnj-fillette', 'panneau'],
     'village.home': ['pnj-renard', 'pot'],
     'village.clinic': ['pnj-villageoise', 'fleur-bleue'],
     'village.inn': ['pnj-boulanger', 'tonneau'],

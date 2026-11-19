@@ -61,11 +61,15 @@ au panneau « PNJ (exemples) ». On découpe ces figures, on ne les dessine pas.
 |---|---|---|---|---|
 | `aubepin` | Aubépin | `village.place` | Le doyen. Il fait le tutoriel et donne sa bénédiction. | Le vieux sage à barbe blanche, aussi présent dans le panneau de dialogue de la maquette 01. |
 | `brioche` | Brioche | `village.inn` | L'aubergiste, chez qui Lila s'entraîne. | Le cuisinier à toque. |
-| `sauge` | Sauge | `village.clinic` | La soigneuse du dispensaire. | La femme au tablier. |
+| `sauge` | Sauge | `village.clinic` | L'herboriste du dispensaire. | La femme au tablier. |
 | `mirabelle` | Mirabelle | `village.place` | La petite guetteuse qui compte les lucioles. | La fillette rousse. |
 
+Le panneau de dialogue affiche le nom **et la fonction** de chaque habitant : « Aubépin, le doyen », « Brioche,
+l'aubergiste », « Sauge, l'herboriste », « Mirabelle, la guetteuse ». Dans le style de la planche, la femme au tablier
+et la fillette se ressemblent ; le texte les distingue.
+
 Églantine ne vient pas au village : elle est « retenue loin du village », selon l'appel actuel. Elle parle donc par les
-lucioles, puis par la flamme. Le Seigneur des Brumes ne prononce qu'une réplique, au réveil du Roncier. Les arbres de la
+lucioles, puis par la flamme, et sa figure ne paraît dans aucun lieu. Le Seigneur des Brumes ne prononce qu'une réplique, au réveil du Roncier. Les arbres de la
 forêt et les gravures du temple parlent en **narration**, sans nom de personnage.
 
 ## 4. Le contrat de données

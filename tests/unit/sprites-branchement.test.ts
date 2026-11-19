@@ -48,3 +48,17 @@ describe('les habitants du village ont chacun leur figure, à leur lieu', () => 
         expect(erreursHabitants(personnages, habitants, { ...landmarks, 'forest.glade': ['pnj-villageoise'] })).toContain('Sauge aussi à forest.glade');
     });
 });
+
+// La narration fait foi pour la logique du monde : Églantine est « retenue loin du village » et ne parle que par les
+// lucioles, puis par la flamme. Le MVP ne la libère pas : sa figure ne paraît dans aucun lieu. Son portrait reste
+// celui du panneau de dialogue, où l'on entend sa voix.
+const figuresDEglantine = (decor: Record<string, readonly string[]>): string[] =>
+    Object.entries(decor).flatMap(([lieu, l]) => l.filter(f => /eglantine|princ/i.test(f)).map(f => `${lieu}:${f}`));
+describe('Églantine n\'apparaît dans aucun lieu', () => {
+    it('aucun décor de lieu ne porte une figure d\'Églantine', () => {
+        expect(figuresDEglantine(landmarks)).toEqual([]);
+    });
+    it('contre-épreuve : la figure de terrain posée sur la place est trouvée', () => {
+        expect(figuresDEglantine({ ...landmarks, 'village.place': ['eglantine-terrain', 'pnj-sage'] })).toEqual(['village.place:eglantine-terrain']);
+    });
+});
