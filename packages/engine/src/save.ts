@@ -1,14 +1,33 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
-import { failure, hasSchemaVersion, isRuleset } from './result.ts';
+import { failure, isRuleset } from './result.ts';
 import type { Failure, GameSave, Result } from './contracts.ts';
 import { SAVE_VERSION, type GameState } from './game.ts';
-import { stateHash } from './hash.ts';
+import { canonical, stateHash } from './hash.ts';
+import { sha256 } from './sha256.ts';
 
-export interface SaveEnvelope { format: 'pestouille-rpg'; version: number; hash: string; state: GameState }
+const checksum = (value: unknown): string => sha256(canonical(value));
+
+export const CONTENT_VERSION = 'mvp.1';
+
+interface SaveMetadata {
+    schemaVersion: 1;
+    rulesetVersion: GameState['rulesetVersion'];
+    contentVersion: string;
+}
+
+export interface SaveEnvelope extends SaveMetadata {
+    format: 'pestouille-rpg';
+    version: number;
+    hash: string;
+    state: GameState;
+}
 export class SaveError extends Error {}
 
 export function serialize(state: GameState): string {
-    const env: SaveEnvelope = { format: 'pestouille-rpg', version: SAVE_VERSION, hash: stateHash(state), state };
+    const payload = {
+        schemaVersion: 1, rulesetVersion: state.rulesetVersion, contentVersion: CONTENT_VERSION, state
+    } as const;
+    const env: SaveEnvelope = { format: 'pestouille-rpg', version: SAVE_VERSION, ...payload, hash: checksum(payload) };
     return JSON.stringify(env);
 }
 
@@ -18,8 +37,14 @@ export function deserialize(text: string): GameState {
     if (env?.format !== 'pestouille-rpg') throw new SaveError('ce fichier n\'est pas une sauvegarde de Pestouille RPG');
     if (typeof env.version !== 'number') throw new SaveError('sauvegarde sans version');
     if (env.version > SAVE_VERSION) throw new SaveError(`sauvegarde de version ${env.version}, plus récente que le jeu (version ${SAVE_VERSION}) : mets le jeu à jour`);
-    if (env.version !== 1 && env.version !== SAVE_VERSION) throw new SaveError(`sauvegarde de version ${env.version} : aucune migration connue`);
-    if (!env.state || env.hash !== stateHash(env.state)) throw new SaveError('sauvegarde altérée : empreinte différente');
+    if (env.version !== 1 && env.version !== 2 && env.version !== SAVE_VERSION) throw new SaveError(`sauvegarde de version ${env.version} : aucune migration connue`);
+    if (!env.state) throw new SaveError('sauvegarde sans état');
+    const { schemaVersion, rulesetVersion, contentVersion, state: saved } = env;
+    if (env.version === SAVE_VERSION && (schemaVersion !== 1 || rulesetVersion !== saved.rulesetVersion || contentVersion !== CONTENT_VERSION)) {
+        throw new SaveError('sauvegarde de contenu ou de règles incompatible');
+    }
+    const expected = env.version === SAVE_VERSION ? checksum({ schemaVersion, rulesetVersion, contentVersion, state: saved }) : stateHash(saved);
+    if (env.hash !== expected) throw new SaveError('sauvegarde altérée : empreinte différente');
     const state = env.state;
     if (env.version === 1) {
         state.rulesetVersion = 'slice-1.1';
@@ -39,19 +64,77 @@ export function deserialize(text: string): GameState {
     return state;
 }
 
+type RecordValue = Record<string, unknown>;
+const object = (value: unknown): value is RecordValue => typeof value === 'object' && value !== null && !Array.isArray(value);
+const keys = (value: RecordValue, required: string[], optional: string[] = []): boolean =>
+    required.every(key => Object.hasOwn(value, key)) && Object.keys(value).every(key => required.includes(key) || optional.includes(key));
+const integer = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isSafeInteger(value) && !Object.is(value, -0);
+const count = (value: unknown): value is number => integer(value) && value >= 0;
+const string = (value: unknown): value is string => typeof value === 'string';
+const array = (value: unknown, entry: (value: unknown) => boolean): boolean => Array.isArray(value) && Array.from(value).every(entry);
+const statKeys = ['hp', 'mp', 'attack', 'defense', 'magic', 'resistance', 'speed', 'luck'];
+const jobIds = ['warrior', 'guardian', 'mage', 'healer', 'scout', 'alchemist', 'bard', 'druid'];
+
+function actor(value: unknown): boolean {
+    if (!object(value) || !keys(value, ['instanceId', 'definitionId', 'team', 'level', 'stats', 'currentHp', 'currentMp', 'statuses'], ['jobId'])) return false;
+    const { instanceId, definitionId, team, level, jobId, stats, currentHp, currentMp, statuses } = value;
+    return string(instanceId) && string(definitionId) && (team === 'player' || team === 'enemy')
+        && count(level) && level > 0 && (!Object.hasOwn(value, 'jobId') || (string(jobId) && jobIds.includes(jobId)))
+        && object(stats) && keys(stats, statKeys) && Object.values(stats).every(count)
+        && count(currentHp) && count(stats.hp) && currentHp <= stats.hp && count(currentMp) && count(stats.mp) && currentMp <= stats.mp
+        && array(statuses, status => object(status) && keys(status, ['id', 'turns']) && string(status.id) && count(status.turns));
+}
+
+function snapshotError(value: unknown): Failure | undefined {
+    if (!object(value)) return failure('invalid_save', 'État de sauvegarde manquant');
+    if (typeof value.schemaVersion === 'number' && value.schemaVersion > 1) {
+        return failure('future_version', `Sauvegarde de version ${value.schemaVersion}, plus récente que le jeu (version 1) : mets le jeu à jour`);
+    }
+    if (value.schemaVersion !== 1 || !string(value.rulesetVersion) || !isRuleset(value.rulesetVersion)) {
+        return failure('invalid_version', 'Version de sauvegarde ou des règles inconnue');
+    }
+    const { contentVersion, seed, rngState, world, party, reserve, inventory, quests, playtimeTicks } = value;
+    const rngWords = string(rngState) ? rngState.split(',') : [];
+    const valid = keys(value, ['schemaVersion', 'rulesetVersion', 'contentVersion', 'seed', 'rngState', 'world', 'party', 'reserve', 'inventory', 'quests', 'playtimeTicks'])
+        && string(contentVersion) && contentVersion.length > 0 && string(seed)
+        && rngWords.length === 4 && rngWords.every(word => /^(0|[1-9][0-9]{0,9})$/.test(word) && Number(word) <= 0xffffffff)
+        && rngWords.some(word => word !== '0')
+        && object(world) && keys(world, ['mapId', 'x', 'y', 'flags']) && string(world.mapId)
+        && integer(world.x) && integer(world.y) && array(world.flags, string)
+        && array(party, actor) && array(reserve, actor)
+        && array(inventory, item => object(item) && keys(item, ['itemId', 'quantity']) && string(item.itemId) && count(item.quantity))
+        && array(quests, quest => object(quest) && keys(quest, ['questId', 'state', 'progress']) && string(quest.questId)
+            && string(quest.state) && object(quest.progress) && Object.values(quest.progress).every(count))
+        && count(playtimeTicks);
+    return valid ? undefined : failure('invalid_save', 'État de sauvegarde incompatible avec le contrat');
+}
+
 export function saveSnapshot(state: GameSave): Result<string> | Failure {
-    if (!hasSchemaVersion(state) || !isRuleset(state.rulesetVersion)) return failure('invalid_version', 'Version de sauvegarde inconnue');
-    return { ok: true, value: JSON.stringify({ hash: stateHash(state), state }), events: [] };
+    const error = snapshotError(state);
+    if (error) return error;
+    return { ok: true, value: JSON.stringify({ envelopeVersion: 2, hash: checksum(state), state }), events: [] };
 }
 
 export function loadSnapshot(text: string): Result<GameSave> | Failure {
     try {
-        const { hash, state } = JSON.parse(text) as { hash?: string; state?: GameSave };
-        if (!state || !hasSchemaVersion(state) || !isRuleset(state.rulesetVersion)) {
-            return failure('invalid_version', 'Version de sauvegarde inconnue');
+        const envelope: unknown = JSON.parse(text);
+        if (!object(envelope)) return failure('invalid_save', 'Sauvegarde illisible');
+        const { envelopeVersion, hash, state } = envelope;
+        if (Object.hasOwn(envelope, 'envelopeVersion') && envelopeVersion !== 2) {
+            return typeof envelopeVersion === 'number' && envelopeVersion > 2
+                ? failure('future_version', `Enveloppe de sauvegarde ${envelopeVersion}, plus récente que le jeu (version 2) : mets le jeu à jour`)
+                : failure('invalid_version', 'Version de l’enveloppe de sauvegarde inconnue');
         }
-        if (hash !== stateHash(state)) return failure('invalid_checksum', 'Empreinte de sauvegarde différente');
-        return { ok: true, value: state, events: [] };
+        const fields = envelopeVersion === 2 ? ['envelopeVersion', 'hash', 'state'] : ['hash', 'state'];
+        if (!keys(envelope, fields)) return failure('invalid_save', 'Champs de l’enveloppe de sauvegarde invalides');
+        const error = snapshotError(state);
+        if (error) return error;
+        // Les instantanés du lot précédent, sans version d’enveloppe, utilisaient FNV.
+        if (hash !== (envelopeVersion === 2 ? checksum(state) : stateHash(state))) {
+            return failure('invalid_checksum', 'Empreinte de sauvegarde différente');
+        }
+        return { ok: true, value: state as GameSave, events: [] };
     } catch {
         return failure('invalid_save', 'Sauvegarde illisible');
     }

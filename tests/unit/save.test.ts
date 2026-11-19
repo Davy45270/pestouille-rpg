@@ -1,6 +1,9 @@
+import { createHash } from 'node:crypto';
 import fc from 'fast-check';
+import { canonical } from '../../packages/engine/src/hash';
+import { sha256 } from '../../packages/engine/src/sha256';
 import { describe, expect, it } from 'vitest';
-import { computeStats, deserialize, loadSnapshot, newGame, SaveError, saveSnapshot, seedRng, serialize, stateHash, step, type GameSave, type GameState } from '@pestouille/engine';
+import { computeStats, CONTENT_VERSION, deserialize, loadSnapshot, newGame, SaveError, saveSnapshot, seedRng, serialize, stateHash, step, type GameSave, type GameState } from '@pestouille/engine';
 import { data, partyCommands } from './slice-bot';
 
 function midBattle(): GameState {
@@ -10,7 +13,7 @@ function midBattle(): GameState {
 }
 
 describe('sauvegarde', () => {
-    it('T15 reprise : état RNG, inventaire et combat en cours conservés ; la suite est identique', () => {
+    it('[E098][E348][E368] T15 reprise : état RNG, inventaire et combat en cours conservés ; la suite est identique', () => {
         const s = midBattle();
         expect(s.battle).not.toBeNull();
         const back = deserialize(serialize(s));
@@ -20,9 +23,9 @@ describe('sauvegarde', () => {
         const next = (x: GameState): string => stateHash(step(x, data, { type: 'battle', commands: partyCommands(x, data) }).state);
         expect(next(back)).toBe(next(s));
     });
-    it('T16 version future : erreur explicite', () => {
+    it('[E369] T16 version future : erreur explicite', () => {
         const env = JSON.parse(serialize(midBattle())) as { version: number };
-        env.version = 3;
+        env.version = 4;
         expect(() => deserialize(JSON.stringify(env))).toThrow(SaveError);
         expect(() => deserialize(JSON.stringify(env))).toThrow('plus récente que le jeu');
     });
@@ -35,7 +38,7 @@ describe('sauvegarde', () => {
     });
 });
 
-it('[E391] ancienne enveloppe migrée après contrôle, en conservant les tirages suivants', () => {
+it('[E133][E391][E513] ancienne enveloppe migrée après contrôle, en conservant les tirages suivants', () => {
     const original = midBattle();
     const legacyState = structuredClone(original) as unknown as Record<string, unknown>;
     delete legacyState.rulesetVersion;
@@ -52,17 +55,24 @@ it('[E391] ancienne enveloppe migrée après contrôle, en conservant les tirage
         step(original, data, { type: 'battle', commands: partyCommands(original, data) }));
 });
 
-it('propriété d’aller-retour du contrat GameSave dans les deux règles', () => {
+it('[E129][E154][E155][E242][E566][E570][E571][E572] propriété d’aller-retour du contrat GameSave dans les deux règles', () => {
     fc.assert(fc.property(fc.string(), fc.constantFrom('v1.0', 'slice-1.1'), fc.nat(1000), (seed, rulesetVersion, quantity) => {
+        const stats = { hp: 25, mp: 12, attack: 13, defense: 7, magic: 10, resistance: 7, speed: 9, luck: 6 };
+        const moss: GameSave['party'][number] = { instanceId: 'mossling#1', definitionId: 'mossling', team: 'player',
+            level: 2, stats, currentHp: 3, currentMp: 7, statuses: [{ id: 'poison', turns: 2 }] };
         const save: GameSave = {
             schemaVersion: 1, rulesetVersion, contentVersion: '1', seed, rngState: seedRng(seed).join(','),
-            world: { mapId: 'village', x: 1, y: 2, flags: ['first_flame'] }, party: [], reserve: [],
-            inventory: [{ itemId: 'healing_herb', quantity }], quests: [], playtimeTicks: 10
+            world: { mapId: 'village', x: 1, y: 2, flags: ['first_flame'] }, party: [{ ...moss, instanceId: 'borin', definitionId: 'borin', jobId: 'guardian' }], reserve: [moss],
+            inventory: [{ itemId: 'healing_herb', quantity }], quests: [{ questId: 'first_flame', state: 'ACTIVE', progress: { reach_forest: 1 } }], playtimeTicks: 10 + quantity
         };
         const before = structuredClone(save);
         const snapshot = saveSnapshot(save);
         if (!snapshot.ok) throw new Error(snapshot.error.message);
         expect(loadSnapshot(snapshot.value)).toEqual({ ok: true, value: save, events: [] });
+        const env = JSON.parse(snapshot.value) as { envelopeVersion: number; hash: string; state: unknown };
+        expect(env.envelopeVersion).toBe(2);
+        expect(env.hash).toBe(createHash('sha256').update(canonical(save)).digest('hex'));
+        expect(loadSnapshot(JSON.stringify({ hash: stateHash(save), state: save }))).toEqual({ ok: true, value: save, events: [] });
         expect(save).toEqual(before);
         const altered = JSON.parse(snapshot.value) as { state: GameSave };
         altered.state.playtimeTicks++;
@@ -82,4 +92,49 @@ it('[E075] les statistiques restent bornées et la version des formules survit �
     const computed = computeStats({ hp: 9990, mp: 0, attack: 9999, defense: 0, magic: 0, resistance: 0, speed: 0, luck: 0 },
         { hp: 5, mp: -1, attack: 5, defense: 0, magic: 0, resistance: 0, speed: 0, luck: 0 }, 50);
     expect(computed).toMatchObject({ ok: true, value: { hp: 9999, mp: 0, attack: 9999 } });
+});
+
+it('SHA256 UTF-8 correspond à Node aux frontières de bloc et sur plusieurs blocs', () => {
+    for (const text of ['', 'abc', 'a'.repeat(55), 'a'.repeat(56), 'a'.repeat(64), 'Églantine 🐉'.repeat(100)]) {
+        expect(sha256(text)).toBe(createHash('sha256').update(text).digest('hex'));
+    }
+    const original = midBattle();
+    expect(deserialize(JSON.stringify({ format: 'pestouille-rpg', version: 2, hash: stateHash(original), state: original }))).toEqual(original);
+    expect(serialize(original)).toMatch(/"hash":"[0-9a-f]{64}"/);
+});
+
+it('la sauvegarde de campagne signe également les versions de contenu et de règles', () => {
+    const original = midBattle();
+    const env = JSON.parse(serialize(original)) as { schemaVersion: number; rulesetVersion: string; contentVersion: string; hash: string; state: unknown };
+    const { schemaVersion, rulesetVersion, contentVersion, state } = env;
+    expect([schemaVersion, rulesetVersion, contentVersion]).toEqual([1, 'slice-1.1', CONTENT_VERSION]);
+    expect(env.hash).toBe(createHash('sha256').update(canonical({ schemaVersion, rulesetVersion, contentVersion, state })).digest('hex'));
+    expect(() => deserialize(JSON.stringify({ ...env, contentVersion: 'future' }))).toThrow('contenu ou de règles incompatible');
+});
+
+it('[E369] le contrat GameSave refuse une version future avec une instruction explicite', () => {
+    expect(loadSnapshot(JSON.stringify({ envelopeVersion: 2, hash: '', state: { schemaVersion: 2 } })))
+        .toMatchObject({ ok: false, error: { code: 'future_version', message: 'Sauvegarde de version 2, plus récente que le jeu (version 1) : mets le jeu à jour' } });
+    expect(loadSnapshot('{"envelopeVersion":8}')).toMatchObject({
+        ok: false, error: { code: 'future_version', message: 'Enveloppe de sauvegarde 8, plus récente que le jeu (version 2) : mets le jeu à jour' }
+    });
+});
+
+it('des champs hors contrat et les pertes de précision JSON sont refusés avant écriture', () => {
+    const base: GameSave = {
+        schemaVersion: 1, rulesetVersion: 'slice-1.1', contentVersion: '1', seed: 'save', rngState: '1,2,3,4',
+        world: { mapId: 'village', x: 1, y: 2, flags: ['test'] }, party: [], reserve: [], quests: [], inventory: [], playtimeTicks: 3
+    };
+    const invalid = [
+        { ...base, world: { ...base.world, x: -0 } },
+        { ...base, world: { ...base.world, extra: true } },
+        { ...base, inventory: Array<GameSave['inventory'][number]>(1) },
+        { ...base, quests: [{ questId: 'first_flame', state: 'ACTIVE', progress: { step: Infinity } }] },
+        { ...base, rngState: '0,0,0,0' },
+        { ...base, playtimeTicks: -1 }
+    ];
+    for (const value of invalid) {
+        expect(saveSnapshot(value)).toMatchObject({ ok: false, error: { code: 'invalid_save' } });
+        if (!Object.is(value.world.x, -0)) expect(loadSnapshot(JSON.stringify({ hash: stateHash(value), state: value })).ok).toBe(false);
+    }
 });

@@ -1,5 +1,5 @@
 // Empreinte FNV-1a 64 bits d'un JSON canonique (clés triées). Contrôle d'intégrité, pas de sécurité.
-function canonical(value: unknown): string {
+export function canonical(value: unknown): string {
     if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
     if (value !== null && typeof value === 'object') {
         const entries = Object.entries(value as Record<string, unknown>).filter(([, v]) => v !== undefined)

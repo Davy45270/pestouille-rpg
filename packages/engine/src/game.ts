@@ -48,7 +48,7 @@ export type GameAction =
     | { type: 'reset_puzzle' };
 export interface StepResult { state: GameState; lines: string[]; events: BattleEvent[] }
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 function creatureDefinition(data: GameData, member: Member): CreatureTraits | undefined {
     return member.creature ?? Object.values(data.encounters).flatMap(encounter => encounter.foes)
