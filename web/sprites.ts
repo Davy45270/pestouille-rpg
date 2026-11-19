@@ -86,7 +86,7 @@ export const landmarks: Readonly<Record<string, readonly string[]>> = {
 };
 
 export const commands: Readonly<Record<string, readonly string[]>> = {
-    attack: ['bouton-attaque', 'commande-attaque'], skills: ['bouton-competence', 'competence-souffle'],
+    attack: ['bouton-attaque', 'commande-attaque'], skills: ['bouton-competence', 'commande-competence'],
     items: ['bouton-objet', 'commande-objet'], defend: ['bouton-defense', 'commande-defense'],
     flee: ['bouton-fuite', 'commande-fuite'], soothe: ['competence-protection']
 };
@@ -100,7 +100,7 @@ export const items: Readonly<Record<string, string>> = {
 };
 export const itemArt = (id: string): string => items[id] ?? 'bourse';
 export const menuArt = {
-    inventaire: 'bourse', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
+    inventaire: 'menu-objets', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',
