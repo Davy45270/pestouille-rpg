@@ -4,10 +4,59 @@ La graine textuelle initialise les 4 mots uint32 de xoshiro128**. Avec l'état `
 
 Le contrat sauvegarde la graine, l'état du hasard et la version des règles. Dans la projection publique de combat, l'état ci-dessus s'écrit `7,0,1026,12288`. Le champ `combat` de `CombatSnapshot` conserve l'inventaire, les propriétés spécifiques des unités et les autres données du réducteur. Les 4 mots, les actions en attente et les identifiants d'événements sont sérialisables en JSON. Les événements d'un combat sont identifiés par la combinaison rencontre, round et indice, par exemple `["clairiere",1,0]` puis `["clairiere",1,1]`.
 
-La sauvegarde de campagne version 2 conserve le format logique du jeu et ajoute notamment la version des règles. L'enveloppe version 1 est vérifiée avant migration vers le slice, avec le même RNG et la même quantité pour chaque objet. Une enveloppe version 3 est refusée. La sauvegarde publique `GameSave` utilise `saveSnapshot` et `loadSnapshot`. Ces enveloppes utilisent l'empreinte locale FNV sur 64 bits du JSON canonique. Deux objets qui ne diffèrent que par l'ordre de leurs clés ont la même empreinte de 16 caractères hexadécimaux.
+L’adaptateur IndexedDB enregistre une chaîne complète sous la clé automatique
+dans une transaction. En version 3, son enveloppe signe ensemble l’état,
+schemaVersion 1, rulesetVersion et contentVersion avec SHA256 sur
+le JSON canonique en UTF8. Par exemple, passer l’or de 0 à 25 après
+l’écriture fait échouer la vérification de l’empreinte de 64 caractères.
+L’annulation d’une écriture suivante conserve l’instantané précédent.
+
+L’enveloppe de campagne version 1 est contrôlée avec l’empreinte historique
+FNV sur 64 bits avant migration vers slice-1.1. Elle conserve par exemple
+les 3 herbes et les 4 mots RNG d’un combat. La version 2 possède déjà la
+version des règles et reprend l’état à l’identique après son contrôle FNV.
+Une enveloppe version 4 est refusée et le message invite à mettre le jeu à
+jour. Le rejeu conserve l’empreinte FNV de 16 caractères.
+
+Le contrat public GameSave passe par saveSnapshot et loadSnapshot.
+L’enveloppe actuelle est version 2 et le schéma d’état reste en version 1.
+L’ancienne enveloppe sans version explicite est lue avec son empreinte FNV.
+Un instantané à la position (1, 2) après 10 ticks préserve cette position,
+ces 10 ticks, ses acteurs, ses objectifs et ses quantités. Un mot RNG
+supérieur à 4 294 967 295 ou un temps de jeu de −1 tick est refusé.
 
 Le journal facultatif n'enregistre que les commandes métier et l'empreinte initiale. Après 2 commandes, le journal contient 2 entrées et peut être rejoué après sérialisation. À départ, règles et commandes identiques, le rejeu produit les mêmes événements ordonnés et la même empreinte d'état. Un départ différent est refusé.
 
-La simulation utilise le même réducteur et le même choix d'ennemi, avec une politique de groupe injectée. Pour 1 000 essais, la somme des victoires, défaites, fuites et combats inachevés vaut 1 000. Dans l'exemple d'une unité rapide face à un ennemi à 1 PV, le résultat est 1 000 victoires. Le groupe de référence mesuré sur les trois rencontres de forêt et Roncier a remporté 1 000 essais sur 1 000 par rencontre, en Histoire et en Tactique.
+La simulation utilise le même réducteur et la même IA que la partie.
+À la création d’une rencontre équilibrée, un tirage choisit un entier entre
+les bornes d’offensive du profil. Avec les bornes −6 et 33 et le mot
+11 520, le bonus vaut −6. Pour un ennemi à 22 d’attaque, on obtient 16
+en Histoire et 19 en Tactique. Les bonus de PV sont déclarés par ennemi.
+Les recrues conservent leurs statistiques d’espèce au niveau de rencontre.
+Dans le slice, une clairière dont le profil donne +30 à une créature à 53 PV
+la fait combattre à 83 PV.
+
+Pour 1 000 essais, la somme des victoires, défaites, fuites et combats
+inachevés vaut 1 000. Une unité rapide face à un ennemi à 1 PV peut donner
+1 000 victoires dans une fixture de contrôle. La campagne impose des cibles
+de 750 à 950 victoires en Histoire et de 500 à 800 en Tactique.
 
 Voir [les vecteurs RNG](../../tests/unit/rng.test.ts), [les données de sauvegarde](../../tests/unit/save.test.ts), [le parcours rejoué](../../tests/unit/slice.test.ts) et [les simulations](../../tests/unit/simulation.test.ts).
+
+## Mesure des rencontres
+
+Chaque cellule donne les victoires sur 1 000 essais. Les héros commencent
+aux niveaux déclarés. La composition avec recrue remplace Borin par Moussin
+dans le slice et par Gouttine dans le MVP. À l’orée, la simulation du slice
+applique la règle de recrutement du tutoriel.
+
+| Règles | Rencontre | Histoire, héros | Histoire, recrue | Tactique, héros | Tactique, recrue |
+| --- | --- | ---: | ---: | ---: | ---: |
+| slice-1.1 | Orée | 863 | 867 | 603 | 617 |
+| slice-1.1 | Clairière | 875 | 869 | 689 | 687 |
+| slice-1.1 | Source | 855 | 882 | 647 | 622 |
+| slice-1.1 | Roncier | 901 | 846 | 712 | 623 |
+| v1.0 | Orée | 928 | 788 | 676 | 608 |
+| v1.0 | Clairière | 845 | 792 | 575 | 573 |
+| v1.0 | Source | 843 | 858 | 635 | 633 |
+| v1.0 | Roncier | 869 | 809 | 651 | 669 |

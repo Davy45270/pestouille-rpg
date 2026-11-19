@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import fc from 'fast-check';
 import { canonical } from '../../packages/engine/src/hash';
 import { sha256 } from '../../packages/engine/src/sha256';
-import { describe, expect, it } from 'vitest';
-import { computeStats, CONTENT_VERSION, deserialize, loadSnapshot, newGame, SaveError, saveSnapshot, seedRng, serialize, stateHash, step, type GameSave, type GameState } from '@pestouille/engine';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import { computeStats, CONTENT_VERSION, deserialize, loadSnapshot, newGame, SaveError, saveSnapshot, seedRng, serialize, stateHash, step, type Actor, type GameSave, type GameState } from '@pestouille/engine';
 import { data, partyCommands } from './slice-bot';
 
 function midBattle(): GameState {
@@ -55,7 +55,7 @@ it('[E133][E391][E513] ancienne enveloppe migrée après contrôle, en conservan
         step(original, data, { type: 'battle', commands: partyCommands(original, data) }));
 });
 
-it('[E129][E154][E155][E242][E566][E570][E571][E572] propriété d’aller-retour du contrat GameSave dans les deux règles', () => {
+it('[E129][E154][E155][E242][E570][E571][E572] propriété d’aller-retour du contrat GameSave dans les deux règles', () => {
     fc.assert(fc.property(fc.string(), fc.constantFrom('v1.0', 'slice-1.1'), fc.nat(1000), (seed, rulesetVersion, quantity) => {
         const stats = { hp: 25, mp: 12, attack: 13, defense: 7, magic: 10, resistance: 7, speed: 9, luck: 6 };
         const moss: GameSave['party'][number] = { instanceId: 'mossling#1', definitionId: 'mossling', team: 'player',
@@ -94,7 +94,7 @@ it('[E075] les statistiques restent bornées et la version des formules survit �
     expect(computed).toMatchObject({ ok: true, value: { hp: 9999, mp: 0, attack: 9999 } });
 });
 
-it('SHA256 UTF-8 correspond à Node aux frontières de bloc et sur plusieurs blocs', () => {
+it('SHA256 UTF8 correspond à Node aux frontières de bloc et sur plusieurs blocs', () => {
     for (const text of ['', 'abc', 'a'.repeat(55), 'a'.repeat(56), 'a'.repeat(64), 'Églantine 🐉'.repeat(100)]) {
         expect(sha256(text)).toBe(createHash('sha256').update(text).digest('hex'));
     }
@@ -137,4 +137,20 @@ it('des champs hors contrat et les pertes de précision JSON sont refusés avant
         expect(saveSnapshot(value)).toMatchObject({ ok: false, error: { code: 'invalid_save' } });
         if (!Object.is(value.world.x, -0)) expect(loadSnapshot(JSON.stringify({ hash: stateHash(value), state: value })).ok).toBe(false);
     }
+});
+
+it('[E566] le type du snapshot public respecte le contrat source au typage', () => {
+    expectTypeOf<GameSave>().toEqualTypeOf<{
+        schemaVersion: 1;
+        rulesetVersion: string;
+        contentVersion: string;
+        seed: string;
+        rngState: string;
+        world: { mapId: string; x: number; y: number; flags: string[] };
+        party: Actor[];
+        reserve: Actor[];
+        inventory: { itemId: string; quantity: number }[];
+        quests: { questId: string; state: string; progress: Record<string, number> }[];
+        playtimeTicks: number;
+    }>();
 });

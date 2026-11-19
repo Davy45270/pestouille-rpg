@@ -16,7 +16,7 @@ it('[E132][E512] IndexedDB conserve un instantané complet après abandon de la 
     expect(await writeSave(encoded)).toBe(true);
     expect(await loadSave()).toBe(encoded);
 
-    const put = IDBObjectStore.prototype.put;
+    const put = Reflect.get(IDBObjectStore.prototype, 'put');
     const abort = vi.fn();
     vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementationOnce(function (this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
         const request = put.call(this, value, key);
@@ -33,7 +33,10 @@ it('[E132][E512] IndexedDB conserve un instantané complet après abandon de la 
     const corrupt = encoded.replace('"gold":0', '"gold":25');
     expect(corrupt).not.toBe(encoded);
     expect(await writeSave(corrupt)).toBe(true);
-    expect(() => deserialize(corrupt)).toThrow('empreinte différente');
+    const stored = await loadSave();
+    expect(stored).toBe(corrupt);
+    if (stored === null) throw new Error('Sauvegarde absente');
+    expect(() => deserialize(stored)).toThrow('empreinte différente');
 });
 
 it('[E338] IndexedDB restitue l’état en plein combat et la version future est refusée à la reprise', async () => {

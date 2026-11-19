@@ -25,3 +25,22 @@ Pour une tentative valide, les vitesses moyennes des vivants donnent `clamp(20, 
 Roncier a 420 PV en Histoire. Au-dessus de 273 PV, il utilise la frappe de ronces. Entre 127 et 273 PV, il invoque un rejeton si aucun n'est présent et reçoit la moitié des dégâts physiques. À 126 PV ou moins, il télégraphie sa tempête de zone un round avant de la lancer et reçoit 150 % des dégâts de feu. La phase ne redescend pas.
 
 Voir [les tests des versions](../../tests/unit/rulesets.test.ts), [les tests des phases](../../tests/unit/boss.test.ts) et [les tests de l'IA](../../tests/unit/ai.test.ts).
+
+## Choix d’implémentation du lot moteur
+
+Les passages cités viennent des spécifications fonctionnelles et du chapitre
+« Algorithmes et règles versionnées » de la source originale.
+
+| Choix | Passage source qui laisse la latitude | Exemple |
+| --- | --- | --- |
+| Le gel empêche l’action. | « Statuts poison, brûlure, gel, sommeil, étourdissement » impose le gel et laisse son effet à définir. | Un gel de 1 tour annule 1 action. |
+| Le poison retire 10 % des PV maximum. | « poison/brûlure infligent dégâts fixes ou % borné en fin de tour » autorise un pourcentage et laisse sa valeur à définir. | Sur 145 PV maximum, le poison retire 14 PV avant absorption. |
+| La brûlure retire 5 % des PV maximum. | « poison/brûlure infligent dégâts fixes ou % borné en fin de tour » autorise un pourcentage et laisse sa valeur à définir. | Sur 145 PV maximum, la brûlure retire 7 PV avant absorption. |
+| La Chance numérique donne le taux de critique. | « Critique x1500/1000 » fixe le multiplicateur et laisse le taux de déclenchement à définir. | À 12 en Chance, le tirage 11 est critique. Le tirage 12 est ordinaire. |
+| La garde précède le bouclier. | « bouclier et garde appliqués avant HP » fixe la priorité sur les PV et laisse l’ordre relatif à définir. | Un coup de 19 donne 9 sous garde. Un bouclier de 7 laisse 2 PV à retirer. |
+| L’apprivoisement perd 1 point de chance par niveau de retard. | « + itemBonus - levelPenalty » prescrit une pénalité et laisse son barème à définir. | Un recruteur de niveau 4 face au niveau 7 perd 3 points de chance. |
+
+L’IA ordinaire vise les PV actuels les plus faibles. Si deux joueurs ont 21 PV
+et un autre 35, l’identifiant lexicographiquement premier des deux à 21 reçoit
+les attaques de ce round. Roncier annonce la tempête un round à l’avance.
+En phase B, il peut invoquer 1 rejeton lorsque le précédent a disparu.

@@ -1,4 +1,6 @@
-# Conformité du moteur — lot 1a
+# Conformité de Pestouille RPG
+
+## Lot 1a — Moteur, état à sa livraison
 
 220 exigences prouvées sur 259. Les 39 autres figurent dans le second tableau.
 
@@ -284,3 +286,261 @@ La matrice générale propose notamment des arbitrages sur le gestionnaire de wo
 ## Mesures et relectures
 
 Les essais locaux restent limités aux fichiers ciblés. Les tests de l’auteur ont tué 112 mutations d’exécution et 10 mutations des contrats au typage. Les journaux locaux de ces contre-épreuves sont dans le dossier ignoré .codex-logs. L’orchestrateur et le relecteur adverse doivent reprendre les sources originales et les contre-épreuves sur un clone neuf. Le pipeline de rendu, les planches, les essais navigateur et la publication relèvent des lots suivants.
+
+## Lot 1b — Contenu et sauvegarde
+
+210 exigences prouvées sur 232 dans la matrice du lot. Les corrections de l’équilibrage, du lint et de T16 sont comptées dans les identifiants de cette matrice. Les six choix du lot moteur sont documentés avec leur passage source et un exemple dans [les règles de combat](game-rules/combat.md#choix-dimplémentation-du-lot-moteur).
+
+La recherche Graphify sur les planches, la chaîne graphique, les tests et les arbitrages a renvoyé 141 nœuds. Les 14 empreintes Drive concordent et 48 fichiers lus correspondent à leurs entrées dans l’archive d’origine. Les sources réutilisées comprennent le contrat TypeScript, le chapitre des algorithmes versionnés et les scénarios de la tranche verticale. Le rapport de validation local confirme 12 créatures, 8 métiers, 15 quêtes, un boss et 17 lieux accessibles dans le graphe logique.
+
+Le catalogue comprend les deux quêtes principales jouables, une par version. Les 13 autres quêtes sont des plans validés et exécutés dans le réducteur de quête. Leurs déclencheurs restent à intégrer au parcours. La validation de carte, la revue visuelle, la CI, la revue adverse et la publication suivent leurs procédures respectives.
+
+### Preuves
+
+| Exigence | Où c’est prouvé |
+| --- | --- |
+| E020 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E040 | [source-content.test.ts](../tests/unit/source-content.test.ts#L60) |
+| E041 | [source-content.test.ts](../tests/unit/source-content.test.ts#L30) |
+| E042 | [source-content.test.ts](../tests/unit/source-content.test.ts#L438) |
+| E043 | [source-content.test.ts](../tests/unit/source-content.test.ts#L327) |
+| E056 | [source-content.test.ts](../tests/unit/source-content.test.ts#L99) |
+| E063 | [source-content.test.ts](../tests/unit/source-content.test.ts#L90) |
+| E098 | [save.test.ts](../tests/unit/save.test.ts#L16) |
+| E106 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E108 | [Script lint](../package.json) et [configuration plate](../eslint.config.mjs). Le pipeline existant appelle ce script. |
+| E117 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E129 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E131 | [source-content.test.ts](../tests/unit/source-content.test.ts#L363) |
+| E132 | [storage.test.ts](../tests/unit/storage.test.ts#L13) |
+| E133 | [save.test.ts](../tests/unit/save.test.ts#L41) |
+| E134 | [source-content.test.ts](../tests/unit/source-content.test.ts#L30) |
+| E135 | [source-content.test.ts](../tests/unit/source-content.test.ts#L47) |
+| E136 | [source-content.test.ts](../tests/unit/source-content.test.ts#L30) |
+| E153 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E154 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E155 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E192 | [source-content.test.ts](../tests/unit/source-content.test.ts#L73) |
+| E199 | [simulation.test.ts](../tests/unit/simulation.test.ts#L20) |
+| E200 | [simulation.test.ts](../tests/unit/simulation.test.ts#L20) |
+| E218 | [source-content.test.ts](../tests/unit/source-content.test.ts#L327) |
+| E221 | [source-content.test.ts](../tests/unit/source-content.test.ts#L107) |
+| E222 | [source-content.test.ts](../tests/unit/source-content.test.ts#L90) |
+| E223 | [source-content.test.ts](../tests/unit/source-content.test.ts#L90) |
+| E224 | [source-content.test.ts](../tests/unit/source-content.test.ts#L120) |
+| E225 | [source-content.test.ts](../tests/unit/source-content.test.ts#L147) |
+| E227 | [source-content.test.ts](../tests/unit/source-content.test.ts#L385) |
+| E229 | [source-content.test.ts](../tests/unit/source-content.test.ts#L338) |
+| E234 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E241 | [source-content.test.ts](../tests/unit/source-content.test.ts#L60) |
+| E242 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E249 | [source-content.test.ts](../tests/unit/source-content.test.ts#L338) |
+| E316 | [source-content.test.ts](../tests/unit/source-content.test.ts#L99) |
+| E329 | [source-content.test.ts](../tests/unit/source-content.test.ts#L147) |
+| E338 | [storage.test.ts](../tests/unit/storage.test.ts#L42) |
+| E346 | [source-content.test.ts](../tests/unit/source-content.test.ts#L350) |
+| E348 | [save.test.ts](../tests/unit/save.test.ts#L16) |
+| E368 | [save.test.ts](../tests/unit/save.test.ts#L16) |
+| E369 | [save.test.ts](../tests/unit/save.test.ts#L26) · [save.test.ts](../tests/unit/save.test.ts#L115) |
+| E376 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E397 | [source-content.test.ts](../tests/unit/source-content.test.ts#L147) |
+| E398 | [source-content.test.ts](../tests/unit/source-content.test.ts#L147) |
+| E403 | [source-content.test.ts](../tests/unit/source-content.test.ts#L147) |
+| E404 | [source-content.test.ts](../tests/unit/source-content.test.ts#L120) |
+| E464 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L134) |
+| E465 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E512 | [storage.test.ts](../tests/unit/storage.test.ts#L13) |
+| E513 | [save.test.ts](../tests/unit/save.test.ts#L41) |
+| E566 | [save.test.ts](../tests/unit/save.test.ts#L142) |
+| E570 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E571 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E572 | [save.test.ts](../tests/unit/save.test.ts#L58) |
+| E573 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L43) |
+| E574 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L43) |
+| E575 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L44) |
+| E576 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L45) |
+| E577 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L46) |
+| E578 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L47) |
+| E579 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L48) |
+| E580 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L49) |
+| E581 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L50) |
+| E582 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L53) |
+| E583 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L53) |
+| E584 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L54) |
+| E585 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L55) |
+| E586 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L56) |
+| E587 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L57) |
+| E588 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L58) |
+| E589 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L61) |
+| E590 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L61) |
+| E591 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L62) |
+| E592 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L63) |
+| E593 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L64) |
+| E594 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L65) |
+| E595 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L66) |
+| E596 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L67) |
+| E597 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L70) |
+| E598 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L70) |
+| E599 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L71) |
+| E600 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L72) |
+| E601 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L73) |
+| E602 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L74) |
+| E603 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L75) |
+| E604 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L78) |
+| E605 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L78) |
+| E606 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L79) |
+| E607 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L80) |
+| E608 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L81) |
+| E609 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L82) |
+| E610 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L83) |
+| E611 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L84) |
+| E612 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L85) |
+| E613 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L86) |
+| E614 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L87) |
+| E615 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L90) |
+| E616 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L90) |
+| E617 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L91) |
+| E618 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L92) |
+| E619 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L95) |
+| E620 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L95) |
+| E621 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L96) |
+| E622 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L97) |
+| E623 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L98) |
+| E624 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L99) |
+| E625 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L100) |
+| E626 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L103) |
+| E627 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L103) |
+| E628 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L104) |
+| E629 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L105) |
+| E630 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L106) |
+| E631 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L107) |
+| E632 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L108) |
+| E633 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L109) |
+| E634 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L110) |
+| E635 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L113) |
+| E636 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L113) |
+| E637 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L114) |
+| E638 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L115) |
+| E639 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L116) |
+| E640 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L117) |
+| E641 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L118) |
+| E642 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L119) |
+| E643 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L120) |
+| E644 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L121) |
+| E645 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L124) |
+| E646 | [source-schemas.test.ts](../tests/unit/source-schemas.test.ts#L134) |
+| E647 | [source-content.test.ts](../tests/unit/source-content.test.ts#L157) |
+| E648 | [source-content.test.ts](../tests/unit/source-content.test.ts#L157) |
+| E649 | [source-content.test.ts](../tests/unit/source-content.test.ts#L157) |
+| E650 | [source-content.test.ts](../tests/unit/source-content.test.ts#L157) |
+| E651 | [source-content.test.ts](../tests/unit/source-content.test.ts#L165) |
+| E652 | [source-content.test.ts](../tests/unit/source-content.test.ts#L165) |
+| E653 | [source-content.test.ts](../tests/unit/source-content.test.ts#L165) |
+| E654 | [source-content.test.ts](../tests/unit/source-content.test.ts#L165) |
+| E655 | [source-content.test.ts](../tests/unit/source-content.test.ts#L173) |
+| E656 | [source-content.test.ts](../tests/unit/source-content.test.ts#L173) |
+| E657 | [source-content.test.ts](../tests/unit/source-content.test.ts#L173) |
+| E658 | [source-content.test.ts](../tests/unit/source-content.test.ts#L173) |
+| E659 | [source-content.test.ts](../tests/unit/source-content.test.ts#L181) |
+| E660 | [source-content.test.ts](../tests/unit/source-content.test.ts#L181) |
+| E661 | [source-content.test.ts](../tests/unit/source-content.test.ts#L181) |
+| E662 | [source-content.test.ts](../tests/unit/source-content.test.ts#L181) |
+| E663 | [source-content.test.ts](../tests/unit/source-content.test.ts#L189) |
+| E664 | [source-content.test.ts](../tests/unit/source-content.test.ts#L189) |
+| E665 | [source-content.test.ts](../tests/unit/source-content.test.ts#L189) |
+| E666 | [source-content.test.ts](../tests/unit/source-content.test.ts#L189) |
+| E667 | [source-content.test.ts](../tests/unit/source-content.test.ts#L197) |
+| E668 | [source-content.test.ts](../tests/unit/source-content.test.ts#L197) |
+| E669 | [source-content.test.ts](../tests/unit/source-content.test.ts#L197) |
+| E670 | [source-content.test.ts](../tests/unit/source-content.test.ts#L197) |
+| E671 | [source-content.test.ts](../tests/unit/source-content.test.ts#L205) |
+| E672 | [source-content.test.ts](../tests/unit/source-content.test.ts#L205) |
+| E673 | [source-content.test.ts](../tests/unit/source-content.test.ts#L205) |
+| E674 | [source-content.test.ts](../tests/unit/source-content.test.ts#L205) |
+| E675 | [source-content.test.ts](../tests/unit/source-content.test.ts#L213) |
+| E676 | [source-content.test.ts](../tests/unit/source-content.test.ts#L213) |
+| E677 | [source-content.test.ts](../tests/unit/source-content.test.ts#L213) |
+| E678 | [source-content.test.ts](../tests/unit/source-content.test.ts#L213) |
+| E679 | [source-content.test.ts](../tests/unit/source-content.test.ts#L221) |
+| E680 | [source-content.test.ts](../tests/unit/source-content.test.ts#L221) |
+| E681 | [source-content.test.ts](../tests/unit/source-content.test.ts#L221) |
+| E682 | [source-content.test.ts](../tests/unit/source-content.test.ts#L221) |
+| E683 | [source-content.test.ts](../tests/unit/source-content.test.ts#L229) |
+| E684 | [source-content.test.ts](../tests/unit/source-content.test.ts#L229) |
+| E685 | [source-content.test.ts](../tests/unit/source-content.test.ts#L229) |
+| E686 | [source-content.test.ts](../tests/unit/source-content.test.ts#L229) |
+| E687 | [source-content.test.ts](../tests/unit/source-content.test.ts#L237) |
+| E688 | [source-content.test.ts](../tests/unit/source-content.test.ts#L237) |
+| E689 | [source-content.test.ts](../tests/unit/source-content.test.ts#L237) |
+| E690 | [source-content.test.ts](../tests/unit/source-content.test.ts#L237) |
+| E691 | [source-content.test.ts](../tests/unit/source-content.test.ts#L245) |
+| E692 | [source-content.test.ts](../tests/unit/source-content.test.ts#L245) |
+| E693 | [source-content.test.ts](../tests/unit/source-content.test.ts#L245) |
+| E694 | [source-content.test.ts](../tests/unit/source-content.test.ts#L245) |
+| E695 | [source-content.test.ts](../tests/unit/source-content.test.ts#L253) |
+| E696 | [source-content.test.ts](../tests/unit/source-content.test.ts#L253) |
+| E697 | [source-content.test.ts](../tests/unit/source-content.test.ts#L257) |
+| E698 | [source-content.test.ts](../tests/unit/source-content.test.ts#L257) |
+| E699 | [source-content.test.ts](../tests/unit/source-content.test.ts#L261) |
+| E700 | [source-content.test.ts](../tests/unit/source-content.test.ts#L261) |
+| E701 | [source-content.test.ts](../tests/unit/source-content.test.ts#L265) |
+| E702 | [source-content.test.ts](../tests/unit/source-content.test.ts#L265) |
+| E703 | [source-content.test.ts](../tests/unit/source-content.test.ts#L269) |
+| E704 | [source-content.test.ts](../tests/unit/source-content.test.ts#L269) |
+| E705 | [source-content.test.ts](../tests/unit/source-content.test.ts#L273) |
+| E706 | [source-content.test.ts](../tests/unit/source-content.test.ts#L273) |
+| E707 | [source-content.test.ts](../tests/unit/source-content.test.ts#L277) |
+| E708 | [source-content.test.ts](../tests/unit/source-content.test.ts#L277) |
+| E709 | [source-content.test.ts](../tests/unit/source-content.test.ts#L281) |
+| E710 | [source-content.test.ts](../tests/unit/source-content.test.ts#L281) |
+| E711 | [source-content.test.ts](../tests/unit/source-content.test.ts#L285) |
+| E712 | [source-content.test.ts](../tests/unit/source-content.test.ts#L285) |
+| E713 | [source-content.test.ts](../tests/unit/source-content.test.ts#L285) |
+| E714 | [source-content.test.ts](../tests/unit/source-content.test.ts#L285) |
+| E715 | [source-content.test.ts](../tests/unit/source-content.test.ts#L285) |
+| E716 | [source-content.test.ts](../tests/unit/source-content.test.ts#L295) |
+| E717 | [source-content.test.ts](../tests/unit/source-content.test.ts#L295) |
+| E718 | [source-content.test.ts](../tests/unit/source-content.test.ts#L295) |
+| E719 | [source-content.test.ts](../tests/unit/source-content.test.ts#L301) |
+| E720 | [source-content.test.ts](../tests/unit/source-content.test.ts#L301) |
+| E721 | [source-content.test.ts](../tests/unit/source-content.test.ts#L301) |
+| E722 | [source-content.test.ts](../tests/unit/source-content.test.ts#L301) |
+| E723 | [source-content.test.ts](../tests/unit/source-content.test.ts#L301) |
+| E724 | [source-content.test.ts](../tests/unit/source-content.test.ts#L321) |
+| E725 | [source-content.test.ts](../tests/unit/source-content.test.ts#L321) |
+| E726 | [source-content.test.ts](../tests/unit/source-content.test.ts#L321) |
+
+### Exigences ouvertes
+
+| Exigence | Raison |
+| --- | --- |
+| E031 | L’ordre historique entre le chantier PWA et la sauvegarde ne peut pas être attesté. La PWA préexistait au lot. |
+| E037 | La validation du build est verte localement. Le constat demandé en CI reste à produire. |
+| E039 | Le build contrôle tous les JSON livrés. Le générateur de la factory relève d’un chantier distinct. |
+| E044 | La preuve inclut l’accessibilité des commandes et écrans. Elle relève du lot interface et des essais de bout en bout. |
+| E051 | La revue fonctionnelle du parcours complet sans paiement ni compte relève des essais d’intégration. |
+| E085 | La persistance de l’instantané est testée. Le déclenchement automatique aux points de repos et lors des transitions sûres reste à éprouver côté navigateur. |
+| E142 | Le chargeur du lot utilise des fichiers JSON statiques. Le contrôle demandé pour le pipeline de génération complet reste ouvert. |
+| E201 | Le village existe dans le graphe et le parcours logique. La preuve demande aussi la carte du prologue. |
+| E202 | La forêt existe dans le graphe et les rencontres. La preuve demande aussi la carte du chapitre. |
+| E209 | Le récit annonce les Sept Flammes. Le MVP ne joue que la première. La preuve attend sept drapeaux de restauration. |
+| E213 | Identité du héros testée par le contenu. L’exigence demande aussi le sprite. |
+| E214 | Identité de la mage testée par le contenu. L’exigence demande aussi le sprite. |
+| E215 | Identité du gardien testée par le contenu. L’exigence demande aussi le sprite. |
+| E216 | Identité de l’éclaireur testée par le contenu. L’exigence demande aussi le sprite. |
+| E217 | Églantine intervient dans le dialogue initial. L’exigence demande aussi le sprite. |
+| E220 | Le graphe logique relie le village, la forêt et le sanctuaire. Les cartes et la preuve de bout en bout relèvent du lot monde. |
+| E315 | Les quatre définitions existent. Le Guérisseur n’est pas proposé comme métier de départ aux quatre héros du parcours actuel. |
+| E463 | Contrats et validateurs livrés. La définition de terminé demande aussi le résultat de la CI. |
+| E511 | Migrations et transactions en mémoire testées. La définition de terminé demande aussi le résultat de la CI. |
+| E520 | Validateur et rapport de build disponibles. La définition de terminé demande aussi le résultat de la CI et le chantier de génération. |
+| E966 | La demande d’exemple de la factory décrit une variante particulière de Flammèche avec trois compétences et une évolution au niveau 10. Les fichiers d’origine importés prescrivent une évolution au niveau 12. |
+| E999 | Les créatures, compétences, quêtes et dialogues sont présents. Les cartes sont réservées au lot monde. |
+
+### Persistance et revue
+
+L’essai IndexedDB en mémoire confirme qu’une transaction interrompue laisse en place le snapshot précédent. L’adaptateur existant peut annoncer le succès au retour de la requête avant la validation de la transaction. Un abandon tardif peut donc démentir l’accusé d’écriture de l’interface.
+
+La première mesure d’équilibrage a échoué avec 1 000 victoires sur 1 000 dans les quatre rencontres du slice. Les résultats des deux versions sont archivés dans [les règles de rejeu](game-rules/rejeu.md#mesure-des-rencontres). Les journaux locaux contiennent les 96 contre-épreuves exécutées par l’auteur et le rapport du build.
+
+Le scénario navigateur existant s’arrête à la première défaite. Avec les taux mesurés, le contrôle de ce parcours devra couvrir la reprise au point de repos.

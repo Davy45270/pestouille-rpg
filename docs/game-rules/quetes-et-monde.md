@@ -7,3 +7,23 @@ La première flamme utilise 9 étapes ordonnées. Une fois la neuvième validée
 La transition logique vérifie la liaison et les drapeaux. La porte du temple exige le groupe complet de 4. L'antichambre exige la clé, et sa visite devient un checkpoint. Après une défaite à 0 PV pour tous les actifs, le groupe revient au dernier checkpoint et retrouve ses PV/PM maximum. Le solveur part d'un nœud, suit les liaisons autorisées et incorpore les drapeaux accessibles jusqu'à stabilisation.
 
 Voir [les tests de quêtes](../../tests/unit/quests.test.ts), [de validation](../../tests/unit/content.test.ts) et [de transitions](../../tests/unit/world.test.ts).
+
+## Les deux premières flammes
+
+Le slice conserve first_flame, ses 9 étapes et sa récompense de 180 XP
+et 1 flamme. La quête source quest_first_flame valide d’abord l’arrivée à
+l’orée, puis la victoire sur le gardien. L’alias boss_foret_murmures désigne
+roncier dans la partie. En version classique, la récompense est de 250 XP,
+100 pièces et 3 herbes. Un sac contenant 97 herbes ne peut pas recevoir la
+pile de 3 avec une limite de 99. La quête garde sa récompense en attente et
+affiche le motif. Une prochaine entrée de lieu réessaie l’attribution.
+
+Le catalogue valide 14 quêtes au format d’origine et la première flamme
+du slice. Les plans d’origine utilisent les mêmes états de progression.
+Un objectif de type defeat devient un objectif kill dans le moteur.
+Par exemple, 1 événement pour roncier remplit l’objectif du gardien à 1 sur 1.
+
+Chaque dialogue embarqué porte un identifiant commun à ses variantes française
+et anglaise. appel_eglantine couvre les 2 répliques d’ouverture dans chacune
+des langues. Le build valide les propriétés et les références et rejette un
+fichier de contenu au-delà de 262 144 octets.

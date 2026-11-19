@@ -24,6 +24,6 @@ L'achat vérifie solde et pile. Avec 40 pièces et une herbe, en acheter 2 à 15
 
 Un identifiant de rencontre ne paie qu'une fois. Une rencontre attribuant 15 XP, 5 pièces et 1 herbe ajoute cet ensemble au premier versement. Le suivant donne 0 XP et garde les quantités. Le butin respecte les piles. En cas de dépassement, l'attribution ne valide aucun des changements.
 
-Les profils version 1 appliquent 80 %, 100 % et 120 % de l'attaque et de la magie ennemies avant le combat, respectivement en Découverte, Histoire et Tactique. Un ennemi à 30 d'attaque joue à 24, 30 ou 36. Ces valeurs sont des paramètres de jeu. Elles n'établissent pas les taux de victoire cibles.
+Les profils version 1 appliquent 80 %, 100 % et 120 % de l'attaque et de la magie ennemies avant le combat, respectivement en Découverte, Histoire et Tactique. Un ennemi à 30 d'attaque joue à 24, 30 ou 36. Les taux de victoire des compositions de référence sont mesurés séparément. Voir [la simulation](rejeu.md).
 
 Voir [les tests de réserve](../../tests/unit/slice.test.ts), [d'évolution](../../tests/unit/evolution.test.ts), [de métier](../../tests/unit/jobs.test.ts) et [d'économie](../../tests/unit/inventory.test.ts).

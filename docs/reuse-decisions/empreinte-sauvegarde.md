@@ -6,4 +6,4 @@
   de façon asynchrone. Le moteur expose déjà une interface synchrone.
 - Une implémentation locale sous licence MIT donne SHA256 en pur synchrone.
   Elle est vérifiée contre le condensat de Node dans les tests, dont des
-  cas multiblocs en UTF-8.
+  cas multiblocs en UTF8.
