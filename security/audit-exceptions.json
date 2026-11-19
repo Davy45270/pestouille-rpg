@@ -1,0 +1,4 @@
+{
+  "politique": "Une vulnérabilité de gravité high ou critical bloque la CI, sauf exception listée ici. Chaque exception nomme l'avis (URL GitHub Advisory), le paquet, la raison, sa date d'ajout et son expiration (au plus 90 jours). Une exception expirée fait échouer la CI : on la renouvelle en la justifiant de nouveau, ou on corrige.",
+  "exceptions": []
+}
