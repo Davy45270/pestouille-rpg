@@ -8,7 +8,7 @@ export default defineConfig(
         languageOptions: { parser: tseslint.parser },
         plugins: { '@typescript-eslint': tseslint.plugin },
         rules: {
-            '@typescript-eslint/no-empty-function': ['error', { allow: ['methods'] }],
+            '@typescript-eslint/no-empty-function': ['error', { allow: ['arrowFunctions'] }],
             '@typescript-eslint/no-unsafe-declaration-merging': 'error'
         }
     },
