@@ -240,6 +240,7 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 | `auberge_brioche` | `village.inn` | Brioche, Pestouille | 5 | 85 | Présenter l'auberge et son patron ; Lila s'entraîne dans l'arrière-salle depuis que les brumes sont arrivées. |
 | `lila_rencontre` | `village.inn` | Lila, Pestouille | 6 | 110 | Lila rate un sort qui finit en bulles. Elle doute d'elle ; Pestouille lui dit que les soins comptent autant que le feu. |
 | `lila_voie` | `village.inn` | Lila | 3 × 2 | 55 × 2 | Habiller le choix du métier de départ (mage ou guérisseur, action existante) : chaque branche dit ce que Lila veut protéger. |
+| `lila_essai` | `village.inn` | Lila, Brioche, Pestouille | 6 | 137 | Lila exerce son sort de soin sur la main de Brioche, qui lui apprend à demander où ça fait mal. |
 | `alliage_lila` | `village.inn` | Lila, Brioche | 3 | 50 | Lila rejoint le groupe ; Brioche lui glisse un petit pain pour la route. Remplace la ligne actuelle. |
 
 ### Principale 3 — Micro-quête de Borin (forge)
@@ -263,6 +264,7 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 | `forge_froide` | `village.forge` | Borin, Pestouille | 6 | 110 | La forge est froide depuis l'arrivée des brumes ; Borin ne peut pas redresser son bouclier cabossé. |
 | `borin_souffle` | `village.forge` | Pestouille, Borin | 3 × 2 | 55 × 2 | Micro-quête : Pestouille rallume la forge. Souffler doucement donne une belle flamme ; souffler très fort couvre Borin de suie, et tout le monde rit. |
 | `borin_bouclier` | `village.forge` | Borin | 5 | 85 | Le bouclier est réparé ; Borin promet de se tenir devant ses amis. Présente son rôle de défense. |
+| `borin_essai` | `village.forge` | Borin, Pestouille | 6 | 144 | Borin montre comment abriter un compagnon derrière son bouclier et comment lui signaler qu'il peut ressortir. |
 | `alliage_borin` | `village.forge` | Borin | 3 | 50 | Borin rejoint le groupe. Remplace la ligne actuelle. |
 
 ### Principale 4 — Micro-quête de Nox (maison)
@@ -286,6 +288,7 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 | `nox_carte` | `village.home` | Nox, Pestouille | 6 | 110 | Nox ne retrouve plus sa carte des sentiers dans sa maison en désordre ; sans elle, pas question de partir. |
 | `nox_indice` | `village.home` | Pestouille, Nox | 3 × 2 | 55 × 2 | Micro-quête : chercher la carte. Sous le lit ou dans le chapeau : les deux branches la retrouvent, l'une avec une chaussette en prime. |
 | `nox_sentiers` | `village.home` | Nox | 5 | 85 | Nox montre la carte : l'orée, la clairière, la source, le campement et la porte du temple. Tutoriel de la carte du monde. |
+| `nox_reperes` | `village.home` | Nox, Pestouille | 6 | 141 | Nox montre comment retrouver sa position avec deux repères quand la brume cache la suite du chemin. |
 | `alliage_nox` | `village.home` | Nox | 3 | 50 | Nox rejoint le groupe, qui est au complet. Remplace la ligne actuelle. |
 
 ### Principale 5 — La forêt et ses trois rencontres
@@ -325,7 +328,7 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 **Étapes.**
 
 1. Porte du temple : elle ne s'ouvre qu'à quatre.
-2. Grand hall.
+2. Grand hall : lire puis résoudre la fresque avant de passer dans la salle des blocs.
 3. Salle des blocs (étape `solve_blocks`).
 4. Salle des interrupteurs (étape `solve_switches`).
 5. Salle de la clé (étape `find_root_key`).
@@ -343,6 +346,9 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 |---|---|---|---:|---:|---|
 | `porte_sanctuaire` | `forest.temple_gate` | narration, Pestouille, Nox | 5 | 85 | La porte de racines ne s'ouvre qu'à quatre amis réunis ; elle reconnaît le groupe. Remplace la ligne actuelle. |
 | `hall_racines` | `temple.hall` | narration, Lila | 4 | 70 | Le grand hall : des racines géantes et l'arbre lumineux gravé sur la porte du fond. |
+| `sanctuaire_gravure` | `temple.hall` | Lila, Borin, Pestouille | 6 | 141 | Le groupe comprend pourquoi les bâtisseurs ont gravé leur histoire au-dessus d'un passage gardé par les racines. |
+| `fresque_recit` | `temple.hall` | narration, Lila | 8 | 160 | La fresque du hall raconte l'histoire du sanctuaire des racines ; trois lanternes gravées sont éteintes. |
+| `fresque_resolue` | `temple.hall` | narration, Nox | 6 | 129 | Première énigme résolue : la fresque s'illumine et révèle le chemin des salles. |
 | `blocs_consigne` | `temple.blocks` | Borin, narration | 5 | 80 | Consigne de l'énigme des blocs (remplace la ligne actuelle) et réplique de réussite : Borin pousse, le passage s'ouvre. |
 | `interrupteurs_consigne` | `temple.switches` | Lila, narration | 5 | 85 | Consigne des quatre lanternes qui basculent leurs voisines, puis réplique de réussite. |
 | `cle_racine` | `temple.key` | Nox, narration | 3 | 50 | Le coffre de la clé de racine : Nox l'ouvre, la clé est tiède comme une graine au soleil. |
@@ -367,11 +373,13 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 
 | Dialogue | Lieu | Personnages | Lignes | Mots | Intention |
 |---|---|---|---:|---:|---|
+| `roncier_gardien` | `temple.antechamber` | Nox, Lila, Borin, Pestouille | 6 | 136 | Avant le combat, les héros découvrent dans la pierre le rôle du gardien et décident de libérer ses racines. |
 | `roncier_strategie` | `temple.antechamber` | Nox, Lila, Borin, Pestouille | 4 | 80 | Préparer le combat : se défendre quand le Roncier prend son souffle, garder le feu pour la fin. |
-| `roncier_reveil` | `temple.boss` | narration, Seigneur des Brumes, Pestouille | 6 | 110 | Le Roncier se dresse ; la voix des brumes ricane une seule fois ; Pestouille répond. Remplace la ligne actuelle. |
+| `roncier_reveil` | `temple.boss` | narration, Seigneur des Brumes, Pestouille | 7 | 133 | Le Roncier se dresse ; la voix des brumes ricane une seule fois ; Pestouille répond. Remplace la ligne actuelle. |
 | `roncier_phases` | `temple.boss` | narration | 4 | 70 | Deux lignes au passage en phase B (rejeton, écorce dure aux coups), deux en phase C (attaque de zone annoncée, faiblesse au feu). |
 | `roncier_apaise` | `temple.boss` | narration, Lila | 5 | 90 | Vaincu, le Roncier rétrécit en petit buisson fleuri ; les ronces lâchent la flamme. |
 | `premiere_flamme` | `temple.boss` | Églantine (dans la flamme), Pestouille | 6 | 110 | La première flamme parle avec la voix d'Églantine : merci, et il en reste six. |
+| `flamme_abri` | `temple.boss` | Pestouille, Lila, Nox, Borin | 6 | 140 | Après la voix d'Églantine, les amis préparent le retour en protégeant la flamme dans leurs mains à tour de rôle. |
 
 | Rencontre | Lieu | Statut | Groupe (créature niveau) |
 |---|---|---|---|
@@ -396,6 +404,7 @@ Les étapes de la quête restent celles de la tranche : `meet_lila`, `meet_borin
 |---|---|---|---:|---:|---|
 | `retour_foret` | `forest.entry` | narration (les arbres) | 4 | 70 | Sur le chemin du retour, les arbres ne chuchotent plus de peur : ils remercient. |
 | `retour_eglantine` | `village.place` | Églantine (par les lucioles), Pestouille | 6 | 110 | Rapporter la flamme sur la place ; Églantine parle par les lucioles. Remplace la ligne actuelle. |
+| `flamme_lanterne` | `village.place` | Aubépin, Pestouille, Borin, Lila | 6 | 139 | Au retour, le village installe la première flamme à l'abri du vent dans la lanterne de la marche. |
 | `epilogue_flammes` | `village.place` | narration | 4 | 70 | Épilogue : la première flamme brûle sur la place ; il en reste six à rallumer. Sauvegarde. |
 | `doyen_benediction` | `village.place` | Aubépin | 3 | 50 | Le doyen félicite le groupe et l'envoie se reposer. |
 
@@ -624,8 +633,8 @@ nouveaux pointent sur ce contenu propre.
 **Étapes.**
 
 1. Entrer dans le grand hall (objectif existant).
-2. Lire la fresque.
-3. Résoudre l'énigme `fresque` (objectif nouveau `solve fresque`).
+2. Résoudre la fresque de la quête principale (compte aussi pour l'objectif `solve fresque`).
+3. Déchiffrer l'écriture au bas du mur.
 
 **Ancrage dans la spec.**
 
@@ -636,8 +645,6 @@ nouveaux pointent sur ce contenu propre.
 
 | Dialogue | Lieu | Personnages | Lignes | Mots | Intention |
 |---|---|---|---:|---:|---|
-| `fresque_recit` | `temple.hall` | narration, Lila | 8 | 150 | La fresque du hall raconte l'histoire du sanctuaire des racines ; trois lanternes gravées sont éteintes. |
-| `fresque_resolue` | `temple.hall` | narration, Nox | 6 | 115 | Troisième énigme résolue : la fresque s'illumine et révèle le chemin des salles. |
 | `hall_ecriture` | `temple.hall` | Borin, Pestouille | 4 | 75 | Borin déchiffre une écriture de racines : « Quatre cœurs ouvrent, un seul feu réveille. » |
 
 ### `quest_blocs` — La dalle sous les racines
@@ -755,6 +762,10 @@ apparaissent chacun dans deux ou trois groupes. Les six espèces recrutables app
 Cristalin, Gouttine, Flammèche, Soufflin, Moussin et Noctillon. Le joueur peut ainsi les apaiser hors de la quête
 principale, comme le veut la spec : « Rencontre → affaiblissement ou interaction pacifique → tentative
 d'apprivoisement » (01_specifications, Créatures).
+
+**Complément de lecture des nouvelles scènes.** Les sept dialogues ajoutés aux tables du parcours principal
+représentent 978 mots, soit 4,57 min au rythme du § 5. Le budget de référence de 64,04 min atteint 68,61 min avec
+ces répliques. Le transfert de la fresque de la quête secondaire vers la quête principale ne compte qu'une fois.
 
 ## 9. Les oracles et leurs seuils
 

@@ -107,12 +107,14 @@ it('[E194][E252][E500] une collision de la carte bloque un déplacement pourtant
     expect(step(state, scenario, { type: 'move', to: 'village.home' }).state.node).toBe('village.home');
 });
 
-it('[E083][E310][E365][E415] T12 le bloc et deux actions sur les interrupteurs libèrent la clé unique', () => {
+it('[E083][E310][E365][E415] T12 la fresque, le bloc et deux actions sur les interrupteurs libèrent la clé unique', () => {
     const run = playSlice('graine-1');
     let state = newGame(data, 'graine-1');
+    const appuis = new Map<string, number>();
     for (const action of run.actions) {
+        if (action.type === 'press') appuis.set(state.node, (appuis.get(state.node) ?? 0) + 1);
         if (action.type === 'move' && action.to === 'temple.key') {
-            expect(state.flags).toEqual(expect.arrayContaining(['blocks_solved', 'switches_solved']));
+            expect(state.flags).toEqual(expect.arrayContaining(['fresque_solved', 'blocks_solved', 'switches_solved']));
             expect(step(state, data, { type: 'move', to: 'temple.antechamber' }).state).toBe(state);
         }
         state = step(state, data, action).state;
@@ -120,18 +122,18 @@ it('[E083][E310][E365][E415] T12 le bloc et deux actions sur les interrupteurs l
     }
     expect(state.node).toBe('temple.antechamber');
     expect(run.actions.filter(action => action.type === 'push')).toHaveLength(5);
-    expect(run.actions.filter(action => action.type === 'press')).toHaveLength(2);
+    expect(Object.fromEntries(appuis)).toEqual({ 'temple.hall': 2, 'temple.switches': 2 });
     expect(state.flags).toContain('root_key');
     const restored = deserialize(serialize(state));
     const back = step(restored, data, { type: 'move', to: 'temple.key' });
     expect(back.state.node).toBe('temple.key');
     expect(back.state.inventory.root_key).toBe(1);
-    expect(back.lines).not.toContain('Un coffre : la clé de racine !');
+    expect(back.lines).toEqual(['Salle de la clé']);
 });
 
 it('[E201][E202][E211][E240][E366][E377][E870] T13 et T24 le moteur atteint tous les lieux critiques puis retourne au village', () => {
     const { state, log } = playSlice('graine-1', data, 'slice-1.1', true);
-    expect(log).toContain('Églantine : Merci, Pestouille. La lumière est revenue au sanctuaire.');
+    expect(log).toContain('Églantine\u00a0: Merci, Pestouille. La lumière est revenue au sanctuaire.');
     expect(state.node).toBe('village.place');
     expect(state.visited).toEqual(expect.arrayContaining(Object.keys(data.mapLocations!)));
     expect(state.cleared).toContain('temple.boss');

@@ -1,0 +1,92 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { canEnter, gridRoute, newGame, step } from '@pestouille/engine';
+import { defaults } from '../../apps/web/options';
+import { Panel } from '../../apps/web/ui';
+import { data, playSlice } from './slice-bot';
+
+class ElementTemoin {
+    readonly children: ElementTemoin[] = [];
+    readonly dataset: Record<string, string> = {};
+    readonly attributes: Record<string, string> = {};
+    readonly style = {};
+    readonly controls: Map<string, ElementTemoin> = new Map();
+    textContent = '';
+
+    constructor(readonly tag: string) {}
+    setAttribute(key: string, value: string): void { this.attributes[key] = value; }
+    addEventListener = vi.fn();
+    append(...children: ElementTemoin[]): void { this.children.push(...children); }
+    prepend(...children: ElementTemoin[]): void { this.children.unshift(...children); }
+    replaceChildren(): void { this.children.length = 0; }
+    querySelector(selector: string): ElementTemoin | null { return this.controls.get(selector) ?? null; }
+    descendants(): ElementTemoin[] { return this.children.flatMap(child => [child, ...child.descendants()]); }
+}
+
+function interfaceTemoin() {
+    const root = new ElementTemoin('main');
+    const fiche = new ElementTemoin('section');
+    const actions = new ElementTemoin('section');
+    root.controls.set('#fiche', fiche);
+    root.controls.set('#actions', actions);
+    vi.stubGlobal('HTMLElement', ElementTemoin);
+    vi.stubGlobal('HTMLImageElement', class extends ElementTemoin {});
+    vi.stubGlobal('document', {
+        body: new ElementTemoin('body'), createElement: (tag: string) => new ElementTemoin(tag), querySelector: () => null
+    });
+    const panel = new Panel(root as unknown as HTMLElement, () => {}, () => false, () => {}, defaults, () => {});
+    return { panel, fiche, actions };
+}
+
+afterEach(() => { vi.unstubAllGlobals(); });
+
+it.each([
+    ['village.place', 'doyen_choix', 'Aubépin, le doyen'],
+    ['village.inn', 'fete_brioche', "Brioche, l'aubergiste"],
+    ['village.clinic', 'sauge_porteur', "Sauge, l'herboriste"],
+    ['village.place', 'vigie_choix', 'Mirabelle, la guetteuse']
+])('affiche la fonction de %s dans le dialogue %s', (node, activeQuestEvent, titre) => {
+    const { panel, fiche } = interfaceTemoin();
+    panel.ouvrir('dialogue', { ...newGame(data, 'habitants'), node, activeQuestEvent }, data);
+    expect(fiche.descendants().filter(element => element.tag === 'strong').map(element => element.textContent)).toEqual([titre]);
+});
+
+it.each([
+    ['village.place', 'epilogue_flammes'],
+    ['forest.entry', 'retour_foret'],
+    ['forest.glade', 'clairiere_murmures'],
+    ['temple.antechamber', 'antichambre_lumiere']
+])('présente la narration de %s (%s) sans locuteur ni portrait', (node, activeQuestEvent) => {
+    const { panel, fiche } = interfaceTemoin();
+    panel.ouvrir('dialogue', { ...newGame(data, 'narration'), node, activeQuestEvent }, data);
+    const contenu = fiche.descendants();
+    expect(contenu.filter(element => element.tag === 'p').length).toBeGreaterThan(0);
+    expect(contenu.some(element => element.tag === 'strong')).toBe(false);
+    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['panneau-dialogue']);
+    expect(fiche.dataset).not.toHaveProperty('interlocuteur');
+});
+
+it('la fresque démarre sans quête annexe, montre son motif et autorise la clé après deux appuis', () => {
+    const { panel, actions } = interfaceTemoin();
+    const { actions: parcours } = playSlice('fresque');
+    let etat = newGame(data, 'fresque');
+    for (const action of parcours) {
+        etat = step(etat, data, action).state;
+        if (etat.node === 'temple.hall') break;
+    }
+    expect(etat.node).toBe('temple.hall');
+    expect(etat.activeQuestEvent).toBe('fresque');
+    expect(etat.sideQuests?.quest_sanctuaire?.phase).toBe('LOCKED');
+    const accesCle = () => canEnter(data.world, 'temple.key', [...etat.flags, 'blocks_solved', 'switches_solved']);
+    expect(accesCle()).toBe(false);
+    panel.render(etat, data);
+    const indices = () => actions.descendants().filter(element => Object.hasOwn(element.dataset, 'indice'));
+    expect(indices().map(indice => indice.textContent)).toEqual(['Motif à reproduire\u00a0: ● ○ ●']);
+    expect(indices()[0]?.attributes['aria-label']).toContain('allumée, éteinte, allumée');
+    etat = step(etat, data, { type: 'press', index: 0 }).state;
+    expect(accesCle()).toBe(false);
+    etat = step(etat, data, { type: 'press', index: 2 }).state;
+    panel.render(etat, data);
+    expect(indices()).toEqual([]);
+    expect(accesCle()).toBe(true);
+    expect(gridRoute(etat, data, 'temple.blocks')?.length).toBeGreaterThan(0);
+});

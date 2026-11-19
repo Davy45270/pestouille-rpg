@@ -42,7 +42,7 @@ export const GRAINES = ['graine-1', 'graine-3', 'alpha', 'beta-7'] as const;
 export const plusCourte = (durees: Record<string, number>): [string, number] =>
     Object.entries(durees).reduce((min, e) => (e[1] < min[1] ? e : min));
 
-it.fails('[E046 à coder][E304 à coder] sur quatre graines dont beta-7, la partie la plus courte dure au moins 60 minutes', () => {
+it('[E046][E304] sur quatre graines dont beta-7, la partie la plus courte dure au moins 60 minutes', () => {
     const c = constantes(readFileSync(DOC, 'utf8'));
     const durees = Object.fromEntries(GRAINES.map(g => [g, estimer(c, g).total_min]));
     console.log(`RYTHME-GRAINES ${JSON.stringify(durees)}`);

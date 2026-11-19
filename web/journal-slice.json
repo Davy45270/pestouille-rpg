@@ -661,6 +661,14 @@
         "to": "temple.hall"
       },
       {
+        "type": "press",
+        "index": 0
+      },
+      {
+        "type": "press",
+        "index": 2
+      },
+      {
         "type": "move",
         "to": "temple.blocks"
       },

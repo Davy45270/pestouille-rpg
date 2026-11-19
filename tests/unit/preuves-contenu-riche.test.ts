@@ -344,7 +344,7 @@ describe('remplissage : la profondeur vient du contenu', () => {
         const d = copie(dico);
         const premiere = Object.values(d)[0]!.fr![0]!;
         d.copie = { fr: [`${premiere}  `], en: ['copy'] };
-        expect(lignesDupliquees(scene, d)).toEqual([premiere]);
+        expect(lignesDupliquees(scene, d)).toEqual([premiere.replaceAll('\u00a0', ' ')]);
         const s = copie(scene);
         const repos = s.nodes['village.clinic']!.event!.lines![0]!;
         s.nodes['forest.camp']!.event!.lines = [repos];
@@ -401,7 +401,7 @@ describe('le temple et ses énigmes', () => {
         expect(enigmesResolues([pas('temple.blocks'), pas('temple.switches'), pas('temple.blocks')])).toHaveLength(2);
     });
     // E388 « trois énigmes, clé » : la clé ne s'atteint qu'après les trois. La fresque est obligatoire.
-    it.fails('[E388 à coder] la salle de la clé reste fermée tant que la fresque n\'est pas résolue', () => {
+    it('[E388] la salle de la clé reste fermée tant que la fresque n\'est pas résolue', () => {
         expect(cleOuverte(data.world, ['party_four', 'blocks_solved', 'switches_solved'])).toBe(false);
         expect(cleOuverte(data.world, ['party_four', ...ENIGMES_DU_TEMPLE])).toBe(true);
     });
@@ -412,7 +412,7 @@ describe('le temple et ses énigmes', () => {
     });
 
     // Pour un enfant de CE2 : deux ou trois appuis, pas un seul, pas un casse-tête.
-    it.fails('[E388 à coder] la fresque demande deux ou trois appuis, jamais un seul', () => {
+    it('[E388] la fresque demande deux ou trois appuis, jamais un seul', () => {
         const fresque = newPuzzle('switches', 'fresque') as SwitchesState;
         expect(solved(fresque), 'la fresque n\'est pas résolue au départ').toBe(false);
         expect(appuisMinimum(fresque)).toBeGreaterThanOrEqual(2);
@@ -498,6 +498,26 @@ describe('[plan] le budget du plan de contenu', () => {
     it('se recalcule depuis le modèle de rythme et tombe entre 60 et 70 minutes', () => {
         const { erreurs, total } = verifierBudget(readFileSync(PLAN, 'utf8'), c());
         expect(erreurs).toEqual([]);
+        expect(total).toBeGreaterThanOrEqual(60);
+        expect(total).toBeLessThanOrEqual(70);
+    });
+    it('les nouvelles scènes jouées figurent dans les tables et leur lecture reste dans le budget', () => {
+        const plan = readFileSync(PLAN, 'utf8');
+        const ids = ['lila_essai', 'borin_essai', 'nox_reperes', 'sanctuaire_gravure',
+            'roncier_gardien', 'flamme_abri', 'flamme_lanterne'];
+        const journal = new Set(parcours().journal.flatMap(pas => pas.lignes));
+        const lignesPlan = plan.split('\n');
+        let ajout = 0;
+        for (const id of ids) {
+            const ligne = lignesPlan.find(l => l.startsWith(`| \`${id}\` |`));
+            const texte = dico[id]?.fr;
+            if (!texte) throw new Error(`Dialogue français absent : ${id}`);
+            const compte = texte.reduce((n, l) => n + mots(l), 0);
+            expect(ligne?.split('|').slice(4, 6).map(Number), id).toEqual([texte.length, compte]);
+            expect(texte.every(l => journal.has(l)), id).toBe(true);
+            ajout += compte;
+        }
+        const total = verifierBudget(plan, c()).total + ajout / motsParMinute();
         expect(total).toBeGreaterThanOrEqual(60);
         expect(total).toBeLessThanOrEqual(70);
     });

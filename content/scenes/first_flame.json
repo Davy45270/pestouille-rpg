@@ -30,7 +30,7 @@
     "village.place": {"name": "Place du village", "dialogueId": "appel_eglantine", "event": {"kind": "talk", "speaker": "Églantine", "lines": []}, "questEvents": [
       {"id": "appel_eglantine", "questId": "quest_first_flame", "dialogueId": "appel_eglantine", "event": {"kind": "talk", "speaker": "Églantine", "lines": []}},
       {"id": "doyen_tutoriel", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "dialogueId": "doyen_tutoriel"},
-      {"id": "doyen_choix", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": [], "choices": [{"id": "doyen_choix_a", "flag": "doyen_choix_choisi", "dialogueId": "doyen_choix", "label": "Commencer par l’auberge"}, {"id": "doyen_choix_b", "flag": "doyen_choix_choisi", "dialogueId": "doyen_choix_b", "label": "Commencer par la forge"}]}},
+      {"id": "doyen_choix", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": [], "choices": [{"id": "doyen_choix_a", "flag": "doyen_choix_choisi", "dialogueId": "doyen_choix", "label": "Commencer par l'auberge"}, {"id": "doyen_choix_b", "flag": "doyen_choix_choisi", "dialogueId": "doyen_choix_b", "label": "Commencer par la forge"}]}},
       {"id": "prologue_depart", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "prologue_depart"},
       {"id": "vigie_mirabelle", "questId": "quest_vigie", "event": {"kind": "talk", "speaker": "Mirabelle", "lines": []}, "targetId": "mirabelle", "dialogueId": "vigie_mirabelle"},
       {"id": "vigie_choix", "questId": "quest_vigie", "event": {"kind": "talk", "speaker": "Mirabelle", "lines": [], "choices": [{"id": "vigie_choix_a", "flag": "vigie_choix_choisi", "dialogueId": "vigie_choix", "label": "Promettre de revenir"}, {"id": "vigie_choix_b", "flag": "vigie_choix_choisi", "dialogueId": "vigie_choix_b", "label": "Confier la garde du village"}]}},
@@ -38,7 +38,8 @@
       {"id": "reunion_conseil", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "requires": ["party_four"], "dialogueId": "reunion_conseil"},
       {"id": "reunion_devise", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Aubépin", "lines": [], "choices": [{"id": "reunion_devise_a", "flag": "reunion_devise_choisi", "dialogueId": "reunion_devise", "label": "On avance ensemble"}, {"id": "reunion_devise_b", "flag": "reunion_devise_choisi", "dialogueId": "reunion_devise_b", "label": "Une lumière pour quatre"}]}, "requires": ["party_four"]},
       {"id": "reunion_depart", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "requires": ["party_four"], "dialogueId": "reunion_depart"},
-      {"id": "epilogue_flammes", "questId": "quest_first_flame", "dialogueId": "epilogue_flammes", "requires": ["flame_1"], "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}},
+      {"id": "flamme_lanterne", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "dialogueId": "flamme_lanterne", "requires": ["flame_1"]},
+      {"id": "epilogue_flammes", "questId": "quest_first_flame", "dialogueId": "epilogue_flammes", "requires": ["flame_1"], "event": {"kind": "talk", "lines": []}},
       {"id": "doyen_benediction", "questId": "quest_first_flame", "dialogueId": "doyen_benediction", "requires": ["flame_1"], "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}},
       {"id": "fete_lucioles", "questId": "quest_retour", "event": {"kind": "talk", "speaker": "Mirabelle", "lines": []}, "dialogueId": "fete_lucioles"},
       {"id": "fete_doyen", "questId": "quest_retour", "after": ["fete_sauge"], "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "dialogueId": "fete_doyen"},
@@ -47,6 +48,7 @@
     "village.home": {"name": "Maison de Nox", "event": {"kind": "join", "hero": "nox", "step": "meet_nox", "lines": []}, "dialogueIds": ["nox_carte"], "questEvents": [
       {"id": "nox_indice", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Nox", "lines": [], "choices": [{"id": "nox_indice_a", "flag": "nox_indice_choisi", "dialogueId": "nox_indice", "label": "Chercher sous le lit"}, {"id": "nox_indice_b", "flag": "nox_indice_choisi", "dialogueId": "nox_indice_b", "label": "Chercher dans le chapeau"}]}},
       {"id": "nox_sentiers", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "nox_sentiers"},
+      {"id": "nox_reperes", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "nox_reperes"},
       {"id": "alliage_nox", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "alliage_nox"}
     ]},
     "village.clinic": {"name": "Dispensaire", "event": {"kind": "rest", "lines": ["Le groupe se repose. PV et PM rendus."]}, "questEvents": [
@@ -58,23 +60,25 @@
     "village.forge": {"name": "Forge", "event": {"kind": "join", "hero": "borin", "step": "meet_borin", "lines": []}, "dialogueIds": ["forge_froide"], "questEvents": [
       {"id": "borin_souffle", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Pestouille", "lines": [], "choices": [{"id": "borin_souffle_a", "flag": "borin_souffle_choisi", "dialogueId": "borin_souffle", "label": "Souffler doucement"}, {"id": "borin_souffle_b", "flag": "borin_souffle_choisi", "dialogueId": "borin_souffle_b", "label": "Souffler très fort"}]}},
       {"id": "borin_bouclier", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "borin_bouclier"},
+      {"id": "borin_essai", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "borin_essai"},
       {"id": "alliage_borin", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "alliage_borin"}
     ]},
     "village.inn": {"name": "Auberge", "event": {"kind": "join", "hero": "lila", "step": "meet_lila", "lines": [], "jobDialogues": {"mage": "lila_voie", "healer": "lila_voie_b"}}, "dialogueIds": ["auberge_brioche", "lila_rencontre"], "questEvents": [
+      {"id": "lila_essai", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "lila_essai"},
       {"id": "alliage_lila", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "alliage_lila"},
       {"id": "fete_brioche", "questId": "quest_retour", "after": ["fete_lucioles"], "event": {"kind": "talk", "speaker": "Brioche", "lines": []}, "dialogueId": "fete_brioche"}
     ]},
     "village.forest_gate": {"name": "Porte de la forêt"},
     "forest.entry": {"name": "Orée", "event": {"kind": "battle", "encounter": "forest_intro", "tutorialRecruit": true, "lines": []}, "dialogueIds": ["foret_murmures", "oree_moussin"], "questEvents": [
       {"id": "premier_niveau", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "premier_niveau"},
-      {"id": "retour_foret", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "requires": ["flame_1"], "dialogueId": "retour_foret"},
+      {"id": "retour_foret", "questId": "quest_first_flame", "event": {"kind": "talk", "lines": []}, "requires": ["flame_1"], "dialogueId": "retour_foret"},
       {"id": "oree_traces", "questId": "quest_oree", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "oree_traces"},
       {"id": "oree_sentier", "questId": "quest_oree", "requiresInteraction": true, "event": {"kind": "battle", "encounter": "oree_sentier"}},
       {"id": "oree_apres", "questId": "quest_oree", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "oree_apres"}
     ]},
     "forest.glade": {"name": "Clairière", "event": {"kind": "battle", "encounter": "forest_glade", "lines": []}, "dialogueIds": ["clairiere_entree"], "questEvents": [
-      {"id": "clairiere_murmures", "questId": "quest_clairiere", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "clairiere_murmures"},
-      {"id": "clairiere_ecoute", "questId": "quest_clairiere", "event": {"kind": "talk", "speaker": "Pestouille", "lines": [], "choices": [{"id": "clairiere_ecoute_a", "flag": "clairiere_ecoute_choisi", "dialogueId": "clairiere_ecoute", "label": "Écouter jusqu’au bout"}, {"id": "clairiere_ecoute_b", "flag": "clairiere_ecoute_choisi", "dialogueId": "clairiere_ecoute_b", "label": "Répondre aux arbres"}]}},
+      {"id": "clairiere_murmures", "questId": "quest_clairiere", "event": {"kind": "talk", "lines": []}, "dialogueId": "clairiere_murmures"},
+      {"id": "clairiere_ecoute", "questId": "quest_clairiere", "event": {"kind": "talk", "speaker": "Pestouille", "lines": [], "choices": [{"id": "clairiere_ecoute_a", "flag": "clairiere_ecoute_choisi", "dialogueId": "clairiere_ecoute", "label": "Écouter jusqu'au bout"}, {"id": "clairiere_ecoute_b", "flag": "clairiere_ecoute_choisi", "dialogueId": "clairiere_ecoute_b", "label": "Répondre aux arbres"}]}},
       {"id": "clairiere_phalenes", "questId": "quest_clairiere", "requiresInteraction": true, "event": {"kind": "battle", "encounter": "clairiere_phalenes"}},
       {"id": "clairiere_apres", "questId": "quest_clairiere", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "clairiere_apres"}
     ]},
@@ -83,7 +87,7 @@
       {"id": "moussin_pas", "questId": "quest_moussin", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "moussin_pas"},
       {"id": "moussin_givre", "questId": "quest_moussin", "requiresInteraction": true, "event": {"kind": "battle", "encounter": "moussin_givre"}},
       {"id": "moussin_lit", "questId": "quest_moussin", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "moussin_lit"},
-      {"id": "moussin_reserve", "questId": "quest_moussin", "event": {"kind": "talk", "speaker": "Pestouille", "lines": [], "choices": [{"id": "moussin_reserve_a", "flag": "moussin_reserve_choisi", "dialogueId": "moussin_reserve", "label": "Marcher avec le Moussin"}, {"id": "moussin_reserve_b", "flag": "moussin_reserve_choisi", "dialogueId": "moussin_reserve_b", "label": "Lui montrer la réserve"}]}},
+      {"id": "moussin_reserve", "questId": "quest_moussin", "event": {"kind": "talk", "speaker": "Pestouille", "lines": [], "choices": [{"id": "moussin_reserve_a", "flag": "moussin_reserve_choisi", "dialogueId": "moussin_reserve", "label": "Le garder dans le groupe"}, {"id": "moussin_reserve_b", "flag": "moussin_reserve_choisi", "dialogueId": "moussin_reserve_b", "label": "Lui montrer la réserve"}]}},
       {"id": "source_remous", "questId": "quest_source", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "source_remous"},
       {"id": "source_rafales", "questId": "quest_source", "requiresInteraction": true, "event": {"kind": "battle", "encounter": "source_rafales"}},
       {"id": "source_calme", "questId": "quest_source", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "source_calme"},
@@ -103,9 +107,10 @@
     "forest.temple_gate": {"name": "Porte du temple", "dialogueId": "porte_sanctuaire", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}},
     "temple.hall": {"name": "Grand hall", "questEvents": [
       {"id": "hall_racines", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "hall_racines"},
-      {"id": "fresque_recit", "questId": "quest_sanctuaire", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "fresque_recit"},
-      {"id": "fresque", "questId": "quest_sanctuaire", "requiresInteraction": true, "event": {"kind": "puzzle", "puzzle": "switches", "layout": "fresque", "step": "solve_fresque", "flag": "fresque_solved", "lines": []}},
-      {"id": "fresque_resolue", "questId": "quest_sanctuaire", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "fresque_resolue"},
+      {"id": "sanctuaire_gravure", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "sanctuaire_gravure"},
+      {"id": "fresque_recit", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "fresque_recit"},
+      {"id": "fresque", "questId": "quest_first_flame", "event": {"kind": "puzzle", "puzzle": "switches", "layout": "fresque", "step": "solve_fresque", "flag": "fresque_solved", "lines": []}},
+      {"id": "fresque_resolue", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "fresque_resolue"},
       {"id": "hall_ecriture", "questId": "quest_sanctuaire", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "hall_ecriture"}
     ]},
     "temple.blocks": {"name": "Salle des blocs", "event": {"kind": "puzzle", "puzzle": "blocks", "step": "solve_blocks", "flag": "blocks_solved", "lines": []}, "dialogueIds": ["blocs_consigne"], "questEvents": [
@@ -120,15 +125,17 @@
     ]},
     "temple.key": {"name": "Salle de la clé", "event": {"kind": "chest", "item": "root_key", "flag": "root_key", "step": "find_root_key", "lines": []}, "dialogueIds": ["cle_racine"]},
     "temple.antechamber": {"name": "Antichambre", "event": {"kind": "rest", "lines": ["Une source de lumière. Point de reprise."]}, "questEvents": [
-      {"id": "antichambre_lumiere", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "antichambre_lumiere"},
+      {"id": "antichambre_lumiere", "questId": "quest_first_flame", "event": {"kind": "talk", "lines": []}, "dialogueId": "antichambre_lumiere"},
       {"id": "relais_querelle", "questId": "quest_relais", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "relais_querelle"},
       {"id": "relais_gardiens", "questId": "quest_relais", "requiresInteraction": true, "event": {"kind": "battle", "encounter": "relais_gardiens"}},
       {"id": "relais_reserve", "questId": "quest_relais", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "relais_reserve"},
+      {"id": "roncier_gardien", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "dialogueId": "roncier_gardien"},
       {"id": "roncier_strategie", "questId": "quest_first_flame", "dialogueId": "roncier_strategie", "event": {"kind": "talk", "speaker": "Nox", "lines": []}}
     ]},
     "temple.boss": {"name": "Cœur du temple", "event": {"kind": "boss", "step": "defeat_roncier", "then": "claim_first_flame", "lines": []}, "dialogueIds": ["roncier_reveil"], "questEvents": [
       {"id": "roncier_apaise", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "roncier_apaise"},
-      {"id": "premiere_flamme", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Églantine", "lines": []}, "dialogueId": "premiere_flamme"}
+      {"id": "premiere_flamme", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Églantine", "lines": []}, "dialogueId": "premiere_flamme"},
+      {"id": "flamme_abri", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "flamme_abri", "after": ["premiere_flamme"]}
     ]}
   }
 }

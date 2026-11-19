@@ -14,5 +14,20 @@
     "prismite": "Prismite",
     "riverwisp": "Follet des rivières",
     "stormwing": "Aile d’orage"
+  },
+  "en": {
+    "crystalimp": "Cristalin",
+    "dewdrop": "Gouttine",
+    "emberdrake": "Emberdrake",
+    "flameling": "Flammèche",
+    "groveguard": "Groveguard",
+    "gustling": "Soufflin",
+    "moonmoth": "Moonmoth",
+    "mossling": "Mossling",
+    "nightmoth": "Noctillon",
+    "prismite": "Prismite",
+    "riverwisp": "Riverwisp",
+    "stormwing": "Stormwing",
+    "roncier": "Roncier"
   }
 }

@@ -3,7 +3,7 @@ import type { TilePoint } from './tile-map.ts';
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export interface BlocksState { kind: 'blocks'; map: string[]; player: [number, number]; block: [number, number]; plate: [number, number]; moves: number }
-export interface SwitchesState { kind: 'switches'; on: boolean[]; presses: number }
+export interface SwitchesState { kind: 'switches'; on: boolean[]; presses: number; target?: boolean[] }
 export type PuzzleState = BlocksState | SwitchesState;
 
 const directionDelta: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -24,7 +24,7 @@ export const newBlocks = (): BlocksState => ({
 });
 export const newSwitches = (): SwitchesState => ({ kind: 'switches', on: [false, false, false, false], presses: 0 });
 export const newPuzzle = (id: 'blocks' | 'switches', layout?: 'fresque'): PuzzleState =>
-    id === 'blocks' ? newBlocks() : layout === 'fresque' ? { kind: 'switches', on: [false, false, false], presses: 0 } : newSwitches();
+    id === 'blocks' ? newBlocks() : layout === 'fresque' ? { kind: 'switches', on: [false, false, false], presses: 0, target: [true, false, true] } : newSwitches();
 
 const floor = (s: BlocksState, x: number, y: number): boolean => s.map[y]?.[x] === '.';
 
@@ -46,4 +46,4 @@ export function press(s: SwitchesState, i: number): SwitchesState {
 }
 
 export const solved = (s: PuzzleState): boolean =>
-    s.kind === 'blocks' ? s.block[0] === s.plate[0] && s.block[1] === s.plate[1] : s.on.every(Boolean);
+    s.kind === 'blocks' ? s.block[0] === s.plate[0] && s.block[1] === s.plate[1] : s.on.every((on, i) => on === (s.target?.[i] ?? true));

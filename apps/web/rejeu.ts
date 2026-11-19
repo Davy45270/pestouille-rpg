@@ -19,7 +19,7 @@ function correspond(etape: Etape, s: GameState, next: GameAction | undefined): b
         case 'carte': return s.node === 'village.place' && s.party.length === 4;
         case 'inventaire': return s.node === 'temple.key' && !!s.inventory.root_key;
         case 'foret': return s.node === 'forest.camp' && !s.battle;
-        case 'temple': return s.node === 'temple.hall';
+        case 'temple': return s.node === 'temple.hall' && s.flags.includes('fresque_solved');
         case 'combat': return !!s.battle && !s.battle.units.some(u => u.boss);
         case 'boss': return !!s.battle?.units.some(u => u.boss);
         case 'recrutement': return cibleApaisee(s, next) !== undefined;

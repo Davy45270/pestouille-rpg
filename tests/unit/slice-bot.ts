@@ -1,6 +1,6 @@
 // Bot de test : joue la tranche verticale de bout en bout avec une stratégie simple et déterministe.
 import { buildGameData, type Scene } from '@pestouille/content';
-import { collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
+import { collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, solved, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
 import scene from '../../content/scenes/first_flame.json' with { type: 'json' };
 import world from '../../content/world/first_flame.json' with { type: 'json' };
 import { loadContent } from '../../scripts/load-content.ts';
@@ -125,6 +125,10 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
         for (let i = 0; s.battle && i < 60; i++) run({ type: 'battle', commands: partyCommands(s, d, strategy) });
         if (s.battle) throw new Error(`Combat encore en cours en ${s.node}`);
     };
+    const solveSwitches = (): void => {
+        if (s.puzzle?.kind !== 'switches' || solved(s.puzzle)) return;
+        for (const index of s.puzzle.target ? [0, 2] : [0, 3]) run({ type: 'press', index });
+    };
     const playHere = (): void => {
         for (let count = 0; count < 30; count++) {
             if (s.battle) {
@@ -147,8 +151,8 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
                 for (const dir of BLOCKS) run({ type: 'push', dir });
                 continue;
             }
-            if (s.puzzle?.kind === 'switches' && !s.puzzle.on.every(Boolean)) {
-                for (const index of s.puzzle.on.length === 3 ? [1] : [0, 3]) run({ type: 'press', index });
+            if (s.puzzle?.kind === 'switches' && !solved(s.puzzle)) {
+                solveSwitches();
                 continue;
             }
             const beforeCollect = s;
@@ -200,7 +204,7 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
             playHere();
         } else {
             if (s.puzzle?.kind === 'blocks') for (const dir of BLOCKS) run({ type: 'push', dir });
-            if (s.puzzle?.kind === 'switches') { run({ type: 'press', index: 0 }); run({ type: 'press', index: 3 }); }
+            solveSwitches();
         }
     }
     if (withSideQuests) {

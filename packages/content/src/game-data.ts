@@ -25,6 +25,7 @@ import quest_source from '../../../content/v1.0/quests/quest_source.json' with {
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
 import { solveMap, statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
+import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
 import mvpQuestSource from '../../../content/v1.0/quests/quest_first_flame.json' with { type: 'json' };
 import { resolveBossId } from './aliases.ts';
@@ -123,13 +124,13 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         return configured === undefined ? {} : { balance: structuredClone(configured) };
     };
     const def: BossDef = { phases: { A: phase('A'), B: phase('B'), C: phase('C') } };
-    const namesById: Readonly<Record<string, string>> = locale === 'fr' ? localisation.fr : {};
+    const namesById: Readonly<Record<string, string>> = localisation[locale];
     const names: Record<string, string> = { ...Object.fromEntries(Object.values(creatures).map(c => [c.id, namesById[c.id] ?? c.name])),
         [scene.quest]: mvpQuestSource.title, [mvpQuestSource.id]: mvpQuestSource.title,
         ...Object.fromEntries(sideQuestSources.map(q => [q.id, q.title])),
         ...Object.fromEntries(Object.values(jobs).map(j => [j.id, namesById[j.id] ?? j.name])),
         ...Object.fromEntries(Object.values(items).map(i => [i.id, i.name])), ...Object.fromEntries(Object.values(skills).map(k => [k.id, k.name])),
-        ...Object.fromEntries(Object.entries(scene.heroes).map(([id, h]) => [id, h.name])), [boss.id]: 'Roncier', rejeton: 'Rejeton' };
+        ...Object.fromEntries(Object.entries(scene.heroes).map(([id, h]) => [id, h.name])), [boss.id]: namesById[boss.id] ?? 'Roncier', rejeton: 'Rejeton' };
     const visit = mvpQuestSource.objectives.find(objective => objective.kind === 'visit' && objective.targetId === 'foret_murmures_overworld');
     const defeat = mvpQuestSource.objectives.find(objective => objective.kind === 'defeat' && resolveBossId(objective.targetId) === boss.id);
     if (!visit || !defeat) throw new Error('Objectifs de la quête du MVP introuvables');
@@ -195,7 +196,8 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             balance: entry.balance, ...(entry.tacticalBalance === undefined ? {} : { tacticalBalance: entry.tacticalBalance }),
             reinforcements: entry.reinforcements.map(enemy => foe(enemy.creatureId, enemy.level))
         } satisfies MvpEncounter])),
-        boss: { unit: { id: boss.id, definitionId: boss.id, team: 'enemy', level: 8, stats: scene.bossStats, hp: scene.bossStats.hp, mp: scene.bossStats.mp, element: 'earth', skills: [...new Set(Object.values(def.phases).flat())], recruitable: false, boss: true, affinity: 0 }, def, name: 'Roncier', ...encounterBalance(boss.id) },
+        boss: { unit: { id: boss.id, definitionId: boss.id, team: 'enemy', level: 8, stats: scene.bossStats, hp: scene.bossStats.hp, mp: scene.bossStats.mp, element: 'earth', skills: [...new Set(Object.values(def.phases).flat())], recruitable: false, boss: true, affinity: 0 }, def, name: names[boss.id]!, ...encounterBalance(boss.id) },
+        speakerTitles: Object.fromEntries(Object.values(personnages).map(p => [p.nom, `${p.nom}, ${p.fonction[locale]}`])),
         names, shopItems: Object.fromEntries(Object.values(items).map(i => [i.id, { id: i.id, price: i.price, stackMax: i.stackMax }]))
     };
     return freezeData(structuredClone(data));

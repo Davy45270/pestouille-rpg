@@ -8,9 +8,18 @@
       "properties": {
         "nom": { "type": "string", "minLength": 1 },
         "lieu": { "type": "string", "pattern": "^[a-z]+\\.[a-z_]+$" },
-        "role": { "type": "string", "minLength": 1 }
+        "role": { "type": "string", "minLength": 1 },
+        "fonction": {
+          "type": "object",
+          "properties": {
+            "fr": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["fr", "en"],
+          "additionalProperties": false
+        }
       },
-      "required": ["nom", "lieu", "role"],
+      "required": ["nom", "lieu", "role", "fonction"],
       "additionalProperties": false
     }
   }

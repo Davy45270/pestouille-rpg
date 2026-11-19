@@ -327,14 +327,20 @@ export class Panel {
         const intro = d.nodes[d.world.start]?.event;
         const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
         const eglantine = speaker === 'Églantine' || !speaker;
-        p.dataset.interlocuteur = eglantine ? 'eglantine' : speaker.toLowerCase();
-        const card = node('div', undefined, 'dialogue');
+        const narration = event?.kind === 'talk' && speaker === undefined;
+        const card = node('div', undefined, narration ? 'dialogue narration' : 'dialogue');
         const art = eglantine ? 'eglantine-portrait' : heroArt(speaker.toLowerCase())?.portrait ?? habitants[speaker.toLowerCase()] ?? 'pnj-sage';
         const words = node('div', undefined, 'paroles');
-        words.append(node('strong', speaker ?? 'Églantine'));
+        card.append(spriteImage('panneau-dialogue'));
+        if (!narration) {
+            const name = speaker ?? 'Églantine';
+            p.dataset.interlocuteur = eglantine ? 'eglantine' : name.toLowerCase();
+            words.append(node('strong', d.speakerTitles?.[name] ?? name));
+            card.append(spriteImage(art, name));
+        }
         const lines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
         for (const line of lines) words.append(node('p', line));
-        card.append(spriteImage('panneau-dialogue'), spriteImage(art, speaker ?? 'Églantine'), words);
+        card.append(words);
         p.append(card);
         if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)) {
             for (const choice of event.choices ?? []) {
@@ -478,6 +484,13 @@ export class Panel {
                 row.append(button(t, () => { this.act({ type: 'push', dir }); }, { 'data-dir': dir }));
             }
         } else {
+            if (p.target) {
+                const indice = node('p', 'Motif à reproduire : ' + p.target.map(on => on ? '●' : '○').join(' '));
+                indice.dataset.indice = '';
+                indice.setAttribute('role', 'img');
+                indice.setAttribute('aria-label', 'Motif à reproduire : ' + p.target.map(on => on ? 'allumée' : 'éteinte').join(', '));
+                a.append(indice);
+            }
             p.on.forEach((on, i) => row.append(button(`Lanterne ${i + 1}${on ? ' (allumée)' : ''}`, () => { this.act({ type: 'press', index: i }); }, { 'data-lanterne': String(i) })));
         }
         row.append(button('Recommencer', () => { this.act({ type: 'reset_puzzle' }); }, { 'data-cmd': 'reset_puzzle' }));

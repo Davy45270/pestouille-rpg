@@ -23,7 +23,7 @@ export interface MvpEncounter {
 }
 export interface DialogueChoice { id: string; dialogueId?: string; label?: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
 export type NodeEvent =
-    | { kind: 'talk'; speaker: string; lines: string[]; choices?: readonly DialogueChoice[] }
+    | { kind: 'talk'; speaker?: string; lines: string[]; choices?: readonly DialogueChoice[] }
     | { kind: 'join'; hero: string; step: string; lines: string[]; jobDialogues?: Record<string, string>; jobLines?: Record<string, string[]> }
     | { kind: 'rest'; lines: string[] }
     | { kind: 'battle'; encounter: string; tutorialRecruit?: boolean; recruitment?: { flag: string; minMastery: number }; lines?: string[] }
@@ -50,6 +50,7 @@ export interface GameData {
     encounters: Record<string, EncounterDef>;
     mvpEncounters?: Record<string, MvpEncounter>;
     boss: { unit: Unit; def: BossDef; name: string; balance?: EncounterBalance };
+    speakerTitles?: Readonly<Record<string, string>>;
     names: Record<string, string>; shopItems?: Record<string, ShopItem>;
 }
 export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; job?: string; creature?: CreatureTraits }

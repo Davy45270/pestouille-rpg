@@ -105,6 +105,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .dialogue > [data-sprite="panneau-dialogue"] { width: 100%; grid-column: 2; grid-row: 1; }
 .dialogue > [data-sprite="eglantine-portrait"], .dialogue > [role="img"] { grid-column: 1; grid-row: 1; }
 .dialogue > .illustration { width: 100%; }
+.dialogue.narration > * { grid-column: 1 / -1; }
 .paroles { grid-column: 2; grid-row: 1; margin: 8px; color: var(--sur-or); background: var(--or); border-radius: 12px; padding: 12px; }
 .inventaire { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
 .inventaire li { display: grid; justify-items: center; gap: 4px; padding: 5px; }

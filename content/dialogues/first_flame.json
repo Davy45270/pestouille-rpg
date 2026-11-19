@@ -1,13 +1,13 @@
 {
   "vigie_mirabelle": {
     "fr": [
-      "Mirabelle : Hier soir, j'ai compté les lucioles depuis cette marche. D'habitude, leurs lumières dépassent le toit de la forge.",
-      "Mirabelle : J'en ai vu neuf. Dix, si je compte celle qui s'est posée sur mon nez pendant que je comptais.",
-      "Pestouille : Tu arrives à les reconnaître quand elles passent deux fois devant toi ?",
-      "Mirabelle : Celle au-dessus de la forêt ne bougeait pas comme les autres. Elle brillait tout droit, comme une petite fenêtre ouverte.",
-      "Mirabelle : Puis la brume a traversé les arbres. Quand elle est passée devant la lumière, tout est devenu gris.",
-      "Pestouille : La première flamme est peut-être derrière cette fenêtre. De quel côté regardais-tu exactement ?",
-      "Mirabelle : Par-dessus le toit de l'auberge, juste entre les deux plus grands arbres. Tu peux te mettre à ma place pour voir."
+      "Mirabelle : Hier soir, j'ai compté les lucioles depuis cette marche. D'habitude, leurs lumières dépassent le toit de la forge.",
+      "Mirabelle : J'en ai vu neuf. Dix, si je compte celle qui s'est posée sur mon nez pendant que je comptais.",
+      "Pestouille : Tu arrives à les reconnaître quand elles passent deux fois devant toi ?",
+      "Mirabelle : Celle au-dessus de la forêt ne bougeait pas comme les autres. Elle brillait tout droit, comme une petite fenêtre ouverte.",
+      "Mirabelle : Puis la brume a traversé les arbres. Quand elle est passée devant la lumière, tout est devenu gris.",
+      "Pestouille : La première flamme est peut-être derrière cette fenêtre. De quel côté regardais-tu exactement ?",
+      "Mirabelle : Par-dessus le toit de l'auberge, juste entre les deux plus grands arbres. Tu peux te mettre à ma place pour voir."
     ],
     "en": [
       "Mirabelle: Last night I counted the fireflies from this step. Their lights usually reach higher than the roof of the forge.",
@@ -21,9 +21,9 @@
   },
   "vigie_choix": {
     "fr": [
-      "Pestouille : Je te promets de revenir te dire ce que nous aurons trouvé derrière les arbres, même si je rentre les pattes pleines de boue.",
-      "Mirabelle : Je laisserai le banc libre pour toi. Les taches de boue n'ont jamais empêché une bonne histoire de commencer.",
-      "Mirabelle : Je garderai aussi une feuille pour dessiner la fenêtre, si tu la vois de près."
+      "Pestouille : Je te promets de revenir te dire ce que nous aurons trouvé derrière les arbres, même si je rentre les pattes pleines de boue.",
+      "Mirabelle : Je laisserai le banc libre pour toi. Les taches de boue n'ont jamais empêché une bonne histoire de commencer.",
+      "Mirabelle : Je garderai aussi une feuille pour dessiner la fenêtre, si tu la vois de près."
     ],
     "en": [
       "Pestouille: I promise to come back and tell you what we find beyond those trees, even if my paws are covered in mud.",
@@ -33,9 +33,9 @@
   },
   "vigie_choix_b": {
     "fr": [
-      "Pestouille : Tu voudrais tenir la garde pendant notre absence ? Tu connais le ciel du village mieux que nous tous.",
-      "Mirabelle : Je prendrai mon tabouret pour voir par-dessus la barrière. Et je demanderai à Aubépin de faire la ronde avec moi.",
-      "Mirabelle : S'il arrive quelque chose, je sonnerai la cloche une fois, et Aubépin saura où me trouver."
+      "Pestouille : Tu voudrais tenir la garde pendant notre absence ? Tu connais le ciel du village mieux que nous tous.",
+      "Mirabelle : Je prendrai mon tabouret pour voir par-dessus la barrière. Et je demanderai à Aubépin de faire la ronde avec moi.",
+      "Mirabelle : S'il arrive quelque chose, je sonnerai la cloche une fois, et Aubépin saura où me trouver."
     ],
     "en": [
       "Pestouille: Would you keep watch while we're away? You know the sky above the village better than any of us.",
@@ -45,11 +45,11 @@
   },
   "vigie_signal": {
     "fr": [
-      "Mirabelle : Quand la flamme sera rallumée, les lucioles reviendront. Elles verront le village de très loin, même au-dessus de la brume.",
-      "Mirabelle : J'apporterai mon carnet. Quand je n'aurai plus de place pour écrire leur nombre, je saurai que vous avez réussi.",
-      "Mirabelle : Tu pourras les voir de la forêt aussi. Cherche de petits points jaunes qui descendent au lieu de monter.",
-      "Mirabelle : S'il n'en revient qu'une, je compterai quand même. On ne sait jamais laquelle est chargée de montrer le chemin aux autres.",
-      "Mirabelle : Allez, je te prête ma marche encore un instant. Regarde bien l'endroit avant de partir."
+      "Mirabelle : Quand la flamme sera rallumée, les lucioles reviendront. Elles verront le village de très loin, même au-dessus de la brume.",
+      "Mirabelle : J'apporterai mon carnet. Quand je n'aurai plus de place pour écrire leur nombre, je saurai que vous avez réussi.",
+      "Mirabelle : Tu pourras les voir de la forêt aussi. Cherche de petits points jaunes qui descendent au lieu de monter.",
+      "Mirabelle : S'il n'en revient qu'une, je compterai quand même. On ne sait jamais laquelle est chargée de montrer le chemin aux autres.",
+      "Mirabelle : Allez, je te prête ma marche encore un instant. Regarde bien l'endroit avant de partir."
     ],
     "en": [
       "Mirabelle: When the flame is lit again, the fireflies will come back. They'll see the village from far away, even above the mist.",
@@ -61,20 +61,20 @@
   },
   "reunion_conseil": {
     "fr": [
-      "Aubépin : Posez vos affaires sur le banc, le temps de décider qui fera quoi quand les sentiers deviendront difficiles à suivre.",
-      "Pestouille : Je pourrai éclairer les passages sombres. Mais je ne vois plus où je pose les pieds quand je souffle trop fort.",
-      "Nox : Alors je passerai devant dans les passages étroits. Si je lève la main, arrêtez-vous là où vous êtes.",
-      "Borin : Je sais tenir un bouclier dans un passage étroit. C'est plus facile quand personne ne me marche sur les talons.",
-      "Lila : Je resterai assez près pour voir si quelqu'un se fatigue. Un sort de soin demande moins d'effort quand on n'attend pas trop.",
-      "Nox : Si on trouve une rivière, je chercherai où traverser. Borin, tu prêteras ton bras à celui qui glisse ?",
-      "Borin : Bien sûr. Je passerai le bouclier à côté, pour qu'il ne nous entraîne pas tous les deux dans l'eau.",
-      "Pestouille : Et si la brume nous sépare, on s'appelle par nos noms. On attend une réponse avant de faire un pas.",
-      "Lila : On peut compter à voix haute à chaque passage. Je veux entendre quatre voix avant que Nox reparte.",
-      "Aubépin : Vous avez trouvé comment vous aider. Maintenant, choisissez les mots qui vous le rappelleront quand vous serez pressés."
+      "Aubépin : Posez vos affaires sur le banc, le temps de décider qui fera quoi quand les sentiers deviendront difficiles à suivre.",
+      "Pestouille : Je pourrai éclairer les passages sombres. Mais je ne vois plus où je pose les pieds quand je souffle trop fort.",
+      "Nox : Alors je passerai devant dans les passages étroits. Si je lève la main, arrêtez-vous là où vous êtes.",
+      "Borin : Je sais tenir un bouclier dans un passage étroit. C'est plus facile quand personne ne me marche sur les talons.",
+      "Lila : Je resterai assez près pour voir si quelqu'un se fatigue. Un sort de soin demande moins d'effort quand on n'attend pas trop.",
+      "Nox : Si on trouve une rivière, je chercherai où traverser. Borin, tu prêteras ton bras à celui qui glisse ?",
+      "Borin : Bien sûr. Je passerai le bouclier à côté, pour qu'il ne nous entraîne pas tous les deux dans l'eau.",
+      "Pestouille : Et si la brume nous sépare, on s'appelle par nos noms. On attend une réponse avant de faire un pas.",
+      "Lila : On peut compter à voix haute à chaque passage. Je veux entendre quatre voix avant que Nox reparte.",
+      "Aubépin : Vous avez trouvé comment vous aider. Maintenant, choisissez les mots qui vous le rappelleront quand vous serez pressés."
     ],
     "en": [
       "Aubépin: Set your things on the bench while we decide who will do what when the paths grow hard to follow.",
-      "Pestouille: I can light up dark passages. But I can't see where my feet are going when I breathe too hard.",
+      "Pestouille: I can light up dark passages. But I can't see where my feet are going when I blow too hard.",
       "Nox: Then I'll go first through narrow gaps. If I raise my hand, stop right where you are.",
       "Borin: I know how to hold a shield in a narrow passage. It's easier when nobody treads on my heels.",
       "Lila: I'll stay close enough to see when someone gets tired. A healing spell is easier if you don't wait too long.",
@@ -87,9 +87,9 @@
   },
   "reunion_devise": {
     "fr": [
-      "Pestouille : « On avance ensemble. » Trois mots suffisent pour que je me retourne quand je prends de l'avance.",
-      "Aubépin : On avance ensemble ! Je le dirai au village quand on me demandera comment trois amis ont suivi un dragon dans les bois.",
-      "Pestouille : Dis-leur que, d'après notre carte, c'est le dragon qui suivra Nox. Il en sera très fier."
+      "Pestouille : « On avance ensemble. » Trois mots suffisent pour que je me retourne quand je prends de l'avance.",
+      "Aubépin : On avance ensemble ! Je le dirai au village quand on me demandera comment trois amis ont suivi un dragon dans les bois.",
+      "Pestouille : Dis-leur que, d'après notre carte, c'est le dragon qui suivra Nox. Il en sera très fier."
     ],
     "en": [
       "Pestouille: “We go together.” Three words are enough to make me look back if I get ahead.",
@@ -99,38 +99,38 @@
   },
   "reunion_devise_b": {
     "fr": [
-      "Pestouille : « Une lumière pour quatre. » Quelqu'un d'autre pourra porter la flamme si je suis trop fatigué pour souffler.",
-      "Aubépin : Une lumière pour quatre ! Je penserai à vous chaque fois que nous allumerons une lanterne sur la place.",
-      "Pestouille : Alors laisse un bout de mèche. On voudra l'allumer nous-mêmes quand on rapportera la première flamme."
+      "Pestouille : « Une lumière pour quatre. » Quelqu'un d'autre pourra porter la flamme si je suis trop fatigué pour souffler.",
+      "Aubépin : Une lumière pour quatre ! Je penserai à vous chaque fois que nous allumerons une lanterne sur la place.",
+      "Pestouille : Alors laisse un bout de mèche. On voudra l'allumer nous-mêmes quand on rapportera la première flamme."
     ],
     "en": [
-      "Pestouille: “One light for four.” Someone else can carry the flame if I'm too tired to breathe it.",
+      "Pestouille: “One light for four.” Someone else can carry the flame if I'm too tired to blow.",
       "Aubépin: One light for four! I'll think of you every time we light a lantern in the square.",
       "Pestouille: Then leave a bit of wick for us. We'll want to light it ourselves when we bring back the first flame."
     ]
   },
   "reunion_depart": {
     "fr": [
-      "Nox : La porte de la forêt est par là. Tu peux remettre ce banc à sa place, Borin ?",
-      "Borin : Je croyais qu'on avançait ensemble. Le banc montre du doigt un autre banc que tu n'as pas remis en place.",
-      "Nox : D'accord, tu prends un bout et moi l'autre. Mais si le banc te marche sur les talons, ce n'est pas de ma faute."
+      "Nox : La porte de la forêt est par là. Tu peux remettre ce banc à sa place, Borin ?",
+      "Borin : Je croyais qu'on avançait ensemble. Tu prends un bout, je prends l'autre.",
+      "Nox : D'accord, je prends le bout près de la marche. Dis-moi quand tu soulèves, sinon on va se marcher sur les pieds."
     ],
     "en": [
       "Nox: The forest gate is that way. Can you put this bench back, Borin?",
-      "Borin: I thought we were going together. The bench is pointing at another bench you didn't put back.",
-      "Nox: All right, you take one end and I'll take the other. But if the bench treads on your heels, it isn't my fault."
+      "Borin: I thought we were going together. You take one end, I'll take the other.",
+      "Nox: All right, I'll take the end by the step. Tell me when you lift, or we'll step on each other's toes."
     ]
   },
   "sauge_panier": {
     "fr": [
-      "Sauge : Approche, Pestouille. Je prépare des herbes pour la route. Tu vois la petite feuille ronde au bord du panier ?",
-      "Sauge : C'est celle que tu peux employer en combat. Elle sert à rendre des forces à un ami qui a pris un coup.",
-      "Pestouille : Si je sens que mes jambes tremblent, je peux en prendre une pour moi, ou il faut que quelqu'un me la donne ?",
-      "Sauge : Tu peux la prendre toi-même. Ouvre les objets pendant ton tour, choisis l'herbe, puis indique qui tu veux soigner.",
-      "Sauge : Vérifie le nom avant de donner la feuille. On se trompe facilement quand tout le monde parle à la fois.",
-      "Pestouille : Je pensais qu'il fallait la faire griller. Tout ce qui se mange est meilleur un peu grillé, dit Brioche.",
-      "Sauge : Garde le feu pour son pain. Les bords de cette feuille se recroquevillent à la chaleur et perdent leur jus.",
-      "Sauge : Tu peux ramasser celle-ci. Laisse les deux petites dans leur pot, le temps qu'elles deviennent aussi grandes que ta griffe."
+      "Sauge : Approche, Pestouille. Je prépare des herbes pour la route. Tu vois la petite feuille ronde au bord du panier ?",
+      "Sauge : C'est celle que tu peux employer en combat. Elle sert à rendre des forces à un ami qui a pris un coup.",
+      "Pestouille : Si je sens que mes jambes tremblent, je peux en prendre une pour moi, ou il faut que quelqu'un me la donne ?",
+      "Sauge : Tu peux la prendre toi-même. Ouvre les objets pendant ton tour, choisis l'herbe, puis indique qui tu veux soigner.",
+      "Sauge : Vérifie le nom avant de donner la feuille. On se trompe facilement quand tout le monde parle à la fois.",
+      "Pestouille : Je pensais qu'il fallait la faire griller. Tout ce qui se mange est meilleur un peu grillé, dit Brioche.",
+      "Sauge : Garde le feu pour son pain. Les bords de cette feuille se recroquevillent à la chaleur et perdent leur jus.",
+      "Sauge : Tu peux ramasser celle-ci. Laisse les deux petites dans leur pot, le temps qu'elles deviennent aussi grandes que ta griffe."
     ],
     "en": [
       "Sauge: Come closer, Pestouille. I'm packing herbs for the road. See the little round leaf at the edge of the basket?",
@@ -145,9 +145,9 @@
   },
   "sauge_porteur": {
     "fr": [
-      "Pestouille : Je porterai le panier moi-même. Si je le garde sous mon aile, je pourrai l'attraper sans défaire mon sac.",
-      "Sauge : Passe l'anse autour de ton bras, et garde le panier de l'autre côté quand tu fais du feu.",
-      "Pestouille : Ça marche. On saura où chercher même si on doit ouvrir le panier dans le noir."
+      "Pestouille : Je porterai le panier moi-même. Si je le garde sous mon aile, je pourrai l'attraper sans défaire mon sac.",
+      "Sauge : Passe l'anse autour de ton bras, et garde le panier de l'autre côté quand tu fais du feu.",
+      "Pestouille : Ça marche. On saura où chercher même si on doit ouvrir le panier dans le noir."
     ],
     "en": [
       "Pestouille: I'll carry the basket myself. If I keep it under my wing, I can reach it without undoing my bag.",
@@ -157,9 +157,9 @@
   },
   "sauge_porteur_b": {
     "fr": [
-      "Pestouille : Borin aura de la place à côté de son bouclier. Je lui demanderai de garder le panier bien droit.",
-      "Sauge : Dis-lui de passer l'anse sous la sangle du bouclier. Il pourra sortir les feuilles sans tout poser par terre.",
-      "Pestouille : Je lui montrerai quelle feuille prendre pour moi. Mes bras sont trop courts pour aller chercher derrière son dos."
+      "Pestouille : Borin aura de la place à côté de son bouclier. Je lui demanderai de garder le panier bien droit.",
+      "Sauge : Dis-lui de passer l'anse sous la sangle du bouclier. Il pourra sortir les feuilles sans tout poser par terre.",
+      "Pestouille : Je lui montrerai quelle feuille prendre pour moi. Mes bras sont trop courts pour aller chercher derrière son dos."
     ],
     "en": [
       "Pestouille: Borin has room beside his shield. I'll ask him to keep the basket upright.",
@@ -169,10 +169,10 @@
   },
   "sauge_conseil": {
     "fr": [
-      "Sauge : Si les herbes s'épuisent, cherche un point de reprise. Vous pouvez toujours revenir à mon dispensaire tant que vous êtes près du village.",
-      "Sauge : Dans la forêt, arrêtez-vous au campement. Le feu vous aidera à reprendre des forces avant de retrouver le sentier.",
-      "Sauge : Au temple, cherche la lumière dans l'antichambre. On m'a dit qu'on peut y faire une halte à l'abri des ronces.",
-      "Sauge : Rappelez-vous ces trois endroits. Quand la fatigue vous fait oublier les noms, la carte est là pour ça."
+      "Sauge : Si les herbes s'épuisent, cherchez un point de reprise. Vous pouvez toujours revenir à mon dispensaire tant que vous êtes près du village.",
+      "Sauge : Dans la forêt, arrêtez-vous au campement. Le feu vous aidera à reprendre des forces avant de retrouver le sentier.",
+      "Sauge : Au temple, cherchez la lumière dans l'antichambre. On m'a dit qu'on peut y faire une halte à l'abri des ronces.",
+      "Sauge : Rappelez-vous ces trois endroits. Quand la fatigue vous fait oublier les noms, la carte est là pour ça."
     ],
     "en": [
       "Sauge: If you run out of herbs, look for a checkpoint. You can always come back to my clinic while you're near the village.",
@@ -183,32 +183,32 @@
   },
   "oree_traces": {
     "fr": [
-      "Nox : Trois marques en demi-lune, ici. Regarde la terre repoussée derrière chacune. Le Garde-bosquet allait vers le sentier, pas vers nous.",
-      "Pestouille : Et ces petits traits à côté ? On dirait qu'un oiseau a traîné une plume dans la terre molle.",
-      "Nox : Les feuilles sont retournées du même côté. Un Soufflin a dû passer tout près du sol pour les faire voler ensemble.",
-      "Pestouille : Je vois le Garde-bosquet ! Il a fermé les yeux, mais les feuilles qui lui tombent sur le museau le font éternuer.",
-      "Nox : Le Soufflin recommence chaque fois qu'il se rendort. À force de tourner, ils ont fini par prendre toute la largeur du chemin.",
-      "Pestouille : Approchons par le côté, là où les branches sont basses. On pourra les distraire sans piétiner toutes les traces."
+      "Nox : Trois marques en demi-lune, ici. Regarde la terre repoussée derrière chacune. Le Garde-bosquet allait vers le sentier, pas vers nous.",
+      "Pestouille : Et ces petits traits à côté ? On dirait qu'un oiseau a traîné une plume dans la terre molle.",
+      "Nox : Les feuilles sont retournées du même côté. Un Soufflin a dû passer tout près du sol pour les faire voler ensemble.",
+      "Pestouille : Je vois le Garde-bosquet ! Il a fermé les yeux, mais les feuilles qui lui tombent sur le museau le font éternuer.",
+      "Nox : Le Soufflin recommence chaque fois qu'il se rendort. À force de tourner, ils ont fini par prendre toute la largeur du chemin.",
+      "Pestouille : Approchons par le côté, là où les branches sont basses. On pourra les distraire sans piétiner toutes les traces."
     ],
     "en": [
-      "Nox: Three half-moon prints, here. Look at the dirt pushed up behind each one. The Grove Guard was heading for the path, away from us.",
+      "Nox: Three half-moon prints, here. Look at the dirt pushed up behind each one. The Groveguard was heading for the path, away from us.",
       "Pestouille: What about these little lines beside them? They look as if a bird dragged a feather through the soft dirt.",
-      "Nox: The leaves are all flipped the same way. A Gustling must have swept close to the ground to blow them about together.",
-      "Pestouille: I can see the Grove Guard! Its eyes are shut, but the leaves falling on its nose are making it sneeze.",
-      "Nox: The Gustling starts again every time it drifts off. With all that turning, they've ended up taking over the whole path.",
+      "Nox: The leaves are all flipped the same way. A Soufflin must have swept close to the ground to blow them about together.",
+      "Pestouille: I can see the Groveguard! Its eyes are shut, but the leaves falling on its nose are making it sneeze.",
+      "Nox: The Soufflin starts again every time it drifts off. With all that turning, they've ended up taking over the whole path.",
       "Pestouille: Let's come in from the side, where the branches are low. We can distract them without treading all over the tracks."
     ]
   },
   "oree_apres": {
     "fr": [
-      "Nox : Le Soufflin a trouvé des feuilles sèches sous le grand arbre. Il les envoie en l'air, loin du museau de son voisin.",
-      "Borin : Et notre dormeur s'est calé contre la souche. Il reste juste assez de place pour que je passe avec mon bouclier.",
-      "Nox : Je vais mettre une petite lune sur la carte. Le prochain voyageur saura de quel côté contourner leur coin de repos.",
-      "Borin : Écris qu'il faut lever les pieds. J'ai failli lui chatouiller la patte en traînant les miens.",
-      "Nox : Une lune et deux pieds, alors. Je dessinerai les pieds en petit, pour qu'on ne les prenne pas pour un autre chemin."
+      "Nox : Le Soufflin a trouvé des feuilles sèches sous le grand arbre. Il les envoie en l'air, loin du museau de son voisin.",
+      "Borin : Et notre dormeur s'est calé contre la souche. Il reste juste assez de place pour que je passe avec mon bouclier.",
+      "Nox : Je vais mettre une petite lune sur la carte. Le prochain voyageur saura de quel côté contourner leur coin de repos.",
+      "Borin : Écris qu'il faut lever les pieds. J'ai failli lui chatouiller la patte en traînant les miens.",
+      "Nox : Une lune et deux pieds, alors. Je dessinerai les pieds en petit, pour qu'on ne les prenne pas pour un autre chemin."
     ],
     "en": [
-      "Nox: The Gustling found dry leaves under the big tree. It's tossing them into the air, well away from its neighbour's nose.",
+      "Nox: The Soufflin found dry leaves under the big tree. It's tossing them into the air, well away from its neighbour's nose.",
       "Borin: And our sleepy friend has curled up by the stump. There's just enough room for me to get by with my shield.",
       "Nox: I'll put a little moon on the map. The next traveller will know which way to go around their resting spot.",
       "Borin: Write down that they should pick up their feet. I nearly tickled its paw by dragging mine.",
@@ -217,10 +217,10 @@
   },
   "camp_feu": {
     "fr": [
-      "Pestouille : Les branches du dessus sont humides. Prends celles que Nox a ramassées sous le rocher, elles craquent dans les doigts.",
-      "Lila : Je fais un cercle de pierres. Pose les brindilles au milieu, là où les bûches les protègent du vent.",
-      "Pestouille : Je peux viser les brindilles entre ces deux pierres. Recule ton manteau, l'ourlet est presque dans le cercle.",
-      "Lila : Voilà, tu as le champ libre. Essaie de souffler quand le vent s'arrête, entre deux bruissements de feuilles."
+      "Pestouille : Les branches du dessus sont humides. Prends celles que Nox a ramassées sous le rocher, elles craquent dans les doigts.",
+      "Lila : Je fais un cercle de pierres. Pose les brindilles au milieu, là où les bûches les protègent du vent.",
+      "Pestouille : Je peux viser les brindilles entre ces deux pierres. Recule ton manteau, l'ourlet est presque dans le cercle.",
+      "Lila : Voilà, tu as le champ libre. Essaie de souffler quand le vent s'arrête, entre deux bruissements de feuilles."
     ],
     "en": [
       "Pestouille: The sticks on top are damp. Use the ones Nox gathered under the rock. They snap in your fingers.",
@@ -231,8 +231,8 @@
   },
   "camp_flambee": {
     "fr": [
-      "Pestouille : Je vais faire une petite flamme près du sol, juste assez grande pour prendre sous les brindilles.",
-      "Pestouille : Ça chauffe déjà mes pattes. Regarde, deux museaux rouges viennent de se pencher entre les pierres."
+      "Pestouille : Je vais faire une petite flamme près du sol, juste assez grande pour prendre sous les brindilles.",
+      "Pestouille : Ça chauffe déjà mes pattes. Regarde, deux museaux rouges viennent de se pencher entre les pierres."
     ],
     "en": [
       "Pestouille: I'll make a little flame low to the ground, just big enough to catch under the twigs.",
@@ -241,8 +241,8 @@
   },
   "camp_flambee_b": {
     "fr": [
-      "Pestouille : Je donne un souffle rond et franc. Les grosses bûches vont prendre en même temps que les plus fines.",
-      "Pestouille : La lueur a traversé tout le camp. Deux créatures de feu viennent voir qui l'a allumée."
+      "Pestouille : Je donne un souffle rond et franc. Les grosses bûches vont prendre en même temps que les plus fines.",
+      "Pestouille : La lueur a traversé tout le camp. Deux créatures de feu viennent voir qui l'a allumée."
     ],
     "en": [
       "Pestouille: I'll give it one big, steady puff. The thick logs will catch at the same time as the thin ones.",
@@ -251,16 +251,16 @@
   },
   "camp_legende": {
     "fr": [
-      "Nox : Avant que la brume n'arrive, on se dirigeait vers le sanctuaire en suivant une rangée de glands sur les pierres.",
-      "Lila : Qui prenait le temps de poser des glands tout le long du sentier ? Des enfants du village ?",
-      "Nox : Le gardien les laissait tomber de ses branches. Il tendait ses racines jusqu'au chemin quand quelqu'un se perdait parmi les fougères.",
-      "Borin : Une racine, ça fait trébucher. Il devait choisir des gens plus adroits que moi pour leur montrer le chemin.",
-      "Lila : Tu aurais pu la suivre sur le côté. Imagine une main qui montre du doigt, sans faire un seul bruit.",
-      "Nox : Puis un matin, plus de glands sur les pierres. Une ronce avait poussé autour du tronc, serrée comme un lacet mouillé.",
-      "Borin : Si le lacet se serre, il faut détendre les boucles avant de pouvoir tirer dessus. J'en sais quelque chose avec mes bottes.",
-      "Nox : Les brumes ont épaissi. D'autres ronces ont pris racine au-dessus de la première, jusqu'à ce qu'on ne voie plus d'écorce.",
-      "Lila : Peut-être que le gardien connaît encore le chemin sous toutes ces ronces. J'aimerais le lui demander quand il pourra nous entendre.",
-      "Nox : Voilà pourquoi on l'appelle le Roncier. Quand nous le rencontrerons, rappelez-vous qu'il a d'abord poussé pour montrer le chemin."
+      "Nox : Avant que la brume n'arrive, on se dirigeait vers le sanctuaire en suivant une rangée de glands sur les pierres.",
+      "Lila : Qui prenait le temps de poser des glands tout le long du sentier ? Des enfants du village ?",
+      "Nox : Le gardien les laissait tomber de ses branches. Il tendait ses racines jusqu'au chemin quand quelqu'un se perdait parmi les fougères.",
+      "Borin : Une racine, ça fait trébucher. Il devait choisir des gens plus adroits que moi pour leur montrer le chemin.",
+      "Lila : Tu aurais pu la suivre sur le côté. Imagine une main qui montre du doigt, sans faire un seul bruit.",
+      "Nox : Puis un matin, plus de glands sur les pierres. Une ronce avait poussé autour du tronc, serrée comme un lacet mouillé.",
+      "Borin : Si le lacet se serre, il faut détendre les boucles avant de pouvoir tirer dessus. J'en sais quelque chose avec mes bottes.",
+      "Nox : Les brumes ont épaissi. D'autres ronces ont pris racine au-dessus de la première, jusqu'à ce qu'on ne voie plus d'écorce.",
+      "Lila : Peut-être que le gardien connaît encore le chemin sous toutes ces ronces. J'aimerais le lui demander quand il pourra nous entendre.",
+      "Nox : Voilà pourquoi on l'appelle le Roncier. Quand nous le rencontrerons, rappelez-vous qu'il a d'abord poussé pour montrer le chemin."
     ],
     "en": [
       "Nox: Before the mist came, people found the shrine by following a row of acorns on the stones.",
@@ -272,15 +272,15 @@
       "Borin: When a lace is tight, you have to loosen the loops before you can pull it free. My boots taught me that.",
       "Nox: The mist grew thicker. More brambles took root above the first until nobody could see any bark.",
       "Lila: Maybe the guardian still knows the way under all those brambles. I'd like to ask when it can hear us.",
-      "Nox: That's why they call it the Bramble. When we meet it, remember that it first grew to show people the way."
+      "Nox: That's why they call it the Roncier. When we meet it, remember that it first grew to show people the way."
     ]
   },
   "camp_nuit": {
     "fr": [
-      "Borin : Les créatures de la réserve ont trouvé des coins tièdes entre les sacs. Le Moussin s'est fait un oreiller avec ma manche.",
-      "Pestouille : Ne retire pas ton bras trop vite. Quand il rêve, ses petites pattes courent encore même si le reste ne bouge pas.",
-      "Borin : Il peut garder ma manche cette nuit. Tu me réveilleras quand ce sera mon tour de veiller sur le feu.",
-      "Pestouille : Je te ferai signe quand la dernière bûche se fendra. D'ici là, je peux voir le feu et le sentier d'un seul regard."
+      "Borin : Les créatures de la réserve ont trouvé des coins tièdes entre les sacs. Le Moussin s'est fait un oreiller avec ma manche.",
+      "Pestouille : Ne retire pas ton bras trop vite. Quand il rêve, ses petites pattes courent encore même si le reste ne bouge pas.",
+      "Borin : Il peut garder ma manche cette nuit. Tu me réveilleras quand ce sera mon tour de veiller sur le feu.",
+      "Pestouille : Je te ferai signe quand la dernière bûche se fendra. D'ici là, je peux voir le feu et le sentier d'un seul regard."
     ],
     "en": [
       "Borin: The reserve creatures have found warm spots between the bags. The Mossling is using my sleeve as a pillow.",
@@ -294,8 +294,8 @@
       "Sous les grands arbres, le bruit des jeux s'éteint. Un chuchotement descend par les branches, aussi lentement qu'une feuille qui tombe.",
       "Les cimes se penchent les unes vers les autres, et les mots passent de branche en branche sans se perdre.",
       "Une flamme brûlait dans chaque région. Dans les bois, la nôtre éclairait les racines et les gens qui vivaient parmi elles.",
-      "Pour la porter, il fallait une main ouverte. Une main fermée ne voit pas quand une étincelle veut changer de place.",
-      "Le Seigneur des Brumes est arrivé sans lumière. Il a soufflé dans les lanternes pour que personne ne voie où tombaient les flammes.",
+      "Pour la porter, il fallait une main ouverte, prête à la passer à un ami.",
+      "Le Seigneur des Brumes est arrivé sans lumière. Il a soufflé sur les lanternes pour que personne ne voie où tombaient les flammes.",
       "Nos racines ont senti la première étincelle rouler sous la terre. Le sanctuaire l'a gardée entre ses pierres les plus profondes.",
       "Les six autres ont roulé bien plus loin. Même les plus jeunes arbres ne savent pas ce qu'il y a après nos dernières racines.",
       "Un bruissement gagne les feuilles basses. Deux papillons de nuit ouvrent leurs ailes d'un coup, tirés de leur sommeil par tant de voix."
@@ -304,8 +304,8 @@
       "Beneath the tall trees, the sounds of play die away. A whisper falls through the branches as slowly as a leaf.",
       "The treetops lean towards each other, and the words pass from branch to branch without getting lost.",
       "A flame burned in each region. Here in the woods, ours lit the roots and the people who lived among them.",
-      "To carry it, you needed an open hand. A closed hand can't see when a spark wants to move.",
-      "The Lord of Mists arrived without a light. He blew into the lanterns so nobody would see where the flames fell.",
+      "To carry it, you needed an open hand, ready to pass it to a friend.",
+      "The Lord of Mists arrived without a light. He blew out the lanterns so nobody would see where the flames fell.",
       "Our roots felt the first spark roll underground. The shrine kept it between its deepest stones.",
       "The other six rolled much farther away. Even the youngest trees don't know what lies beyond our last roots.",
       "A rustle reaches the low leaves. Two moths spread their wings all at once, woken by so many voices."
@@ -313,38 +313,38 @@
   },
   "clairiere_ecoute": {
     "fr": [
-      "Pestouille : Je vais écouter jusqu'au bout sans remuer la queue. Les branches se rapprochent quand aucun de nous ne fait de bruit.",
-      "Pestouille : La Phalène lunaire n'arrive plus à se poser. Le Noctillon suit chaque murmure comme s'il cherchait une issue."
+      "Pestouille : Je vais écouter jusqu'au bout sans remuer la queue. Les branches se rapprochent quand aucun de nous ne fait de bruit.",
+      "Pestouille : La Phalène lunaire n'arrive plus à se poser. Le Noctillon suit chaque murmure comme s'il cherchait une issue."
     ],
     "en": [
       "Pestouille: I'll listen to the end without swishing my tail. The branches lean closer when none of us makes a sound.",
-      "Pestouille: The Moon Moth can't settle. The Night Moth follows each whisper as if it's looking for a way out."
+      "Pestouille: The Moonmoth can't settle. The Noctillon follows each whisper as if it's looking for a way out."
     ]
   },
   "clairiere_ecoute_b": {
     "fr": [
-      "Pestouille : Nous irons au sanctuaire chercher la première étincelle. Si vous voulez nous guider, pliez une branche du côté du chemin.",
-      "Pestouille : Ma voix a fait sursauter la Phalène lunaire. Le Noctillon s'est envolé derrière elle et tous deux tournent entre les troncs."
+      "Pestouille : Nous irons au sanctuaire chercher la première étincelle. Si vous voulez nous guider, pliez une branche du côté du chemin.",
+      "Pestouille : Ma voix a fait sursauter la Phalène lunaire. Le Noctillon s'est envolé derrière elle et tous deux tournent entre les troncs."
     ],
     "en": [
       "Pestouille: We'll go to the shrine to find the first spark. If you want to guide us, bend a branch towards the path.",
-      "Pestouille: My voice startled the Moon Moth. The Night Moth flew after it and now they're both circling the trunks."
+      "Pestouille: My voice startled the Moonmoth. The Noctillon flew after it and now they're both circling the trunks."
     ]
   },
   "clairiere_apres": {
     "fr": [
-      "Lila : Je baisse un peu ma lumière. Les grandes ombres les font encore tourner, même quand les branches ne bougent plus.",
-      "Nox : Pose la lumière près de cette feuille. La Phalène a essayé trois fois de s'y poser, mais la feuille avait tourné.",
-      "Lila : La voilà immobile. Regarde comment le Noctillon referme ses ailes quand il voit qu'il y a de la place à côté.",
-      "Nox : Les arbres montrent quelque chose au sol. Les bouts de leurs branches pointent tous vers la même ligne de cailloux blancs.",
-      "Lila : Un caillou brille quand je l'éclaire. Il y en a un autre à la sortie, derrière le grand tas de feuilles.",
-      "Nox : C'est la direction de la source. On suivra les cailloux jusqu'à la porte sous laquelle dort la flamme.",
-      "Lila : Je laisse cette lumière ici jusqu'à ce que les papillons s'endorment. Mes yeux se sont habitués au chemin."
+      "Lila : Je baisse un peu ma lumière. Les grandes ombres les font encore tourner, même quand les branches ne bougent plus.",
+      "Nox : Pose la lumière près de cette feuille. La Phalène a essayé trois fois de s'y poser, mais la feuille avait tourné.",
+      "Lila : La voilà immobile. Regarde comment le Noctillon referme ses ailes quand il voit qu'il y a de la place à côté.",
+      "Nox : Les arbres montrent quelque chose au sol. Les bouts de leurs branches pointent tous vers la même ligne de cailloux blancs.",
+      "Lila : Un caillou brille quand je l'éclaire. Il y en a un autre à la sortie, derrière le grand tas de feuilles.",
+      "Nox : C'est la direction de la source. On suivra les cailloux jusqu'à la porte sous laquelle dort la flamme.",
+      "Lila : Je laisse cette lumière ici jusqu'à ce que les papillons s'endorment. Mes yeux se sont habitués au chemin."
     ],
     "en": [
       "Lila: I'll dim my light a little. The big shadows still make them circle, even when the branches stop moving.",
-      "Nox: Put the light near that leaf. The Moon Moth tried to land on it three times, but the leaf had turned.",
-      "Lila: It's still now. Look how the Night Moth folds its wings when it sees there's room beside it.",
+      "Nox: Put the light near that leaf. The Moonmoth tried to land on it three times, but the leaf had turned.",
+      "Lila: It's still now. Look how the Noctillon folds its wings when it sees there's room beside it.",
       "Nox: The trees are showing us something on the ground. The tips of the branches all point at the same line of white pebbles.",
       "Lila: One pebble shines when my light falls on it. There's another at the way out, behind the big pile of leaves.",
       "Nox: That's the way to the spring. We'll follow the pebbles to the door below which the flame sleeps.",
@@ -354,52 +354,52 @@
   "moussin_pas": {
     "fr": [
       "Le Moussin s'enfonce entre les fougères. Ses pattes laissent de petits ronds sombres, tous à la même distance les uns des autres.",
-      "Nox : Là, il a sauté par-dessus une flaque. Ses pattes de derrière sont retombées juste dans les traces de devant.",
+      "Nox : Là, il a sauté par-dessus une flaque. Ses pattes de derrière sont retombées juste dans les traces de devant.",
       "Près de la source, les traces s'arrêtent devant un coussin de mousse. Le Moussin avance le nez, puis recule très vite.",
-      "Nox : C'est son lit. La mousse a pris en glace jusque sous les petites brindilles qu'il avait tirées tout autour.",
+      "Nox : C'est son lit. La mousse a pris en glace jusque sous les petites brindilles qu'il avait tirées tout autour.",
       "Deux silhouettes brillent dans le givre. Un Cristalin dort contre une Prismite, tout près de l'endroit où le Moussin voudrait se coucher.",
-      "Nox : On va leur montrer le rocher de l'autre côté. Là-bas, leur froid pourra faire des dessins sur l'eau sans geler son lit."
+      "Nox : On va leur montrer le rocher de l'autre côté. Là-bas, leur froid pourra faire des dessins sur l'eau sans geler son lit."
     ],
     "en": [
       "The Mossling slips between the ferns. Its feet leave little dark circles, all the same distance apart.",
       "Nox: Here it jumped over a puddle. Its back paws landed right in the prints of its front paws.",
       "Near the spring, the prints stop by a cushion of moss. The Mossling puts out its nose and quickly backs away.",
-      "Nox: It's his bed. The moss has frozen right under the little twigs he pulled around it.",
-      "Two shapes glitter in the frost. A Crystal Imp is sleeping next to a Prismite, right where the Mossling wants to lie down.",
-      "Nox: We'll show them the rock on the other side. There, their cold can draw patterns on the water without freezing his bed."
+      "Nox: It's its bed. The moss has frozen right under the little twigs it pulled around it.",
+      "Two shapes glitter in the frost. A Cristalin is sleeping next to a Prismite, right where the Mossling wants to lie down.",
+      "Nox: We'll show them the rock on the other side. There, their cold can draw patterns on the water without freezing its bed."
     ]
   },
   "moussin_lit": {
     "fr": [
       "La glace cède par petites gouttes. Une brindille se redresse et fait tomber un dernier morceau de givre sur la pierre.",
-      "Lila : Touche la mousse avec le bout du pied. Elle est souple maintenant, même au milieu où la glace était la plus épaisse.",
+      "Lila : Touche la mousse avec le bout du pied. Elle est souple maintenant, même au milieu où la glace était la plus épaisse.",
       "Le Moussin prend son élan, plonge dans la mousse, puis se roule sur le dos en agitant ses pattes dans l'air.",
-      "Lila : Laisse-lui encore un instant. Il essaie tous les coins, comme s'il venait de découvrir qu'il a quatre oreillers à lui tout seul."
+      "Lila : Laisse-lui encore un instant. Il essaie tous les coins, comme s'il venait de découvrir qu'il a quatre oreillers à lui tout seul."
     ],
     "en": [
       "The ice gives way a drop at a time. A twig springs up and knocks one last piece of frost onto the stone.",
       "Lila: Touch the moss with your toe. It's soft now, even in the middle where the ice was thickest.",
       "The Mossling takes a running jump, dives into the moss and rolls onto its back, waving its paws in the air.",
-      "Lila: Give him another moment. He's trying every corner, as if he's just discovered he has four pillows all to himself."
+      "Lila: Give it another moment. It's trying every corner, as if it's just discovered it has four pillows all to itself."
     ]
   },
   "moussin_reserve": {
     "fr": [
-      "Pestouille : Tu peux marcher avec nous jusqu'au camp, si tu as envie de quitter ta mousse un petit moment.",
-      "Nox : Je garderai une place près de nos sacs. Au camp, on pourra voir qui a envie de rejoindre le groupe actif.",
-      "Pestouille : Prends la brindille qui te sert d'oreiller. Quand on reviendra, elle te rappellera où était le meilleur coin."
+      "Pestouille : Tu peux marcher avec nous jusqu'au camp, si tu as envie de quitter ta mousse un petit moment.",
+      "Nox : Il marchera avec nous, dans le groupe. Je lui garde une place à côté de moi.",
+      "Pestouille : Prends la brindille qui te sert d'oreiller. Quand on reviendra, elle te rappellera où était le meilleur coin."
     ],
     "en": [
       "Pestouille: You can walk with us to camp if you feel like leaving your moss for a little while.",
-      "Nox: I'll save a spot beside our bags. At camp we can see who wants to join the active party.",
+      "Nox: It'll walk with us, in the party. I'll keep a spot next to me.",
       "Pestouille: Take the twig you use as a pillow. When we come back, it'll remind you where the best spot was."
     ]
   },
   "moussin_reserve_b": {
     "fr": [
-      "Pestouille : Tu veux attendre avec la réserve au campement ? Tu y trouveras des amis qui savent où ramasser de la mousse sèche.",
-      "Nox : Je dessine le chemin du camp pour toi. Tu le reconnaîtras au cercle de pierres devant le grand arbre.",
-      "Pestouille : On repassera par là avant de repartir. Tu nous montreras quelle place tu as choisie pour la nuit."
+      "Pestouille : Tu veux attendre avec la réserve au campement ? Tu y trouveras des amis qui savent où ramasser de la mousse sèche.",
+      "Nox : Je dessine le chemin du camp pour toi. Tu le reconnaîtras au cercle de pierres devant le grand arbre.",
+      "Pestouille : On repassera par là avant de repartir. Tu nous montreras quelle place tu as choisie pour la nuit."
     ],
     "en": [
       "Pestouille: Would you like to wait with the reserve at camp? You'll find friends there who know where to gather dry moss.",
@@ -409,15 +409,15 @@
   },
   "potager_inonde": {
     "fr": [
-      "Lila : Le carré d'herbes était derrière ces trois pierres. Il y a de l'eau jusqu'au milieu de la plus grande.",
-      "Borin : Regarde la Gouttine sur la souche. Elle attend que le Follet des rivières fasse jaillir l'eau pour sauter dedans.",
-      "Lila : Chaque éclaboussure finit dans le potager. Les feuilles sont couchées dans la boue et ne voient plus le soleil.",
-      "Borin : On peut remettre le petit canal en pente vers le ruisseau. Mais ils recommenceront si on laisse la souche en travers.",
-      "Lila : Attirons-les de l'autre côté d'abord. Ils pourront faire leur cascade entre les galets, loin des racines du potager."
+      "Lila : Le carré d'herbes était derrière ces trois pierres. Il y a de l'eau jusqu'au milieu de la plus grande.",
+      "Borin : Regarde la Gouttine sur la souche. Elle attend que le Follet des rivières fasse jaillir l'eau pour sauter dedans.",
+      "Lila : Chaque éclaboussure finit dans le potager. Les feuilles sont couchées dans la boue et ne voient plus le soleil.",
+      "Borin : On peut remettre le petit canal en pente vers le ruisseau. Mais ils recommenceront si on laisse la souche en travers.",
+      "Lila : Attirons-les de l'autre côté d'abord. Ils pourront faire leur cascade entre les galets, loin des racines du potager."
     ],
     "en": [
       "Lila: The herb patch was behind these three stones. The water is halfway up the tallest one.",
-      "Borin: Look at the Dewdrop on the stump. It's waiting for the River Wisp to splash the water up so it can jump in.",
+      "Borin: Look at the Gouttine on the stump. It's waiting for the Riverwisp to splash the water up so it can jump in.",
       "Lila: Every splash ends up in the herb patch. The leaves are lying in the mud and can't see the sun.",
       "Borin: We can slope the little channel back towards the stream. But they'll start again if we leave the stump across it.",
       "Lila: Let's draw them to the other side first. They can make their waterfall among the pebbles, away from the herb roots."
@@ -425,23 +425,23 @@
   },
   "potager_recolte": {
     "fr": [
-      "Lila : L'eau file vers le ruisseau. Soulève cette grande feuille par la tige, pour que la boue glisse sans la déchirer.",
-      "Lila : Les pieds du milieu ont tenu bon. La Gouttine a même rincé les petites feuilles avant de rejoindre le Follet.",
-      "Lila : Pour ton panier, prends l'herbe qui dépasse de la pierre plate. Ses voisines ont encore besoin de grandir.",
-      "Lila : Replace les pierres sur le bord en laissant un trou au bout. La prochaine pluie saura où sortir."
+      "Lila : L'eau file vers le ruisseau. Soulève cette grande feuille par la tige, pour que la boue glisse sans la déchirer.",
+      "Lila : Les pieds du milieu ont tenu bon. La Gouttine a même rincé les petites feuilles avant de rejoindre le Follet.",
+      "Lila : Pour ton panier, prends l'herbe qui dépasse de la pierre plate. Ses voisines ont encore besoin de grandir.",
+      "Lila : Replace les pierres sur le bord en laissant un trou au bout. La prochaine pluie saura où sortir."
     ],
     "en": [
       "Lila: The water is running into the stream. Lift that big leaf by its stem so the mud slides off without tearing it.",
-      "Lila: The plants in the middle held on. The Dewdrop even rinsed the little leaves before joining the Wisp.",
+      "Lila: The plants in the middle held on. The Gouttine even rinsed the little leaves before joining the Riverwisp.",
       "Lila: For your basket, pick the herb poking over the flat stone. Its neighbours still need time to grow.",
       "Lila: Put the stones back along the edge, leaving a gap at the end. The next rain will know where to go."
     ]
   },
   "potager_recette": {
     "fr": [
-      "Lila : Sauge roule les feuilles dans un linge jusqu'à ce qu'une goutte verte apparaisse. Ça évite d'avoir des bouts d'herbe entre les dents.",
-      "Pestouille : Je peux garder le linge avec le panier. On distinguera le côté propre à la lumière, même si le sac est mouillé.",
-      "Lila : Plie le coin propre vers l'intérieur. Comme ça, même au fond du sac, il sera prêt pour le prochain soin."
+      "Lila : Sauge roule les feuilles dans un linge jusqu'à ce qu'une goutte verte apparaisse. Ça évite d'avoir des bouts d'herbe entre les dents.",
+      "Pestouille : Je peux garder le linge avec le panier. On distinguera le côté propre à la lumière, même si le sac est mouillé.",
+      "Lila : Plie le coin propre vers l'intérieur. Comme ça, même au fond du sac, il sera prêt pour le prochain soin."
     ],
     "en": [
       "Lila: Sauge rolls the leaves in a cloth until a green drop appears. It keeps bits of leaf out of your teeth.",
@@ -452,41 +452,41 @@
   "source_remous": {
     "fr": [
       "Au-dessus de la source, une petite tempête tourne sur elle-même. Les gouttes qui s'en échappent reviennent par le bas.",
-      "Nox : L'Aile d'orage fait le tour du bassin. Chaque fois qu'elle passe entre les rochers, le vent se resserre.",
+      "Nox : L'Aile d'orage fait le tour du bassin. Chaque fois qu'elle passe entre les rochers, le vent se resserre.",
       "Au ras de l'eau, le Soufflin essaie de l'imiter. Il tourne si vite qu'il remonte presque jusqu'à elle.",
-      "Nox : Le Follet des rivières attrape les gouttes. Il les renvoie aussitôt, comme s'il jouait à la balle avec le vent.",
+      "Nox : Le Follet des rivières attrape les gouttes. Il les renvoie aussitôt, comme s'il jouait à la balle avec le vent.",
       "Les trois créatures se rapprochent, et le bassin déborde du côté du chemin. Un filet d'eau emporte les derniers cailloux blancs.",
-      "Nox : Écartons-les du bord. Si le Soufflin se pose, les deux autres verront enfin que le jeu a assez duré."
+      "Nox : Écartons-les du bord. Si le Soufflin se pose, les deux autres verront enfin que le jeu a assez duré."
     ],
     "en": [
       "Above the spring, a tiny storm spins round and round. The drops that escape come back in from below.",
       "Nox: The Stormwing is circling the pool. Each time it passes between the rocks, it squeezes the wind tighter.",
-      "Just above the water, the Gustling tries to copy it. It turns so fast it nearly rises up to the Stormwing.",
-      "Nox: The River Wisp catches the drops. It tosses them straight back, as if it were playing catch with the wind.",
+      "Just above the water, the Soufflin tries to copy it. It turns so fast it nearly rises up to the Stormwing.",
+      "Nox: The Riverwisp catches the drops. It tosses them straight back, as if it were playing catch with the wind.",
       "The three creatures draw closer, and the pool spills over towards the path. A streamlet carries off the last white pebbles.",
-      "Nox: Let's move them away from the edge. If the Gustling lands, the other two will finally see the game has gone on long enough."
+      "Nox: Let's move them away from the edge. If the Soufflin lands, the other two will finally see the game has gone on long enough."
     ]
   },
   "source_calme": {
     "fr": [
-      "Borin : Le vent ne pousse plus contre mon bouclier. J'avais les bras si tendus que je ne m'en étais pas aperçu.",
-      "Lila : Regarde les cercles sur l'eau. Chaque tour est plus large que le précédent, jusqu'à ce qu'il se perde dans les pierres.",
-      "Borin : L'Aile d'orage est perchée au-dessus du Soufflin. Ils regardent leurs reflets en penchant la tête du même côté.",
-      "Lila : Le Follet s'est accroupi au bord pour les imiter. Il tient même ses mains hors de l'eau pour la laisser tranquille.",
-      "Borin : L'eau est si lisse que je vois le dessous des feuilles. Attends, quelque chose éclaire celles du milieu."
+      "Borin : Le vent ne pousse plus contre mon bouclier. J'avais les bras si tendus que je ne m'en étais pas aperçu.",
+      "Lila : Regarde les cercles sur l'eau. Chaque tour est plus large que le précédent, jusqu'à ce qu'il se perde dans les pierres.",
+      "Borin : L'Aile d'orage est perchée au-dessus du Soufflin. Ils regardent leurs reflets en penchant la tête du même côté.",
+      "Lila : Le Follet s'est accroupi au bord pour les imiter. Il tient même ses mains hors de l'eau pour la laisser tranquille.",
+      "Borin : L'eau est si lisse que je vois le dessous des feuilles. Attends, quelque chose éclaire celles du milieu."
     ],
     "en": [
       "Borin: The wind isn't pushing on my shield anymore. My arms were stretched so tight I hadn't noticed.",
       "Lila: Look at the rings on the water. Each one is wider than the last, until it fades among the stones.",
-      "Borin: The Stormwing is perched above the Gustling. They're tilting their heads the same way to look at their reflections.",
-      "Lila: The Wisp crouched at the edge to copy them. It's even keeping its hands out of the water to leave it still.",
+      "Borin: The Stormwing is perched above the Soufflin. They're tilting their heads the same way to look at their reflections.",
+      "Lila: The Riverwisp crouched at the edge to copy them. It's even keeping its hands out of the water to leave it still.",
       "Borin: The water is so smooth I can see the undersides of the leaves. Wait, something is lighting up the ones in the middle."
     ]
   },
   "source_reflet": {
     "fr": [
       "Une lueur rose flotte entre deux feuilles dans le reflet. Le visage d'Églantine se dessine, comme à travers une vitre.",
-      "Pestouille : Elle est encore loin. Je ne vois pas la pièce où elle se trouve, mais je crois qu'elle nous voit.",
+      "Pestouille : Elle est encore loin. Je ne vois pas la pièce où elle se trouve, mais je crois qu'elle nous voit.",
       "Églantine esquisse un sourire. Il reste visible un instant, même après qu'une feuille a troublé la surface."
     ],
     "en": [
@@ -498,36 +498,36 @@
   "fresque_recit": {
     "fr": [
       "Des racines gravées montent depuis le sol jusqu'au plafond. On dirait qu'elles portent la pierre au lieu de pousser dessus.",
-      "Lila : Sur la première pierre, les gens sont petits. Ils passent sous le même arbre avec des paniers de graines.",
+      "Lila : Sur la première pierre, les gens sont petits. Ils passent sous le même arbre avec des paniers de graines.",
       "Plus loin, les paniers sont vides. Leurs graines ont donné des arbres dont les branches se rejoignent en haut de la fresque.",
-      "Lila : Ils ont bâti le sanctuaire sous les arbres. Je reconnais la porte que nous venons de franchir, entre leurs troncs.",
-      "Trois lanternes sont creusées dans la pierre au-dessus de la porte dessinée. Aucune ne brille, même quand Pestouille approche sa flamme.",
-      "Lila : Les lanternes ont de petits fils gravés entre elles. Elles doivent se transmettre la lumière, comme celles de la salle voisine.",
+      "Lila : Ils ont bâti le sanctuaire sous les arbres. Je reconnais la porte que nous venons de franchir, entre leurs troncs.",
+      "Trois lanternes gravées sont éteintes au-dessus de la porte dessinée. Aucune ne brille, même quand Pestouille approche sa flamme.",
+      "Lila : De petits fils relient les lanternes. Regarde les trois signes gravés en dessous. Ils montrent quelles lanternes doivent briller.",
       "Un creux lisse se trouve sous chaque lanterne. Les bords ont été polis par des mains de toutes les tailles.",
-      "Lila : Essaie d'appuyer. Si une lanterne change, regarde aussitôt ses voisines pour savoir lesquelles ont changé avec elle."
+      "Lila : Essaie d'appuyer. Si une lanterne change, regarde aussitôt ses voisines pour savoir lesquelles ont changé avec elle."
     ],
     "en": [
       "Carved roots rise from the floor to the ceiling. They look as if they hold up the stone instead of growing on it.",
       "Lila: On the first stone, the people are tiny. They're crossing under the same tree with baskets of seeds.",
       "Farther along, the baskets are empty. Their seeds have grown into trees whose branches meet above the mural.",
       "Lila: They built the shrine under the trees. I recognise the door we just came through, between their trunks.",
-      "Three lanterns are cut into the stone above the painted door. None shine, even when Pestouille brings its flame close.",
-      "Lila: The lanterns have little wires carved between them. They must share their light, like the ones in the next room.",
+      "Three carved lanterns are dark above the painted door. None shine, even when Pestouille brings his flame close.",
+      "Lila: Little wires link the lanterns. Look at the three marks carved below them. They show which lanterns should shine.",
       "There is a smooth hollow under each lantern. The edges have been polished by hands of all sizes.",
       "Lila: Try pressing one. If a lantern changes, look straight at its neighbours to see which ones changed with it."
     ]
   },
   "fresque_resolue": {
     "fr": [
-      "Les trois lanternes éclairent les sillons les plus fins. Des tiges que personne n'avait vues se dessinent au pied des arbres.",
-      "Nox : Les tiges dessinent un plan. Le trait qui part d'ici se divise là où la racine touche la pierre carrée.",
+      "Les deux lanternes des bords éclairent les sillons les plus fins. Des tiges que personne n'avait vues se dessinent au pied des arbres.",
+      "Nox : Les tiges dessinent un plan. Le trait qui part d'ici se divise là où la racine touche la pierre carrée.",
       "Sur la branche de gauche, la lumière dessine une dalle. Sur celle de droite, elle s'arrête devant une rangée de lanternes.",
-      "Nox : Il faudra passer par la dalle pour rejoindre les lanternes. Ce morceau du plan est caché sous le dessin d'une feuille.",
+      "Nox : Il faudra passer par la dalle pour rejoindre les lanternes. Ce morceau du plan est caché sous le dessin d'une feuille.",
       "La feuille devient transparente à mesure que les lanternes chauffent. Un trait fin relie les deux salles à un petit coffre.",
-      "Nox : Je recopie le coffre sur ma carte. On pourra vérifier qu'on ne s'est pas trompés de porte à la sortie."
+      "Nox : Je recopie le coffre sur ma carte. On pourra vérifier qu'on ne s'est pas trompés de porte à la sortie."
     ],
     "en": [
-      "The three lanterns light up the finest grooves. Stems nobody noticed before appear at the foot of the trees.",
+      "The lanterns at either end light up the finest grooves. Stems nobody noticed before appear at the foot of the trees.",
       "Nox: The stems make a map. The line starting here forks where the root touches the square stone.",
       "On the left branch, the light outlines a slab. On the right, it stops in front of a row of lanterns.",
       "Nox: We'll have to go by the slab to reach the lanterns. This bit of the map is hidden under a drawing of a leaf.",
@@ -537,13 +537,13 @@
   },
   "hall_ecriture": {
     "fr": [
-      "Borin : Les lignes du bas ressemblent à des lettres de la forge. Là, c'est un Q, même si sa queue est en racine.",
-      "Pestouille : Je vois quatre petits cœurs à côté. On dirait les empreintes qu'on a laissées contre la porte en entrant.",
-      "Borin : « Quatre cœurs ouvrent, un seul feu réveille. » Le dernier mot se lit en remontant le long de la tige.",
-      "Pestouille : On a ouvert ensemble. Pour le reste, je garde une étincelle au chaud jusqu'à ce qu'on trouve quoi réveiller."
+      "Borin : Les lignes du bas ressemblent à des lettres de la forge. Là, c'est un Q, même si sa queue est en racine.",
+      "Pestouille : Je vois quatre petits cœurs à côté. On dirait les empreintes qu'on a laissées contre la porte en entrant.",
+      "Borin : « Quatre cœurs ouvrent, un seul feu réveille. » Le dernier mot se lit en remontant le long de la tige.",
+      "Pestouille : On a ouvert ensemble. Pour le reste, je garde une étincelle au chaud jusqu'à ce qu'on trouve quoi réveiller."
     ],
     "en": [
-      "Borin: The lines at the bottom look like letters from the forge. That's a Q, even if its tail is a root.",
+      "Borin: The lines at the bottom look like letters from the forge. That's an F, even if its tail is a root.",
       "Pestouille: I see four little hearts beside it. They look like the marks we left on the door when we came in.",
       "Borin: “Four hearts open, one fire wakes.” You read the last word by following the stem upwards.",
       "Pestouille: We opened it together. For the rest I'll keep a spark warm till we find what needs waking."
@@ -552,64 +552,64 @@
   "dalle_reveil": {
     "fr": [
       "La dalle s'enfonce d'une largeur de doigt. Sous elle, quelque chose se déroule avec le bruit d'une corde qu'on dénoue.",
-      "Borin : Reculez de la jointure. La poussière s'écarte en deux bandes, comme si la pierre respirait pour la première fois depuis longtemps.",
+      "Borin : Reculez de la jointure. La poussière s'écarte en deux bandes, comme si la pierre respirait pour la première fois depuis longtemps.",
       "Une racine soulève un coin de la dalle. Un Garde-bosquet en sort le nez, les yeux encore tout plissés de sommeil.",
       "Un Moussin grogne tout bas derrière lui. La Phalène lunaire se hérisse, surprise par la lumière qui entre dans leur cachette.",
-      "Borin : Ils croient qu'on vient prendre leur abri. Laissez de la place entre nous et le mur pour qu'ils puissent y retourner."
+      "Borin : Ils croient qu'on vient prendre leur abri. Laissez de la place entre nous et le mur pour qu'ils puissent y retourner."
     ],
     "en": [
       "The slab sinks a finger's width. Something uncoils beneath it with the sound of a rope being untied.",
       "Borin: Step away from the seam. The dust is moving aside in two stripes, as if the stone were breathing for the first time in ages.",
-      "A root lifts one corner of the slab. A Grove Guard pokes its nose out, its eyes still wrinkled with sleep.",
-      "A Mossling grumbles softly behind it. The Moon Moth bristles, startled by the light spilling into their hiding place.",
+      "A root lifts one corner of the slab. A Groveguard pokes its nose out, its eyes still wrinkled with sleep.",
+      "A Mossling grumbles softly behind it. The Moonmoth bristles, startled by the light spilling into their hiding place.",
       "Borin: They think we're taking their shelter. Leave room between us and the wall so they can go back to it."
     ]
   },
   "dalle_apres": {
     "fr": [
-      "Nox : La Phalène a retrouvé sa fente sous la pierre. Elle a refermé ses ailes avant même de toucher le sol.",
-      "Lila : Le Moussin l'a suivie. J'entends encore ses pattes sur les racines, mais ses grognements se sont arrêtés.",
-      "Nox : Le Garde-bosquet a laissé un bout de mousse à l'entrée. La prochaine fois, on saura où poser les pieds.",
-      "Lila : Regarde les racines au fond. Elles remontent sous la voûte, mais elles évitent les gardiens quand elles passent près de leur abri.",
-      "Nox : Elles dégagent un passage du côté des lanternes. Le plan de la fresque commençait à cet endroit précis.",
-      "Lila : Empruntons-le sur la pointe des pieds. Le prochain bruit que les gardiens entendront pourra être celui de leurs propres ronflements."
+      "Nox : La Phalène a retrouvé sa fente sous la pierre. Elle a refermé ses ailes avant même de toucher le sol.",
+      "Lila : Le Moussin l'a suivie. J'entends encore ses pattes sur les racines, mais ses grognements se sont arrêtés.",
+      "Nox : Le Garde-bosquet a laissé un bout de mousse à l'entrée. La prochaine fois, on saura où poser les pieds.",
+      "Lila : Regarde les racines au fond. Elles remontent sous la voûte, mais elles évitent les dormeurs quand elles passent près de leur abri.",
+      "Nox : Elles dégagent un passage du côté des lanternes. Le plan de la fresque commençait à cet endroit précis.",
+      "Lila : Empruntons-le sur la pointe des pieds. Le prochain bruit que les dormeurs entendront pourra être celui de leurs propres ronflements."
     ],
     "en": [
-      "Nox: The Moon Moth found its crack below the stone. It folded its wings before it even touched the floor.",
+      "Nox: The Moonmoth found its crack below the stone. It folded its wings before it even touched the floor.",
       "Lila: The Mossling followed it. I can still hear its paws on the roots, but the grumbling has stopped.",
-      "Nox: The Grove Guard left a bit of moss by the entrance. Next time we'll know where to put our feet.",
-      "Lila: Look at the roots at the back. They're rising under the arch, but they miss the guards as they pass near their shelter.",
+      "Nox: The Groveguard left a bit of moss by the entrance. Next time we'll know where to put our feet.",
+      "Lila: Look at the roots at the back. They're rising under the arch, but they miss the sleepers as they pass near their shelter.",
       "Nox: They're clearing a passage towards the lanterns. The map on the mural started at exactly this spot.",
-      "Lila: Let's tiptoe through. The next sound the guards hear can be their own snoring."
+      "Lila: Let's tiptoe through. The next sound the sleepers hear can be their own snoring."
     ]
   },
   "lanternes_coin_sombre": {
     "fr": [
       "La dernière lanterne s'allume. La lumière atteint les bords de la salle et les ombres glissent vers un seul coin.",
-      "Lila : Je vois des ailes repliées derrière ce rebord. Le Noctillon s'est serré contre la pierre pour éviter la lumière.",
+      "Lila : Je vois des ailes repliées derrière ce rebord. Le Noctillon s'est serré contre la pierre pour éviter la lumière.",
       "Quelque chose scintille à côté de lui. Un Cristalin a aussi trouvé refuge là, mais ses pointes renvoient la lumière.",
-      "Lila : Ils se gênent dans ce petit coin. Le Noctillon ouvre une aile et la lumière du Cristalin lui arrive en plein visage.",
-      "Lila : Il y a une niche plus large derrière la rangée de pierres. Aidez-moi à leur montrer par où la rejoindre."
+      "Lila : Ils se gênent dans ce petit coin. Le Noctillon ouvre une aile et la lumière du Cristalin lui arrive en plein visage.",
+      "Lila : Il y a une niche plus large derrière la rangée de pierres. Aidez-moi à leur montrer par où la rejoindre."
     ],
     "en": [
       "The last lantern lights up. Light reaches the edges of the room and the shadows slide into a single corner.",
-      "Lila: I see folded wings behind that ledge. The Night Moth squeezed against the stone to keep out of the light.",
-      "Something sparkles beside it. A Crystal Imp took shelter there too, but its points reflect the light.",
-      "Lila: They're crowding each other in that little corner. The Night Moth opens a wing and the Crystal Imp's light shines in its face.",
+      "Lila: I see folded wings behind that ledge. The Noctillon squeezed against the stone to keep out of the light.",
+      "Something sparkles beside it. A Cristalin took shelter there too, but its points reflect the light.",
+      "Lila: They're crowding each other in that little corner. The Noctillon opens a wing and the Cristalin's light shines in its face.",
       "Lila: There's a wider nook behind the row of stones. Help me show them how to get there."
     ]
   },
   "lanternes_ronde": {
     "fr": [
       "Le Noctillon s'accroche à la paroi de la niche. À côté de lui, le Cristalin tourne ses pointes vers le sol.",
-      "Pestouille : Ils ont trouvé comment partager l'ombre. Je ne vois plus que le bout d'une aile quand je regarde de côté.",
+      "Pestouille : Ils ont trouvé comment partager l'ombre. Je ne vois plus que le bout d'une aile quand je regarde de côté.",
       "Les lueurs des lanternes se mettent à courir en cercle sur les dalles. Une pierre blanche s'allume à chaque passage.",
-      "Pestouille : La ronde s'arrête devant cette porte. Au bas de la pierre, la lumière vient d'allumer le dessin d'une clé.",
+      "Pestouille : La ronde s'arrête devant cette porte. Au bas de la pierre, la lumière vient d'allumer le dessin d'une clé.",
       "Un écho tout doux traverse la salle, comme le clic d'une petite serrure au bout d'un couloir.",
-      "Pestouille : Je te laisse passer devant, Nox. Tu pourras vérifier ton dessin du coffre tant qu'on voit encore la clé."
+      "Pestouille : Je te laisse passer devant, Nox. Tu pourras vérifier ton dessin du coffre tant qu'on voit encore la clé."
     ],
     "en": [
-      "The Night Moth hangs on to the wall of the nook. Beside it, the Crystal Imp turns its points towards the floor.",
+      "The Noctillon hangs on to the wall of the nook. Beside it, the Cristalin turns its points towards the floor.",
       "Pestouille: They've worked out how to share the shade. I can only see a wingtip now when I look from the side.",
       "The lantern lights begin to run in a circle across the slabs. A white stone lights up each time they pass.",
       "Pestouille: The circle stops at this door. At the bottom of the stone the light just lit up a picture of a key.",
@@ -620,15 +620,15 @@
   "relais_querelle": {
     "fr": [
       "Quelque chose siffle derrière la source de lumière. Une boule de vapeur monte au-dessus des paniers rangés contre le mur.",
-      "Borin : Une Dracibraise se tient sur la pierre chaude. Elle pousse le panier du pied pour l'éloigner de la Prismite.",
+      "Borin : Une Dracibraise se tient sur la pierre chaude. Elle pousse le panier du pied pour l'éloigner de la Prismite.",
       "De l'autre côté, la Prismite repousse le panier vers la lumière. Un filet de givre suit chacun de ses pas.",
-      "Borin : L'une veut tout garder au chaud et l'autre au frais. Elles ont réussi à faire les deux à la fois.",
+      "Borin : L'une veut tout garder au chaud et l'autre au frais. Elles ont réussi à faire les deux à la fois.",
       "La vapeur retombe sur le panier. Les feuilles du dessus se couchent au bord, trempées avant même que quelqu'un les touche.",
-      "Borin : On va mettre des paniers vides de chaque côté de la pierre. Commençons par leur faire lâcher celui des herbes."
+      "Borin : On va mettre des paniers vides de chaque côté de la pierre. Commençons par leur faire lâcher celui des herbes."
     ],
     "en": [
       "Something hisses behind the light. A puff of steam rises above the baskets stacked against the wall.",
-      "Borin: An Ember Drake is standing on the warm stone. It's pushing the basket away from the Prismite with its foot.",
+      "Borin: An Emberdrake is standing on the warm stone. It's pushing the basket away from the Prismite with its foot.",
       "On the other side, the Prismite pushes the basket back towards the light. A little trail of frost follows each step.",
       "Borin: One wants to keep everything warm and the other wants it cool. They've managed to do both at once.",
       "Steam settles back onto the basket. The top leaves droop over the edge, soaked before anyone even touches them.",
@@ -637,15 +637,15 @@
   },
   "relais_reserve": {
     "fr": [
-      "Lila : La Dracibraise a pris le panier chaud. Elle a calé l'anse sous sa patte pour qu'il ne glisse plus.",
-      "Nox : La Prismite garde l'autre contre le mur. Il fait juste assez frais là-bas pour que ses traces restent blanches.",
-      "Lila : Dans le panier du milieu, il reste deux herbes bien sèches. Le haut des feuilles était mouillé, mais pas leurs tiges.",
-      "Nox : Prends-en une de chaque main. Je vais tenir le couvercle pour qu'il ne retombe pas sur les tiges.",
-      "Lila : Glissons-les sous le linge de Sauge. Si quelqu'un se fatigue derrière cette porte, les herbes seront au-dessus de tout le reste.",
-      "Nox : Je note où reste le panier. Des voyageurs auront peut-être besoin d'un endroit sec pour ranger les feuilles qu'ils apporteront."
+      "Lila : La Dracibraise a pris le panier chaud. Elle a calé l'anse sous sa patte pour qu'il ne glisse plus.",
+      "Nox : La Prismite garde l'autre contre le mur. Il fait juste assez frais là-bas pour que ses traces restent blanches.",
+      "Lila : Dans le panier du milieu, il reste deux herbes bien sèches. Le haut des feuilles était mouillé, mais pas leurs tiges.",
+      "Nox : Prends-en une de chaque main. Je vais tenir le couvercle pour qu'il ne retombe pas sur les tiges.",
+      "Lila : Glissons-les sous le linge de Sauge. Si quelqu'un se fatigue derrière cette porte, les herbes seront au-dessus de tout le reste.",
+      "Nox : Je note où reste le panier. Des voyageurs auront peut-être besoin d'un endroit sec pour ranger les feuilles qu'ils apporteront."
     ],
     "en": [
-      "Lila: The Ember Drake took the warm basket. It tucked the handle under its foot so the basket won't slip anymore.",
+      "Lila: The Emberdrake took the warm basket. It tucked the handle under its foot so the basket won't slip anymore.",
       "Nox: The Prismite is keeping the other one against the wall. It's just cool enough over there for its tracks to stay white.",
       "Lila: In the middle basket, two herbs are still dry. The tops of the leaves got wet, but the stems didn't.",
       "Nox: Pick up one in each hand. I'll hold the lid so it doesn't fall onto the stems.",
@@ -655,11 +655,11 @@
   },
   "fete_lucioles": {
     "fr": [
-      "Mirabelle : Onze, douze, treize… Oh, celle qui dépasse l'auberge vient de faire demi-tour. Je vais compter par morceaux de ciel.",
-      "Pestouille : Je peux compter le morceau au-dessus de la forge. On se dira nos nombres quand on arrivera tous les deux au toit.",
-      "Mirabelle : Je suis déjà à vingt et une au-dessus du banc. Tu te souviens quand j'avais de la place sur une seule page ?",
-      "Pestouille : Garde une page pour leur dessin. Si on dessine une luciole à chaque nombre, ton carnet brillera toutes les nuits.",
-      "Mirabelle : Vingt-deux ! Celle-là s'est posée sur la marche. Je lui laisse une ligne à part pour avoir retrouvé la première sa maison."
+      "Mirabelle : Onze, douze, treize… Oh, celle qui dépasse l'auberge vient de faire demi-tour. Je vais compter par morceaux de ciel.",
+      "Pestouille : Je peux compter le morceau au-dessus de la forge. On se dira nos nombres quand on arrivera tous les deux au toit.",
+      "Mirabelle : Je suis déjà à vingt et une au-dessus du banc. Tu te souviens quand j'avais de la place sur une seule page ?",
+      "Pestouille : Garde une page pour leur dessin. Si on dessine une luciole à chaque nombre, ton carnet brillera toutes les nuits.",
+      "Mirabelle : Vingt-deux ! Celle-là s'est posée sur la marche. Je lui laisse une ligne à part pour avoir retrouvé la première sa maison."
     ],
     "en": [
       "Mirabelle: Eleven, twelve, thirteen… Oh, the one beyond the inn just turned around. I'll count one patch of sky at a time.",
@@ -671,11 +671,11 @@
   },
   "fete_brioche": {
     "fr": [
-      "Brioche : J'ai fait un gâteau en forme de flamme. Il a fallu pencher le moule pour que la pointe ne tombe pas.",
-      "Borin : La pointe tient encore. J'ai pris une part au milieu pour que la flamme garde toute sa hauteur.",
-      "Brioche : J'avais gardé ce coin pour les gourmands. Le miel a coulé jusqu'en bas pendant que le gâteau refroidissait.",
-      "Borin : Je reprends de ce côté pour qu'elle reste droite. Et une fois de l'autre côté pour que les moitiés soient égales.",
-      "Brioche : Pose ton assiette, gardien. Je vais couper la pointe en quatre avant que tu ne décides qu'elle a besoin de ton aide."
+      "Brioche : J'ai fait un gâteau en forme de flamme. Il a fallu pencher le moule pour que la pointe ne tombe pas.",
+      "Borin : La pointe tient encore. J'ai pris une part au milieu pour que la flamme garde toute sa hauteur.",
+      "Brioche : J'avais gardé ce coin pour les gourmands. Le miel a coulé jusqu'en bas pendant que le gâteau refroidissait.",
+      "Borin : Je reprends de ce côté pour qu'elle reste droite. Et une fois de l'autre côté pour que les moitiés soient égales.",
+      "Brioche : Pose ton assiette, gardien. Je vais couper la pointe en quatre avant que tu ne décides qu'elle a besoin de ton aide."
     ],
     "en": [
       "Brioche: I made a cake in the shape of a flame. I had to tilt the tin so the tip wouldn't fall over.",
@@ -687,43 +687,43 @@
   },
   "fete_sauge": {
     "fr": [
-      "Sauge : Merci d'avoir remis le potager en état, Lila. Les premières feuilles du campement ont déjà rempli mon petit panier.",
-      "Lila : Nous avons laissé de la place entre les pierres pour que l'eau sorte. Le ruisseau passe juste au pied du carré.",
-      "Sauge : Prends ce sachet de graines. Sème-les si vous trouvez un autre endroit où l'eau passe sans emporter la terre.",
-      "Lila : Je le garde avec ton linge. Les prochains voyageurs pourront y ramasser une feuille et laisser les petites grandir."
+      "Sauge : Merci d'avoir remis le potager en état, Lila. Les premières feuilles du campement ont déjà rempli mon petit panier.",
+      "Lila : Nous avons laissé de la place entre les pierres pour que l'eau sorte. Le ruisseau passe juste au pied du carré.",
+      "Sauge : Prends ce sachet de graines. Sème-les si vous trouvez un autre endroit où l'eau passe sans emporter la terre.",
+      "Lila : Je le garde avec ton linge, et je sèmerai les graines près d'une source."
     ],
     "en": [
       "Sauge: Thank you for fixing up the herb patch, Lila. The first leaves from camp have already filled my little basket.",
       "Lila: We left space between the stones so the water could get out. The stream runs right past the patch.",
       "Sauge: Take this packet of seeds. Plant them if you find another place where water runs without carrying the soil away.",
-      "Lila: I'll keep it with your cloth. The next travellers can pick a leaf there and leave the small ones to grow."
+      "Lila: I'll keep it with your cloth and plant the seeds near a spring."
     ]
   },
   "fete_doyen": {
     "fr": [
-      "Aubépin : La première flamme a rejoint notre place. On voit sa lumière sur la fenêtre de l'auberge sans même ouvrir la porte.",
-      "Nox : J'ai laissé de la place sur ma carte pour les six autres. Je n'ai pas encore tracé de sentiers.",
-      "Aubépin : Laisse le papier comme il est ce soir. Demain tu pourras y écrire ce que la flamme vous a appris.",
-      "Nox : Je commencerai par le dessin d'une porte. Sur celle-ci, je ferai quatre marques au milieu, une pour chacun de nous.",
-      "Aubépin : Les six autres lumières auront chacune leur histoire. Le village aura des histoires à raconter pendant longtemps, quand elles reviendront.",
-      "Nox : On racontera d'abord ce qu'on a vu ici. Je demanderai à Mirabelle de m'arrêter si j'oublie de compter les lucioles."
+      "Aubépin : La première flamme a rejoint notre place. On voit sa lumière sur la fenêtre de l'auberge sans même ouvrir la porte.",
+      "Nox : J'ai laissé de la place sur ma carte pour les six autres. Je n'ai pas encore tracé de sentiers.",
+      "Aubépin : Laisse le papier comme il est ce soir. Demain tu pourras y écrire ce que la flamme vous a appris.",
+      "Nox : Je commencerai par le dessin d'une porte. Sur celle-ci, je ferai quatre marques au milieu, une pour chacun de nous.",
+      "Aubépin : Les six autres lumières auront chacune leur histoire, et le village les racontera longtemps.",
+      "Nox : On racontera d'abord ce qu'on a vu ici. Je demanderai à Mirabelle de m'arrêter si j'oublie de compter les lucioles."
     ],
     "en": [
       "Aubépin: The first flame has come to our square. You can see its light in the inn window without even opening the door.",
       "Nox: I left room on my map for the other six. I haven't drawn any paths yet.",
       "Aubépin: Leave the paper as it is tonight. Tomorrow you can write down what the flame taught you.",
       "Nox: I'll start by drawing a door. On this one, I'll put four marks in the middle, one for each of us.",
-      "Aubépin: The other six lights will each have a story. The village will have stories to tell for a long time when they come back.",
+      "Aubépin: Each of the other six lights will have its own story, and the village will tell them for years.",
       "Nox: We'll tell what we saw here first. I'll ask Mirabelle to stop me if I forget to count the fireflies."
     ]
   },
   "fete_voeu": {
     "fr": [
-      "Pestouille : Je souhaite que les amis qui se perdent aient toujours une petite lumière pour les ramener jusqu'à la maison.",
-      "Églantine : Je vois les lucioles se rassembler autour de toi. Même d'ici, leurs points éclairés dessinent le début d'un chemin.",
-      "Pestouille : J'aimerais que le chemin soit assez large pour les amis qui se tiennent la patte quand ils ont peur.",
-      "Églantine : Alors laisse la lanterne près de la marche. Elle éclairera les deux côtés, même si on arrive par le chemin bas.",
-      "Pestouille : Elle restera là. Mirabelle saura me rappeler de vérifier la mèche quand je passerai sur la place."
+      "Pestouille : Je souhaite que les amis qui se perdent aient toujours une petite lumière pour les ramener jusqu'à la maison.",
+      "Églantine : Je vois les lucioles se rassembler autour de toi. Même d'ici, leurs points éclairés dessinent le début d'un chemin.",
+      "Pestouille : J'aimerais que le chemin soit assez large pour les amis qui se tiennent la patte quand ils ont peur.",
+      "Églantine : Alors laisse la lanterne près de la marche. Elle éclairera les deux côtés, même si on arrive par le chemin bas.",
+      "Pestouille : Elle restera là. Mirabelle saura me rappeler de vérifier la mèche quand je passerai sur la place."
     ],
     "en": [
       "Pestouille: I wish that friends who get lost might always have a little light to lead them home.",
@@ -735,11 +735,11 @@
   },
   "fete_voeu_b": {
     "fr": [
-      "Pestouille : Je souhaite qu'on puisse partager la chaleur de la flamme sans que personne ait besoin d'attendre son tour trop longtemps.",
-      "Églantine : Les lucioles se posent en rond près de vous. Il reste un espace entre chacune pour laisser passer l'air chaud.",
-      "Pestouille : On pourrait faire pareil avec les bancs. Les plus petits pourraient s'asseoir devant, sans toucher à la lanterne.",
-      "Églantine : Laisse une place au bord du rond. Quelqu'un arrivera peut-être quand les histoires auront déjà commencé.",
-      "Pestouille : Je garderai cette place libre. Quand quelqu'un viendra, je lui demanderai de nous raconter le chemin qu'il a pris."
+      "Pestouille : Je souhaite qu'on puisse partager la chaleur de la flamme sans que personne ait besoin d'attendre son tour trop longtemps.",
+      "Églantine : Les lucioles se posent en rond près de vous. Il reste un espace entre chacune pour laisser passer l'air chaud.",
+      "Pestouille : On pourrait faire pareil avec les bancs. Les plus petits pourraient s'asseoir devant, sans toucher à la lanterne.",
+      "Églantine : Laisse une place au bord du rond. Quelqu'un arrivera peut-être quand les histoires auront déjà commencé.",
+      "Pestouille : Je garderai cette place libre. Quand quelqu'un viendra, je lui demanderai de nous raconter le chemin qu'il a pris."
     ],
     "en": [
       "Pestouille: I wish we could share the warmth of the flame without anyone having to wait too long for their turn.",
@@ -751,14 +751,14 @@
   },
   "appel_eglantine": {
     "fr": [
-      "Églantine : Pestouille ! Les Sept Flammes sont la clé pour libérer notre royaume. Je compte sur toi et tes amis !",
-      "Pestouille : Églantine ? Une luciole vient de se poser sur le banc, et j'ai entendu ta voix juste derrière elle.",
-      "Églantine : Le Seigneur des Brumes a dispersé les Sept Flammes et me retient loin du village. Aide-moi à les restaurer pour me libérer.",
-      "Églantine : Depuis qu'il a soufflé sur les flammes, les chemins s'effacent dans le brouillard avant que les voyageurs puissent rentrer.",
-      "Pestouille : J'ai une petite flamme à moi. Où faut-il que je l'emporte pour retrouver la première des sept ?",
-      "Églantine : Elle dort dans le sanctuaire des racines, au fond de la forêt. Des ronces ont poussé jusque devant sa porte.",
-      "Églantine : Réunis Lila, Borin et Nox, puis rapporte la première flamme. Tous trois sauront t’aider à trouver le chemin.",
-      "Pestouille : Nous chercherons ensemble. Si tu vois des lucioles revenir de la forêt, c'est que nous aurons trouvé la flamme."
+      "Églantine : Pestouille ! Les Sept Flammes sont la clé pour libérer notre royaume. Je compte sur toi et tes amis !",
+      "Pestouille : Églantine ? Une luciole vient de se poser sur le banc, et j'ai entendu ta voix juste derrière elle.",
+      "Églantine : Le Seigneur des Brumes a dispersé les Sept Flammes et me retient loin du village. Aide-moi à les restaurer pour me libérer.",
+      "Églantine : Depuis qu'il a soufflé sur les flammes, les chemins s'effacent dans le brouillard avant que les voyageurs puissent rentrer.",
+      "Pestouille : J'ai une petite flamme à moi. Où faut-il que je l'emporte pour retrouver la première des sept ?",
+      "Églantine : Elle dort dans le sanctuaire des racines, au fond de la forêt. Des ronces ont poussé jusque devant sa porte.",
+      "Églantine : Réunis Lila, Borin et Nox, puis rapporte la première flamme. Tous trois sauront t'aider à trouver le chemin.",
+      "Pestouille : Nous chercherons ensemble. Si tu vois des lucioles revenir de la forêt, c'est que nous aurons trouvé la flamme."
     ],
     "en": [
       "Eglantine: Pestouille! The Seven Flames are the key to freeing our kingdom. I'm counting on you and your friends!",
@@ -773,22 +773,22 @@
   },
   "doyen_tutoriel": {
     "fr": [
-      "Aubépin : Viens jusqu'à la marche, Pestouille. Tu peux marcher avec les flèches, ou toucher le sol où tu veux aller.",
-      "Pestouille : Je peux m'arrêter ici ? La luciole était au bout du banc et je ne voudrais pas l'écraser.",
-      "Aubépin : D'ici, tu peux parler aux gens de la place. Choisis « Parler » quand tu es assez près pour les entendre.",
-      "Aubépin : Ouvre la carte pour repérer les maisons. Le chemin de la place à l'auberge passe devant la grande fenêtre.",
-      "Pestouille : J'avais cru que la grande fenêtre était celle de la forge. Sur la carte, je vois bien les deux toits.",
-      "Aubépin : Ouvre ton inventaire quand tu cherches ce que tu transportes. Tes herbes y sont rangées sous leur propre nom.",
-      "Aubépin : Lis le journal des quêtes si tu oublies ce que quelqu'un t'a demandé. Tu y verras aussi ce qui est déjà fait.",
-      "Pestouille : Je regarderai le journal avant de franchir la porte de la forêt. Ce serait bête de partir sans l'un de mes amis.",
-      "Aubépin : Tu sais où regarder. Reste à décider à quelle porte tu frapperas d'abord."
+      "Aubépin : Viens jusqu'à la marche, Pestouille. Tu peux marcher avec les flèches, ou toucher le sol où tu veux aller.",
+      "Pestouille : Je peux m'arrêter ici ? La luciole était au bout du banc et je ne voudrais pas l'écraser.",
+      "Aubépin : D'ici, tu peux parler aux gens de la place. Choisis « Parler » quand tu es assez près pour les entendre.",
+      "Aubépin : Ouvre la carte pour repérer les maisons. Le chemin de la place à l'auberge passe devant la grande fenêtre.",
+      "Pestouille : Sur la carte, je peux d'abord repérer l'auberge. Si je me perds, je chercherai la place pour repartir d'ici.",
+      "Aubépin : Ouvre ton inventaire quand tu cherches ce que tu transportes. Tes herbes y sont rangées sous leur propre nom.",
+      "Aubépin : Lis le journal des quêtes si tu oublies ce que quelqu'un t'a demandé. Tu y verras aussi ce qui est déjà fait.",
+      "Pestouille : Je regarderai le journal avant de franchir la porte de la forêt. Ce serait bête de partir sans l'un de mes amis.",
+      "Aubépin : Tu sais où regarder. Reste à décider à quelle porte tu frapperas d'abord."
     ],
     "en": [
       "Aubépin: Come over to the step, Pestouille. You can walk with the arrow keys or tap where you want to go.",
       "Pestouille: Can I stop here? The firefly was on the end of the bench and I wouldn't want to squash it.",
       "Aubépin: From here you can talk to people in the square. Choose “Talk” when you're close enough to hear them.",
       "Aubépin: Open the map to find the houses. The path from the square to the inn goes past the big window.",
-      "Pestouille: I thought the big window belonged to the forge. On the map, I can see both roofs clearly.",
+      "Pestouille: I can find the inn on the map first. If I get lost, I'll find the square and start again from here.",
       "Aubépin: Open your inventory when you want to see what you're carrying. Your herbs are stored there under their own name.",
       "Aubépin: Read the quest journal if you forget what someone asked you to do. You'll see what you've done already, too.",
       "Pestouille: I'll look at the journal before I go through the forest gate. It would be silly to leave without one of my friends.",
@@ -797,9 +797,9 @@
   },
   "doyen_choix": {
     "fr": [
-      "Pestouille : Je commence par l'auberge. En arrivant sous la grande fenêtre, je pourrai peut-être entendre Lila répéter ses sorts.",
-      "Aubépin : Brioche te montrera l'arrière-salle. Essuie tes pattes sur le paillasson, il vient de nettoyer les traces de farine.",
-      "Pestouille : Ensuite, je passerai par la forge et la maison de Nox. Ça fera trois portes à cocher dans le journal."
+      "Pestouille : Je commence par l'auberge. En arrivant sous la grande fenêtre, je pourrai peut-être entendre Lila répéter ses sorts.",
+      "Aubépin : Brioche te montrera l'arrière-salle. Essuie tes pattes sur le paillasson, il vient de nettoyer les traces de farine.",
+      "Pestouille : Ensuite, je passerai par la forge et la maison de Nox. Ça fera trois portes à cocher dans le journal."
     ],
     "en": [
       "Pestouille: I'll start at the inn. When I get under the big window, I might hear Lila practising her spells.",
@@ -809,9 +809,9 @@
   },
   "doyen_choix_b": {
     "fr": [
-      "Pestouille : Je commence par la forge. Borin travaille près de la porte, alors je pourrai l'appeler sans entrer.",
-      "Aubépin : Jette un coup d'œil par la fenêtre en passant. S'il tient ses grandes pinces, attends qu'il les ait posées.",
-      "Pestouille : Je verrai Lila et Nox ensuite. Je veux que tout le monde entende l'appel d'Églantine avant notre départ."
+      "Pestouille : Je commence par la forge. Borin travaille près de la porte, alors je pourrai l'appeler sans entrer.",
+      "Aubépin : Jette un coup d'œil par la fenêtre en passant. S'il tient ses grandes pinces, attends qu'il les ait posées.",
+      "Pestouille : Je verrai Lila et Nox ensuite. Je veux que tout le monde entende l'appel d'Églantine avant notre départ."
     ],
     "en": [
       "Pestouille: I'll start at the forge. Borin works by the door, so I can call him without going inside.",
@@ -821,12 +821,12 @@
   },
   "prologue_depart": {
     "fr": [
-      "Aubépin : Tu as vu cette bougie près du banc ? Approche ton souffle tout doucement, juste assez pour toucher la mèche.",
-      "Pestouille : Elle s'est allumée, et je n'ai pas chauffé la pierre en dessous. J'y arrive mieux quand personne ne me presse.",
-      "Aubépin : Tiens ta patte à côté. La flamme est petite, mais elle chauffe assez pour sécher les ailes d'une luciole.",
-      "Pestouille : Si quelqu'un a froid en chemin, je lui montrerai comment garder les pattes près du feu sans toucher la flamme.",
-      "Aubépin : Attends que chacun soit prêt avant de passer la porte. Il est plus facile de s'attendre ici que dans la brume.",
-      "Pestouille : Je te le promets. Même s'il ne reste qu'un petit bout de chemin, je ne laisserai personne derrière."
+      "Aubépin : Tu as vu cette bougie près du banc ? Approche ton souffle tout doucement, juste assez pour toucher la mèche.",
+      "Pestouille : Elle s'est allumée, et je n'ai pas chauffé la pierre en dessous. J'y arrive mieux quand personne ne me presse.",
+      "Aubépin : Tiens ta patte à côté. La flamme est petite, mais elle chauffe assez pour sécher les ailes d'une luciole.",
+      "Pestouille : Si quelqu'un a froid en chemin, je lui montrerai comment garder les pattes près du feu sans toucher la flamme.",
+      "Aubépin : Attends que chacun soit prêt avant de passer la porte. Il est plus facile de s'attendre ici que dans la brume.",
+      "Pestouille : Je te le promets. Même s'il ne reste qu'un petit bout de chemin, je ne laisserai personne derrière."
     ],
     "en": [
       "Aubépin: See the candle by the bench? Breathe very gently, just enough to reach the wick.",
@@ -839,11 +839,11 @@
   },
   "auberge_brioche": {
     "fr": [
-      "Brioche : Entre, Pestouille. J'ai posé le pain près de la fenêtre, pour qu'il refroidisse sans durcir sous le courant d'air.",
-      "Pestouille : Aubépin m'a envoyé chercher Lila. Je croyais entendre sa voix, mais ça fait surtout un bruit de bulles.",
-      "Brioche : Elle s'entraîne dans l'arrière-salle depuis l'arrivée des brumes. Ce matin, j'ai déplacé les tasses hors de sa portée.",
-      "Pestouille : Elle veut faire fondre la brume comme on fait fondre du beurre près d'une flamme ?",
-      "Brioche : Demande-lui. Je garde la petite table libre pour vous, au cas où son sort aurait besoin de place pour atterrir."
+      "Brioche : Entre, Pestouille. J'ai posé le pain près de la fenêtre, pour qu'il refroidisse sans durcir sous le courant d'air.",
+      "Pestouille : Aubépin m'a envoyé chercher Lila. Je croyais entendre sa voix, mais ça fait surtout un bruit de bulles.",
+      "Brioche : Elle s'entraîne dans l'arrière-salle depuis l'arrivée des brumes. Ce matin, j'ai déplacé les tasses hors de sa portée.",
+      "Pestouille : Elle veut faire fondre la brume comme on fait fondre du beurre près d'une flamme ?",
+      "Brioche : Demande-lui. Je garde la petite table libre pour vous, au cas où son sort aurait besoin de place pour atterrir."
     ],
     "en": [
       "Brioche: Come in, Pestouille. I put the bread by the window so it could cool without going hard in the draught.",
@@ -855,27 +855,27 @@
   },
   "lila_rencontre": {
     "fr": [
-      "Lila : Reste au bord du tapis ! Je vise ce verre vide, mais la dernière fois l'étincelle a tourné en plein vol.",
-      "Pestouille : Elle a rebondi. Regarde, maintenant elle fait des bulles jusque sous la table. Je n'en ai jamais vu d'aussi rondes.",
-      "Lila : Je voulais faire de la lumière. J'avais préparé un sort tout simple pour les passages où la brume cache le sol.",
-      "Pestouille : En arrivant, j'ai vu une brûlure sur la patte de Brioche. Il m'a dit que tu avais su la soigner.",
-      "Lila : Ce sort-là m'obéit. Je regarde la patte qui a mal, je respire une fois et j'attends que ma main chauffe.",
-      "Pestouille : Des soins comptent autant que du feu sur un chemin difficile. Si tu viens avec nous, j'emporterai de quoi éclairer le sol."
+      "Lila : Reste au bord du tapis ! Je vise ce verre vide, mais la dernière fois l'étincelle a tourné en plein vol.",
+      "Pestouille : Elle a rebondi. Regarde, maintenant elle fait des bulles jusque sous la table. Je n'en ai jamais vu d'aussi rondes.",
+      "Lila : Je voulais faire de la lumière. J'avais préparé un sort tout simple pour les passages où la brume cache le sol.",
+      "Pestouille : En arrivant, j'ai vu une brûlure sur la main de Brioche. Il m'a dit que tu avais su la soigner.",
+      "Lila : Ce sort-là m'obéit. Je regarde la main qui a mal, je respire une fois et j'attends que ma main chauffe.",
+      "Pestouille : Des soins comptent autant que du feu sur un chemin difficile. Si tu viens avec nous, j'emporterai de quoi éclairer le sol."
     ],
     "en": [
       "Lila: Stay at the edge of the rug! I'm aiming at that empty glass, but last time the spark turned in mid-air.",
       "Pestouille: It bounced. Look, now it's making bubbles all the way under the table. I've never seen any so round.",
-      "Lila: I wanted to make a light. I prepared a simple spell for places where the mist hides the ground.",
-      "Pestouille: When I came in, I saw a burn on Brioche's paw. He told me you knew how to heal it.",
-      "Lila: That spell listens to me. I look at the paw that hurts, take one breath and wait for my hand to warm up.",
+      "Lila: I wanted to make a light. I made a simple spell for places where the mist hides the ground.",
+      "Pestouille: When I came in, I saw a burn on Brioche's hand. He told me you knew how to heal it.",
+      "Lila: That spell listens to me. I look at the hand that hurts, take one breath and wait for my hand to warm up.",
       "Pestouille: Healing matters as much as fire on a hard path. If you come with us, I'll bring a light for the ground."
     ]
   },
   "lila_voie": {
     "fr": [
-      "Lila : Je veux essayer la voie du mage. J'apprendrai à guider une étincelle entre deux racines sans qu'elle touche leurs pointes.",
-      "Lila : Si la brume nous fait perdre de vue les autres, je pourrai tenir ma lumière assez haut pour qu'ils la retrouvent.",
-      "Lila : Je garde aussi mon sort de soin. Même un mage doit savoir quoi faire quand un ami tombe."
+      "Lila : Je veux essayer la voie du mage. J'apprendrai à guider une étincelle entre deux racines sans qu'elle touche leurs pointes.",
+      "Lila : Si la brume nous fait perdre de vue les autres, je pourrai tenir ma lumière assez haut pour qu'ils la retrouvent.",
+      "Lila : Je garde aussi mon sort de soin. Même un mage doit savoir quoi faire quand un ami tombe."
     ],
     "en": [
       "Lila: I want to try being a mage. I'll learn to guide a spark between two roots without touching their tips.",
@@ -885,9 +885,9 @@
   },
   "lila_voie_b": {
     "fr": [
-      "Lila : Je choisis de soigner les autres. C'est la première chose à laquelle je pense quand un ami n'avance plus aussi vite.",
-      "Lila : Je garderai assez de forces pour lancer un sort sur le chemin du retour, même si la forêt nous retient longtemps.",
-      "Lila : Si tu portes la lumière devant, je pourrai voir les visages derrière toi et m'arrêter quand quelqu'un fatigue."
+      "Lila : Je choisis de soigner les autres. C'est la première chose à laquelle je pense quand un ami n'avance plus aussi vite.",
+      "Lila : Je garderai assez de forces pour lancer un sort sur le chemin du retour, même si la forêt nous retient longtemps.",
+      "Lila : Si tu portes la lumière devant, je pourrai voir les visages derrière toi et m'arrêter quand quelqu'un fatigue."
     ],
     "en": [
       "Lila: I choose to heal others. It's the first thing I think of when a friend can't keep up anymore.",
@@ -897,9 +897,9 @@
   },
   "alliage_lila": {
     "fr": [
-      "Lila : Je viens avec vous. Attends que je roule mon tapis pour qu'aucune bulle ne reste coincée sous un coin.",
-      "Brioche : Glisse ce petit pain dans ton sac. Je l'ai choisi assez rond pour qu'il se partage sans couteau.",
-      "Lila : Je le mettrai au-dessus du tapis, sinon je risque de m'asseoir dessus au premier arrêt."
+      "Lila : Je viens avec vous. Attends que je roule mon tapis pour qu'aucune bulle ne reste coincée sous un coin.",
+      "Brioche : Glisse ce petit pain dans ton sac. Je l'ai choisi assez rond pour qu'il se partage sans couteau.",
+      "Lila : Je le mettrai au-dessus du tapis, sinon je risque de m'asseoir dessus au premier arrêt."
     ],
     "en": [
       "Lila: I'm coming with you. Wait while I roll up my rug so no bubbles get trapped under a corner.",
@@ -909,12 +909,12 @@
   },
   "forge_froide": {
     "fr": [
-      "Borin : Laisse la porte ouverte, Pestouille. Il fait plus froid près de l'enclume que dans la rue depuis l'arrivée des brumes.",
-      "Pestouille : Ta braise s'est éteinte ? Je ne vois pas même une trace rouge sous les morceaux de charbon.",
-      "Borin : Le feu ne prend plus. Et tant que le métal reste froid, je n'arrive pas à redresser le bord du bouclier.",
-      "Pestouille : Comment as-tu fait une bosse aussi profonde ? On dirait le creux d'une pomme quand on lui retire la queue.",
-      "Borin : J'ai retenu la porte de la forge par grand vent. Le fer du verrou a laissé sa marque en se refermant.",
-      "Pestouille : Tiens tes pinces prêtes. Si j'arrive à rallumer le charbon, tu pourras mettre le bord au chaud pendant que je souffle."
+      "Borin : Laisse la porte ouverte, Pestouille. Il fait plus froid près de l'enclume que dans la rue depuis l'arrivée des brumes.",
+      "Pestouille : Ta braise s'est éteinte ? Je ne vois pas même une trace rouge sous les morceaux de charbon.",
+      "Borin : Le feu ne prend plus. Et tant que le métal reste froid, je n'arrive pas à redresser le bord du bouclier.",
+      "Pestouille : Comment as-tu fait une bosse aussi profonde ? On dirait le creux d'une pomme quand on lui retire la queue.",
+      "Borin : J'ai retenu la porte de la forge par grand vent. Le fer du verrou a laissé sa marque en se refermant.",
+      "Pestouille : Tiens tes pinces prêtes. Si j'arrive à rallumer le charbon, tu pourras mettre le bord au chaud pendant que je souffle."
     ],
     "en": [
       "Borin: Leave the door open, Pestouille. It's been colder by the anvil than out in the street since the mist came.",
@@ -927,9 +927,9 @@
   },
   "borin_souffle": {
     "fr": [
-      "Pestouille : Je souffle doucement sous le charbon du milieu. C'est là que j'ai trouvé une fente assez large pour laisser passer l'air.",
-      "Borin : La braise prend par-dessous. Reste où tu es, je peux approcher le bouclier sans passer devant ta flamme.",
-      "Pestouille : Ça y est, le bord rougit. Je vais m'écarter de l'enclume pour te laisser de la place."
+      "Pestouille : Je souffle doucement sous le charbon du milieu. C'est là que j'ai trouvé une fente assez large pour laisser passer l'air.",
+      "Borin : La braise prend par-dessous. Reste où tu es, je peux approcher le bouclier sans passer devant ta flamme.",
+      "Pestouille : Ça y est, le bord rougit. Je vais m'écarter de l'enclume pour te laisser de la place."
     ],
     "en": [
       "Pestouille: I'll breathe gently under the middle lump. I found a gap there wide enough to let the air through.",
@@ -939,9 +939,9 @@
   },
   "borin_souffle_b": {
     "fr": [
-      "Pestouille : Je vais souffler très fort pour chauffer tout le charbon d'un coup. Attrape la poignée, la braise est déjà rouge !",
-      "Borin : J'ai gardé le bouclier devant moi. Comment la suie a-t-elle fait pour se poser jusque sur mon nez ?",
-      "Pestouille : Tu as le nez d'un charbonnier ! Attends, je ris trop fort pour souffler encore. Mais le métal est prêt."
+      "Pestouille : Je vais souffler très fort pour chauffer tout le charbon d'un coup. Attrape la poignée, la braise est déjà rouge !",
+      "Borin : J'ai gardé le bouclier devant moi. Comment la suie a-t-elle fait pour se poser jusque sur mon nez ?",
+      "Pestouille : Tu as le nez d'un charbonnier ! Attends, je ris trop fort pour souffler encore. Mais le métal est prêt."
     ],
     "en": [
       "Pestouille: I'll blow very hard to heat all the coal at once. Grab the handle. The ember's already red!",
@@ -951,25 +951,25 @@
   },
   "borin_bouclier": {
     "fr": [
-      "Borin : Un coup au milieu, deux sur le bord. Regarde, le fer reprend sa place presque sans que j'aie besoin de pousser.",
-      "Borin : Je plonge le bord dans l'eau. Recule un peu, ça va chanter jusqu'à ce que le métal cesse de rougir.",
-      "Borin : Il reste la marque du verrou. Je peux quand même prendre un coup de ce côté sans que le bord se replie.",
-      "Borin : En combat, reste derrière mon bras quand je lève le bouclier. Je prendrai la place où les ronces sont les plus basses.",
-      "Borin : Je serai devant si ça pousse fort. Ça me laisse aussi la meilleure vue pour prévenir les autres quand le chemin est libre."
+      "Borin : Un coup au milieu, deux sur le bord. Regarde, le fer reprend sa place presque sans que j'aie besoin de pousser.",
+      "Borin : Je plonge le bord dans l'eau. Recule un peu, ça va chanter jusqu'à ce que le métal cesse de rougir.",
+      "Borin : Il reste la marque du verrou. Je peux quand même prendre un coup de ce côté sans que le bord se replie.",
+      "Borin : Avant de partir, regarde comment je serre la sangle autour de mon bras. Le bouclier doit rester en place même si ma main s'ouvre.",
+      "Borin : Je serai devant si ça pousse fort. Ça me laisse aussi la meilleure vue pour prévenir les autres quand le chemin est libre."
     ],
     "en": [
       "Borin: One tap in the middle, two on the edge. Look, the iron is going back into place with barely a push.",
       "Borin: I'll dip the edge in water. Step back a little. It'll sing until the metal stops glowing red.",
       "Borin: The latch mark is still there. I can still take a hit on that side without the edge folding in.",
-      "Borin: In a fight, stand behind my arm when I raise the shield. I'll take the spot where the brambles are lowest.",
+      "Borin: Before we go, watch how I tighten the strap around my arm. The shield has to stay in place even if I open my hand.",
       "Borin: I'll be up front if things push hard. That also gives me the best view to tell the others when the way is clear."
     ]
   },
   "alliage_borin": {
     "fr": [
-      "Borin : Je ferme la forge en partant. Comme le feu a repris, je laisse une bûche prête pour le retour.",
-      "Borin : Je viens chercher la flamme avec toi. Le bouclier tient bien, et sa poignée ne tourne plus dans ma main.",
-      "Borin : Tu veux passer par la place ? J'ai promis à Aubépin de lui montrer comment j'ai redressé le bord."
+      "Borin : Je ferme la forge en partant. Comme le feu a repris, je laisse une bûche prête pour le retour.",
+      "Borin : Je viens chercher la flamme avec toi. Le bouclier tient bien, et sa poignée ne tourne plus dans ma main.",
+      "Borin : Tu veux passer par la place ? J'ai promis à Aubépin de lui montrer comment j'ai redressé le bord."
     ],
     "en": [
       "Borin: I'll shut the forge when we leave. Now the fire's going again, I'll leave a log ready for when we get back.",
@@ -979,12 +979,12 @@
   },
   "nox_carte": {
     "fr": [
-      "Nox : Entre sur la pointe des pieds. J'ai posé des papiers partout et la carte des sentiers n'est sous aucun d'eux.",
-      "Pestouille : Même sous celui qui dépasse du bol ? Il a la bonne taille, sauf si c'est encore une liste de courses.",
-      "Nox : C'est le dessin de la serrure de ma porte. Je l'ai fait quand j'ai oublié de quel côté tournait la clé.",
-      "Pestouille : La carte a des traces de doigts sur les bords ? On peut chercher un papier qui a déjà beaucoup servi.",
-      "Nox : Elle est pliée autour d'un crayon pour que je puisse écrire dessus sans chercher de quoi faire une marque.",
-      "Nox : Sans elle, je ne sors pas. Les brumes ont caché les bornes, et on se perd vite en suivant les mauvais arbres."
+      "Nox : Entre sur la pointe des pieds. J'ai posé des papiers partout et la carte des sentiers n'est sous aucun d'eux.",
+      "Pestouille : Même sous celui qui dépasse du bol ? Il a la bonne taille, sauf si c'est encore une liste de courses.",
+      "Nox : C'est le dessin de la serrure de ma porte. Je l'ai fait quand j'ai oublié de quel côté tournait la clé.",
+      "Pestouille : La carte a des traces de doigts sur les bords ? On peut chercher un papier qui a déjà beaucoup servi.",
+      "Nox : Elle est pliée autour d'un crayon pour que je puisse écrire dessus sans chercher de quoi faire une marque.",
+      "Nox : Sans elle, je ne sors pas. Les brumes ont caché les bornes, et on se perd vite en suivant les mauvais arbres."
     ],
     "en": [
       "Nox: Come in on tiptoe. I've put papers everywhere, and the trail map isn't under any of them.",
@@ -997,9 +997,9 @@
   },
   "nox_indice": {
     "fr": [
-      "Pestouille : Je cherche sous le lit. Les coins du tapis sont soulevés, comme si quelqu'un avait glissé un papier dessous.",
-      "Nox : Là, tu tiens le crayon ! Déplie le papier sous ton bras, je vais soulever le pied du lit.",
-      "Pestouille : C'est la carte, et il y a une chaussette entre les deux derniers plis. Je te laisse deviner à qui elle est."
+      "Pestouille : Je cherche sous le lit. Les coins du tapis sont soulevés, comme si quelqu'un avait glissé un papier dessous.",
+      "Nox : Là, tu tiens le crayon ! Déplie le papier sous ton bras, je vais soulever le pied du lit.",
+      "Pestouille : C'est la carte, et il y a une chaussette entre les deux derniers plis. Je te laisse deviner à qui elle est."
     ],
     "en": [
       "Pestouille: I'll look under the bed. The corners of the rug are lifted, as if someone slipped a piece of paper underneath.",
@@ -1009,9 +1009,9 @@
   },
   "nox_indice_b": {
     "fr": [
-      "Pestouille : Je regarde dans le chapeau. Quand tu l'as posé sur la table, j'ai entendu quelque chose cogner dessous.",
-      "Nox : C'était le crayon ! J'avais mis le chapeau dessus pour que le courant d'air ne déplie pas la carte.",
-      "Pestouille : Je tiendrai un coin sur la table. Tu peux la déplier sans courir après les papiers de la serrure."
+      "Pestouille : Je regarde dans le chapeau. Quand tu l'as posé sur la table, j'ai entendu quelque chose cogner dessous.",
+      "Nox : C'était le crayon ! J'avais mis le chapeau dessus pour que le courant d'air ne déplie pas la carte.",
+      "Pestouille : Je tiendrai un coin sur la table. Tu peux la déplier sans courir après les papiers de la serrure."
     ],
     "en": [
       "Pestouille: I'll look in the hat. When you put it on the table I heard something knock underneath.",
@@ -1021,11 +1021,11 @@
   },
   "nox_sentiers": {
     "fr": [
-      "Nox : Suis ce trait depuis la porte du village. Le premier espace entre les arbres, c'est l'orée de la forêt.",
-      "Nox : Juste après, le sentier s'élargit dans la clairière. J'ai dessiné les arbres plus petits pour laisser de la place au milieu.",
-      "Nox : Le rond bleu est la source. Au petit cercle de pierres, on pourra faire halte au campement.",
-      "Nox : La ligne remonte jusqu'à la porte du temple. Après cette porte, le papier est vide parce que je n'y suis jamais entré.",
-      "Nox : Quand tu regardes ta carte, cherche d'abord le lieu où tu te tiens. Alors tu sauras dans quel sens lire le trait."
+      "Nox : Suis ce trait depuis la porte du village. Le premier espace entre les arbres, c'est l'orée de la forêt.",
+      "Nox : Juste après, le sentier s'élargit dans la clairière. J'ai dessiné les arbres plus petits pour laisser de la place au milieu.",
+      "Nox : Le rond bleu est la source. Au petit cercle de pierres, on pourra faire halte au campement.",
+      "Nox : La ligne remonte jusqu'à la porte du temple. Après cette porte, le papier est vide parce que je n'y suis jamais entré.",
+      "Nox : Quand tu regardes ta carte, cherche d'abord le lieu où tu te tiens. Alors tu sauras dans quel sens lire le trait."
     ],
     "en": [
       "Nox: Follow this line from the village gate. The first gap between the trees is the forest edge.",
@@ -1037,21 +1037,21 @@
   },
   "alliage_nox": {
     "fr": [
-      "Nox : Je viens. Cette fois, la carte reste dans ma poche, avec son crayon bien coincé dans le pli du milieu.",
-      "Nox : Avec Lila, Borin et toi, nous ferons quatre. J'ai de la place pour quatre noms au dos de la carte.",
-      "Nox : Tu peux écrire le tien pendant qu'on rejoint la place. Laisse de la marge pour l'heure du départ."
+      "Nox : Je viens. Cette fois, la carte reste dans ma poche, avec son crayon bien coincé dans le pli du milieu.",
+      "Nox : Avec Lila, Borin et toi, nous ferons quatre. J'ai de la place pour quatre noms au dos de la carte.",
+      "Nox : Si quelqu'un se perd, on peut revenir au dernier croisement. Je marquerai chaque endroit où le sentier se sépare en deux."
     ],
     "en": [
       "Nox: I'm coming. This time the map stays in my pocket, with its pencil tucked into the middle fold.",
       "Nox: With Lila, Borin and you, we'll be four. I have room for four names on the back of the map.",
-      "Nox: You can write yours on the way to the square. Leave space for the time we set off."
+      "Nox: If anyone gets lost, we can go back to the last crossing. I'll mark every place where the trail splits in two."
     ]
   },
   "foret_murmures": {
     "fr": [
       "Les premiers arbres chuchotent avant même qu'on passe sous leurs branches. Le bruit vient tantôt des cimes, tantôt du pied des troncs.",
       "La brume rampe entre les racines. Elle s'arrête dans les creux, assez basse pour que les fougères dépassent encore.",
-      "Un filet passe sur le sentier et efface les cailloux les plus plats. Ceux qui sont dressés jettent encore une petite ombre.",
+      "Un filet de brume passe sur le sentier et efface les cailloux les plus plats. Ceux qui sont dressés jettent encore une petite ombre.",
       "Dans l'herbe, une paire d'oreilles se redresse. Elle se tourne vers la chaleur qui vient du sentier.",
       "Le chuchotement s'arrête un instant. De petites pattes avancent jusqu'au bord de la brume."
     ],
@@ -1065,72 +1065,72 @@
   },
   "oree_moussin": {
     "fr": [
-      "Nox : C'est un Moussin. Il hésite entre nous et les fougères, et il surveille mes pieds avant de faire le moindre pas.",
-      "Lila : Approche doucement. S'il est encore trop vif, affaiblis-le avec un petit coup pour lui laisser le temps de t'écouter.",
-      "Nox : Quand tu vois qu'il est prêt, choisis « Apaiser » et montre bien lequel tu appelles. La Flammèche est juste à côté.",
-      "Lila : Laisse ta main ouverte quand il vient la sentir. Tu sauras qu'il se calme si ses pattes cessent de gratter la terre.",
-      "Nox : S'il te suit, il aura une place dans la réserve. On pourra la retrouver au campement après la clairière."
+      "Nox : C'est un Moussin. Il hésite entre nous et les fougères, et il surveille mes pieds avant de faire le moindre pas.",
+      "Lila : Approche doucement. S'il est encore trop vif, affaiblis-le avec un petit coup pour lui laisser le temps de t'écouter.",
+      "Nox : Quand tu vois qu'il est prêt, choisis « Apaiser » et montre bien lequel tu appelles. La Flammèche est juste à côté.",
+      "Lila : Laisse ta main ouverte quand il vient la sentir. Tu sauras qu'il se calme si ses pattes cessent de gratter la terre.",
+      "Nox : S'il te suit, il aura une place dans la réserve. On pourra la retrouver au campement après la clairière."
     ],
     "en": [
       "Nox: It's a Mossling. It can't decide between us and the ferns, and it's watching my feet before taking a step.",
       "Lila: Go gently. If it's still too quick, wear it down with a little hit so it has time to listen.",
-      "Nox: When it's ready, choose “Soothe” and make sure you pick the one you're calling. The Flameling is right beside it.",
+      "Nox: When it's ready, choose “Soothe” and make sure you pick the one you're calling. The Flammèche is right beside it.",
       "Lila: Keep your hand open when it comes to sniff. You'll know it's settling if its paws stop scratching the dirt.",
       "Nox: If it follows you, there'll be room in the reserve. We can find it at camp after the glade."
     ]
   },
   "premier_niveau": {
     "fr": [
-      "Lila : Le journal note les progrès du groupe après un combat. Regarde si le nombre près de ton nom a changé.",
-      "Borin : Quand on monte de niveau, on devient plus habile avec les choses qu'on connaît déjà. Moi, je tiens mieux mon bouclier.",
-      "Lila : Une compétence de métier se trouve avec les autres sorts pendant un combat. Tu peux lire ce qu'elle fait avant de la choisir.",
-      "Borin : On aura d'autres occasions de s'exercer. Pour l'instant, vérifie que le Moussin nous suit toujours entre les fougères."
+      "Lila : Le journal note les progrès du groupe après un combat. Regarde si le nombre près de ton nom a changé.",
+      "Borin : Quand on monte de niveau, on devient plus habile avec les choses qu'on connaît déjà. Moi, je tiens mieux mon bouclier.",
+      "Lila : Une compétence de métier se trouve avec tes autres actions pendant un combat. Tu peux lire ce qu'elle fait avant de la choisir.",
+      "Borin : On aura d'autres occasions de s'exercer. Pour l'instant, vérifie que le Moussin nous suit toujours entre les fougères."
     ],
     "en": [
       "Lila: The journal records the party's progress after a fight. See if the number by your name changed.",
       "Borin: When you level up, you get better at things you already know. I can hold my shield steadier.",
-      "Lila: A job skill is listed with your other spells in a fight. You can read what it does before picking it.",
+      "Lila: A job skill is listed with your other actions in a fight. You can read what it does before picking it.",
       "Borin: We'll have more chances to practise. For now, check the Mossling is still following us through the ferns."
     ]
   },
   "clairiere_entree": {
     "fr": [
-      "Nox : Le sentier débouche dans la clairière. Une Gouttine a rassemblé toutes les flaques autour du tronc tombé.",
-      "Pestouille : Et le Soufflin pousse l'eau de l'autre côté. Il vient de balayer le dernier endroit où je pouvais poser la patte.",
-      "Nox : Ils jouent trop près du chemin. Quand les gouttes retombent dans les branches, quelque chose s'agite au-dessus du tronc.",
-      "Pestouille : Je vais les appeler depuis la pierre sèche. Si on les calme, les autres auront une place pour franchir la flaque."
+      "Nox : Le sentier débouche dans la clairière. Une Gouttine a rassemblé toutes les flaques autour du tronc tombé.",
+      "Pestouille : Et le Soufflin pousse l'eau de l'autre côté. Il vient de balayer le dernier endroit où je pouvais poser la patte.",
+      "Nox : Ils jouent trop près du chemin. Quand les gouttes retombent dans les branches, quelque chose s'agite au-dessus du tronc.",
+      "Pestouille : Je vais les appeler depuis la pierre sèche. Si on les calme, les autres auront une place pour franchir la flaque."
     ],
     "en": [
-      "Nox: The trail opens into the glade. A Dewdrop has gathered all the puddles around the fallen trunk.",
-      "Pestouille: And the Gustling is blowing the water to the other side. It just washed over the last place I could put my paw.",
+      "Nox: The trail opens into the glade. A Gouttine has gathered all the puddles around the fallen trunk.",
+      "Pestouille: And the Soufflin is blowing the water to the other side. It just washed over the last place I could put my paw.",
       "Nox: They're playing too close to the path. When the drops land in the branches, something stirs above the trunk.",
       "Pestouille: I'll call to them from the dry stone. If we settle them, the others will have somewhere to cross the puddle."
     ]
   },
   "source_entree": {
     "fr": [
-      "Lila : La source était censée être claire. Aujourd'hui, je ne distingue pas le fond, même près de la pierre plate.",
-      "Borin : Le Moussin défend le bord. Quand je fais un pas, il en fait un de côté pour rester devant moi.",
-      "Lila : La Gouttine lui tient compagnie. Elle essaie d'écarter la boue en donnant de petits coups qui la soulèvent encore plus.",
-      "Borin : Ils ne savent pas pourquoi l'eau s'est troublée. Restons sur les pierres pour ne pas mettre plus de terre dedans."
+      "Lila : La source était censée être claire. Aujourd'hui, je ne distingue pas le fond, même près de la pierre plate.",
+      "Borin : Le Moussin défend le bord. Quand je fais un pas, il en fait un de côté pour rester devant moi.",
+      "Lila : La Gouttine lui tient compagnie. Elle essaie d'écarter la boue en donnant de petits coups qui la soulèvent encore plus.",
+      "Borin : Ils ne savent pas pourquoi l'eau s'est troublée. Restons sur les pierres pour ne pas mettre plus de terre dedans."
     ],
     "en": [
       "Lila: The spring is supposed to be clear. Today I can't see the bottom, even by the flat stone.",
       "Borin: The Mossling is guarding the bank. When I step forward, it takes a step sideways to stay in front of me.",
-      "Lila: The Dewdrop is keeping it company. It's trying to clear the mud with little splashes that only stir it up more.",
+      "Lila: The Gouttine is keeping it company. It's trying to clear the mud with little splashes that only stir it up more.",
       "Borin: They don't know why the water clouded over. Let's stay on the stones so we don't get more dirt in it."
     ]
   },
   "source_apres": {
     "fr": [
-      "Nox : Maintenant que la boue retombe, je vois les galets au fond. Ils suivent le courant jusqu'au bord du chemin.",
-      "Pestouille : L'eau s'échappe par cette ouverture. Elle passe sous la pierre où j'ai vu une trace de cendre tout à l'heure.",
-      "Nox : Le campement est dans cette direction. Au-delà, les racines qui se rejoignent au-dessus du sentier marquent la porte du temple.",
-      "Pestouille : Je vais suivre les galets jusqu'à la pierre. On pourra décider au camp ce qu'on emporte sous les racines."
+      "Nox : Maintenant que la boue retombe, je vois les galets au fond. Ils suivent le courant jusqu'au bord du chemin.",
+      "Pestouille : L'eau s'échappe par cette ouverture sous la pierre. Attends que le niveau baisse, on pourra passer sans glisser dans la boue.",
+      "Nox : Le campement est dans cette direction. Au-delà, les racines qui se rejoignent au-dessus du sentier marquent la porte du temple.",
+      "Pestouille : Je vais suivre les galets jusqu'à la pierre. On pourra décider au camp ce qu'on emporte sous les racines."
     ],
     "en": [
       "Nox: Now that the mud is settling, I can see pebbles at the bottom. They follow the current up to the path.",
-      "Pestouille: The water runs out through that gap. It goes under the stone where I saw a trace of ash earlier.",
+      "Pestouille: The water is draining through that gap under the stone. Wait for it to go down, then we can cross without slipping in the mud.",
       "Nox: The camp is that way. Beyond it, where the roots meet over the trail, there's the temple door.",
       "Pestouille: I'll follow the pebbles to the stone. At camp we can decide what to take under the roots."
     ]
@@ -1138,15 +1138,15 @@
   "porte_sanctuaire": {
     "fr": [
       "Une porte se dresse au bout du sentier. Ses racines se croisent quatre fois, à quatre hauteurs différentes au-dessus du sol.",
-      "Nox : C'est la porte de la carte. Regarde ces creux : chacun a juste assez de place pour une main ou une patte.",
-      "Pestouille : Si je pousse seul, le bois ne bouge pas. Essayons chacun un creux, comme au moment de compter les quatre voix.",
+      "Nox : C'est la porte de la carte. Regarde ces creux : chacun a juste assez de place pour une main ou une patte.",
+      "Pestouille : Si je pousse seul, le bois ne bouge pas. Essayons chacun un creux, en même temps.",
       "Une lumière court d'une empreinte à l'autre. Quand la dernière s'allume, les racines s'écartent assez pour laisser passer le groupe.",
       "La porte ne s'ouvre qu'à un groupe de quatre."
     ],
     "en": [
       "A door stands at the end of the trail. Its roots cross four times, at four different heights above the ground.",
       "Nox: It's the door on the map. Look at these hollows. Each is big enough for a hand or a paw.",
-      "Pestouille: If I push alone, the wood doesn't move. Let's each try a hollow, like when we count our four voices.",
+      "Pestouille: If I push alone, the wood doesn't move. Let's each try a hollow, all at once.",
       "A light runs from one handprint to the next. When the last lights up, the roots spread far enough for the party to pass.",
       "The door only opens for a party of four."
     ]
@@ -1154,9 +1154,9 @@
   "hall_racines": {
     "fr": [
       "Des racines aussi larges que les bancs du village traversent le grand hall. Chacune disparaît dans une ouverture différente au plafond.",
-      "Lila : Quand tu regardes là-haut, on dirait le dessous d'un arbre énorme. On serait juste à la place des graines.",
+      "Lila : Quand tu regardes là-haut, on dirait le dessous d'un arbre énorme. On serait juste à la place des graines.",
       "Un arbre lumineux est gravé sur la porte du fond. Ses feuilles éclairent les murs, mais son tronc est dans l'ombre.",
-      "Lila : La lumière tombe jusqu'au pied du mur. Suivons-la, il y a autre chose de gravé à gauche de la porte."
+      "Lila : La lumière tombe jusqu'au pied du mur. Suivons-la, il y a autre chose de gravé à gauche de la porte."
     ],
     "en": [
       "Roots as wide as the village benches cross the great hall. Each disappears into a different opening in the ceiling.",
@@ -1167,10 +1167,10 @@
   },
   "blocs_consigne": {
     "fr": [
-      "Borin : Pousse le bloc sur la dalle. Il est plus lourd qu'un tabouret, alors il faudra te placer derrière lui avant d'avancer.",
+      "Borin : Pousse le bloc sur la dalle. Il est plus lourd qu'un tabouret, alors il faudra te placer derrière lui avant d'avancer.",
       "Une ligne pâle fait le tour de la dalle. Elle a exactement la même largeur que le pied du bloc.",
-      "Borin : Laisse une case libre pour passer autour du bloc. Si tu le coinces contre le mur, tu ne pourras plus pousser de ce côté.",
-      "Borin : Il faut encore un pas dans l'autre sens. Je vais pousser avec toi dès que tu seras en place.",
+      "Borin : Laisse une case libre pour passer autour du bloc. Si tu le coinces contre le mur, tu ne pourras plus pousser de ce côté.",
+      "Borin : Il faut encore un pas dans l'autre sens. Je vais pousser avec toi dès que tu seras en place.",
       "Le dessous du bloc est couvert d'une poudre claire. Elle montre le chemin qu'il a déjà suivi sur le sol."
     ],
     "en": [
@@ -1183,28 +1183,28 @@
   },
   "interrupteurs_consigne": {
     "fr": [
-      "Lila : Allume les quatre lanternes. Chaque fois que tu touches l'une d'elles, ses voisines changent aussi.",
+      "Lila : Allume les quatre lanternes. Chaque fois que tu touches l'une d'elles, ses voisines changent aussi.",
       "Les deux lanternes du milieu sont reliées à deux autres chacune. Aux bouts de la rangée, il n'y a qu'un seul lien.",
-      "Lila : Si une lanterne était déjà allumée, elle peut s'éteindre. Regarde les deux bouts avant de toucher à celle du milieu.",
-      "Lila : Dans le hall, il y en avait trois. Ici, nos doigts devront se mettre d'accord pour rallumer une place de plus.",
+      "Lila : Si une lanterne était déjà allumée, elle peut s'éteindre. Regarde les deux bouts avant de toucher à celle du milieu.",
+      "Lila : Observe la rangée après chaque appui. Pour ouvrir la porte, il faut que les quatre lanternes brillent en même temps.",
       "Un petit fil de cuivre disparaît derrière la dernière lanterne. Il rejoint une rainure qui court jusqu'à la porte."
     ],
     "en": [
       "Lila: Light all four lanterns. Each time you touch one, its neighbours change too.",
       "The two lanterns in the middle each link to two others. At the ends of the row there's just one link.",
       "Lila: If a lantern was already lit, it can go out. Look at both ends before touching a middle one.",
-      "Lila: There were three in the hall. Here our fingers will have to agree about lighting up an extra spot.",
+      "Lila: Look at the row after each press. To open the door, all four lanterns have to shine at the same time.",
       "A little copper wire disappears behind the last lantern. It meets a groove running to the door."
     ]
   },
   "cle_racine": {
     "fr": [
-      "Nox : Le coffre du dessin est juste là. Le couvercle a poussé de travers, mais il s'ouvre quand je soulève le côté gauche.",
+      "Nox : Un coffre, juste là. Le couvercle a poussé de travers, mais il s'ouvre quand je soulève le côté gauche.",
       "Au fond du coffre, une clé de racine repose entre deux feuilles sèches. Elle est tiède comme une graine au soleil.",
-      "Nox : Je la glisse dans la poche de ma carte. Je sentirai tout de suite sa chaleur quand nous serons devant la serrure."
+      "Nox : Je la glisse dans la poche de ma carte. Je sentirai tout de suite sa chaleur quand nous serons devant la serrure."
     ],
     "en": [
-      "Nox: The chest from the drawing is right here. Its lid grew crooked, but it opens when I lift the left side.",
+      "Nox: A chest, right here. Its lid grew crooked, but it opens when I lift the left side.",
       "At the bottom of the chest a root key lies between two dry leaves. It's warm like a seed in the sun.",
       "Nox: I'll slip it into my map pocket. I'll feel its warmth straight away when we get to the lock."
     ]
@@ -1223,10 +1223,10 @@
   },
   "roncier_strategie": {
     "fr": [
-      "Nox : Comptez le temps entre deux souffles. S'il retient le suivant plus longtemps, écartez-vous ou préparez-vous à vous défendre.",
-      "Lila : Borin, annonce quand tu lèves ton bouclier. Je garderai assez de magie pour aider ceux que le souffle atteint malgré tout.",
-      "Borin : Je prendrai la place du milieu. Pestouille, garde ton feu pour la fin, quand les ronces auront assez bougé pour laisser un jour.",
-      "Pestouille : D'accord. Si la flamme est derrière lui, on l'aidera à sortir dès que les ronces lui feront de la place."
+      "Nox : Comptez le temps entre deux souffles. S'il retient le suivant plus longtemps, écartez-vous ou préparez-vous à vous défendre.",
+      "Lila : Borin, annonce quand tu lèves ton bouclier. Je garderai assez de magie pour aider ceux que le souffle atteint malgré tout.",
+      "Borin : Je prendrai la place du milieu. Pestouille, garde ton feu pour la fin, quand les ronces auront assez bougé pour laisser un trou.",
+      "Pestouille : D'accord. Si la flamme est derrière lui, on l'aidera à sortir dès que les ronces lui feront de la place."
     ],
     "en": [
       "Nox: Count the time between breaths. If it holds the next one longer, spread out or get ready to defend yourselves.",
@@ -1239,14 +1239,16 @@
     "fr": [
       "Au centre de la salle, un tas de ronces se dresse. Les tiges du bas se nouent ensemble pour soulever les autres.",
       "Le Roncier déplie deux branches. Les pointes frôlent la voûte et font tomber la poussière dans un grand cercle autour du groupe.",
-      "Seigneur des Brumes : Tu as trouvé ma porte, petit dragon. Voyons si ta flamme sait encore briller quand elle tremble.",
-      "Pestouille : Elle peut trembler et tenir quand même. Maintenant que je suis près du gardien, je vois encore son écorce sous tes ronces.",
+      "Une voix froide sort de la brume.",
+      "Seigneur des Brumes : Tu as trouvé ma porte, petit dragon. Voyons si ta flamme sait encore briller quand elle tremble.",
+      "Pestouille : Elle peut trembler et tenir quand même. Maintenant que je suis près du gardien, je vois encore son écorce sous tes ronces.",
       "Une étincelle remue entre deux tiges. Les ronces se serrent aussitôt, mais la lumière passe encore par les trous.",
-      "Pestouille : Nous sommes quatre, derrière le bouclier. On va ouvrir un chemin assez large pour que cette étincelle nous rejoigne."
+      "Pestouille : Nous sommes quatre, derrière le bouclier. On va ouvrir un chemin assez large pour que cette étincelle nous rejoigne."
     ],
     "en": [
       "In the middle of the room a heap of brambles rises. The lowest stems knot together to lift the others.",
-      "The Bramble unfolds two branches. Their tips brush the arch, raining dust in a wide circle around the party.",
+      "The Roncier unfolds two branches. Their tips brush the arch, raining dust in a wide circle around the party.",
+      "A cold voice drifts out of the mist.",
       "Lord of Mists: You found my door, little dragon. Let's see if your flame can still shine when it shakes.",
       "Pestouille: It can shake and still hold on. Now I'm close to the guardian, I can see its bark under your brambles.",
       "A spark stirs between two stems. The brambles tighten at once, but light still gets through the gaps.",
@@ -1256,10 +1258,10 @@
   "roncier_apaise": {
     "fr": [
       "Les ronces se desserrent une à une. Chaque tige qui touche la terre raccourcit jusqu'à rentrer dans le creux d'une main.",
-      "Lila : Le gardien a retrouvé son écorce. Regarde au bout de cette branche, juste en dessous de la dernière épine.",
+      "Lila : Le gardien a retrouvé son écorce. Regarde au bout de cette branche, juste en dessous de la dernière épine.",
       "Une petite fleur s'ouvre. Une deuxième lui répond, au-dessus d'un buisson à peine plus haut que le bouclier de Borin.",
       "Les tiges qui tenaient la flamme s'inclinent. L'étincelle glisse jusqu'en haut du buisson sans faire brûler un seul pétale.",
-      "Lila : Tu peux approcher la main. Le gardien a baissé toutes ses épines pour laisser la flamme sortir."
+      "Lila : Tu peux approcher la main. Le gardien a baissé toutes ses épines pour laisser la flamme sortir."
     ],
     "en": [
       "The brambles loosen one by one. Each stem that touches the earth shrinks until it could fit in the palm of a hand.",
@@ -1271,18 +1273,18 @@
   },
   "premiere_flamme": {
     "fr": [
-      "Églantine : Merci, Pestouille. C'est ma voix dans la flamme. Les ronces l'étouffaient, mais je peux enfin te parler sans attendre une luciole.",
-      "Pestouille : Je la tiens dans ma paume. Elle est assez chaude pour éclairer le gardien, et le gardien ne se replie plus.",
-      "Églantine : Porte-la jusqu'à la place. Les gens du village sauront lui trouver une lanterne qui laisse passer toute sa lumière.",
-      "Pestouille : Mirabelle a gardé son banc près de la lanterne. On pourra lui montrer la flamme sans attendre qu'il fasse nuit.",
-      "Églantine : Il en reste six. D'ici, je sens la chaleur de celle-ci, même si je ne vois pas encore où sont les autres.",
-      "Pestouille : Nous reviendrons chercher les autres quand nous aurons repris des forces. Pour ce soir, on va garder celle-ci allumée ensemble."
+      "Églantine : Merci, Pestouille. C'est ma voix dans la flamme. Les ronces l'étouffaient, mais je peux enfin te parler sans attendre une luciole.",
+      "Pestouille : Je la tiens dans ma paume. Elle est assez chaude pour éclairer le gardien, et le gardien ne se replie plus.",
+      "Églantine : Porte-la jusqu'à la place. Les gens du village sauront lui trouver une lanterne qui laisse passer toute sa lumière.",
+      "Pestouille : Sur la place, tout le monde pourra la voir sans attendre qu'il fasse nuit.",
+      "Églantine : Il en reste six. D'ici, je sens la chaleur de celle-ci, même si je ne vois pas encore où sont les autres.",
+      "Pestouille : Nous reviendrons chercher les autres quand nous aurons repris des forces. Pour ce soir, on va garder celle-ci allumée ensemble."
     ],
     "en": [
       "Eglantine: Thank you, Pestouille. It's my voice in the flame. The brambles muffled it, but now I can speak without waiting for a firefly.",
       "Pestouille: I'm holding it in my palm. It's warm enough to light the guardian, and the guardian isn't curling up anymore.",
       "Eglantine: Carry it back to the square. The villagers will find it a lantern that lets all its light through.",
-      "Pestouille: Mirabelle kept her bench by the lantern. We can show her the flame without waiting for dark.",
+      "Pestouille: In the square, everyone will see it without waiting for dark.",
       "Eglantine: Six remain. From here I can feel the warmth of this one, even though I still can't see where the others are.",
       "Pestouille: We'll look for the others when we've rested. Tonight we'll keep this one lit together."
     ]
@@ -1290,25 +1292,25 @@
   "retour_foret": {
     "fr": [
       "À l'orée, les branches se penchent encore, mais aucun arbre ne parle en même temps que son voisin.",
-      "Sous les racines, il reste des flaques de brume. La lumière les fait reculer jusqu'à la pierre où le Soufflin avait joué.",
-      "Les arbres laissent tomber quatre glands au bord du sentier, juste à côté de la marque que Nox avait dessinée.",
-      "Au-dessus des glands, une branche s'incline en remerciement. Quand le dernier ami est passé, elle remonte sans accrocher son manteau."
+      "Sous les racines, il reste des flaques de brume. La lumière les fait reculer jusqu'aux pierres plates.",
+      "Les arbres laissent tomber quatre glands au bord du sentier. Un gland roule jusqu'aux pattes de Pestouille.",
+      "Au-dessus des glands, une branche s'incline en remerciement. Quand le dernier ami est passé, elle remonte sans accrocher personne."
     ],
     "en": [
       "At the forest edge, the branches still lean down, but no tree speaks at the same time as its neighbour.",
-      "Puddles of mist remain under the roots. The light drives them back to the stone where the Gustling played.",
-      "The trees drop four acorns by the trail, right beside the mark Nox drew.",
-      "A branch bows in thanks above the acorns. When the last friend is past, it lifts without catching their coat."
+      "Puddles of mist remain under the roots. The light drives them back to the flat stones.",
+      "The trees drop four acorns by the trail. One rolls right up to Pestouille's paws.",
+      "A branch bows in thanks above the acorns. When the last friend is past, it lifts without catching anyone."
     ]
   },
   "retour_eglantine": {
     "fr": [
-      "Églantine : Merci, Pestouille. La lumière est revenue au sanctuaire.",
-      "Pestouille : Nous avons rapporté la flamme. Le gardien du sanctuaire nous l'a laissée quand il avait de nouveau de la place pour fleurir.",
-      "Églantine : Mets-la dans la lanterne. Tu peux retirer ta patte une fois que la mèche s'est allumée à son contact.",
-      "Pestouille : Elle s'allume jusqu'aux bords du verre. Je vois même le chemin bas où la marche disparaissait dans l'ombre.",
-      "Églantine : Les lucioles sauront où retourner maintenant. Je leur ai demandé d'attendre que tu sois sur la place pour me porter leur lumière.",
-      "Pestouille : Alors elles peuvent se poser. On les comptera avec Mirabelle pendant que la première flamme prendra soin du village."
+      "Églantine : Merci, Pestouille. La lumière est revenue au sanctuaire.",
+      "Pestouille : Nous avons rapporté la flamme. Le gardien du sanctuaire nous l'a laissée quand il avait de nouveau de la place pour fleurir.",
+      "Églantine : Mets-la dans la lanterne. Tu peux retirer ta patte une fois que la mèche s'est allumée à son contact.",
+      "Pestouille : Elle s'allume jusqu'aux bords du verre. Je vois même le chemin bas où la marche disparaissait dans l'ombre.",
+      "Églantine : Les lucioles sauront où retourner maintenant. Je leur ai demandé d'attendre que tu sois sur la place pour me porter leur lumière.",
+      "Pestouille : Alors elles peuvent se poser. On les comptera avec Mirabelle pendant que la première flamme prendra soin du village."
     ],
     "en": [
       "Eglantine: Thank you, Pestouille. Light has returned to the shrine.",
@@ -1321,13 +1323,13 @@
   },
   "epilogue_flammes": {
     "fr": [
-      "Sur la place, la lanterne brûle au pied du banc. Les gens du village la voient en venant de chacune des maisons.",
+      "Sur la place, la lanterne brûle près de la marche. Les gens du village la voient en venant de chacune des maisons.",
       "Une première flamme a retrouvé son chemin. Six autres attendent quelque part, assez loin pour que leur éclat n'atteigne pas encore les fenêtres.",
       "Nox pose sa carte sur le banc et fait un point là où ils sont arrivés. Le trait de ce soir s'arrête ici.",
       "Le journal garde la trace du retour. Il restera à cette page jusqu'au prochain départ, même après que tout le monde se sera endormi."
     ],
     "en": [
-      "In the square, the lantern burns at the foot of the bench. The villagers see it on their way from every house.",
+      "In the square, the lantern burns near the step. The villagers see it on their way from every house.",
       "One flame found its way home. Six others are waiting somewhere, too far away for their glow to reach the windows yet.",
       "Nox lays his map on the bench and marks where they arrived. Tonight's line ends here.",
       "The journal keeps a record of their return. It will stay open at this page until the next departure, even after everyone falls asleep."
@@ -1335,28 +1337,154 @@
   },
   "doyen_benediction": {
     "fr": [
-      "Aubépin : Quatre amis sont partis et quatre sont revenus. Vous avez tenu votre promesse jusque dans les salles les plus sombres.",
-      "Aubépin : Je garderai la lanterne allumée cette nuit. Allez vous reposer, vous entendrez encore les lucioles si vous laissez une fenêtre entrouverte.",
-      "Aubépin : Demain, je vous montrerai où j'ai mis le banc pour que les premiers rayons tombent du bon côté."
+      "Aubépin : Quatre amis sont partis et quatre sont revenus. Vous avez tenu votre promesse jusque dans les salles les plus sombres.",
+      "Aubépin : Je garderai la lanterne allumée cette nuit. Allez vous reposer, vous entendrez encore les lucioles si vous laissez une fenêtre entrouverte.",
+      "Aubépin : Demain, je demanderai aux enfants de dessiner les quatre empreintes de la porte. Ils pourront raconter comment vous l'avez ouverte."
     ],
     "en": [
       "Aubépin: Four friends set out and four came back. You kept your promise even in the darkest rooms.",
       "Aubépin: I'll keep the lantern lit tonight. Go and rest. You'll still hear the fireflies if you leave a window ajar.",
-      "Aubépin: Tomorrow I'll show you where I put the bench so that the first rays fall on the right side."
+      "Aubépin: Tomorrow I'll ask the children to draw the four marks on the door. They can tell the story of how you opened it."
     ]
   },
   "roncier_phases": {
     "fr": [
-      "Sous ses pieds, le Roncier pousse une racine jusqu'au bord du cercle. Un rejeton perce le sol au bout de la tige.",
-      "L'écorce se resserre autour du tronc. Les coups rebondissent sur les grandes plaques de bois où il ne reste plus de jour.",
+      "Sous ses racines, le Roncier pousse une tige jusqu'au bord du cercle. Un rejeton perce le sol au bout de la tige.",
+      "L'écorce se resserre autour du tronc. Les coups rebondissent sur les grandes plaques de bois où il ne reste plus une fente.",
       "Le Roncier aspire l'air de toute la salle. Ses ronces se soulèvent et une tempête menace de tomber sur le groupe entier.",
       "Sous les tiges soulevées, le bois tendre apparaît. Le souffle de Pestouille peut enfin atteindre les endroits que l'écorce protégeait."
     ],
     "en": [
-      "Under its feet, the Bramble pushes a root to the edge of the circle. A sprout breaks through the ground at the tip.",
+      "From its roots, the Roncier pushes a stem to the edge of the circle. A sprout breaks through the ground at the tip.",
       "Bark tightens around the trunk. Blows bounce off the big wooden plates where there are no gaps left.",
-      "The Bramble draws in the air from the whole room. Its brambles lift and a storm threatens to fall on the entire party.",
+      "The Roncier draws in the air from the whole room. Its brambles lift and a storm threatens to fall on the entire party.",
       "Soft wood shows beneath the raised stems. Pestouille's fire can finally reach the places the bark was shielding."
+    ]
+  },
+  "lila_essai": {
+    "fr": [
+      "Brioche : Avant de partir, tu veux regarder ma main une dernière fois ? Elle va mieux, mais j'ai du mal à plier le pouce.",
+      "Lila : Montre-moi juste jusqu'où tu arrives à le plier. N'insiste pas quand ça tire. Je vais poser ma main tout près de la tienne.",
+      "Brioche : Là, ça chauffe sur le côté. Si tu tournes un peu ta main, la chaleur arrivera juste à l'endroit qui fait mal.",
+      "Pestouille : Tu vois, à deux vous avez trouvé où poser le sort. Dans la forêt, je te dirai aussi où j'ai mal.",
+      "Lila : Essaie de tenir ton verre, Brioche. Si tu peux le soulever sans serrer les dents, je saurai que j'ai visé juste.",
+      "Brioche : Je le tiens, et j'arrive même à boire. Il faudra que je trouve une autre excuse pour te laisser essuyer les tables."
+    ],
+    "en": [
+      "Brioche: Will you look at my hand once more before you go? It's better, but I still have trouble bending my thumb.",
+      "Lila: Show me how far you can bend it. Stop as soon as it pulls. I'll hold my hand right beside yours.",
+      "Brioche: It's warm on the side there. Turn your hand a little and the warmth will reach the sore spot.",
+      "Pestouille: See? You worked out where the spell should go together. In the forest I'll tell you where it hurts too.",
+      "Lila: Try holding your glass, Brioche. If you can pick it up without gritting your teeth, I'll know I got the right spot.",
+      "Brioche: I'm holding it. I can even take a sip. I'll have to find another excuse to leave you all the tables to wipe."
+    ]
+  },
+  "borin_essai": {
+    "fr": [
+      "Borin : Avant de quitter la forge, essaie de passer derrière moi. Garde assez de place pour que je puisse poser un pied en arrière.",
+      "Pestouille : Je vois encore le bord de l'établi d'ici. Si je baisse la tête, je ne vois plus rien du tout devant nous.",
+      "Borin : Alors je taperai du doigt sur le fer quand tu pourras relever la tête. Écoute le bruit que ça fait, même quand je chuchote.",
+      "Pestouille : Je l'ai entendu. Mais si un coup fait le même bruit, je risque de sortir trop tôt et de le prendre sur le nez.",
+      "Borin : Deux petits coups, alors. Essaie encore. Cette fois je frapperai une fois avec le manche du marteau, puis deux fois avec mon doigt.",
+      "Pestouille : J'ai attendu les deux. Montre aussi le signal à Lila et à Nox. Je veux que tout le monde sache quand ressortir."
+    ],
+    "en": [
+      "Borin: Before we leave the forge, try stepping behind me. Leave enough room for me to put one foot back.",
+      "Pestouille: I can still see the edge of the workbench from here. If I lower my head, I can't see a thing ahead of us.",
+      "Borin: Then I'll tap a finger on the iron when you can look up. Listen to the sound it makes, even when I whisper.",
+      "Pestouille: I heard it. But a blow could sound the same. I might stick my head out too soon and catch it on the nose.",
+      "Borin: Two little taps, then. Try again. This time I'll knock once with the hammer handle and then twice with my finger.",
+      "Pestouille: I waited for both. Show Lila and Nox the signal too. I want everyone to know when to come out."
+    ]
+  },
+  "nox_reperes": {
+    "fr": [
+      "Nox : Tiens la carte par les coins. La porte du village est dessinée ici. Tourne le papier jusqu'à ce que la porte soit devant toi.",
+      "Pestouille : Comme ça ? Maintenant l'auberge est à gauche sur le dessin. Si je regarde par la fenêtre, elle est aussi à ma gauche.",
+      "Nox : Voilà. Dans les bois, trouve d'abord quelque chose qui ne bouge pas. Une grosse pierre qu'on reconnaît vaut mieux qu'une branche qui pend.",
+      "Pestouille : Et quand la brume m'empêche de voir plus loin que la pierre, comment je sais de quel côté je dois repartir ?",
+      "Nox : Cherche un deuxième repère. Près de la source, tu entendras l'eau même si tu ne la vois pas. Montre-moi de quel côté elle coule.",
+      "Pestouille : Si je vois la pierre et que j'entends l'eau du bon côté, je peux retrouver le chemin tracé entre les deux."
+    ],
+    "en": [
+      "Nox: Hold the map by its corners. The village gate is marked here. Turn the paper until the gate is in front of you.",
+      "Pestouille: Like this? Now the inn is on the left of the map. When I look out the window, it's on my left too.",
+      "Nox: That's it. In the woods, first find something that doesn't move. A big rock you recognise is better than a hanging branch.",
+      "Pestouille: And when the mist keeps me from seeing past the rock, how do I know which way to go?",
+      "Nox: Find a second clue. Near the spring you'll hear the water even if you can't see it. Show me which way it's flowing.",
+      "Pestouille: If I see the rock and hear water on the right side, I can find the path drawn between them."
+    ]
+  },
+  "sanctuaire_gravure": {
+    "fr": [
+      "Borin : Cette marque sur le montant ressemble au creux où j'ai posé ma main. Tu vois la ligne qui descend jusque sous mon pouce ?",
+      "Lila : Les gens qui ont taillé la porte ont laissé leurs mains dans le dessin. Celle du bas est assez petite pour un enfant.",
+      "Pestouille : On dirait que chaque personne a apporté une pierre. Là, plusieurs mains soutiennent la même dalle. Ils ont dû la trouver lourde.",
+      "Borin : La dalle est encore au-dessus de nous. Elle porte une fente que les racines ont remplie. Regarde comme le bois serre chaque bord.",
+      "Lila : Ils ont laissé pousser l'arbre avec le mur. C'est pour ça qu'on voit tant de racines courir entre les pierres du hall.",
+      "Pestouille : Si je mets ma flamme près du premier dessin, on pourra suivre l'histoire dans l'ordre. Lila, qu'est-ce qu'ils portaient dans leurs paniers ?"
+    ],
+    "en": [
+      "Borin: That mark on the doorpost looks like the hollow where I put my hand. See the line reaching right down under my thumb?",
+      "Lila: The people who carved the door left their handprints in the picture. The lowest one is small enough for a child.",
+      "Pestouille: It looks like each person brought a stone. Here, several hands hold up the same slab. It must have been heavy.",
+      "Borin: That slab is still over our heads. There is a crack filled with roots. Look how the wood grips both edges.",
+      "Lila: They let the tree grow with the wall. That's why we can see so many roots running between the stones in the hall.",
+      "Pestouille: I'll hold my flame by the first picture so we can follow the story in order. Lila, what did they carry in those baskets?"
+    ]
+  },
+  "roncier_gardien": {
+    "fr": [
+      "Nox : Il y a un arbre gravé à côté de la source. Sur le dessin, sa plus basse branche se penche au-dessus de l'eau.",
+      "Lila : En dessous, des gens remplissent leurs cruches. Je vois même une petite main tendue vers une feuille pour arrêter les gouttes.",
+      "Pestouille : Le gardien les abritait pendant qu'ils buvaient. C'est lui qu'on entend de l'autre côté ? On dirait qu'il a du mal à respirer.",
+      "Borin : Regarde le bas de la porte. Une racine claire dépasse sous les ronces. Elle a la même écorce que l'arbre du dessin.",
+      "Lila : Alors cherchons où les ronces lâchent prise. Si les racines du gardien tiennent encore, il pourra se redresser quand elles seront libres.",
+      "Pestouille : Je viserai les ronces. S'il reste une branche claire, même toute petite, je veux qu'elle puisse encore porter une feuille."
+    ],
+    "en": [
+      "Nox: There's a tree carved beside the spring. In the drawing its lowest branch leans over the water.",
+      "Lila: People underneath are filling jars. I can even see a little hand reaching for a leaf to catch drops.",
+      "Pestouille: The guardian sheltered them while they drank. Is it what we can hear on the other side? It sounds like it can barely breathe.",
+      "Borin: Look at the bottom of the door. A pale root sticks out below the brambles. It has the same bark as the tree in the drawing.",
+      "Lila: Then let's look for a spot where the brambles loosen. If the guardian's roots are still holding, it can stand up again when they're free.",
+      "Pestouille: I'll aim for the brambles. If there's a pale branch left, even a tiny one, I want it to be able to grow a leaf."
+    ]
+  },
+  "flamme_abri": {
+    "fr": [
+      "Pestouille : En poussant la porte au retour, on va prendre le vent en pleine figure. Je ne peux pas couvrir la flamme et pousser en même temps.",
+      "Lila : Passe-la-moi devant la porte. On peut rapprocher nos mains, avec les doigts ouverts. Comme ça elle aura encore de l'air pour brûler.",
+      "Nox : Essaie ici, où rien ne bouge. Tes doigts sont trop près des siens. Laisse juste une petite ouverture du côté du mur.",
+      "Pestouille : Elle vacille un peu, mais elle reste dans ta main. Dis-moi quand tu la sens chauffer et j'écarterai les miennes.",
+      "Borin : La flamme tient. Je marcherai à côté de vous avec le bouclier du côté du vent. Prévenez-moi si vous devez vous arrêter.",
+      "Lila : Et quand on retrouvera les maisons, Pestouille reprendra la flamme. Les gens verront sa lumière dès qu'on aura passé la dernière barrière."
+    ],
+    "en": [
+      "Pestouille: When we push the door on the way back, the wind will blow straight at us. I can't cover the flame and push at the same time.",
+      "Lila: Pass it to me at the door. We can bring our hands together, with our fingers open. That way it will still have air to burn.",
+      "Nox: Try it here, where everything is still. Your fingers are too close to hers. Leave a little gap on the side by the wall.",
+      "Pestouille: It's flickering a little, but it's staying in your hand. Tell me when you feel it warm up and I'll move mine away.",
+      "Borin: The flame is steady. I'll walk beside you with the shield on the windy side. Tell me if you need to stop.",
+      "Lila: When we reach the houses, Pestouille can take the flame again. People will see its light as soon as we pass the last fence."
+    ]
+  },
+  "flamme_lanterne": {
+    "fr": [
+      "Aubépin : Pose la flamme dans la lanterne près de la marche. J'ai ouvert la petite porte. Le verre la protégera quand le vent reprendra.",
+      "Pestouille : La mèche n'est pas tout à fait droite. Borin, garde la porte ouverte pendant que je la remets au milieu.",
+      "Borin : Il y a une encoche au pied de la mèche. Si tu la glisses dedans, elle restera debout même quand la lanterne bougera.",
+      "Lila : Attendez que la lumière monte dans la mèche avant de refermer. Là, je la vois dans les deux vitres en même temps.",
+      "Pestouille : Ferme doucement. On voit encore la flamme depuis le bas de la marche. Même les plus petits n'auront pas besoin de grimper.",
+      "Aubépin : Elle est en place. Demain matin, les enfants pourront montrer aux autres le petit reflet qu'elle fait déjà sur le seuil de l'auberge."
+    ],
+    "en": [
+      "Aubépin: Put the flame in the lantern beside the step. I've opened its little door. The glass will protect it when the wind picks up again.",
+      "Pestouille: The wick isn't quite straight. Borin, hold the door open while I put it back in the middle.",
+      "Borin: There's a notch at the foot of the wick. Slide it in there and it will stay up even if the lantern moves.",
+      "Lila: Wait until the light climbs the wick before you shut it. There, I can see it in both panes at once.",
+      "Pestouille: Close it gently. You can still see the flame from the foot of the step. Even the smallest children won't have to climb up.",
+      "Aubépin: There it is. Tomorrow morning the children can show everyone the little glow it's already making on the inn's doorstep."
     ]
   }
 }

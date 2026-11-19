@@ -474,6 +474,14 @@
    "to": "temple.hall"
   },
   {
+   "type": "press",
+   "index": 0
+  },
+  {
+   "type": "press",
+   "index": 2
+  },
+  {
    "type": "move",
    "to": "temple.blocks"
   },
@@ -758,9 +766,9 @@
   }
  ],
  "expected": {
-  "hash": "06726d152520cc36",
+  "hash": "8a5c0d75e4d56702",
   "node": "temple.boss",
   "quest": "completed",
-  "steps": 67
+  "steps": 69
  }
 }

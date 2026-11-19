@@ -2,21 +2,37 @@
   "aubepin": {
     "nom": "Aubépin",
     "lieu": "village.place",
-    "role": "doyen du village"
+    "role": "doyen du village",
+    "fonction": {
+      "fr": "le doyen",
+      "en": "the elder"
+    }
   },
   "brioche": {
     "nom": "Brioche",
     "lieu": "village.inn",
-    "role": "aubergiste"
+    "role": "aubergiste",
+    "fonction": {
+      "fr": "l'aubergiste",
+      "en": "the innkeeper"
+    }
   },
   "sauge": {
     "nom": "Sauge",
     "lieu": "village.clinic",
-    "role": "soigneuse du dispensaire"
+    "role": "soigneuse du dispensaire",
+    "fonction": {
+      "fr": "l'herboriste",
+      "en": "the herbalist"
+    }
   },
   "mirabelle": {
     "nom": "Mirabelle",
     "lieu": "village.place",
-    "role": "guetteuse des lucioles"
+    "role": "guetteuse des lucioles",
+    "fonction": {
+      "fr": "la guetteuse",
+      "en": "the lookout"
+    }
   }
 }

@@ -214,7 +214,9 @@ it('la fresque se déclenche à l’entrée, se réinitialise avec trois lantern
     expect(pressed.puzzle).toMatchObject({ on: [true, true, false] });
     const reset = step(deserialize(serialize(pressed)), adapted, { type: 'reset_puzzle' }).state;
     expect(reset.puzzle).toEqual(opening.puzzle);
-    const result = step(reset, adapted, { type: 'press', index: 1 });
+    const premierAppui = step(reset, adapted, { type: 'press', index: 0 });
+    expect(premierAppui.state.flags).not.toContain('fresque_solved');
+    const result = step(premierAppui.state, adapted, { type: 'press', index: 2 });
     expect(result.lines).toContain("Énigme résolue : un passage s'ouvre.");
     const left = step(deserialize(serialize(result.state)), adapted, { type: 'move', to: initial.node }).state;
     const back = step(left, adapted, enter).state;

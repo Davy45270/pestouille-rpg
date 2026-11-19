@@ -3,6 +3,14 @@
   "id": "first_flame",
   "gates": [
     {
+      "target": "temple.key",
+      "requires": "fresque_solved"
+    },
+    {
+      "target": "temple.key",
+      "requires": "blocks_solved"
+    },
+    {
       "target": "temple.switches",
       "requires": "blocks_solved"
     },
@@ -19,6 +27,7 @@
   "grants": {
     "village.place": "party_four",
     "temple.key": "root_key",
+    "temple.hall": "fresque_solved",
     "temple.blocks": "blocks_solved",
     "temple.switches": "switches_solved"
   }
