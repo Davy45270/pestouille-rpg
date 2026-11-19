@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { activer, demarrer, lancer } from './outils';
 
-test('[E375] T22 : hors ligne, le jeu se recharge et se joue', async ({ page, context }, info) => {
+test('[E375][E353][E529] T22 : hors ligne, le jeu se recharge et se joue', async ({ page, context }, info) => {
     await demarrer(page, info);
     await page.evaluate(async () => {
         await navigator.serviceWorker.ready;

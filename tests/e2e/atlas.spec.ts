@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { AnimationChecks } from '../../web/animation-check';
 import type { CrochetTest } from './ecrans-outils';
 
-test('[E299] Phaser charge les atlas, joue chaque cadre de chaque tag et conserve son pivot', async ({ page }) => {
+test('[E299][E277][E272][E510][E508] Phaser charge les atlas, joue chaque cadre de chaque tag et conserve son pivot', async ({ page }) => {
     const expected: AnimationChecks = { atlasManquants: [], animations: {} };
     for (const file of readdirSync('assets/manifests').filter(file => file.endsWith('.json'))) {
         const { tags } = JSON.parse(readFileSync(`assets/manifests/${file}`, 'utf8')) as { tags: Record<string, { frames: string[] }> };
