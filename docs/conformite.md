@@ -544,3 +544,174 @@ L’essai IndexedDB en mémoire confirme qu’une transaction interrompue laisse
 La première mesure d’équilibrage a échoué avec 1 000 victoires sur 1 000 dans les quatre rencontres du slice. Les résultats des deux versions sont archivés dans [les règles de rejeu](game-rules/rejeu.md#mesure-des-rencontres). Les journaux locaux contiennent les 96 contre-épreuves exécutées par l’auteur et le rapport du build.
 
 Le scénario navigateur existant s’arrête à la première défaite. Avec les taux mesurés, le contrôle de ce parcours devra couvrir la reprise au point de repos.
+
+## Lot 3 — Outillage, CI et OSS
+
+Exigences ci, docs, oss et factory du lot 3 : 89 prouvées, 66 ouvertes. Une ligne est prouvée par un test dont le titre porte son identifiant, ou par le fichier qui la réalise.
+
+Pipeline (`.woodpecker/checks.yml`) : npm ci → lint → typecheck → G1 contrats et schémas → unitaires → propriétés → replays golden → G2 moteur et déterminisme (couverture fusionnée, scénarios P0) → G4 niveau atteignable et équilibrage → build (deux fois, empreintes comparées) → G3 atlas → G6 budget et CSP → SBOM → G0 provenance et licences → vulnérabilités → secrets → secrets, contre-épreuve. G5 : `.woodpecker/e2e.yml`.
+
+### Preuves
+
+| Exigence | Où c’est prouvé |
+| --- | --- |
+| E012 | [docs.test.ts](../tests/unit/docs.test.ts#L21) |
+| E014 | [licenses.test.ts](../tests/unit/licenses.test.ts#L30) |
+| E032 | [tsconfig.json](../tsconfig.json), étape typecheck de [checks.yml](../.woodpecker/checks.yml) |
+| E033 | étape unitaires de [checks.yml](../.woodpecker/checks.yml) |
+| E034 | fichiers fast-check classés par [ci-suite.ts](../scripts/ci-suite.ts) |
+| E035 | [docs.test.ts](../tests/unit/docs.test.ts#L44) |
+| E036 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L23) |
+| E100 | [tsconfig.json](../tsconfig.json) (`strict`, `noUncheckedIndexedAccess`), étape typecheck de [checks.yml](../.woodpecker/checks.yml) |
+| E101 | [vite.config.ts](../vite.config.ts) |
+| E104 | [vitest.config.ts](../vitest.config.ts) |
+| E108 | étape lint de [checks.yml](../.woodpecker/checks.yml) |
+| E137 | [security.test.ts](../tests/unit/security.test.ts#L12) · [security.test.ts](../tests/unit/security.test.ts#L18) |
+| E139 | [dist.test.ts](../tests/ci/dist.test.ts#L46) · [dist.test.ts](../tests/ci/dist.test.ts#L49) |
+| E143 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L23) |
+| E231 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L78) |
+| E232 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L78) · [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L84) |
+| E235 | [golden.test.ts](../tests/unit/golden.test.ts#L36) · [golden.test.ts](../tests/unit/golden.test.ts#L43) · [golden.test.ts](../tests/unit/golden.test.ts#L51) |
+| E237 | étape G4 de [checks.yml](../.woodpecker/checks.yml), [simulation.test.ts](../tests/unit/simulation.test.ts), résultats dans [rejeu.md](game-rules/rejeu.md#mesure-des-rencontres) |
+| E238 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L43) |
+| E243 | [acceptance.test.ts](../tests/unit/acceptance.test.ts#L33) · [acceptance.test.ts](../tests/unit/acceptance.test.ts#L42) |
+| E460 | [tsconfig.json](../tsconfig.json) |
+| E461 | étape lint de [checks.yml](../.woodpecker/checks.yml), [eslint.config.mjs](../eslint.config.mjs), [.oxlintrc.json](../.oxlintrc.json) |
+| E462 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L23) |
+| E521 | étapes propriétés et replays golden de [checks.yml](../.woodpecker/checks.yml), [golden.test.ts](../tests/unit/golden.test.ts) |
+| E522 | [ci-suite.ts](../scripts/ci-suite.ts) (suite « property »), étape propriétés de [checks.yml](../.woodpecker/checks.yml) |
+| E523 | [golden.test.ts](../tests/unit/golden.test.ts#L36) · [golden.test.ts](../tests/unit/golden.test.ts#L43) |
+| E544 | [licenses.test.ts](../tests/unit/licenses.test.ts#L30) |
+| E546 | [docs.test.ts](../tests/unit/docs.test.ts#L74) |
+| E547 | [docs.test.ts](../tests/unit/docs.test.ts#L74) |
+| E848 | [checks.yml](../.woodpecker/checks.yml), scripts en ligne de commande de [scripts/](../scripts/) |
+| E872 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L78) · [golden.test.ts](../tests/unit/golden.test.ts#L43) |
+| E880 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L70) |
+| E881 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L56) · [secrets.test.ts](../tests/ci/secrets.test.ts#L30) |
+| E901 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E902 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E903 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E904 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E905 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E906 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E907 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) · [dist.test.ts](../tests/ci/dist.test.ts#L63) |
+| E909 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L32) |
+| E910 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L43) |
+| E912 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L56) |
+| E944 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L19) |
+| E945 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L23) |
+| E946 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L29) |
+| E947 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L33) |
+| E948 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L38) |
+| E949 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L42) |
+| E950 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L43) |
+| E951 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L50) |
+| E952 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L55) |
+| E953 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L56) |
+| E955 | [factory-request.test.ts](../tests/unit/factory-request.test.ts#L61) |
+| E974 | [checks.yml](../.woodpecker/checks.yml) : images node et Playwright sans affichage, aucune étape interactive |
+| E977 | [docs.test.ts](../tests/unit/docs.test.ts#L68) |
+| E981 | [licenses.test.ts](../tests/unit/licenses.test.ts#L13) |
+| E984 | [docs.test.ts](../tests/unit/docs.test.ts#L44) |
+| E986 | [rendu-et-interface.md](reuse-decisions/rendu-et-interface.md) |
+| E987 | [rng.md](reuse-decisions/rng.md), [validation-contenu.md](reuse-decisions/validation-contenu.md) |
+| E989 | [outillage-qualite.md](reuse-decisions/outillage-qualite.md), [sbom-et-licences.md](reuse-decisions/sbom-et-licences.md) |
+| E1000 | [contracts/factory_request.schema.json](../contracts/factory_request.schema.json) |
+| E1001 | [tests/unit](../tests/unit/), [tests/e2e](../tests/e2e/), [tests/fixtures](../tests/fixtures/golden/) ; pas de dossier integration (voir ouvertes) |
+| E1003 | [sbom/pestouille-rpg.cdx.json](../sbom/pestouille-rpg.cdx.json) |
+| E1004 | [docs.test.ts](../tests/unit/docs.test.ts#L21) |
+| E1005 | [docs.test.ts](../tests/unit/docs.test.ts#L21) |
+| E1006 | sources TypeScript de [packages/](../packages/) publiées telles quelles |
+| E1008 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L65) · [sbom.test.ts](../tests/unit/sbom.test.ts#L16) · [sbom.test.ts](../tests/unit/sbom.test.ts#L27) |
+| E1009 | [sbom.test.ts](../tests/unit/sbom.test.ts#L47) |
+| E1010 | [audit.test.ts](../tests/unit/audit.test.ts#L19) · [audit.test.ts](../tests/unit/audit.test.ts#L23) · [audit.test.ts](../tests/unit/audit.test.ts#L30) |
+| E1011 | [SECURITY.md](../SECURITY.md#ce-que-fait-la-ci), [ADR 0002](adr/0002-sbom-depuis-le-lockfile.md) |
+| E1012 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L56) · [secrets.test.ts](../tests/ci/secrets.test.ts#L39) |
+| E1015 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L70) |
+| E1017 | [docs.test.ts](../tests/unit/docs.test.ts#L44) |
+| E1018 | [docs.test.ts](../tests/unit/docs.test.ts#L37) |
+| E1028 | [docs.test.ts](../tests/unit/docs.test.ts#L68) |
+| E1029 | [docs.test.ts](../tests/unit/docs.test.ts#L21) |
+| E1032 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L23) |
+| E1033 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L65) |
+| E1034 | étapes G0, vulnérabilités, secrets de [checks.yml](../.woodpecker/checks.yml) ; [audit-exceptions.json](../security/audit-exceptions.json) |
+| E1036 | [docs/game-rules/](game-rules/), dont [rejeu](game-rules/rejeu.md) |
+| E1037 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L52) |
+| E1039 | [licenses.test.ts](../tests/unit/licenses.test.ts#L6) · [licenses.test.ts](../tests/unit/licenses.test.ts#L13) · [licenses.test.ts](../tests/unit/licenses.test.ts#L30) |
+| E1041 | [sbom.test.ts](../tests/unit/sbom.test.ts#L36) · [sbom.test.ts](../tests/unit/sbom.test.ts#L47) |
+| E1042 | [audit.test.ts](../tests/unit/audit.test.ts#L15) · [audit.test.ts](../tests/unit/audit.test.ts#L19) |
+| E1043 | [secrets.test.ts](../tests/ci/secrets.test.ts#L30) · [secrets.test.ts](../tests/ci/secrets.test.ts#L39) |
+| E1044 | [docs.test.ts](../tests/unit/docs.test.ts#L29) |
+| E1049 | [contracts/](../contracts/), [tests/](../tests/), [docs/](.) |
+| E1052 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L52) · [sbom.test.ts](../tests/unit/sbom.test.ts#L47) |
+
+### Exigences ouvertes
+
+| Exigence | Raison |
+| --- | --- |
+| E001 | Hors du périmètre outillage et CI de ce lot. |
+| E002 | Hors du périmètre outillage et CI de ce lot. |
+| E004 | Hors du périmètre outillage et CI de ce lot. |
+| E093 | Relève des e2e (autre lot). |
+| E094 | Relève des e2e (autre lot). |
+| E140 | Relève des e2e (autre lot). |
+| E239 | Porte en place (seuil de 95 % de branches, appliqué par `npm run test:coverage`, étape G2). Mesure ciblée du 2026-11-19 sur 6 fichiers de tests : 86,8 % de branches (combat 88,5 %, combat-api 82,1 %, quêtes 82,4 %, hash 83,3 %, rng 50 %). Le seuil n’est pas baissé ; il manque des tests. |
+| E250 | Hors du périmètre outillage et CI de ce lot. |
+| E300 | Validateur d’assets manquants ou mal détourés : pipeline d’assets, lot 2. |
+| E350 | Demande un pipeline Woodpecker exécuté ; ce lot n’a rien poussé. |
+| E396 | Hors du périmètre outillage et CI de ce lot. |
+| E457 | Le test existe et reste rouge : aucun des 25 scénarios P0 n’a encore de test dont le titre porte « scénario N ». |
+| E543 | Relève des e2e (autre lot). |
+| E548 | Demande un pipeline Woodpecker exécuté ; ce lot n’a rien poussé. |
+| E549 | Hors du périmètre outillage et CI de ce lot. |
+| E851 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E854 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E857 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E876 | Hors du périmètre outillage et CI de ce lot. |
+| E882 | Hors du périmètre outillage et CI de ce lot. |
+| E884 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E885 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E886 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E887 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E916 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E917 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E918 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E921 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E922 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E923 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E925 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E927 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E930 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E932 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E933 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E934 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E935 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E936 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E937 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E938 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E939 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E941 | Chaîne de production renvoyée vers un autre projet ([ADR 0005](adr/0005-factory-hors-du-jeu.md)). |
+| E969 | Hors du périmètre outillage et CI de ce lot. |
+| E970 | Fiches de réutilisation : 7 fiches du lot moteur n’ont ni tableau de candidats, ni choix, ni tests de qualification (test rouge). |
+| E972 | Provenance des images et `LICENSE-ASSETS.md` : lot 2. |
+| E975 | Relève de la barrière de publication et de la relecture, hors du dépôt. |
+| E976 | Hors du périmètre outillage et CI de ce lot. |
+| E978 | Même raison que E970. |
+| E979 | Même raison que E970. |
+| E980 | Hors du périmètre outillage et CI de ce lot. |
+| E983 | Même raison que E970. |
+| E985 | Hors du périmètre outillage et CI de ce lot. |
+| E991 | Même raison que E970. |
+| E993 | Relève de la barrière de publication et de la relecture, hors du dépôt. |
+| E994 | Hors du périmètre outillage et CI de ce lot. |
+| E997 | Hors du périmètre outillage et CI de ce lot. |
+| E998 | Hors du périmètre outillage et CI de ce lot. |
+| E1002 | `docs/architecture.md` est un fichier (consigne du lot) ; `docs/content-provenance/` relève du lot 2. |
+| E1007 | Hors du périmètre outillage et CI de ce lot. |
+| E1013 | Provenance des images et `LICENSE-ASSETS.md` : lot 2. |
+| E1019 | Relève de la barrière de publication et de la relecture, hors du dépôt. |
+| E1022 | Relève des e2e (autre lot). |
+| E1025 | Relève de la barrière de publication et de la relecture, hors du dépôt. |
+| E1027 | Relève de la barrière de publication et de la relecture, hors du dépôt. |
+| E1048 | Hors du périmètre outillage et CI de ce lot. |
+| E1051 | Demande un pipeline Woodpecker exécuté ; ce lot n’a rien poussé. |
