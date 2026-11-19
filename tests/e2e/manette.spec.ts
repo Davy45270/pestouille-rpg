@@ -1,0 +1,86 @@
+// Manette : la spec d'accessibilité demande « Clavier, manette, tactile ». Une manette au mappage standard
+// (Gamepad API) est simulée par `page.addInitScript` ; on navigue et on valide avec elle seule.
+//
+// CONTRAT EXIGÉ
+// - Le jeu lit `navigator.getGamepads()` (mappage « standard ») à chaque image ou à l'événement
+//   `gamepadconnected`, et détecte les fronts d'appui (un appui = une action).
+// - Croix directionnelle (boutons 12 haut, 13 bas, 14 gauche, 15 droite) : déplace le focus entre les commandes
+//   HTML visibles ; le premier appui, sans focus, le pose sur une commande.
+// - Bouton A (0) : active la commande focalisée, comme Entrée.
+// - Sur `/` : A sur `#jouer` lance la partie (`#jouer` disparaît, un lieu `[data-lieu]` s'affiche).
+// - Sur `/?rejeu=village` : A sur une sortie `#actions [data-go]` déplace le groupe (`body[data-node]`).
+import { expect, test, type Page } from '@playwright/test';
+import { DELAI_REJEU, ecran, ouvrir } from './ecrans-outils';
+
+declare global { interface Window { __manette?: { appuyer(i: number, bas: boolean): void; brancher(): void } } }
+
+const HAUT = 12, BAS = 13, DROITE = 15, A = 0;
+
+async function brancherManette(page: Page): Promise<void> {
+    await page.addInitScript(() => {
+        const boutons = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
+        const manette = { id: 'Manette simulée (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0],
+            buttons: boutons, timestamp: 0, vibrationActuator: null, hapticActuators: [] };
+        Object.defineProperty(Navigator.prototype, 'getGamepads', { configurable: true,
+            value(): unknown[] { manette.timestamp = performance.now(); return [manette, null, null, null]; } });
+        window.__manette = {
+            appuyer(i: number, bas: boolean): void { boutons[i] = { pressed: bas, touched: bas, value: bas ? 1 : 0 }; },
+            brancher(): void {
+                const ev = new Event('gamepadconnected');
+                Object.defineProperty(ev, 'gamepad', { value: manette });
+                window.dispatchEvent(ev);
+            }
+        };
+    });
+}
+
+async function appui(page: Page, bouton: number): Promise<void> {
+    await page.evaluate(b => { window.__manette?.appuyer(b, true); }, bouton);
+    await page.waitForTimeout(150);
+    await page.evaluate(b => { window.__manette?.appuyer(b, false); }, bouton);
+    await page.waitForTimeout(150);
+}
+
+const focalise = (page: Page): Promise<{ id: string; go: string | null; bouton: boolean }> => page.evaluate(() => {
+    const a = document.activeElement as HTMLElement | null;
+    return { id: a?.id ?? '', go: a?.getAttribute('data-go') ?? null, bouton: !!a && a !== document.body && a.matches('button, [role="button"], a[href]') };
+});
+
+/** Appuie sur la croix jusqu'à ce que `ok` soit vrai pour l'élément focalisé ; rend vrai si atteint. */
+async function naviguerJusqua(page: Page, ok: (f: { id: string; go: string | null; bouton: boolean }) => boolean, max = 30): Promise<boolean> {
+    for (let k = 0; k < max; k++) {
+        if (ok(await focalise(page))) return true;
+        await appui(page, k < max / 2 ? BAS : DROITE);
+    }
+    for (let k = 0; k < max; k++) {
+        if (ok(await focalise(page))) return true;
+        await appui(page, HAUT);
+    }
+    return ok(await focalise(page));
+}
+
+test('[E528] manette : la croix déplace le focus et A lance la partie', async ({ page }) => {
+    await brancherManette(page);
+    await ouvrir(page, ecran('titre'));
+    await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.__manette?.brancher(); });
+    await appui(page, BAS);
+    expect((await focalise(page)).bouton, 'un appui sur la croix pose le focus sur une commande').toBe(true);
+    expect(await naviguerJusqua(page, f => f.id === 'jouer'), 'la croix atteint « Jouer »').toBe(true);
+    await appui(page, A);
+    await expect(page.locator('#jouer')).toBeHidden({ timeout: DELAI_REJEU });
+    await expect(page.locator('[data-lieu]').first()).toBeVisible({ timeout: DELAI_REJEU });
+});
+
+test('[E528] manette : dans un lieu, la croix choisit une sortie et A déplace le groupe', async ({ page }) => {
+    await brancherManette(page);
+    await ouvrir(page, ecran('village'));
+    const depart = await page.locator('body').getAttribute('data-node');
+    await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.__manette?.brancher(); });
+    await appui(page, BAS);
+    const premier = await focalise(page);
+    expect(premier.bouton, 'un appui sur la croix pose le focus sur une commande').toBe(true);
+    expect(await naviguerJusqua(page, f => f.go !== null && f.go !== depart), 'la croix atteint une sortie').toBe(true);
+    const cible = (await focalise(page)).go;
+    await appui(page, A);
+    await expect(page.locator('body')).toHaveAttribute('data-node', cible ?? '');
+});

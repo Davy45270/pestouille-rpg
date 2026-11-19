@@ -1,0 +1,79 @@
+// Outils partagés des specs d'écrans (écrans, bandeau, accessibilité, manette, personnages et jauges).
+//
+// CONTRAT DOM COMMUN (ce que le jeu doit exposer pour ces specs)
+// - Écran titre : `#jouer` (et `#continuer`), sur `/`.
+// - `?rejeu=<étape>` ouvre l'écran voulu en rejouant le journal du bot par le vrai moteur ; l'écran porte :
+//     village | foret | temple  → un conteneur `[data-lieu="<étape>"]` visible ;
+//     combat | boss             → `[data-ecran="combat"]` ;
+//     recrutement | dialogue | inventaire | carte | victoire → `[data-ecran="<étape>"]`.
+//   Le paramètre ne modifie ni IndexedDB ni localStorage (la sauvegarde du joueur).
+// - `body[data-node]` reste le lieu courant du moteur ; `#actions [data-go="<lieu>"]` reste un bouton de sortie.
+// - Crochet de test en lecture seule, présent dans le build servi :
+//     window.__PESTOUILLE_RPG_TEST__ = {
+//       largeurLogique: number,                    // largeur logique de la scène Phaser (960)
+//       sprites(): { cle: string }[],              // objets d'image VISIBLES de la scène Phaser : nom de cadre
+//                                                  //   (préfixe « sprite- » toléré) ou clé de texture d'une image seule
+//       textes(): { texte: string; taille: number }[] // textes VISIBLES de la scène Phaser : taille de police
+//                                                  //   × échelle monde, en pixels logiques
+//     }
+// - Toute image d'atlas affichée en HTML (`<img>` ou fond CSS `url(...)`) porte `data-sprite="<id>"`, l'id de
+//   l'élément sans le préfixe « sprite- » (ex. `eglantine-portrait`, `mini-lila`, `pnj-sage`).
+import { expect, type Page } from '@playwright/test';
+
+export interface Ecran { id: string; chemin: string; attendre: string }
+
+/** Les écrans du manifeste de contrôle, avec la même attente. */
+export const ECRANS: readonly Ecran[] = [
+    { id: 'titre', chemin: '/', attendre: '#jouer' },
+    { id: 'village', chemin: '/?rejeu=village', attendre: '[data-lieu="village"]' },
+    { id: 'foret', chemin: '/?rejeu=foret', attendre: '[data-lieu="foret"]' },
+    { id: 'temple', chemin: '/?rejeu=temple', attendre: '[data-lieu="temple"]' },
+    { id: 'combat', chemin: '/?rejeu=combat', attendre: '[data-ecran="combat"]' },
+    { id: 'boss', chemin: '/?rejeu=boss', attendre: '[data-ecran="combat"]' },
+    { id: 'recrutement', chemin: '/?rejeu=recrutement', attendre: '[data-ecran="recrutement"]' },
+    { id: 'dialogue', chemin: '/?rejeu=dialogue', attendre: '[data-ecran="dialogue"]' },
+    { id: 'inventaire', chemin: '/?rejeu=inventaire', attendre: '[data-ecran="inventaire"]' },
+    { id: 'carte', chemin: '/?rejeu=carte', attendre: '[data-ecran="carte"]' },
+    { id: 'victoire', chemin: '/?rejeu=victoire', attendre: '[data-ecran="victoire"]' }
+];
+
+export const ecran = (id: string): Ecran => {
+    const e = ECRANS.find(x => x.id === id);
+    if (!e) throw new Error(`écran inconnu : ${id}`);
+    return e;
+};
+
+/** Le rejeu passe par le vrai moteur : on lui laisse le temps des agents de CI (2 à 4 CPU). */
+export const DELAI_REJEU = 60_000;
+
+/** Ouvre un écran, attend son marqueur et les polices ; toute exception de page fait échouer le test. */
+export async function ouvrir(page: Page, e: Ecran): Promise<void> {
+    const erreurs: string[] = [];
+    page.on('pageerror', err => { erreurs.push(err.message); });
+    await page.goto(e.chemin);
+    await expect(page.locator(e.attendre).first(), `écran ${e.id} : ${e.attendre} visible`).toBeVisible({ timeout: DELAI_REJEU });
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    expect(erreurs, `écran ${e.id} : exceptions de page`).toEqual([]);
+}
+
+export interface CrochetTest {
+    largeurLogique: number;
+    sprites(): { cle: string }[];
+    textes(): { texte: string; taille: number }[];
+}
+declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
+
+/** Clés des images visibles de la scène Phaser, normalisées (sans « sprite- »). */
+export async function spritesScene(page: Page): Promise<string[]> {
+    const cles = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.sprites().map(s => s.cle) ?? null);
+    expect(cles, 'crochet window.__PESTOUILLE_RPG_TEST__.sprites() présent').not.toBeNull();
+    return (cles ?? []).map(normaliser);
+}
+export const normaliser = (cle: string): string => cle.replace(/^sprite-/, '');
+
+/** Ids `data-sprite` des éléments HTML visibles sous `racine` (document entier par défaut). */
+export async function spritesDom(page: Page, racine = 'body'): Promise<string[]> {
+    return page.locator(`${racine} [data-sprite]`).evaluateAll(els => els
+        .filter(e => (e as HTMLElement).checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        .map(e => (e as HTMLElement).dataset.sprite ?? ''));
+}
