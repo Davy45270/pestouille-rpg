@@ -98,6 +98,11 @@ Codex écrira les données et le moteur à partir de ce contrat. Les oracles le 
    `regionId` égal à `foret_murmures`. Elles n'ont pas de renforts : le groupe est celui du fichier.
 5. **L'énigme `fresque`** reprend la mécanique des interrupteurs, avec trois lanternes et sa propre disposition. Elle
    s'écrit `{ "kind": "puzzle", "puzzle": "switches", "layout": "fresque", … }`. Aucune mécanique nouvelle.
+   - Elle est **obligatoire** : elle se trouve sur le chemin de la clé. La salle de la clé demande `blocks_solved`,
+     `switches_solved` et `fresque_solved` (E388 : « trois énigmes, clé »).
+   - Son état de départ demande **deux ou trois appuis**, jamais un seul. Toutes éteintes, l'appui du milieu suffisait.
+     La difficulté vise le CE2 : ce n'est pas un casse-tête.
+   - La fresque montre un **indice visuel** : le motif des lanternes à obtenir.
 6. **Les objectifs nouveaux** s'ajoutent aux quêtes de `content/v1.0/quests/` et à `content/world/mvp-locations.json`,
    avec leur `questId` : `talk` vise un identifiant de la distribution, `defeat` une rencontre, `solve` une énigme.
 7. **Le bot** (`tests/unit/slice-bot.ts`) joue les événements de quête et prend la première branche de chaque choix.
@@ -798,7 +803,9 @@ Les quêtes dont le plan change les étapes figent aussi des parcours : `tests/u
   nouvelles sont des événements de quêtes secondaires, que le joueur peut ne pas faire. La spec l'autorise : « Retours
   possibles pour quêtes secondaires » (04_narration, Progression).
 - **« Temple : trois énigmes, clé »** (VS11). La tranche n'en décrit que deux (« pousser un bloc, activer deux
-  interrupteurs »). La troisième est la `fresque` de `quest_sanctuaire`, sur la mécanique des interrupteurs.
+  interrupteurs »). La troisième est la `fresque`, sur la mécanique des interrupteurs. Elle appartient à la quête
+  principale : la clé ne s'obtient qu'après les trois énigmes. Ses dialogues (`fresque_recit`, `fresque_resolue`)
+  restent ceux de `quest_sanctuaire`.
 - **Les habitants du village.** La spec ne nomme que six personnages. Les quatre habitants nouveaux s'appuient sur la
   cartographie (dispensaire, auberge) et sur les figures « PNJ (exemples) » de la planche. Sans eux, le tutoriel et le
   dispensaire n'ont personne pour parler.

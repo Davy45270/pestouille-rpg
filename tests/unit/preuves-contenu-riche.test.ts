@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { resolveBossId } from '@pestouille/content';
-import { resolveRound, type Battle, type Unit } from '@pestouille/engine';
+import { newPuzzle, press, reachable, resolveRound, solved, type Battle, type SwitchesState, type Unit, type WorldGraph } from '@pestouille/engine';
 import { loadContent } from '../../scripts/load-content.ts';
 import { battle, rules, unit } from './helpers';
 import { constantes, DOC, estimer, mots, type Estimation, type Pas } from './rythme-modele';
@@ -76,7 +76,8 @@ const distribution = (s: Scene, h: Record<string, Personnage>): Record<string, P
     ...Object.fromEntries(Object.entries(s.heroes).map(([id, hero]) => [id, { nom: hero.name }])), ...DISTRIBUTION_SPEC, ...h
 });
 /** « Nom : réplique » ; une ligne sans ce préfixe est de la narration. */
-const locuteur = (ligne: string): string | undefined => /^(\p{Lu}[\p{L}' -]{0,38}?) : /u.exec(ligne)?.[1];
+// L'espace avant le deux-points peut être ordinaire ou insécable (typographie française).
+export const locuteur = (ligne: string): string | undefined => /^(\p{Lu}[\p{L}' -]{0,38}?)[ \u00a0\u202f]: /u.exec(ligne)?.[1];
 
 export function erreursDialogues(s: Scene, d: Dico, h: Record<string, Personnage>): string[] {
     const erreurs: string[] = [];
@@ -376,8 +377,22 @@ const RESOLUE = 'Énigme résolue : un passage s\'ouvre.';
 export const enigmesResolues = (journal: Pas[]): string[] =>
     [...new Set(journal.filter(p => p.noeud.startsWith('temple.') && p.lignes.includes(RESOLUE)).map(p => p.noeud))].sort();
 
+const ENIGMES_DU_TEMPLE = ['blocks_solved', 'switches_solved', 'fresque_solved'];
+const cleOuverte = (g: WorldGraph, drapeaux: string[]): boolean => reachable(g, 'temple.hall', drapeaux).includes('temple.key');
+// Plus petit nombre d'appuis qui résout l'énigme des interrupteurs, par parcours en largeur (Infinity si impossible).
+export function appuisMinimum(depart: SwitchesState): number {
+    const vus = new Set([depart.on.join()]);
+    let rang = [depart];
+    for (let n = 0; rang.length > 0; n++) {
+        if (rang.some(e => solved(e))) return n;
+        rang = rang.flatMap(e => e.on.map((_, i) => press(e, i))).filter(e => !vus.has(e.on.join()) && vus.add(e.on.join()));
+    }
+    return Infinity;
+}
+
 describe('le temple et ses énigmes', () => {
-    it('[E388] le bot résout trois énigmes distinctes au temple', () => {
+    // Ne prouve pas E388 seul : la fresque peut être facultative. Les deux oracles suivants l'exigent sur le chemin.
+    it('le bot résout trois énigmes distinctes au temple', () => {
         expect(enigmesResolues(parcours().journal)).toHaveLength(3);
     });
     it('contre-épreuve inverse : trois résolutions sur trois salles passent, deux non', () => {
@@ -385,9 +400,37 @@ describe('le temple et ses énigmes', () => {
         expect(enigmesResolues([pas('temple.blocks'), pas('temple.switches'), pas('temple.hall')])).toHaveLength(3);
         expect(enigmesResolues([pas('temple.blocks'), pas('temple.switches'), pas('temple.blocks')])).toHaveLength(2);
     });
+    // E388 « trois énigmes, clé » : la clé ne s'atteint qu'après les trois. La fresque est obligatoire.
+    it.fails('[E388 à coder] la salle de la clé reste fermée tant que la fresque n\'est pas résolue', () => {
+        expect(cleOuverte(data.world, ['party_four', 'blocks_solved', 'switches_solved'])).toBe(false);
+        expect(cleOuverte(data.world, ['party_four', ...ENIGMES_DU_TEMPLE])).toBe(true);
+    });
+    it('contre-épreuve inverse : une porte de la clé qui demande la fresque satisfait l\'oracle', () => {
+        const g = { ...data.world, gates: [...data.world.gates, { target: 'temple.key', requires: 'fresque_solved' }] };
+        expect(cleOuverte(g, ['party_four', 'blocks_solved', 'switches_solved'])).toBe(false);
+        expect(cleOuverte(g, ['party_four', ...ENIGMES_DU_TEMPLE])).toBe(true);
+    });
+
+    // Pour un enfant de CE2 : deux ou trois appuis, pas un seul, pas un casse-tête.
+    it.fails('[E388 à coder] la fresque demande deux ou trois appuis, jamais un seul', () => {
+        const fresque = newPuzzle('switches', 'fresque') as SwitchesState;
+        expect(solved(fresque), 'la fresque n\'est pas résolue au départ').toBe(false);
+        expect(appuisMinimum(fresque)).toBeGreaterThanOrEqual(2);
+        expect(appuisMinimum(fresque)).toBeLessThanOrEqual(3);
+    });
+    it('contre-épreuve inverse : trois lanternes [éteinte, allumée, éteinte] demandent deux appuis ; toutes éteintes, un seul', () => {
+        expect(appuisMinimum({ kind: 'switches', on: [false, true, false], presses: 0 })).toBe(2);
+        expect(appuisMinimum({ kind: 'switches', on: [false, false, false], presses: 0 })).toBe(1);
+    });
 });
 
 describe('cohérence du contenu', () => {
+    it('le locuteur se lit avec une espace ordinaire ou insécable avant le deux-points, et pas sans espace', () => {
+        expect(locuteur('Borin : Je passe devant.')).toBe('Borin');
+        expect(locuteur('Borin\u00a0: Je passe devant.')).toBe('Borin');
+        expect(locuteur('Borin\u202f: Je passe devant.')).toBe('Borin');
+        expect(locuteur('Note: rien.')).toBeUndefined();
+    });
     it('chaque dialogue existe en français et en anglais, et chaque locuteur appartient à la distribution', () => {
         expect(erreursDialogues(scene, dico, habitants)).toEqual([]);
     });

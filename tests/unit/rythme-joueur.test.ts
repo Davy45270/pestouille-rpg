@@ -35,3 +35,22 @@ it('[E046][E304] le parcours complet du bot, au rythme d\'un joueur humain, dure
     expect(total_min).toBeGreaterThanOrEqual(60);
     expect(total_min).toBeLessThanOrEqual(90);
 });
+
+// Une seule graine ne suffit pas : le combat varie d'une graine à l'autre (652 à 748 s mesurés le 19/11), et la partie
+// la plus courte doit tenir le seuil. beta-7 était la plus courte des six graines mesurées.
+export const GRAINES = ['graine-1', 'graine-3', 'alpha', 'beta-7'] as const;
+export const plusCourte = (durees: Record<string, number>): [string, number] =>
+    Object.entries(durees).reduce((min, e) => (e[1] < min[1] ? e : min));
+
+it.fails('[E046 à coder][E304 à coder] sur quatre graines dont beta-7, la partie la plus courte dure au moins 60 minutes', () => {
+    const c = constantes(readFileSync(DOC, 'utf8'));
+    const durees = Object.fromEntries(GRAINES.map(g => [g, estimer(c, g).total_min]));
+    console.log(`RYTHME-GRAINES ${JSON.stringify(durees)}`);
+    const [graine, minutes] = plusCourte(durees);
+    expect(minutes, `graine la plus courte : ${graine}`).toBeGreaterThanOrEqual(60);
+    expect(Math.max(...Object.values(durees))).toBeLessThanOrEqual(90);
+}, 120_000);
+it('contre-épreuve inverse : la plus courte des parties est celle qui décide', () => {
+    expect(plusCourte({ a: 61, b: 59.2, c: 64 })).toEqual(['b', 59.2]);
+    expect(plusCourte({ a: 61, b: 60, c: 64 })[1]).toBeGreaterThanOrEqual(60);
+});
