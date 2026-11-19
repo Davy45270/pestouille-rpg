@@ -1056,8 +1056,8 @@
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",
-   "sha256": "f9908e90361c155927957bf2c212a4918e8e39807b4aa2f56b9c9116abd18302",
-   "octets": 1148,
+   "sha256": "d4dd698d682d7bb7d3a06d4bf8c7e0b7f24b3ff4429ed3e1d6e0be2ee98d499c",
+   "octets": 1222,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1073,7 +1073,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/cristal-luciole.svg",
-   "source_sha256": "b2797bdb8a29d72c09686d8e9d088a1fc13ef1e71be3571c30677991e79174c4"
+   "source_sha256": "8dc06db03ec6c6307f0eb9b2f970968db91b3fabdb9252807627e17f27df1aac"
   },
   {
    "fichier": "public/assets/redessine/eglantine-portrait.png",
@@ -1098,8 +1098,8 @@
   },
   {
    "fichier": "public/assets/redessine/eglantine-terrain.png",
-   "sha256": "52810a7ad229e23569d9a2d777e25ba048d4370d311082c5995a102cee161917",
-   "octets": 6070,
+   "sha256": "fe2c03d6e6789492e556dff9282f4c6245a8056545bd7a5ccbd68e1be184ee68",
+   "octets": 5839,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1115,7 +1115,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/eglantine-terrain.svg",
-   "source_sha256": "3c1291802a8781489fdd0065898da9f14f59181615068d9175df7a3f8ff2b1f4"
+   "source_sha256": "5b6262908075f9db4acf57822c162bdb8be48142116344e02a22e906f265551e"
   },
   {
    "fichier": "public/assets/redessine/flammeche-pleine.png",
@@ -1140,8 +1140,8 @@
   },
   {
    "fichier": "public/assets/redessine/flammeche-vide.png",
-   "sha256": "b88ecee8da09d85b11c395a08ebce0c3ad404d0ea67e55d458ecde56d1ad9a92",
-   "octets": 1460,
+   "sha256": "f6a3b08bca3a05588c8871ab1437c1bb799dfe73e21c649e1f2cdc9e03bc3b15",
+   "octets": 1580,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1157,7 +1157,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/flammeche-vide.svg",
-   "source_sha256": "c41088bacdd8c61db8841cd3e1e97acedba64436fb01e080ed6fe08db50fc7a9"
+   "source_sha256": "2ba496253e85cc4c27247898ac77a3c9eb129263060fd14ea459b97ccb247700"
   },
   {
    "fichier": "public/assets/redessine/fronde-lianes.png",
