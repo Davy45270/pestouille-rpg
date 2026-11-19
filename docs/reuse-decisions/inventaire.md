@@ -8,12 +8,12 @@
 | progression, quêtes | `packages/engine/src/progression.ts`, `quests.ts` | — | [progression-et-quetes](progression-et-quetes.md) |
 | rencontres | `packages/engine/src/simulation.ts` | — | [variantes-rencontres](variantes-rencontres.md), [simulation](simulation.md) |
 | dialogues | `content/dialogues/` | — | [dialogues](dialogues.md) |
-| validation du contenu | `packages/content` | Ajv | [validation-contenu](validation-contenu.md) |
+| validation du contenu | `packages/content` | Ajv | [validation-contenu](validation-contenu.md), [validateurs-précompilés](validateurs-precompiles.md) |
 | sauvegarde | `web/store.ts` | IndexedDB du navigateur | [persistance](persistance.md) |
 | tests, couverture | `tests/` | Vitest, fast-check, Playwright | [outillage-qualite](outillage-qualite.md) |
 | SBOM, licences, vulnérabilités | `scripts/sbom.ts`, `check-licenses.ts`, `audit.ts` | `npm audit` | [sbom-et-licences](sbom-et-licences.md) |
 | secrets | `.githooks/pre-commit` | gitleaks | [secrets](secrets.md) |
-| cartes, parcours | `content/maps/`, `packages/engine/src/tile-map.ts` | — | [cartes-et-parcours](cartes-et-parcours.md) |
+| cartes, parcours | `content/maps/`, `packages/engine/src/tile-map.ts` | — | [cartes-et-parcours](cartes-et-parcours.md), [exploration](exploration.md) |
 | atlas, planches | `assets/`, `public/assets/` | Aseprite, Phaser | [atlas-des-planches](atlas-des-planches.md) |
 
 Le jeu d'action de Pestouille vit dans un autre dépôt et ne partage aucun code avec ce RPG : pas de doublon à
