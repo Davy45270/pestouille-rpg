@@ -1,11 +1,26 @@
 // Joue le journal du bot avec les commandes de l’interface et vérifie le retour au repos après une défaite.
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import type { ReplayLog } from '@pestouille/engine';
 import { activer, capture, demarrer, jouerCommande, lancer } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 const { checkpoints } = JSON.parse(readFileSync('content/world/world_graph.json', 'utf8')) as { checkpoints: string[] };
+
+/**
+ * Déplacement déterministe : attend la fin de toute marche en cours (body[data-marche]), donne l'ordre, attend la fin de
+ * la marche qu'il déclenche, et le redonne s'il a été ignoré (au plus 3 fois). Un combat qui interrompt la marche arrête là.
+ */
+async function aller(page: Page, info: TestInfo, to: string): Promise<void> {
+    const body = page.locator('body');
+    const marche = page.locator('body[data-marche]');
+    for (let essai = 0; essai < 3; essai++) {
+        await expect(marche).toHaveCount(0, { timeout: 60_000 });
+        if (await body.getAttribute('data-node') === to || await body.getAttribute('data-mode') === 'combat') return;
+        await jouerCommande(page, info, { type: 'move', to });
+        await expect(marche).toHaveCount(0, { timeout: 60_000 });
+    }
+}
 
 test('[E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
     await demarrer(page, info, '/?graine=slice');
@@ -24,7 +39,8 @@ test('[E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] d
     let repos = await body.getAttribute('data-node');
     for (const action of log.actions) {
         const depart = await body.getAttribute('data-node');
-        await jouerCommande(page, info, action);
+        if (action.type === 'move') await aller(page, info, action.to);
+        else await jouerCommande(page, info, action);
         if (action.type === 'battle') {
             const arrivee = await body.getAttribute('data-node');
             if (arrivee !== depart) {
@@ -57,7 +73,7 @@ test('[E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] d
     await activer(page, info, page.getByRole('button', { name: 'Fermer', exact: true }));
     for (const to of ['temple.antechamber', 'temple.key', 'temple.switches', 'temple.blocks', 'temple.hall',
         'forest.temple_gate', 'forest.entry', 'village.forest_gate', 'village.place']) {
-        await jouerCommande(page, info, { type: 'move', to });
+        await aller(page, info, to);
         await expect(body).toHaveAttribute('data-node', to);
     }
     await expect(body).toHaveAttribute('data-sauvegarde', 'ok');
@@ -79,7 +95,7 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
     await expect(page.locator('#fiche')).toContainText('La vigie des Lucioles · Terminée');
     await close();
 
-    await jouerCommande(page, info, { type: 'move', to: 'village.clinic' });
+    await aller(page, info, 'village.clinic');
     await expect(body).toHaveAttribute('data-node', 'village.clinic');
     await press('[data-collect="healing_herb"]');
     await expect(page.locator('[data-collect="healing_herb"]')).toHaveCount(0);
@@ -88,9 +104,9 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
     await expect(page.locator('#fiche')).toContainText('Le panier du dispensaire · Terminée');
     await close();
 
-    await jouerCommande(page, info, { type: 'move', to: 'village.place' });
+    await aller(page, info, 'village.place');
     await expect(body).toHaveAttribute('data-node', 'village.place');
-    await jouerCommande(page, info, { type: 'move', to: 'village.inn' });
+    await aller(page, info, 'village.inn');
     await expect(body).toHaveAttribute('data-node', 'village.inn');
     await press('[data-starting-job="healer"]');
     await activer(page, info, page.getByRole('button', { name: 'Métiers', exact: true }));

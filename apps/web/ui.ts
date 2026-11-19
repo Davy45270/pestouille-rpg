@@ -148,8 +148,9 @@ export class Panel {
         if (!a) return;
         a.hidden = false;
         const previous = document.activeElement instanceof HTMLElement && a.contains(document.activeElement) ? document.activeElement : undefined;
-        const direction = previous?.dataset.dir;
-        const collected = previous?.dataset.collect;
+        // Rôle de la commande focalisée : ses attributs data-* (data-go, data-dir, data-cmd, data-target…), puis son libellé.
+        const role = previous ? Object.entries(previous.dataset).filter(([k]) => k !== 'sprite' && !k.startsWith('e2e')) : [];
+        const libelle = previous?.textContent.trim();
         a.replaceChildren();
         if (s.battle) this.battle(a, s, d);
         else {
@@ -205,8 +206,10 @@ export class Panel {
         }
         this.renderFiche(s, d);
         if (previous && !this.fiche) {
-            const next = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
-                .find(b => direction !== undefined && b.dataset.dir === direction || collected !== undefined && b.dataset.collect === collected);
+            const candidats = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+            const next = (role.length ? candidats.find(b => role.every(([k, v]) => b.dataset[k] === v)) : undefined)
+                ?? (role.length ? candidats.find(b => role.every(([k]) => k in b.dataset)) : undefined)
+                ?? candidats.find(b => libelle && b.textContent.trim() === libelle);
             (next ?? a.querySelector<HTMLElement>('button:not(:disabled)'))?.focus({ preventScroll: true });
         }
     }

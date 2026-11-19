@@ -70,6 +70,7 @@ function apply(action: GameAction): void {
 
 async function follow(route: readonly GameAction[]): Promise<void> {
     walking = true;
+    document.body.dataset.marche = 'oui';
     if (!etape) {
         saveVersion++;
         document.body.dataset.sauvegarde = 'en-cours';
@@ -83,6 +84,7 @@ async function follow(route: readonly GameAction[]): Promise<void> {
         }
     } finally {
         walking = false;
+        delete document.body.dataset.marche;
         save();
     }
 }
