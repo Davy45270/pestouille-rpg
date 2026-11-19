@@ -2,7 +2,13 @@
 // de chaque interaction proposée au joueur.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import playwright from '../../playwright.config';
+import configPlaywright from '../../playwright.config';
+
+interface ConfigPw {
+    testDir?: string; use?: { bypassCSP?: boolean }; webServer?: { command?: string };
+    projects?: { name?: string; use?: { hasTouch?: boolean; isMobile?: boolean } }[];
+}
+const playwright = configPlaywright as unknown as ConfigPw;
 
 const lire = (chemin: string): string => readFileSync(chemin, 'utf8');
 const scripts = (JSON.parse(lire('package.json')) as { scripts: Record<string, string>; devDependencies: Record<string, string> });
@@ -19,12 +25,13 @@ describe('Playwright', () => {
         expect(scripts.devDependencies['@playwright/test']).toMatch(/^\d+\.\d+\.\d+$/);
         expect(playwright.testDir).toBe('tests/e2e');
         expect(playwright.use?.bypassCSP).toBe(false);
-        expect(playwright.webServer).toMatchObject({ command: expect.stringContaining('npm run preview') });
+        expect(playwright.webServer?.command).toContain('npm run preview');
         expect(specs.length).toBeGreaterThan(0);
     });
 
     it('[E873] la suite e2e tourne en deux projets : clavier et tactile', () => {
-        const projets = Object.fromEntries((playwright.projects ?? []).map(p => [p.name, p.use ?? {}]));
+        const projets: Record<string, { hasTouch?: boolean; isMobile?: boolean }> = Object.fromEntries((playwright.projects ?? [])
+            .map(p => [p.name ?? '', p.use ?? {}] as const));
         expect(Object.keys(projets).sort()).toEqual(['clavier', 'tactile']);
         expect(projets.clavier?.hasTouch ?? false).toBe(false);
         expect(projets.tactile).toMatchObject({ hasTouch: true, isMobile: true });
@@ -90,7 +97,7 @@ const INTERACTIONS: Record<string, RegExp> = {
 };
 
 describe('paquets de l’architecture', () => {
-    const manifeste = (dossier: string): { name: string; exports: unknown; dependencies?: Record<string, string> } => JSON.parse(lire(`${dossier}/package.json`));
+    const manifeste = (dossier: string): { name: string; exports: unknown; dependencies?: Record<string, string> } => JSON.parse(lire(`${dossier}/package.json`)) as { name: string; exports: unknown; dependencies?: Record<string, string> };
 
     it('[E119] le paquet renderer-phaser est l’adaptateur : lui seul dépend de Phaser et porte la scène', () => {
         const rendu = manifeste('packages/renderer-phaser');

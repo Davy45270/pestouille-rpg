@@ -33,7 +33,7 @@ test.beforeAll(async ({ browser }, info) => {
         // Observé depuis le body : le journal peut être reconstruit d'un écran à l'autre.
         new MutationObserver(mutations => {
             for (const m of mutations) for (const n of m.addedNodes) {
-                if (n instanceof HTMLParagraphElement && (m.target as Element).id === 'journal') w.__lignesE2e.push(n.textContent ?? '');
+                if (n instanceof HTMLParagraphElement && (m.target as Element).id === 'journal') w.__lignesE2e.push(n.textContent);
             }
         }).observe(document.body, { childList: true, subtree: true });
     });
