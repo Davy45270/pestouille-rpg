@@ -1382,7 +1382,7 @@
   {
    "id": "sprite-redessine-eglantine-portrait",
    "origine": "redessiné (marque)",
-   "raison": "princesse blonde en robe rose et couronne dorée (marque : une princesse célèbre)",
+   "raison": "la planche montre une princesse blonde en robe rose à couronne dorée (marque : une princesse célèbre) ; le redessin s'en distingue : cheveux dorés-roux en anglaises, couronne de fleurs roses au lieu de la couronne dorée, yeux verts, une fleur au col",
    "boite": "110x145+462+590",
    "source": "assets/redessine/eglantine-portrait.svg",
    "element": "public/assets/redessine/eglantine-portrait.png",
@@ -4385,7 +4385,7 @@
   {
    "id": "sprite-redessine-eglantine-terrain",
    "origine": "redessiné (marque)",
-   "raison": "princesse blonde, sprite de terrain (marque : une princesse célèbre)",
+   "raison": "la planche montre une princesse blonde à diadème en robe rose et rouge (marque : une princesse célèbre) ; le sprite redessiné s'en distingue : cheveux dorés-roux, couronne de fleurs blanches au lieu du diadème, robe orange et brune, cohérent avec le portrait",
    "boite": "40x50+850+10",
    "source": "assets/redessine/eglantine-terrain.svg",
    "element": "public/assets/redessine/eglantine-terrain.png",

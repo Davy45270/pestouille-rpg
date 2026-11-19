@@ -1,0 +1,1514 @@
+{
+ "schema": "exigences-planches/1",
+ "note": "Exigences de la matrice de conformité sur les éléments de planche : zone de la planche nommée par l'exigence (largeur x hauteur + x + y). Les écarts ne sont pas prouvés ici : ils attendent une reprise de la découpe ou une décision.",
+ "decoupes": [
+  {
+   "exigence": "E1300",
+   "id": "barre-pv",
+   "atlas": "e03-interface",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "139x19+1222+856"
+  },
+  {
+   "exigence": "E1301",
+   "id": "barre-pm",
+   "atlas": "e03-interface",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "139x15+1222+900"
+  },
+  {
+   "exigence": "E1302",
+   "id": "portrait-hud",
+   "atlas": "e03-interface",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "85x73+1132+832"
+  },
+  {
+   "exigence": "E1303",
+   "id": "minicarte",
+   "atlas": "e03-interface",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "110x99+1380+821"
+  },
+  {
+   "exigence": "E1304",
+   "id": "case-inventaire",
+   "atlas": "e03-interface",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "48x48+822+717"
+  },
+  {
+   "exigence": "E1305",
+   "id": "menu-competences",
+   "atlas": "e03-menu",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "23x18+1525+824"
+  },
+  {
+   "exigence": "E1306",
+   "id": "menu-metiers",
+   "atlas": "e03-menu",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "25x20+1524+845"
+  },
+  {
+   "exigence": "E1307",
+   "id": "menu-quetes",
+   "atlas": "e03-menu",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "22x20+1526+865"
+  },
+  {
+   "exigence": "E1308",
+   "id": "menu-carte",
+   "atlas": "e03-menu",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "25x20+1524+886"
+  },
+  {
+   "exigence": "E1309",
+   "id": "menu-options",
+   "atlas": "e03-menu",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "24x20+1524+906"
+  },
+  {
+   "exigence": "E1310",
+   "id": "coffre",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "42x35+455+839"
+  },
+  {
+   "exigence": "E1311",
+   "id": "coffre-dore",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "44x36+502+838"
+  },
+  {
+   "exigence": "E1312",
+   "id": "cristal",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "43x49+551+831"
+  },
+  {
+   "exigence": "E1313",
+   "id": "panneau",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "40x40+599+831"
+  },
+  {
+   "exigence": "E1314",
+   "id": "levier",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "40x40+642+831"
+  },
+  {
+   "exigence": "E1315",
+   "id": "tonneau",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "36x41+689+830"
+  },
+  {
+   "exigence": "E1316",
+   "id": "interrupteur-mural",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "33x39+730+831"
+  },
+  {
+   "exigence": "E1317",
+   "id": "dalles",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "69x40+457+880"
+  },
+  {
+   "exigence": "E1318",
+   "id": "chaudron",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "44x37+545+884"
+  },
+  {
+   "exigence": "E1319",
+   "id": "pot",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "43x40+604+881"
+  },
+  {
+   "exigence": "E1320",
+   "id": "fleur-bleue",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "44x44+664+877"
+  },
+  {
+   "exigence": "E1321",
+   "id": "parchemin",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "41x41+722+879"
+  },
+  {
+   "exigence": "E1322",
+   "id": "bloc-pierre",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "40x37+801+833"
+  },
+  {
+   "exigence": "E1323",
+   "id": "dalle-mousse",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "46x46+800+873"
+  },
+  {
+   "exigence": "E1324",
+   "id": "bloc-pousser",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "34x31+861+833"
+  },
+  {
+   "exigence": "E1325",
+   "id": "pont-bois",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "46x24+855+869"
+  },
+  {
+   "exigence": "E1326",
+   "id": "teleporteur",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "49x46+918+833"
+  },
+  {
+   "exigence": "E1327",
+   "id": "plaque-pression",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "49x39+918+880"
+  },
+  {
+   "exigence": "E1328",
+   "id": "cristal-socle",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "44x90+988+828"
+  },
+  {
+   "exigence": "E1329",
+   "id": "grille",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "54x90+1048+828"
+  },
+  {
+   "exigence": "E1330",
+   "id": "metier-guerrier",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "42x33+1087+198"
+  },
+  {
+   "exigence": "E1331",
+   "id": "metier-mage",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "42x33+1162+198"
+  },
+  {
+   "exigence": "E1332",
+   "id": "metier-pretre",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "41x33+1237+198"
+  },
+  {
+   "exigence": "E1333",
+   "id": "metier-eclaireur",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "42x33+1310+198"
+  },
+  {
+   "exigence": "E1334",
+   "id": "metier-artisan",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "41x33+1385+198"
+  },
+  {
+   "exigence": "E1335",
+   "id": "metier-alchimiste",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "41x33+1458+198"
+  },
+  {
+   "exigence": "E1336",
+   "id": "metier-barde",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "42x33+1531+198"
+  },
+  {
+   "exigence": "E1337",
+   "id": "metier-sage",
+   "atlas": "e03-objets",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "41x33+1605+198"
+  },
+  {
+   "exigence": "E1338",
+   "id": "florifeu",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "74x64+1166+33"
+  },
+  {
+   "exigence": "E1339",
+   "id": "sanglieron",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "90x59+1268+37"
+  },
+  {
+   "exigence": "E1340",
+   "id": "givreloup",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "72x64+1378+31"
+  },
+  {
+   "exigence": "E1341",
+   "id": "plumir",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "71x64+1471+31"
+  },
+  {
+   "exigence": "E1342",
+   "id": "golemice",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "99x64+1558+31"
+  },
+  {
+   "exigence": "E1343",
+   "id": "pnj-sage",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "61x82+19+831"
+  },
+  {
+   "exigence": "E1344",
+   "id": "pnj-villageoise",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "42x74+83+839"
+  },
+  {
+   "exigence": "E1345",
+   "id": "pnj-villageois",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "45x76+132+837"
+  },
+  {
+   "exigence": "E1346",
+   "id": "pnj-boulanger",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "50x77+183+836"
+  },
+  {
+   "exigence": "E1347",
+   "id": "pnj-fillette",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "40x75+240+838"
+  },
+  {
+   "exigence": "E1348",
+   "id": "pnj-garde",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "38x80+287+833"
+  },
+  {
+   "exigence": "E1349",
+   "id": "pnj-renard",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "43x74+330+839"
+  },
+  {
+   "exigence": "E1350",
+   "id": "pnj-encapuchonne",
+   "atlas": "e03-personnages",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "45x81+380+832"
+  },
+  {
+   "exigence": "E1351",
+   "id": "pestouille-portrait",
+   "atlas": "e03-portraits",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "229x188+390+5"
+  },
+  {
+   "exigence": "E1352",
+   "id": "lila-portrait",
+   "atlas": "e03-portraits",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "137x180+618+13"
+  },
+  {
+   "exigence": "E1353",
+   "id": "borin-portrait",
+   "atlas": "e03-portraits",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "143x176+768+17"
+  },
+  {
+   "exigence": "E1354",
+   "id": "nox-portrait",
+   "atlas": "e03-portraits",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "138x178+912+15"
+  },
+  {
+   "exigence": "E1355",
+   "id": "logo",
+   "atlas": "e03-portraits",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "280x192+50+8"
+  },
+  {
+   "exigence": "E1356",
+   "id": "pestouille-pose",
+   "atlas": "e03-portraits",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "100x120+1055+632"
+  },
+  {
+   "exigence": "E1357",
+   "id": "roncier",
+   "atlas": "e04-boss",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "131x153+1327+617"
+  },
+  {
+   "exigence": "E1358",
+   "id": "golem-glace",
+   "atlas": "e04-boss",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "86x113+1458+637"
+  },
+  {
+   "exigence": "E1359",
+   "id": "dragon-violet",
+   "atlas": "e04-boss",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "108x160+1552+615"
+  },
+  {
+   "exigence": "E1360",
+   "id": "pestouille-face",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "61x64+17+448"
+  },
+  {
+   "exigence": "E1361",
+   "id": "lila-face",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "47x65+88+447"
+  },
+  {
+   "exigence": "E1362",
+   "id": "borin-face",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "54x64+146+447"
+  },
+  {
+   "exigence": "E1363",
+   "id": "nox-face",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "47x64+210+448"
+  },
+  {
+   "exigence": "E1364",
+   "id": "pestouille-dos",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "44x59+30+522"
+  },
+  {
+   "exigence": "E1365",
+   "id": "lila-dos",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "45x59+90+521"
+  },
+  {
+   "exigence": "E1366",
+   "id": "borin-dos",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "46x59+151+521"
+  },
+  {
+   "exigence": "E1367",
+   "id": "nox-dos",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "41x60+213+520"
+  },
+  {
+   "exigence": "E1368",
+   "id": "pestouille-marche-a",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "39x35+22+213"
+  },
+  {
+   "exigence": "E1369",
+   "id": "pestouille-marche-b",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "38x36+73+212"
+  },
+  {
+   "exigence": "E1370",
+   "id": "pestouille-marche-c",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "39x35+124+213"
+  },
+  {
+   "exigence": "E1371",
+   "id": "pestouille-marche-d",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "38x35+175+213"
+  },
+  {
+   "exigence": "E1372",
+   "id": "pestouille-marche-e",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "38x35+225+213"
+  },
+  {
+   "exigence": "E1373",
+   "id": "pestouille-course-a",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "39x37+22+255"
+  },
+  {
+   "exigence": "E1374",
+   "id": "pestouille-course-b",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "38x36+73+255"
+  },
+  {
+   "exigence": "E1375",
+   "id": "pestouille-course-c",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "39x36+123+256"
+  },
+  {
+   "exigence": "E1376",
+   "id": "pestouille-course-d",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "38x36+174+256"
+  },
+  {
+   "exigence": "E1377",
+   "id": "pestouille-course-e",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "37x36+225+256"
+  },
+  {
+   "exigence": "E1378",
+   "id": "pestouille-attaque-a",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "42x38+24+299"
+  },
+  {
+   "exigence": "E1379",
+   "id": "pestouille-attaque-b",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "42x38+80+299"
+  },
+  {
+   "exigence": "E1380",
+   "id": "pestouille-attaque-c",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "41x37+136+299"
+  },
+  {
+   "exigence": "E1381",
+   "id": "boule-de-feu",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "59x30+188+303"
+  },
+  {
+   "exigence": "E1382",
+   "id": "pestouille-vol-a",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "55x38+22+344"
+  },
+  {
+   "exigence": "E1383",
+   "id": "pestouille-vol-b",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "52x44+84+342"
+  },
+  {
+   "exigence": "E1384",
+   "id": "pestouille-pose-cote",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "44x39+146+348"
+  },
+  {
+   "exigence": "E1385",
+   "id": "pestouille-sommeil",
+   "atlas": "e04-heros",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "55x29+208+358"
+  },
+  {
+   "exigence": "E1386",
+   "id": "flamme-rouge",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1333+63"
+  },
+  {
+   "exigence": "E1387",
+   "id": "flamme-bleue",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1377+63"
+  },
+  {
+   "exigence": "E1388",
+   "id": "flamme-verte",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1416+63"
+  },
+  {
+   "exigence": "E1389",
+   "id": "flamme-orange",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1458+63"
+  },
+  {
+   "exigence": "E1390",
+   "id": "flamme-cyan",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1499+63"
+  },
+  {
+   "exigence": "E1391",
+   "id": "flamme-violette",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1541+63"
+  },
+  {
+   "exigence": "E1392",
+   "id": "flamme-rose",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "36x46+1582+63"
+  },
+  {
+   "exigence": "E1393",
+   "id": "competence-souffle",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "38x27+538+465"
+  },
+  {
+   "exigence": "E1394",
+   "id": "competence-griffe",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "35x25+540+497"
+  },
+  {
+   "exigence": "E1395",
+   "id": "competence-protection",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "35x25+540+523"
+  },
+  {
+   "exigence": "E1396",
+   "id": "competence-etincelle",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "28x28+543+552"
+  },
+  {
+   "exigence": "E1397",
+   "id": "commande-attaque",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "24x18+347+468"
+  },
+  {
+   "exigence": "E1398",
+   "id": "commande-objet",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "24x20+347+520"
+  },
+  {
+   "exigence": "E1399",
+   "id": "commande-defense",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "24x24+347+541"
+  },
+  {
+   "exigence": "E1400",
+   "id": "commande-fuite",
+   "atlas": "e04-icones",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "24x20+347+565"
+  },
+  {
+   "exigence": "E1401",
+   "id": "chauve-souris",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "56x32+1024+646"
+  },
+  {
+   "exigence": "E1402",
+   "id": "champignon",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "45x49+1088+643"
+  },
+  {
+   "exigence": "E1403",
+   "id": "sanglier-epineux",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "57x53+1140+637"
+  },
+  {
+   "exigence": "E1404",
+   "id": "plante-buisson",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "46x52+1204+637"
+  },
+  {
+   "exigence": "E1405",
+   "id": "coffre-mimic",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "53x54+1259+637"
+  },
+  {
+   "exigence": "E1406",
+   "id": "golem-pierre",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "67x64+967+698"
+  },
+  {
+   "exigence": "E1407",
+   "id": "mage-sombre",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "55x65+1043+698"
+  },
+  {
+   "exigence": "E1408",
+   "id": "bete-ecarlate",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "68x63+1107+699"
+  },
+  {
+   "exigence": "E1409",
+   "id": "loup-givre",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "59x63+1183+699"
+  },
+  {
+   "exigence": "E1410",
+   "id": "oiseau-dore",
+   "atlas": "e04-monstres",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "58x61+1250+700"
+  },
+  {
+   "exigence": "E1411",
+   "id": "mini-pestouille",
+   "atlas": "e04-portraits",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "48x47+307+220"
+  },
+  {
+   "exigence": "E1412",
+   "id": "mini-lila",
+   "atlas": "e04-portraits",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "48x48+307+276"
+  },
+  {
+   "exigence": "E1413",
+   "id": "mini-borin",
+   "atlas": "e04-portraits",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "48x48+307+332"
+  },
+  {
+   "exigence": "E1414",
+   "id": "mini-nox",
+   "atlas": "e04-portraits",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "48x48+307+389"
+  },
+  {
+   "exigence": "E1415",
+   "id": "bouton-attaque",
+   "atlas": "m01-boutons",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "85x68+47+827"
+  },
+  {
+   "exigence": "E1416",
+   "id": "bouton-competence",
+   "atlas": "m01-boutons",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "87x68+140+827"
+  },
+  {
+   "exigence": "E1417",
+   "id": "bouton-defense",
+   "atlas": "m01-boutons",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "88x68+237+827"
+  },
+  {
+   "exigence": "E1418",
+   "id": "bouton-objet",
+   "atlas": "m01-boutons",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "87x68+335+827"
+  },
+  {
+   "exigence": "E1419",
+   "id": "bouton-fuite",
+   "atlas": "m01-boutons",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "87x68+432+827"
+  },
+  {
+   "exigence": "E1420",
+   "id": "souche",
+   "atlas": "m01-ennemis",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "53x71+217+654"
+  },
+  {
+   "exigence": "E1423",
+   "id": "fond-temple",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "510x234+1144+320"
+  },
+  {
+   "exigence": "E1425",
+   "id": "carte-monde",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "390x320+1251+584"
+  },
+  {
+   "exigence": "E1426",
+   "id": "panneau-dialogue",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "218x91+697+797"
+  },
+  {
+   "exigence": "E1427",
+   "id": "pestouille-cote-a",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "59x49+1231+16"
+  },
+  {
+   "exigence": "E1428",
+   "id": "pestouille-cote-b",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "53x48+1303+16"
+  },
+  {
+   "exigence": "E1429",
+   "id": "pestouille-cote-c",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "51x49+1365+16"
+  },
+  {
+   "exigence": "E1430",
+   "id": "pestouille-cote-d",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "51x49+1426+16"
+  },
+  {
+   "exigence": "E1431",
+   "id": "pestouille-cote-e",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "52x49+1485+16"
+  },
+  {
+   "exigence": "E1432",
+   "id": "pestouille-cote-f",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "50x46+1544+18"
+  },
+  {
+   "exigence": "E1433",
+   "id": "lila-cote-a",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "56x56+1236+72"
+  },
+  {
+   "exigence": "E1434",
+   "id": "lila-cote-b",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "49x55+1307+72"
+  },
+  {
+   "exigence": "E1435",
+   "id": "lila-cote-c",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "54x54+1365+73"
+  },
+  {
+   "exigence": "E1436",
+   "id": "lila-cote-d",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "48x52+1427+74"
+  },
+  {
+   "exigence": "E1437",
+   "id": "lila-cote-e",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "51x52+1484+74"
+  },
+  {
+   "exigence": "E1438",
+   "id": "lila-cote-f",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "44x51+1545+75"
+  },
+  {
+   "exigence": "E1439",
+   "id": "borin-cote-a",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "52x50+1238+133"
+  },
+  {
+   "exigence": "E1440",
+   "id": "borin-cote-b",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "43x49+1307+133"
+  },
+  {
+   "exigence": "E1441",
+   "id": "borin-cote-c",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "62x49+1356+133"
+  },
+  {
+   "exigence": "E1442",
+   "id": "borin-cote-d",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "42x49+1430+133"
+  },
+  {
+   "exigence": "E1443",
+   "id": "borin-cote-e",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "42x48+1550+134"
+  },
+  {
+   "exigence": "E1444",
+   "id": "nox-cote-a",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "56x49+1235+189"
+  },
+  {
+   "exigence": "E1445",
+   "id": "nox-cote-b",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "48x47+1304+190"
+  },
+  {
+   "exigence": "E1446",
+   "id": "nox-cote-c",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "47x45+1365+191"
+  },
+  {
+   "exigence": "E1447",
+   "id": "nox-cote-d",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "55x46+1425+190"
+  },
+  {
+   "exigence": "E1448",
+   "id": "nox-cote-e",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "53x46+1486+190"
+  },
+  {
+   "exigence": "E1449",
+   "id": "nox-cote-f",
+   "atlas": "m01-heros",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "52x45+1546+191"
+  },
+  {
+   "exigence": "E1450",
+   "id": "epee",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "44x42+1083+607"
+  },
+  {
+   "exigence": "E1451",
+   "id": "bouclier",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "43x46+1162+605"
+  },
+  {
+   "exigence": "E1452",
+   "id": "armure",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "51x43+1080+672"
+  },
+  {
+   "exigence": "E1453",
+   "id": "anneau",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "47x44+1161+671"
+  },
+  {
+   "exigence": "E1454",
+   "id": "potion-rouge",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "35x40+970+752"
+  },
+  {
+   "exigence": "E1455",
+   "id": "potion-bleue",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "35x40+1022+752"
+  },
+  {
+   "exigence": "E1456",
+   "id": "feuille",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "35x35+1075+753"
+  },
+  {
+   "exigence": "E1457",
+   "id": "eclat-givre",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "37x37+1125+753"
+  },
+  {
+   "exigence": "E1458",
+   "id": "cle",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "35x38+1177+752"
+  },
+  {
+   "exigence": "E1459",
+   "id": "livre",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "38x38+967+805"
+  },
+  {
+   "exigence": "E1460",
+   "id": "grimoire",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "34x42+1021+805"
+  },
+  {
+   "exigence": "E1461",
+   "id": "feuille-doree",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "37x38+1073+806"
+  },
+  {
+   "exigence": "E1462",
+   "id": "bourse",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "37x38+1125+805"
+  },
+  {
+   "exigence": "E1463",
+   "id": "parchemin-quete",
+   "atlas": "m01-icones",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "38x38+1175+805"
+  },
+  {
+   "exigence": "E1464",
+   "id": "mossling",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "58x57+1587+15"
+  },
+  {
+   "exigence": "E1465",
+   "id": "mossling-fleuri",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "78x60+1582+100"
+  },
+  {
+   "exigence": "E1466",
+   "id": "champignon-mignon",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "70x55+1320+17"
+  },
+  {
+   "exigence": "E1467",
+   "id": "champignon-mignon-evolue",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "73x65+1320+98"
+  },
+  {
+   "exigence": "E1468",
+   "id": "lapin",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "53x58+1415+15"
+  },
+  {
+   "exigence": "E1469",
+   "id": "lapin-aile",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "65x63+1407+100"
+  },
+  {
+   "exigence": "E1470",
+   "id": "sanglier-brun",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "68x55+1497+17"
+  },
+  {
+   "exigence": "E1471",
+   "id": "sanglier-brun-evolue",
+   "atlas": "m02-creatures",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "75x60+1497+100"
+  },
+  {
+   "exigence": "E1472",
+   "id": "fond-campement",
+   "atlas": "m02-fonds",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "295x132+1363+659"
+  },
+  {
+   "exigence": "E1474",
+   "id": "lanterne",
+   "atlas": "p02-objets",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "36x44+301+341"
+  },
+  {
+   "exigence": "E1475",
+   "id": "plume",
+   "atlas": "p02-objets",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "49x47+22+392"
+  },
+  {
+   "exigence": "E1476",
+   "id": "bottes",
+   "atlas": "p02-objets",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "45x42+80+396"
+  },
+  {
+   "exigence": "E1477",
+   "id": "anneau-argent",
+   "atlas": "p02-objets",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "36x40+247+449"
+  },
+  {
+   "exigence": "E1478",
+   "id": "pestouille-marche-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "37x45+514+42"
+  },
+  {
+   "exigence": "E1479",
+   "id": "pestouille-marche-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "38x46+562+41"
+  },
+  {
+   "exigence": "E1480",
+   "id": "pestouille-marche-c",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "38x46+607+41"
+  },
+  {
+   "exigence": "E1481",
+   "id": "pestouille-marche-d",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "39x46+655+41"
+  },
+  {
+   "exigence": "E1482",
+   "id": "pestouille-course-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "45x43+735+40"
+  },
+  {
+   "exigence": "E1483",
+   "id": "pestouille-course-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "44x45+784+39"
+  },
+  {
+   "exigence": "E1484",
+   "id": "pestouille-course-c",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "43x45+831+39"
+  },
+  {
+   "exigence": "E1485",
+   "id": "pestouille-course-d",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "44x44+876+39"
+  },
+  {
+   "exigence": "E1486",
+   "id": "pestouille-vol-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "47x43+942+38"
+  },
+  {
+   "exigence": "E1487",
+   "id": "pestouille-vol-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "45x44+993+38"
+  },
+  {
+   "exigence": "E1488",
+   "id": "pestouille-vol-c",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "50x39+1045+43"
+  },
+  {
+   "exigence": "E1489",
+   "id": "pestouille-attaque-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "36x40+592+126"
+  },
+  {
+   "exigence": "E1490",
+   "id": "pestouille-attaque-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "39x43+635+123"
+  },
+  {
+   "exigence": "E1491",
+   "id": "pestouille-attaque-c",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "45x46+681+120"
+  },
+  {
+   "exigence": "E1492",
+   "id": "pestouille-souffle",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "44x43+751+120"
+  },
+  {
+   "exigence": "E1493",
+   "id": "boule-de-feu",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "31x25+857+137"
+  },
+  {
+   "exigence": "E1494",
+   "id": "pestouille-degats-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "33x44+907+124"
+  },
+  {
+   "exigence": "E1495",
+   "id": "pestouille-degats-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "38x46+965+122"
+  },
+  {
+   "exigence": "E1496",
+   "id": "pestouille-victoire-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "48x50+1047+115"
+  },
+  {
+   "exigence": "E1497",
+   "id": "pestouille-victoire-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "42x49+1109+115"
+  },
+  {
+   "exigence": "E1498",
+   "id": "pestouille-repos-a",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "50x31+1179+133"
+  },
+  {
+   "exigence": "E1499",
+   "id": "pestouille-repos-b",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "46x25+1232+138"
+  },
+  {
+   "exigence": "E1500",
+   "id": "pestouille-expression-joie",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "65x65+1320+40"
+  },
+  {
+   "exigence": "E1501",
+   "id": "pestouille-expression-mefiance",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "65x65+1390+40"
+  },
+  {
+   "exigence": "E1502",
+   "id": "pestouille-expression-surprise",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "65x65+1460+40"
+  },
+  {
+   "exigence": "E1503",
+   "id": "pestouille-expression-colere",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "65x65+1320+112"
+  },
+  {
+   "exigence": "E1504",
+   "id": "pestouille-expression-bouderie",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "65x65+1390+112"
+  },
+  {
+   "exigence": "E1505",
+   "id": "pestouille-expression-sommeil",
+   "atlas": "p02-pestouille",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "65x65+1460+112"
+  }
+ ],
+ "marques": [
+  {
+   "exigence": "E1506",
+   "id": "eglantine-portrait",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "110x145+462+590"
+  },
+  {
+   "exigence": "E1507",
+   "id": "nenuphine",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "zone": "62x42+1080+51"
+  },
+  {
+   "exigence": "E1508",
+   "id": "nenuphine-lotus",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "75x70+1575+215"
+  },
+  {
+   "exigence": "E1509",
+   "id": "eglantine-terrain",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "40x50+850+10"
+  },
+  {
+   "exigence": "E1510",
+   "id": "flammeche-pleine",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "27x23+999+349"
+  },
+  {
+   "exigence": "E1511",
+   "id": "flammeche-vide",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "27x23+999+349"
+  },
+  {
+   "exigence": "E1512",
+   "id": "cristal-luciole",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "32x51+499+341"
+  },
+  {
+   "exigence": "E1513",
+   "id": "fronde-lianes",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "42x38+137+345"
+  },
+  {
+   "exigence": "E1514",
+   "id": "graine-petard",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "38x44+192+341"
+  }
+ ],
+ "ecarts": [
+  {
+   "exigence": "E1421",
+   "id": "fond-village",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "541x234+17+320",
+   "famille": "decoupes",
+   "motif": "fond retouché : six villageois peints effacés par clonage (dérivé déclaré dans la table)"
+  },
+  {
+   "exigence": "E1422",
+   "id": "fond-foret",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "530x234+588+320",
+   "famille": "decoupes",
+   "motif": "fond retouché : petit dragon peint effacé par clonage (dérivé déclaré dans la table)"
+  },
+  {
+   "exigence": "E1424",
+   "id": "fond-combat-foret",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "424x222+16+586",
+   "famille": "decoupes",
+   "motif": "découpé dans la zone 530x234+588+320 (forêt d'exploration), pas dans la zone de combat exigée"
+  },
+  {
+   "exigence": "E1473",
+   "id": "fond-combat-roncier",
+   "atlas": "m02-fonds",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "532x168+148+680",
+   "famille": "decoupes",
+   "motif": "découpé dans la zone 290x134+1043+660, pas dans la zone exigée, sans dérivé déclaré dans la table"
+  }
+ ]
+}

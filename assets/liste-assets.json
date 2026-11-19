@@ -1056,8 +1056,8 @@
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",
-   "sha256": "372e0031a778a091d40e8355eda07274a37da38b122453dfc13337beebc7ec0c",
-   "octets": 1170,
+   "sha256": "d4dd698d682d7bb7d3a06d4bf8c7e0b7f24b3ff4429ed3e1d6e0be2ee98d499c",
+   "octets": 1222,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1073,7 +1073,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/cristal-luciole.svg",
-   "source_sha256": "e5576ecfafbb66b8c5b63db975852a306b1e5601a9c2f359f132dac91ef937c2"
+   "source_sha256": "8dc06db03ec6c6307f0eb9b2f970968db91b3fabdb9252807627e17f27df1aac"
   },
   {
    "fichier": "public/assets/redessine/eglantine-portrait.png",
@@ -1098,8 +1098,8 @@
   },
   {
    "fichier": "public/assets/redessine/eglantine-terrain.png",
-   "sha256": "478c907fddf3c46efc969a65797ed1dc341655e4837e6f7eeddf7da563ecfac4",
-   "octets": 6100,
+   "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8",
+   "octets": 6124,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1115,7 +1115,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/eglantine-terrain.svg",
-   "source_sha256": "408bb7185583a414353fa0db8b32e76d8017286cf3bbfbcd233cc645aa33bd8d"
+   "source_sha256": "ba1913287ef96256a87a5d701d8e5651de9b1261475ea15326495a1cc5ce2799"
   },
   {
    "fichier": "public/assets/redessine/flammeche-pleine.png",
@@ -1140,8 +1140,8 @@
   },
   {
    "fichier": "public/assets/redessine/flammeche-vide.png",
-   "sha256": "dbc2ac62d9bd4817fb7daad7c800d0a1a0ea0a3784337bbaba22c862d977ab97",
-   "octets": 1613,
+   "sha256": "f6a3b08bca3a05588c8871ab1437c1bb799dfe73e21c649e1f2cdc9e03bc3b15",
+   "octets": 1580,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1157,7 +1157,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/flammeche-vide.svg",
-   "source_sha256": "1ad25fc24a04a01a1e655325cba7a631b58074ca8046cf9b75dca4e01a63b4e8"
+   "source_sha256": "2ba496253e85cc4c27247898ac77a3c9eb129263060fd14ea459b97ccb247700"
   },
   {
    "fichier": "public/assets/redessine/fronde-lianes.png",
@@ -1203,8 +1203,8 @@
   },
   {
    "fichier": "public/assets/redessine/nenuphine-lotus.png",
-   "sha256": "7a623ea761f42448aaac3fe133a5312b6ef439d040b24f55ac19cc49882a1a93",
-   "octets": 10631,
+   "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0",
+   "octets": 10588,
    "origine": [
     "redessiné (marque)"
    ],
@@ -1220,7 +1220,7 @@
    ],
    "cadres": 1,
    "source": "assets/redessine/nenuphine-lotus.svg",
-   "source_sha256": "9caf912a093939bd8103a425a9308ffc0d95cf209300804a2b07023d12345e2e"
+   "source_sha256": "ee15806b9889f229f89657071c7dbad706c6044866d1eed4c636b563b1ec9ad7"
   },
   {
    "fichier": "public/assets/redessine/nenuphine.png",

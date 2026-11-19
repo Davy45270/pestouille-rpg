@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Empreintes des planches pour tests/unit/assets-planches.test.ts.
+
+  PLANCHES=<dossier des planches> python3 tests/assets/generer-empreintes.py
+
+Les planches restent hors du dépôt (AGENTS.md). Ce script les relit une fois, refait pour chaque élément des tables
+`assets/source/*.decoupe.json` le recadrage de la chaîne (`normaliser` et `effacer` de tools/assets/decouper.py, sans
+détourage) et relève, en des points où le cadre livré est opaque, la couleur de la PLANCHE. Le test compare ces
+couleurs au WebP livré décodé : un cadre redessiné, décalé ou pris ailleurs dans la planche n'y correspond plus.
+Pour les éléments de marque, il relève la palette de la zone remplacée (16 couleurs, coupe médiane des pixels opaques,
+comme le contrôle de style des planches) et une grille de luminance 8×8 de cette zone.
+Écrit tests/assets/empreintes-planches.json. Vérifie l'empreinte SHA-256 de chaque planche contre la provenance.
+"""
+import glob, hashlib, importlib.util, json, os, sys, tempfile
+sys.dont_write_bytecode = True
+from PIL import Image
+
+RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+spec = importlib.util.spec_from_file_location("decouper", os.path.join(RACINE, "tools/assets/decouper.py"))
+decouper = importlib.util.module_from_spec(spec); spec.loader.exec_module(decouper)
+POINTS = 24
+
+
+def sha(f):
+    return hashlib.sha256(open(f, "rb").read()).hexdigest()
+
+
+def coupe_mediane(pixels, n=16):
+    boites = [list(pixels)] if pixels else []
+    while len(boites) < n:
+        choix = [(i, k, max(p[k] for p in b) - min(p[k] for p in b)) for i, b in enumerate(boites) if len(b) > 1 for k in range(3)]
+        i, k, e = max(choix, key=lambda x: x[2], default=(None, None, 0))
+        if i is None or e == 0:
+            break
+        b = sorted(boites.pop(i), key=lambda p: p[k]); m = len(b) // 2
+        boites += [b[:m], b[m:]]
+    return [[round(sum(p[k] for p in b) / len(b), 1) for k in range(3)] for b in boites]
+
+
+def grille(im, n=8):
+    g = im.convert("RGBA")
+    fond = Image.new("RGBA", g.size, (128, 128, 128, 255)); fond.alpha_composite(g)
+    return [round(v / 255, 4) for v in fond.convert("L").resize((n, n), Image.BOX).tobytes()]
+
+
+def main():
+    planches = os.environ.get("PLANCHES") or sys.exit(__doc__)
+    prov = json.load(open(os.path.join(RACINE, "assets/provenance.json")))["assets"]
+    attendues = {p["planche"]: p["planche_sha256"] for p in prov if p.get("planche")}
+    for nom, h in attendues.items():
+        if sha(os.path.join(planches, nom)) != h:
+            sys.exit(f"planche {nom} : empreinte différente de la provenance")
+    sortie = {"schema": "empreintes-planches/1", "points": POINTS, "planches": attendues, "cadres": [], "marques": []}
+    for t in sorted(glob.glob(os.path.join(RACINE, "assets/source/*.decoupe.json"))):
+        cle = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
+        sheet = json.load(open(os.path.join(RACINE, f"public/assets/{cle}.json")))["frames"]
+        atlas = Image.open(os.path.join(RACINE, f"public/assets/{cle}.webp")).convert("RGBA")
+        with tempfile.TemporaryDirectory() as tmp:
+            for e in d["elements"]:
+                n = os.path.join(tmp, "n.png")
+                if e.get("effacements"):
+                    pe = os.path.join(tmp, "p.png"); decouper.effacer(P, e["effacements"], pe); decouper.normaliser(pe, e, d, n)
+                else:
+                    decouper.normaliser(P, e, d, n)
+                ref = Image.open(n).convert("RGBA")
+                f = sheet[f"sprite-{e['id']}"]["frame"]
+                cadre = atlas.crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"]))
+                if cadre.size != ref.size:
+                    sys.exit(f"{cle}/{e['id']} : cadre {cadre.size}, recadrage {ref.size}")
+                a, r = cadre.load(), ref.load()
+                for seuil in (255, 200, 128):
+                    pos = [(x, y) for y in range(ref.size[1]) for x in range(ref.size[0]) if a[x, y][3] >= seuil and r[x, y][3] >= 242]
+                    if len(pos) >= POINTS:
+                        break
+                pas = len(pos) / POINTS
+                choisis = [pos[int(i * pas + pas / 2)] for i in range(POINTS)] if len(pos) >= POINTS else pos
+                sortie["cadres"].append({"atlas": cle, "id": e["id"], "planche": d["planche"], "boite": e["boite"],
+                                         "alpha_min": seuil, "points": [[x, y, *r[x, y][:3]] for x, y in choisis]})
+    for p in prov:
+        if p["origine"].startswith("redessiné"):
+            w, h, x, y = (int(v) for v in p["boite"].replace("x", "+").split("+"))
+            zone = Image.open(os.path.join(planches, p["planche"])).convert("RGBA").crop((x, y, x + w, y + h))
+            opaques = [px[:3] for px in getattr(zone, "get_flattened_data", zone.getdata)() if px[3] >= 243]
+            sortie["marques"].append({"id": p["id"].removeprefix("sprite-redessine-"), "planche": p["planche"], "boite": p["boite"],
+                                      "element": p["element"], "palette": coupe_mediane(opaques), "luminance": grille(zone)})
+    json.dump(sortie, open(os.path.join(RACINE, "tests/assets/empreintes-planches.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(sortie['cadres'])} cadres, {len(sortie['marques'])} éléments de marque")
+
+
+if __name__ == "__main__":
+    main()
