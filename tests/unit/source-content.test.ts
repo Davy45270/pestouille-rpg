@@ -17,7 +17,7 @@ const source = loadSourceContent('content/v1.0');
 const slice = loadContent('content');
 const entry = (collection: unknown[], id: string) => collection.find(value => (value as { id?: string }).id === id);
 
-it('[E020][E106][E117][E153][E234][E376][E465] T23 le build valide les deux jeux de données et vérifie leurs références', () => {
+it('[E934][E020][E106][E117][E153][E234][E376][E465] T23 le build valide les deux jeux de données et vérifie leurs références', () => {
     expect(sourceContentErrors(source, references)).toEqual([]);
     expect(validateContent(slice)).toEqual({ ok: true, value: slice, events: [] });
     for (const kind of ['creatures', 'jobs', 'quests', 'encounters', 'items', 'skills'] as const) {

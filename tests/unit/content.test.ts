@@ -6,7 +6,7 @@ const bundle = loadContent('content');
 const withPatch = (patch: Partial<ContentBundle>): ContentBundle => ({ ...bundle, ...patch });
 
 describe('contenu du slice', () => {
-    it('[E385] T23 le contenu du dépôt est valide, sans référence orpheline', () => {
+    it('[E934][E385] T23 le contenu du dépôt est valide, sans référence orpheline', () => {
         expect(validateContent(bundle)).toEqual({ ok: true, value: bundle, events: [] });
         expect(bundle.creatures).toHaveLength(12);
     });
@@ -14,11 +14,11 @@ describe('contenu du slice', () => {
         const errors = contentErrors(withPatch({ items: [...bundle.items, { id: 'odd', name: 'Bizarre', kind: 'material', price: 1, stackMax: 1, extra: true }] }));
         expect(errors.some(e => e.startsWith('items/odd:'))).toBe(true);
     });
-    it('rencontre vers une créature absente', () => {
+    it('[E934] rencontre vers une créature absente', () => {
         const errors = contentErrors(withPatch({ encounters: [{ id: 'ghost', regionId: 'foret_murmures', enemies: [{ creatureId: 'nobody', level: 1 }], rewards: { xp: 1, gold: 1 }, boss: false }] }));
         expect(errors).toContain('encounters/ghost: créature inconnue nobody');
     });
-    it('évolution vers une cible absente, compétence de métier absente, objet de récompense absent', () => {
+    it('[E934] évolution vers une cible absente, compétence de métier absente, objet de récompense absent', () => {
         const creatures = bundle.creatures.map(c => (c as { id: string }).id === 'mossling'
             ? { ...(c as object), evolutions: [{ targetId: 'nothing', minLevel: 13, minAffinity: 55 }] } : c);
         expect(contentErrors(withPatch({ creatures }))).toContain('creatures/mossling: évolution vers nothing inconnue');

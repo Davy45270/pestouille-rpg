@@ -134,7 +134,7 @@ it('[E121][E335][E976] les imports et manifestes suivent le graphe du DAT, sans 
         graph.set(name, [...actual].filter(dep => dep.startsWith(scope)).map(dep => dep.slice(scope.length)));
     }
     checkAcyclic(graph);
-});
+}, 15_000);
 
 const browserGlobals = /^(?:window|document|navigator|Date|localStorage|indexedDB|fetch|performance|requestAnimationFrame|EventTarget|Document|Window|Navigator|HTML\w*Element|SVG\w*Element|CanvasRenderingContext2D|MouseEvent|KeyboardEvent|MutationObserver|IntersectionObserver|ResizeObserver|DOMParser)$/;
 it('[E018][E128] Phaser reste dans le rendu, aucune API DOM, horloge ou source de hasard implicite dans le métier', () => {

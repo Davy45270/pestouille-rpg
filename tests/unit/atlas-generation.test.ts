@@ -91,7 +91,7 @@ describe('[E904] porte G3 : génération des atlas vérifiée sur les pixels liv
         expect(cutFrames.length).toBeGreaterThan(100);
     });
     for (const key of keys) {
-        it(`[E904][E295][E297] atlas ${key} : cadres dans l’image, alpha réel, durées positives, provenance`, () => {
+        it(`[E918][E904][E295][E297] atlas ${key} : cadres dans l’image, alpha réel, durées positives, provenance`, () => {
             const atlas = atlases.get(key);
             if (!atlas) throw new Error(`atlas non décodé : ${key}`);
             expect(atlasProblems(atlas)).toEqual([]);

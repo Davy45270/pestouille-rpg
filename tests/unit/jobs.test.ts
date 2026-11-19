@@ -5,7 +5,7 @@ const progress: JobProgress = { actorId: 'lila', archetype: 'mage', element: 'fi
 const context = { atSanctuary: true, chapter: 2, unlocked: ['healer'] as const };
 const passive: JobSkill = { id: 'spark', job: 'mage', minLevel: 2, cost: 2, requires: [], passive: true };
 
-it('[E058][E443][E488] changement de métier au sanctuaire à partir du chapitre deux', () => {
+it('[E487][E058][E443][E488] changement de métier au sanctuaire à partir du chapitre deux', () => {
     for (const locked of [{ ...context, chapter: 1 }, { ...context, atSanctuary: false }, { ...context, unlocked: [] }]) {
         expect(changeJob(progress, 'healer', locked)).toMatchObject({ ok: false, error: { code: 'locked_job' } });
     }
@@ -13,7 +13,7 @@ it('[E058][E443][E488] changement de métier au sanctuaire à partir du chapitre
     expect(progress.archetype).toBe('mage');
 });
 
-it('[E072][E444][E489] arbre de compétences, points débités une fois, maîtrise transférable', () => {
+it('[E487][E072][E444][E489] arbre de compétences, points débités une fois, maîtrise transférable', () => {
     const advanced: JobSkill = { ...passive, id: 'blast', cost: 3, requires: ['spark'], passive: false };
     expect(learnJobSkill(progress, advanced)).toMatchObject({ ok: false, error: { code: 'locked_skill' } });
     expect(learnJobSkill({ ...progress, level: 1 }, passive)).toMatchObject({ ok: false, error: { code: 'locked_skill' } });
@@ -27,7 +27,7 @@ it('[E072][E444][E489] arbre de compétences, points débités une fois, maîtri
     expect(progress.points).toBe(4);
 });
 
-it('[E057][E490] Pestouille garde son archétype et sa voie débloque des compétences', () => {
+it('[E487][E057][E490] Pestouille garde son archétype et sa voie débloque des compétences', () => {
     const dragon: JobProgress = { ...progress, actorId: 'pestouille', archetype: 'dragon', element: 'neutral' };
     const skill: JobSkill = { ...passive, job: 'dragon', element: 'fire' };
     expect(changeJob(dragon, 'healer', context)).toMatchObject({ ok: false, error: { code: 'dragon_archetype' } });

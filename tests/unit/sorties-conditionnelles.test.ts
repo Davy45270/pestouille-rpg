@@ -60,7 +60,7 @@ describe('[E196] sorties accessibles selon les capacités du chapitre', () => {
     const at = (node: string, flags: readonly string[]): GameState => ({ ...newGame(data, 'sortie-conditionnelle'), node, flags: [...flags] });
 
     for (const [from, mapId] of [['forest.camp', 'foret_murmures_overworld'], ['temple.boss', 'foret_murmures_dungeon']] as const) {
-        it(`[E196] la campagne refuse la sortie de ${mapId} vers les grottes sans la première flamme, l’ouvre avec`, () => {
+        it(`[E212][E196] la campagne refuse la sortie de ${mapId} vers les grottes sans la première flamme, l’ouvre avec`, () => {
             const exit: TileExit | undefined = data.maps?.[mapId]?.exits.find(e => e.targetMapId === grottes.id);
             expect(exit?.requiredFlags).toEqual(['flame_1']);
             const scenario = withGrottes(from);

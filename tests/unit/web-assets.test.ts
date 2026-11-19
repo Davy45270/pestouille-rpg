@@ -26,9 +26,9 @@ describe('ressources de l’interface', () => {
             expect(nextY - y).toBeCloseTo(cellHeight);
         }
     });
-    it('[E013] les images des planches sont attribuées sous licence CC-BY-4.0', () => { expect(checks.licences).toEqual([]); });
+    it('[E927][E013] les images des planches sont attribuées sous licence CC-BY-4.0', () => { expect(checks.licences).toEqual([]); });
     it('[E1046] les fichiers livrés ont des empreintes exactes dans les deux sens', () => { expect(checks.empreintes).toEqual([]); });
-    it('[E941][E264] chaque cadre a une provenance dans son atlas', () => { expect(checks.provenance).toEqual([]); });
+    it('[E927][E941][E264] chaque cadre a une provenance dans son atlas', () => { expect(checks.provenance).toEqual([]); });
     it('[E932][E289] tous les manifestes respectent le contrat minimal', () => { expect(checks.manifestes).toEqual([]); });
     it('[E932][E295] chaque sprite détouré a des pixels transparents et opaques', () => { expect(checks.alpha).toEqual([]); });
     it('[E296] les tags désignent des cadres avec des durées positives', () => { expect(checks.tags).toEqual([]); });

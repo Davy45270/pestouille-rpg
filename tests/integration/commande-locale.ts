@@ -91,3 +91,12 @@ it('[E081] rejoindre le lieu d’une alliée déclenche son dialogue et son recr
     const returned = follow(follow(arrival.state, 'village.place'), 'village.inn');
     expect(returned.party.map(member => member.id)).toEqual(['pestouille', 'lila']);
 });
+
+it('[E212] le raccourci vers le sanctuaire s’ouvre après avoir réuni le groupe', () => {
+    const atGate = { ...newGame(data, 'raccourci-sanctuaire'), node: 'forest.temple_gate' };
+    expect(gridRoute(atGate, data, 'temple.hall')).toBeUndefined();
+    const prepared = { ...atGate, flags: [...atGate.flags, 'party_four'] };
+    const route = gridRoute(prepared, data, 'temple.hall');
+    expect(route).toContainEqual({ type: 'use_exit', id: 'enter_dungeon' });
+    expect(follow(prepared, 'temple.hall').node).toBe('temple.hall');
+});

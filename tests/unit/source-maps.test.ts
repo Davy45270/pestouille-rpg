@@ -87,7 +87,7 @@ it('[E194][E236] le moteur refuse les murs et le solveur distingue limite et ép
     expect(solveMap(map, start.at, { x: 4, y: 1 }).status).toBe('unsolvable');
 });
 
-it('[E083] un coffre exige sa case et reste ouvert après déplacement et sérialisation', () => {
+it('[E081][E083] un coffre exige sa case et reste ouvert après déplacement et sérialisation', () => {
     const source = maps.get('foret_murmures_dungeon')!;
     const chest = { id: 'cle', kind: 'chest' as const, at: { x: 17, y: 12 } };
     const map = { ...source, entities: [chest] };

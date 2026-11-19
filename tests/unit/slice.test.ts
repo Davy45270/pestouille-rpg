@@ -61,7 +61,7 @@ it('[E069][E367] défaite en combat et retour au checkpoint avec restauration du
     expect(player.hp).toBe(1);
 });
 
-it('[E054][E313][E314][E519] les recrues de la réserve peuvent combattre après un échange hors combat', () => {
+it('[E517][E054][E313][E314][E519] les recrues de la réserve peuvent combattre après un échange hors combat', () => {
     const { state } = playSlice('reserve');
     const creature = state.reserve.find(member => member.definitionId === 'mossling');
     if (!creature) throw new Error('Créature attendue en réserve');
@@ -138,7 +138,7 @@ it('[E144][E339] journal local facultatif, rejeu de la partie et événements or
     expect(initial.finished).toBe(false);
 });
 
-it('[E079][E497] les choix déclaratifs ouvrent des branches exclusives selon leurs prérequis', () => {
+it('[E495][E079][E497] les choix déclaratifs ouvrent des branches exclusives selon leurs prérequis', () => {
     const place = 'village.place';
     const branchData = {
         ...data,

@@ -17,3 +17,6 @@ Cette chaîne vit dans un autre projet. Le jeu ne garde que les contrats qu'elle
 
 Les exigences propres à la chaîne (agents, nombre de tentatives, rapports d'exécution, analyse visuelle) se
 prouvent dans ce projet-là. Le contrat reste le point de compatibilité : le modifier impose un test ici.
+
+Le taux d’autonomie reste une cible du projet de production. Le dépôt du jeu ne contient aucun résultat
+de campagne de mesure.

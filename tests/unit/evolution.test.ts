@@ -24,7 +24,7 @@ it('[E180][E440][E441] les quatre prérequis sont nécessaires, aucun effet en c
     }
 });
 
-it('[E062][E150][E181][E182][E183][E442][E518] évolution explicite, déterministe, avec consommation unique et historique', () => {
+it('[E517][E062][E150][E181][E182][E183][E442][E518] évolution explicite, déterministe, avec consommation unique et historique', () => {
     const before = structuredClone(creature);
     const result = evolveCreature(creature, 'tree', species);
     if (!result.ok) throw new Error(result.error.message);

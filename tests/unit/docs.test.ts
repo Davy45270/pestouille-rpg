@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { manifest } from '../../pwa-manifest';
 
 const read = (file: string): string => readFileSync(file, 'utf8');
 const adrs = readdirSync('docs/adr').filter(f => /^\d{4}-.+\.md$/.test(f)).sort();
@@ -31,6 +32,13 @@ describe('documentation du dépôt', () => {
         expect(read('LICENSES/MIT.txt')).toBe(read('LICENSE'));
         expect(read('LICENSES/CC-BY-4.0.txt')).toMatch(/^Creative Commons Attribution 4\.0 International/);
         expect(read('NOTICE.md')).toContain('sbom/pestouille-rpg.cdx.json');
+    });
+    it('[E001] le titre complet identifie la page d’accueil et la PWA', () => {
+        const title = 'Pestouille RPG — Les Chroniques des Sept Flammes';
+        const html = read('index.html');
+        expect(html).toContain(`<title>${title}</title>`);
+        expect(html).toContain(`id="titre" aria-label="${title}"`);
+        expect(manifest.name).toBe(title);
     });
     it('[E1044] le README suffit pour cloner, installer, tester et construire', () => {
         const readme = read('README.md');

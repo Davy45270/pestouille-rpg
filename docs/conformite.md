@@ -653,17 +653,17 @@ La spécification originale (`docs/04_narration_et_regions.md.txt`) indique « M
 
 ### Antériorité et arbitrages
 
-L’historique place la livraison des cartes du lot 1c après le moteur ([progression et inventaire](../packages/engine/src/progression.ts)) et les passes contenu et sauvegarde terminées au commit `48bf057`. Le premier graphe du slice avait été livré avec le moteur au commit `d033660`. Cette passe conserve le graphe original et lui adjoint les coordonnées et déclencheurs du MVP.
+L’historique place la livraison des cartes du lot 1c après le moteur ([progression et inventaire](../packages/characters/src/progression.ts)) et les passes contenu et sauvegarde terminées au commit `48bf057`. Le premier graphe du slice avait été livré avec le moteur au commit `d033660`. Cette passe conserve le graphe original et lui adjoint les coordonnées et déclencheurs du MVP.
 
 La source du slice, section Groupe, dit « Métiers de départ : gardien, mage, guérisseur, éclaireur. » Le document fonctionnel, section Métiers, dit « autres personnages peuvent changer de métier au sanctuaire à partir du chapitre 2 ». Le choix initial de Guérisseur est proposé à Lila lors de son recrutement. Le changement de métier au sanctuaire relève du chapitre 2.
 
 Le Village des Lucioles, la Forêt des Murmures et le sanctuaire des racines forment le parcours jouable. Le sanctuaire reprend le plan du donjon de la forêt. Les autres plans restent des références de validation. Les deux recettes de première flamme, du slice et de la version classique, utilisent ce parcours et gardent chacune leurs récompenses. Les six flammes suivantes sont annoncées à la fin du récit.
 
-## Lot 3 — Outillage, CI et OSS
+## Lot 3 — État antérieur de l’outillage, de la CI et de l’OSS
 
 Exigences ci, docs, oss et factory du lot 3 : 89 prouvées, 66 ouvertes. Une ligne est prouvée par un test dont le titre porte son identifiant, ou par le fichier qui la réalise.
 
-Pipeline (`.woodpecker/checks.yml`) : npm ci → lint → typecheck → G1 contrats et schémas → unitaires → propriétés → replays golden → G2 moteur et déterminisme (couverture fusionnée, scénarios P0) → G4 niveau atteignable et équilibrage → build (deux fois, empreintes comparées) → G3 atlas → G6 budget et CSP → SBOM → G0 provenance et licences → vulnérabilités → secrets → secrets, contre-épreuve. G5 : `.woodpecker/e2e.yml`.
+Pipeline (`.woodpecker/checks.yml`) : npm ci → lint → typecheck → G1 contrats et schémas → unitaires → propriétés → replays golden → G2 moteur et déterminisme (couverture fusionnée, scénarios P0) → G4 niveau atteignable et équilibrage → build (deux fois, empreintes comparées) → G3 atlas → ressources graphiques → G6 budget et CSP → SBOM → G0 provenance et licences → vulnérabilités → secrets → secrets, contre-épreuve. Puis `.woodpecker/e2e.yml` : G5 démarrage sous CSP → G5 e2e et captures.
 
 ### Preuves
 
@@ -868,3 +868,172 @@ Les preuves pour les éléments et écrans à partir de E1300 restent les décou
 les captures côte à côte. Les fonds de combat portent déjà des personnages dans l’image source.
 Le jeu rend aussi ses propres combattants à partir de l’état courant. Les panneaux de recrutement
 et de victoire reprennent la typographie, les fonds et les liserés de la planche en HTML.
+
+## Lot 3 — DAT et réexamen de la sélection
+
+La sélection contient 134 lignes. 88 sont prouvées, 4 partielles et 42 restent ouvertes.
+La revue adverse et les étapes Woodpecker distantes restent à exécuter.
+
+Le graphe du dépôt a rendu 218 nœuds pour la recherche « Pestouille RPG DAT architecture moteur paquets contrats
+couverture arbitrages David ». Les sources structurantes sont le chapitre « Architecture technique détaillée »,
+le chapitre « Stratégie de tests », la section « Architecture » du slice et l’addendum de réutilisation.
+
+Les 18 fichiers ciblés du relevé initial passent (227 tests). La couverture de branches atteint **98,52 % (402/408)**,
+soit **100 %** pour core, **98,17 %** pour combat et **100 %** pour quests sur les fichiers critiques. La fusion en CI
+applique le seuil de 95 % à chaque domaine.
+
+| Exigence | Statut | Preuve ou raison |
+| --- | --- | --- |
+| E001 | Partielle | [docs.test.ts](../tests/unit/docs.test.ts#L36) Le titre et le libellé accessible concordent. La capture visuelle reste en attente. |
+| E002 | Prouvée | [Inventaire des composants](reuse-decisions/inventaire.md). Le RPG et le jeu d’action ont des dépôts distincts. |
+| E004 | Prouvée | [Docs](.), [contrats](../contracts/), [contenu](../content/), [cartes](../content/maps/), [tests](../tests/), [feuille de route](feuille-de-route.md) et [guide des agents](../AGENTS.md). |
+| E006 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E008 | Prouvée | [golden.test.ts](../tests/unit/golden.test.ts#L36) |
+| E011 | Partielle | [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L20) Les empreintes du décor sont appliquées avant utilisation. Capture visuelle en attente. |
+| E018 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L140) |
+| E021 | Prouvée | [Règle de contribution](../CONTRIBUTING.md#règles) et [fixture de cette passe](../tests/fixtures/commandes/clavier-village.json). |
+| E023 | Ouverte | Les premiers schémas et validateurs (4951daa) arrivent après le RNG et le combat du slice. |
+| E024 | Ouverte | Le RNG (687da1a) et le combat (c9c7caf) précèdent les premiers schémas et validateurs (4951daa). |
+| E025 | Ouverte | Les quêtes et le monde du slice précèdent les niveaux et statistiques (10814d0). |
+| E026 | Ouverte | La quête précède le monde, mais la première logique d’achat arrive avec la progression (10814d0). |
+| E027 | Ouverte | Le graphe initial (d033660) précède l’inventaire. Les cartes enrichies arrivent ensuite. |
+| E029 | Ouverte | L’apaisement (4d0f60e) précède quêtes, cartes et progression. |
+| E030 | Ouverte | Le premier build PWA (c826bd8) et la sauvegarde du slice précèdent le simulateur (763d658). |
+| E031 | Ouverte | Le premier build PWA (c826bd8) et la sauvegarde du slice précèdent le simulateur (763d658). |
+| E032 | Prouvée | [tsconfig.json](../tsconfig.json) et étape typecheck de [Woodpecker](../.woodpecker/checks.yml). |
+| E033 | Prouvée | [Unitaires par fonctionnalité](../tests/unit/) et [répartition des suites](../scripts/ci-suite.ts). |
+| E034 | Prouvée | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L212) |
+| E053 | Ouverte | La réserve existe dans le moteur et s’affiche dans l’inventaire. L’écran de gestion dédié au camp manque. Son ajout changerait l’interface. |
+| E080 | Partielle | [commande-locale.ts](../tests/integration/commande-locale.ts#L12) Adaptateur de commande et projection exercés sans navigateur. Contrôle clavier/tactile prévu au [parcours](../tests/e2e/parcours.spec.ts). |
+| E081 | Partielle | [source-maps.test.ts](../tests/unit/source-maps.test.ts#L90) · [commande-locale.ts](../tests/integration/commande-locale.ts#L81) Interactions vérifiées sans navigateur. Exécution E2E en attente. |
+| E084 | Ouverte | La scène associe les ennemis à des repères avant combat. La capture d’exploration demandée reste à produire. |
+| E085 | Ouverte | Le [parcours navigateur](../tests/e2e/parcours.spec.ts) vérifie la reprise aux repos et après le retour au village. La preuve titrée et l’exécution de cette passe restent en attente. |
+| E093 | Ouverte | Le scénario [hors ligne](../tests/e2e/hors-ligne.spec.ts) recharge la PWA sans réseau. La preuve titrée et l’exécution de cette passe restent en attente. |
+| E094 | Prouvée | [Interface](../apps/web/ui.ts), [options](../apps/web/options.ts) et [IndexedDB](../apps/web/store.ts). Le parcours se joue sans compte ni champ d’identité. |
+| E097 | Ouverte | La mesure de chargement des régions sur matériel médian exige une exécution instrumentée en navigateur. |
+| E100 | Prouvée | [tsconfig.json](../tsconfig.json) et étape typecheck de [Woodpecker](../.woodpecker/checks.yml). |
+| E101 | Prouvée | [Configuration Vite](../vite.config.ts) et [script build](../package.json). |
+| E104 | Prouvée | [Configuration Vitest](../vitest.config.ts) et [sélection des suites](../scripts/ci-suite.ts). |
+| E108 | Prouvée | [ESLint](../eslint.config.mjs), [script lint](../package.json) et [étape lint](../.woodpecker/checks.yml). |
+| E110 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E111 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E112 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E113 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E114 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E116 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E118 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E122 | Prouvée | [commande-locale.ts](../tests/integration/commande-locale.ts#L12) |
+| E128 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L140) |
+| E130 | Prouvée | [commande-locale.ts](../tests/integration/commande-locale.ts#L12) |
+| E140 | Ouverte | Le scénario [hors ligne](../tests/e2e/hors-ligne.spec.ts) recharge la PWA sans réseau. La preuve titrée et l’exécution de cette passe restent en attente. |
+| E145 | Ouverte | Le moteur calcule le hash de rejeu. Les mesures de chargement et de crash et l’export manuel demandent une instrumentation et une interface supplémentaires. |
+| E146 | Ouverte | Le moteur calcule le hash de rejeu. Les mesures de chargement et de crash et l’export manuel demandent une instrumentation et une interface supplémentaires. |
+| E212 | Prouvée | [sorties-conditionnelles.test.ts](../tests/unit/sorties-conditionnelles.test.ts#L63) · [world.test.ts](../tests/unit/world.test.ts#L48) · [commande-locale.ts](../tests/integration/commande-locale.ts#L95) |
+| E237 | Prouvée | [simulation.test.ts](../tests/unit/simulation.test.ts#L25) [Résultats pour 16 000 combats](game-rules/rejeu.md#mesure-des-rencontres). |
+| E250 | Prouvée | [Périmètre dans le README](../README.md#état). |
+| E251 | Prouvée | [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L20) |
+| E334 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E344 | Ouverte | Trois plans du MVP sont enrichis en JSON. Les fichiers Tiled détaillés et leurs captures restent à livrer. |
+| E350 | Ouverte | Le verdict exige l’exécution Woodpecker de ces commits. La livraison est locale. |
+| E378 | Prouvée | [Workspaces et commandes](../package.json) et [pipeline build, lint et tests](../.woodpecker/checks.yml). |
+| E384 | Prouvée | [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L11) · [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L52) · [world.test.ts](../tests/unit/world.test.ts#L31) |
+| E396 | Prouvée | [Feuille de route en quatre sprints](feuille-de-route.md), d’après le backlog indicatif du slice. |
+| E460 | Prouvée | [tsconfig.json](../tsconfig.json) et étape typecheck de [Woodpecker](../.woodpecker/checks.yml). |
+| E461 | Prouvée | [ESLint](../eslint.config.mjs), [script lint](../package.json) et [étape lint](../.woodpecker/checks.yml). |
+| E466 | Prouvée | [golden.test.ts](../tests/unit/golden.test.ts#L43) |
+| E469 | Prouvée | [combat-api.test.ts](../tests/unit/combat-api.test.ts#L67) · [combat.test.ts](../tests/unit/combat.test.ts#L16) |
+| E472 | Prouvée | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L22) · [rulesets.test.ts](../tests/unit/rulesets.test.ts#L36) · [rulesets.test.ts](../tests/unit/rulesets.test.ts#L44) |
+| E476 | Prouvée | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L93) · [rulesets.test.ts](../tests/unit/rulesets.test.ts#L279) |
+| E479 | Prouvée | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L76) · [rulesets.test.ts](../tests/unit/rulesets.test.ts#L260) · [rulesets.test.ts](../tests/unit/rulesets.test.ts#L270) |
+| E487 | Prouvée | [jobs.test.ts](../tests/unit/jobs.test.ts#L8) · [jobs.test.ts](../tests/unit/jobs.test.ts#L16) · [jobs.test.ts](../tests/unit/jobs.test.ts#L30) |
+| E491 | Prouvée | [inventory.test.ts](../tests/unit/inventory.test.ts#L7) · [inventory.test.ts](../tests/unit/inventory.test.ts#L31) |
+| E495 | Prouvée | [quests.test.ts](../tests/unit/quests.test.ts#L43) · [slice.test.ts](../tests/unit/slice.test.ts#L141) |
+| E498 | Prouvée | [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L11) · [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L52) Cartes, collisions et déclencheurs vérifiés localement. Verdict CI en attente. |
+| E502 | Prouvée | [world.test.ts](../tests/unit/world.test.ts#L31) · [world.test.ts](../tests/unit/world.test.ts#L48) Transitions et checkpoints vérifiés localement. Verdict CI en attente. |
+| E511 | Prouvée | [storage.test.ts](../tests/unit/storage.test.ts#L42) |
+| E514 | Prouvée | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L150) |
+| E517 | Prouvée | [evolution.test.ts](../tests/unit/evolution.test.ts#L27) · [slice.test.ts](../tests/unit/slice.test.ts#L64) |
+| E521 | Prouvée | [golden.test.ts](../tests/unit/golden.test.ts#L43) · [rulesets.test.ts](../tests/unit/rulesets.test.ts#L212) |
+| E522 | Prouvée | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L212) |
+| E543 | Ouverte | Le scénario [hors ligne](../tests/e2e/hors-ligne.spec.ts) recharge la PWA sans réseau. La preuve titrée et l’exécution de cette passe restent en attente. |
+| E548 | Ouverte | Les puces documentées et testées sont référencées ici. La clôture de chaque tâche demande aussi un verdict CI et dépasse la première flamme. |
+| E549 | Ouverte | L’ordre des premières livraisons diffère de l’ordre linéaire de la spec. L’historique existant fait foi. |
+| E848 | Prouvée | [Pipeline Linux](../.woodpecker/checks.yml), [Playwright](../.woodpecker/e2e.yml) et [découpe et export CLI](../tools/assets/decouper.py). |
+| E851 | Prouvée | [Périmètre de la Factory](adr/0005-factory-hors-du-jeu.md#conséquences). Le taux d’autonomie demeure une cible externe. |
+| E854 | Ouverte | Les permissions de l’orchestrateur et le traitement des prompts relèvent de la Factory externe. |
+| E857 | Ouverte | La boucle de correction et les sorties partielles lors d’un échec relèvent de la Factory externe. |
+| E871 | Ouverte | Les parcours BFS et le scénario complet existent pour le MVP. Il manque l’exécution E2E sur cette passe. Les plans des autres régions servent de références. |
+| E876 | Ouverte | Alpha, cadres, atlas, sauvegarde et équilibrage sont automatisés. L’accessibilité en navigateur et la mesure du chargement restent à vérifier. |
+| E882 | Ouverte | La sortie optionnelle GARDER du script de découpe remplace un répertoire. Ce script est réservé au lot d’assets. |
+| E884 | Ouverte | Les schémas, PNG et atlas sont vérifiés. La lecture de toutes les animations par Phaser relève de [l’essai navigateur existant](../tests/e2e/atlas.spec.ts), à exécuter sur ces commits. |
+| E885 | Ouverte | Le rapport archivé de la Factory et ses captures relèvent du projet externe. Le parcours du jeu reste à exécuter en CI. |
+| E886 | Ouverte | La boucle de correction et les sorties partielles lors d’un échec relèvent de la Factory externe. |
+| E887 | Ouverte | Le build local est headless et les runners sont configurés. L’exécution complète sur le runner Linux de la Factory reste hors du dépôt. |
+| E916 | Ouverte | Le pipeline combine ImageMagick, Pillow et rembg. La régénération avec les planches et sa preuve CI relèvent du lot d’assets. |
+| E917 | Ouverte | Le script appelle Aseprite en batch et livre le JSON d’atlas. La régénération CI à partir des planches relève du lot d’assets. |
+| E918 | Prouvée | [atlas-generation.test.ts](../tests/unit/atlas-generation.test.ts#L94) |
+| E921 | Prouvée | [simulation.test.ts](../tests/unit/simulation.test.ts#L25) |
+| E922 | Ouverte | Le [parcours Playwright](../tests/e2e/parcours.spec.ts) prévoit des captures. Leur production reste à vérifier en CI sur ces commits. |
+| E923 | Ouverte | L’analyse visuelle, les captures fixes de la Factory et le rapport d’anomalies relèvent du projet externe. |
+| E925 | Ouverte | Le build produit le service worker et le manifeste PWA. Il reste à prouver l’archivage des artefacts en CI. |
+| E927 | Prouvée | [licenses.test.ts](../tests/unit/licenses.test.ts#L30) · [sbom.test.ts](../tests/unit/sbom.test.ts#L47) · [web-assets.test.ts](../tests/unit/web-assets.test.ts#L29) · [web-assets.test.ts](../tests/unit/web-assets.test.ts#L31) Provenance, licences et SBOM vérifiés localement et raccordés au pipeline. |
+| E930 | Ouverte | Le build local est headless et les runners sont configurés. L’exécution complète sur le runner Linux de la Factory reste hors du dépôt. |
+| E932 | Prouvée | [web-assets.test.ts](../tests/unit/web-assets.test.ts#L32) · [web-assets.test.ts](../tests/unit/web-assets.test.ts#L33) · [web-assets.test.ts](../tests/unit/web-assets.test.ts#L35) |
+| E933 | Ouverte | Les schémas, PNG et atlas sont vérifiés. La lecture de toutes les animations par Phaser relève de [l’essai navigateur existant](../tests/e2e/atlas.spec.ts), à exécuter sur ces commits. |
+| E934 | Prouvée | [content.test.ts](../tests/unit/content.test.ts#L9) · [content.test.ts](../tests/unit/content.test.ts#L17) · [content.test.ts](../tests/unit/content.test.ts#L21) · [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
+| E935 | Prouvée | [golden.test.ts](../tests/unit/golden.test.ts#L43) |
+| E936 | Prouvée | [commande-locale.ts](../tests/integration/commande-locale.ts#L64) |
+| E937 | Prouvée | [qualification-creature.test.ts](../tests/unit/qualification-creature.test.ts#L13) |
+| E938 | Prouvée | [qualification-creature.test.ts](../tests/unit/qualification-creature.test.ts#L31) Scénario de qualification sur une branche factice déclarée au niveau 10. |
+| E939 | Ouverte | L’analyse visuelle, les captures fixes de la Factory et le rapport d’anomalies relèvent du projet externe. |
+| E941 | Prouvée | [web-assets.test.ts](../tests/unit/web-assets.test.ts#L31) |
+| E969 | Prouvée | [Règles de contribution et livraison](../CONTRIBUTING.md) et [politique CI](adr/0001-ci-woodpecker.md). |
+| E972 | Prouvée | [Scans de secrets](../.woodpecker/checks.yml), [licence des assets](../LICENSE-ASSETS.md) et [provenance](../assets/provenance.json). Les contrôles sont configurés pour la publication. |
+| E974 | Prouvée | [Pipeline Linux](../.woodpecker/checks.yml), [Playwright](../.woodpecker/e2e.yml) et [découpe et export CLI](../tools/assets/decouper.py). |
+| E975 | Prouvée | [Règles de contribution et livraison](../CONTRIBUTING.md) et [politique CI](adr/0001-ci-woodpecker.md). |
+| E976 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L123) |
+| E980 | Ouverte | Les critères figurent dans le guide de contribution. Il reste à vérifier chaque critère sur l’ensemble des fiches antérieures. |
+| E985 | Prouvée | [Règles de réutilisation](../CONTRIBUTING.md#avant-de-commencer) et [adaptateur et composition du moteur](reuse-decisions/frontieres-du-moteur.md). |
+| E986 | Prouvée | [Rendu](reuse-decisions/rendu-et-interface.md) et [comparatif Phaser, Tiled et recherche sur grille](reuse-decisions/cartes-et-parcours.md). |
+| E987 | Prouvée | [Machines à états et JSON Schema](reuse-decisions/progression-et-quetes.md), [RNG](reuse-decisions/rng.md) et [persistance](reuse-decisions/persistance.md). |
+| E989 | Prouvée | [Tests et couverture](reuse-decisions/outillage-qualite.md) et [licences](reuse-decisions/sbom-et-licences.md). |
+| E993 | Prouvée | [Nom du projet et du dossier de clonage](../README.md#démarrer) et [manifeste npm](../package.json). Le remote Git local désigne david/pestouille-rpg sur Forgejo. |
+| E994 | Prouvée | [Inventaire des composants](reuse-decisions/inventaire.md). Le RPG et le jeu d’action ont des dépôts distincts. |
+| E997 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E998 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
+| E1000 | Prouvée | [Contrat de demande de production](../contracts/factory_request.schema.json). |
+| E1001 | Prouvée | [Unitaires](../tests/unit/), [intégration](../tests/integration/commande-locale.ts), [E2E](../tests/e2e/) et [fixtures](../tests/fixtures/). |
+| E1002 | Prouvée | [Architecture](architecture.md), [ADR](adr/), [réutilisation](reuse-decisions/), [règles](game-rules/) et [provenance](content-provenance/). |
+| E1003 | Prouvée | [SBOM CycloneDX versionné](../sbom/pestouille-rpg.cdx.json). |
+| E1006 | Prouvée | [Workspaces TypeScript lisibles](../packages/) et [commandes de vérification](../package.json). |
+| E1007 | Prouvée | [Combat et IA](game-rules/combat.md), [progression et recrutement](game-rules/progression.md), [cartes](game-rules/cartes-et-parcours.md), [RNG, rejeu et variation des rencontres](game-rules/rejeu.md). Exemples et liens vers les tests. |
+| E1011 | Prouvée | [Limites du SBOM](../SECURITY.md#ce-que-fait-la-ci). |
+| E1013 | Prouvée | [Scans de secrets](../.woodpecker/checks.yml), [licence des assets](../LICENSE-ASSETS.md) et [provenance](../assets/provenance.json). Les contrôles sont configurés pour la publication. |
+| E1019 | Ouverte | Les commits et tests locaux sont autorisés. Les droits et la publication automatisée relèvent de la barrière du mainteneur. |
+| E1022 | Ouverte | Les contrôles CI sont configurés. La revue adverse et ses mutations sur ces commits restent à exécuter. |
+| E1025 | Prouvée | [Vérification de publication et limites d’accès](../CONTRIBUTING.md#contrôles-de-livraison). |
+| E1027 | Prouvée | [Vérification de publication et limites d’accès](../CONTRIBUTING.md#contrôles-de-livraison). |
+| E1034 | Prouvée | [Étapes licences, vulnérabilités et secrets](../.woodpecker/checks.yml) et [exceptions datées](../security/audit-exceptions.json). |
+| E1036 | Prouvée | [Combat et IA](game-rules/combat.md), [progression et recrutement](game-rules/progression.md), [cartes](game-rules/cartes-et-parcours.md), [RNG, rejeu et variation des rencontres](game-rules/rejeu.md). Exemples et liens vers les tests. |
+| E1048 | Prouvée | [Règles de contribution et livraison](../CONTRIBUTING.md) et [politique CI](adr/0001-ci-woodpecker.md). |
+| E1049 | Prouvée | [Critères de contribution](../CONTRIBUTING.md), [tests](../tests/), [contrats](../contracts/) et [docs](.). |
+| E1051 | Ouverte | Le verdict exige l’exécution Woodpecker de ces commits. La livraison est locale. |
+
+### Vérifications locales
+
+Les fichiers ci-dessous ont été lancés individuellement avec `npx vitest run tests/unit/<fichier>.test.ts`.
+Le relevé de couverture ajoute l’instrumentation V8 à chacun des 18 lancements ciblés et fusionne les rapports.
+
+| Sélection | Fichiers testés (sans le suffixe `.test.ts`) | Résultat |
+| --- | --- | --- |
+| Relevé initial rejoué | ai, boss, combat-api, combat, critical-branches, evolution, jobs, mvp-world, progression, quests, recruit, rng, rulesets, save, scenarios-p0, skill-access, source-content, world-collection | 18 fichiers, 227 tests |
+| Architecture, intégration, règles et contenu | acceptance, architecture, commande-locale, content, factory-request, golden, grid-exploration, inventory, played-content, qualification-creature, simulation, slice, sorties-conditionnelles, source-maps, world | 15 fichiers, 113 tests |
+| Rendu et stockage | atlas-generation, manette, options-web, rejeu-web, sprites-branchement, storage, store-web, web-assets | 8 fichiers, 66 tests |
+| Documentation et contrôles qualité | audit, brand-guard, ci-pipeline, docs, licenses, sbom, security | 7 fichiers, 37 tests |
+
+Les 443 tests ciblés passent sur les 48 fichiers. Le contrôle d’acceptation retrouve les 25 scénarios P0.
+`npx tsc --noEmit`, `npm run lint` et `npm run build` passent. Sans affichage, le build produit le service
+worker et précache 57 entrées. Le témoin d’architecture échoue avec un appel à `Date.now()` et une dépendance
+inverse de core vers quests. Après retrait du témoin, les quatre contrôles d’architecture passent.
+
+L’[ordre exact des étapes Woodpecker](architecture.md#chaîne-de-qualité) est celui des fichiers de pipeline.

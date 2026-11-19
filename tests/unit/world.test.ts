@@ -28,7 +28,7 @@ describe('graphe de la première flamme', () => {
         const unknown: WorldGraph = { ...g, transitions: [...g.transitions, ['temple.boss', 'nowhere.room']] };
         expect(validateWorld(unknown)).toContain('nœud inconnu : nowhere.room');
     });
-    it('[E343] T14 défaite : retour au dernier checkpoint visité', () => {
+    it('[E384][E502][E343] T14 défaite : retour au dernier checkpoint visité', () => {
         expect(respawnAfterDefeat(g, ['village.place', 'village.forest_gate', 'forest.entry', 'forest.camp', 'forest.temple_gate'])).toBe('forest.camp');
         expect(respawnAfterDefeat(g, [])).toBe('village.place');
     });
@@ -45,7 +45,7 @@ it('énigmes du temple : interrupteurs fermés avant les blocs, clé fermée ava
     expect(reachable(g, g.start, ['party_four', 'blocks_solved'])).not.toContain('temple.key');
 });
 
-it('[E115][E152][E337] transition publique applique les portes et retourne les événements', () => {
+it('[E212][E502][E115][E152][E337] transition publique applique les portes et retourne les événements', () => {
     const before = { node: 'forest.temple_gate', flags: [] };
     expect(transitionWorld(before, g, 'temple.hall')).toMatchObject({ ok: false, error: { code: 'blocked_exit' } });
     expect(reduceWorld(before, g, { type: 'move', to: 'temple.hall' })).toMatchObject({ state: before, events: [] });

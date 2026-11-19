@@ -33,14 +33,14 @@ const replay = (g: Golden, actions: readonly GameAction[] = g.actions) => {
 };
 
 describe('replays golden', () => {
-    it('[E235][E523] chaque version de règles a son replay golden versionné', () => {
+    it('[E008][E235][E523] chaque version de règles a son replay golden versionné', () => {
         expect(existsSync(DIR)).toBe(true);
         const files = readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
         expect(files).toEqual(CASES.map(c => c.file).sort());
         for (const f of files) expect(load(f).actions.length).toBeGreaterThan(50);
     });
     for (const c of CASES) {
-        it(`[E235][E523][E872] ${c.file} : le rejeu retrouve l'empreinte, le lieu et la quête enregistrés`, () => {
+        it(`[E235][E523][E872][E466][E521][E935] ${c.file} : le rejeu retrouve l'empreinte, le lieu et la quête enregistrés`, () => {
             const g = load(c.file);
             const result = replay(g);
             expect(result.events).toHaveLength(g.expected.steps);

@@ -1,15 +1,35 @@
+import decor from '../../content/world/mvp-decor.json';
+import village from '../../content/maps/village_lucioles/overworld.json';
+import forest from '../../content/maps/foret_murmures/overworld.json';
+import temple from '../../content/maps/foret_murmures/dungeon.json';
 import { expect, it } from 'vitest';
 import { deserialize, gridPosition, gridRoute, newGame, serialize, solveMap, step, type GameState, type TilePoint } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
 const walk = (state: GameState, to: TilePoint) => step(state, data, { type: 'walk', to }).state;
 
-it('les trois décors livrés bloquent des cases intérieures et laissent tous les repères accessibles', () => {
+it('[E384][E498] les trois décors livrés bloquent des cases intérieures et laissent tous les repères accessibles', () => {
     for (const map of Object.values(data.maps!)) {
         expect([map.width, map.height]).toEqual([32, 24]);
         expect(map.terrain.slice(1, -1).some(row => row.slice(1, -1).includes('#')), map.id).toBe(true);
         const goals = [...map.exits, ...map.entities, ...Object.values(data.mapLocations!).filter(l => l.mapId === map.id)];
         for (const { at } of goals) expect(solveMap(map, map.spawn, at).status, `${map.id} ${at.x},${at.y}`).toBe('solved');
+    }
+});
+
+it('[E011][E251] les plans du MVP reçoivent les empreintes des décors avant leur utilisation', () => {
+    for (const original of [village, forest, temple]) {
+        if (!(original.id in decor)) throw new Error(`Décor absent pour ${original.id}`);
+        const footprints = decor[original.id as keyof typeof decor];
+        const map = data.maps?.[original.id];
+        expect(map?.terrain, original.id).toBeDefined();
+        expect(map?.terrain, original.id).not.toEqual(original.terrain);
+        for (const { x, y, width, height } of footprints) {
+            for (let row = y; row < y + height; row++) {
+                expect(map!.terrain[row]?.slice(x, x + width), `${original.id} ${x},${row}`).toBe('#'.repeat(width));
+            }
+        }
+        expect(map?.spawn).toEqual(original.spawn);
     }
 });
 
@@ -29,7 +49,7 @@ it('un pas est cardinal, quitte le repère et garde ses coordonnées en sauvegar
     expect(walk(besideHouse, { x: 6, y: 12 })).toBe(besideHouse);
 });
 
-it('la sortie exige sa case et ses drapeaux, puis fait apparaître la rencontre à destination', () => {
+it('[E384][E498] la sortie exige sa case et ses drapeaux, puis fait apparaître la rencontre à destination', () => {
     const start = newGame(data, 'sortie');
     const cross = { type: 'use_exit', id: 'exit_next' } as const;
     expect(step(start, data, cross).state).toBe(start);

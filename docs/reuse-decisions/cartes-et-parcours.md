@@ -10,7 +10,9 @@ sorties et atteignabilité dans le moteur, sans navigateur.
 | Candidat | Licence | Décision |
 | --- | --- | --- |
 | Schéma de carte d’origine, graphe et transitions du moteur | MIT dans le dépôt | Réutilisés pour valider les plans et arbitrer les transitions du slice. |
-| Phaser, déjà présent côté rendu | MIT | Réservé au rendu. Le moteur calcule les collisions et l’atteignabilité sans navigateur. |
+| Chargeur Tilemap de Phaser, déjà présent côté rendu | MIT | Lit le JSON Tiled exporté. La scène garde les fonds des planches. Le moteur calcule les collisions et l’atteignabilité sans navigateur. [API Tilemap](https://docs.phaser.io/api-documentation/class/tilemaps-tilemap) |
+| Tiled et export JSON | GPL pour l’éditeur autonome | Les couches et propriétés conviennent à un outil de création de cartes. Les plans du MVP sont déjà versionnés dans le format JSON source et utilisent une couche de décor déclarative. [Format JSON et export CLI](https://doc.mapeditor.org/en/stable/reference/json-map-format/) |
+| PathFinding.js | MIT | Fournit plusieurs algorithmes de recherche sur grille. Le chemin de campagne doit aussi tenir compte des objectifs, des transitions entre cartes et des portes à drapeaux. La bibliothèque demanderait cet adaptateur. [Sources et licence](https://github.com/qiao/PathFinding.js) |
 
 ## Choix
 

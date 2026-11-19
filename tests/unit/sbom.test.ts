@@ -44,7 +44,7 @@ describe('SBOM CycloneDX', () => {
         expect(sbomErrors({ ...good, components: [good.components[0]!, good.components[0]!] })).not.toEqual([]);
         expect(sbomErrors({ ...good, dependencies: [{ ref: 'jeu@1.0.0', dependsOn: ['fantome@1'] }] })).not.toEqual([]);
     });
-    it('[E1009][E1041][E1052] sbom/ porte le SBOM valide du package-lock courant (régénéré à l’identique en CI)', () => {
+    it('[E927][E1009][E1041][E1052] sbom/ porte le SBOM valide du package-lock courant (régénéré à l’identique en CI)', () => {
         const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as Lock;
         const committed = readFileSync(SBOM_PATH, 'utf8');
         expect(committed).toBe(serialize(buildSbom(lock)));

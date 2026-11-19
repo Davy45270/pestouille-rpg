@@ -9,12 +9,15 @@ sont les bienvenues.
    Il faut le binaire : `sh scripts/gitleaks-install.sh` l'installe dans `.tools/` (version et empreinte épinglées).
 2. Lire [AGENTS.md](AGENTS.md) : contraintes du moteur pur, garde de marque, dépendances autorisées.
 3. Pour un composant non trivial, écrire d'abord une fiche dans [docs/reuse-decisions/](docs/reuse-decisions/)
-   (au moins deux options évaluées). Un écart d'outillage ou d'arbitrage s'écrit dans [docs/adr/](docs/adr/).
+   (au moins deux options évaluées). Examiner adéquation, maintenance et activité, tests, sécurité, taille,
+   performance, compatibilité TypeScript/Linux sans affichage, licence et pérennité. Privilégier la composition
+   et les adaptateurs. Un fork demande une justification et un suivi amont. Un écart d'outillage ou d'arbitrage s'écrit dans [docs/adr/](docs/adr/).
 
 ## Règles
 
 - **Tests** : chaque changement de règle ajoute un test. Lancer les tests ciblés :
-  `npx vitest run tests/unit/<fichier>.test.ts`. La CI joue toutes les suites.
+  `npx vitest run tests/unit/<fichier>.test.ts`. La CI joue toutes les suites. Chaque modification du moteur
+  apporte une fixture dans `tests/fixtures/` pour le cas exercé par le test.
 - **Replays golden** : si un changement de règle modifie une empreinte, régénérer avec
   `GOLDEN_WRITE=1 npx vitest run tests/unit/golden.test.ts` et expliquer pourquoi dans le message de commit.
 - **Scénarios d'acceptation** : un test qui couvre un scénario de `tests/acceptance.json` porte « scénario N »
@@ -27,6 +30,13 @@ sont les bienvenues.
 
 ## Intégration continue
 
-Woodpecker (`.woodpecker/checks.yml`, puis `.woodpecker/e2e.yml`). Ordre : lint, types, schémas, unitaires,
-propriétés, replays golden, couverture, simulation, build, atlas, budgets et CSP, SBOM, licences, vulnérabilités,
-secrets. Une porte rouge rend le pipeline rouge ; rien n'est publié tant qu'il l'est.
+Woodpecker exécute `checks` puis `e2e`, dans [l’ordre des portes](docs/architecture.md#chaîne-de-qualité).
+Une porte rouge bloque la publication.
+
+## Contrôles de livraison
+
+Les exigences de réutilisation, de licence, de provenance et de sécurité sont des conditions de livraison.
+Les agents suivent les mêmes contrôles que les autres contributeurs. La publication relève de la procédure de
+publication du mainteneur. Le statut d’une mise en ligne se vérifie via l’API de la forge et sur l’URL publiée,
+avec le commit et les artefacts attendus. L’accès automatique au dépôt distant dépend des outils et droits
+disponibles dans la session.

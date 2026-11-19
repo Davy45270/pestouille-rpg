@@ -64,7 +64,7 @@ it('[E125] aller-retour du format public avec état interne, graine, statut, inv
     }));
 });
 
-it('[E123][E147][E157][E244][E470] soumission simultanée, refus des doublons, résolution et événements sérialisables', () => {
+it('[E469][E123][E147][E157][E244][E470] soumission simultanée, refus des doublons, résolution et événements sérialisables', () => {
     const view = projectBattle(battle([unit('hero', 'player', { s: { speed: 20, luck: 0 } }),
         unit('enemy', 'enemy', { hp: 1 })], { rulesetVersion: 'v1.0' }), 'clearing');
     const attack: BattleAction = { type: 'attack', actorId: 'hero', targetId: 'enemy' };

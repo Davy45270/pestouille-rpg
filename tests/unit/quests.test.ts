@@ -40,7 +40,7 @@ describe('quête de la première flamme', () => {
     });
 });
 
-it('[E076][E077][E078][E151][E190][E191][E383][E445][E446][E496] machine de quête, objectifs typés et récompense unique', () => {
+it('[E495][E076][E077][E078][E151][E190][E191][E383][E445][E446][E496] machine de quête, objectifs typés et récompense unique', () => {
     const kinds = ['kill', 'collect', 'talk', 'explore', 'solve'] as const;
     const plan: QuestPlan = { id: 'forest', dependencies: ['village'], objectives: kinds.map(kind => ({
         id: kind, kind, targetId: `target:${kind}`, quantity: 2

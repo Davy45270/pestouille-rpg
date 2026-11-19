@@ -13,7 +13,7 @@ describe('formule du slice', () => {
 });
 
 describe('ordre et validations', () => {
-    it('[E064][E127][E318][E355] T02 vitesse égale : ordre par identifiant, ordre des commandes indifférent', () => {
+    it('[E469][E064][E127][E318][E355] T02 vitesse égale : ordre par identifiant, ordre des commandes indifférent', () => {
         const b = battle([unit('b-hero', 'player'), unit('a-hero', 'player'), unit('slime', 'enemy', { s: { hp: 500 } })]);
         const cmds: Command[] = [{ type: 'attack', actorId: 'b-hero', targetId: 'slime' }, { type: 'attack', actorId: 'a-hero', targetId: 'slime' }];
         const r1 = resolveRound(b, cmds, rules);

@@ -19,7 +19,7 @@ const damage = (b: Battle, action: Command) => {
     return result.events.find(e => e.type === 'damage')?.amount;
 };
 
-it('[E126][E161][E162][E165][E473] applique les bases physique et magique et la variance du PRNG', () => {
+it('[E472][E126][E161][E162][E165][E473] applique les bases physique et magique et la variance du PRNG', () => {
     const b = v1(undefined, unit('enemy', 'enemy', { s: { hp: 20000, defense: 10, resistance: 20 } }));
     // Le mot du deuxième tirage vaut 5760, soit une variance de 102 %.
     expect(damage(b, attack)).toBe(169);
@@ -33,7 +33,7 @@ it('[E126][E161][E162][E165][E473] applique les bases physique et magique et la 
     expect([...observed].every(n => Number.isInteger(n) && n! >= 157 && n! <= 174)).toBe(true);
 });
 
-it('[E164][E420][E475] critique reproductible, seuil de chance et facteur 1,5', () => {
+it('[E472][E164][E420][E475] critique reproductible, seuil de chance et facteur 1,5', () => {
     const critical = v1(unit('hero', 'player', { s: { luck: 61 } }));
     const nonCritical = v1(unit('hero', 'player', { s: { luck: 60 } }));
     expect(damage(critical, attack)).toBe(253);
@@ -41,7 +41,7 @@ it('[E164][E420][E475] critique reproductible, seuil de chance et facteur 1,5', 
     expect(damage(nonCritical, attack)).toBe(169);
 });
 
-it('[E067][E163][E422][E423][E474] résistance et faiblesse de feu dans les deux règles', () => {
+it('[E472][E067][E163][E422][E423][E474] résistance et faiblesse de feu dans les deux règles', () => {
     const responses = ['immune', 'resistant', 'neutral', 'weak'] as const;
     const result = (rulesetVersion: RulesetVersion) => responses.map(response => damage({
         ...v1(undefined, unit('enemy', 'enemy', { s: { hp: 1000 }, elements: { fire: response } })), rulesetVersion
@@ -73,7 +73,7 @@ it('[E172][E427][E480] aucune fuite contre un boss, aucun tirage', () => {
     expect(result.battle.rng).toEqual(b.rng);
 });
 
-it('[E173][E174][E428] fuite selon les vitesses moyennes, bornes et tirage unique', () => {
+it('[E479][E173][E174][E428] fuite selon les vitesses moyennes, bornes et tirage unique', () => {
     const match = (playerSpeed: number, enemySpeed: number, word: number) => ({
         ...v1(unit('hero', 'player', { s: { speed: playerSpeed } }), unit('enemy', 'enemy', { s: { speed: enemySpeed } })),
         rng: [1, word, 1, 1] as const
@@ -90,7 +90,7 @@ it('[E173][E174][E428] fuite selon les vitesses moyennes, bornes et tirage uniqu
     }
 });
 
-it('[E066][E168][E477][E171][E430] sommeil, étourdissement et gel bloquent puis expirent dans les deux règles', () => {
+it('[E476][E066][E168][E477][E171][E430] sommeil, étourdissement et gel bloquent puis expirent dans les deux règles', () => {
     for (const rulesetVersion of ['v1.0', 'slice-1.1'] as const) {
         for (const id of ['sleep', 'stun', 'freeze'] as const) {
             const b = { ...v1(unit('hero', 'player', { statuses: [{ id, turns: 2 }] })), rulesetVersion };
@@ -147,7 +147,7 @@ it('[E170] immunités élémentaire et de statut avant l’application', () => {
     }
 });
 
-it('[E176][E436] chance de recrutement avec tous les termes et les deux bornes', () => {
+it('[E514][E176][E436] chance de recrutement avec tous les termes et les deux bornes', () => {
     const hero = unit('hero', 'player', { level: 2 });
     const foe = unit('enemy', 'enemy', { hp: 21, level: 7, baseChance: 33, affinity: 11 });
     expect(recruitChance(hero, foe, 4)).toBe(58);
@@ -209,7 +209,7 @@ it('[E245][E246][E439] réserve de trente places par défaut, extensible', () =>
     expect(resolveRound(b, [recruit], { ...rules, reserveIds: reserveIds.slice(1) }).battle.recruited).toHaveLength(1);
 });
 
-it('[E336][E349][E417][E1045] propriété de rejeu du réducteur, événements et état identiques', () => {
+it('[E034][E521][E522][E336][E349][E417][E1045] propriété de rejeu du réducteur, événements et état identiques', () => {
     fc.assert(fc.property(fc.string(), fc.constantFrom('v1.0', 'slice-1.1'), fc.array(fc.constantFrom(attack, fire, flee)),
         (seed, rulesetVersion, commands) => {
             const play = () => {
@@ -257,7 +257,7 @@ it('[E158][E418][E471] propriété d’ordre décroissant puis lexicographique e
     }));
 });
 
-it('[E160][E424][E426][E481] un ennemi KO perd son tour et la victoire attend le dernier ennemi', () => {
+it('[E479][E160][E424][E426][E481] un ennemi KO perd son tour et la victoire attend le dernier ennemi', () => {
     const b = v1(undefined, unit('enemy', 'enemy', { hp: 1, s: { speed: 1 } }));
     b.units.push(unit('survivor', 'enemy', { hp: 1 }));
     const before = resolveRound(b, [attack, { ...attack, actorId: 'enemy', targetId: 'hero' }], rules);
@@ -267,7 +267,7 @@ it('[E160][E424][E426][E481] un ennemi KO perd son tour et la victoire attend le
     expect(resolveRound(before.battle, [{ ...attack, targetId: 'survivor' }], rules).battle.outcome).toBe('victory');
 });
 
-it('[E068][E425][E482] défaite seulement après le KO du dernier actif', () => {
+it('[E479][E068][E425][E482] défaite seulement après le KO du dernier actif', () => {
     const b = v1(unit('hero', 'player', { hp: 1 }));
     b.units.push(unit('ally', 'player', { hp: 1 }));
     const strike: Command = { type: 'attack', actorId: 'enemy', targetId: 'hero' };
@@ -276,7 +276,7 @@ it('[E068][E425][E482] défaite seulement après le KO du dernier actif', () => 
     expect(resolveRound(after.battle, [{ ...strike, targetId: 'ally' }], rules).battle.outcome).toBe('defeat');
 });
 
-it('[E431][E432][E433][E434][E478] cibles et ressources, refus sans dépense et soin plafonné en v1.0', () => {
+it('[E476][E431][E432][E433][E434][E478] cibles et ressources, refus sans dépense et soin plafonné en v1.0', () => {
     const b = v1(unit('hero', 'player', { hp: 99, mp: 0 }));
     const absent = { ...b, inventory: {} };
     const use: Command = { type: 'item', actorId: 'hero', itemId: 'healing_herb', targetId: 'hero' };

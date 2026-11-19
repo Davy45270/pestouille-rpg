@@ -4,7 +4,7 @@ import { awardEncounter, buy, craft, equip, sell } from '@pestouille/engine';
 const herb = { id: 'healing_herb', price: 15, stackMax: 99 };
 
 describe('boutique', () => {
-    it('[E186][E494] achat : or débité, quantité ajoutée, entrée inchangée', () => {
+    it('[E491][E186][E494] achat : or débité, quantité ajoutée, entrée inchangée', () => {
         const inv = { gold: 40, items: { healing_herb: 1 } };
         expect(buy(inv, herb, 2)).toEqual({ ok: true, inv: { gold: 10, items: { healing_herb: 3 } } });
         expect(inv).toEqual({ gold: 40, items: { healing_herb: 1 } });
@@ -28,7 +28,7 @@ it('[E187][E188][E228][E492] vente vérifie le type d’objet et le stock avant 
     expect(inv).toEqual({ gold: 10, items: { healing_herb: 2 } });
 });
 
-it('[E185][E493] butin transactionnel, un versement par rencontre', () => {
+it('[E491][E185][E493] butin transactionnel, un versement par rencontre', () => {
     const inventory = { gold: 10, items: { healing_herb: 98 } };
     const defs = { healing_herb: herb };
     const reward = { xp: 15, gold: 5, loot: { healing_herb: 1 } };

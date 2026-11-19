@@ -27,7 +27,7 @@ describe('licences des dépendances', () => {
         ]);
         expect(report.counts).toEqual({ 'GPL-3.0-only': 1, 'MPL-2.0': 2, ISC: 1 });
     });
-    it('[E1039][E014][E544] chaque paquet du package-lock a une licence identifiée et compatible', () => {
+    it('[E927][E1039][E014][E544] chaque paquet du package-lock a une licence identifiée et compatible', () => {
         const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as { packages: Parameters<typeof licenseReport>[0] };
         const { errors, counts } = licenseReport(lock.packages);
         expect(errors).toEqual([]);
