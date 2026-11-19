@@ -17,7 +17,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint --max-warnings=0",
+    "lint": "oxlint --max-warnings=0 && eslint --max-warnings=0 .",
     "test": "vitest run --pool=threads --maxWorkers=2",
     "test:e2e": "playwright test",
     "sbom": "npm sbom --sbom-format cyclonedx --omit dev"
@@ -25,10 +25,12 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
+    "eslint": "9.39.5",
     "fast-check": "4.10.3",
     "oxlint": "1.92.0",
     "oxlint-tsgolint": "7.0.2006",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
     "vite": "8.3.6",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.0"
