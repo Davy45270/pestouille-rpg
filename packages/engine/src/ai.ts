@@ -3,10 +3,13 @@ import type { Battle, Command, Rules, Unit } from './types.ts';
 
 export interface BossDef { phases: { A: string[]; B: string[]; C: string[] } }
 
-const weakest = (players: Unit[]): Unit | undefined =>
+type VisibleUnit = Pick<Unit, 'id' | 'team' | 'hp' | 'boss'>;
+type EnemyView = Pick<Battle, 'bossPhase' | 'telegraph'> & { units: VisibleUnit[] };
+
+const weakest = (players: VisibleUnit[]): VisibleUnit | undefined =>
     [...players].sort((x, y) => x.hp - y.hp || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0))[0];
 
-function bossCommand(b: Battle, boss: Unit, def: BossDef, rules: Rules, target: Unit): Command {
+function bossCommand(b: EnemyView, boss: VisibleUnit, def: BossDef, rules: Rules, target: VisibleUnit): Command {
     const phase = b.bossPhase ?? 'A';
     const skills = def.phases[phase];
     const strike = skills.find(s => rules.skills[s]?.kind === 'damage' && rules.skills[s].target === 'enemy') ?? 'thorn_strike';
@@ -22,9 +25,13 @@ function bossCommand(b: Battle, boss: Unit, def: BossDef, rules: Rules, target: 
 }
 
 export function enemyCommands(b: Battle, rules: Rules, boss?: BossDef): Command[] {
-    const players = b.units.filter(u => u.team === 'player' && u.hp > 0);
+    const view: EnemyView = {
+        units: b.units.map(({ id, team, hp, boss }) => ({ id, team, hp, boss })),
+        bossPhase: b.bossPhase, telegraph: b.telegraph
+    };
+    const players = view.units.filter(u => u.team === 'player' && u.hp > 0);
     const target = weakest(players);
     if (!target) return [];
-    return b.units.filter(u => u.team === 'enemy' && u.hp > 0).map((e): Command =>
-        e.boss && boss ? bossCommand(b, e, boss, rules, target) : { type: 'attack', actorId: e.id, targetId: target.id });
+    return view.units.filter(u => u.team === 'enemy' && u.hp > 0).map((e): Command =>
+        e.boss && boss ? bossCommand(view, e, boss, rules, target) : { type: 'attack', actorId: e.id, targetId: target.id });
 }

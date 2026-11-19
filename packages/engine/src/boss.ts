@@ -9,9 +9,9 @@ export function bossPhaseFor(hp: number, maxHp: number, previous: BossPhase | nu
 }
 
 /** Multiplicateur en pourcents appliqué aux dégâts reçus par `target` : B résiste au physique (50), C craint le feu (150). */
-export function phaseMultiplier(target: Unit, phase: BossPhase | null, element: Element): number {
+export function phaseMultiplier(target: Unit, phase: BossPhase | null, element: Element, physical = element === 'neutral'): number {
     if (!target.boss || phase === null) return 100;
-    if (phase === 'B' && element === 'neutral') return 50;
+    if (phase === 'B' && physical) return 50;
     if (phase === 'C' && element === 'fire') return 150;
     return 100;
 }

@@ -6,12 +6,12 @@ import { battle, rules, unit } from './helpers';
 const boss = (hp: number) => unit('roncier', 'enemy', { hp, boss: true, s: { hp: roncier.hp, defense: 10, resistance: 10 } });
 
 describe('phases de Roncier', () => {
-    it('donnée du slice : 420 PV, non recrutable, 180 XP', () => {
+    it('[E402] donnée du slice : 420 PV, non recrutable, 180 XP', () => {
         expect(roncier.hp).toBe(420);
         expect(roncier.recruitable).toBe(false);
         expect(roncier.rewards).toEqual({ xp: 180, items: ['first_flame'] });
     });
-    it('A au-dessus de 65 %, B de 31 à 65 %, C à 30 % et moins (T19)', () => {
+    it('[E372] A au-dessus de 65 %, B de 31 à 65 %, C à 30 % et moins (T19)', () => {
         expect(bossPhaseFor(420, 420, null)).toBe('A');
         expect(bossPhaseFor(274, 420, 'A')).toBe('A');
         expect(bossPhaseFor(273, 420, 'A')).toBe('B');
@@ -28,7 +28,7 @@ describe('phases de Roncier', () => {
         expect(r.battle.bossPhase).toBe('C');
         expect(r.events).toContainEqual({ type: 'boss_phase', targetId: 'roncier', reason: 'C' });
     });
-    it('feu x1,5 en phase C seulement ; résistance physique en phase B (dégâts / 2)', () => {
+    it('[E401] feu x1,5 en phase C seulement ; résistance physique en phase B (dégâts / 2)', () => {
         const breath = (hp: number) => resolveRound(battle([unit('p', 'player', { s: { magic: 30 } }), boss(hp)]),
             [{ type: 'skill', actorId: 'p', skillId: 'fire_breath', targetId: 'roncier' }], rules).events.find(e => e.type === 'damage')?.amount;
         expect(breath(400)).toBe(30); // floor((30 - 5) * 120 / 100)
@@ -43,4 +43,12 @@ describe('phases de Roncier', () => {
         const r = resolveRound(b, [{ type: 'soothe', actorId: 'p', targetId: 'roncier' }, { type: 'flee', actorId: 'l' }], rules);
         expect(r.events.filter(e => e.type === 'rejected').map(e => e.reason).sort()).toEqual(['boss', 'boss']);
     });
+});
+
+it('une compétence physique élémentaire rencontre la résistance de phase B', () => {
+    const b = battle([unit('p', 'player'), boss(220)]);
+    const physical = { ...rules, skills: { ...rules.skills,
+        fire_breath: { ...rules.skills.fire_breath!, damageType: 'physical' as const } } };
+    const result = resolveRound(b, [{ type: 'skill', actorId: 'p', targetId: 'roncier', skillId: 'fire_breath' }], physical);
+    expect(result.events.find(e => e.type === 'damage')?.amount).toBe(15);
 });

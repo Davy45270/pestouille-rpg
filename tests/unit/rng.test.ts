@@ -38,11 +38,18 @@ describe('graine et tirages', () => {
 });
 
 describe('empreinte', () => {
-    it('ne dépend pas de l\'ordre des clés', () => {
+    it('[E468] ne dépend pas de l\'ordre des clés', () => {
         expect(stateHash({ a: 1, b: [2, { c: 3, d: 4 }] })).toBe(stateHash({ b: [2, { d: 4, c: 3 }], a: 1 }));
     });
     it('16 caractères hexadécimaux, sensible au contenu', () => {
         expect(stateHash({ a: 1 })).toMatch(/^[0-9a-f]{16}$/);
         expect(stateHash({ a: 1 })).not.toBe(stateHash({ a: 2 }));
     });
+});
+
+it('[E124][E467] vecteur de référence xoshiro128**', () => {
+    const [word, state] = nextU32([1, 2, 3, 4]);
+    expect(word).toBe(11520);
+    expect(state).toEqual([7, 0, 1026, 12288]);
+    expect(nextU32(state)).toEqual([0, [12295, 1029, 1029, 25165824]]);
 });

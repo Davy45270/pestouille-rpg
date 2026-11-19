@@ -12,3 +12,5 @@ export * from './ai.ts';
 export * from './puzzles.ts';
 export * from './game.ts';
 export * from './save.ts';
+export type { Id, JobId, BattleAction, Actor, BattleState, DomainEvent, Result, Failure, GameSave } from './contracts.ts';
+export { applyCombatAction, tryRecruit, projectBattle, restoreBattle, type CombatSnapshot } from './combat-api.ts';

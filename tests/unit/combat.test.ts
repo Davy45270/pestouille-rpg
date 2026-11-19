@@ -5,7 +5,7 @@ import { battle, rules, unit } from './helpers';
 const hp = (b: ReturnType<typeof battle>, id: string): number | undefined => b.units.find(u => u.id === id)?.hp;
 
 describe('formule du slice', () => {
-    it('max(1, floor((atk - floor(def/2)) * power / 100))', () => {
+    it('[E321] max(1, floor((atk - floor(def/2)) * power / 100))', () => {
         expect(physicalDamage(30, 10, 100)).toBe(25);
         expect(physicalDamage(30, 11, 150)).toBe(37);
         expect(physicalDamage(5, 40, 100)).toBe(1);
@@ -13,7 +13,7 @@ describe('formule du slice', () => {
 });
 
 describe('ordre et validations', () => {
-    it('T02 vitesse égale : ordre par identifiant, ordre des commandes indifférent', () => {
+    it('[E064][E127][E318][E355] T02 vitesse égale : ordre par identifiant, ordre des commandes indifférent', () => {
         const b = battle([unit('b-hero', 'player'), unit('a-hero', 'player'), unit('slime', 'enemy', { s: { hp: 500 } })]);
         const cmds: Command[] = [{ type: 'attack', actorId: 'b-hero', targetId: 'slime' }, { type: 'attack', actorId: 'a-hero', targetId: 'slime' }];
         const r1 = resolveRound(b, cmds, rules);
@@ -26,7 +26,7 @@ describe('ordre et validations', () => {
         const r = resolveRound(b, [{ type: 'attack', actorId: 'a', targetId: 'e' }, { type: 'attack', actorId: 'z', targetId: 'e' }], rules);
         expect(r.events.filter(e => e.type === 'damage').map(e => e.actorId)).toEqual(['z', 'a']);
     });
-    it('T03 cible KO plus tôt dans le round : action annulée, PM non dépensés', () => {
+    it('[E319][E356] T03 cible KO plus tôt dans le round : action annulée, PM non dépensés', () => {
         const b = battle([unit('fast', 'player', { s: { speed: 20 } }), unit('mage', 'player'), unit('e1', 'enemy', { s: { hp: 10 } }), unit('e2', 'enemy')]);
         const r = resolveRound(b, [{ type: 'attack', actorId: 'fast', targetId: 'e1' }, { type: 'skill', actorId: 'mage', skillId: 'fire_breath', targetId: 'e1' }], rules);
         expect(r.events).toContainEqual(expect.objectContaining({ type: 'cancelled', actorId: 'mage' }));
@@ -53,13 +53,13 @@ describe('ordre et validations', () => {
 });
 
 describe('effets', () => {
-    it('T04 défendre divise par deux les dégâts, même si le défenseur est plus lent', () => {
+    it('[E322][E357] T04 défendre divise par deux les dégâts, même si le défenseur est plus lent', () => {
         const b = battle([unit('h', 'player'), unit('e', 'enemy', { s: { speed: 30 } })]);
         const r = resolveRound(b, [{ type: 'defend', actorId: 'h' }, { type: 'attack', actorId: 'e', targetId: 'h' }], rules);
         expect(hp(r.battle, 'h')).toBe(100 - 12);
         expect(r.battle.defending).toEqual([]);
     });
-    it('T05 soin plafonné au maximum ; objet consommé', () => {
+    it('[E358] T05 soin plafonné au maximum ; objet consommé', () => {
         const b = battle([unit('h', 'player', { hp: 90 }), unit('e', 'enemy')]);
         const r = resolveRound(b, [{ type: 'skill', actorId: 'h', skillId: 'heal', targetId: 'h' }], rules);
         expect(hp(r.battle, 'h')).toBe(100);
@@ -88,11 +88,15 @@ describe('effets', () => {
         expect(rb.events).toContainEqual(expect.objectContaining({ type: 'rejected', reason: 'boss' }));
         expect(rb.battle.rng).toEqual(boss.rng);
     });
-    it('T01 rejeu : mêmes graine et commandes, même empreinte ; l\'entrée n\'est pas modifiée', () => {
+    it('[E320][E354][E379] T01 rejeu : mêmes graine et commandes, même empreinte ; l\'entrée n\'est pas modifiée', () => {
         const b = battle([unit('h', 'player'), unit('l', 'player'), unit('e', 'enemy', { s: { hp: 300 } })]);
         const before = stateHash(b);
         const play = () => [1, 2, 3].reduce(acc => resolveRound(acc, [
             { type: 'attack', actorId: 'h', targetId: 'e' }, { type: 'flee', actorId: 'l' }], rules).battle, b);
+        const replayEvents = () => resolveRound(b, [
+            { type: 'attack', actorId: 'h', targetId: 'e' }, { type: 'flee', actorId: 'l' }], rules).events;
+        expect(replayEvents()).toEqual(replayEvents());
+        expect(replayEvents().length).toBeGreaterThan(0);
         expect(stateHash(play())).toBe(stateHash(play()));
         expect(stateHash(b)).toBe(before);
     });

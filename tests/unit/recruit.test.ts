@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canSoothe, resolveRound, sootheChance, type Battle } from '@pestouille/engine';
+import { canSoothe, rollPercent, resolveRound, sootheChance, type Battle } from '@pestouille/engine';
 import { battle, rules, unit } from './helpers';
 
 const moss = (hp: number, over = {}) => unit('mossling', 'enemy', { hp, recruitable: true, s: { hp: 100 }, ...over });
@@ -7,28 +7,28 @@ const soothe = (b: Battle, tutorial = false) =>
     resolveRound(b, [{ type: 'soothe', actorId: 'pestouille', targetId: 'mossling' }], { ...rules, tutorialRecruit: tutorial });
 
 describe('conditions', () => {
-    it('T06 cible à 31 % : refus, aucun tirage', () => {
+    it('[E359] T06 cible à 31 % : refus, aucun tirage', () => {
         const b = battle([unit('pestouille', 'player'), moss(31), unit('other', 'enemy')]);
         expect(canSoothe(b.units[1]!)).toEqual({ ok: false, reason: 'too_healthy' });
         const r = soothe(b);
         expect(r.events).toContainEqual(expect.objectContaining({ type: 'rejected', reason: 'too_healthy' }));
         expect(r.battle.rng).toEqual(b.rng);
     });
-    it('T07 cible à 30 % : tentative, exactement un tirage', () => {
+    it('[E326][E360] T07 cible à 30 % : tentative, exactement un tirage', () => {
         const b = battle([unit('pestouille', 'player'), moss(30), unit('other', 'enemy')]);
         expect(canSoothe(b.units[1]!)).toEqual({ ok: true });
         const r = soothe(b);
         expect(r.events.some(e => e.type === 'soothed' || e.type === 'soothe_failed')).toBe(true);
-        expect(r.battle.rng).not.toEqual(b.rng);
+        expect(r.battle.rng).toEqual(rollPercent(b.rng)[1]);
     });
-    it('T08 boss : jamais recrutable', () => {
+    it('[E061][E328][E361] T08 boss : jamais recrutable', () => {
         expect(canSoothe(unit('roncier', 'enemy', { hp: 1, recruitable: true, boss: true }))).toEqual({ ok: false, reason: 'boss' });
     });
     it('non recrutable ou KO : refus', () => {
         expect(canSoothe(unit('x', 'enemy', { hp: 1 }))).toEqual({ ok: false, reason: 'not_recruitable' });
         expect(canSoothe(unit('x', 'enemy', { hp: 0, recruitable: true }))).toEqual({ ok: false, reason: 'ko' });
     });
-    it('chance : 35 % + affinité, plafond 90 %', () => {
+    it('[E325] chance : 35 % + affinité, plafond 90 %', () => {
         expect(sootheChance(moss(10))).toBe(35);
         expect(sootheChance(moss(10, { affinity: 20 }))).toBe(55);
         expect(sootheChance(moss(10, { affinity: 80 }))).toBe(90);
@@ -36,7 +36,7 @@ describe('conditions', () => {
 });
 
 describe('issue', () => {
-    it('T09 tutoriel : succès garanti une seule fois, puis chance normale', () => {
+    it('[E327][E362] T09 tutoriel : succès garanti une seule fois, puis chance normale', () => {
         const units = [unit('pestouille', 'player'), moss(10, { affinity: -35 }), unit('other', 'enemy')];
         const first = soothe(battle(units), true);
         expect(first.events).toContainEqual(expect.objectContaining({ type: 'soothed', targetId: 'mossling' }));
@@ -65,4 +65,16 @@ describe('issue', () => {
         expect(r.events).toContainEqual(expect.objectContaining({ type: 'cancelled', actorId: 'lila' }));
         expect(r.battle.recruitCount).toBe(1);
     });
+});
+
+it('[E324][E382] en slice, seuls les ennemis vivants et recrutables jusqu’à 30 % donnent un tirage', () => {
+    const hero = unit('pestouille', 'player');
+    const b = battle([hero, moss(30), unit('other', 'enemy')]);
+    expect(soothe(b).battle.rng).toEqual(rollPercent(b.rng)[1]);
+    for (const target of [moss(31), moss(0), moss(20, { recruitable: false })]) {
+        const state = battle([hero, target, unit('other', 'enemy')]);
+        const result = soothe(state);
+        expect(result.battle.rng).toEqual(state.rng);
+        expect(result.battle.recruited).toEqual([]);
+    }
 });
