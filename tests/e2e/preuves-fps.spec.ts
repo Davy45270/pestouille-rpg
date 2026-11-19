@@ -1,6 +1,6 @@
 // Mesure de la cadence de rendu sur un PC courant, avec l'accélération matérielle : une scène de combat et une scène
 // d'exploration (le groupe marche case par case pendant toute la mesure), 10 s chacune, durée de chaque image relevée par
-// requestAnimationFrame. Seuil : médiane ≤ 16,7 ms (60 images/s). Le seuil ne se baisse pas.
+// requestAnimationFrame. Seuils : médiane ≤ 16,7 ms (60 images/s) et cadence moyenne ≥ 57 images/s. Ils ne se baissent pas.
 //
 // Le navigateur garde sa cadence normale, calée sur 60 Hz : une image produite à temps dure 16,7 ms, une image en retard
 // en dure au moins le double. Sans ce plafond (--disable-frame-rate-limit), requestAnimationFrame tourne à des milliers
@@ -15,6 +15,11 @@ import { expect, test, type Page } from '@playwright/test';
 import { ecran, ouvrir } from './ecrans-outils';
 
 const SEUIL_MS = 16.7;
+// La médiane seule ne distingue pas un rendu tenu d'un rendu qui décroche : en rendu logiciel (llvmpipe, 19/11), le jeu
+// tombe à 42 images/s en combat et 36 en exploration avec une médiane toujours de 16,7 ms, car plus de la moitié des
+// images restent à l'heure. La cadence moyenne doit donc aussi tenir 60 images/s, à 5 % près (une image manquée sur
+// vingt au plus) : le GPU mesuré tient 60,0.
+const CADENCE_MIN = 57;
 const DUREE_MS = 10_000;
 const LOGICIEL = /swiftshader|llvmpipe|softpipe|software|lavapipe/i;
 const SORTIE = process.env.PESTOUILLE_FPS_SORTIE ?? 'test-results/mesure-fps.json';
@@ -118,7 +123,7 @@ test('[E095] 60 images/s visées au rendu sur PC courant : médiane de la durée
     scenes.exploration = await finirMesure(page);
     expect(await position(page), 'toujours en exploration après la marche').toMatch(/,exploration$/);
 
-    const mesure = { renderer, scenes, seuil_ms: SEUIL_MS, duree_par_scene_ms: DUREE_MS,
+    const mesure = { renderer, scenes, seuil_ms: SEUIL_MS, cadence_min_fps: CADENCE_MIN, duree_par_scene_ms: DUREE_MS,
         navigateur: `${page.context().browser()?.browserType().name()} ${page.context().browser()?.version()}`,
         drapeaux: 'cadence normale (60 Hz), ANGLE sur EGL', date: new Date().toISOString() };
     mkdirSync(dirname(SORTIE), { recursive: true });
@@ -129,5 +134,6 @@ test('[E095] 60 images/s visées au rendu sur PC courant : médiane de la durée
     for (const [nom, scene] of Object.entries(scenes)) {
         expect(scene.images, `${nom} : assez d'images relevées`).toBeGreaterThan(100);
         expect(scene.mediane_ms, `${nom} : médiane de la durée d'image ≤ ${SEUIL_MS} ms`).toBeLessThanOrEqual(SEUIL_MS);
+        expect(scene.fps, `${nom} : cadence moyenne ≥ ${CADENCE_MIN} images/s`).toBeGreaterThanOrEqual(CADENCE_MIN);
     }
 });
