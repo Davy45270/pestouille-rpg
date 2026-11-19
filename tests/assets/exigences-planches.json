@@ -1431,10 +1431,34 @@
    "zone": "62x42+1080+51"
   },
   {
+   "exigence": "E1508",
+   "id": "nenuphine-lotus",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "zone": "75x70+1575+215"
+  },
+  {
+   "exigence": "E1509",
+   "id": "eglantine-terrain",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "40x50+850+10"
+  },
+  {
    "exigence": "E1510",
    "id": "flammeche-pleine",
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "zone": "27x23+999+349"
+  },
+  {
+   "exigence": "E1511",
+   "id": "flammeche-vide",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "27x23+999+349"
+  },
+  {
+   "exigence": "E1512",
+   "id": "cristal-luciole",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "zone": "32x51+499+341"
   },
   {
    "exigence": "E1513",
@@ -1485,38 +1509,6 @@
    "zone": "532x168+148+680",
    "famille": "decoupes",
    "motif": "découpé dans la zone 290x134+1043+660, pas dans la zone exigée, sans dérivé déclaré dans la table"
-  },
-  {
-   "exigence": "E1508",
-   "id": "nenuphine-lotus",
-   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
-   "zone": "75x70+1575+215",
-   "famille": "marques",
-   "motif": "palette de la zone : 85,2 % des pixels opaques, minimum 90 %"
-  },
-  {
-   "exigence": "E1509",
-   "id": "eglantine-terrain",
-   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
-   "zone": "40x50+850+10",
-   "famille": "marques",
-   "motif": "palette de la zone : 87,2 % des pixels opaques, minimum 90 %"
-  },
-  {
-   "exigence": "E1511",
-   "id": "flammeche-vide",
-   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
-   "zone": "27x23+999+349",
-   "famille": "marques",
-   "motif": "palette de la zone : 27,3 % des pixels opaques, minimum 90 %"
-  },
-  {
-   "exigence": "E1512",
-   "id": "cristal-luciole",
-   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
-   "zone": "32x51+499+341",
-   "famille": "marques",
-   "motif": "palette de la zone : 80,6 % des pixels opaques, minimum 90 %"
   }
  ]
 }
