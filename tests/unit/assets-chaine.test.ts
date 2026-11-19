@@ -7,9 +7,9 @@ import { join } from 'node:path';
 import decode, { init } from '@jsquash/webp/decode.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { checkAssets } from '../../scripts/assets-check';
-import { pngAlpha } from '../../scripts/assets-png';
+import { pngAlpha } from '../../packages/assets-pipeline/src/assets-png';
 import { classify } from '../../scripts/ci-suite';
-import { atlases as registre, texture, usedTextures } from '../../web/sprites';
+import { atlases as registre, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 
 interface Rect { x: number; y: number; w: number; h: number }
 interface Rgba { width: number; height: number; data: ArrayLike<number> }
@@ -184,7 +184,7 @@ describe('export Aseprite et intégration Phaser', () => {
     it('[E863] chaque atlas exporté est chargé par le registre Phaser, rendu sans lissage', () => {
         expect(registre.map(a => a.key).sort()).toEqual(keys);
         for (const key of keys) for (const id of Object.keys(sheet(key).frames)) expect(texture(id.slice('sprite-'.length), key).frame).toBe(id);
-        expect(readFileSync('web/main.ts', 'utf8')).toMatch(/pixelArt: true/);
+        expect(readFileSync('packages/renderer-phaser/src/view.ts', 'utf8')).toMatch(/pixelArt: true/);
         expect(Object.values(checkAssets(process.cwd())).flat()).toEqual([]);
     });
     it('[E866] PixelOver, Spine, Rive et TexturePacker absents des dépendances', () => {

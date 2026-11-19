@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { inflateSync } from 'node:zlib';
 import decode, { init } from '@jsquash/webp/decode.js';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { heroes, texture, usedTextures } from '../../web/sprites';
+import { heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 
 interface Rect { x: number; y: number; w: number; h: number }
 export interface Rgba { width: number; height: number; data: ArrayLike<number> }
