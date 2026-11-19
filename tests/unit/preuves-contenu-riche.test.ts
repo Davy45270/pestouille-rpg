@@ -305,10 +305,10 @@ export function verifierBudget(plan: string, c: Record<string, number>): { erreu
 const motsParMinute = (): number => constantes(readFileSync(DOC, 'utf8')).lecture_mots_par_minute ?? NaN;
 
 describe('remplissage : la profondeur vient du contenu', () => {
-    it.fails('[E046 à coder][E304 à coder] les trajets et la marche pèsent au plus 20 % de la partie', () => {
+    it('[E046][E304] les trajets et la marche pèsent au plus 20 % de la partie', () => {
         expect(parts(parcours(), motsParMinute()).trajets).toBeLessThanOrEqual(0.2);
     });
-    it.fails('[E046 à coder][E304 à coder] le combat, saisie et narration, pèse au plus 40 % de la partie', () => {
+    it('[E046][E304] le combat, saisie et narration, pèse au plus 40 % de la partie', () => {
         expect(parts(parcours(), motsParMinute()).combat).toBeLessThanOrEqual(0.4);
     });
     it('contre-épreuve inverse des parts : la répartition visée par le plan passe les deux seuils', () => {
@@ -350,7 +350,7 @@ describe('remplissage : la profondeur vient du contenu', () => {
         expect(lignesDupliquees(s, dico)).toEqual([repos]);
     });
 
-    it.fails('[E999 à coder] chaque quête secondaire a un dialogue, une rencontre ou une énigme à elle, et le bot le joue', () => {
+    it('[E999] chaque quête secondaire a un dialogue, une rencontre ou une énigme à elle, et le bot le joue', () => {
         expect(quetesSansContenuPropre(scene, dico, rencontres, QUETES_SECONDAIRES, parcours().journal)).toEqual([]);
     });
     it('contre-épreuve inverse : un événement de quête propre et joué satisfait l\'oracle, un contenu partagé non', () => {
@@ -377,7 +377,7 @@ export const enigmesResolues = (journal: Pas[]): string[] =>
     [...new Set(journal.filter(p => p.noeud.startsWith('temple.') && p.lignes.includes(RESOLUE)).map(p => p.noeud))].sort();
 
 describe('le temple et ses énigmes', () => {
-    it.fails('[E388 à coder] le bot résout trois énigmes distinctes au temple', () => {
+    it('[E388] le bot résout trois énigmes distinctes au temple', () => {
         expect(enigmesResolues(parcours().journal)).toHaveLength(3);
     });
     it('contre-épreuve inverse : trois résolutions sur trois salles passent, deux non', () => {

@@ -352,18 +352,6 @@
   },
   {
    "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.place"
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
    "to": "village.forest_gate"
   },
   {
@@ -820,9 +808,9 @@
   }
  ],
  "expected": {
-  "hash": "522ebdb597438bc4",
+  "hash": "4be85ab19a74636e",
   "node": "temple.boss",
   "quest": "completed",
-  "steps": 65
+  "steps": 62
  }
 }

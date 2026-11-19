@@ -33,22 +33,6 @@
   },
   {
    "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.place"
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.forest_gate"
-  },
-  {
-   "type": "move",
    "to": "forest.entry"
   },
   {
@@ -172,23 +156,10 @@
   },
   {
    "type": "move",
-   "to": "village.forest_gate"
+   "to": "forest.camp"
   },
   {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.place"
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.forest_gate"
+   "type": "rest"
   },
   {
    "type": "move",
@@ -291,31 +262,14 @@
   },
   {
    "type": "move",
-   "to": "forest.entry"
+   "to": "forest.camp"
+  },
+  {
+   "type": "rest"
   },
   {
    "type": "move",
-   "to": "village.forest_gate"
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.place"
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.forest_gate"
-  },
-  {
-   "type": "move",
-   "to": "forest.entry"
+   "to": "forest.glade"
   },
   {
    "type": "move",
@@ -411,26 +365,6 @@
      "targetId": "moonmoth-4"
     }
    ]
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.place"
-  },
-  {
-   "type": "move",
-   "to": "village.clinic"
-  },
-  {
-   "type": "move",
-   "to": "village.forest_gate"
-  },
-  {
-   "type": "move",
-   "to": "forest.entry"
   },
   {
    "type": "move",
@@ -584,6 +518,9 @@
    "to": "temple.antechamber"
   },
   {
+   "type": "rest"
+  },
+  {
    "type": "move",
    "to": "temple.boss"
   },
@@ -594,35 +531,12 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "roncier"
+     "targetId": "riverwisp-2"
     },
     {
      "type": "skill",
      "actorId": "lila",
      "skillId": "spark",
-     "targetId": "roncier"
-    },
-    {
-     "type": "skill",
-     "actorId": "borin",
-     "skillId": "shield_bash",
-     "targetId": "roncier"
-    },
-    {
-     "type": "skill",
-     "actorId": "nox",
-     "skillId": "aimed_shot",
-     "targetId": "roncier"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
      "targetId": "riverwisp-2"
     },
     {
@@ -653,6 +567,29 @@
      "actorId": "borin",
      "skillId": "shield_bash",
      "targetId": "prismite-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "prismite-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "roncier"
     }
    ]
   },
@@ -663,15 +600,167 @@
      "type": "skill",
      "actorId": "borin",
      "skillId": "shield_bash",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "rejeton#1"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "temple.boss"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "riverwisp-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "spark",
+     "targetId": "riverwisp-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "riverwisp-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "riverwisp-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
      "targetId": "prismite-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "prismite-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "prismite-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "rejeton#1"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "rejeton#1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "roncier"
     }
    ]
   }
  ],
  "expected": {
-  "hash": "5a818297ba3eaffa",
+  "hash": "06726d152520cc36",
   "node": "temple.boss",
   "quest": "completed",
-  "steps": 73
+  "steps": 67
  }
 }
