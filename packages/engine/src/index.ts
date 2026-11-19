@@ -20,3 +20,4 @@ export * from './jobs.ts';
 export * from './replay.ts';
 export * from './tile-map.ts';
 export * from './exploration.ts';
+export { collectibleQuestItems } from './world-quests.ts';

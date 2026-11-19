@@ -1,7 +1,7 @@
 import type { GameData, GameState } from './game.ts';
 import { advanceQuest, type ObjectiveKind, type QuestProgress } from './quests.ts';
 
-export function observeLocation(state: GameState, data: GameData, action: 'visit' | { collect: string }): Record<string, QuestProgress> | undefined {
+export function observeLocation(state: GameState, data: GameData, action: 'visit' | { collect: string; eventId: string }): Record<string, QuestProgress> | undefined {
     const location = data.mapLocations?.[state.node];
     if (!location || !data.sideQuests) return state.sideQuests;
     const event = data.nodes[state.node]?.event;
@@ -33,8 +33,10 @@ export function observeLocation(state: GameState, data: GameData, action: 'visit
         if (progress.phase === 'ACTIVE') {
             for (const { kind, targetId, questId } of location.objectives) {
                 if (questId !== undefined && questId !== plan.id || !observed(kind, targetId)) continue;
+                if (action !== 'visit' && !plan.objectives.some(objective => objective.kind === 'collect'
+                    && objective.targetId === targetId && (progress.progress[objective.id] ?? 0) < objective.quantity)) continue;
                 const result = advanceQuest(progress, plan, {
-                    type: 'objective', eventId: JSON.stringify([state.node, kind, targetId]),
+                    type: 'objective', eventId: action === 'visit' ? JSON.stringify([state.node, kind, targetId]) : action.eventId,
                     kind, targetId, quantity: 1
                 });
                 if (result.ok) progress = result.value;
@@ -43,4 +45,27 @@ export function observeLocation(state: GameState, data: GameData, action: 'visit
         ledger[plan.id] = progress;
     }
     return ledger;
+}
+
+/** Calcule les collectes disponibles et leur progression, sans modifier le journal de la partie. */
+export function questItemCollections(state: GameState, data: GameData): Map<string, Record<string, QuestProgress>> {
+    const collections = new Map<string, Record<string, QuestProgress>>();
+    const location = data.mapLocations?.[state.node];
+    if (state.battle || !location || state.grid && (state.grid.mapId !== location.mapId
+        || state.grid.at.x !== location.at.x || state.grid.at.y !== location.at.y)) return collections;
+    const seen = new Set(Object.values(state.sideQuests ?? {}).flatMap(quest => quest.seenEvents));
+    const targets = new Set(location.objectives.filter(objective => objective.kind === 'collect').map(objective => objective.targetId));
+    for (const target of targets) {
+        const key = [state.node, 'collect', target];
+        // Le premier identifiant est aussi celui que portent les sauvegardes antérieures.
+        let eventId = JSON.stringify(key);
+        for (let ordinal = 2; seen.has(eventId); ordinal++) eventId = JSON.stringify([...key, ordinal]);
+        const ledger = observeLocation(state, data, { collect: target, eventId });
+        if (ledger && Object.values(ledger).some(quest => quest.seenEvents.includes(eventId))) collections.set(target, ledger);
+    }
+    return collections;
+}
+
+export function collectibleQuestItems(state: GameState, data: GameData): string[] {
+    return [...questItemCollections(state, data).keys()];
 }

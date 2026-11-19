@@ -9,7 +9,7 @@ import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPla
 import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from './types.ts';
 import { gridExits, gridNode, gridPosition, type GridPosition } from './exploration.ts';
 import { canUseMapExit, samePoint, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from './tile-map.ts';
-import { observeLocation } from './world-quests.ts';
+import { observeLocation, questItemCollections } from './world-quests.ts';
 import { canEnter, transitionWorld, respawnAfterDefeat, type WorldGraph } from './world.ts';
 
 type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
@@ -59,7 +59,7 @@ export interface GameState {
 export type GridAction = { type: 'walk'; to: TilePoint } | { type: 'use_exit'; id: string };
 export type GameAction = GridAction
     | { type: 'move'; to: string }
-    | { type: 'collect_quest_item' }
+    | { type: 'collect_quest_item'; itemId?: string }
     | { type: 'claim_quest'; questId: string }
     | { type: 'choose_starting_job'; heroId: string; job: string }
     | { type: 'choose_dialogue'; choiceId: string }
@@ -431,12 +431,7 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         member.mp = Math.min(member.mp, stats.mp);
         return { state, lines: [], events: [] };
     }
-    if (a.type === 'collect_quest_item') {
-        const at = gridPosition(input, data)?.at;
-        const location = data.mapLocations?.[input.node];
-        if (input.grid && (!location || !at || !samePoint(at, location.at))) return { state: input, lines: [], events: [] };
-        return collectQuestItem(input, data);
-    }
+    if (a.type === 'collect_quest_item') return collectQuestItem(input, data, a.itemId);
     if (a.type === 'claim_quest') return claimSideQuest(input, data, a.questId);
     if (!input.puzzle) return { state: input, lines: [], events: [] };
     const s = structuredClone(input);
@@ -457,22 +452,18 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
     return { state: s, lines, events: [] };
 }
 
-function collectQuestItem(input: GameState, data: GameData): StepResult {
-    const target = data.mapLocations?.[input.node]?.objectives.find(objective => objective.kind === 'collect');
-    if (input.battle || !target) return { state: input, lines: [], events: [] };
-    const ledger = observeLocation(input, data, { collect: target.targetId });
-    const eventId = JSON.stringify([input.node, 'collect', target.targetId]);
-    if (!ledger || !Object.values(ledger).some(progress => progress.seenEvents.includes(eventId)
-        && !input.sideQuests?.[progress.questId]?.seenEvents.includes(eventId))) {
-        return { state: input, lines: [], events: [] };
-    }
+function collectQuestItem(input: GameState, data: GameData, itemId?: string): StepResult {
+    const collections = questItemCollections(input, data);
+    const target = itemId ?? collections.keys().next().value;
+    const ledger = target === undefined ? undefined : collections.get(target);
+    if (!ledger || target === undefined) return { state: input, lines: [], events: [] };
     const inventory = changeInventory({ gold: input.gold, items: input.inventory },
-        [{ itemId: target.targetId, quantity: 1 }], data.shopItems ?? {});
+        [{ itemId: target, quantity: 1 }], data.shopItems ?? {});
     if (!inventory.ok) return { state: input, lines: [inventory.error.message], events: [] };
     const state = structuredClone(input);
     state.sideQuests = structuredClone(ledger);
     state.inventory = inventory.value.items;
-    return { state, lines: [`Objet obtenu : ${data.names[target.targetId] ?? target.targetId}.`], events: [] };
+    return { state, lines: [`Objet obtenu : ${data.names[target] ?? target}.`], events: [] };
 }
 
 function updateLocationObjectives(state: GameState, data: GameData): void {
