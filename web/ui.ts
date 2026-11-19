@@ -22,7 +22,8 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, clas
     return el;
 }
 function button(text: string, onClick: () => void, attrs: Record<string, string> = {}): HTMLButtonElement {
-    const b = node('button', text);
+    const b = node('button');
+    b.append(node('span', text));
     b.type = 'button';
     for (const [key, value] of Object.entries(attrs)) b.setAttribute(key, value);
     b.addEventListener('click', onClick);

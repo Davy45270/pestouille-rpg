@@ -79,9 +79,10 @@ button, select, input {
 button { display: inline-flex; gap: 6px; justify-content: center; align-items: center; cursor: pointer; }
 button:disabled { opacity: .52; cursor: default; }
 /* Boîtes de texte en pixels entiers : une largeur fractionnaire (76,72 px pour 77 px arrondis) se lit comme une réduction
-   du texte (15,9 px pour 16). Les libellés en ligne deviennent des blocs en ligne pour que la largeur s'applique. */
+   du texte (15,9 px pour 16). Les libellés en ligne deviennent des blocs en ligne pour que la largeur s'applique ;
+   le libellé d'une commande est un <span> : un bouton étiré (flex, grille) garde un texte de largeur entière. */
 .jauge > span, .membre strong, #boss strong { display: inline-block; }
-button, .jauge > span, .membre strong, #boss strong, .bourse > span { width: calc-size(fit-content, round(up, size, 1px)); }
+button, button > span:not(.illustration), .jauge > span, .membre strong, #boss strong, .bourse > span { width: calc-size(fit-content, round(up, size, 1px)); }
 :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .illustration { display: inline-block; width: 30px; max-width: 100%; vertical-align: middle; background-repeat: no-repeat; flex-shrink: 0; }
