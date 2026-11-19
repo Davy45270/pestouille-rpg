@@ -60,6 +60,12 @@ export const heroes = {
 const heroesById: Readonly<Record<string, typeof heroes[typeof heroIds[number]]>> = heroes;
 export function heroArt(id: string) { return heroesById[id]; }
 
+// Habitants du village (plan de contenu, § 3) : chacun a sa figure, découpée du panneau « PNJ (exemples) »
+// d'Éléments 03 (assets/source/e03-personnages.decoupe.json), et paraît à son lieu. Clé : le nom affiché, en minuscules.
+export const habitants: Readonly<Record<string, string>> = {
+    'aubépin': 'pnj-sage', brioche: 'pnj-boulanger', sauge: 'pnj-villageoise', mirabelle: 'pnj-fillette'
+};
+
 export const foes: Readonly<Record<string, string>> = {
     mossling: 'mossling', dewdrop: 'nenuphine', flameling: 'bete-ecarlate', gustling: 'plumir', roncier: 'roncier',
     groveguard: 'golem-pierre', emberdrake: 'dragon-violet', riverwisp: 'nenuphine-lotus',
@@ -73,13 +79,13 @@ export const backgrounds = {
 } as const;
 
 export const landmarks: Readonly<Record<string, readonly string[]>> = {
-    'village.place': ['eglantine-terrain', 'pnj-sage', 'panneau'],
+    'village.place': ['eglantine-terrain', 'pnj-sage', 'pnj-fillette', 'panneau'],
     'village.home': ['pnj-renard', 'pot'],
-    'village.clinic': ['pnj-fillette', 'fleur-bleue'],
+    'village.clinic': ['pnj-villageoise', 'fleur-bleue'],
     'village.inn': ['pnj-boulanger', 'tonneau'],
     'village.forge': ['pnj-villageois', 'chaudron'],
     'village.forest_gate': ['pnj-garde', 'panneau'],
-    'forest.entry': ['coffre'], 'forest.glade': ['fleur-bleue', 'pnj-villageoise'],
+    'forest.entry': ['coffre'], 'forest.glade': ['fleur-bleue'],
     'forest.spring': ['cristal-socle'], 'forest.camp': ['panneau', 'lanterne'],
     'forest.temple_gate': ['pnj-encapuchonne', 'pont-bois'],
     'temple.hall': ['dalle-mousse'], 'temple.blocks': ['bloc-pousser', 'plaque-pression'],

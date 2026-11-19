@@ -1,7 +1,7 @@
 import { canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
 import { REGION_LABELS, regionOf } from '@pestouille/renderer-phaser/layout';
 import { directions, remapper, type Options } from './options';
-import { commands, foeArt, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
+import { commands, foeArt, habitants, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
 interface Draft { chosen: Command[]; pick: Pick | null }
@@ -329,7 +329,7 @@ export class Panel {
         const eglantine = speaker === 'Églantine' || !speaker;
         p.dataset.interlocuteur = eglantine ? 'eglantine' : speaker.toLowerCase();
         const card = node('div', undefined, 'dialogue');
-        const art = eglantine ? 'eglantine-portrait' : heroArt(speaker.toLowerCase())?.portrait ?? 'pnj-sage';
+        const art = eglantine ? 'eglantine-portrait' : heroArt(speaker.toLowerCase())?.portrait ?? habitants[speaker.toLowerCase()] ?? 'pnj-sage';
         const words = node('div', undefined, 'paroles');
         words.append(node('strong', speaker ?? 'Églantine'));
         const lines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
