@@ -35,7 +35,7 @@ export interface GameData {
     maps?: Record<string, TileMap>; mapLocations?: Record<string, MapLocation>;
     sideQuests?: readonly QuestPlan[];
     startingJobs?: Record<string, Record<string, StartingJob>>;
-    flameEpilogue?: string;
+    flameEpilogue?: string; flameReturn?: readonly string[];
     world: WorldGraph; quest: QuestDef; rules: Rules;
     mvpQuest?: QuestDef & { entry: { node: string; step: string }; boss: { id: string; step: string } };
     heroes: Record<string, HeroDef>; startParty: string[]; partyFlag: { flag: string; members: string[] };
@@ -457,6 +457,12 @@ function claimSideQuest(input: GameState, data: GameData, id: string): StepResul
 
 export function step(input: GameState, data: GameData, action: GameAction): StepResult {
     const result = playAction(input, data, action);
-    if (result.state !== input && (action.type === 'move' || !result.state.battle) && action.type !== 'collect_quest_item') updateLocationObjectives(result.state, data);
+    if (result.state !== input && (action.type === 'move' || !result.state.battle) && action.type !== 'collect_quest_item') {
+        updateLocationObjectives(result.state, data);
+        if (data.flameReturn && result.state.sideQuests?.['quest_retour']?.phase === 'READY'
+            && input.sideQuests?.['quest_retour']?.phase !== 'READY') {
+            result.lines.push(...data.flameReturn);
+        }
+    }
     return result;
 }

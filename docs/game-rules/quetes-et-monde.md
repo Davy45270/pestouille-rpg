@@ -4,11 +4,11 @@ Une quête v1.0 passe de `LOCKED` à `AVAILABLE` une fois ses dépendances termi
 
 La première flamme utilise 9 étapes ordonnées. Une fois la neuvième validée, elle délivre 180 XP et 1 flamme. Rejouer le même événement ou revenir dans l'arène ne paie pas une seconde fois. Un dialogue déclaratif applique le drapeau de la branche choisie et peut valider une étape. Si 1 des 2 options exige le drapeau du groupe complet, elle reste indisponible avant son obtention. Le premier choix validé clôt la sélection à cet endroit.
 
-La transition logique vérifie la liaison et les drapeaux. La porte du temple exige le groupe complet de 4. L'antichambre exige la clé, et sa visite devient un checkpoint. Après une défaite à 0 PV pour tous les actifs, le groupe revient au dernier checkpoint et retrouve ses PV/PM maximum. Le solveur part d'un nœud, suit les liaisons autorisées et incorpore les drapeaux accessibles jusqu'à stabilisation.
+La transition logique vérifie la liaison et les drapeaux. La porte du temple exige le groupe complet de 4. L'antichambre exige la clé, et sa visite devient un checkpoint. Après une défaite à 0 PV pour tous les actifs, le groupe revient au dernier checkpoint et retrouve ses PV/PM maximum. Le contrôle structurel part d'un nœud, suit les liaisons autorisées et incorpore les drapeaux déclarés jusqu'à stabilisation. Le [solveur du parcours](cartes-et-parcours.md) rejoue les trajets avec les drapeaux obtenus en partie.
 
 Voir [les tests de quêtes](../../tests/unit/quests.test.ts), [de validation](../../tests/unit/content.test.ts) et [de transitions](../../tests/unit/world.test.ts).
 
-## Les deux premières flammes
+## Deux versions de la première flamme
 
 Le slice conserve first_flame, ses 9 étapes et sa récompense de 180 XP
 et 1 flamme. La quête source quest_first_flame valide d’abord l’arrivée à

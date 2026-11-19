@@ -40,5 +40,9 @@
     "en": [
       "The gate only opens for a party of four."
     ]
+  },
+  "retour_eglantine": {
+    "fr": ["Églantine : Merci, Pestouille. La lumière est revenue au sanctuaire."],
+    "en": ["Eglantine: Thank you, Pestouille. Light has returned to the shrine."]
   }
 }

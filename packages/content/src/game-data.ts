@@ -133,6 +133,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     const startingJobs = mage && healer ? { lila: { mage, healer } } : {};
     const data: GameData = {
         world: toWorld(world), mvpQuest, sideQuests, maps, mapLocations, startingJobs,
+        flameReturn: [...dialogues.retour_eglantine[locale]],
         flameEpilogue: locale === 'fr' ? 'La première flamme est revenue. Il en reste six à rallumer.'
             : 'The first flame has returned. Six more remain to be lit.',
         quest: { id: quest.id, steps: quest.steps, rewards: quest.rewards },

@@ -129,7 +129,8 @@ it('[E083][E310][E365][E415] T12 le bloc et deux actions sur les interrupteurs l
 });
 
 it('[E201][E202][E211][E240][E366][E377][E870] T13 et T24 le moteur atteint tous les lieux critiques puis retourne au village', () => {
-    const { state } = playSlice('graine-1', data, 'slice-1.1', true);
+    const { state, log } = playSlice('graine-1', data, 'slice-1.1', true);
+    expect(log).toContain('Églantine : Merci, Pestouille. La lumière est revenue au sanctuaire.');
     expect(state.node).toBe('village.place');
     expect(state.visited).toEqual(expect.arrayContaining(Object.keys(data.mapLocations!)));
     expect(state.cleared).toContain('temple.boss');
