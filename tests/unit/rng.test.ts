@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fc from 'fast-check';
 import { nextU32, rollPercent, seedRng, stateHash, type RngState } from '@pestouille/engine';
 
@@ -21,6 +21,14 @@ describe('graine et tirages', () => {
             const s = seedRng(seed);
             return [...s].length === 4 && s.some(v => v !== 0) && s.every(v => Number.isInteger(v) && v >= 0 && v <= 0xffffffff);
         }));
+    });
+    it('une dérivation dégénérée reçoit un état de repli reproductible', () => {
+        const multiply = vi.spyOn(Math, 'imul').mockReturnValue(0);
+        let derived: RngState;
+        try { derived = seedRng('graine dégénérée'); }
+        finally { multiply.mockRestore(); }
+        expect(derived).toEqual([0x9e3779b9, 0x243f6a88, 0xb7e15162, 0x3c6ef372]);
+        expect(nextU32(derived)[1]).not.toEqual(derived);
     });
     it('rollPercent rend 0..99 et avance l\'état', () => {
         fc.assert(fc.property(fc.string(), seed => {

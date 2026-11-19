@@ -2,9 +2,9 @@
 export function canonical(value: unknown): string {
     if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
     if (value !== null && typeof value === 'object') {
-        const entries = Object.entries(value as Record<string, unknown>).filter(([, v]) => v !== undefined)
-            .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-        return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
+        const entries = Object.fromEntries(Object.entries(value as Record<string, unknown>));
+        const keys = Object.keys(entries).filter(key => entries[key] !== undefined).sort();
+        return `{${keys.map(key => `${JSON.stringify(key)}:${canonical(entries[key])}`).join(',')}}`;
     }
     return value === undefined ? 'null' : JSON.stringify(value);
 }
