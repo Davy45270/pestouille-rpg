@@ -9,3 +9,6 @@ blob-report/
 *.log
 .DS_Store
 .codex-logs/
+.tools/
+coverage/
+.vitest-reports/

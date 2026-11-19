@@ -1,0 +1,820 @@
+{
+ "description": "Même parcours sous les règles v1.0 (dégâts avec critique et variance).",
+ "seed": "golden-recettes",
+ "ruleset": "v1.0",
+ "actions": [
+  {
+   "type": "move",
+   "to": "village.inn"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.forge"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.home"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "forest.entry"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "lila",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "flameling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "flameling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "groveguard-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "groveguard-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "forest.glade"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "heal",
+     "targetId": "nox"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "forest.entry"
+  },
+  {
+   "type": "move",
+   "to": "forest.glade"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "lila",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "groveguard-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "dewdrop-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "dewdrop-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "gustling-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "forest.spring"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "heal",
+     "targetId": "pestouille"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "pestouille",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "forest.entry"
+  },
+  {
+   "type": "move",
+   "to": "forest.spring"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "lila",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "groveguard-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "dewdrop-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "dewdrop-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "dewdrop-2"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "forest.camp"
+  },
+  {
+   "type": "move",
+   "to": "forest.temple_gate"
+  },
+  {
+   "type": "move",
+   "to": "temple.hall"
+  },
+  {
+   "type": "move",
+   "to": "temple.blocks"
+  },
+  {
+   "type": "push",
+   "dir": "down"
+  },
+  {
+   "type": "push",
+   "dir": "right"
+  },
+  {
+   "type": "push",
+   "dir": "up"
+  },
+  {
+   "type": "push",
+   "dir": "right"
+  },
+  {
+   "type": "push",
+   "dir": "down"
+  },
+  {
+   "type": "move",
+   "to": "temple.switches"
+  },
+  {
+   "type": "press",
+   "index": 0
+  },
+  {
+   "type": "press",
+   "index": 3
+  },
+  {
+   "type": "move",
+   "to": "temple.key"
+  },
+  {
+   "type": "move",
+   "to": "temple.antechamber"
+  },
+  {
+   "type": "move",
+   "to": "temple.boss"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "riverwisp-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "lila",
+     "targetId": "riverwisp-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "riverwisp-2"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "riverwisp-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "heal",
+     "targetId": "lila"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "roncier"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "heal",
+     "targetId": "lila"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "roncier"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "roncier"
+    },
+    {
+     "type": "attack",
+     "actorId": "lila",
+     "targetId": "roncier"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "roncier"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "roncier"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "rejeton#1"
+    },
+    {
+     "type": "attack",
+     "actorId": "lila",
+     "targetId": "rejeton#1"
+    },
+    {
+     "type": "attack",
+     "actorId": "borin",
+     "targetId": "rejeton#1"
+    },
+    {
+     "type": "attack",
+     "actorId": "nox",
+     "targetId": "rejeton#1"
+    }
+   ]
+  }
+ ],
+ "expected": {
+  "hash": "165970f1d4418410",
+  "node": "temple.boss",
+  "quest": "completed",
+  "steps": 73
+ }
+}

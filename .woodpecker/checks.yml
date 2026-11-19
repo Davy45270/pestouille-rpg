@@ -1,4 +1,8 @@
-# Repris d'echecs-kid (.woodpecker/checks.yml).
+# Repris d'echecs-kid (.woodpecker/checks.yml), dans l'ordre de la stratégie de tests de la spec :
+# lint → typecheck → schémas → unitaires → propriétés → replays golden → simulation → build → SBOM → scans.
+# Les portes automatiques G0 à G6 ont chacune leur étape (G5 : e2e.yml). Une porte rouge fait échouer le pipeline ;
+# les étapes suivantes tournent quand même (status success ou failure) pour que chaque porte rende son verdict.
+# Node : l'image officielle node:26 via le proxy Harbor. Les e2e sont dans e2e.yml.
 labels:
   host: tank01
 
@@ -16,24 +20,99 @@ steps:
       - npm ci
   - name: lint
     image: *node
+    when: &toujours
+      - status: [success, failure]
     commands:
       - npm run lint
   - name: typecheck
     image: *node
+    when: *toujours
     commands:
       - npm run typecheck
-  - name: test
+  - name: G1 contrats et schémas
     image: *node
+    when: *toujours
     commands:
-      - npm test
+      - npm run validate:content
+      - npm run test:suite -- schemas
+  - name: unitaires
+    image: *node
+    when: *toujours
+    commands:
+      - npm run test:suite -- unit
+  - name: propriétés
+    image: *node
+    when: *toujours
+    commands:
+      - npm run test:suite -- property
+  - name: replays golden
+    image: *node
+    when: *toujours
+    commands:
+      - npm run test:suite -- golden
+  - name: G2 moteur et déterminisme
+    image: *node
+    when: *toujours
+    commands:
+      - npm run test:coverage
+      - npm run test:suite -- acceptance
+  - name: G4 niveau atteignable et équilibrage
+    image: *node
+    when: *toujours
+    commands:
+      - npm run test:suite -- simulation
   - name: build
     image: *node
+    when: *toujours
     commands:
+      - export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
       - npm run build
-      - echo "empreinte dist $(cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
-  - name: sbom et audit
+      - |
+        empreinte_dist() {
+          (cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64)
+        }
+        avant=$(empreinte_dist)
+        npm run build >/dev/null
+        apres=$(empreinte_dist)
+        test "$$avant" = "$$apres" || { echo "build non reproductible : $$avant ≠ $$apres"; exit 1; }
+        echo "empreinte dist $$apres"
+  - name: G3 atlas
     image: *node
+    when: *toujours
     commands:
-      - npm run --silent sbom > sbom.cdx.json
-      - node -e 'const s=require("./sbom.cdx.json"); if (s.bomFormat !== "CycloneDX") process.exit(1); console.log("SBOM CycloneDX", s.specVersion, (s.components || []).length, "composants")'
-      - npm audit --audit-level=high
+      - npm run test:suite -- atlas
+  - name: G6 budget et CSP
+    image: *node
+    when: *toujours
+    commands:
+      - npm run test:ci -- tests/ci/dist.test.ts
+  - name: SBOM
+    image: *node
+    when: *toujours
+    commands:
+      - npm run sbom:check
+      - sha256sum sbom/pestouille-rpg.cdx.json
+  - name: G0 provenance et licences
+    image: *node
+    when: *toujours
+    commands:
+      - npm run check:licenses
+  - name: vulnérabilités
+    image: *node
+    when: *toujours
+    commands:
+      - npm run check:audit
+  - name: secrets
+    image: harbor.pingfr.duckdns.org/dockerhub/zricethezav/gitleaks:v8.30.1
+    when: *toujours
+    commands:
+      # Binaire statique de l'image, copié pour la contre-épreuve : aucun téléchargement depuis GitHub en CI.
+      - mkdir -p .tools && cp "$(command -v gitleaks)" .tools/gitleaks
+      - gitleaks git . --no-banner --redact --exit-code 1
+      - gitleaks dir sbom --no-banner --redact --exit-code 1
+      - if [ -d dist ]; then gitleaks dir dist --no-banner --redact --exit-code 1; fi
+  - name: secrets, contre-épreuve
+    image: *node
+    when: *toujours
+    commands:
+      - GITLEAKS_BIN=.tools/gitleaks npm run test:ci -- tests/ci/secrets.test.ts

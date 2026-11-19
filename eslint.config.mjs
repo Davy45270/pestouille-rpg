@@ -9,8 +9,9 @@ export default defineConfig(
         plugins: { '@typescript-eslint': tseslint.plugin },
         rules: {
             '@typescript-eslint/no-empty-function': ['error', { allow: ['arrowFunctions'] }],
-            '@typescript-eslint/no-unsafe-declaration-merging': 'error'
+            '@typescript-eslint/no-unsafe-declaration-merging': 'error',
+            'no-eval': 'error', 'no-new-func': 'error'
         }
     },
-    { files: ['**/*.{js,mjs}'], rules: { 'no-unreachable': 'error' } }
+    { files: ['**/*.{js,mjs}'], rules: { 'no-unreachable': 'error', 'no-eval': 'error', 'no-new-func': 'error' } }
 );

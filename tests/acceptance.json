@@ -1,0 +1,287 @@
+{
+  "source": "rpg-v1.3/tests/acceptance.json",
+  "sourceSha256": "d497b6116e035c737acadd9b17877559acdd7266a79cecdeb4a64b823a4f09e6",
+  "note": "Copie des 40 scénarios d'origine. Seul l'identifiant change : le préfixe d'origine a la forme d'une référence de ticket, refusée par la garde de marque ; il devient le numéro « scenario ».",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "domain": "RNG",
+      "givenWhenThen": "Deux replays même seed et actions produisent même hash",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 2,
+      "domain": "BATTLE",
+      "givenWhenThen": "Ordre par vitesse puis ID stable",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 3,
+      "domain": "BATTLE",
+      "givenWhenThen": "Dégâts bornés, pas de HP négatif",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 4,
+      "domain": "BATTLE",
+      "givenWhenThen": "Critique reproductible",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 5,
+      "domain": "BATTLE",
+      "givenWhenThen": "Défense réduit dégâts",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 6,
+      "domain": "BATTLE",
+      "givenWhenThen": "Résistance élémentaire appliquée",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 7,
+      "domain": "BATTLE",
+      "givenWhenThen": "Faiblesse élémentaire appliquée",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 8,
+      "domain": "BATTLE",
+      "givenWhenThen": "Acteur KO ne joue pas",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 9,
+      "domain": "BATTLE",
+      "givenWhenThen": "Défaite tous actifs KO",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 10,
+      "domain": "BATTLE",
+      "givenWhenThen": "Victoire ennemis tous KO",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 11,
+      "domain": "BATTLE",
+      "givenWhenThen": "Fuite interdite boss",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 12,
+      "domain": "BATTLE",
+      "givenWhenThen": "Fuite RNG déterministe",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 13,
+      "domain": "BATTLE",
+      "givenWhenThen": "Statut poison tick unique",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 14,
+      "domain": "BATTLE",
+      "givenWhenThen": "Sommeil bloque action",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 15,
+      "domain": "BATTLE",
+      "givenWhenThen": "Soins plafonnés au maximum",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 16,
+      "domain": "BATTLE",
+      "givenWhenThen": "MP insuffisant rejette compétence",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 17,
+      "domain": "BATTLE",
+      "givenWhenThen": "Objet absent rejette action",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 18,
+      "domain": "BATTLE",
+      "givenWhenThen": "Cible invalide rejette action",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 19,
+      "domain": "RECRUIT",
+      "givenWhenThen": "Boss non recrutables",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 20,
+      "domain": "RECRUIT",
+      "givenWhenThen": "Chance bornée 5–85",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 21,
+      "domain": "RECRUIT",
+      "givenWhenThen": "Échec consomme objet",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 22,
+      "domain": "RECRUIT",
+      "givenWhenThen": "Succès ajoute instance unique",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 23,
+      "domain": "RECRUIT",
+      "givenWhenThen": "Recrutement respecte capacité réserve",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 24,
+      "domain": "EVOLVE",
+      "givenWhenThen": "Prérequis niveau vérifié",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 25,
+      "domain": "EVOLVE",
+      "givenWhenThen": "Affinité requise vérifiée",
+      "priority": "P0",
+      "automated": false
+    },
+    {
+      "scenario": 26,
+      "domain": "EVOLVE",
+      "givenWhenThen": "Objet évolution consommé une fois",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 27,
+      "domain": "JOBS",
+      "givenWhenThen": "Métier verrouillé refusé",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 28,
+      "domain": "JOBS",
+      "givenWhenThen": "Passif maîtrisé conservé",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 29,
+      "domain": "QUEST",
+      "givenWhenThen": "Objectif avance sur événement unique",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 30,
+      "domain": "QUEST",
+      "givenWhenThen": "Récompense idempotente",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 31,
+      "domain": "QUEST",
+      "givenWhenThen": "Dépendances cycliques refusées",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 32,
+      "domain": "WORLD",
+      "givenWhenThen": "Spawn toujours traversable",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 33,
+      "domain": "WORLD",
+      "givenWhenThen": "Toutes sorties atteignables",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 34,
+      "domain": "WORLD",
+      "givenWhenThen": "Accès conditionnel par flag",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 35,
+      "domain": "WORLD",
+      "givenWhenThen": "Coffre ouvert reste ouvert",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 36,
+      "domain": "SAVE",
+      "givenWhenThen": "Roundtrip snapshot",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 37,
+      "domain": "SAVE",
+      "givenWhenThen": "Migration version antérieure",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 38,
+      "domain": "CONTENT",
+      "givenWhenThen": "IDs référencés existants",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 39,
+      "domain": "CONTENT",
+      "givenWhenThen": "Schémas rejettent propriétés inconnues",
+      "priority": "P1",
+      "automated": false
+    },
+    {
+      "scenario": 40,
+      "domain": "E2E",
+      "givenWhenThen": "Clavier et manette navigation",
+      "priority": "P1",
+      "automated": false
+    }
+  ]
+}

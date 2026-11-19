@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-flameling-evolution",
+  "goal": "Ajouter une créature de feu recrut able avec 4 animations, 3 compétences, évolution niveau 10 et rencontre en forêt",
+  "game": "pestouille-rpg",
+  "constraints": {
+    "headless": true,
+    "maxRetries": 3,
+    "maxRuntimeMinutes": 45,
+    "humanReviewBeforeMerge": true
+  },
+  "deliverables": [
+    "creature-json",
+    "skills-json",
+    "evolution-json",
+    "encounter-json",
+    "atlas-png",
+    "atlas-json",
+    "tests",
+    "screenshots",
+    "preview-build",
+    "qa-report"
+  ]
+}
