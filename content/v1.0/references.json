@@ -1,0 +1,6 @@
+{
+  "maps": ["village_lucioles", "foret_murmures_overworld", "forest_camp", "sanctuaire_racines"],
+  "bosses": ["roncier"],
+  "speakers": ["pestouille", "eglantine", "lila", "borin", "nox"],
+  "puzzles": ["blocks", "switches"]
+}

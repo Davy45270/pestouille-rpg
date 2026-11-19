@@ -1,0 +1,18 @@
+{
+  "fr": {
+    "alchemist": "Alchimiste",
+    "bard": "Barde",
+    "druid": "Druide",
+    "guardian": "Gardien",
+    "healer": "Guérisseur",
+    "mage": "Mage",
+    "scout": "Éclaireur",
+    "warrior": "Guerrier",
+    "emberdrake": "Dracibraise",
+    "groveguard": "Garde-bosquet",
+    "moonmoth": "Phalène lunaire",
+    "prismite": "Prismite",
+    "riverwisp": "Follet des rivières",
+    "stormwing": "Aile d’orage"
+  }
+}

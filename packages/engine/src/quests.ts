@@ -2,7 +2,12 @@ import type { Failure, Result } from './contracts.ts';
 import { failure } from './result.ts';
 
 // Quêtes à étapes ordonnées, idempotentes : un événement déjà appliqué ne fait rien, la récompense tombe une fois.
-export interface QuestRewards { xp: number; items: string[] }
+export interface QuestRewards {
+    xp: number;
+    items: string[];
+    gold?: number;
+    itemStacks?: readonly { itemId: string; quantity: number }[];
+}
 export interface QuestDef { id: string; steps: string[]; rewards: QuestRewards }
 export interface QuestState { questId: string; done: string[]; seenEvents: string[]; status: 'active' | 'completed'; rewarded: boolean }
 export interface QuestEvent { eventId: string; stepId: string }
@@ -15,7 +20,7 @@ export function applyQuestEvent(q: QuestState, def: QuestDef, ev: QuestEvent): {
     if (q.status !== 'active' || q.seenEvents.includes(ev.eventId) || ev.stepId !== expected) return { quest: q, rewards: null };
     const done = [...q.done, ev.stepId];
     const completed = done.length === def.steps.length;
-    const rewards = completed && !q.rewarded ? { xp: def.rewards.xp, items: [...def.rewards.items] } : null;
+    const rewards = completed && !q.rewarded ? structuredClone(def.rewards) : null;
     return {
         quest: { ...q, done, seenEvents: [...q.seenEvents, ev.eventId], status: completed ? 'completed' : 'active', rewarded: q.rewarded || rewards !== null },
         rewards
@@ -23,10 +28,11 @@ export function applyQuestEvent(q: QuestState, def: QuestDef, ev: QuestEvent): {
 }
 
 export type QuestPhase = 'LOCKED' | 'AVAILABLE' | 'ACTIVE' | 'READY' | 'COMPLETED' | 'FAILED';
-export type ObjectiveKind = 'kill' | 'collect' | 'talk' | 'explore' | 'solve';
+export type ObjectiveKind = 'kill' | 'collect' | 'talk' | 'explore' | 'solve' | 'recruit';
 export interface QuestObjective { id: string; kind: ObjectiveKind; targetId: string; quantity: number }
 export interface QuestPlan {
-    id: string; dependencies: readonly string[]; objectives: readonly QuestObjective[]; rewards: QuestRewards;
+    id: string; dependencies: readonly string[]; objectives: readonly QuestObjective[];
+    rewards: QuestRewards;
 }
 export interface QuestProgress {
     questId: string; phase: QuestPhase; progress: Record<string, number>; seenEvents: string[];

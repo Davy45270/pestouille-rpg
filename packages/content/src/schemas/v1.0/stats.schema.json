@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "stats",
+  "properties": {
+    "hp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "mp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "attack": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "defense": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "magic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "resistance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "speed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "luck": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    }
+  },
+  "required": [
+    "hp",
+    "mp",
+    "attack",
+    "defense",
+    "magic",
+    "resistance",
+    "speed",
+    "luck"
+  ]
+}

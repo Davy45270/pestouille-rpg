@@ -1,0 +1,19 @@
+{
+  "id": "quest_sanctuaire",
+  "title": "Le seuil du sanctuaire",
+  "prerequisites": [
+    "quest_reunion"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_sanctuaire_racines",
+      "kind": "visit",
+      "targetId": "sanctuaire_racines",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 40,
+    "gold": 20
+  }
+}

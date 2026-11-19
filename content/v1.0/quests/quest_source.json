@@ -1,0 +1,19 @@
+{
+  "id": "quest_source",
+  "title": "Les remous de la source",
+  "prerequisites": [
+    "quest_clairiere"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_forest_spring",
+      "kind": "defeat",
+      "targetId": "forest_spring",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 45,
+    "gold": 20
+  }
+}

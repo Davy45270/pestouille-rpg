@@ -1,0 +1,19 @@
+{
+  "id": "quest_potager",
+  "title": "Les herbes du camp",
+  "prerequisites": [
+    "quest_camp"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_healing_herb",
+      "kind": "collect",
+      "targetId": "healing_herb",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 25,
+    "gold": 20
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "quest_oree",
+  "title": "Le chemin de l’orée",
+  "prerequisites": [
+    "quest_reunion"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_foret_murmures_overworld",
+      "kind": "visit",
+      "targetId": "foret_murmures_overworld",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 25,
+    "gold": 10
+  }
+}

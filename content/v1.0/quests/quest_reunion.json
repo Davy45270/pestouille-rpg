@@ -1,0 +1,29 @@
+{
+  "id": "quest_reunion",
+  "title": "Rassembler les compagnons",
+  "prerequisites": [],
+  "objectives": [
+    {
+      "id": "objectif_lila",
+      "kind": "talk",
+      "targetId": "lila",
+      "count": 1
+    },
+    {
+      "id": "objectif_borin",
+      "kind": "talk",
+      "targetId": "borin",
+      "count": 1
+    },
+    {
+      "id": "objectif_nox",
+      "kind": "talk",
+      "targetId": "nox",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 30,
+    "gold": 10
+  }
+}

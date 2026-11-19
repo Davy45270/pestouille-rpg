@@ -1,0 +1,17 @@
+{
+  "id": "scout",
+  "name": "Scout",
+  "skills": [
+    "basic_attack"
+  ],
+  "growth": {
+    "hp": 3,
+    "mp": 2,
+    "attack": 2,
+    "defense": 2,
+    "magic": 2,
+    "resistance": 2,
+    "speed": 2,
+    "luck": 1
+  }
+}

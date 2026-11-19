@@ -1,0 +1,19 @@
+{
+  "id": "quest_moussin",
+  "title": "Les pas du Moussin",
+  "prerequisites": [
+    "quest_oree"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_mossling",
+      "kind": "recruit",
+      "targetId": "mossling",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 25,
+    "gold": 15
+  }
+}

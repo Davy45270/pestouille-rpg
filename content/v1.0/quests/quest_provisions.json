@@ -1,0 +1,19 @@
+{
+  "id": "quest_provisions",
+  "title": "Le panier du dispensaire",
+  "prerequisites": [
+    "quest_vigie"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_healing_herb",
+      "kind": "collect",
+      "targetId": "healing_herb",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 20,
+    "gold": 15
+  }
+}

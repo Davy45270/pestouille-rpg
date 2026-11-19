@@ -1,0 +1,11 @@
+{
+  "id": "basic_attack",
+  "name": "Attaque",
+  "element": "neutral",
+  "mpCost": 0,
+  "power": 15,
+  "target": "enemy",
+  "effects": [
+    "damage"
+  ]
+}

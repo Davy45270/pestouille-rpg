@@ -1,0 +1,19 @@
+{
+  "id": "quest_camp",
+  "title": "Un feu au campement",
+  "prerequisites": [
+    "quest_oree"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_forest_camp",
+      "kind": "visit",
+      "targetId": "forest_camp",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 20,
+    "gold": 10
+  }
+}

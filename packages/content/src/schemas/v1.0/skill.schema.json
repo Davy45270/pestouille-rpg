@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "skill",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "element": {
+      "type": "string"
+    },
+    "mpCost": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "power": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target": {
+      "enum": [
+        "self",
+        "ally",
+        "enemy",
+        "all_allies",
+        "all_enemies"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "damage",
+          "heal",
+          "buff",
+          "debuff",
+          "status",
+          "cleanse"
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "element",
+    "mpCost",
+    "power",
+    "target",
+    "effects"
+  ]
+}

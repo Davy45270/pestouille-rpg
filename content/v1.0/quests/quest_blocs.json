@@ -1,0 +1,19 @@
+{
+  "id": "quest_blocs",
+  "title": "La dalle sous les racines",
+  "prerequisites": [
+    "quest_sanctuaire"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_blocks",
+      "kind": "solve",
+      "targetId": "blocks",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 50,
+    "gold": 20
+  }
+}

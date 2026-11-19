@@ -1,0 +1,17 @@
+{
+  "id": "quest_vigie",
+  "title": "La vigie des Lucioles",
+  "prerequisites": [],
+  "objectives": [
+    {
+      "id": "objectif_eglantine",
+      "kind": "talk",
+      "targetId": "eglantine",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 15,
+    "gold": 5
+  }
+}

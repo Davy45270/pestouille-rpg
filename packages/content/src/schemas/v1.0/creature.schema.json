@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "creature",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "element": {
+      "enum": [
+        "neutral",
+        "fire",
+        "water",
+        "earth",
+        "wind",
+        "ice",
+        "light",
+        "shadow"
+      ]
+    },
+    "recruitable": {
+      "type": "boolean"
+    },
+    "baseChance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 85
+    },
+    "baseStats": {
+      "$ref": "stats.schema.json"
+    },
+    "evolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "targetId",
+          "minLevel",
+          "minAffinity"
+        ],
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "minLevel": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minAffinity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "questFlag": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "requiredItem": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "element",
+    "recruitable",
+    "baseChance",
+    "baseStats",
+    "evolutions"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "quest_first_flame",
+  "title": "La première flamme",
+  "prerequisites": [],
+  "objectives": [
+    {
+      "id": "reach_forest",
+      "kind": "visit",
+      "targetId": "foret_murmures_overworld",
+      "count": 1
+    },
+    {
+      "id": "defeat_root_guardian",
+      "kind": "defeat",
+      "targetId": "boss_foret_murmures",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 250,
+    "gold": 100,
+    "items": [
+      {
+        "itemId": "healing_herb",
+        "quantity": 3
+      }
+    ]
+  }
+}

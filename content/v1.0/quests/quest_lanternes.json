@@ -1,0 +1,19 @@
+{
+  "id": "quest_lanternes",
+  "title": "La ronde des lanternes",
+  "prerequisites": [
+    "quest_blocs"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_switches",
+      "kind": "solve",
+      "targetId": "switches",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 50,
+    "gold": 20
+  }
+}

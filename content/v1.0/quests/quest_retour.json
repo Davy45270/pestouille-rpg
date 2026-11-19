@@ -1,0 +1,19 @@
+{
+  "id": "quest_retour",
+  "title": "Des nouvelles pour Églantine",
+  "prerequisites": [
+    "quest_first_flame"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_eglantine",
+      "kind": "talk",
+      "targetId": "eglantine",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 30,
+    "gold": 30
+  }
+}

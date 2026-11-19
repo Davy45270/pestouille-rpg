@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "map",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+    },
+    "regionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 128
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 128
+    },
+    "tileSize": {
+      "const": 16
+    },
+    "terrain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "spawn": {
+      "$ref": "point.schema.json"
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "targetMapId",
+          "targetSpawn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "at": {
+            "$ref": "point.schema.json"
+          },
+          "targetMapId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "targetSpawn": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "requiredFlags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          },
+          "kind": {
+            "enum": [
+              "npc",
+              "enemy",
+              "chest",
+              "checkpoint",
+              "puzzle",
+              "boss"
+            ]
+          },
+          "at": {
+            "$ref": "point.schema.json"
+          },
+          "definitionId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "regionId",
+    "width",
+    "height",
+    "tileSize",
+    "terrain",
+    "spawn",
+    "exits",
+    "entities"
+  ]
+}

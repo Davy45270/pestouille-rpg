@@ -1,0 +1,19 @@
+{
+  "id": "quest_clairiere",
+  "title": "Les chuchotements de la clairière",
+  "prerequisites": [
+    "quest_oree"
+  ],
+  "objectives": [
+    {
+      "id": "objectif_forest_glade",
+      "kind": "defeat",
+      "targetId": "forest_glade",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "xp": 40,
+    "gold": 20
+  }
+}
