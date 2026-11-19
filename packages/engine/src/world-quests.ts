@@ -5,15 +5,16 @@ export function observeLocation(state: GameState, data: GameData, action: 'visit
     const location = data.mapLocations?.[state.node];
     if (!location || !data.sideQuests) return state.sideQuests;
     const event = data.nodes[state.node]?.event;
+    const played = data.nodes[state.node]?.questEvents?.filter(entry => state.questEventsPlayed?.includes(entry.id)) ?? [];
     const cleared = state.cleared.includes(state.node);
     const observed = (kind: ObjectiveKind, targetId: string): boolean => {
         if (action !== 'visit') return kind === 'collect' && action.collect === targetId;
         switch (kind) {
             case 'collect': return false;
             case 'explore': return true;
-            case 'talk': return cleared && (event?.kind === 'join' && event.hero === targetId || event?.kind === 'talk');
-            case 'kill': return cleared && event?.kind === 'battle' && event.encounter === targetId;
-            case 'solve': return cleared && event?.kind === 'puzzle' && event.puzzle === targetId;
+            case 'talk': return played.some(entry => entry.event.kind === 'talk' && entry.targetId === targetId) || cleared && (event?.kind === 'join' && event.hero === targetId || event?.kind === 'talk' && !data.nodes[state.node]?.questEvents?.some(entry => entry.targetId === targetId));
+            case 'kill': return played.some(({ event }) => event.kind === 'battle' && event.encounter === targetId) || cleared && event?.kind === 'battle' && event.encounter === targetId;
+            case 'solve': return played.some(({ event }) => event.kind === 'puzzle' && (event.layout ?? event.puzzle) === targetId) || cleared && event?.kind === 'puzzle' && event.puzzle === targetId;
             case 'recruit': return cleared && state.bestiary.includes(targetId);
         }
     };
@@ -31,8 +32,9 @@ export function observeLocation(state: GameState, data: GameData, action: 'visit
             if (accept.ok) progress = accept.value;
         }
         if (progress.phase === 'ACTIVE') {
-            for (const { kind, targetId, questId } of location.objectives) {
-                if (questId !== undefined && questId !== plan.id || !observed(kind, targetId)) continue;
+            for (const { kind, targetId, questId, afterEvent } of location.objectives) {
+                if (questId !== undefined && questId !== plan.id || !observed(kind, targetId)
+                    || afterEvent !== undefined && !state.questEventsPlayed?.includes(afterEvent)) continue;
                 if (action !== 'visit' && !plan.objectives.some(objective => objective.kind === 'collect'
                     && objective.targetId === targetId && (progress.progress[objective.id] ?? 0) < objective.quantity)) continue;
                 const result = advanceQuest(progress, plan, {

@@ -83,5 +83,5 @@ export function solveMap(map: TileMap, start: TilePoint, goal: TilePoint, budget
 export interface MapLocation {
     mapId: string;
     at: TilePoint;
-    objectives: readonly { kind: import('@pestouille/quests').ObjectiveKind; targetId: string; questId?: string }[];
+    objectives: readonly { kind: import('@pestouille/quests').ObjectiveKind; targetId: string; questId?: string; afterEvent?: string }[];
 }

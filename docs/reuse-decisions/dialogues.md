@@ -3,7 +3,7 @@
 ## Besoin
 
 Des dialogues courts liés aux lieux : un locuteur, des lignes en français et en anglais, parfois un choix qui pose
-un drapeau ou fait avancer une étape de quête, avec des prérequis par identifiants et un choix définitif par lieu.
+un drapeau ou fait avancer une étape de quête, avec des prérequis par identifiants et un choix définitif par événement de quête. Les dialogues historiques gardent leur clé par lieu.
 
 ## Candidats
 

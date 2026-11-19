@@ -21,26 +21,31 @@ export interface MvpEncounter {
     balance: EncounterBalance;
     tacticalBalance?: EncounterBalance;
 }
-export interface DialogueChoice { id: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
+export interface DialogueChoice { id: string; dialogueId?: string; label?: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
 export type NodeEvent =
     | { kind: 'talk'; speaker: string; lines: string[]; choices?: readonly DialogueChoice[] }
-    | { kind: 'join'; hero: string; step: string; lines: string[] }
+    | { kind: 'join'; hero: string; step: string; lines: string[]; jobDialogues?: Record<string, string>; jobLines?: Record<string, string[]> }
     | { kind: 'rest'; lines: string[] }
     | { kind: 'battle'; encounter: string; tutorialRecruit?: boolean; recruitment?: { flag: string; minMastery: number }; lines?: string[] }
-    | { kind: 'puzzle'; puzzle: 'blocks' | 'switches'; step: string; flag: string; lines: string[] }
+    | { kind: 'puzzle'; puzzle: 'blocks' | 'switches'; layout?: 'fresque'; step: string; flag: string; lines: string[] }
     | { kind: 'chest'; item: string; flag: string; step: string; lines: string[] }
     | { kind: 'boss'; step: string; then: string; lines: string[] };
+export interface QuestSceneEvent {
+    id: string; questId: string; dialogueId?: string; requires?: readonly string[];
+    targetId?: string; after?: readonly string[]; afterObjectives?: readonly string[]; event: NodeEvent;
+}
 interface StartingJob { growth: Stats; skills: string[] }
 
 export interface GameData {
     maps?: Record<string, TileMap>; mapLocations?: Record<string, MapLocation>;
     sideQuests?: readonly QuestPlan[];
     startingJobs?: Record<string, Record<string, StartingJob>>;
+    bossPhaseLines?: Record<string, readonly string[]>;
     flameEpilogue?: string; flameReturn?: readonly string[];
     world: WorldGraph; quest: QuestDef; rules: Rules;
     mvpQuest?: QuestDef & { entry: { node: string; step: string }; boss: { id: string; step: string } };
     heroes: Record<string, HeroDef>; startParty: string[]; partyFlag: { flag: string; members: string[] };
-    nodes: Record<string, { name: string; event?: NodeEvent }>;
+    nodes: Record<string, { name: string; event?: NodeEvent; questEvents?: readonly QuestSceneEvent[] }>;
     encounters: Record<string, EncounterDef>;
     mvpEncounters?: Record<string, MvpEncounter>;
     boss: { unit: Unit; def: BossDef; name: string; balance?: EncounterBalance };
@@ -53,12 +58,15 @@ export interface GameState {
     grid?: GridPosition;
     sideQuests?: Record<string, QuestProgress>;
     quest: QuestState; achieved: string[]; rewardedEncounters: string[]; dialogueChoices: Record<string, string>;
+    questEventsPlayed?: string[]; activeQuestEvent?: string;
     battle: Battle | null; battleNode: string | null; battles: number;
     puzzle: PuzzleState | null; finished: boolean;
 }
 export type GridAction = { type: 'walk'; to: TilePoint } | { type: 'use_exit'; id: string };
 export type GameAction = GridAction
     | { type: 'move'; to: string }
+    | { type: 'interact' }
+    | { type: 'rest' }
     | { type: 'collect_quest_item'; itemId?: string }
     | { type: 'claim_quest'; questId: string }
     | { type: 'choose_starting_job'; heroId: string; job: string }
@@ -204,9 +212,13 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
     if (s.node !== node && origin?.kind === 'join' && data.startingJobs?.[origin.hero]) {
         const member = [...s.party, ...s.reserve].find(m => m.id === origin.hero);
         const defaultJob = data.heroes[origin.hero]?.job;
-        if (member && defaultJob !== undefined) member.job ??= defaultJob;
+        if (member && member.job === undefined && defaultJob !== undefined) {
+            member.job = defaultJob;
+            if (origin.jobLines) lines.push(...(origin.jobLines[defaultJob] ?? []));
+        }
     }
     s.node = node; s.puzzle = null;
+    delete s.activeQuestEvent;
     if (data.world.checkpoints.includes(node)) s.visited = s.visited.filter(previous => previous !== node);
     if (!s.visited.includes(node)) s.visited.push(node);
     lines.push(data.nodes[node]?.name ?? node);
@@ -215,25 +227,76 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
     else progressQuest(s, data, lines);
     const ev = data.nodes[node]?.event;
     if (!ev || (s.cleared.includes(node) && ev.kind !== 'rest')) return { state: s, lines, events };
+    playNodeEvent(s, data, ev, node, lines);
+    return { state: s, lines, events };
+}
+
+function completeSceneEvent(s: GameState, key: string): void {
+    if (s.activeQuestEvent === key) {
+        (s.questEventsPlayed ??= []).push(key);
+        delete s.activeQuestEvent;
+    } else s.cleared.push(key);
+}
+
+function currentQuestEvent(s: GameState, data: GameData): QuestSceneEvent | undefined {
+    return data.nodes[s.node]?.questEvents?.find(entry => entry.id === s.activeQuestEvent);
+}
+
+export function currentDialogue(s: GameState, data: GameData): { key: string; event: NodeEvent | undefined } {
+    const entry = currentQuestEvent(s, data);
+    return { key: entry?.id ?? s.node, event: entry?.event ?? data.nodes[s.node]?.event };
+}
+
+export function nextQuestEvent(s: GameState, data: GameData): QuestSceneEvent | undefined {
+    if (s.battle || s.activeQuestEvent || s.puzzle && !solved(s.puzzle)) return undefined;
+    return data.nodes[s.node]?.questEvents?.find(candidate => {
+        const progress = s.sideQuests?.[candidate.questId];
+        const phase = progress?.phase;
+        return (candidate.questId === s.quest.questId || candidate.questId === data.mvpQuest?.id
+            || phase === 'ACTIVE' || phase === 'READY' || phase === 'COMPLETED')
+            && !s.questEventsPlayed?.includes(candidate.id)
+            && (candidate.after ?? []).every(id => s.questEventsPlayed?.includes(id))
+            && (candidate.afterObjectives ?? []).every(id => (progress?.progress[id] ?? 0) > 0)
+            && (candidate.requires ?? []).every(flag => s.flags.includes(flag));
+    });
+}
+
+function playQuestEvents(s: GameState, data: GameData, lines: string[], interact = false): void {
+    for (let entry = nextQuestEvent(s, data); entry; entry = nextQuestEvent(s, data)) {
+        if (!interact && (entry.event.kind === 'battle' || entry.event.kind === 'puzzle')) break;
+        s.activeQuestEvent = entry.id;
+        playNodeEvent(s, data, entry.event, entry.id, lines);
+        updateLocationObjectives(s, data);
+    }
+}
+
+function playNodeEvent(s: GameState, data: GameData, ev: NodeEvent, key: string, lines: string[]): void {
+    const mvpQuest = data.mvpQuest?.id === s.quest.questId ? data.mvpQuest : undefined;
     const said: string[] | undefined = 'lines' in ev ? ev.lines : undefined;
-    if (said) lines.push(...said);
+    const checkpoint = ev.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== 'village.clinic';
+    if (said && !checkpoint) lines.push(...said);
     switch (ev.kind) {
-        case 'talk': s.cleared.push(node); break;
-        case 'rest': restore(s, data); break;
+        case 'talk':
+            if (s.activeQuestEvent === undefined || !ev.choices?.length) completeSceneEvent(s, key);
+            break;
+        case 'rest':
+            if (s.activeQuestEvent === key) completeSceneEvent(s, key);
+            if (!checkpoint) restore(s, data);
+            break;
         case 'join':
             if (![...s.party, ...s.reserve].some(member => member.id === ev.hero)) {
                 const member = newMember(data, ev.hero);
                 (s.party.length < 4 ? s.party : s.reserve).push(member);
             }
-            s.cleared.push(node);
+            completeSceneEvent(s, key);
             achieve(s, data, ev.step, lines);
             if (data.partyFlag.members.every(id => [...s.party, ...s.reserve].some(m => m.id === id))) { setFlag(s, data.partyFlag.flag); lines.push('Le groupe est au complet.'); }
             break;
         case 'chest':
             s.inventory[ev.item] = (s.inventory[ev.item] ?? 0) + 1;
-            setFlag(s, ev.flag); s.cleared.push(node); achieve(s, data, ev.step, lines);
+            setFlag(s, ev.flag); completeSceneEvent(s, key); achieve(s, data, ev.step, lines);
             break;
-        case 'puzzle': s.puzzle = newPuzzle(ev.puzzle); break;
+        case 'puzzle': s.puzzle = newPuzzle(ev.puzzle, ev.layout); break;
         case 'battle': case 'boss': {
             const id = ev.kind === 'boss' ? data.boss.unit.definitionId : ev.encounter;
             const { enemies, balance } = campaignEncounter(data, id, s.rulesetVersion, s.party.length === 4, s.difficulty);
@@ -244,22 +307,22 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
                 units: [...s.party.map(m => heroUnit(data, m)), ...enemies], difficulty: s.difficulty,
                 inventory: s.inventory, ...(balance === undefined ? {} : { balance }), tutorialRecruitDone: !tutorial
             });
-            s.battleNode = node;
+            s.battleNode = s.node;
             break;
         }
     }
-    return { state: s, lines, events };
 }
 
 function endBattle(s: GameState, data: GameData, lines: string[]): void {
     const b = s.battle;
     const node = s.battleNode;
     if (!b || !node) return;
-    const ev = data.nodes[node]?.event;
+    const { key, event: ev } = currentDialogue(s, data);
     for (const m of s.party) { const u = b.units.find(x => x.id === m.id); if (u) { m.hp = u.hp; m.mp = u.mp; } }
     s.inventory = { ...b.inventory };
     s.battle = null; s.battleNode = null;
     if (b.outcome === 'defeat') {
+        delete s.activeQuestEvent;
         const back = respawnAfterDefeat(data.world, s.visited);
         restore(s, data);
         s.node = back;
@@ -267,7 +330,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
         lines.push('Le groupe est vaincu…', `Retour à : ${data.nodes[back]?.name ?? back}.`);
         return;
     }
-    if (b.outcome === 'escaped') { lines.push('Le groupe a fui.'); return; }
+    if (b.outcome === 'escaped') { delete s.activeQuestEvent; lines.push('Le groupe a fui.'); return; }
     for (const m of s.party) if (m.hp <= 0) m.hp = 1;
     for (const r of b.recruited) {
         const id = ev?.kind === 'battle' ? ev.encounter : data.boss.unit.definitionId;
@@ -281,7 +344,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
     }
     lines.push('Victoire !');
     if (ev?.kind === 'boss') {
-        s.cleared.push(node);
+        completeSceneEvent(s, key);
         const quest = data.mvpQuest?.id === s.quest.questId ? data.mvpQuest : undefined;
         if (quest) {
             if (quest.boss.id === data.boss.unit.definitionId) achieve(s, data, quest.boss.step, lines);
@@ -314,7 +377,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
     const needsRecruit = data.mvpQuest?.id !== s.quest.questId && ev?.kind === 'battle' && ev.tutorialRecruit === true;
     if (needsRecruit && b.recruited.length === 0) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
     if (needsRecruit) achieve(s, data, 'recruit_mossling', lines);
-    s.cleared.push(node);
+    completeSceneEvent(s, key);
 }
 
 function replayTiles(map: TileMap, from: TilePoint, to: TilePoint): boolean {
@@ -366,18 +429,44 @@ function gridAction(input: GameState, data: GameData, action: GridAction): StepR
     return { state: structuredClone({ ...state, puzzle: null }), lines: [], events: [] };
 }
 
+export function canInteract(state: GameState, data: GameData): boolean {
+    if (state.battle) return false;
+    if (!state.grid) return true;
+    const anchor = data.mapLocations?.[state.node];
+    if (!anchor || state.grid.mapId !== anchor.mapId) return false;
+    const at = state.puzzle?.kind === 'blocks' && solved(state.puzzle)
+        ? blockTile(anchor.at, ...state.puzzle.player) : anchor.at;
+    return Math.abs(at.x - state.grid.at.x) + Math.abs(at.y - state.grid.at.y) <= 1;
+}
+
 function playAction(input: GameState, data: GameData, a: GameAction): StepResult {
+    if (a.type === 'interact') {
+        if (!canInteract(input, data)) return { state: input, lines: [], events: [] };
+        const state = structuredClone(input);
+        const lines: string[] = [];
+        playQuestEvents(state, data, lines, true);
+        return { state: lines.length || state.activeQuestEvent !== input.activeQuestEvent
+            || state.questEventsPlayed?.length !== input.questEventsPlayed?.length ? state : input, lines, events: [] };
+    }
+    if (a.type === 'rest') {
+        const event = data.nodes[input.node]?.event;
+        if (!canInteract(input, data) || event?.kind !== 'rest') return { state: input, lines: [], events: [] };
+        const state = structuredClone(input);
+        restore(state, data);
+        return { state, lines: [...event.lines], events: [] };
+    }
     if (a.type === 'walk' || a.type === 'use_exit') return gridAction(input, data, a);
     if (a.type === 'choose_dialogue') {
-        const dialogue = data.nodes[input.node]?.event;
+        const { key, event: dialogue } = currentDialogue(input, data);
         const choice = dialogue?.kind === 'talk' ? dialogue.choices?.find(entry => entry.id === a.choiceId) : undefined;
-        if (input.battle || !choice || Object.hasOwn(input.dialogueChoices, input.node)
+        if (!canInteract(input, data) || !choice || Object.hasOwn(input.dialogueChoices, key)
             || (choice.requires ?? []).some(flag => !input.flags.includes(flag))) {
             return { state: input, lines: ['Choix indisponible.'], events: [] };
         }
         const state = structuredClone(input);
         const lines = [...(choice.lines ?? [])];
-        state.dialogueChoices[state.node] = choice.id;
+        state.dialogueChoices[key] = choice.id;
+        if (state.activeQuestEvent === key) completeSceneEvent(state, key);
         setFlag(state, choice.flag);
         if (choice.step !== undefined) achieve(state, data, choice.step, lines);
         return { state, lines, events: [{ type: 'dialogue_choice', targetId: choice.id }] };
@@ -410,7 +499,7 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         if (boss && bossDef && boss.skills === undefined && boss.definitionId === data.boss.unit.definitionId) {
             boss.skills = [...new Set(Object.values(bossDef.phases).flat())];
         }
-        const event = s.battleNode === null ? undefined : data.nodes[s.battleNode]?.event;
+        const { event } = currentDialogue(s, data);
         const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
         const rules: Rules = {
             ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !b.tutorialRecruitDone,
@@ -421,7 +510,7 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         const players = a.commands.filter(c => b.units.find(u => u.id === c.actorId)?.team === 'player');
         const r = resolveRound(b, [...players, ...enemyCommands(b, rules, bossDef)], rules);
         s.battle = r.battle;
-        const lines: string[] = [];
+        const lines = r.events.flatMap(event => event.type === 'boss_phase' ? data.bossPhaseLines?.[event.reason ?? ''] ?? [] : []);
         if (r.battle.outcome !== 'ongoing') endBattle(s, data, lines);
         return { state: s, lines, events: r.events };
     }
@@ -437,14 +526,15 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         const stats = maxStats(data, member);
         member.hp = Math.min(member.hp, stats.hp);
         member.mp = Math.min(member.mp, stats.mp);
-        return { state, lines: [], events: [] };
+        return { state, lines: [...(event.jobLines?.[a.job] ?? [])], events: [] };
     }
     if (a.type === 'collect_quest_item') return collectQuestItem(input, data, a.itemId);
     if (a.type === 'claim_quest') return claimSideQuest(input, data, a.questId);
     if (!input.puzzle) return { state: input, lines: [], events: [] };
     const s = structuredClone(input);
     const p = s.puzzle as PuzzleState;
-    if (a.type === 'reset_puzzle') s.puzzle = newPuzzle(p.kind);
+    const { key, event: ev } = currentDialogue(s, data);
+    if (a.type === 'reset_puzzle') s.puzzle = newPuzzle(p.kind, ev?.kind === 'puzzle' ? ev.layout : undefined);
     else if (a.type === 'push' && p.kind === 'blocks') s.puzzle = pushMove(p, a.dir);
     else if (a.type === 'press' && p.kind === 'switches') s.puzzle = press(p, a.index);
     const anchor = data.mapLocations?.[s.node];
@@ -452,9 +542,9 @@ function playAction(input: GameState, data: GameData, a: GameAction): StepResult
         s.grid.at = blockTile(anchor.at, ...s.puzzle.player);
     }
     const lines: string[] = [];
-    const ev = data.nodes[s.node]?.event;
-    if (s.puzzle && solved(s.puzzle) && ev?.kind === 'puzzle' && !s.cleared.includes(s.node)) {
-        setFlag(s, ev.flag); s.cleared.push(s.node); achieve(s, data, ev.step, lines);
+    if (s.puzzle && solved(s.puzzle) && ev?.kind === 'puzzle' && !s.cleared.includes(key)) {
+        if (s.activeQuestEvent === key) s.puzzle = null;
+        setFlag(s, ev.flag); completeSceneEvent(s, key); achieve(s, data, ev.step, lines);
         lines.push('Énigme résolue : un passage s\'ouvre.');
     }
     return { state: s, lines, events: [] };
@@ -502,13 +592,17 @@ export function step(input: GameState, data: GameData, action: GameAction): Step
     const result = playAction(input, data, action);
     const position = gridPosition(result.state, data);
     const location = data.mapLocations?.[result.state.node];
-    const atLocation = !result.state.grid || action.type === 'push' || (position && location?.mapId === position.mapId && samePoint(location.at, position.at));
+    const atLocation = !result.state.grid || action.type === 'push' || action.type === 'choose_dialogue'
+        || (action.type === 'battle' && input.node === result.state.node && canInteract(result.state, data)) || (position && location?.mapId === position.mapId && samePoint(location.at, position.at));
     if (result.state !== input && atLocation && (action.type === 'move' || action.type === 'walk' || action.type === 'use_exit'
         || !result.state.battle) && action.type !== 'collect_quest_item') {
         updateLocationObjectives(result.state, data);
         if (data.flameReturn && result.state.sideQuests?.['quest_retour']?.phase === 'READY'
             && input.sideQuests?.['quest_retour']?.phase !== 'READY') {
             result.lines.push(...data.flameReturn);
+        }
+        if (action.type !== 'battle') {
+            playQuestEvents(result.state, data, result.lines);
         }
     }
     return result;

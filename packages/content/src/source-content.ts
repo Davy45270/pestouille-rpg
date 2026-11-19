@@ -12,6 +12,7 @@ export type SourceContent = Record<Collection, unknown[]>;
 interface References {
     maps: readonly string[];
     bosses: readonly string[];
+    encounters?: readonly string[];
     speakers?: readonly string[];
     puzzles?: readonly string[];
 }
@@ -66,7 +67,7 @@ export function sourceContentErrors(bundle: SourceContent, references: Reference
     const speakers = new Set(references.speakers);
     const puzzles = new Set(references.puzzles);
     const targets = {
-        visit: maps, defeat: new Set([...ids.creatures, ...ids.encounters, ...bosses]),
+        visit: maps, defeat: new Set([...ids.creatures, ...ids.encounters, ...bosses, ...references.encounters ?? []]),
         recruit: ids.creatures, collect: ids.items, talk: speakers, solve: puzzles
     };
     const itemEffects = new Set(['heal', 'recruit_bonus']);

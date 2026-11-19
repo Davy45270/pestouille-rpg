@@ -23,7 +23,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { solveMap, statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { solveMap, statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
 import mvpQuestSource from '../../../content/v1.0/quests/quest_first_flame.json' with { type: 'json' };
@@ -44,7 +44,7 @@ export interface Scene {
     mvpEncounters?: Record<string, { balance: EncounterBalance; tacticalBalance?: EncounterBalance; reinforcements: Encounter['enemies'] }>;
     quest: string; boss: string; bossStats: Stats; summons: Record<string, { creatureId: string; level: number }>;
     heroes: Record<string, HeroScene>; startParty: string[]; partyFlag: { flag: string; members: string[] };
-    nodes: Record<string, { name: string; dialogueId?: string; event?: NodeEvent }>;
+    nodes: Record<string, { name: string; dialogueId?: string; dialogueIds?: string[]; event?: NodeEvent; questEvents?: QuestSceneEvent[] }>;
 }
 type GraphOverlay = Pick<WorldGraph, 'start' | 'gates' | 'grants'>;
 export type WorldFile = GraphOverlay | (GraphOverlay & {
@@ -140,18 +140,37 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         boss: { id: resolveBossId(defeat.targetId), step: defeat.id },
         rewards: { xp: mvpQuestSource.rewards.xp, gold: mvpQuestSource.rewards.gold, items: [], itemStacks: mvpQuestSource.rewards.items }
     };
-    const nodes = Object.fromEntries(Object.entries(scene.nodes).map(([id, node]) => {
-        const { dialogueId, event } = node;
-        if (dialogueId === undefined) return [id, node];
-        const lines = dictionary[dialogueId]?.[locale];
-        if (lines === undefined || event === undefined) throw new Error(`Dialogue inconnu ou sans événement : ${dialogueId}`);
-        return [id, { name: node.name, dialogueId, event: { ...event, lines: [...lines] } }];
-    }));
+    const localizedLines = (id: string): string[] => {
+        const entry = dictionary[id];
+        if (!entry || entry.fr.length !== entry.en.length) throw new Error(`Dialogue inconnu ou incomplet : ${id}`);
+        return [...entry[locale]];
+    };
+    function localizedEvent(event: NodeEvent, dialogueIds: readonly string[]): NodeEvent {
+        const localized = dialogueIds.length === 0 ? event : { ...event, lines: dialogueIds.flatMap(localizedLines) };
+        if (localized.kind === 'join' && localized.jobDialogues) {
+            return { ...localized, jobLines: Object.fromEntries(Object.entries(localized.jobDialogues).map(
+                ([job, id]) => [job, localizedLines(id)])) };
+        }
+        if (localized.kind !== 'talk' || !localized.choices) return localized;
+        return { ...localized, choices: localized.choices.map(choice => {
+            if (choice.dialogueId === undefined) return choice;
+            const lines = localizedLines(choice.dialogueId);
+            return locale === 'fr' ? { ...choice, lines } : { ...choice, label: lines[0] ?? choice.id, lines };
+        }) };
+    }
+    const nodes = Object.fromEntries(Object.entries(scene.nodes).map(([id, node]) => [id, {
+        name: node.name,
+        ...(node.event === undefined ? {} : { event: localizedEvent(node.event, node.dialogueIds ?? (node.dialogueId === undefined ? [] : [node.dialogueId])) }),
+        ...(node.questEvents === undefined ? {} : { questEvents: node.questEvents.map(entry =>
+            ({ ...entry, event: localizedEvent(entry.event, entry.dialogueId === undefined ? [] : [entry.dialogueId]) })) })
+    }]));
+    const phaseLines = dictionary.roncier_phases?.[locale] ?? [];
     const mage = jobs['mage'], healer = jobs['healer'];
     const startingJobs = mage && healer ? { lila: { mage, healer } } : {};
     const data: GameData = {
         world: toWorld(world), mvpQuest, sideQuests, maps, mapLocations, startingJobs,
         flameReturn: [...dialogues.retour_eglantine[locale]],
+        bossPhaseLines: { B: phaseLines.slice(0, 2), C: phaseLines.slice(2) },
         flameEpilogue: locale === 'fr' ? 'La première flamme est revenue. Il en reste six à rallumer.'
             : 'The first flame has returned. Six more remain to be lit.',
         quest: { id: quest.id, steps: quest.steps, rewards: quest.rewards },

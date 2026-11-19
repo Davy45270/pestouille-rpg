@@ -10,6 +10,8 @@ export const job: ValidateFunction<unknown>;
 export const mapDecor: ValidateFunction<unknown>;
 export const mapLocations: ValidateFunction<unknown>;
 export const mvpEncounter: ValidateFunction<unknown>;
+export const personnages: ValidateFunction<unknown>;
+export const questSceneEvents: ValidateFunction<unknown>;
 export const quest: ValidateFunction<unknown>;
 export const sceneEvent: ValidateFunction<unknown>;
 export const skill: ValidateFunction<unknown>;

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "#/$defs/id" },
+      "questId": { "$ref": "#/$defs/id" },
+      "dialogueId": { "$ref": "#/$defs/id" },
+      "targetId": { "$ref": "#/$defs/id" },
+      "requires": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+      "afterObjectives": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+      "after": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+      "event": { "$ref": "scene-event.schema.json" }
+    },
+    "required": ["id", "questId", "event"],
+    "additionalProperties": false
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$" }
+  }
+}

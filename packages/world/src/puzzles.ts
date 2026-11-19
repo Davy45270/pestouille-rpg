@@ -23,7 +23,8 @@ export const newBlocks = (): BlocksState => ({
     kind: 'blocks', map: ['######', '#....#', '#....#', '#....#', '######'], player: [1, 1], block: [2, 2], plate: [3, 3], moves: 0
 });
 export const newSwitches = (): SwitchesState => ({ kind: 'switches', on: [false, false, false, false], presses: 0 });
-export const newPuzzle = (id: 'blocks' | 'switches'): PuzzleState => (id === 'blocks' ? newBlocks() : newSwitches());
+export const newPuzzle = (id: 'blocks' | 'switches', layout?: 'fresque'): PuzzleState =>
+    id === 'blocks' ? newBlocks() : layout === 'fresque' ? { kind: 'switches', on: [false, false, false], presses: 0 } : newSwitches();
 
 const floor = (s: BlocksState, x: number, y: number): boolean => s.map[y]?.[x] === '.';
 

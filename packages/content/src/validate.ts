@@ -2,7 +2,7 @@ import { validateQuestDependencies, type Failure, type Result } from '@pestouill
 // Validation du contenu : schémas JSON (ajv, brouillon 2020-12, propriétés inconnues refusées) puis références croisées.
 import {
     boss, creature, dialogues as checkDialogues, encounter, encounterBalance as checkBalance,
-    item, job, mvpEncounter as checkMvp, quest, sceneEvent as checkEvent, skill
+    item, job, mvpEncounter as checkMvp, quest, questSceneEvents as checkQuestEvents, sceneEvent as checkEvent, skill
 } from './generated/validators.mjs';
 
 export interface ContentBundle {
@@ -81,18 +81,52 @@ export function sceneContentErrors(scene: unknown, script: unknown, bundle?: Con
     if (!checkDialogues(script)) for (const error of checkDialogues.errors ?? []) {
         errors.push(`dialogues${error.instancePath}: ${error.message ?? ''}`);
     }
-    for (const [node, definition] of Object.entries((field(scene, 'nodes') ?? {}) as Rec)) {
-        const dialogueId = field(definition, 'dialogueId');
-        if (dialogueId !== undefined && (typeof dialogueId !== 'string' || field(script, dialogueId) === undefined || field(definition, 'event') === undefined)) {
-            errors.push(`scène/${node}: dialogue inconnu`);
-        }
-        const event = field(definition, 'event');
-        if (event !== undefined && !checkEvent(event)) errors.push(`scène/${node}: événement déclaratif invalide`);
+    const playedIds = new Set<string>();
+    const dependencies: [string, string][] = [];
+    const verifyDialogue = (path: string, id: unknown): void => {
+        if (typeof id !== 'string' || field(script, id) === undefined) errors.push(`${path}: dialogue inconnu`);
+    };
+    const verifyEvent = (path: string, event: unknown): void => {
         const encounter = field(event, 'encounter');
         if (typeof encounter === 'string' && knownEncounters && !knownEncounters.has(encounter)) {
-            errors.push(`scène/${node}: rencontre inconnue ${encounter}`);
+            errors.push(`${path}: rencontre inconnue ${encounter}`);
+        }
+        for (const choice of records(field(event, 'choices'))) {
+            if (choice.dialogueId !== undefined) verifyDialogue(path, choice.dialogueId);
+        }
+        for (const id of Object.values((field(event, 'jobDialogues') ?? {}) as Rec)) verifyDialogue(path, id);
+    };
+    for (const [node, definition] of Object.entries((field(scene, 'nodes') ?? {}) as Rec)) {
+        const path = `scène/${node}`;
+        const dialogueId = field(definition, 'dialogueId');
+        const event = field(definition, 'event');
+        if (dialogueId !== undefined) {
+            if (event === undefined) errors.push(`${path}: dialogue inconnu`);
+            else verifyDialogue(path, dialogueId);
+        }
+        const dialogueIds = field(definition, 'dialogueIds');
+        if (dialogueIds !== undefined) {
+            if (!Array.isArray(dialogueIds) || event === undefined) errors.push(`${path}: liste de dialogues invalide`);
+            else for (const id of dialogueIds) verifyDialogue(path, id);
+        }
+        if (event !== undefined && !checkEvent(event)) errors.push(`${path}: événement déclaratif invalide`);
+        verifyEvent(path, event);
+        const questEvents = field(definition, 'questEvents');
+        if (questEvents !== undefined && !checkQuestEvents(questEvents)) {
+            errors.push(`${path}: événements de quête invalides`);
+            continue;
+        }
+        for (const entry of records(questEvents)) {
+            const id = idOf(entry);
+            const eventPath = `${path}/${id}`;
+            if (playedIds.has(id)) errors.push(`${eventPath}: identifiant d’événement en double`);
+            playedIds.add(id);
+            for (const dependency of strings(entry.after)) dependencies.push([eventPath, dependency]);
+            if (entry.dialogueId !== undefined) verifyDialogue(eventPath, entry.dialogueId);
+            verifyEvent(eventPath, entry.event);
         }
     }
+    for (const [path, id] of dependencies) if (!playedIds.has(id)) errors.push(`${path}: événement précédent inconnu ${id}`);
     const bounds = (id: string, profile: { offense: [number, number] }): void => {
         const [min, max] = profile.offense;
         if (min > max) errors.push(`équilibrage/${id}: bornes inversées`);

@@ -1,4 +1,4 @@
-import { collectibleQuestItems, exits, gridExits, gridPosition, maxStats, memberSkills, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
+import { canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
 import { REGION_LABELS, regionOf } from '@pestouille/renderer-phaser/layout';
 import { directions, remapper, type Options } from './options';
 import { commands, foeArt, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
@@ -113,6 +113,7 @@ export class Panel {
     }
 
     render(s: GameState, d: GameData): void {
+        if (this.fiche === 'dialogue' && (s.battle || s.puzzle && !solved(s.puzzle))) this.fiche = undefined;
         const region = regionOf(s.node);
         document.body.dataset.mode = s.battle ? 'combat' : s.puzzle ? 'enigme' : s.finished ? 'fin' : 'exploration';
         document.body.dataset.node = s.node;
@@ -180,11 +181,23 @@ export class Panel {
             a.append(row);
             const other = node('div', undefined, 'rangee discret');
             const event = d.nodes[s.node]?.event;
-            const at = d.mapLocations?.[s.node]?.at;
-            const close = at && position && Math.abs(at.x - position.at.x) + Math.abs(at.y - position.at.y) <= 1;
-            if ((!position || close) && (event?.kind === 'talk' || event?.kind === 'join')) {
-                const dialogue = button('Parler', () => { this.opener = dialogue; this.ouvrir('dialogue', s, d); });
-                other.append(dialogue);
+            const pending = nextQuestEvent(s, d)?.event;
+            if (canInteract(s, d)) {
+                if (pending?.kind === 'battle' || pending?.kind === 'puzzle') {
+                    other.append(button(pending.kind === 'battle' ? 'Affronter' : 'Examiner', () => {
+                        this.act({ type: 'interact' });
+                    }));
+                } else if (event?.kind === 'talk' || event?.kind === 'join' || s.activeQuestEvent || pending) {
+                    const dialogue = button('Parler', () => {
+                        this.opener = dialogue;
+                        this.ouvrir('dialogue', s, d);
+                        this.act({ type: 'interact' });
+                    });
+                    other.append(dialogue);
+                }
+                if (event?.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== 'village.clinic') {
+                    other.append(button('Se reposer', () => { this.act({ type: 'rest' }); }));
+                }
             }
             for (const itemId of collectibleQuestItems(s, d)) {
                 other.append(button(`Ramasser : ${d.names[itemId] ?? itemId}`, () => {
@@ -309,7 +322,7 @@ export class Panel {
     }
 
     private dialogue(p: HTMLElement, s: GameState, d: GameData): void {
-        const event = d.nodes[s.node]?.event;
+        const { key, event } = currentDialogue(s, d);
         const intro = d.nodes[d.world.start]?.event;
         const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
         const eglantine = speaker === 'Églantine' || !speaker;
@@ -322,10 +335,10 @@ export class Panel {
         for (const line of lines) words.append(node('p', line));
         card.append(spriteImage('panneau-dialogue'), spriteImage(art, speaker ?? 'Églantine'), words);
         p.append(card);
-        if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, s.node)) {
+        if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)) {
             for (const choice of event.choices ?? []) {
                 if ((choice.requires ?? []).every(flag => s.flags.includes(flag))) {
-                    p.append(button(d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }));
+                    p.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }));
                 }
             }
         }

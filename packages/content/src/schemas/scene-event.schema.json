@@ -2,17 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "oneOf": [
     {"type": "object", "properties": {"kind": {"const": "talk"}, "lines": {"$ref": "#/$defs/lines"}, "speaker": {"type": "string"}, "choices": {"type": "array", "items": {"$ref": "#/$defs/choice"}}}, "required": ["kind", "speaker", "lines"], "additionalProperties": false},
-    {"type": "object", "properties": {"kind": {"const": "join"}, "lines": {"$ref": "#/$defs/lines"}, "hero": {"$ref": "#/$defs/id"}, "step": {"$ref": "#/$defs/id"}}, "required": ["kind", "hero", "step", "lines"], "additionalProperties": false},
+    {"type": "object", "properties": {"kind": {"const": "join"}, "lines": {"$ref": "#/$defs/lines"}, "hero": {"$ref": "#/$defs/id"}, "jobDialogues": {"type": "object", "additionalProperties": {"$ref": "#/$defs/id"}}, "step": {"$ref": "#/$defs/id"}}, "required": ["kind", "hero", "step", "lines"], "additionalProperties": false},
     {"type": "object", "properties": {"kind": {"const": "rest"}, "lines": {"$ref": "#/$defs/lines"}}, "required": ["kind", "lines"], "additionalProperties": false},
     {"type": "object", "properties": {"kind": {"const": "battle"}, "lines": {"$ref": "#/$defs/lines"}, "encounter": {"$ref": "#/$defs/id"}, "tutorialRecruit": {"type": "boolean"}, "recruitment": {"$ref": "#/$defs/recruitment"}}, "required": ["kind", "encounter"], "additionalProperties": false},
-    {"type": "object", "properties": {"kind": {"const": "puzzle"}, "lines": {"$ref": "#/$defs/lines"}, "puzzle": {"enum": ["blocks", "switches"]}, "step": {"$ref": "#/$defs/id"}, "flag": {"$ref": "#/$defs/id"}}, "required": ["kind", "puzzle", "step", "flag", "lines"], "additionalProperties": false},
+    {"type": "object", "properties": {"kind": {"const": "puzzle"}, "lines": {"$ref": "#/$defs/lines"}, "puzzle": {"enum": ["blocks", "switches"]}, "layout": {"const": "fresque"}, "step": {"$ref": "#/$defs/id"}, "flag": {"$ref": "#/$defs/id"}}, "required": ["kind", "puzzle", "step", "flag", "lines"], "additionalProperties": false},
     {"type": "object", "properties": {"kind": {"const": "chest"}, "lines": {"$ref": "#/$defs/lines"}, "item": {"$ref": "#/$defs/id"}, "flag": {"$ref": "#/$defs/id"}, "step": {"$ref": "#/$defs/id"}}, "required": ["kind", "item", "flag", "step", "lines"], "additionalProperties": false},
     {"type": "object", "properties": {"kind": {"const": "boss"}, "lines": {"$ref": "#/$defs/lines"}, "step": {"$ref": "#/$defs/id"}, "then": {"$ref": "#/$defs/id"}}, "required": ["kind", "step", "then", "lines"], "additionalProperties": false}
   ],
   "$defs": {
     "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$"},
     "lines": {"type": "array", "items": {"type": "string"}},
-    "choice": {"type": "object", "properties": {"id": {"$ref": "#/$defs/id"}, "requires": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "flag": {"$ref": "#/$defs/id"}, "step": {"$ref": "#/$defs/id"}, "lines": {"$ref": "#/$defs/lines"}}, "required": ["id", "flag"], "additionalProperties": false},
+    "choice": {"type": "object", "properties": {"id": {"$ref": "#/$defs/id"}, "requires": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "dialogueId": {"$ref": "#/$defs/id"}, "label": {"type": "string", "minLength": 1}, "flag": {"$ref": "#/$defs/id"}, "step": {"$ref": "#/$defs/id"}, "lines": {"$ref": "#/$defs/lines"}}, "required": ["id", "flag"], "additionalProperties": false},
     "recruitment": {"type": "object", "properties": {"flag": {"$ref": "#/$defs/id"}, "minMastery": {"type": "integer", "minimum": 0}}, "required": ["flag", "minMastery"], "additionalProperties": false}
   }
 }

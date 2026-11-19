@@ -154,3 +154,45 @@ it('[E566] le type du snapshot public respecte le contrat source au typage', () 
         playtimeTicks: number;
     }>();
 });
+
+it('une sauvegarde sans événements de quête reprend ses anciens choix et enregistre les suivants', () => {
+    const original = { ...newGame(data, 'migration'), dialogueChoices: { 'village.place': 'ancien_choix' } };
+    const restored = deserialize(serialize(original));
+    expect(restored.dialogueChoices).toEqual(original.dialogueChoices);
+    expect(restored.questEventsPlayed).toBeUndefined();
+    const adapted = { ...data, nodes: { ...data.nodes, 'village.place': {
+        name: 'Place', questEvents: [{ id: 'nouveau_dialogue', questId: original.quest.questId,
+            event: { kind: 'talk' as const, speaker: 'Pestouille', lines: ['Bonjour !'], choices: [
+                { id: 'reponse', flag: 'repondu', lines: ['À bientôt !'] }
+            ] } }]
+    } } };
+    const started = step(restored, adapted, { type: 'interact' });
+    expect(started.lines).toEqual(['Bonjour !']);
+    const resumed = deserialize(serialize(started.state));
+    const chosen = step(resumed, adapted, { type: 'choose_dialogue', choiceId: 'reponse' }).state;
+    const loaded = deserialize(serialize(chosen));
+    expect(loaded.dialogueChoices).toEqual({ ...original.dialogueChoices, nouveau_dialogue: 'reponse' });
+    expect(loaded.questEventsPlayed).toEqual(['nouveau_dialogue']);
+    expect(step(loaded, adapted, { type: 'interact' }).lines).toEqual([]);
+});
+
+it('enchaîne deux choix distincts au même lieu et conserve les deux après une reprise', () => {
+    const start = newGame(data, 'deux-dialogues');
+    const key = start.node;
+    const adapted = { ...data, nodes: { ...data.nodes, [key]: {
+        name: 'Place', questEvents: ['premier_echange', 'second_echange'].map(id => ({
+            id, questId: start.quest.questId, event: { kind: 'talk' as const, speaker: 'Pestouille',
+                lines: [id], choices: [{ id: 'accepter', flag: id, lines: [`Réponse à ${id}.`] }] }
+        }))
+    } } };
+    const opening = step(start, adapted, { type: 'interact' });
+    expect(opening.lines).toEqual(['premier_echange']);
+    const choice = { type: 'choose_dialogue', choiceId: 'accepter' } as const;
+    const first = step(opening.state, adapted, choice);
+    expect(first.lines).toEqual(['Réponse à premier_echange.', 'second_echange']);
+    const second = step(deserialize(serialize(first.state)), adapted, choice);
+    expect(second.lines).toEqual(['Réponse à second_echange.']);
+    expect(second.state.dialogueChoices).toEqual({ premier_echange: 'accepter', second_echange: 'accepter' });
+    expect(step(second.state, adapted, { type: 'interact' }).state).toBe(second.state);
+    expect(start.dialogueChoices).toEqual({});
+});
