@@ -20,7 +20,8 @@ const DECLARED: Record<string, Suite> = {
     'simulation.test.ts': 'simulation',
     'world.test.ts': 'simulation',
     'slice.test.ts': 'simulation',
-    'web-assets.test.ts': 'atlas'
+    'web-assets.test.ts': 'atlas',
+    'atlas-generation.test.ts': 'atlas'
 };
 const usesFastCheck = /from\s+['"]fast-check['"]/;
 

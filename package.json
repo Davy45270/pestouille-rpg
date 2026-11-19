@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
+    "@jsquash/webp": "1.5.0",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
     "@vitest/coverage-v8": "5.1.0",
@@ -51,5 +52,8 @@
     "@pestouille/content": "0.1.0",
     "@pestouille/engine": "0.1.0",
     "phaser": "4.2.1"
+  },
+  "overrides": {
+    "wasm-feature-detect": "1.9.0"
   }
 }
