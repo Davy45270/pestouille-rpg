@@ -17,6 +17,7 @@ import quest_moussin from '../../../content/v1.0/quests/quest_moussin.json' with
 import quest_oree from '../../../content/v1.0/quests/quest_oree.json' with { type: 'json' };
 import quest_potager from '../../../content/v1.0/quests/quest_potager.json' with { type: 'json' };
 import quest_provisions from '../../../content/v1.0/quests/quest_provisions.json' with { type: 'json' };
+import quest_relais from '../../../content/v1.0/quests/quest_relais.json' with { type: 'json' };
 import quest_retour from '../../../content/v1.0/quests/quest_retour.json' with { type: 'json' };
 import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with { type: 'json' };
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
@@ -31,7 +32,7 @@ import mvpAttack from '../../../content/v1.0/skills/basic_attack.json' with { ty
 import localisation from '../../../content/v1.0/localisation.json' with { type: 'json' };
 
 interface Creature extends Pick<FoeDef, 'elements' | 'statusImmunities'> { id: string; name: string; element: FoeDef['element']; recruitable: boolean; baseChance: number; baseStats: Stats }
-interface Job { id: string; skills: string[]; growth: Stats }
+interface Job { id: string; name: string; skills: string[]; growth: Stats }
 interface Item { id: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number }
 interface Skill extends SkillDef { name: string }
 interface Encounter { id: string; enemies: { creatureId: string; level: number }[]; rewards: { xp: number; gold: number } }
@@ -59,7 +60,8 @@ export function toWorld(w: WorldFile): WorldGraph {
     return { ...graph, transitions: graph.transitions.map(([from, to]) => [from ?? '', to ?? '']) };
 }
 
-const sideQuests = [quest_blocs, quest_camp, quest_clairiere, quest_lanternes, quest_moussin, quest_oree, quest_potager, quest_provisions, quest_retour, quest_reunion, quest_sanctuaire, quest_source, quest_vigie].map(compileSourceQuest);
+const sideQuestSources = [quest_blocs, quest_camp, quest_clairiere, quest_lanternes, quest_moussin, quest_oree, quest_potager, quest_provisions, quest_relais, quest_retour, quest_reunion, quest_sanctuaire, quest_source, quest_vigie];
+const sideQuests = sideQuestSources.map(compileSourceQuest);
 const checkLocations = validateLocations as ValidateFunction<Record<string, MapLocation>>;
 if (!checkLocations(locations)) throw new Error('Lieux du MVP invalides');
 const mapLocations: Record<string, MapLocation> = locations;
@@ -123,6 +125,9 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     const def: BossDef = { phases: { A: phase('A'), B: phase('B'), C: phase('C') } };
     const namesById: Readonly<Record<string, string>> = locale === 'fr' ? localisation.fr : {};
     const names: Record<string, string> = { ...Object.fromEntries(Object.values(creatures).map(c => [c.id, namesById[c.id] ?? c.name])),
+        [scene.quest]: mvpQuestSource.title, [mvpQuestSource.id]: mvpQuestSource.title,
+        ...Object.fromEntries(sideQuestSources.map(q => [q.id, q.title])),
+        ...Object.fromEntries(Object.values(jobs).map(j => [j.id, namesById[j.id] ?? j.name])),
         ...Object.fromEntries(Object.values(items).map(i => [i.id, i.name])), ...Object.fromEntries(Object.values(skills).map(k => [k.id, k.name])),
         ...Object.fromEntries(Object.entries(scene.heroes).map(([id, h]) => [id, h.name])), [boss.id]: 'Roncier', rejeton: 'Rejeton' };
     const visit = mvpQuestSource.objectives.find(objective => objective.kind === 'visit' && objective.targetId === 'foret_murmures_overworld');

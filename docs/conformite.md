@@ -305,7 +305,7 @@ Le catalogue comprend les deux quêtes principales jouables, une par version. Le
 | E042 | [source-content.test.ts](../tests/unit/source-content.test.ts#L438) |
 | E043 | [source-content.test.ts](../tests/unit/source-content.test.ts#L327) |
 | E056 | [source-content.test.ts](../tests/unit/source-content.test.ts#L99) |
-| E063 | [source-content.test.ts](../tests/unit/source-content.test.ts#L90) |
+| E063 | [played-content.test.ts](../tests/unit/played-content.test.ts) |
 | E098 | [save.test.ts](../tests/unit/save.test.ts#L16) |
 | E106 | [source-content.test.ts](../tests/unit/source-content.test.ts#L20) |
 | E108 | [Script lint](../package.json) et [configuration plate](../eslint.config.mjs). Le pipeline existant appelle ce script. |
@@ -325,9 +325,9 @@ Le catalogue comprend les deux quêtes principales jouables, une par version. Le
 | E200 | [simulation.test.ts](../tests/unit/simulation.test.ts#L20) |
 | E218 | [source-content.test.ts](../tests/unit/source-content.test.ts#L327) |
 | E221 | [source-content.test.ts](../tests/unit/source-content.test.ts#L107) |
-| E222 | [source-content.test.ts](../tests/unit/source-content.test.ts#L90) |
+| E222 | [played-content.test.ts](../tests/unit/played-content.test.ts) |
 | E223 | [source-content.test.ts](../tests/unit/source-content.test.ts#L90) |
-| E224 | [source-content.test.ts](../tests/unit/source-content.test.ts#L120) |
+| E224 | [played-content.test.ts](../tests/unit/played-content.test.ts) |
 | E225 | [source-content.test.ts](../tests/unit/source-content.test.ts#L147) |
 | E227 | [source-content.test.ts](../tests/unit/source-content.test.ts#L385) |
 | E229 | [source-content.test.ts](../tests/unit/source-content.test.ts#L338) |
@@ -551,6 +551,8 @@ Le scénario navigateur existant s’arrête à la première défaite. Avec les 
 
 Les 16 plans JSON et le graphe original du slice proviennent de la spécification de David. Les tests régénèrent les 16 aperçus depuis les plans et comparent leurs empreintes aux fichiers texte d’origine. Trois plans sont chargés par le parcours du MVP. Le [document de règles](game-rules/cartes-et-parcours.md) précise les correspondances, les conditions de passage et les exemples de rejeu.
 
+La spécification originale (`docs/04_narration_et_regions.md.txt`) indique « MVP : village, forêt, sanctuaire racines, 4 héros, 12 ennemis, 6 espèces recrutables, 15 quêtes, 1 boss. » Un seul parcours utilise une seule version de La première flamme. La réserve du sanctuaire complète les treize quêtes secondaires existantes. Elle se débloque après La ronde des lanternes et demande deux herbes dans l’antichambre.
+
 ### Preuves
 
 | Exigence | Où c’est prouvé |
@@ -569,7 +571,7 @@ Les 16 plans JSON et le graphe original du slice proviennent de la spécificatio
 | E202 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
 | E209 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L55) |
 | E211 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
-| E224 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L75) |
+| E224 | [played-content.test.ts](../tests/unit/played-content.test.ts) · [parcours.spec.ts](../tests/e2e/parcours.spec.ts) |
 | E236 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L161) · [source-maps.test.ts](../tests/unit/source-maps.test.ts#L34) |
 | E240 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L131) |
 | E252 | [mvp-world.test.ts](../tests/unit/mvp-world.test.ts#L97) |

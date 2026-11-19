@@ -117,10 +117,9 @@ it('[E221] les quatre héros du slice conservent leur identité et leur métier'
     expect(data.heroes.nox?.skills).toContain('aimed_shot');
 });
 
-it('[E224][E404] quinze identifiants de quête, les deux premières flammes valides et le slice joue la sienne', () => {
+it('[E404] les contrats des quêtes source et des deux premières flammes restent distincts', () => {
     const quests = [...source.quests, ...slice.quests] as { id: string }[];
-    expect(quests).toHaveLength(15);
-    expect(new Set(quests.map(quest => quest.id)).size).toBe(15);
+    expect(new Set(quests.map(quest => quest.id)).size).toBe(quests.length);
     expect(sourceSchemaErrors('quest', entry(source.quests, 'quest_first_flame'))).toEqual([]);
     for (const quest of source.quests) {
         const plan = compileSourceQuest(quest);
@@ -393,13 +392,25 @@ it('[E227] le sanctuaire annonce le verrou et la quête possède un parcours san
 });
 
 it('la campagne classique joue sa première flamme et règle le butin intégral une seule fois', () => {
-    expect(newGame(data, 'première flamme source', 'v1.0').quest.questId).toBe('quest_first_flame');
-    const run = playSlice('première flamme source', data, 'v1.0');
+    const seed = 'première flamme source';
+    let played = newGame(data, seed, 'v1.0');
+    expect(played.quest.questId).toBe('quest_first_flame');
+    const run = playSlice(seed, data, 'v1.0');
+    let usedHerbs = 0;
+    for (const action of run.actions) {
+        const result = step(played, data, action);
+        played = result.state;
+        if (action.type !== 'battle') continue;
+        for (const entry of result.events) {
+            if (entry.type === 'heal' && action.commands.some(command => command.type === 'item'
+                && command.actorId === entry.actorId && command.itemId === 'healing_herb')) usedHerbs++;
+        }
+    }
     expect(run.state.quest).toMatchObject({
         questId: 'quest_first_flame', done: ['reach_forest', 'defeat_root_guardian'], status: 'completed', rewarded: true
     });
     expect(run.state.gold).toBe(142);
-    expect(run.state.inventory).toEqual({ healing_herb: 6, root_key: 1 });
+    expect(run.state.inventory).toEqual({ healing_herb: 6 - usedHerbs, root_key: 1 });
     expect(run.log.filter(line => line === 'Quête « quest_first_flame » accomplie : 250 XP.')).toHaveLength(1);
     const before = step(run.state, data, { type: 'move', to: 'temple.antechamber' }).state;
     const after = step(before, data, { type: 'move', to: 'temple.boss' }).state;

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { adjacentTile, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, solved, step, type BattleEvent, type Dir, type GameAction, type GameState } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from './animation-check';
+import { newCampaign } from './campaign';
 import { data } from './content';
 import { HEIGHT, STEP_MS, WIDTH } from './layout';
 import { brancherManette } from './manette';
@@ -15,7 +16,9 @@ import './style.css';
 
 const params = new URLSearchParams(location.search);
 const etape = lireEtape(params.get('rejeu'));
-const seed = (): string => params.get('graine') === 'slice' ? graineSlice : `partie-${Date.now().toString(36)}`;
+const startGame = (): GameState => params.get('graine') === 'slice'
+    ? newGame(data, graineSlice, 'slice-1.1')
+    : newCampaign(data, `partie-${Date.now().toString(36)}`);
 let state: GameState | undefined;
 let ready = false;
 let animationChecks: AnimationChecks | undefined;
@@ -119,7 +122,7 @@ function restart(): void {
         pending = pending.then(clearSave);
     }
     panel.resetDraft();
-    state = newGame(data, seed());
+    state = startGame();
     const initial = gridPosition(state, data);
     const map = initial && data.maps?.[initial.mapId];
     if (map) state.grid = { mapId: map.id, at: { ...map.spawn } };
@@ -159,7 +162,7 @@ async function boot(): Promise<void> {
             if (!saved) return;
             try { state = deserialize(saved); panel.log(['Partie reprise.']); }
             catch (error) {
-                state = newGame(data, seed());
+                state = startGame();
                 panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);
             }
             title.hidden = true;

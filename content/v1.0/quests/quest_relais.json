@@ -1,0 +1,17 @@
+{
+  "id": "quest_relais",
+  "title": "La réserve du sanctuaire",
+  "prerequisites": ["quest_lanternes"],
+  "objectives": [
+    {
+      "id": "objectif_herbes_du_relais",
+      "kind": "collect",
+      "targetId": "healing_herb",
+      "count": 2
+    }
+  ],
+  "rewards": {
+    "xp": 25,
+    "gold": 15
+  }
+}

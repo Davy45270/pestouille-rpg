@@ -13,5 +13,5 @@ if (errors.length > 0) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
 } else {
-    console.log(`Contenu valide. ${source.creatures.length} créatures, ${source.jobs.length} métiers, ${source.quests.length + slice.quests.length} quêtes, ${slice.bosses.length} boss. Graphe accessible.`);
+    console.log(`Contenu valide. ${source.creatures.length} créatures, ${source.jobs.length} métiers, ${source.quests.length} quêtes du MVP, ${slice.quests.length} quête de la tranche verticale, ${slice.bosses.length} boss. Graphe accessible.`);
 }

@@ -33,230 +33,6 @@
   },
   {
    "type": "move",
-   "to": "forest.entry"
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "flameling-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "lila",
-     "targetId": "flameling-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "flameling-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "flameling-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "flameling-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "flameling-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "flameling-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "groveguard-3"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "groveguard-3"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "groveguard-3"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "groveguard-3"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "groveguard-3"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "mossling-1"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "pestouille",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "mossling-1"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "pestouille",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "mossling-1"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "pestouille",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "mossling-1"
-    }
-   ]
-  },
-  {
-   "type": "move",
-   "to": "forest.glade"
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "pestouille",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "skill",
-     "actorId": "lila",
-     "skillId": "heal",
-     "targetId": "nox"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "emberdrake-4"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "pestouille",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "emberdrake-4"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "emberdrake-4"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "emberdrake-4"
-    }
-   ]
-  },
-  {
-   "type": "move",
    "to": "village.clinic"
   },
   {
@@ -276,170 +52,177 @@
    "to": "forest.entry"
   },
   {
-   "type": "move",
-   "to": "forest.glade"
-  },
-  {
    "type": "battle",
    "commands": [
     {
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "lila",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "emberdrake-4"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "groveguard-3"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "groveguard-3"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "groveguard-3"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "dewdrop-1"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "dewdrop-1"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "dewdrop-1"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "dewdrop-1"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "gustling-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "gustling-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "gustling-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "gustling-2"
-    }
-   ]
-  },
-  {
-   "type": "move",
-   "to": "forest.spring"
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "pestouille",
-     "targetId": "emberdrake-4"
+     "targetId": "nightmoth-4"
     },
     {
      "type": "skill",
      "actorId": "lila",
-     "skillId": "heal",
+     "skillId": "spark",
+     "targetId": "nightmoth-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "nightmoth-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "nightmoth-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "flameling-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "flameling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "groveguard-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "groveguard-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "item",
+     "actorId": "pestouille",
+     "itemId": "healing_herb",
+     "targetId": "pestouille"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "item",
+     "actorId": "pestouille",
+     "itemId": "healing_herb",
+     "targetId": "pestouille"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "item",
+     "actorId": "pestouille",
+     "itemId": "healing_herb",
      "targetId": "pestouille"
     },
     {
      "type": "attack",
      "actorId": "borin",
-     "targetId": "emberdrake-4"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "emberdrake-4"
+     "targetId": "mossling-1"
     }
    ]
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "forest.entry"
+  },
+  {
+   "type": "move",
+   "to": "forest.glade"
   },
   {
    "type": "battle",
    "commands": [
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "pestouille",
+     "skillId": "fire_breath",
      "targetId": "emberdrake-4"
     },
     {
-     "type": "attack",
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "spark",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
      "actorId": "borin",
+     "skillId": "shield_bash",
      "targetId": "emberdrake-4"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "nox",
+     "skillId": "aimed_shot",
      "targetId": "emberdrake-4"
     }
    ]
@@ -448,14 +231,22 @@
    "type": "battle",
    "commands": [
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "pestouille",
-     "targetId": "emberdrake-4"
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-1"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "emberdrake-4"
+     "skillId": "shield_bash",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "dewdrop-1"
     }
    ]
   },
@@ -463,9 +254,16 @@
    "type": "battle",
    "commands": [
     {
-     "type": "attack",
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "crystalimp-3"
+    },
+    {
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "emberdrake-4"
+     "skillId": "shield_bash",
+     "targetId": "crystalimp-3"
     }
    ]
   },
@@ -473,9 +271,144 @@
    "type": "battle",
    "commands": [
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "emberdrake-4"
+     "skillId": "shield_bash",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "forest.entry"
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.place"
+  },
+  {
+   "type": "move",
+   "to": "village.clinic"
+  },
+  {
+   "type": "move",
+   "to": "village.forest_gate"
+  },
+  {
+   "type": "move",
+   "to": "forest.entry"
+  },
+  {
+   "type": "move",
+   "to": "forest.spring"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "spark",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "mossling-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "mossling-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "dewdrop-2"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "dewdrop-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "stormwing-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "stormwing-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "moonmoth-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "moonmoth-4"
     }
    ]
   },
@@ -510,22 +443,25 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "emberdrake-4"
+     "targetId": "mossling-1"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "lila",
-     "targetId": "emberdrake-4"
+     "skillId": "spark",
+     "targetId": "mossling-1"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "emberdrake-4"
+     "skillId": "shield_bash",
+     "targetId": "mossling-1"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "nox",
-     "targetId": "emberdrake-4"
+     "skillId": "aimed_shot",
+     "targetId": "mossling-1"
     }
    ]
   },
@@ -536,17 +472,19 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "groveguard-3"
+     "targetId": "dewdrop-2"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "groveguard-3"
+     "skillId": "shield_bash",
+     "targetId": "dewdrop-2"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "nox",
-     "targetId": "groveguard-3"
+     "skillId": "aimed_shot",
+     "targetId": "dewdrop-2"
     }
    ]
   },
@@ -557,12 +495,13 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "mossling-1"
+     "targetId": "stormwing-3"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "mossling-1"
+     "skillId": "shield_bash",
+     "targetId": "stormwing-3"
     }
    ]
   },
@@ -571,14 +510,9 @@
    "commands": [
     {
      "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "mossling-1"
-    },
-    {
-     "type": "attack",
      "actorId": "borin",
-     "targetId": "mossling-1"
+     "skillId": "shield_bash",
+     "targetId": "moonmoth-4"
     }
    ]
   },
@@ -587,34 +521,9 @@
    "commands": [
     {
      "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "dewdrop-2"
-    },
-    {
-     "type": "attack",
      "actorId": "borin",
-     "targetId": "dewdrop-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "dewdrop-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "dewdrop-2"
+     "skillId": "shield_bash",
+     "targetId": "moonmoth-4"
     }
    ]
   },
@@ -685,48 +594,24 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "riverwisp-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "lila",
-     "targetId": "riverwisp-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
-     "targetId": "riverwisp-2"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "riverwisp-2"
-    }
-   ]
-  },
-  {
-   "type": "battle",
-   "commands": [
-    {
-     "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
      "targetId": "roncier"
     },
     {
      "type": "skill",
      "actorId": "lila",
-     "skillId": "heal",
-     "targetId": "lila"
-    },
-    {
-     "type": "attack",
-     "actorId": "borin",
+     "skillId": "spark",
      "targetId": "roncier"
     },
     {
-     "type": "attack",
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "roncier"
+    },
+    {
+     "type": "skill",
      "actorId": "nox",
+     "skillId": "aimed_shot",
      "targetId": "roncier"
     }
    ]
@@ -738,23 +623,19 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "roncier"
+     "targetId": "riverwisp-2"
     },
     {
      "type": "skill",
-     "actorId": "lila",
-     "skillId": "heal",
-     "targetId": "lila"
-    },
-    {
-     "type": "attack",
      "actorId": "borin",
-     "targetId": "roncier"
+     "skillId": "shield_bash",
+     "targetId": "riverwisp-2"
     },
     {
-     "type": "attack",
+     "type": "skill",
      "actorId": "nox",
-     "targetId": "roncier"
+     "skillId": "aimed_shot",
+     "targetId": "riverwisp-2"
     }
    ]
   },
@@ -765,22 +646,13 @@
      "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
-     "targetId": "roncier"
+     "targetId": "prismite-3"
     },
     {
-     "type": "attack",
-     "actorId": "lila",
-     "targetId": "roncier"
-    },
-    {
-     "type": "attack",
+     "type": "skill",
      "actorId": "borin",
-     "targetId": "roncier"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "roncier"
+     "skillId": "shield_bash",
+     "targetId": "prismite-3"
     }
    ]
   },
@@ -789,30 +661,15 @@
    "commands": [
     {
      "type": "skill",
-     "actorId": "pestouille",
-     "skillId": "fire_breath",
-     "targetId": "rejeton#1"
-    },
-    {
-     "type": "attack",
-     "actorId": "lila",
-     "targetId": "rejeton#1"
-    },
-    {
-     "type": "attack",
      "actorId": "borin",
-     "targetId": "rejeton#1"
-    },
-    {
-     "type": "attack",
-     "actorId": "nox",
-     "targetId": "rejeton#1"
+     "skillId": "shield_bash",
+     "targetId": "prismite-3"
     }
    ]
   }
  ],
  "expected": {
-  "hash": "165970f1d4418410",
+  "hash": "5a818297ba3eaffa",
   "node": "temple.boss",
   "quest": "completed",
   "steps": 73
