@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "goal",
+    "game",
+    "constraints",
+    "deliverables"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 5
+    },
+    "game": {
+      "const": "pestouille-rpg"
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "headless",
+        "maxRetries",
+        "humanReviewBeforeMerge"
+      ],
+      "properties": {
+        "headless": {
+          "const": true
+        },
+        "maxRetries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "maxRuntimeMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "humanReviewBeforeMerge": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
