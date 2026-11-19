@@ -7,13 +7,19 @@ const read = (file: string): string => readFileSync(file, 'utf8');
 const adrs = readdirSync('docs/adr').filter(f => /^\d{4}-.+\.md$/.test(f)).sort();
 
 // Une fiche compare au moins deux candidats dans un tableau, puis dit son choix.
-export function reuseProblems(markdown: string): string[] {
+export function reuseProblems(markdown: string, exists: (path: string) => boolean = existsSync): string[] {
     const problems: string[] = [];
     const candidates = /^## Candidats\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(markdown)?.[1] ?? '';
     const rows = candidates.split('\n').filter(l => /^\|/.test(l) && !/^\|\s*-/.test(l)).slice(1);
     if (rows.length < 2) problems.push('moins de deux candidats dans « ## Candidats »');
     if (!/^## Choix\s*$\n+\S/m.test(markdown)) problems.push('section « ## Choix » absente ou vide');
     if (!/^## Tests de qualification\s*$/m.test(markdown)) problems.push('section « ## Tests de qualification » absente');
+    else {
+        const section = /^## Tests de qualification\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(markdown)?.[1] ?? '';
+        const cited = [...section.matchAll(/\btests\/[\w./-]+\.(?:test|spec)\.ts\b/g)].map(([path]) => path);
+        if (cited.length === 0) problems.push('aucun fichier de test cité dans « ## Tests de qualification »');
+        for (const path of cited) if (!exists(path)) problems.push(`fichier de test cité absent : ${path}`);
+    }
     return problems;
 }
 
@@ -59,11 +65,18 @@ describe('documentation du dépôt', () => {
     });
     it('le contrôle des fiches refuse une fiche à un seul candidat ou sans choix', () => {
         const fiche = (rows: string, choix = '## Choix\n\nA.\n'): string =>
-            `# X\n\n## Candidats\n\n| Candidat | Licence |\n|---|---|\n${rows}\n${choix}\n## Tests de qualification\n\nt\n`;
+            `# X\n\n## Candidats\n\n| Candidat | Licence |\n|---|---|\n${rows}\n${choix}\n## Tests de qualification\n\ntests/unit/rng.test.ts\n`;
         expect(reuseProblems(fiche('| A | MIT |\n| B | MIT |\n'))).toEqual([]);
         expect(reuseProblems(fiche('| A | MIT |\n'))).toHaveLength(1);
         expect(reuseProblems(fiche('| A | MIT |\n| B | MIT |\n', ''))).toHaveLength(1);
         expect(reuseProblems('# X\n\nDu texte.\n')).toHaveLength(3);
+    });
+    it('le contrôle des fiches exige des tests de qualification qui existent', () => {
+        const fiche = (tests: string): string =>
+            `# X\n\n## Candidats\n\n| Candidat | Licence |\n|---|---|\n| A | MIT |\n| B | MIT |\n\n## Choix\n\nA.\n\n## Tests de qualification\n\n${tests}\n`;
+        expect(reuseProblems(fiche('`tests/unit/rng.test.ts` : bornes.'))).toEqual([]);
+        expect(reuseProblems(fiche('Des tests existent.'))).toEqual(['aucun fichier de test cité dans « ## Tests de qualification »']);
+        expect(reuseProblems(fiche('`tests/unit/absent.test.ts`'))).toEqual(['fichier de test cité absent : tests/unit/absent.test.ts']);
     });
     it('[E977][E1028] l’inventaire relie chaque domaine du dépôt à sa fiche', () => {
         const inventory = read('docs/reuse-decisions/inventaire.md');

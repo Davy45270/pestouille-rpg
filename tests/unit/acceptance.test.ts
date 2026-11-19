@@ -3,6 +3,7 @@
 // (docs/adr/0004-scenarios-p1-ecartes.md) : ils restent listés, mais aucun test n'est exigé.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 interface Scenario { scenario: number; domain: string; givenWhenThen: string; priority: 'P0' | 'P1'; automated: boolean }
@@ -10,9 +11,15 @@ const catalogue = JSON.parse(readFileSync('tests/acceptance.json', 'utf8')) as {
 
 // Titres des tests actifs : it/test, sans .skip/.todo/.fixme, même guillemet ouvrant et fermant.
 const TITLE = /(?<![\w.])(?:it|test)(?:\.only|\.concurrent)?\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1/g;
+// Retire les commentaires avec l'analyseur TypeScript (chaînes, gabarits et expressions régulières compris) :
+// un test commenté n'est pas un test actif.
+export function withoutComments(source: string): string {
+    const file = ts.createSourceFile('test.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+    return ts.createPrinter({ removeComments: true }).printFile(file);
+}
 export function scenariosIn(source: string): number[] {
     const found: number[] = [];
-    for (const [, , title] of source.matchAll(TITLE)) {
+    for (const [, , title] of withoutComments(source).matchAll(TITLE)) {
         for (const [, n] of (title ?? '').matchAll(/(?<![\p{L}])sc[ée]nario\s+(\d{1,3})(?!\d)/giu)) found.push(Number(n));
     }
     return found;
@@ -63,5 +70,20 @@ describe('scénarios d’acceptation', () => {
         expect(scenariosIn(`it(${q}sous-scénario 12${q}, () => {})`)).toEqual([12]);
         expect(scenariosIn(`it(${q}pré-scénario${q}, () => {})`)).toEqual([]);
         expect(scenariosIn(`describe(${q}scénario 2${q}, () => {})`)).toEqual([]);
+    });
+
+    it('un titre placé dans du code commenté ne compte pas', () => {
+        const q = "'";
+        expect(scenariosIn(`// it(${q}scénario 5 — commenté${q}, () => {})`)).toEqual([]);
+        expect(scenariosIn(`    // test(${q}scénario 6${q}, () => {})\nit(${q}scénario 7${q}, () => {})`)).toEqual([7]);
+        expect(scenariosIn(`/* it(${q}scénario 8${q}, () => {}) */ it(${q}scénario 9${q}, () => {})`)).toEqual([9]);
+        expect(scenariosIn(`/*\n it(${q}scénario 10${q}, () => {})\n*/`)).toEqual([]);
+        expect(scenariosIn(`/** it(${q}scénario 11${q}) */`)).toEqual([]);
+        // Les marques de commentaire DANS une chaîne ne masquent pas le test qui suit.
+        expect(scenariosIn(`const url = ${q}http://exemple/*x${q};\nit(${q}scénario 12${q}, () => {})`)).toEqual([12]);
+        expect(scenariosIn(`it(${q}scénario 13 // pas un commentaire${q}, () => {})`)).toEqual([13]);
+        expect(scenariosIn('it(`scénario 14 /* gabarit */`, () => {})')).toEqual([14]);
+        expect(scenariosIn(`const s = ${q}l\\${q}apostrophe // ${q};\nit(${q}scénario 15${q}, () => {})`)).toEqual([15]);
+        expect(scenariosIn(`const r = /[${q}"]/;\n// it(${q}scénario 16${q})\nit(${q}scénario 17${q}, () => {})`)).toEqual([17]);
     });
 });
