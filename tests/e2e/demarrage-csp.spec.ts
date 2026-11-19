@@ -57,9 +57,10 @@ test('[E139] le jeu atteint son premier écran jouable sous la CSP de production
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
     } finally {
         // Le verdict CSP passe avant celui de l'écran : c'est lui qui nomme la cause quand le jeu ne démarre pas.
+        // Les trois sources sont rapportées ensemble (expect.soft) : chacune est un défaut à elle seule.
         const violations = await s.violations().catch(() => [] as Violation[]);
-        expect(s.exceptions, 'exceptions de page').toEqual([]);
-        expect(s.console, 'erreurs de console liées à la CSP').toEqual([]);
-        expect(violations, 'événements securitypolicyviolation').toEqual([]);
+        expect.soft(s.exceptions, 'exceptions de page').toEqual([]);
+        expect.soft(s.console, 'erreurs de console liées à la CSP').toEqual([]);
+        expect.soft(violations, 'événements securitypolicyviolation').toEqual([]);
     }
 });
