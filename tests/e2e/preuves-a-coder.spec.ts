@@ -1,0 +1,66 @@
+// Oracles e2e des exigences du MVP que le jeu ne réalise pas encore : chacun décrit ce qu'un joueur devrait voir.
+// `test.fail()` tant que l'exigence n'est pas codée ; le jour où elle l'est, le test passe, test.fail le fait rougir :
+// retirer alors `test.fail()` et remplacer « [Exxx à coder] » par « [Exxx] ».
+// Le marqueur « [Exxx à coder] » n'est volontairement pas « [Exxx] » : un oracle ne doit pas compter comme preuve.
+import { expect, test } from '@playwright/test';
+import { DELAI_REJEU } from './ecrans-outils';
+import { activer, demarrer } from './outils';
+
+test('[E306 à coder][E386 à coder] le village enseigne le déplacement, le dialogue, la carte, l’inventaire et la quête principale', async ({ page }, info) => {
+    test.fail();
+    await demarrer(page, info);
+    // Un tutoriel guide le joueur dès son arrivée : une consigne par geste, dans une zone dédiée.
+    const tutoriel = page.locator('[data-tutoriel]');
+    await expect(tutoriel).toBeVisible({ timeout: 5_000 });
+    for (const geste of [/déplac/i, /parler/i, /carte/i, /objets|inventaire/i, /quête/i]) await expect(tutoriel).toContainText(geste);
+});
+
+test('[E308 à coder] dans la forêt, le groupe apprend sa première compétence de métier', async ({ page }) => {
+    test.fail();
+    const competences = async (etape: string): Promise<string[]> => {
+        await page.goto(`/?rejeu=${etape}`);
+        await expect(page.locator(`[data-lieu="${etape}"]`)).toBeVisible({ timeout: DELAI_REJEU });
+        await page.getByRole('button', { name: 'Compétences', exact: true }).click();
+        return page.locator('#fiche[data-ecran="competences"] p').allInnerTexts();
+    };
+    const village = await competences('village');
+    const foret = await competences('foret');
+    expect(foret.filter(c => !village.includes(c)).length, 'une compétence nouvelle après la forêt').toBeGreaterThan(0);
+    await expect(page.locator('#journal')).toContainText(/apprend/i);
+});
+
+test('[E230 à coder] une cinématique se passe d’une commande', async ({ page }, info) => {
+    test.fail();
+    await page.goto('/');
+    await activer(page, info, page.locator('#jouer'));
+    const cinematique = page.locator('[data-cinematique]');
+    await expect(cinematique).toBeVisible({ timeout: 5_000 });
+    await activer(page, info, cinematique.getByRole('button', { name: /passer/i }));
+    await expect(cinematique).toBeHidden();
+    await expect(page.locator('[data-lieu]')).toBeVisible();
+});
+
+test('[E047 à coder] la boucle complète passe par l’amélioration de l’équipement', async ({ page }, info) => {
+    test.fail();
+    await demarrer(page, info);
+    // Après combat et butin, le joueur équipe un objet : un menu « Équipement » et un objet d'équipement à porter.
+    const equipement = page.getByRole('button', { name: 'Équipement', exact: true });
+    await expect(equipement).toBeVisible({ timeout: 5_000 });
+    await activer(page, info, equipement);
+    await expect(page.locator('#fiche[data-ecran="equipement"]')).toBeVisible({ timeout: 5_000 });
+    await expect(page.locator('#fiche [data-equiper]').first()).toBeVisible();
+});
+
+test('[E505 à coder][E507 à coder] la caméra d’exploration suit le héros', async ({ page }, info) => {
+    test.fail();
+    await demarrer(page, info);
+    const camera = (): Promise<{ x: number; y: number } | null> => page.evaluate(() =>
+        (window.__PESTOUILLE_RPG_TEST__ as unknown as { camera?: () => { x: number; y: number } } | undefined)?.camera?.() ?? null);
+    const depart = await camera();
+    expect(depart, 'crochet de test camera() exposé par la scène').not.toBeNull();
+    for (let i = 0; i < 4; i++) {
+        if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
+        else await page.keyboard.press('ArrowRight');
+    }
+    await expect.poll(async () => (await camera())?.x).not.toBe(depart?.x);
+});

@@ -59,7 +59,7 @@ async function naviguerJusqua(page: Page, ok: (f: { id: string; go: string | nul
     return ok(await focalise(page));
 }
 
-test('[E528] manette : la croix déplace le focus et A lance la partie', async ({ page }) => {
+test('[E528][E086][E525] manette : la croix déplace le focus et A lance la partie', async ({ page }) => {
     await brancherManette(page);
     await ouvrir(page, ecran('titre'));
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.__manette?.brancher(); });
@@ -71,7 +71,7 @@ test('[E528] manette : la croix déplace le focus et A lance la partie', async (
     await expect(page.locator('[data-lieu]').first()).toBeVisible({ timeout: DELAI_REJEU });
 });
 
-test('[E528] manette : dans un lieu, la croix choisit une sortie et A déplace le groupe', async ({ page }) => {
+test('[E528][E086][E525] manette : dans un lieu, la croix choisit une sortie et A déplace le groupe', async ({ page }) => {
     await brancherManette(page);
     await ouvrir(page, ecran('village'));
     const depart = await page.locator('body').getAttribute('data-node');
