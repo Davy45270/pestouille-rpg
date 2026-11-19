@@ -780,9 +780,17 @@ construit en mémoire, passe. On sait ainsi qu'il peut virer au vert.
   `recruit` n'émet jamais `soothed`. La narration dira « X est apaisé. » pour `soothed` et « X rejoint la réserve. »
   pour `recruited`. Oracle : `[E178 à coder]`.
 
-À mettre à jour en même temps, car ils figent l'événement actuel : `tests/unit/boss.test.ts` (égalité stricte sur
-`boss_phase`), `tests/unit/rulesets.test.ts` (`soothed` attendu après `recruit`), `tests/unit/recruit.test.ts` et
-`tests/unit/narrate-web.test.ts`.
+À mettre à jour en même temps, car ils figent l'événement actuel :
+- `tests/unit/boss.test.ts` (égalité stricte sur `boss_phase`) ;
+- `tests/unit/rulesets.test.ts` (`soothed` attendu après `recruit`) ;
+- `tests/unit/recruit.test.ts` ;
+- `tests/unit/narrate-web.test.ts` ;
+- `tests/unit/combat-api.test.ts` (deux tests attendaient `soothed` après `recruit`) ;
+- `tests/unit/scenarios-p0.test.ts` (scénario 22).
+
+Les quêtes dont le plan change les étapes figent aussi des parcours : `tests/unit/mvp-world.test.ts` (lieu de fin de
+`quest_moussin`, dialogues préalables de `quest_vigie` et de `quest_provisions`). Pour les retrouver tous :
+`grep -rln "soothed\|questGoals\|claim_quest" tests/unit`.
 
 ## 11. Ce que la spec laisse à interpréter
 

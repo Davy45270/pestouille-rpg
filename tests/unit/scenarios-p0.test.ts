@@ -341,7 +341,9 @@ describe('RECRUIT', () => {
         });
         const reserveIds = ['mossling#2'];
         const first = round(b, [recruit()], { ...rules, reserveIds });
-        expect(first.events[0]).toMatchObject({ type: 'soothed', targetId: 'foe' });
+        // Plan de contenu, § 10 : recruit émet recruited, jamais soothed.
+        expect(first.events[0]).toMatchObject({ type: 'recruited', targetId: 'foe' });
+        expect(first.events.some(e => e.type === 'soothed')).toBe(false);
         expect(first.battle.units.map(u => u.id)).toEqual(['hero', 'mossling#1', 'other']);
         const second = round(first.battle, [{ type: 'recruit', actorId: 'hero', targetId: 'other' }], { ...rules, reserveIds });
         const ids = second.battle.recruited.map(u => u.id);

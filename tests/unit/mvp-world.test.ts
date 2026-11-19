@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { deserialize, mapExitAt, maxStats, newGame, replayGame, serialize, solveMap, solveWorldRoute, startReplayLog, stateHash, step, type GameAction } from '@pestouille/engine';
+import { currentDialogue, deserialize, mapExitAt, maxStats, newGame, replayGame, serialize, solveMap, solveWorldRoute, startReplayLog, stateHash, step, type GameAction, type GameState } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 import sourceGraph from '../../content/world/world_graph.json';
 
@@ -63,7 +63,8 @@ it('[E209] la première flamme est obtenue, les six suivantes sont annoncées', 
 
 const questGoals = [
     ['quest_reunion', 'village.home'], ['quest_vigie', 'village.place'], ['quest_provisions', 'village.clinic'],
-    ['quest_oree', 'forest.entry'], ['quest_moussin', 'forest.entry'], ['quest_clairiere', 'forest.glade'],
+    // Plan de contenu, § 7 : quest_moussin se termine à la source, après moussin_givre.
+    ['quest_oree', 'forest.entry'], ['quest_moussin', 'forest.spring'], ['quest_clairiere', 'forest.glade'],
     ['quest_source', 'forest.spring'], ['quest_camp', 'forest.camp'], ['quest_potager', 'forest.camp'],
     ['quest_sanctuaire', 'temple.hall'], ['quest_blocs', 'temple.blocks'], ['quest_lanternes', 'temple.switches'],
     ['quest_retour', 'village.place']
@@ -138,13 +139,30 @@ it('[E201][E202][E211][E240][E366][E377][E870] T13 et T24 le moteur atteint tous
     expect(state.sideQuests?.['quest_retour']?.phase).toBe('COMPLETED');
 });
 
+// Joue les événements du lieu courant comme un joueur : chaque dialogue, et la première branche d'un choix.
+const jouerIci = (depart: GameState): GameState => {
+    let s = depart;
+    for (let i = 0; i < 30; i++) {
+        const { key, event } = currentDialogue(s, data);
+        const choix = event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key) ? event.choices?.[0] : undefined;
+        const suivant = step(s, data, choix ? { type: 'choose_dialogue', choiceId: choix.id } : { type: 'interact' }).state;
+        if (suivant === s) return s;
+        s = suivant;
+    }
+    throw new Error('trop d’événements');
+};
+
 it('[E224][E501] la cueillette au dispensaire est localisée, unique et transactionnelle', () => {
     const initial = newGame(data, 'provisions');
     const claim: GameAction = { type: 'claim_quest', questId: 'quest_vigie' };
     const collect: GameAction = { type: 'collect_quest_item' };
-    const vigie = step(initial, data, claim).state;
+    // Plan de contenu, § 7 : la vigie demande aussi de parler à Mirabelle, et l'herbe ne se cueille qu'après sauge_panier.
+    // Contre-épreuve : sans ces deux pas, les provisions restent verrouillées.
+    const sansDialogue = step(step(initial, data, claim).state, data, { type: 'move', to: 'village.clinic' }).state;
+    expect(step(sansDialogue, data, collect).state.sideQuests?.['quest_provisions']?.phase ?? 'LOCKED').toBe('LOCKED');
+    const vigie = step(jouerIci(initial), data, claim).state;
     expect(step(vigie, data, collect).state).toBe(vigie);
-    const clinic = step(vigie, data, { type: 'move', to: 'village.clinic' }).state;
+    const clinic = jouerIci(step(vigie, data, { type: 'move', to: 'village.clinic' }).state);
     const full = { ...clinic, inventory: { ...clinic.inventory, healing_herb: 99 } };
     expect(step(full, data, collect).state).toBe(full);
     const got = step(clinic, data, collect).state;

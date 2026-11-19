@@ -95,7 +95,9 @@ it('[E149] l’API de recrutement partage la file et restitue la recrue', () => 
     if (!ready.ok) throw new Error(ready.error.message);
     const outcome = tryRecruit(ready.value, { type: 'recruit', actorId: 'hero', targetId: 'enemy' }, { ...rules, tutorialRecruit: true });
     expect(outcome).toMatchObject({ ok: true, value: { phase: 'victory', combat: { recruited: [{ id: 'enemy#1' }] } },
-        events: [expect.objectContaining({ type: 'defend' }), expect.objectContaining({ type: 'soothed' }), expect.objectContaining({ type: 'victory' })] });
+        events: [expect.objectContaining({ type: 'defend' }), expect.objectContaining({ type: 'recruited' }), expect.objectContaining({ type: 'victory' })] });
+    // Plan de contenu, § 10 : la commande recruit n'émet jamais soothed.
+    expect(outcome.ok && outcome.events.some(e => e.type === 'soothed')).toBe(false);
     expect(input.recruited).toEqual([]);
 });
 
@@ -111,7 +113,7 @@ it('[E065][E317] les six commandes publiques atteignent le réducteur', () => {
         [{ type: 'item', actorId: 'hero', itemId: 'healing_herb', targetId: 'hero' }, 'heal'],
         [{ type: 'defend', actorId: 'hero' }, 'defend'],
         [{ type: 'flee', actorId: 'hero' }, 'fled'],
-        [{ type: 'recruit', actorId: 'hero', targetId: 'enemy' }, 'soothed']
+        [{ type: 'recruit', actorId: 'hero', targetId: 'enemy' }, 'recruited']
     ];
     for (const [action, event] of cases) {
         const result = applyCombatAction(ready.value, action, { ...rules, tutorialRecruit: true });
