@@ -98,6 +98,14 @@
     ]
   },
   {
+    "id": "camp",
+    "chemin": "/?rejeu=camp",
+    "attendre": "#fiche[data-ecran=\"camp\"] [data-sprite=\"fond-campement\"]",
+    "elements": [
+      "m02-fonds/sprite-fond-campement"
+    ]
+  },
+  {
     "id": "bestiaire",
     "chemin": "/?rejeu=bestiaire",
     "attendre": "#fiche[data-ecran=\"camp\"] details[open]",

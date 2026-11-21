@@ -17,6 +17,7 @@ const variantes: Readonly<Record<string, Variant>> = {
     objets: { etape: 'village-inventaire', fiche: 'inventaire', deplier: true },
     'quetes-victoire': { etape: 'victoire', fiche: 'quetes' },
     bestiaire: { etape: 'foret', fiche: 'camp', deplier: true, campagne: true },
+    camp: { etape: 'foret', fiche: 'camp', campagne: true },
     'combat-oree': { etape: 'combat', ennemi: 'groveguard', campagne: true },
     'combat-clairiere': { etape: 'combat', ennemi: 'emberdrake', campagne: true },
     'combat-source': { etape: 'combat', ennemi: 'stormwing', campagne: true },
