@@ -75,14 +75,18 @@ def main():
                 mesure = {}
                 if d.get("modele") == "noir-jpeg":
                     # Aire de référence calculée depuis le JPEG seul, sans lire le masque livré.
-                    reference = decouper.projeter_noir_jpeg(P, e, d, seuil=32).getchannel("A")
-                    mesure["aire_reference"] = sum(reference.histogram()[128:])
+                    masque = decouper.projeter_noir_jpeg(P, e, d, seuil=32).getchannel("A")
+                    mesure["aire_reference"] = sum(masque.histogram()[128:])
                     # Comparer les couleurs en pleine couverture pour exclure le dé-mélange du fond au bord.
                     plein = decouper.projeter_noir_jpeg(P, e, d, seuil=36).getchannel("A").load()
+                elif d.get("modele") == "alpha":
+                    masque = ref.getchannel("A")
+                    mesure["aire_reference"] = sum(masque.histogram()[128:])
+                    plein = masque.load()
                 for seuil in (255, 200, 128):
                     pos = [(x, y) for y in range(ref.size[1]) for x in range(ref.size[0])
                            if a[x, y][3] >= seuil and r[x, y][3] >= 242 and
-                           (not mesure or plein[x, y] == 255)]
+                           (not mesure or plein[x, y] >= (242 if d.get("modele") == "alpha" else 255))]
                     if len(pos) >= POINTS:
                         break
                 pas = len(pos) / POINTS

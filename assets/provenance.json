@@ -6430,19 +6430,19 @@
   {
    "id": "sprite-pestouille-north-idle-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    105,
-    125,
-    107,
-    15
+    145,
+    173,
+    148,
+    21
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6453,19 +6453,19 @@
   {
    "id": "sprite-pestouille-north-idle-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    96,
-    129,
-    272,
-    11
+    132,
+    176,
+    378,
+    17
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6476,19 +6476,19 @@
   {
    "id": "sprite-pestouille-north-idle-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    106,
-    126,
-    427,
-    14
+    145,
+    173,
+    593,
+    21
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6499,19 +6499,19 @@
   {
    "id": "sprite-pestouille-north-idle-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    101,
-    123,
-    589,
-    17
+    138,
+    170,
+    818,
+    24
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6522,19 +6522,19 @@
   {
    "id": "sprite-pestouille-north-walk-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    98,
-    123,
-    111,
-    172
+    136,
+    168,
+    153,
+    240
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6545,19 +6545,19 @@
   {
    "id": "sprite-pestouille-north-walk-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    100,
-    120,
-    269,
-    173
+    139,
+    167,
+    373,
+    239
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6568,19 +6568,19 @@
   {
    "id": "sprite-pestouille-north-walk-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    100,
-    122,
-    429,
-    173
+    138,
+    168,
+    595,
+    240
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6591,19 +6591,19 @@
   {
    "id": "sprite-pestouille-north-walk-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    101,
-    122,
-    586,
-    171
+    138,
+    166,
+    813,
+    239
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6614,19 +6614,19 @@
   {
    "id": "sprite-pestouille-north-walk-e",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    98,
-    125,
-    751,
-    171
+    135,
+    171,
+    1041,
+    237
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6637,19 +6637,19 @@
   {
    "id": "sprite-pestouille-north-walk-f",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    100,
-    126,
-    909,
-    167
+    137,
+    173,
+    1261,
+    233
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6660,19 +6660,19 @@
   {
    "id": "sprite-pestouille-north-attack-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    105,
-    123,
-    107,
-    336
+    143,
+    170,
+    150,
+    465
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6683,19 +6683,19 @@
   {
    "id": "sprite-pestouille-north-attack-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    113,
-    120,
-    263,
-    337
+    156,
+    163,
+    364,
+    468
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6706,19 +6706,19 @@
   {
    "id": "sprite-pestouille-north-attack-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    125,
-    120,
-    414,
-    336
+    172,
+    164,
+    574,
+    467
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6729,19 +6729,19 @@
   {
    "id": "sprite-pestouille-north-attack-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    131,
-    150,
-    570,
-    307
+    180,
+    204,
+    791,
+    428
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6752,19 +6752,19 @@
   {
    "id": "sprite-pestouille-north-attack-e",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    113,
-    137,
-    743,
-    322
+    156,
+    188,
+    1030,
+    447
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6775,19 +6775,19 @@
   {
    "id": "sprite-pestouille-north-attack-f",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    99,
-    121,
-    911,
-    337
+    136,
+    167,
+    1263,
+    468
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6798,19 +6798,19 @@
   {
    "id": "sprite-pestouille-north-hurt-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    101,
-    126,
-    110,
-    492
+    139,
+    174,
+    152,
+    683
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6821,19 +6821,19 @@
   {
    "id": "sprite-pestouille-north-hurt-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    119,
-    134,
-    262,
-    483
+    163,
+    183,
+    364,
+    671
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6844,19 +6844,19 @@
   {
    "id": "sprite-pestouille-north-hurt-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
-   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
+   "planche_sha256": "beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b",
    "boite": [
-    103,
-    129,
-    430,
-    488
+    141,
+    178,
+    596,
+    677
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha >= 96 puis couverture majoritaire",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6867,19 +6867,19 @@
   {
    "id": "sprite-pestouille-south-idle-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    120,
-    132,
-    45,
-    12
+    171,
+    184,
+    60,
+    15
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6890,19 +6890,19 @@
   {
    "id": "sprite-pestouille-south-idle-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    122,
-    132,
-    258,
-    12
+    172,
+    184,
+    356,
+    15
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6913,19 +6913,19 @@
   {
    "id": "sprite-pestouille-south-idle-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    120,
-    133,
-    472,
-    11
+    171,
+    185,
+    652,
+    14
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6936,19 +6936,19 @@
   {
    "id": "sprite-pestouille-south-idle-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    121,
-    132,
-    685,
-    12
+    171,
+    184,
+    948,
+    15
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6959,19 +6959,19 @@
   {
    "id": "sprite-pestouille-south-walk-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    118,
-    136,
-    45,
-    169
+    166,
+    190,
+    61,
+    233
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -6982,19 +6982,19 @@
   {
    "id": "sprite-pestouille-south-walk-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    118,
-    140,
-    260,
-    165
+    167,
+    195,
+    358,
+    228
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7005,19 +7005,19 @@
   {
    "id": "sprite-pestouille-south-walk-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    119,
-    137,
-    472,
-    169
+    168,
+    191,
+    651,
+    233
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7028,19 +7028,19 @@
   {
    "id": "sprite-pestouille-south-walk-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    114,
-    135,
-    688,
-    170
+    162,
+    190,
+    951,
+    233
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7051,19 +7051,19 @@
   {
    "id": "sprite-pestouille-south-walk-e",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    121,
-    136,
-    897,
-    169
+    172,
+    190,
+    1241,
+    233
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7074,19 +7074,19 @@
   {
    "id": "sprite-pestouille-south-walk-f",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    116,
-    139,
-    1114,
-    166
+    164,
+    195,
+    1542,
+    228
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7097,19 +7097,19 @@
   {
    "id": "sprite-pestouille-south-attack-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    120,
-    133,
-    45,
-    332
+    169,
+    187,
+    61,
+    458
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7120,19 +7120,19 @@
   {
    "id": "sprite-pestouille-south-attack-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    125,
-    130,
-    257,
-    335
+    178,
+    183,
+    354,
+    462
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7143,19 +7143,19 @@
   {
    "id": "sprite-pestouille-south-attack-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    135,
-    136,
-    467,
-    329
+    192,
+    190,
+    645,
+    455
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7166,19 +7166,19 @@
   {
    "id": "sprite-pestouille-south-attack-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    144,
-    136,
-    678,
-    329
+    203,
+    190,
+    937,
+    455
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7189,19 +7189,19 @@
   {
    "id": "sprite-pestouille-south-attack-e",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    122,
-    134,
-    897,
-    331
+    172,
+    187,
+    1242,
+    458
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7212,19 +7212,19 @@
   {
    "id": "sprite-pestouille-south-attack-f",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    120,
-    134,
-    1112,
-    331
+    170,
+    187,
+    1539,
+    458
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7235,19 +7235,19 @@
   {
    "id": "sprite-pestouille-south-hurt-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    128,
-    133,
-    45,
-    490
+    181,
+    184,
+    60,
+    678
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7258,19 +7258,19 @@
   {
    "id": "sprite-pestouille-south-hurt-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    135,
-    121,
-    249,
-    503
+    191,
+    169,
+    343,
+    695
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7281,19 +7281,19 @@
   {
    "id": "sprite-pestouille-south-hurt-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+   "planche_sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d",
    "boite": [
-    120,
-    132,
-    472,
-    492
+    170,
+    183,
+    652,
+    681
    ],
    "marge": 0,
    "ancre": "bas",
    "transformations": [
     "crop",
-    "noir-jpeg",
+    "alpha doux, support à 2 px",
     "resize BOX avec alpha",
     "extent+ancre",
     "atlas json-hash"
@@ -7304,13 +7304,13 @@
   {
    "id": "sprite-pestouille-east-idle-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    144,
-    131,
-    41,
-    22
+    199,
+    183,
+    57,
+    30
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7327,13 +7327,13 @@
   {
    "id": "sprite-pestouille-east-idle-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    141,
-    131,
-    255,
-    22
+    195,
+    183,
+    353,
+    30
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7350,13 +7350,13 @@
   {
    "id": "sprite-pestouille-east-idle-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    143,
-    131,
-    466,
-    22
+    198,
+    183,
+    646,
+    30
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7373,13 +7373,13 @@
   {
    "id": "sprite-pestouille-east-idle-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    143,
-    133,
-    679,
-    21
+    198,
+    183,
+    941,
+    30
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7396,13 +7396,13 @@
   {
    "id": "sprite-pestouille-east-walk-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    149,
-    136,
-    42,
-    176
+    206,
+    190,
+    58,
+    243
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7419,13 +7419,13 @@
   {
    "id": "sprite-pestouille-east-walk-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    147,
-    136,
-    255,
-    176
+    204,
+    189,
+    353,
+    243
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7442,13 +7442,13 @@
   {
    "id": "sprite-pestouille-east-walk-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    151,
-    138,
-    465,
-    174
+    209,
+    192,
+    644,
+    241
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7465,13 +7465,13 @@
   {
    "id": "sprite-pestouille-east-walk-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    148,
-    136,
-    680,
-    176
+    205,
+    190,
+    942,
+    243
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7488,13 +7488,13 @@
   {
    "id": "sprite-pestouille-east-walk-e",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    146,
-    138,
-    895,
-    174
+    203,
+    191,
+    1240,
+    241
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7511,13 +7511,13 @@
   {
    "id": "sprite-pestouille-east-walk-f",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    147,
-    139,
-    1107,
-    173
+    204,
+    193,
+    1534,
+    240
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7534,13 +7534,13 @@
   {
    "id": "sprite-pestouille-east-attack-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    146,
-    135,
-    41,
-    333
+    203,
+    186,
+    57,
+    462
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7557,13 +7557,13 @@
   {
    "id": "sprite-pestouille-east-attack-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    146,
-    129,
-    256,
-    338
+    202,
+    180,
+    355,
+    468
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7580,13 +7580,13 @@
   {
    "id": "sprite-pestouille-east-attack-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    150,
-    131,
-    461,
-    336
+    208,
+    182,
+    639,
+    465
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7603,13 +7603,13 @@
   {
    "id": "sprite-pestouille-east-attack-d",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    178,
-    135,
-    672,
-    332
+    246,
+    187,
+    930,
+    460
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7626,13 +7626,13 @@
   {
    "id": "sprite-pestouille-east-attack-e",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    145,
-    131,
-    890,
-    336
+    201,
+    182,
+    1234,
+    465
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7649,13 +7649,13 @@
   {
    "id": "sprite-pestouille-east-attack-f",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    144,
-    133,
-    1107,
-    334
+    200,
+    185,
+    1534,
+    462
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7672,13 +7672,13 @@
   {
    "id": "sprite-pestouille-east-hurt-a",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    164,
-    140,
-    41,
-    486
+    227,
+    193,
+    57,
+    674
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7695,13 +7695,13 @@
   {
    "id": "sprite-pestouille-east-hurt-b",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    140,
-    132,
-    252,
-    494
+    194,
+    183,
+    349,
+    684
    ],
    "marge": 0,
    "ancre": "bas",
@@ -7718,13 +7718,13 @@
   {
    "id": "sprite-pestouille-east-hurt-c",
    "origine": "planche",
-   "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
-   "planche_sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b",
+   "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
+   "planche_sha256": "9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef",
    "boite": [
-    153,
-    144,
-    467,
-    482
+    213,
+    197,
+    647,
+    670
    ],
    "marge": 0,
    "ancre": "bas",

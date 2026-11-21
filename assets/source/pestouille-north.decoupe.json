@@ -2,11 +2,11 @@
  "webp_near_lossless": 80,
  "status": "provisoire",
  "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
- "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+ "planche": "Pestouille_RPG_Animations_Dos_Drive.png",
  "marge": 0,
  "taille": 64,
  "detoure": true,
- "modele": "noir-jpeg",
+ "modele": "alpha",
  "directions": [
   "north"
  ],
@@ -14,198 +14,199 @@
   {
    "id": "pestouille-north-idle-a",
    "boite": [
-    105,
-    125,
-    107,
-    15
+    145,
+    173,
+    148,
+    21
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-idle-b",
    "boite": [
-    96,
-    129,
-    272,
-    11
+    132,
+    176,
+    378,
+    17
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-idle-c",
    "boite": [
-    106,
-    126,
-    427,
-    14
+    145,
+    173,
+    593,
+    21
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-idle-d",
    "boite": [
-    101,
-    123,
-    589,
-    17
+    138,
+    170,
+    818,
+    24
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-walk-a",
    "boite": [
-    98,
-    123,
-    111,
-    172
+    136,
+    168,
+    153,
+    240
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-walk-b",
    "boite": [
-    100,
-    120,
-    269,
-    173
+    139,
+    167,
+    373,
+    239
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "hauteur_corps": 46
   },
   {
    "id": "pestouille-north-walk-c",
    "boite": [
-    100,
-    122,
-    429,
-    173
+    138,
+    168,
+    595,
+    240
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-walk-d",
    "boite": [
-    101,
-    122,
-    586,
-    171
+    138,
+    166,
+    813,
+    239
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-walk-e",
    "boite": [
-    98,
-    125,
-    751,
-    171
+    135,
+    171,
+    1041,
+    237
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-walk-f",
    "boite": [
-    100,
-    126,
-    909,
-    167
+    137,
+    173,
+    1261,
+    233
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-attack-a",
    "boite": [
-    105,
-    123,
-    107,
-    336
+    143,
+    170,
+    150,
+    465
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-attack-b",
    "boite": [
-    113,
-    120,
-    263,
-    337
+    156,
+    163,
+    364,
+    468
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-attack-c",
    "boite": [
-    125,
-    120,
-    414,
-    336
+    172,
+    164,
+    574,
+    467
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-attack-d",
    "boite": [
-    131,
-    150,
-    570,
-    307
+    180,
+    204,
+    791,
+    428
    ],
    "ancre": "bas",
-   "sommet_corps": 336
+   "sommet_corps": 466
   },
   {
    "id": "pestouille-north-attack-e",
    "boite": [
-    113,
-    137,
-    743,
-    322
+    156,
+    188,
+    1030,
+    447
    ],
    "ancre": "bas",
-   "sommet_corps": 337
+   "sommet_corps": 467
   },
   {
    "id": "pestouille-north-attack-f",
    "boite": [
-    99,
-    121,
-    911,
-    337
+    136,
+    167,
+    1263,
+    468
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-hurt-a",
    "boite": [
-    101,
-    126,
-    110,
-    492
+    139,
+    174,
+    152,
+    683
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-north-hurt-b",
    "boite": [
-    119,
-    134,
-    262,
-    483
+    163,
+    183,
+    364,
+    671
    ],
    "ancre": "bas",
-   "sommet_corps": 493,
-   "centre_corps": 322
+   "sommet_corps": 683,
+   "centre_corps": 446
   },
   {
    "id": "pestouille-north-hurt-c",
    "boite": [
-    103,
-    129,
-    430,
-    488
+    141,
+    178,
+    596,
+    677
    ],
    "ancre": "bas",
-   "sommet_corps": 508,
-   "centre_corps": 479
+   "sommet_corps": 704,
+   "centre_corps": 664
   }
  ],
  "animations": {
@@ -248,5 +249,6 @@
    ],
    "fps": 8
   }
- }
+ },
+ "seuil_alpha": 96
 }

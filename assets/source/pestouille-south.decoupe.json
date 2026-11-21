@@ -2,11 +2,11 @@
  "webp_near_lossless": 80,
  "status": "provisoire",
  "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
- "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+ "planche": "Pestouille_RPG_Animations_Face_Drive.png",
  "marge": 0,
  "taille": 64,
  "detoure": true,
- "modele": "noir-jpeg",
+ "modele": "alpha",
  "directions": [
   "south"
  ],
@@ -14,197 +14,197 @@
   {
    "id": "pestouille-south-idle-a",
    "boite": [
-    120,
-    132,
-    45,
-    12
+    171,
+    184,
+    60,
+    15
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-idle-b",
    "boite": [
-    122,
-    132,
-    258,
-    12
+    172,
+    184,
+    356,
+    15
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-idle-c",
    "boite": [
-    120,
-    133,
-    472,
-    11
+    171,
+    185,
+    652,
+    14
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-idle-d",
    "boite": [
-    121,
-    132,
-    685,
-    12
+    171,
+    184,
+    948,
+    15
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-walk-a",
    "boite": [
-    118,
-    136,
-    45,
-    169
+    166,
+    190,
+    61,
+    233
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-walk-b",
    "boite": [
-    118,
-    140,
-    260,
-    165
+    167,
+    195,
+    358,
+    228
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-walk-c",
    "boite": [
-    119,
-    137,
-    472,
-    169
+    168,
+    191,
+    651,
+    233
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-walk-d",
    "boite": [
-    114,
-    135,
-    688,
-    170
+    162,
+    190,
+    951,
+    233
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-walk-e",
    "boite": [
-    121,
-    136,
-    897,
-    169
+    172,
+    190,
+    1241,
+    233
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-walk-f",
    "boite": [
-    116,
-    139,
-    1114,
-    166
+    164,
+    195,
+    1542,
+    228
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-attack-a",
    "boite": [
-    120,
-    133,
-    45,
-    332
+    169,
+    187,
+    61,
+    458
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-attack-b",
    "boite": [
-    125,
-    130,
-    257,
-    335
+    178,
+    183,
+    354,
+    462
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-attack-c",
    "boite": [
-    135,
-    136,
-    467,
-    329
+    192,
+    190,
+    645,
+    455
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-attack-d",
    "boite": [
-    144,
-    136,
-    678,
-    329
+    203,
+    190,
+    937,
+    455
    ],
    "ancre": "bas",
-   "centre_corps": 746
+   "centre_corps": 1034
   },
   {
    "id": "pestouille-south-attack-e",
    "boite": [
-    122,
-    134,
-    897,
-    331
+    172,
+    187,
+    1242,
+    458
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-attack-f",
    "boite": [
-    120,
-    134,
-    1112,
-    331
+    170,
+    187,
+    1539,
+    458
    ],
    "ancre": "bas"
   },
   {
    "id": "pestouille-south-hurt-a",
    "boite": [
-    128,
-    133,
-    45,
-    490
+    181,
+    184,
+    60,
+    678
    ],
    "ancre": "bas",
-   "sommet_corps": 495,
-   "centre_corps": 105
+   "sommet_corps": 686,
+   "centre_corps": 146
   },
   {
    "id": "pestouille-south-hurt-b",
    "boite": [
-    135,
-    121,
-    249,
-    503
+    191,
+    169,
+    343,
+    695
    ],
    "ancre": "bas",
-   "centre_corps": 318
+   "centre_corps": 441
   },
   {
    "id": "pestouille-south-hurt-c",
    "boite": [
-    120,
-    132,
-    472,
-    492
+    170,
+    183,
+    652,
+    681
    ],
    "ancre": "bas",
-   "sommet_corps": 503
+   "sommet_corps": 697
   }
  ],
  "animations": {
@@ -247,5 +247,44 @@
    ],
    "fps": 8
   }
+ },
+ "hauteur_corps": 46,
+ "quadrillage": {
+  "x": [
+   [
+    293,
+    298
+   ],
+   [
+    590,
+    595
+   ],
+   [
+    884,
+    889
+   ],
+   [
+    1179,
+    1185
+   ],
+   [
+    1476,
+    1481
+   ]
+  ],
+  "y": [
+   [
+    216,
+    222
+   ],
+   [
+    439,
+    445
+   ],
+   [
+    660,
+    665
+   ]
+  ]
  }
 }

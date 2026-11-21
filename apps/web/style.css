@@ -571,6 +571,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     text-align: center;
 }
 .index-illustre .illustration { width: 42px; }
+.index-illustre .silhouette { filter: brightness(0); }
 .flammes li {
     border: 2px dashed var(--bord);
     border-radius: 6px;

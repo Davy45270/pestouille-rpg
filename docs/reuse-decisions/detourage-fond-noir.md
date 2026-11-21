@@ -1,33 +1,46 @@
-# Décision de réutilisation : détourage des animations de Pestouille sur JPEG noir
+# Détourage des animations de Pestouille
 
 ## Besoin
 
-Les poses de face, de dos et de profil droit de Pestouille (57 images) sont livrées par David en JPEG sur fond noir. Il faut les
-détourer sans manger le contour brun foncé du dragon, sans laisser de halo sombre (fond ou artefacts JPEG) et en
-gardant les petits effets isolés (souffle, étoile, spirale, traits). La planche de profil comporte un quadrillage
-brun qui dépasse le seuil de détourage, par exemple RVB (146, 115, 94) sur un trait vertical.
+Les trois PNG de David doivent conserver les silhouettes, les petits effets et un
+pivot bas commun. La face possède un alpha doux avec des résidus faibles autour
+du sujet. Le dos présente un voile d’alpha. Le profil présente un fond noir
+opaque et un quadrillage orange.
 
 ## Candidats
 
 | Candidat | Licence | Constat |
 |---|---|---|
-| `fond` de la chaîne existante et Pillow | MIT pour la chaîne, HPND pour Pillow | Réutilisable : mesurer la luminosité maximale avant le rééchantillonnage et traiter aussi les trous entre les membres. |
-| `lueur` de la chaîne existante | MIT | Sa limite de 15 % de la tache principale supprimerait les étincelles, la spirale et les traits. |
-| rembg, déjà utilisé par la chaîne | MIT pour le logiciel | Le masque de segmentation vise surtout le corps ; le fond noir connu permet une recette déterministe qui garde aussi les effets isolés. |
+| Pillow et canal alpha de la planche | HPND | Préserve les valeurs de transparence de la face et permet de masquer le voile du dos avant le rééchantillonnage. |
+| Mode `noir-jpeg` de la chaîne et Pillow | MIT et HPND | Le seuil de luminosité, avec conservation de l’encre enfermée, convient à la planche de profil sur fond noir. |
+| rembg, déjà utilisé par la chaîne | MIT pour le logiciel | Un masque estimé peut perdre de petits effets et ferait double emploi avec l’alpha de la face. |
 
 ## Choix
 
-Le mode `noir-jpeg` de `tools/assets/decouper.py`, construit sur la chaîne existante (`fond`) et Pillow, sans nouvelle
-dépendance. Les trois tables fixent l’encodage WebP à `-near_lossless 80`. La mesure du lot 23
-donne un masque alpha identique à celui du codage sans perte pour chacun des trois atlas.
-Pour le profil, `pestouille-east.decoupe.json` déclare les bandes du quadrillage avec une marge pour les
-franges JPEG, en coordonnées de la planche. La chaîne rejette les boîtes qui coupent ces bandes avant de
-calculer le masque et de réduire les images. Les coordonnées permettent de conserver les bruns du dragon.
-Le pivot bas et la hauteur du corps de 45 px sont communs aux trois atlas. Les effets restent dans les boîtes.
+La face utilise `alpha`. Le support est délimité par les pixels à 64/255 ou
+plus, étendu de deux pixels. Dans ce support, la chaîne conserve l’alpha de la
+planche, y compris ses franges. Hors support, elle annule l’alpha. Les bandes
+du quadrillage sont exclues des boîtes.
+
+Le dos utilise `alpha` avec `seuil_alpha: 96` (37,65 %). Sur la planche entière,
+42,72 % des pixels atteignent 13/255, 19,92 % atteignent 64, 19,46 % atteignent
+80, 19,24 % atteignent 96 et 19,04 % atteignent 112. Le seuil 96 se place après
+la chute due au voile et conserve les effets. Après réduction BOX, la chaîne
+garde la couverture majoritaire, enlève les pixels quasi noirs du bord et les
+points isolés. Le WebP livré du dos a uniquement des alphas 0 et 255.
+
+Le profil réutilise `noir-jpeg` avec les bandes orange mesurées dans le PNG.
+La chaîne rejette les boîtes qui touchent une bande déclarée. Les trois
+planches partagent la projection BOX avec alpha, le pivot bas et une hauteur
+de corps de 45 à 46 px sur des cadres de 64×64. La face prend 46 px pour
+conserver l’aire malgré le bord doux. La deuxième image de marche du dos
+prend aussi 46 px pour conserver son aire.
 
 ## Tests de qualification
 
-`tests/unit/assets-chaine.test.ts` compare les 57 silhouettes au JPEG avec une tolérance de 5 % et limite les
-pixels opaques quasi noirs à 2 % du contour. Pour les 19 cadres de profil, le test vérifie aussi les
-intersections des boîtes avec les bandes et recherche les teintes relevées sur les traits (±2 par canal RVB)
-dans tous les pixels visibles du WebP, contour compris.
+`tests/unit/assets-chaine.test.ts` compare les 57 silhouettes aux projections
+des PNG et aux aires livrées avec les anciens JPEG (tolérance de 5 %), vérifie
+les boîtes par rapport aux bandes déclarées et borne le bord quasi noir à 2 %.
+Le test contrôle également le voile du dos, l’alpha doux de la face et la présence
+des pupilles et des effets. `tests/unit/assets-planches.test.ts` compare les
+couleurs des cadres aux empreintes des PNG avant compression.

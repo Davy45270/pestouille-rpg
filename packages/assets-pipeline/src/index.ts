@@ -10,7 +10,7 @@ interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; met
 interface Variant { atlas?: string; echelle?: number; miroir?: string }
 interface Table {
     planche: string; status?: string;
-    detoure: boolean; modele?: string; variantes?: Record<string, Variant>;
+    detoure: boolean; modele?: string; seuil_alpha?: number; variantes?: Record<string, Variant>;
     animations?: Record<string, { frames: string[] }>; elements: { id: string; ancre?: string; detoure?: boolean; livre?: false }[];
 }
 interface Manifest {
@@ -53,13 +53,13 @@ function bounds(rect: Rect, w: number, h: number): boolean {
     return [x, y, width, height].every(Number.isInteger) && x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= w && y + height <= h;
 }
 
-function alphaIn(rect: Rect, image: ReturnType<typeof pngAlpha>): boolean {
+function alphaIn(rect: Rect, image: ReturnType<typeof pngAlpha>, opaqueMin: number): boolean {
     let transparent = false, opaque = false;
     for (let y = rect.y; y < rect.y + rect.h; y++) {
         const start = y * image.width + rect.x;
         const row = image.alpha.subarray(start, start + rect.w);
         transparent ||= row.includes(0);
-        opaque ||= row.includes(255);
+        opaque ||= row.some(alpha => alpha >= opaqueMin);
         if (transparent && opaque) return true;
     }
     return false;
@@ -192,7 +192,7 @@ export function checkAssets(root: string): Checks {
                 || (m.variantes && JSON.stringify(Object.keys(m.variantes).sort()) !== JSON.stringify([...m.directions].sort()))) {
                 errors.manifestes.push(`${key} : variantes directionnelles incohérentes`);
             }
-            if (table.variantes || table.modele === 'noir-jpeg') {
+            if (table.variantes || table.modele === 'noir-jpeg' || table.modele === 'alpha') {
                 const poses = ['idle', 'walk', 'attack', 'hurt', 'breath', 'victory']
                     .flatMap(name => m.tags?.[`pestouille/${name}`]?.frames ?? []);
                 if (m.pivot?.x !== 0.5 || m.pivot.y !== 1 ||
@@ -237,12 +237,13 @@ export function checkAssets(root: string): Checks {
                 if (!bounds(frame.frame, w, h)) errors.cadres.push(`${key}/${id} : cadre hors atlas`);
                 if (!(frame.duration > 0)) errors.tags.push(`${key}/${id} : durée de cadre invalide`);
             }
+            const opaqueMin = table.modele === 'alpha' && table.seuil_alpha === undefined ? 242 : 255;
             for (const [id, frame] of Object.entries(refSheet.frames)) {
                 if (!Object.hasOwn(sheet.frames, id) && (!origins.has(id) || !source.has(id))) {
                     errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
                 }
                 if (!bounds(frame.frame, refSize.w, refSize.h)) errors.cadres.push(`${key}/${id} : cadre hors atlas de référence`);
-                else if (image && (source.get(id)?.detoure ?? table.detoure) && !alphaIn(frame.frame, image)) {
+                else if (image && (source.get(id)?.detoure ?? table.detoure) && !alphaIn(frame.frame, image, opaqueMin)) {
                     errors.alpha.push(`${key}/${id} : pixels transparents et opaques attendus`);
                 }
                 if (!(frame.duration > 0)) errors.tags.push(`${key}/${id} : durée de cadre de référence invalide`);

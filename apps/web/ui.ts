@@ -2,7 +2,7 @@ import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, exi
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
-import { commands, croquisBestiaire, flammes, foeArt, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
+import { commands, croquisBestiaire, flammes, foeArt, foes, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
     pestouilleExpressions, portraitImage, portraitsMetiers, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
@@ -47,6 +47,37 @@ function planche(titre: string, cadres: readonly string[]): HTMLDetailsElement {
     }
     details.append(node('summary', titre), liste);
     return details;
+}
+
+function entreesBestiaire(s: GameState, d: GameData) {
+    const lieux = new Map<string, string>();
+    for (const [lieu, contenu] of Object.entries(d.nodes)) {
+        const events = [contenu.event, ...contenu.questEvents?.map(q => q.event) ?? []];
+        for (const event of events) {
+            const id = event?.kind === 'battle' ? event.encounter : undefined;
+            const creatures = event?.kind === 'boss' ? [d.boss.unit] : id === undefined ? []
+                : [...d.encounters[id]?.foes ?? [], ...d.mvpEncounters?.[id]?.reinforcements ?? []];
+            const zone = d.presentation?.regions[regionOf(lieu)] ?? contenu.name;
+            for (const creature of creatures) lieux.set(creature.definitionId, lieux.get(creature.definitionId) ?? zone);
+        }
+    }
+    const rencontres = new Set([...s.bestiary, ...s.encountered ?? []]);
+    for (const id of s.rewardedEncounters) {
+        for (const creature of d.encounters[id]?.foes ?? []) rencontres.add(creature.definitionId);
+        if (id === d.boss.unit.definitionId) rencontres.add(id);
+    }
+    const identifiants = new Set([...Object.keys(foes), ...lieux.keys(), ...rencontres]);
+    const catalogue = [...identifiants].map(id => {
+        const rencontre = rencontres.has(id);
+        const nom = rencontre ? d.names[id] ?? id : `??? — ${lieux.get(id) ?? 'région lointaine'}`;
+        return { cadre: foeArt(id), rencontre, nom };
+    });
+    const croquis: readonly string[] = croquisBestiaire;
+    const illustrations = croquis.flatMap(cadre => {
+        const creatures = catalogue.filter(entree => entree.cadre === cadre);
+        return creatures.length ? creatures : [{ cadre, rencontre: false, nom: '??? — région lointaine' }];
+    });
+    return [...illustrations, ...catalogue.filter(entree => !croquis.includes(entree.cadre))];
 }
 
 function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, heros?: string): HTMLElement {
@@ -454,17 +485,17 @@ export class Panel {
             }
             reserve.append(row);
         }
-        p.append(planche('Croquis de créatures', croquisBestiaire), camp,
-            node('h3', 'Équipe active'), active, node('h3', 'Réserve'), reserve);
-        if (s.bestiary.length) {
-            const bestiaire = node('ul', undefined, 'index-illustre');
-            for (const id of s.bestiary) {
-                const entry = node('li');
-                entry.append(spriteImage(foeArt(id)), node('span', d.names[id] ?? id));
-                bestiaire.append(entry);
-            }
-            p.append(node('h3', 'Bestiaire'), bestiaire);
+        const bestiaire = node('details');
+        const liste = node('ul', undefined, 'index-illustre');
+        for (const { cadre, nom, rencontre } of entreesBestiaire(s, d)) {
+            const illustration = spriteImage(cadre);
+            if (!rencontre) illustration.classList.add('silhouette');
+            const entry = node('li');
+            entry.append(illustration, node('span', nom));
+            liste.append(entry);
         }
+        bestiaire.append(node('summary', 'Croquis de créatures'), liste);
+        p.append(bestiaire, camp, node('h3', 'Équipe active'), active, node('h3', 'Réserve'), reserve);
     }
 
     private fermer(p: HTMLElement): void {

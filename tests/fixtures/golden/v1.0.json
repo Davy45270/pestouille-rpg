@@ -745,7 +745,7 @@
   }
  ],
  "expected": {
-  "hash": "6d98abae830b0679",
+  "hash": "f79a673957310547",
   "node": "temple.boss",
   "quest": "completed",
   "steps": 66

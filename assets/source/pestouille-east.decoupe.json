@@ -2,7 +2,7 @@
  "webp_near_lossless": 80,
  "status": "provisoire",
  "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
- "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
+ "planche": "Pestouille_RPG_Animations_Profil_Drive.png",
  "marge": 0,
  "taille": 64,
  "detoure": true,
@@ -14,213 +14,213 @@
   {
    "id": "pestouille-east-idle-a",
    "boite": [
-    144,
-    131,
-    41,
-    22
+    199,
+    183,
+    57,
+    30
    ],
    "ancre": "bas",
-   "centre_corps": 120
+   "centre_corps": 166
   },
   {
    "id": "pestouille-east-idle-b",
    "boite": [
-    141,
-    131,
-    255,
-    22
+    195,
+    183,
+    353,
+    30
    ],
    "ancre": "bas",
-   "centre_corps": 332
+   "centre_corps": 460
   },
   {
    "id": "pestouille-east-idle-c",
    "boite": [
-    143,
-    131,
-    466,
-    22
+    198,
+    183,
+    646,
+    30
    ],
    "ancre": "bas",
-   "centre_corps": 544
+   "centre_corps": 754
   },
   {
    "id": "pestouille-east-idle-d",
    "boite": [
-    143,
-    133,
-    679,
-    21
+    198,
+    183,
+    941,
+    30
    ],
    "ancre": "bas",
-   "centre_corps": 758
+   "centre_corps": 1051
   },
   {
    "id": "pestouille-east-walk-a",
    "boite": [
-    149,
-    136,
-    42,
-    176
+    206,
+    190,
+    58,
+    243
    ],
    "ancre": "bas",
-   "centre_corps": 123
+   "centre_corps": 170
   },
   {
    "id": "pestouille-east-walk-b",
    "boite": [
-    147,
-    136,
-    255,
-    176
+    204,
+    189,
+    353,
+    243
    ],
    "ancre": "bas",
-   "centre_corps": 335
+   "centre_corps": 464
   },
   {
    "id": "pestouille-east-walk-c",
    "boite": [
-    151,
-    138,
-    465,
-    174
-   ],
-   "ancre": "bas",
-   "centre_corps": 547
-  },
-  {
-   "id": "pestouille-east-walk-d",
-   "boite": [
-    148,
-    136,
-    680,
-    176
-   ],
-   "ancre": "bas",
-   "centre_corps": 761
-  },
-  {
-   "id": "pestouille-east-walk-e",
-   "boite": [
-    146,
-    138,
-    895,
-    174
-   ],
-   "ancre": "bas",
-   "centre_corps": 972
-  },
-  {
-   "id": "pestouille-east-walk-f",
-   "boite": [
-    147,
-    139,
-    1107,
-    173
-   ],
-   "ancre": "bas",
-   "centre_corps": 1185
-  },
-  {
-   "id": "pestouille-east-attack-a",
-   "boite": [
-    146,
-    135,
-    41,
-    333
-   ],
-   "ancre": "bas",
-   "centre_corps": 121
-  },
-  {
-   "id": "pestouille-east-attack-b",
-   "boite": [
-    146,
-    129,
-    256,
-    338
-   ],
-   "ancre": "bas",
-   "centre_corps": 336
-  },
-  {
-   "id": "pestouille-east-attack-c",
-   "boite": [
-    150,
-    131,
-    461,
-    336
-   ],
-   "ancre": "bas",
-   "centre_corps": 546
-  },
-  {
-   "id": "pestouille-east-attack-d",
-   "boite": [
-    178,
-    135,
-    672,
-    332
+    209,
+    192,
+    644,
+    241
    ],
    "ancre": "bas",
    "centre_corps": 758
   },
   {
-   "id": "pestouille-east-attack-e",
+   "id": "pestouille-east-walk-d",
    "boite": [
-    145,
-    131,
-    890,
-    336
+    205,
+    190,
+    942,
+    243
    ],
    "ancre": "bas",
-   "centre_corps": 968
+   "centre_corps": 1055
+  },
+  {
+   "id": "pestouille-east-walk-e",
+   "boite": [
+    203,
+    191,
+    1240,
+    241
+   ],
+   "ancre": "bas",
+   "centre_corps": 1347
+  },
+  {
+   "id": "pestouille-east-walk-f",
+   "boite": [
+    204,
+    193,
+    1534,
+    240
+   ],
+   "ancre": "bas",
+   "centre_corps": 1642
+  },
+  {
+   "id": "pestouille-east-attack-a",
+   "boite": [
+    203,
+    186,
+    57,
+    462
+   ],
+   "ancre": "bas",
+   "centre_corps": 168
+  },
+  {
+   "id": "pestouille-east-attack-b",
+   "boite": [
+    202,
+    180,
+    355,
+    468
+   ],
+   "ancre": "bas",
+   "centre_corps": 466
+  },
+  {
+   "id": "pestouille-east-attack-c",
+   "boite": [
+    208,
+    182,
+    639,
+    465
+   ],
+   "ancre": "bas",
+   "centre_corps": 757
+  },
+  {
+   "id": "pestouille-east-attack-d",
+   "boite": [
+    246,
+    187,
+    930,
+    460
+   ],
+   "ancre": "bas",
+   "centre_corps": 1051
+  },
+  {
+   "id": "pestouille-east-attack-e",
+   "boite": [
+    201,
+    182,
+    1234,
+    465
+   ],
+   "ancre": "bas",
+   "centre_corps": 1342
   },
   {
    "id": "pestouille-east-attack-f",
    "boite": [
-    144,
-    133,
-    1107,
-    334
+    200,
+    185,
+    1534,
+    462
    ],
    "ancre": "bas",
-   "centre_corps": 1183
+   "centre_corps": 1640
   },
   {
    "id": "pestouille-east-hurt-a",
    "boite": [
-    164,
-    140,
-    41,
-    486
+    227,
+    193,
+    57,
+    674
    ],
    "ancre": "bas",
-   "centre_corps": 121,
-   "sommet_corps": 490
+   "centre_corps": 168,
+   "sommet_corps": 679
   },
   {
    "id": "pestouille-east-hurt-b",
    "boite": [
-    140,
-    132,
-    252,
-    494
+    194,
+    183,
+    349,
+    684
    ],
    "ancre": "bas",
-   "centre_corps": 333
+   "centre_corps": 462
   },
   {
    "id": "pestouille-east-hurt-c",
    "boite": [
-    153,
-    144,
-    467,
-    482
+    213,
+    197,
+    647,
+    670
    ],
    "ancre": "bas",
-   "centre_corps": 546,
-   "sommet_corps": 491
+   "centre_corps": 757,
+   "sommet_corps": 680
   }
  ],
  "animations": {
@@ -271,50 +271,50 @@
     9
    ],
    [
-    211,
-    220
+    295,
+    302
    ],
    [
-    424,
-    433
+    590,
+    597
    ],
    [
-    635,
-    645
+    883,
+    890
    ],
    [
-    850,
-    858
+    1179,
+    1186
    ],
    [
-    1061,
-    1070
+    1473,
+    1481
    ],
    [
-    1273,
-    1280
+    1767,
+    1774
    ]
   ],
   "y": [
    [
     0,
-    8
+    5
    ],
    [
-    155,
-    164
+    217,
+    224
    ],
    [
-    314,
-    323
+    437,
+    444
    ],
    [
-    472,
-    482
+    656,
+    664
    ],
    [
-    631,
-    640
+    877,
+    884
    ]
   ]
  }

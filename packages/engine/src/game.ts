@@ -76,6 +76,8 @@ export interface Member {
 export interface GameState {
     version: 1; rulesetVersion: RulesetVersion; difficulty: DifficultyId; seed: string; node: string; flags: string[]; visited: string[]; cleared: string[];
     party: Member[]; reserve: Member[]; bestiary: string[]; inventory: Record<string, number>; gold: number;
+    /** Créatures vues en combat. Le bestiaire historique reste la trace des recrutements. */
+    encountered?: string[];
     grid?: GridPosition;
     tutorial?: TutorialGesture[];
     sideQuests?: Record<string, QuestProgress>;
@@ -351,6 +353,7 @@ function playNodeEvent(s: GameState, data: GameData, ev: NodeEvent, key: string,
                 units: [...s.party.map(m => heroUnit(data, m)), ...enemies], difficulty: s.difficulty,
                 inventory: s.inventory, ...(balance === undefined ? {} : { balance }), tutorialRecruitDone: !tutorial
             });
+            s.encountered = [...new Set([...s.encountered ?? [], ...enemies.map(enemy => enemy.definitionId)])];
             s.battleNode = s.node;
             break;
         }

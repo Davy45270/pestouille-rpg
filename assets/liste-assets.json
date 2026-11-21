@@ -990,8 +990,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.json",
-   "sha256": "fe7a2e91e943295857a753d3aa62a455584d930efc9ee9dcf24e740988a9b7d5",
-   "octets": 7555,
+   "sha256": "55fbdd2cbeabb43a7385f44f5863484771b92cddd2a1b44eb2b62191e9a46053",
+   "octets": 5200,
    "origine": [
     "planche"
    ],
@@ -1026,8 +1026,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.webp",
-   "sha256": "42a3ab223cf995bfb4d30ee7105196a3c06a48603fcbc9b3032bf8c06349e895",
-   "octets": 109856,
+   "sha256": "28eea4dae5f6b2d55c08465cfb9e1aa89212909a82fc897c7682f272eb670f8d",
+   "octets": 78308,
    "origine": [
     "planche"
    ],
@@ -2533,8 +2533,8 @@
   },
   {
    "fichier": "public/assets/pestouille-north.png",
-   "sha256": "b54bb330f0efc4d67af24b4c49c804d775823116005e617ba84bd7a8f12250d2",
-   "octets": 71614,
+   "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "octets": 71418,
    "origine": [
     "planche"
    ],
@@ -2551,8 +2551,8 @@
   },
   {
    "fichier": "public/assets/pestouille-north.webp",
-   "sha256": "205821a1bc9d8e6412537c642d80577cf77d2b458f76e4620c28c2af34f16248",
-   "octets": 45454,
+   "sha256": "2a8c8d7c80fd5d867abb5080cfb08b339299a308e8c2fe4101d717eb1137bc44",
+   "octets": 47316,
    "origine": [
     "planche"
    ],
@@ -2587,7 +2587,7 @@
   },
   {
    "fichier": "assets/export/pestouille-north.manifest.json",
-   "sha256": "963912949e061ab59557653ea156ad8d4c87e243e26d47b28ccd1d135d803fa7",
+   "sha256": "1882a3b3935a2cb99af1e53d01731bd107772710e36a4278f284fa94e3e4e285",
    "octets": 2553,
    "origine": [
     "planche"
@@ -2623,8 +2623,8 @@
   },
   {
    "fichier": "public/assets/pestouille-south.png",
-   "sha256": "2c8a348f9c39216844bd2889d0c1abf6ff0389dfd507189ebf5a026f882d7d3a",
-   "octets": 82084,
+   "sha256": "109d6e5da1ee72edf220a55ce623855711081694757278c8ddfa63ffc0197b32",
+   "octets": 95616,
    "origine": [
     "planche"
    ],
@@ -2641,8 +2641,8 @@
   },
   {
    "fichier": "public/assets/pestouille-south.webp",
-   "sha256": "cf9c73b696698ef46c3d9012ba65cbb5cf98850ca116496701253941f2f49260",
-   "octets": 52154,
+   "sha256": "88c1a7ca190a98843fa23c7d3df14fc061e0899563911e4bc0c7e252da367277",
+   "octets": 70080,
    "origine": [
     "planche"
    ],
@@ -2677,7 +2677,7 @@
   },
   {
    "fichier": "assets/export/pestouille-south.manifest.json",
-   "sha256": "14855c969ca41c3bf14be07bb8cea384f3a844e2920167ea1e6fba05818ff9a8",
+   "sha256": "9a9ab62d6e838a661b3946c4743c632fbc10152043c21b1e968e7ef2e65adbe0",
    "octets": 2554,
    "origine": [
     "planche"
@@ -2713,8 +2713,8 @@
   },
   {
    "fichier": "public/assets/pestouille-east.png",
-   "sha256": "80ed958a356053f396ab1eacbb6d74ee84df83ca356e4c0e41fefaaabcc321c8",
-   "octets": 84911,
+   "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "octets": 81313,
    "origine": [
     "planche"
    ],
@@ -2731,8 +2731,8 @@
   },
   {
    "fichier": "public/assets/pestouille-east.webp",
-   "sha256": "b1626ce8de37615e8904ece95de5582e066ae5de6edfab8c2e7fb05a05c5443b",
-   "octets": 54378,
+   "sha256": "4425e1f159d2f355d63481b721555aac2165eb790ce99f5671d9832198034706",
+   "octets": 54990,
    "origine": [
     "planche"
    ],
@@ -2767,7 +2767,7 @@
   },
   {
    "fichier": "assets/export/pestouille-east.manifest.json",
-   "sha256": "b671a88375f8058f54a2e280fe8039f232f459449ccb850e29892046503bda9b",
+   "sha256": "23e04c325c664f969fac826cb1a0c74c684bab03763ed46c058af051a860c9dc",
    "octets": 2513,
    "origine": [
     "planche"

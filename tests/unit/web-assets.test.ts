@@ -1,12 +1,14 @@
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { checkAssets, budgetProblems } from '../../scripts/assets-check';
-import { gridPosition, newGame, step } from '@pestouille/engine';
+import { gridPosition, newGame, step, type GameState } from '@pestouille/engine';
 import { coverZoom, explorationZoom, HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
-import { atlases, backgrounds, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
-import { data } from './slice-bot';
+import { atlases, backgrounds, foeArt, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
+import { data, playSlice } from './slice-bot';
+import { Panel } from '../../apps/web/ui';
+import { defaults } from '../../apps/web/options';
 
 const checks = checkAssets(process.cwd());
 
@@ -35,7 +37,7 @@ describe('ressources de l’interface', () => {
     it('[E296] les tags désignent des cadres avec des durées positives', () => { expect(checks.tags).toEqual([]); });
     it('[E932][E297] aucun cadre ne sort de son atlas', () => { expect(checks.cadres).toEqual([]); });
     it('les WebP livrés respectent les plafonds individuels et le plafond global', () => { expect(checks.budget).toEqual([]); });
-    it('les plafonds du total WebP et de la planche 02 suivent le poids livré avec au plus 2 % de marge', () => {
+    it('les plafonds WebP individuels et le total suivent le poids livré avec au plus 2 % de marge', () => {
         const { totalWebpOctets, maxWebpOctets } = JSON.parse(readFileSync('assets-budget.json', 'utf8')) as {
             totalWebpOctets: number; maxWebpOctets: Record<string, number>;
         };
@@ -43,10 +45,65 @@ describe('ressources de l’interface', () => {
         const taille = (file: string): number => statSync(join(root, file)).size;
         const total = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.webp'))
             .reduce((somme, f) => somme + taille(f), 0);
-        for (const [poids, plafond] of [[total, totalWebpOctets], [taille('p02-pestouille.webp'), maxWebpOctets['p02-pestouille.webp']!]] as const) {
+        for (const [poids, plafond] of [[total, totalWebpOctets], ...Object.entries(maxWebpOctets).map(([f, plafond]) => [taille(f), plafond] as const)] as const) {
             expect(plafond).toBeGreaterThanOrEqual(poids);
             expect(plafond).toBeLessThanOrEqual(poids * 1.02);
         }
+    });
+    it('le bestiaire révèle le nom et la couleur dès la rencontre, sur le même cadre', () => {
+        const initial = newGame(data, 'croquis');
+        const { actions } = playSlice('croquis');
+        let rencontre = initial;
+        for (const action of actions) {
+            rencontre = step(rencontre, data, action).state;
+            if (rencontre.battle) break;
+        }
+        const creature = rencontre.battle?.units.find(unit => unit.team === 'enemy');
+        if (!creature) throw new Error('Une rencontre est attendue dans la forêt');
+        const cadre = foeArt(creature.definitionId);
+        class ElementTemoin {
+            readonly children: ElementTemoin[] = [];
+            readonly dataset: Record<string, string> = {};
+            readonly style = {};
+            readonly classes = new Set<string>();
+            readonly classList = { add: (value: string) => this.classes.add(value) };
+            textContent = '';
+            append(...children: ElementTemoin[]): void { this.children.push(...children); }
+            prepend(...children: ElementTemoin[]): void { this.children.unshift(...children); }
+            replaceChildren(): void { this.children.length = 0; }
+            addEventListener = vi.fn();
+            setAttribute = vi.fn();
+            removeAttribute = vi.fn();
+            toggleAttribute = vi.fn();
+            descendants(): ElementTemoin[] { return this.children.flatMap(child => [child, ...child.descendants()]); }
+        }
+        const fiche = new ElementTemoin();
+        const racine = { querySelector: (selecteur: string) => selecteur === '#fiche' ? fiche : null };
+        vi.stubGlobal('document', { createElement: () => new ElementTemoin(), querySelector: () => new ElementTemoin() });
+        vi.stubGlobal('HTMLImageElement', class extends ElementTemoin {});
+        try {
+            const panel = new Panel(racine as unknown as HTMLElement, () => {}, () => false, () => {}, defaults, () => {});
+            const ouvrir = (etat: GameState) => {
+                panel.ouvrir('camp', etat, data);
+                return fiche.descendants();
+            };
+            const avant = ouvrir(initial);
+            const apres = ouvrir(rencontre);
+            const entree = (elements: ElementTemoin[], sprite: string) =>
+                elements.find(el => el.children[0]?.dataset.sprite === sprite);
+            const croquisAvant = entree(avant, cadre);
+            const croquisApres = entree(apres, cadre);
+            const nom = data.names[creature.definitionId];
+            expect(nom).toBeDefined();
+            expect(croquisAvant?.children[0]?.classes.has('silhouette')).toBe(true);
+            expect(croquisAvant?.children[1]?.textContent).toBe(`??? — ${data.presentation?.regions.forest}`);
+            expect(avant.map(el => el.textContent)).not.toContain(nom);
+            expect(croquisAvant?.children[0]?.dataset.cadre).toBe(croquisApres?.children[0]?.dataset.cadre);
+            expect(croquisApres?.children[0]?.classes.has('silhouette')).toBe(false);
+            expect(croquisApres?.children[1]?.textContent).toBe(nom);
+            expect(entree(apres, 'florifeu')?.children[1]?.textContent).toBe('??? — région lointaine');
+        } finally { vi.unstubAllGlobals(); }
+        expect(rencontre.bestiary).toEqual([]);
     });
     it('[E300] le validateur identifie un asset absent et un atlas sans alpha', () => {
         const root = mkdtempSync(join(tmpdir(), 'pestouille-assets-'));

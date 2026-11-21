@@ -19,10 +19,15 @@ Options de table (en plus de celles du vérificateur) :
            "lueur:t0:t1"                objet LUMINEUX sur fond sombre uni (étincelle, rayons) : alpha progressif selon la
                                         distance RGB au fond médian du bord (0 sous t0, 1 au-delà de t1), couleur « dé-mélangée »
                                         du fond ; seules les taches d'au moins 15 % de la plus grande sont gardées (léger halo).
-           "noir-jpeg"                  JPEG sur noir : masque par luminosité maximale avant réduction BOX avec alpha.
+           "alpha"                      PNG avec alpha doux : conserve les valeurs à deux pixels du
+                                        support (alpha ≥ 64), éteint le RVB parasite hors silhouette.
+                                        Avec "seuil_alpha" (0–255), masque binaire avant réduction,
+                                        puis couverture majoritaire pour ôter le voile. Même pivot que noir-jpeg.
+  "hauteur_corps": n                     hauteur après projection (45 px par défaut), aussi par élément.
+           "noir-jpeg"                  Image sur noir : masque par luminosité maximale avant réduction BOX avec alpha.
                                         Conserve les effets isolés. Corps à 45 px, ancre bas ; sommet_corps et centre_corps
                                         (coordonnées sur la planche) excluent les effets du calcul d'échelle et du pivot.
-  "quadrillage": {"x": [[début, fin], ...], "y": [...]}  bandes interdites (fin exclusive) des JPEG quadrillés.
+  "quadrillage": {"x": [[début, fin], ...], "y": [...]}  bandes interdites (fin exclusive) des planches quadrillées.
   (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
   "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
   "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
@@ -186,6 +191,9 @@ def normaliser(planche, e, d, dst):
     if d.get("modele") == "noir-jpeg":
         projeter_noir_jpeg(planche, e, d).save(dst)
         return
+    if d.get("modele") == "alpha":
+        projeter_alpha(planche, e, d).save(dst)
+        return
     W, H = taille(e.get("taille", d.get("taille", 96))); m = d["marge"]
     w, h, x, y = e["boite"]; g = "south" if e["ancre"] == "bas" else "center"
     subprocess.run(["magick", planche, "-crop", f"{w+2*m}x{h+2*m}+{x-m}+{y-m}", "+repage", "-channel", "A", "-fx", "u<0.04?0:u",
@@ -193,15 +201,20 @@ def normaliser(planche, e, d, dst):
                     "-extent", f"{W}x{H}", dst], check=True)
 
 
-def projeter_noir_jpeg(planche, e, d, seuil=None, garder_noirs_internes=False):
-    """Projette le JPEG brut (provenance), ou applique un masque avant réduction."""
-    from PIL import Image, ImageChops, ImageDraw, ImageOps
-
+def verifier_quadrillage(e, d):
     w, h, x, y = e["boite"]
     quadrillage = d.get("quadrillage", {})
     for axe, debut, fin in (("x", x, x + w), ("y", y, y + h)):
         if any(debut < droite and gauche < fin for gauche, droite in quadrillage.get(axe, [])):
             raise ValueError(f"{e['id']} : boîte intersecte le quadrillage sur {axe}")
+
+
+def projeter_noir_jpeg(planche, e, d, seuil=None, garder_noirs_internes=False):
+    """Projette l'image brute (provenance), ou applique un masque avant réduction."""
+    from PIL import Image, ImageChops, ImageDraw, ImageOps
+
+    verifier_quadrillage(e, d)
+    w, h, x, y = e["boite"]
     with Image.open(planche) as source:
         crop = source.convert("RGB").crop((x, y, x + w, y + h))
     if seuil is not None:
@@ -213,8 +226,34 @@ def projeter_noir_jpeg(planche, e, d, seuil=None, garder_noirs_internes=False):
             ImageDraw.floodfill(bord, (0, 0), 128)
             masque = bord.crop((1, 1, w + 1, h + 1)).point(lambda v: 0 if v == 128 else 255)
         crop.putalpha(masque)
+    return projeter_corps(crop, e, d)
+
+
+def projeter_alpha(planche, e, d):
+    """Le support spatial conserve la frange douce de la face et élimine le bruit isolé."""
+    from PIL import Image, ImageChops, ImageFilter
+
+    verifier_quadrillage(e, d)
+    w, h, x, y = e["boite"]
+    with Image.open(planche) as source:
+        crop = source.convert("RGBA").crop((x, y, x + w, y + h))
+    alpha = crop.getchannel("A")
+    seuil = d.get("seuil_alpha")
+    if seuil is None:
+        support = alpha.point(lambda v: 255 if v >= 64 else 0).filter(ImageFilter.MaxFilter(5))
+        crop.putalpha(ImageChops.multiply(alpha, support))
+    else:
+        crop.putalpha(alpha.point(lambda v: 255 if v >= seuil else 0))
+    return projeter_corps(crop, e, d)
+
+
+def projeter_corps(crop, e, d):
+    """Même géométrie pour les planches dédiées, avec le corps à 45 px."""
+    from PIL import Image
+
+    w, h, x, y = e["boite"]
     W, H = taille(d["taille"])
-    facteur = 45 / (y + h - e.get("sommet_corps", y))
+    facteur = e.get("hauteur_corps", d.get("hauteur_corps", 45)) / (y + h - e.get("sommet_corps", y))
     reduit = crop.resize((round(w * facteur), round(h * facteur)), Image.Resampling.BOX).convert("RGBA")
     gauche = W // 2 - round((e.get("centre_corps", x + w / 2) - x) * facteur)
     haut = H - reduit.height
@@ -225,15 +264,14 @@ def projeter_noir_jpeg(planche, e, d, seuil=None, garder_noirs_internes=False):
     return rendu
 
 
-def detourer_noir_jpeg(planche, e, d, dst):
-    """Retire le noir et les franges faibles avant BOX, puis garde la couverture majoritaire.
+def nettoyer_contour_opaque(rendu):
+    """Garde la couverture majoritaire après BOX.
 
     Sur le bord, écarte les éventuels pixels quasi noirs produits par le rééchantillonnage.
     Les pixels bruns internes et les petits motifs séparés restent dans le masque.
     """
     from PIL import ImageChops, ImageFilter, ImageOps
 
-    rendu = projeter_noir_jpeg(planche, e, d, seuil=36, garder_noirs_internes=True)
     r, g, b, a = rendu.split()
     opaque = a.point(lambda v: 255 if v >= 128 else 0)
     clair = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v >= 40 else 0)
@@ -244,8 +282,8 @@ def detourer_noir_jpeg(planche, e, d, dst):
         if ImageChops.difference(nettoye, opaque).getbbox() is None:
             break
         opaque = nettoye
-    rendu.putalpha(opaque)
-    rendu.save(dst)
+    # Un point seul au format livré est un résidu, même s'il est assez clair.
+    rendu.putalpha(ImageChops.multiply(opaque, opaque.filter(ImageFilter.RankFilter(3, 7))))
 
 
 LICENCE_DESSINS = "LicenseRef-David-Prive-Tous-Droits-Reserves"
@@ -410,7 +448,15 @@ def main(args):
         for e in d["elements"]:
             n, s = os.path.join(norm, f"sprite-{e['id']}.png"), os.path.join(spr, f"sprite-{e['id']}.png")
             if d.get("modele") == "noir-jpeg":
-                detourer_noir_jpeg(P, e, d, s)
+                rendu = projeter_noir_jpeg(P, e, d, seuil=36, garder_noirs_internes=True)
+                nettoyer_contour_opaque(rendu)
+                rendu.save(s)
+                continue
+            if d.get("modele") == "alpha":
+                rendu = projeter_alpha(P, e, d)
+                if "seuil_alpha" in d:
+                    nettoyer_contour_opaque(rendu)
+                rendu.save(s)
                 continue
             if e.get("effacements"):   # dérivé déclaré : planche retouchée dans le dossier temporaire, jamais en place
                 pe = os.path.join(tmp, f"planche-{e['id']}.png"); effacer(P, e["effacements"], pe); normaliser(pe, e, d, n)

@@ -21,7 +21,8 @@
     514,
     42
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-marche-b",
@@ -31,7 +32,8 @@
     562,
     41
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-marche-c",
@@ -41,7 +43,8 @@
     607,
     41
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-marche-d",
@@ -51,7 +54,8 @@
     655,
     41
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-course-a",
@@ -131,7 +135,8 @@
     592,
     126
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-attaque-b",
@@ -141,7 +146,8 @@
     635,
     123
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-attaque-c",
@@ -151,7 +157,8 @@
     681,
     120
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-souffle",
@@ -181,7 +188,8 @@
     907,
     124
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-degats-b",
@@ -191,7 +199,8 @@
     965,
     122
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "livre": false
   },
   {
    "id": "pestouille-victoire-a",

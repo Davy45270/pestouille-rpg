@@ -124,14 +124,14 @@ export const attaques: Readonly<Partial<Record<string, string>>> = {
 export const posesSecondaires = {
     village: { trajet: 'm01-heros/pestouille/walk', course: 'p02-pestouille/pestouille/run',
         repos: 'e04-heros/pestouille/sleep', envol: 'e04-heros/pestouille/fly-east' },
-    forest: { trajet: 'p02-pestouille/pestouille/walk', course: 'p02-pestouille/pestouille/run',
+    forest: { trajet: 'pestouille-east/pestouille/walk', course: 'p02-pestouille/pestouille/run',
         repos: 'p02-pestouille/pestouille/sleep', envol: 'p02-pestouille/pestouille/fly' },
     temple: { trajet: 'e04-heros/pestouille/walk-east', course: 'e04-heros/pestouille/run-east',
         repos: 'p02-pestouille/pestouille/sleep', envol: 'p02-pestouille/pestouille/fly' }
 } as const;
 export const reactionsPestouille = {
-    forest: { attack: 'p02-pestouille/pestouille/attack', hurt: 'p02-pestouille/pestouille/hurt' },
-    temple: { attack: 'e04-heros/pestouille/attack-east', hurt: 'p02-pestouille/pestouille/hurt' }
+    forest: { attack: 'pestouille-east/pestouille/attack', hurt: 'pestouille-east/pestouille/hurt' },
+    temple: { attack: 'e04-heros/pestouille/attack-east', hurt: 'pestouille-east/pestouille/hurt' }
 } as const;
 export const reposDirectionnel: Readonly<Partial<Record<string, Readonly<Partial<Record<Facing, string>>>>>> = {
     pestouille: { north: 'e04-heros/pestouille/idle-north', south: 'e04-heros/pestouille/idle-south', east: 'e04-heros/pestouille/idle-east' },

@@ -295,8 +295,7 @@ export class GameView extends Phaser.Scene {
             const reaction = strikes ? (breath ? 'breath' : 'attack') : hit ? 'hurt' : undefined;
             const reactionPose = pose && reaction ? pestouillePose(this.facing, reaction) : undefined;
             const context = regionOf(s.node) === 'temple' ? 'temple' : 'forest';
-            const attack = s.node === 'forest.entry' ? 'm01-heros/pestouille/attack'
-                : reactionsPestouille[context].attack;
+            const attack = reactionsPestouille[context].attack;
             const lateral = this.facing === 'east' || this.facing === 'west';
             const variante = pose && lateral && reaction === 'attack' ? attack
                 : pose && lateral && reaction === 'hurt' ? reactionsPestouille[context].hurt : undefined;

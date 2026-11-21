@@ -1,6 +1,6 @@
 # Provenance des illustrations
 
-Les planches de référence sont les six PNG et les trois JPEG attribués à David Sevin dans
+Les planches de référence sont les neuf PNG attribués à David Sevin dans
 `assets/provenance.json`. L’empreinte de chaque planche, la boîte de découpe, l’ancrage
 et les transformations accompagnent les cadres. Les illustrations sources restent
 dans le dossier des planches et ne sont pas incorporées au dépôt. Le dossier
@@ -28,14 +28,23 @@ Aseprite avec `-b --script-param manifeste=...` (JSON dans
 `--script-param sortie=...` (chemin du projet) et
 `--script tools/assets/projet-animation.lua`.
 
-Les tables `pestouille-south` (face), `pestouille-north` (dos) et `pestouille-east` (profil droit) décrivent chacune
-19 découpes JPEG sous la même licence que la planche 02. Les boîtes incluent le
-souffle et les petits effets. Le détourage retire le fond noir accessible depuis
-l’extérieur, conserve les pupilles et les plis fermés, puis réduit en tenant
-compte de l’alpha. Les boîtes de profil excluent le quadrillage brun. Les trois atlas sont encodés en WebP sans perte pour préserver
-le contour après le détourage.
+Les trois planches dédiées de David Sevin mesurent 1774 × 887. Chaque table
+décrit 19 découpes et garde la licence de la planche 02.
 
-La cellule commune fait 64×64 et le corps fait environ 45 pixels à cette échelle.
+| Table | Planche | SHA-256 |
+| --- | --- | --- |
+| `pestouille-south` | `Pestouille_RPG_Animations_Face_Drive.png` | `139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d` |
+| `pestouille-north` | `Pestouille_RPG_Animations_Dos_Drive.png` | `beb54a99de86d43e7bbdade501e16d7d4f23bab5301ee26417f400146680a29b` |
+| `pestouille-east` | `Pestouille_RPG_Animations_Profil_Drive.png` | `9708698ca0e97a1d44e33f592b0299dd7178f7348e82d38be017c1fd1f211eef` |
+
+La face conserve l’alpha doux. Le dos applique un seuil de 96/255 avant réduction.
+Le profil utilise la recette du fond noir. Les boîtes excluent les bandes de
+quadrillage déclarées pour la face et le profil. Les trois WebP utilisent
+l’encodage quasi sans perte au niveau 80.
+
+La cellule commune fait 64×64 et le corps fait 45 à 46 pixels à cette échelle.
+Les neuf anciennes découpes de marche, attaque et dégâts de la planche 02 restent
+accessibles dans l’atlas de référence. Le jeu utilise les poses de la planche de profil dédiée.
 Les poses `run`, `fly`, `breath`, `sleep` et `victory` de profil viennent de la planche 02
 et gardent leur facteur de rendu de 0,75. Le pivot de rendu est (0,5 ; 1). Le manifeste
 `p02-pestouille` relie les quatre directions à leurs atlas et déclare le miroir
@@ -55,7 +64,7 @@ Les licences de l’outillage local sont celles des distributions utilisées.
 | --- | --- | --- |
 | Aseprite | EULA Aseprite | Projet éditable et atlas |
 | ImageMagick | ImageMagick | Découpe et normalisation |
-| Pillow | HPND | Détourage et mise à l’échelle des JPEG noirs |
+| Pillow | HPND | Détourage et mise à l’échelle des planches dédiées |
 | rembg | MIT | Détourage |
 | oxipng | MIT | Optimisation PNG |
 | cwebp | BSD-3-Clause | Encodage WebP |
