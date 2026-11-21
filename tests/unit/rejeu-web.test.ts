@@ -16,11 +16,9 @@ describe('écrans de contrôle', () => {
     it('le panneau de contrôle du dialogue montre l’appel d’Églantine par les lucioles', () => {
         const { state } = rejeu('dialogue', data);
         const { event } = currentDialogue(state, data);
-        expect(event).toMatchObject({
-            kind: 'talk',
-            speaker: 'Églantine',
-            lines: expect.arrayContaining([expect.stringMatching(/^Églantine.*me retient loin du village/u)])
-        });
+        expect(event).toMatchObject({ kind: 'talk', speaker: 'Églantine' });
+        const lines = event?.kind === 'talk' ? event.lines : [];
+        expect(lines.some(line => /^Églantine.*me retient loin du village/u.test(line))).toBe(true);
     });
     it.each(etapes)('%s est atteint par le moteur avec la même empreinte au second rejeu', etape => {
         const a = rejeu(etape, data), b = rejeu(etape, data);
