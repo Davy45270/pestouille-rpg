@@ -38,7 +38,13 @@ test('le camp et son bestiaire emploient le décor et les croquis de créatures'
     await preuve(page, info, 'campement', ['m02-fonds/sprite-fond-campement']);
     await ouvrirMenu(page, info, 'Camp');
     await activer(page, info, page.locator('#fiche summary').filter({ hasText: 'Croquis de créatures' }));
-    await preuve(page, info, 'croquis', ['e03-personnages/sprite-florifeu']);
+    const groupes = {
+        'e03-personnages': ['florifeu', 'sanglieron', 'givreloup'],
+        'e04-monstres': ['champignon', 'sanglier-epineux', 'plante-buisson', 'coffre-mimic', 'mage-sombre', 'loup-givre'],
+        'm02-creatures': ['mossling-fleuri', 'champignon-mignon', 'champignon-mignon-evolue', 'lapin', 'sanglier-brun', 'sanglier-brun-evolue']
+    };
+    const cadres = Object.entries(groupes).flatMap(([atlas, noms]) => noms.map(nom => `${atlas}/sprite-${nom}`));
+    await preuve(page, info, 'croquis', info.project.use.hasTouch ? cadres.slice(0, 3) : cadres);
 });
 
 test('[E307] à pied depuis la place, chaque compagnon rejoint le groupe et fait avancer la quête', async ({ page }, info) => {

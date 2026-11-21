@@ -454,7 +454,8 @@ export class Panel {
             }
             reserve.append(row);
         }
-        p.append(camp, node('h3', 'Équipe active'), active, node('h3', 'Réserve'), reserve);
+        p.append(planche('Croquis de créatures', croquisBestiaire), camp,
+            node('h3', 'Équipe active'), active, node('h3', 'Réserve'), reserve);
         if (s.bestiary.length) {
             const bestiaire = node('ul', undefined, 'index-illustre');
             for (const id of s.bestiary) {
@@ -464,7 +465,6 @@ export class Panel {
             }
             p.append(node('h3', 'Bestiaire'), bestiaire);
         }
-        p.append(planche('Croquis de créatures', croquisBestiaire));
     }
 
     private fermer(p: HTMLElement): void {
