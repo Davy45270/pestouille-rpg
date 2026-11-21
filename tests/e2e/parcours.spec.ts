@@ -97,7 +97,13 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
 
     await press('#actions [data-interagir="parler"]');
     await press('[data-choix="doyen_choix_a"]');
-    await expect(page.locator('#fiche[data-ecran="dialogue"]')).toHaveAttribute('data-interlocuteur', 'mirabelle');
+    const dialogue = page.locator('#fiche[data-ecran="dialogue"]');
+    // La branche écrite alterne Pestouille, Aubépin et Pestouille avant le choix de Mirabelle.
+    for (const personnage of ['pestouille', 'aubépin', 'pestouille']) {
+        await expect(dialogue).toHaveAttribute('data-interlocuteur', personnage);
+        await press('[data-replique="suivante"]');
+    }
+    await expect(dialogue).toHaveAttribute('data-interlocuteur', 'mirabelle');
     await press('[data-choix="vigie_choix_a"]');
     await close();
 

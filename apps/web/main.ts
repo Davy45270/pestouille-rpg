@@ -30,6 +30,7 @@ const startGame = (): GameState => params.get('graine') === 'slice'
     : newCampaign(data, `partie-${Date.now().toString(36)}`);
 let state: GameState | undefined;
 let ready = false;
+let numeroSouffle = 0;
 let animationChecks: AnimationChecks | undefined;
 let options = { ...defaults, mouvementReduit: matchMedia('(prefers-reduced-motion: reduce)').matches };
 if (!etape) {
@@ -38,7 +39,6 @@ if (!etape) {
 let pending = Promise.resolve();
 let saveVersion = 0;
 let walking = false;
-let souffleEnCours = false;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let travelStart: number | undefined;
 const panneau = document.querySelector<HTMLElement>('#panneau')!;
@@ -75,22 +75,25 @@ function configure(next: Options): void {
     document.documentElement.dataset.mouvementReduit = String(next.mouvementReduit);
     if (view.reduced !== next.mouvementReduit) {
         view.reduced = next.mouvementReduit;
-        if (ready && !souffleEnCours && !souffleFige) view.render(state);
+        if (ready && !souffleFige) {
+            delete panneau.dataset.souffle;
+            view.render(state);
+        }
     }
     if (!etape && state) {
         try { sauverOptions(localStorage, next); } catch { /* Réglage valable pour cette session. */ }
     }
 }
 
-function draw(action?: GameAction, events?: readonly BattleEvent[]): void {
+function draw(): void {
     if (!state) return;
-    const humeur = action?.type === 'rest' ? 'sommeil' : events?.some(event => event.type === 'defeat') ? 'bouderie' : undefined;
-    panel.render(state, data, humeur);
-    if (ready) view.render(state, action, events);
+    delete panneau.dataset.souffle;
+    panel.render(state, data);
+    if (ready) view.render(state);
 }
 
 function apply(action: GameAction): void {
-    if (!state || walking || souffleEnCours || souffleFige) return;
+    if (!state || walking || souffleFige) return;
     if (action.type === 'move') {
         const route = gridRoute(state, data, action.to);
         if (route?.length) { void follow(route); }
@@ -132,22 +135,24 @@ function dispatch(action: GameAction): boolean {
     if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
         noterGeste('move');
     }
-    const finirTour = (): void => {
-        actions.inert = false;
-        delete panneau.dataset.souffle;
-        panel.log(journal);
-        const actionARendre = souffleEnCours && state?.battle ? undefined : action;
-        souffleEnCours = false;
-        draw(actionARendre, r.events);
-        if (!wasFinished && state?.finished) panel.ouvrir('victoire', state, data);
-    };
+    const suivant = state;
     const p = data.presentation;
-    if (ready && previous.battle && p && ciblesSouffle(action, r.events, p.leader, p.breath).length) {
-        souffleEnCours = true;
-        actions.inert = true;
-        panneau.dataset.souffle = '';
-        view.render(previous, action, r.events, { fige: false, impact: finirTour });
-    } else finirTour();
+    const souffle = ready && previous.battle && p && ciblesSouffle(action, r.events, p.leader, p.breath).length > 0;
+    if (souffle) {
+        // Le vol part de la scène précédente. Le prochain rendu peut le remplacer sans bloquer une commande.
+        const numero = String(++numeroSouffle);
+        panneau.dataset.souffle = numero;
+        view.render(previous, action, r.events, { fige: false, impact: () => {
+            if (panneau.dataset.souffle !== numero) return;
+            delete panneau.dataset.souffle;
+            view.render(state, undefined, r.events);
+        } });
+    } else delete panneau.dataset.souffle;
+    panel.log(journal);
+    const humeur = action.type === 'rest' ? 'sommeil' : r.events.some(event => event.type === 'defeat') ? 'bouderie' : undefined;
+    panel.render(suivant, data, humeur);
+    if (ready && !souffle) view.render(suivant, action, r.events);
+    if (!wasFinished && suivant.finished) panel.ouvrir('victoire', suivant, data);
     if (ready && !state.battle && gridPosition(previous, data)?.mapId !== gridPosition(state, data)?.mapId) diagnostic.measure(start);
     if (!etape) void saveAfter(previous, state, action, queueSave);
     return true;
@@ -287,7 +292,7 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
 }) });
 
 function moveDirection(dir: Dir): boolean {
-    if (!state || intro.open || panel.ficheOuverte || souffleEnCours || souffleFige) return false;
+    if (!state || intro.open || panel.ficheOuverte || souffleFige) return false;
     const action = commandeDirection(state, data, dir);
     if (!action) return false;
     apply(action);

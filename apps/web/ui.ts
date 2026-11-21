@@ -501,6 +501,7 @@ export class Panel {
     private fermer(p: HTMLElement): void {
         this.toggleMenu(false);
         this.fiche = undefined;
+        this.branche = undefined;
         this.target = undefined;
         this.onRecruit = undefined;
         p.hidden = true;
@@ -529,7 +530,8 @@ export class Panel {
         card.append(portraitSlot);
         const pageLines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
         const branch = this.branche;
-        const lines = branch?.lines.length && s.dialogueChoices[branch.key] === branch.id ? branch.lines : pageLines;
+        let brancheEnCours = !!branch?.lines.length && s.dialogueChoices[branch.key] === branch.id;
+        let lines = brancheEnCours && branch ? branch.lines : pageLines;
         if (!narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
         if (this.replique.key !== key) this.replique = { key, index: 0 };
         const replique = node('p');
@@ -538,7 +540,9 @@ export class Panel {
             const line = lines[this.replique.index] ?? '';
             const separator = line.indexOf(':');
             const prefix = separator < 0 ? undefined : line.slice(0, separator).trim();
-            const changeLocuteur = prefix === 'Pestouille' || (name === 'Pestouille' && prefix !== undefined && d.speakerIds?.[prefix] !== undefined);
+            const changeLocuteur = prefix === 'Pestouille' || (
+                (brancheEnCours || name === 'Pestouille') && prefix !== undefined && d.speakerIds?.[prefix] !== undefined
+            );
             const locuteur = changeLocuteur ? prefix : narration ? undefined : name;
             portraitSlot.hidden = nom.hidden = !locuteur;
             if (locuteur) {
@@ -561,8 +565,13 @@ export class Panel {
                 ? line.slice(separator + 1).trimStart() : line;
         };
         const avancer = button('▼', () => {
-            if (this.replique.index + 1 >= lines.length) { this.fermer(p); return; }
-            this.replique.index++;
+            if (this.replique.index + 1 < lines.length) this.replique.index++;
+            else if (brancheEnCours && branch?.key !== key && event?.kind === 'talk' && (pageLines.length || event.choices?.length)) {
+                this.branche = undefined;
+                brancheEnCours = false;
+                lines = pageLines;
+                this.replique.index = 0;
+            } else { this.fermer(p); return; }
             actualiser();
         }, { 'data-replique': 'suivante', 'aria-label': 'Réplique suivante' });
         avancer.classList.add('replique-suivante');

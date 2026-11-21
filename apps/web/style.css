@@ -170,6 +170,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     min-width: 0;
 }
 .membre > .illustration:not(.cadre) { width: clamp(26px, 8vw, 42px); }
+.membre > .cadre { opacity: .2; }
 .membre > div {
     min-width: 0;
     flex: 1;
@@ -256,7 +257,13 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .commandes-combat button { flex-direction: column; gap: 0; }
 .commandes-combat .illustration { width: 26px; }
 .commandes-combat .illustration + .illustration { display: none; }
-#journal { max-height: 2.1em; overflow: auto; border: 1px solid var(--bord); }
+#journal {
+    min-height: 44px;
+    max-height: max(44px, 2.1em);
+    overflow: auto;
+    border: 1px solid var(--fond);
+    box-shadow: 0 0 0 1px var(--bord);
+}
 #etat-sauvegarde { position: absolute; inset: auto 6px 6px; z-index: 3; }
 .alerte { color: var(--or); background: var(--fond); font-weight: bold; }
 #fiche {
@@ -414,7 +421,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     border-radius: 0;
     background: var(--parchemin);
     color: var(--sur-or);
-    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 65%);
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 40%);
 }
 #fiche[data-modale] > .cadre { clip-path: none; }
 .contenu-modale {
@@ -429,7 +436,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .contenu-modale > h2 { justify-self: stretch; }
 #jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) :is(#hud, #journal),
-#jeu:has(#fiche[data-modale]:not([hidden])) :is(#hud, #combattants, #actions, #journal, #etat-sauvegarde) {
+#jeu:has(#fiche[data-modale]:not([hidden])) :is(#hud, #combattants, #actions, #journal, #etat-sauvegarde, #ouvrir-menus, #menus) {
     visibility: hidden;
 }
 #jeu:has(#fiche[data-ecran="victoire"]:not([hidden])) .bourse:has([data-sprite="flamme-orange"]) {
@@ -463,6 +470,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .nom-quete, .recompenses span:not(.illustration) { padding: 2px 4px; font-weight: bold; }
 .recompenses .illustration { width: clamp(64px, 9vw, 112px); }
 #fiche label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#fiche summary { min-height: 44px; min-width: 44px; padding-block: max(0px, calc((44px - 1.3em) / 2)); cursor: pointer; }
 #fiche fieldset { display: grid; gap: 6px; max-width: 100%; min-width: 0; }
 #fiche input:not([type="checkbox"]) { width: min(100%, 12ch); }
 #fiche input[type="checkbox"] { margin: 0; accent-color: var(--bord); }
@@ -482,9 +490,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     }
     [data-lieu="village"] #hud .membre > .illustration:not(.cadre) {
         position: absolute;
-        top: 2px;
+        top: 0;
         left: 5px;
-        width: 18px;
+        width: min(18px, 1em);
         z-index: 2;
     }
     [data-lieu="village"] .membre > div {
@@ -509,8 +517,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     [data-ecran="combat"] #hud .jauge-max { display: none; }
     [data-ecran="combat"] .membre .jauge {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0;
+        gap: 1px 0;
     }
+    [data-ecran="combat"] .membre .jauge + .jauge { margin-top: 2px; }
     [data-ecran="combat"] .membre .rail { height: 4px; }
 }
 @media (min-width: 800px) {
