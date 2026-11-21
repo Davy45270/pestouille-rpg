@@ -83,6 +83,8 @@ it.each(formats)('en %i × %i les cadres du combat remplissent leurs cases disjo
         || Math.max(a.bottom - a.size - b.bottom, b.bottom - b.size - a.bottom) >= 8 - 1e-6;
     for (const [i, hero] of heroes.entries()) {
         expect(hero.size).toBeGreaterThan(width / (mobile ? 4 : 8) - 8);
+        expect(hero.bottom).toBe(heroes[0]!.bottom);
+        expect(hero.size).toBeCloseTo(Math.min(1.2 * (width / (mobile ? 4 : 8) - 8), (width - 24) / 4));
         expect(hero.bottom - hero.size).toBeGreaterThan(insets.top);
         expect(hero.bottom).toBeLessThan(height - insets.bottom);
         expect(hero.x - hero.size / 2).toBeGreaterThanOrEqual(0);
@@ -96,6 +98,7 @@ it.each(formats)('en %i × %i les cadres du combat remplissent leurs cases disjo
                 expect(enemy.x - enemy.size / 2).toBeGreaterThanOrEqual(0);
                 expect(enemy.x + enemy.size / 2).toBeLessThanOrEqual(width);
                 expect(disjoints(hero, enemy)).toBe(true);
+                expect(hero.bottom - hero.size - (enemy.bottom + 8)).toBeGreaterThanOrEqual(-1e-6);
             }
         }
     }

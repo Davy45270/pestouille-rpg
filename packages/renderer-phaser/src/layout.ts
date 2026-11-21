@@ -47,34 +47,27 @@ export function explorationFormation(x: number, count: number, bounds: { left: n
 
 /** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case. */
 export function battleFormation(width: number, height: number, insets: { top: number; bottom: number }, heroCount = 4) {
-    const sideBySide = width >= DESKTOP_WIDTH;
     const zoom = coverZoom(width, height, WIDTH, HEIGHT);
     const gap = 8;
-    const heroWidth = sideBySide ? width * .75 : width;
-    const enemyWidth = sideBySide ? width - heroWidth : width;
-    const columns = sideBySide ? 4 : 2;
-    const slot = heroWidth / columns;
-    const rows = Math.max(1, Math.ceil(heroCount / columns));
     const arenaBottom = height - insets.bottom - gap;
     const space = arenaBottom - insets.top;
-    const previousSlot = width / (sideBySide ? 8 : 4);
-    // Sur un écran court, garder les héros un peu plus grands que leur ancien cadre
-    // tant qu'au moins 40 px restent disponibles pour le camp adverse.
-    const heroMinimum = Math.min(previousSlot - gap + 1, (space - rows * gap - 40) / rows);
-    const heroSpace = sideBySide ? space : Math.max(heroMinimum, (space - rows * gap) * .70 / rows);
-    const heroSize = Math.min(1.5 * (previousSlot - gap), slot - gap, Math.max(1, heroSpace));
-    const enemySpace = sideBySide ? space : space - rows * (heroSize + gap);
+    const slots = Math.max(4, heroCount);
+    const previousSlot = width / (width >= DESKTOP_WIDTH ? 8 : 4);
+    const target = 1.2 * (previousSlot - gap);
+    const heroSize = Math.max(1, Math.min(target, (width - (slots - 1) * gap) / slots, space - gap - 40));
+    const step = heroSize + gap;
+    const enemySpace = space - heroSize - gap;
     return {
         hero: (index: number) => ({
-            x: (index % columns + 0.5) * slot,
-            bottom: arenaBottom - Math.floor(index / columns) * (heroSize + gap),
+            x: width / 2 + (index - (heroCount - 1) / 2) * step,
+            bottom: arenaBottom,
             size: heroSize
         }),
         enemy: (index: number, boss: boolean, count: number) => {
-            const slot = enemyWidth / count;
+            const slot = width / count;
             const size = Math.min((boss ? 680 : 230) * zoom, slot - gap, Math.max(1, enemySpace));
             return {
-                x: (sideBySide ? heroWidth : 0) + (index + 0.5) * slot,
+                x: (index + 0.5) * slot,
                 bottom: insets.top + size,
                 size
             };

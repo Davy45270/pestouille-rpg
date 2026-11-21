@@ -144,11 +144,28 @@ for (const [width, height, projet] of formats) {
             await page.setViewportSize({ width, height });
         });
 
-        test('village : fiches sur la scène et quatre héros côte à côte', async ({ page }, info) => {
+        test('village : au moins 60 % de jeu visible et quatre héros côte à côte', async ({ page }, info) => {
             await ouvrir(page, ecran('village'));
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene, actions);
             const { heros, reperes } = await mesurerSprites(page, 4);
+            if (width < 800) {
+                const [a, b, c, d] = fiches;
+                expect([b!.y, d!.y]).toEqual([a!.y, c!.y]);
+                expect(c!.y).toBeGreaterThanOrEqual(bas(a!));
+                expect([c!.x, d!.x]).toEqual([a!.x, b!.x]);
+                expect(b!.x).toBeGreaterThanOrEqual(droite(a!));
+            }
+            const canvas = await boite(page.locator('#scene canvas'));
+            // La bande de jeu s’arrête au début des fiches, même si le canevas continue derrière.
+            const hauteurVisible = Math.min(bas(canvas), hud.y, actions.y, height) - Math.max(canvas.y, 0);
+            const partVisible = hauteurVisible / height;
+            expect(partVisible).toBeGreaterThanOrEqual(.60);
+            const textes = await page.locator('#hud .membre :is(strong, .niveau, .jauge > span:first-child, .jauge-max):visible')
+                .evaluateAll(els => els.map(el => parseFloat(getComputedStyle(el).fontSize)));
+            expect(Math.min(...textes)).toBeGreaterThanOrEqual(16);
+            const cibles = await Promise.all((await page.locator('#actions button:visible, #entete button:visible').all()).map(boite));
+            expect(Math.min(...cibles.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
             mesurerRangee(heros);
             expect(reperes.length).toBeGreaterThan(0);
             const bourse = await boite(page.locator('#hud .bourse'));
@@ -162,10 +179,10 @@ for (const [width, height, projet] of formats) {
             expect(ecartMinimal).toBeGreaterThanOrEqual(4);
             const directions = await boite(page.locator('#actions .directions'));
             expect(directions.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
-            await noter(info, 'mesures du village', { scene, hud, fiches, actions, directions, heros, reperes, ecartMinimal });
+            await noter(info, 'mesures du village', { scene, canvas, hauteurVisible, partVisible, hud, fiches, textes, actions, cibles, directions, heros, reperes, ecartMinimal });
         });
 
-        test('combat : camps disjoints et six actions encadrées contre les fiches', async ({ page }, info) => {
+        test('combat : quatre héros alignés, camps disjoints et six actions encadrées contre les fiches', async ({ page }, info) => {
             await ouvrir(page, ecran('combat'));
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene, actions);
@@ -176,14 +193,17 @@ for (const [width, height, projet] of formats) {
             for (const [index, sprite] of sprites.entries()) {
                 for (const autre of sprites.slice(index + 1)) expect(ecart(sprite, autre)).toBeGreaterThanOrEqual(4);
             }
-            // Les relevés avant correction étaient respectivement de 87,5, 80 et 150 px.
+            const bases = heros.map(bas);
+            expect(Math.max(...bases) - Math.min(...bases)).toBeLessThanOrEqual(4);
+            const hauteurs = heros.map(hero => hero.height);
             const hauteurAvant = width === 390 ? 87.5 : width === 360 ? 80 : 150;
-            const agrandissements = heros.map(hero => hero.height / hauteurAvant);
-            for (const facteur of agrandissements) {
-                expect(facteur).toBeGreaterThanOrEqual(1.4);
-                expect(facteur).toBeLessThanOrEqual(1.6);
+            // En mobile, quatre cadres et trois intervalles de 8 px se partagent la largeur disponible.
+            const hauteurCible = Math.min(1.2 * hauteurAvant, (scene.width - 3 * 8) / 4);
+            for (const [i, hero] of heros.entries()) {
+                expect(hauteurs[i]).toBeCloseTo(hauteurCible, 0);
+                expect(hero.y).toBeGreaterThanOrEqual(Math.max(...ennemis.map(bas)) + 4);
+                expect(bas(hero)).toBeLessThanOrEqual(hud.y);
             }
-            for (const hero of heros) expect(bas(hero)).toBeLessThanOrEqual(hud.y);
             const titre = await boite(page.locator('#actions [data-hero]'));
             expect(titre.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
             const cadre = page.locator('#actions > [data-sprite="cadre-bois"]');
@@ -208,7 +228,7 @@ for (const [width, height, projet] of formats) {
             expect(cases[3]!.y).toBeGreaterThanOrEqual(bas(cases[0]!));
             const couleur = await page.locator('[data-cmd="attack"]').evaluate(el => getComputedStyle(el).backgroundColor);
             expect(couleur).toBe('rgb(29, 80, 145)');
-            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, heros, ennemis, agrandissements });
+            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, heros, ennemis, bases, hauteurs, hauteurCible });
         });
 
         test('dialogue : portrait chargé, pleine largeur et passage à la réplique suivante', async ({ page }, info) => {
@@ -221,13 +241,15 @@ for (const [width, height, projet] of formats) {
             await activer(page, info, page.locator('[data-replique="suivante"]'));
             await expect(replique).toHaveCount(1);
             await expect(replique).toContainText('Une luciole');
+            const tailleSuivante = await replique.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+            expect(tailleSuivante).toBeGreaterThanOrEqual(16);
 
             await ouvrir(page, ecran('village'));
             await activer(page, info, page.locator('#actions [data-interagir="parler"]'));
             const autreScene = await boite(page.locator('#scene'));
             await expect(page.locator('img[data-sprite="aubepin-portrait"]')).toBeVisible();
             const aubepin = await mesurerPortrait(page, autreScene, width);
-            await noter(info, 'mesures des dialogues', { scene, actions, eglantine, aubepin });
+            await noter(info, 'mesures des dialogues', { scene, actions, eglantine, tailleSuivante, aubepin });
         });
     });
 }
