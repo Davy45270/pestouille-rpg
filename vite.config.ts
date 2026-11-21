@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { manifest } from './pwa-manifest.ts';
@@ -8,9 +9,15 @@ function phaserGlobal(): Plugin {
     return {
         name: 'phaser-global-this',
         enforce: 'pre',
+        config(_, { command }) {
+            if (command === 'build') {
+                const replacement = fileURLToPath(new URL('phaser-arcade-physics.min.js', import.meta.resolve('phaser')));
+                return { resolve: { alias: [{ find: /^phaser$/, replacement }] } };
+            }
+        },
         transform(source, id) {
-            if (!id.endsWith('/phaser/dist/phaser.esm.js')) return;
-            const fallback = /this \|\| new Function\('return this'\)\(\)/;
+            if (!/\/phaser\/dist\/phaser(?:\.esm|-arcade-physics\.min)\.js$/.test(id)) return;
+            const fallback = /this\s*\|\|\s*new Function\(['"]return this['"]\)\(\)/;
             return source.replace(fallback, 'globalThis');
         }
     };

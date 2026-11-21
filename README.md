@@ -41,8 +41,9 @@ Autres commandes : `npm run lint` (oxlint + ESLint), `npm run typecheck`, `npm r
 
 ## Licence
 
-Code sous licence MIT ([LICENSE](LICENSE)). Images sous CC BY 4.0 ([LICENSE-ASSETS.md](LICENSE-ASSETS.md),
-texte dans [LICENSES/](LICENSES/)). Avis et provenance : [NOTICE.md](NOTICE.md).
+Code sous licence MIT ([LICENSE](LICENSE)). Les dessins de David Sevin sont réservés à ses jeux
+sous [`LicenseRef-David-Prive-Tous-Droits-Reserves`](LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt).
+La provenance et les droits sont décrits dans [LICENSE-ASSETS.md](LICENSE-ASSETS.md) et [NOTICE.md](NOTICE.md).
 
 ## Images et atlas
 
@@ -53,9 +54,3 @@ via `PLANCHES=/chemin/vers/les/planches python3 tools/assets/decouper.py` dans u
 production. La chaîne livre d’abord les atlas dans `public/assets/`. Les atlas PNG sont ensuite
 placés dans `assets/export/`. Les planches restent hors dépôt.
 `npm run assets:check` vérifie les livrables et leurs empreintes.
-
-## Licences
-
-Le code est sous licence [MIT](LICENSE). Les dessins découpés sont sous licence
-[CC BY 4.0](LICENSE-ASSETS.md), avec attribution à David Sevin. La provenance et les licences des autres
-éléments graphiques sont indiquées par fichier.

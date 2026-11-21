@@ -34,8 +34,8 @@ testée en unitaire.
 
 | Candidat | Licence | Constat |
 |---|---|---|
-| Caméra et redimensionnement Phaser, panneaux HTML/CSS avec les atlas livrés | MIT pour Phaser, CC BY 4.0 pour les découpes | Le fond et les sprites partagent la même projection. Les commandes conservent leurs libellés et le focus natif. |
-| Interface peinte dans Phaser | MIT pour Phaser, CC BY 4.0 pour les découpes | Le focus, les cibles tactiles et les libellés nécessiteraient une interface HTML parallèle. |
+| Caméra et redimensionnement Phaser, panneaux HTML/CSS avec les atlas livrés | MIT pour Phaser, `LicenseRef-David-Prive-Tous-Droits-Reserves` pour les découpes | Le fond et les sprites partagent la même projection. Les commandes conservent leurs libellés et le focus natif. |
+| Interface peinte dans Phaser | MIT pour Phaser, `LicenseRef-David-Prive-Tous-Droits-Reserves` pour les découpes | Le focus, les cibles tactiles et les libellés nécessiteraient une interface HTML parallèle. |
 
 La caméra Phaser suit le sprite du héros dans les limites du fond projeté. Le combat recadre ses deux camps
 selon le format de la fenêtre. L'interface HTML réemploie les sprites découpés des atlas via `spriteImage`.
@@ -48,3 +48,13 @@ selon le format de la fenêtre. L'interface HTML réemploie les sprites découp�
 | Scène modale et widgets Phaser | MIT | Nécessite des commandes DOM en parallèle pour l’accessibilité. |
 
 Choix du HTML natif. La boîte modale isole le bouton de l’introduction. Les gestes du tutoriel et l’équipement utilisent la sauvegarde et les fiches existantes.
+
+## Distribution de Phaser dans le build
+
+| Candidat | Licence | Constat |
+|---|---|---|
+| ESM standard du paquet Phaser | MIT | Vite minifie ce fichier, qui contient encore le code de la distribution générale. |
+| ESM minifié fourni par le même paquet | MIT | L’essai économise 2 237 octets de scripts. |
+| Distribution minifiée sans moteur Matter | MIT | Le paquet épinglé fournit une distribution Arcade avec la scène, la caméra, les entrées et les textures qu’utilise le jeu. |
+
+Le build utilise la distribution Arcade minifiée et conserve la correction CSP du runtime Webpack. Le serveur de développement utilise l’ESM standard pour faciliter le débogage.

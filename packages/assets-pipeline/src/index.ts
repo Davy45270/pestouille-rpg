@@ -25,7 +25,7 @@ type Checks = Record<'empreintes' | 'licences' | 'manifestes' | 'tags' | 'cadres
 
 const publicPath = 'public/assets';
 const exportPath = 'assets/export';
-const cc = 'CC-BY-4.0';
+const drawingLicense = 'LicenseRef-David-Prive-Tous-Droits-Reserves';
 const stableName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const validStatus = (status: string | undefined): boolean => status === 'provisoire' || status === 'final';
 // La planche Tiled est livrée en PNG, tandis que les atlas de sprites sont livrés en WebP.
@@ -79,7 +79,7 @@ function manifestProblems(m: Manifest, key: string): boolean {
         || m.atlas !== `${publicPath}/${key}.png` || m.frames !== `${publicPath}/${key}.json`
         || !Number.isFinite(m.pixelScale) || m.pixelScale <= 0 || m.pivot?.x !== 0.5 || ![0.5, 1].includes(m.pivot.y)
         || !Array.isArray(m.directions) || m.directions.some(d => !['north', 'south', 'east', 'west'].includes(d))
-        || !Array.isArray(m.animations) || !Array.isArray(m.cadres) || !m.license?.startsWith(cc);
+        || !Array.isArray(m.animations) || !Array.isArray(m.cadres) || m.license !== drawingLicense;
 }
 
 function verifierTags(m: Manifest, sheet: Sheet, animations: NonNullable<Table['animations']>, key: string, errors: Checks): void {
@@ -96,8 +96,40 @@ function verifierTags(m: Manifest, sheet: Sheet, animations: NonNullable<Table['
     }
 }
 
+export function checkDrawingLicenses(root: string): string[] {
+    const errors: string[] = [];
+    const json = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
+    const requireLicense = (path: string, value: unknown): void => {
+        if (value !== drawingLicense) errors.push(`${path} : licence ${drawingLicense} requise`);
+    };
+    const requireFileLicense = (path: string, field: 'licence' | 'license'): void => {
+        try {
+            requireLicense(path, (json(path) as Record<string, unknown>)[field]);
+        } catch (error) {
+            errors.push(`${path} : ${String(error)}`);
+        }
+    };
+    const tables = files(root, 'assets').filter(path => /(?:^|[/.])decoupe\.json$/.test(path));
+    for (const path of tables) requireFileLicense(path, 'licence');
+
+    const manifests = [
+        ...files(root, 'assets/manifests').filter(path => path.endsWith('.json')),
+        ...files(root, exportPath).filter(path => path.endsWith('.manifest.json')),
+    ];
+    for (const path of manifests) requireFileLicense(path, 'license');
+
+    for (const entry of (json('assets/provenance.json') as { assets: Provenance[] }).assets) {
+        requireLicense(`assets/provenance.json (${entry.atlas}/${entry.id})`, entry.licence);
+    }
+    for (const entry of (json('assets/liste-assets.json') as { assets: Listed[] }).assets) {
+        const license = Array.isArray(entry.licence) && entry.licence.length === 1 ? entry.licence[0] : undefined;
+        requireLicense(`assets/liste-assets.json (${entry.fichier})`, license);
+    }
+    return errors;
+}
+
 export function checkAssets(root: string): Checks {
-    const errors: Checks = { empreintes: [], licences: [], manifestes: [], tags: [], cadres: [], alpha: [], provenance: [], budget: [] };
+    const errors: Checks = { empreintes: [], licences: checkDrawingLicenses(root), manifestes: [], tags: [], cadres: [], alpha: [], provenance: [], budget: [] };
     const json = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
     const listed = (json('assets/liste-assets.json') as { assets: Listed[] }).assets;
     const provenance = (json('assets/provenance.json') as { assets: Provenance[] }).assets;
@@ -114,7 +146,6 @@ export function checkAssets(root: string): Checks {
                 errors.manifestes.push(`${path} : statut incompatible avec la source`);
             }
         }
-        if (!entry.licence.includes(cc)) errors.licences.push(`${path} : licence manquante`);
         try {
             const file = readFileSync(join(root, path));
             if (entry.octets !== file.length || entry.sha256 !== createHash('sha256').update(file).digest('hex')) errors.empreintes.push(`${path} : empreinte ou taille modifiée`);
@@ -125,9 +156,6 @@ export function checkAssets(root: string): Checks {
         if (!locked.has(path)) errors.empreintes.push(`${path} : fichier absent de la liste livrée`);
     }
     errors.budget = budgetProblems(weights, json('assets-budget.json') as Budget);
-    for (const entry of provenance) {
-        if (entry.origine === 'planche' && entry.licence !== cc) errors.licences.push(`${entry.atlas}/${entry.id} : licence ${cc} requise`);
-    }
     const manifests = files(root, 'assets/manifests').filter(path => path.endsWith('.json'));
     for (const path of locked) if (path.startsWith(exportPath + '/') && path.endsWith('.png') && !manifests.includes(`assets/manifests/${path.slice(exportPath.length + 1, -4)}.json`)) {
         errors.manifestes.push(`${path} : manifeste absent`);

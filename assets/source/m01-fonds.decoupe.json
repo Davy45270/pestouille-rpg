@@ -1,5 +1,10 @@
 {
  "webp_near_lossless": 20,
+ "webp_fidelite_cadres": {
+  "sprite-fond-combat-foret": 40,
+  "sprite-fond-foret": 40,
+  "sprite-panneau-dialogue": 0
+ },
  "status": "provisoire",
  "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
  "marge": 0,
@@ -650,5 +655,5 @@
    "taille": "218x91"
   }
  ],
- "licence": "CC-BY-4.0"
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
 }

@@ -22,8 +22,10 @@ déclarative : étapes, déclencheurs (événements du moteur) et récompense, a
 ## Images
 
 Un sprite rejoint l’un des atlas JSON hash d’Aseprite. Le jeu charge les WebP et les JSON dans
-`public/assets/`. Les PNG de référence restent dans `assets/export/`. Toute image ajoutée est
-originale ou sous une licence compatible avec CC BY 4.0, et sa provenance est déclarée dans `LICENSE-ASSETS.md`.
+`public/assets/`. Les PNG de référence restent dans `assets/export/`. Pour distribuer un mod, utilisez des images originales ou des images dont la licence autorise cet usage
+et indiquez leur provenance. Les planches de David Sevin, leurs découpes et leurs redessins sont réservés
+aux jeux de l’auteur. Les mods distribués par des tiers doivent utiliser leurs propres ressources graphiques
+ou des ressources dont les droits le permettent. [Licence des illustrations](../LICENSE-ASSETS.md).
 
 ## Règles et limites
 

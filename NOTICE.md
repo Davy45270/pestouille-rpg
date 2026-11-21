@@ -5,9 +5,9 @@ Copyright (c) 2026 David Sevin
 
 - **Code** (tout fichier source, script, test et configuration) : licence MIT, voir [LICENSE](LICENSE) et
   [LICENSES/MIT.txt](LICENSES/MIT.txt).
-- **Images** (sprites, atlas, icônes) : CC BY 4.0, voir [LICENSE-ASSETS.md](LICENSE-ASSETS.md) et
-  [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt). Les images sont originales ; leur provenance est décrite
-  dans `LICENSE-ASSETS.md`.
+- **Images** (planches, sprites, atlas, icônes, tuiles et redessins) sous
+  [`LicenseRef-David-Prive-Tous-Droits-Reserves`](LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt).
+  La provenance et le périmètre sont décrits dans [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 - **Textes et données de jeu** (`content/`) : originaux, sous licence MIT avec le code.
 
 ## Composants tiers embarqués dans le build

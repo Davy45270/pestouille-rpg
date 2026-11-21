@@ -71,12 +71,12 @@ d’exécution du jeu.
 
 | Fichiers | Provenance et licence |
 | --- | --- |
-| `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de David Sevin (MIT pour les instructions de découpe, illustrations sous CC-BY-4.0) |
-| `assets/manifests/*.json` | Manifestes produits par `tools/assets/decouper.py` à partir des tables (CC-BY-4.0) |
-| `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (CC-BY-4.0) |
-| `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (CC-BY-4.0) |
-| `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous CC-BY-4.0. |
-| `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (CC-BY-4.0). |
+| `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de David Sevin (MIT pour les instructions de découpe, illustrations sous `LicenseRef-David-Prive-Tous-Droits-Reserves`) |
+| `assets/manifests/*.json` | Manifestes produits par `tools/assets/decouper.py` à partir des tables (`LicenseRef-David-Prive-Tous-Droits-Reserves`) |
+| `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`LicenseRef-David-Prive-Tous-Droits-Reserves`) |
+| `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`LicenseRef-David-Prive-Tous-Droits-Reserves`) |
+| `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `LicenseRef-David-Prive-Tous-Droits-Reserves`. |
+| `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`LicenseRef-David-Prive-Tous-Droits-Reserves`). |
 | `assets/liste-assets.json`, `assets/provenance.json` | Inventaires du projet (MIT pour les métadonnées) |
 
 La palette déclarée par un manifeste est celle de sa planche, conservée en couleurs directes. Le statut

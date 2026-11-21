@@ -3,6 +3,7 @@
 // que des licences permissives ; les outils de développement acceptent en plus MPL-2.0 (réciprocité par fichier,
 // jamais embarqués). Toute licence absente, inconnue ou à réciprocité forte (GPL, AGPL, LGPL, SSPL, CC BY-SA) échoue.
 import { readFileSync } from 'node:fs';
+import { checkDrawingLicenses } from '../packages/assets-pipeline/src/index.ts';
 
 export const PERMISSIVE = ['MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'BlueOak-1.0.0', 'CC0-1.0', 'Unlicense', 'Python-2.0', 'CC-BY-4.0'];
 export const DEV_ONLY = ['MPL-2.0'];
@@ -42,5 +43,8 @@ if (import.meta.main) {
     const { errors, counts } = licenseReport(lock.packages);
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     console.log(`Licences : ${total} paquets — ${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${n}`).join(', ')}`);
-    if (errors.length > 0) { console.error(errors.join('\n')); process.exit(1); }
+    const drawingErrors = checkDrawingLicenses(process.cwd());
+    if (drawingErrors.length === 0) console.log('Licences des dessins : conformes');
+    const allErrors = [...errors, ...drawingErrors];
+    if (allErrors.length > 0) { console.error(allErrors.join('\n')); process.exit(1); }
 }

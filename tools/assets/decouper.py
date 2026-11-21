@@ -33,6 +33,7 @@ Options de table (en plus de celles du vérificateur) :
   "livre": false (par élément)         cadre et tags exclus de la livraison, conservés dans la référence.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
   "webp_near_lossless": n               fidélité WebP propre à la table (0 à 100).
+  "webp_fidelite_cadres": {"sprite-id": n, ...}  niveaux particuliers de certains cadres.
   python3 tools/assets/decouper.py --webp [table ...]   ré-encode les WebP. NEAR_LOSSLESS fixe le défaut hors JPEG noir (40).
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
 """
@@ -247,7 +248,16 @@ def detourer_noir_jpeg(planche, e, d, dst):
     rendu.save(dst)
 
 
+LICENCE_DESSINS = "LicenseRef-David-Prive-Tous-Droits-Reserves"
+
+
+def verifier_licence(table):
+    if table.get("licence") != LICENCE_DESSINS:
+        sys.exit(f"{table['planche']} : licence {LICENCE_DESSINS} requise")
+
+
 def manifeste(nom, d, frames, destination, reserves=frozenset()):
+    verifier_licence(d)
     anims = d.get("animations", {}); tags = {}
     for k, v in anims.items():
         ids = ["sprite-" + i for i in v["frames"]]
@@ -265,7 +275,7 @@ def manifeste(nom, d, frames, destination, reserves=frozenset()):
          "palette": d["planche"], "status": d["status"],
          "directions": d.get("directions", []), "animations": sorted(tags), "tags": tags,
          "pivot": {"x": 0.5, "y": 1.0 if bas else 0.5}, "cadres": sorted(frames),
-         "license": "CC-BY-4.0 (dessins de David Sevin)"}
+         "license": d["licence"]}
     if "variantes" in d:
         m["variantes"] = d["variantes"]
     with open(destination, "w") as fichier:
@@ -287,13 +297,47 @@ def verifier_planches(dossier):
 WEBP = ["-lossless", "-m", "6", "-q", "100"]
 
 
+def encoder_vp8l(png, webp, fidelite):
+    subprocess.run(["cwebp", "-quiet", *WEBP, "-near_lossless", str(fidelite), png, "-o", webp], check=True)
+
+
+def encoder_cadres(png, webp, fidelite, niveaux):
+    from PIL import Image
+
+    with open(os.path.splitext(png)[0] + ".json") as fichier:
+        cadres = json.load(fichier)["frames"]
+    with tempfile.TemporaryDirectory(prefix="webp-cadres-") as tmp:
+        temporaire = os.path.join(tmp, "atlas.webp")
+        encoder_vp8l(png, temporaire, fidelite)
+        with Image.open(temporaire) as image:
+            atlas = image.convert("RGBA")
+        for niveau in sorted(set(niveaux.values())):
+            encoder_vp8l(png, temporaire, niveau)
+            with Image.open(temporaire) as image:
+                version = image.convert("RGBA")
+            for nom, valeur in niveaux.items():
+                if valeur == niveau:
+                    f = cadres[nom]["frame"]
+                    x, y = f["x"], f["y"]
+                    boite = (x, y, x + f["w"], y + f["h"])
+                    atlas.paste(version.crop(boite), (x, y))
+        assemble = os.path.join(tmp, "atlas.png")
+        atlas.save(assemble)
+        encoder_vp8l(assemble, webp, 100)
+
+
 def encoder_webp(png, webp, table):
+    verifier_licence(table)
     if not shutil.which("cwebp"):
         sys.exit("cwebp introuvable")
     # Un JPEG détouré garde l’encodage sans perte par défaut pour préserver ses contours.
     defaut = "100" if table.get("modele") == "noir-jpeg" else os.environ.get("NEAR_LOSSLESS", "40")
-    fidelite = str(table.get("webp_near_lossless", defaut))
-    subprocess.run(["cwebp", "-quiet", *WEBP, "-near_lossless", fidelite, png, "-o", webp], check=True)
+    fidelite = table.get("webp_near_lossless", defaut)
+    niveaux = table.get("webp_fidelite_cadres")
+    if niveaux:
+        encoder_cadres(png, webp, fidelite, niveaux)
+    else:
+        encoder_vp8l(png, webp, fidelite)
     if os.path.getsize(webp) >= os.path.getsize(png):
         sys.exit(f"{webp} : WebP plus lourd que le PNG")
 
@@ -360,6 +404,7 @@ def main(args):
     py = None
     for t in tables:
         nom = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
+        verifier_licence(d)
         tmp = tempfile.mkdtemp(prefix=f"decoupe-{nom}-"); norm, spr = os.path.join(tmp, "norm"), os.path.join(tmp, "sprites")
         os.makedirs(norm); os.makedirs(spr); travaux = []
         for e in d["elements"]:

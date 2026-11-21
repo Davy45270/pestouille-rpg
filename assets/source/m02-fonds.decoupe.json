@@ -1,5 +1,5 @@
 {
- "webp_near_lossless": 20,
+ "webp_near_lossless": 40,
  "status": "provisoire",
  "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
  "marge": 0,
@@ -737,5 +737,5 @@
    "raison": "décision de David, commentaire 7-3150 : effacer les personnages des zones exactes, ce qui impose cette surface retouchée (mesure : union des zones 79 % du cadre)"
   }
  ],
- "licence": "CC-BY-4.0"
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
 }

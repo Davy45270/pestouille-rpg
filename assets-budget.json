@@ -1,5 +1,5 @@
 {
-  "totalWebpOctets": 1624644,
+  "totalWebpOctets": 1687004,
   "maxWebpOctets": {
     "e03-interface.webp": 23552,
     "e03-menu.webp": 5120,
@@ -13,11 +13,11 @@
     "e04-portraits.webp": 13312,
     "m01-boutons.webp": 26624,
     "m01-ennemis.webp": 5120,
-    "m01-fonds.webp": 530114,
+    "m01-fonds.webp": 573418,
     "m01-heros.webp": 72704,
     "m01-icones.webp": 33792,
     "m02-creatures.webp": 48128,
-    "m02-fonds.webp": 101580,
+    "m02-fonds.webp": 120636,
     "p02-objets.webp": 7168,
     "p02-pestouille.webp": 41500,
     "pestouille-east.webp": 54378,
@@ -28,11 +28,11 @@
     "e04-recrutement.webp": 5000
   },
   "raisons": {
-    "totalWebpOctets": "Le réencodage des deux fonds et des trois atlas de Pestouille ramène les WebP livrés de 1 791 456 à 1 624 644 o, soit 166 812 o gagnés.",
-    "m02-fonds.webp": "Réencodage quasi sans perte (near_lossless 20) : 120 636 à 101 580 o, soit 19 056 o gagnés.",
+    "totalWebpOctets": "La correction des deux fonds ajoute 62 360 o, de 1 624 644 à 1 687 004 o livrés. Les autres WebP gardent leurs poids.",
+    "m02-fonds.webp": "Le niveau 40 est le premier réglage uniforme conforme. Le poids passe de 101 580 à 120 636 o. SSIM min. sur blanc et noir de 0,98416 à 0,99400, et de 0,97954 à 0,99239 avec la méthode de la barrière.",
     "pestouille-east.webp": "Réencodage quasi sans perte (near_lossless 80) : 63 128 à 54 378 o, soit 8 750 o gagnés.",
     "p02-pestouille.webp": "L’atlas livré contient les 12 cadres des animations de course, vol, souffle, sommeil et victoire. Les anciennes poses de profil, les expressions et le projectile sans appel en jeu restent dans la référence.",
-    "m01-fonds.webp": "Réencodage quasi sans perte (near_lossless 20) : 652 410 à 530 114 o, soit 122 296 o gagnés.",
+    "m01-fonds.webp": "Fidélité de 20 par défaut, de 40 pour les deux cadres de forêt et de 0 pour le panneau. 530 114 à 573 418 o, soit 78 992 o économisés par rapport au niveau 40 uniforme. SSIM min. 0,99003 sur blanc et noir, 0,98722 avec la méthode de la barrière.",
     "pestouille-north.webp": "Réencodage quasi sans perte (near_lossless 80) : 53 596 à 45 454 o, soit 8 142 o gagnés.",
     "pestouille-south.webp": "Réencodage quasi sans perte (near_lossless 80) : 60 722 à 52 154 o, soit 8 568 o gagnés."
   }
