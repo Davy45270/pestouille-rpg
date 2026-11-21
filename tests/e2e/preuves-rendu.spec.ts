@@ -2,7 +2,7 @@
 // et la comparaison visuelle de la scène de test à trois résolutions fixes.
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { DELAI_REJEU, spritesScene, type CrochetTest } from './ecrans-outils';
+import { DELAI_REJEU, feuilleE2e, spritesScene, type CrochetTest } from './ecrans-outils';
 import { activer, demarrer } from './outils';
 
 async function scene(page: Page): Promise<Buffer> {
@@ -15,13 +15,27 @@ test('[E009][E506] la scène Phaser d’exploration est redessinée à chaque pa
     const body = page.locator('body');
     await expect(body).toHaveAttribute('data-mode', 'exploration');
     const x = Number(await body.getAttribute('data-x'));
-    const avant = await scene(page);
-    await page.waitForTimeout(500);
-    expect(Buffer.compare(avant, await scene(page)), 'état inchangé : image inchangée').toBe(0);
-    if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
-    else await page.keyboard.press('ArrowRight');
-    await expect(body).toHaveAttribute('data-x', String(x + 1));
-    await expect.poll(async () => Buffer.compare(avant, await scene(page)), { message: 'le pas du moteur est dessiné' }).not.toBe(0);
+    // Une capture du locator inclut aussi les éléments HTML peints devant lui.
+    const restaurer = await feuilleE2e(page, '#entete, #boss, #combattants, #hud, #fiche { visibility: hidden }');
+    try {
+        const hauteurs = await page.locator('#scene canvas').evaluate(canvas => ({
+            canevas: canvas.getBoundingClientRect().height,
+            scene: canvas.parentElement!.getBoundingClientRect().height
+        }));
+        expect(Math.abs(hauteurs.canevas - hauteurs.scene), 'canevas dimensionné dès la sortie du titre').toBeLessThanOrEqual(1);
+        await page.evaluate(() => new Promise<void>(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }));
+        const avant = await scene(page);
+        await page.waitForTimeout(600);
+        expect(Buffer.compare(avant, await scene(page)), 'état inchangé : image inchangée').toBe(0);
+        if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
+        else await page.keyboard.press('ArrowRight');
+        await expect(body).toHaveAttribute('data-x', String(x + 1));
+        await expect.poll(async () => Buffer.compare(avant, await scene(page)), { message: 'le pas du moteur est dessiné' }).not.toBe(0);
+    } finally {
+        await restaurer();
+    }
     // Les images de la scène sont celles que le moteur place : le groupe et les repères du village.
     expect(await spritesScene(page)).toContain('pestouille-east-idle-a');
 });
@@ -77,6 +91,8 @@ for (const [largeur, hauteur] of [[390, 844], [360, 740], [1280, 800]] as const)
         await expect.poll(() => page.evaluate(() => (window.__PESTOUILLE_RPG_TEST__ as (CrochetTest & { animations(): { atlasManquants: string[] } | undefined }) | undefined)?.animations()?.atlasManquants),
             { timeout: 15_000 }).toEqual([]);
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        expect(await page.evaluate(() => document.documentElement.scrollHeight), 'la page tient dans la hauteur de référence')
+            .toBeLessThanOrEqual(hauteur);
         const chemin = info.outputPath(`scene-test-${largeur}x${hauteur}.png`);
         await page.screenshot({ path: chemin, fullPage: true });
         await info.attach(`scene-test-${largeur}x${hauteur}`, { path: chemin, contentType: 'image/png' });

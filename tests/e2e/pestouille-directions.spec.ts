@@ -11,14 +11,31 @@ test('[E290] Pestouille marche dans les quatre directions', async ({ page }, inf
         ['down', 'ArrowDown', 'south', 'y', y + 1, false], ['up', 'ArrowUp', 'north', 'y', y, false],
         ['right', 'ArrowRight', 'east', 'x', x + 1, false], ['left', 'ArrowLeft', 'east', 'x', x, true]
     ] as const) {
-        // Armer l'observation avant le pas : un seul déplacement revient vite à la pose de repos.
-        const walking = page.waitForFunction(({ atlas, flip }) => window.__PESTOUILLE_RPG_TEST__?.sprites()
-            .some(({ cle, miroir }) => cle.startsWith(`sprite-pestouille-${atlas}-walk-`) && miroir === flip), { atlas, flip });
-        const move = info.project.use.hasTouch
-            ? activer(page, info, page.locator(`#actions [data-dir="${direction}"]`))
-            : page.keyboard.press(key);
-        await Promise.all([walking, move]);
-        await expect(body).toHaveAttribute(`data-${axis}`, String(target));
+        // Le rendu sélectionne la pose avant que le panneau publie la nouvelle coordonnée.
+        // L'observateur la relève dans le navigateur, même si le prochain échange arrive après le retour au repos.
+        const observation = await page.evaluateHandle(({ axis, target }) => {
+            const resultat = {
+                sprites: [] as { cle: string; miroir: boolean }[],
+                arreter: () => observer.disconnect()
+            };
+            const observer = new MutationObserver(() => {
+                if (document.body.getAttribute(`data-${axis}`) !== String(target)) return;
+                resultat.sprites = window.__PESTOUILLE_RPG_TEST__?.sprites() ?? [];
+                observer.disconnect();
+            });
+            observer.observe(document.body, { attributeFilter: [`data-${axis}`] });
+            return resultat;
+        }, { axis, target });
+        try {
+            if (info.project.use.hasTouch) await activer(page, info, page.locator(`#actions [data-dir="${direction}"]`));
+            else await page.keyboard.press(key);
+            await expect(body, `coordonnée après le pas vers ${direction}`).toHaveAttribute(`data-${axis}`, String(target));
+            expect(await observation.evaluate(r => r.sprites), `pose de marche vers ${direction}`)
+                .toContainEqual({ cle: expect.stringMatching(`^sprite-pestouille-${atlas}-walk-`), miroir: flip });
+        } finally {
+            await observation.evaluate(r => r.arreter());
+            await observation.dispose();
+        }
         await expect.poll(() => page.evaluate(({ atlas, flip }) => window.__PESTOUILLE_RPG_TEST__?.sprites()
             .some(({ cle, miroir }) => cle.startsWith(`sprite-pestouille-${atlas}-idle-`) && miroir === flip), { atlas, flip })).toBe(true);
     }

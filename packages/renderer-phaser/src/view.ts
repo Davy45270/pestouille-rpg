@@ -74,6 +74,9 @@ export class GameView extends Phaser.Scene {
     }
 
     render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = []): void {
+        // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
+        this.cameraFrame = undefined;
+        if (this.scale.getParentBounds()) this.scale.refresh();
         const current = s && gridPosition(s, this.gameData);
         if (action?.type === 'walk' || action?.type === 'push') {
             this.facing = facingAfterStep(this.facing, this.previousPosition, current);
@@ -86,7 +89,6 @@ export class GameView extends Phaser.Scene {
         }
         const retained = new Set(this.partySprites.values());
         this.cameras.main.stopFollow().removeBounds();
-        this.cameraFrame = undefined;
         this.tweens.killAll();
         for (const child of [...this.children.list]) {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !retained.has(child) || this.reduced) {
@@ -184,7 +186,8 @@ export class GameView extends Phaser.Scene {
             const camera = this.cameras.main;
             camera.setZoom(explorationZoom(camera.width, camera.height, bounds));
             camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
-            camera.startFollow(leader, true);
+            if (this.reduced) camera.centerOn(leader.x, leader.y);
+            else camera.startFollow(leader, true);
         };
     }
 

@@ -45,8 +45,10 @@ function configure(next: Options): void {
     document.documentElement.style.setProperty('--taille-texte', `${next.taille}px`);
     document.documentElement.dataset.contraste = String(next.contraste);
     document.documentElement.dataset.mouvementReduit = String(next.mouvementReduit);
-    view.reduced = next.mouvementReduit;
-    if (ready) view.render(state);
+    if (view.reduced !== next.mouvementReduit) {
+        view.reduced = next.mouvementReduit;
+        if (ready) view.render(state);
+    }
     if (!etape && state) {
         try { sauverOptions(localStorage, next); } catch { /* Réglage valable pour cette session. */ }
     }

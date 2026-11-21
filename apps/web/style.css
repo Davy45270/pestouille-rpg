@@ -28,9 +28,16 @@ h2 { font-size: 1.125rem; }
     grid-template-rows: 57% minmax(0, 1fr) auto;
     gap: 4px;
 }
-#scene {
+.scene-habillee {
     position: relative;
     min-width: 0;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    padding: 8px 4px 4px;
+}
+#scene {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     border-radius: 14px;
     box-shadow: 0 0 0 1px var(--bord);
@@ -81,7 +88,7 @@ h2 { font-size: 1.125rem; }
     background: linear-gradient(180deg, #101b3099, transparent 60%, #101b30dc);
 }
 #titre .rangee { position: relative; isolation: isolate; padding: 10px; }
-#titre:not([hidden]) + #jeu #scene { grid-row: 1 / -1; }
+#titre:not([hidden]) + #jeu .scene-habillee { grid-row: 1 / -1; }
 #embleme { width: min(96%, 550px, 55dvh); }
 #portraits {
     width: min(100%, 820px);
@@ -116,10 +123,11 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .cadre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 :root[data-contraste="true"] .cadre { opacity: .25; }
-#boss, #hud, #combattants { position: absolute; z-index: 1; }
+#boss, #hud, #combattants { position: relative; }
 #boss:empty, #journal:empty { display: none; }
 #boss {
-    inset: 8px 8px auto auto;
+    grid-row: 1;
+    justify-self: end;
     isolation: isolate;
     width: min(72%, 340px);
     padding: 4px 8px;
@@ -127,11 +135,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     border-radius: 10px;
     background: var(--panneau);
 }
-#boss strong { background: var(--panneau); }
 #boss .rail { height: 10px; }
 #combattants {
-    inset: 8px 8px auto;
-    margin: 0;
+    grid-row: 2;
+    margin: 0 4px;
     padding: 0;
     list-style: none;
     display: flex;
@@ -139,7 +146,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     gap: 3px;
     max-width: 560px;
 }
-#boss:not(:empty) + #scene + #combattants { top: 77px; }
+#boss:not(:empty) + #combattants { margin-top: 4px; }
 .combattants li {
     padding: 2px 6px;
     border: 1px solid var(--bord);
@@ -147,7 +154,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--panneau);
 }
 #hud {
-    inset: auto 4px calc(43% + 4px);
+    grid-row: 4;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3px;
@@ -165,16 +172,26 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     min-width: 0;
 }
 .membre > .illustration:not(.cadre) { width: clamp(26px, 8vw, 42px); }
-.membre > div { min-width: 0; flex: 1; }
-.membre strong { display: block; background: var(--panneau); }
+.membre > div {
+    min-width: 0;
+    flex: 1;
+    padding: 0 2px;
+    overflow-wrap: anywhere;
+    color: var(--encre);
+    background: var(--panneau);
+}
+.membre strong { display: block; }
+#boss strong, #boss .jauge > span:first-child {
+    color: var(--encre);
+    background: var(--panneau);
+}
 .jauge {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     gap: 5px;
     align-items: center;
     font-variant-numeric: tabular-nums;
 }
-.jauge > span:first-child { background: var(--panneau); }
 .rail {
     height: 8px;
     border-radius: 5px;
@@ -215,13 +232,13 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #etat-sauvegarde { position: absolute; inset: auto 6px 6px; z-index: 3; }
 .alerte { color: var(--or); font-weight: bold; }
 #fiche {
-    position: absolute;
+    position: relative;
     isolation: isolate;
-    z-index: 4;
-    inset: 56px 6px auto;
-    margin-inline: auto;
-    width: min(calc(100% - 12px), 700px);
-    max-height: calc(96% - 56px);
+    grid-row: 3;
+    justify-self: center;
+    align-self: start;
+    width: min(calc(100% - 4px), 700px);
+    max-height: 100%;
     overflow: auto;
     overscroll-behavior: contain;
     padding: 10px;
@@ -231,11 +248,14 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     border: 2px solid var(--bord);
     border-radius: 14px;
     background: var(--panneau);
-    box-shadow: 0 8px 28px #0009;
+}
+#panneau:not([data-ecran="combat"]) #fiche { margin-top: 48px; max-height: calc(100% - 48px); }
+#fiche .cadre {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        8px 8px, 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
+        calc(100% - 8px) 8px, 8px 8px);
 }
 #fiche > h2 { justify-self: stretch; }
-#fiche[data-ecran="dialogue"] { max-height: calc(57% - 60px); }
-#fiche > :is(p, label, fieldset, ul):not(.recompenses, .inventaire, .nom-quete) { background: var(--panneau); }
 .carte { width: min(100%, 550px); position: relative; justify-self: center; }
 .repere {
     position: absolute;
@@ -243,8 +263,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     top: 54%;
     color: var(--sur-or);
     background: var(--or);
-    border-radius: 50%;
-    width: 24px;
+    border-radius: 4px;
+    min-width: 24px;
+    padding: 2px 4px;
     text-align: center;
 }
 [data-region="foret"] .repere { left: 38%; top: 36%; }
@@ -302,7 +323,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 button[data-recruter="oui"] { background: #285b38; color: white; }
 button[data-recruter="non"] { background: #453260; color: white; }
 #fiche[data-ecran="victoire"] {
-    width: min(calc(100% - 12px), 490px);
+    width: min(calc(100% - 4px), 490px);
     justify-items: center;
     color: var(--sur-or);
     background: var(--parchemin);
@@ -318,14 +339,13 @@ button[data-recruter="non"] { background: #453260; color: white; }
     main { padding: 8px; }
     #titre { inset: 8px max(8px, calc((100% - 1440px) / 2 + 8px)); }
     #panneau { height: calc(100dvh - 16px); grid-template-rows: 69% minmax(0, 1fr) auto; }
-    #hud { inset: auto 8px calc(31% + 8px); display: flex; align-items: end; }
+    .scene-habillee { padding: 8px; }
+    #hud { display: flex; align-items: end; }
     .membre { flex: 1 1 160px; }
     #combattants { max-width: min(66%, 780px); }
-    #boss:not(:empty) + #scene + #combattants { top: 8px; max-width: calc(100% - 360px); }
     #actions .directions { width: min(100%, 450px); }
     #actions .commandes-combat { grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); }
     .commandes-combat .illustration { width: 40px; }
-    #fiche[data-ecran="dialogue"] { max-height: calc(69% - 60px); }
     #entete { grid-template-columns: max-content 1fr; }
     #ouvrir-menus { justify-self: end; }
 }

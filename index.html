@@ -24,12 +24,14 @@
         <nav id="menus" aria-label="Menu du jeu" hidden></nav>
       </header>
       <div id="panneau">
-        <div id="boss"></div>
-        <div id="scene" role="img" aria-label="Scène du jeu"></div>
-        <ul id="combattants" class="combattants" hidden></ul>
+        <div class="scene-habillee">
+          <div id="scene" role="img" aria-label="Scène du jeu"></div>
+          <div id="boss"></div>
+          <ul id="combattants" class="combattants" hidden></ul>
+          <div id="hud" aria-label="Groupe" hidden></div>
+          <section id="fiche" hidden></section>
+        </div>
         <div id="actions" hidden></div>
-        <div id="hud" aria-label="Groupe" hidden></div>
-        <section id="fiche" hidden></section>
         <div id="journal" role="log" aria-live="polite" hidden></div>
         <p id="etat-sauvegarde" role="status" hidden></p>
       </div>
