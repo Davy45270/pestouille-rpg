@@ -20,7 +20,7 @@ interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; pixelScale: number; license: string;
     directions: string[]; animations: string[]; tags: Record<string, { frames: string[]; durations: number[] }>; pivot: { x: number; y: number }; cadres: string[];
 }
-interface Provenance { id: string; origine: string; atlas: string; planche?: string; planche_sha256?: string; licence: string }
+interface Provenance { id: string; origine: string; atlas: string; planche?: string; planche_sha256?: string; licence: string; transformations?: string[] }
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
 const provenance = json('assets/provenance.json') as { outils: Record<string, string>; assets: Provenance[] };
@@ -116,11 +116,13 @@ describe('contrat minimal des manifestes', () => {
             expect(m.source, key).toBe(`assets/source/${key}.decoupe.json`);
         }
     });
-    it('[E279][E962][E967] source, atlas PNG RGBA et JSON de cadres existent et concordent', () => {
+    it('[E261][E279][E962][E967] source, export PNG RGBA, JSON de cadres et manifeste concordent', () => {
         for (const key of keys) {
             const m = manifest(key), s = sheet(key);
             expect(table(key).elements.length, key).toBeGreaterThan(0);
-            const png = pngAlpha(readFileSync(m.atlas.replace('public/assets/', 'assets/export/')));
+            const png = pngAlpha(readFileSync(`assets/export/${key}.png`));
+            expect(json(`assets/export/${key}.json`), key).toEqual(s);
+            expect(json(`assets/export/${key}.manifest.json`), key).toEqual(m);
             expect([png.width, png.height], key).toEqual([s.meta.size.w, s.meta.size.h]);
             expect(m.frames).toBe(`public/assets/${key}.json`);
             expect(Object.keys(s.frames).sort(), key).toEqual([...m.cadres].sort());
@@ -133,18 +135,27 @@ describe('contrat minimal des manifestes', () => {
             expect(sheet(key).meta.scale, key).toBe(String(m.pixelScale));
         }
     });
-    it('[E284][E285][E138] licence CC-BY-4.0 limitée aux créations du projet, cadre par cadre', () => {
+    it('[E878][E284][E285][E138] provenance et droits des cadres, des sorties et de leurs outils', () => {
         const planches = new Set(provenance.assets.filter(p => p.origine === 'planche').map(p => p.planche_sha256));
         expect(planches.size).toBeGreaterThanOrEqual(5);
         for (const key of keys) for (const id of manifest(key).cadres) {
             const p = provenance.assets.find(e => e.id === id && e.atlas === `public/assets/${key}.png`);
             expect(p, `${key}/${id}`).toBeDefined();
             expect(['planche', 'dérivé'], `${key}/${id}`).toContain(p!.origine);
+            expect(p!.transformations, `${key}/${id}`).toContain('atlas json-hash');
             expect([p!.licence, planches.has(p!.planche_sha256)], `${key}/${id}`).toEqual(['CC-BY-4.0', true]);
         }
         for (const p of provenance.assets.filter(e => e.origine.startsWith('redessiné'))) expect(p.licence).toBe('CC-BY-4.0');
         expect(readFileSync('LICENSES/CC-BY-4.0.txt', 'utf8')).toMatch(/Attribution 4\.0 International/);
         expect(readFileSync('NOTICE.md', 'utf8')).toMatch(/CC BY 4\.0/);
+        const documentation = readFileSync('docs/content-provenance/illustrations.md', 'utf8');
+        for (const [outil, licence] of [
+            ['Aseprite', 'EULA Aseprite'], ['ImageMagick', 'ImageMagick'], ['rembg', 'MIT'], ['oxipng', 'MIT'],
+            ['cwebp', 'BSD-3-Clause'], ['SVGO', 'MIT'], ['librsvg', 'LGPL-2.1-or-later']
+        ]) {
+            expect(documentation).toContain(`| ${outil} | ${licence} |`);
+        }
+        expect(documentation).toContain('../../LICENSE-ASSETS.md');
     });
     it('[E282] le manifeste de Pestouille déclare idle, walk, attack, hurt et victory, sur des cadres de l’atlas', () => {
         const m = manifest('p02-pestouille'), s = sheet('p02-pestouille');
@@ -207,7 +218,7 @@ describe('export Aseprite et intégration Phaser', () => {
             : arbre('.');
         expect(suivis.length).toBeGreaterThan(100);
         const binaires = suivis.filter(f => {
-            if (/aseprite(\.exe)?$/i.test(f)) return true;
+            if (/(?:^|\/)aseprite(?:\.exe)?$/i.test(f)) return true;
             if (!existsSync(f)) return false;
             const head = readFileSync(f).subarray(0, 4);
             return head.equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46])) || head.subarray(0, 2).toString('latin1') === 'MZ'

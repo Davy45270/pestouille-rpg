@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.p02-objets",
+ "source": "assets/source/p02-objets.decoupe.json",
+ "atlas": "public/assets/p02-objets.png",
+ "frames": "public/assets/p02-objets.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-anneau-argent",
+  "sprite-bottes",
+  "sprite-lanterne",
+  "sprite-plume"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

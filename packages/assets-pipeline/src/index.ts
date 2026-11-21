@@ -97,7 +97,7 @@ export function checkAssets(root: string): Checks {
         if (entry.origine === 'planche' && entry.licence !== cc) errors.licences.push(`${entry.atlas}/${entry.id} : licence ${cc} requise`);
     }
     const manifests = files(root, 'assets/manifests').filter(path => path.endsWith('.json'));
-    for (const path of locked) if (path.startsWith(exportPath + '/') && !manifests.includes(`assets/manifests/${path.slice(exportPath.length + 1, -4)}.json`)) {
+    for (const path of locked) if (path.startsWith(exportPath + '/') && path.endsWith('.png') && !manifests.includes(`assets/manifests/${path.slice(exportPath.length + 1, -4)}.json`)) {
         errors.manifestes.push(`${path} : manifeste absent`);
     }
 

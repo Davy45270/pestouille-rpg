@@ -4,7 +4,7 @@
 // cadre, la couleur de la PLANCHE (recadrage et mise à l'échelle de la chaîne, sans détourage) en 24 points où le cadre
 // livré est opaque, et la palette de chaque zone de marque. Ce test décode les WebP et PNG livrés et compare.
 // Le seuil 0,02 est celui de verifier-decoupe.py ; le détourage ne change que l'alpha, donc ces points gardent leur couleur.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { inflateSync } from 'node:zlib';
 import decode, { init } from '@jsquash/webp/decode.js';
@@ -212,4 +212,28 @@ describe('éléments de marque redessinés dans la palette de la planche', () =>
         const repeint = { ...portrait, data: Uint8Array.from(portrait.data).map((v, i) => i % 4 === 1 ? 255 - v : v) };
         expect(partPalette(repeint, empreintes.marques.find(m => m.id === 'eglantine-portrait')!.palette)).toBeLessThan(0.9);
     });
+});
+
+it('[E259] les PNG individuels de Pestouille retrouvent leurs cadres dans l’atlas de référence', () => {
+    const key = 'p02-pestouille';
+    const dossier = `assets/cutouts/${key}`;
+    const atlas = decodePng(readFileSync(`assets/export/${key}.png`));
+    const atlasPixels = Uint8Array.from(atlas.data);
+    const { frames } = json(`public/assets/${key}.json`) as { frames: Record<string, { frame: Rect }> };
+    expect(Object.keys(frames).length).toBeGreaterThan(0);
+    expect(readdirSync(dossier).sort()).toEqual(Object.keys(frames).sort().map(id => id + '.png'));
+    for (const [id, { frame }] of Object.entries(frames)) {
+        const cadre = decodePng(readFileSync(`${dossier}/${id}.png`));
+        expect([cadre.width, cadre.height], id).toEqual([frame.w, frame.h]);
+        const pixels = Uint8Array.from(cadre.data);
+        const alpha = pixels.filter((_, i) => i % 4 === 3);
+        expect(alpha.includes(0) && alpha.some(a => a > 0), id).toBe(true);
+        for (let y = 0; y < frame.h; y++) {
+            const debut = ((frame.y + y) * atlas.width + frame.x) * 4;
+            const ligne = atlasPixels.subarray(debut, debut + frame.w * 4);
+            const sujet = pixels.subarray(y * frame.w * 4, (y + 1) * frame.w * 4);
+            // L’atlas peut effacer la couleur des pixels invisibles à l’export.
+            expect(ligne.every((v, i) => (i % 4 !== 3 && sujet[i - (i % 4) + 3] === 0) || v === sujet[i]), `${id}, ligne ${y}`).toBe(true);
+        }
+    }
 });

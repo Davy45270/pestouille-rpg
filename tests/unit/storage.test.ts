@@ -10,7 +10,7 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
-it('[E132][E512] IndexedDB conserve un instantané complet après abandon de la transaction suivante', async () => {
+it('[E876][E132][E512] IndexedDB conserve un instantané complet après abandon de la transaction suivante', async () => {
     const initial = newGame(data, 'persistance');
     const encoded = serialize(initial);
     expect(await writeSave(encoded)).toBe(true);

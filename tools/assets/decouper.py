@@ -7,6 +7,7 @@
 Pour chaque table `assets/source/<table>.decoupe.json` (format de verifier-decoupe.py) :
   crop (boîte + marge) -> alpha<4 % = 0 -> -trim -> -resize -> -extent (ancre) -> rembg si "detoure"
   -> atlas Aseprite JSON hash ('{title}') -> oxipng (PNG de référence) -> WebP quasi sans perte (ADR 0009) ; puis le manifeste `assets/manifests/<table>.json`.
+  `assets/export/` conserve ensemble le PNG, le JSON de cadres et la copie du manifeste.
 Les planches n'entrent pas dans le dépôt : leur chemin est un argument (vérifié par SHA-256 si
 `empreintes.sha256` est présent à côté d'elles).
 
@@ -31,7 +32,9 @@ Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 p
 import glob, hashlib, json, os, shutil, subprocess, sys, tempfile
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SOURCE, SORTIE, MANIF = (os.path.join(RACINE, p) for p in ("assets/source", "public/assets", "assets/manifests"))
+SOURCE, SORTIE, MANIF, EXPORT = (os.path.join(RACINE, p) for p in (
+    "assets/source", "public/assets", "assets/manifests", "assets/export"
+))
 ASEPRITE = os.environ.get("ASEPRITE", os.path.expanduser("~/Projets/outils/aseprite/build/bin/aseprite"))
 DUREES = {"idle": 400, "walk": 120, "run": 90, "fly": 120, "attack": 100, "breath": 120, "hurt": 150, "victory": 200, "sleep": 600}
 
@@ -224,9 +227,12 @@ def main(args):
     if args[:1] == ["--rembg"]:
         return detourer(json.load(open(args[1])))
     if args[:1] == ["--webp"]:   # ré-encode seulement les WebP depuis les PNG d'atlas existants
-        for png in sorted(glob.glob(os.path.join(SORTIE, "*.png"))):
-            if len(args) == 1 or os.path.basename(png)[:-4] in args[1:]:
-                encoder_webp(png, png[:-4] + ".webp"); print(f"{os.path.basename(png)[:-4]}.webp : {os.path.getsize(png[:-4] + '.webp')} o")
+        for png in sorted(glob.glob(os.path.join(EXPORT, "*.png"))):
+            nom = os.path.basename(png)[:-4]
+            if len(args) == 1 or nom in args[1:]:
+                webp = os.path.join(SORTIE, nom + ".webp")
+                encoder_webp(png, webp)
+                print(f"{nom}.webp : {os.path.getsize(webp)} o")
         return
     planches = os.environ.get("PLANCHES")
     if args[:1] == ["--planches"]:
@@ -234,7 +240,7 @@ def main(args):
     if not planches:
         sys.exit(__doc__)
     verifier_planches(planches)
-    for p in (SORTIE, MANIF):
+    for p in (SORTIE, MANIF, EXPORT):
         os.makedirs(p, exist_ok=True)
     tables = sorted(glob.glob(os.path.join(SOURCE, "*.decoupe.json")))
     if args:
@@ -260,17 +266,20 @@ def main(args):
             subprocess.run(["nice", "-n", "10", py, os.path.abspath(__file__), "--rembg", j], check=True)
         sprites = sorted(glob.glob(os.path.join(spr, "sprite-*.png")))
         subprocess.run([ASEPRITE, "-b", *sprites, "--sheet-pack", "--sheet", f"{nom}.png", "--data", f"{nom}.json",
-                        "--format", "json-hash", "--filename-format", "{title}"], cwd=SORTIE, check=True, capture_output=True)
+                        "--format", "json-hash", "--filename-format", "{title}"], cwd=EXPORT, check=True, capture_output=True)
         if os.environ.get("OXIPNG", "1") != "0":
-            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(SORTIE, f"{nom}.png")], check=True)
-        png, webp = os.path.join(SORTIE, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
+            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(EXPORT, f"{nom}.png")], check=True)
+        png, webp = os.path.join(EXPORT, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
         encoder_webp(png, webp)
-        frames = json.load(open(os.path.join(SORTIE, f"{nom}.json")))["frames"]
+        cadres = os.path.join(EXPORT, f"{nom}.json")
+        shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
+        frames = json.load(open(cadres))["frames"]
         manifeste(nom, d, frames)
+        shutil.copyfile(os.path.join(MANIF, f"{nom}.json"), os.path.join(EXPORT, f"{nom}.manifest.json"))
         if os.environ.get("GARDER"):
             dst = os.path.join(os.environ["GARDER"], nom); shutil.rmtree(dst, ignore_errors=True); shutil.copytree(spr, dst)
         shutil.rmtree(tmp)
-        print(f"{nom}: {len(frames)} cadres -> public/assets/{nom}.png")
+        print(f"{nom}: {len(frames)} cadres -> assets/export/{nom}.png")
 
 
 if __name__ == "__main__":

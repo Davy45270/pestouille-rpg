@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e04-monstres",
+ "source": "assets/source/e04-monstres.decoupe.json",
+ "atlas": "public/assets/e04-monstres.png",
+ "frames": "public/assets/e04-monstres.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-bete-ecarlate",
+  "sprite-champignon",
+  "sprite-chauve-souris",
+  "sprite-coffre-mimic",
+  "sprite-golem-pierre",
+  "sprite-loup-givre",
+  "sprite-mage-sombre",
+  "sprite-oiseau-dore",
+  "sprite-plante-buisson",
+  "sprite-sanglier-epineux"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

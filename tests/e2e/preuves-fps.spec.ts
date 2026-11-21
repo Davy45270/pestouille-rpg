@@ -92,7 +92,7 @@ async function allerRetour(page: Page): Promise<[string, string]> {
     throw new Error('aucune case libre autour du groupe pour marcher pendant la mesure');
 }
 
-test('[E095] 60 images/s visées au rendu sur PC courant : médiane de la durée d\'image ≤ 16,7 ms, GPU matériel', async ({ page }, info) => {
+test('[E876][E095] 60 images/s visées au rendu sur PC courant : médiane de la durée d\'image ≤ 16,7 ms, GPU matériel', async ({ page }, info) => {
     test.skip(info.project.name !== 'clavier', 'mesure faite une fois, sur la fenêtre de bureau (PC courant)');
     test.skip(process.env.PESTOUILLE_FPS !== 'gpu', 'mesure matérielle : PESTOUILLE_FPS=gpu sur un poste équipé d\'un GPU (/dev/dri)');
     test.setTimeout(240_000);

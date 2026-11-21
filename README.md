@@ -35,7 +35,7 @@ Autres commandes : `npm run lint` (oxlint + ESLint), `npm run typecheck`, `npm r
 
 ## Documentation
 
-- [Architecture](docs/architecture.md), [décisions d'architecture](docs/adr/), [décisions de réutilisation](docs/reuse-decisions/)
+- [Architecture](docs/architecture/), [décisions d'architecture](docs/adr/), [décisions de réutilisation](docs/reuse-decisions/)
 - [Règles du jeu](docs/game-rules/), [guide de modding](docs/modding.md), [conformité à la spécification](docs/conformite.md)
 - [Contribuer](CONTRIBUTING.md), [sécurité](SECURITY.md), [code de conduite](CODE_OF_CONDUCT.md)
 

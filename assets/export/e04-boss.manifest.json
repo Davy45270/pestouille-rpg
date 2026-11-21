@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e04-boss",
+ "source": "assets/source/e04-boss.decoupe.json",
+ "atlas": "public/assets/e04-boss.png",
+ "frames": "public/assets/e04-boss.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-dragon-violet",
+  "sprite-golem-glace",
+  "sprite-roncier"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

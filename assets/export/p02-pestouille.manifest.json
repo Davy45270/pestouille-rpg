@@ -1,0 +1,157 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.p02-pestouille",
+ "source": "assets/source/p02-pestouille.decoupe.json",
+ "atlas": "public/assets/p02-pestouille.png",
+ "frames": "public/assets/p02-pestouille.json",
+ "pixelScale": 1,
+ "directions": [
+  "east"
+ ],
+ "animations": [
+  "pestouille/attack",
+  "pestouille/breath",
+  "pestouille/fly",
+  "pestouille/hurt",
+  "pestouille/idle",
+  "pestouille/run",
+  "pestouille/sleep",
+  "pestouille/victory",
+  "pestouille/walk"
+ ],
+ "tags": {
+  "pestouille/idle": {
+   "frames": [
+    "sprite-pestouille-marche-a"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "pestouille/walk": {
+   "frames": [
+    "sprite-pestouille-marche-a",
+    "sprite-pestouille-marche-b",
+    "sprite-pestouille-marche-c",
+    "sprite-pestouille-marche-d"
+   ],
+   "durations": [
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "pestouille/run": {
+   "frames": [
+    "sprite-pestouille-course-a",
+    "sprite-pestouille-course-b",
+    "sprite-pestouille-course-c",
+    "sprite-pestouille-course-d"
+   ],
+   "durations": [
+    90,
+    90,
+    90,
+    90
+   ]
+  },
+  "pestouille/fly": {
+   "frames": [
+    "sprite-pestouille-vol-a",
+    "sprite-pestouille-vol-b",
+    "sprite-pestouille-vol-c"
+   ],
+   "durations": [
+    120,
+    120,
+    120
+   ]
+  },
+  "pestouille/attack": {
+   "frames": [
+    "sprite-pestouille-attaque-a",
+    "sprite-pestouille-attaque-b",
+    "sprite-pestouille-attaque-c"
+   ],
+   "durations": [
+    100,
+    100,
+    100
+   ]
+  },
+  "pestouille/breath": {
+   "frames": [
+    "sprite-pestouille-souffle"
+   ],
+   "durations": [
+    120
+   ]
+  },
+  "pestouille/hurt": {
+   "frames": [
+    "sprite-pestouille-degats-a",
+    "sprite-pestouille-degats-b"
+   ],
+   "durations": [
+    150,
+    150
+   ]
+  },
+  "pestouille/victory": {
+   "frames": [
+    "sprite-pestouille-victoire-a",
+    "sprite-pestouille-victoire-b"
+   ],
+   "durations": [
+    200,
+    200
+   ]
+  },
+  "pestouille/sleep": {
+   "frames": [
+    "sprite-pestouille-repos-a",
+    "sprite-pestouille-repos-b"
+   ],
+   "durations": [
+    600,
+    600
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-boule-de-feu",
+  "sprite-pestouille-attaque-a",
+  "sprite-pestouille-attaque-b",
+  "sprite-pestouille-attaque-c",
+  "sprite-pestouille-course-a",
+  "sprite-pestouille-course-b",
+  "sprite-pestouille-course-c",
+  "sprite-pestouille-course-d",
+  "sprite-pestouille-degats-a",
+  "sprite-pestouille-degats-b",
+  "sprite-pestouille-expression-bouderie",
+  "sprite-pestouille-expression-colere",
+  "sprite-pestouille-expression-joie",
+  "sprite-pestouille-expression-mefiance",
+  "sprite-pestouille-expression-sommeil",
+  "sprite-pestouille-expression-surprise",
+  "sprite-pestouille-marche-a",
+  "sprite-pestouille-marche-b",
+  "sprite-pestouille-marche-c",
+  "sprite-pestouille-marche-d",
+  "sprite-pestouille-repos-a",
+  "sprite-pestouille-repos-b",
+  "sprite-pestouille-souffle",
+  "sprite-pestouille-victoire-a",
+  "sprite-pestouille-victoire-b",
+  "sprite-pestouille-vol-a",
+  "sprite-pestouille-vol-b",
+  "sprite-pestouille-vol-c"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

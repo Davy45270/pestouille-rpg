@@ -1,0 +1,59 @@
+{ "frames": {
+   "sprite-carte-monde": {
+    "frame": { "x": 541, "y": 0, "w": 390, "h": 320 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 390, "h": 320 },
+    "sourceSize": { "w": 390, "h": 320 },
+    "duration": 100
+   },
+   "sprite-fond-combat-foret": {
+    "frame": { "x": 0, "y": 234, "w": 530, "h": 234 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 530, "h": 234 },
+    "sourceSize": { "w": 530, "h": 234 },
+    "duration": 100
+   },
+   "sprite-fond-foret": {
+    "frame": { "x": 0, "y": 234, "w": 530, "h": 234 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 530, "h": 234 },
+    "sourceSize": { "w": 530, "h": 234 },
+    "duration": 100
+   },
+   "sprite-fond-temple": {
+    "frame": { "x": 530, "y": 320, "w": 510, "h": 234 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 510, "h": 234 },
+    "sourceSize": { "w": 510, "h": 234 },
+    "duration": 100
+   },
+   "sprite-fond-village": {
+    "frame": { "x": 0, "y": 0, "w": 541, "h": 234 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 541, "h": 234 },
+    "sourceSize": { "w": 541, "h": 234 },
+    "duration": 100
+   },
+   "sprite-panneau-dialogue": {
+    "frame": { "x": 0, "y": 468, "w": 218, "h": 91 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 218, "h": 91 },
+    "sourceSize": { "w": 218, "h": 91 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "m01-fonds.png",
+  "format": "RGBA8888",
+  "size": { "w": 1040, "h": 559 },
+  "scale": "1"
+ }
+}

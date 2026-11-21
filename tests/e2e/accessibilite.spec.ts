@@ -130,7 +130,7 @@ async function contrastes(page: Page): Promise<{ texte: string; ratio: number }[
 
 for (const e of ECRANS) {
     test.describe(`accessibilité — ${e.id}`, () => {
-        test(`axe-core : aucune violation sérieuse ou critique (${e.id})`, async ({ page }) => {
+        test(`[E876] axe-core : aucune violation sérieuse ou critique (${e.id})`, async ({ page }) => {
             await ouvrir(page, e);
             const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
             const graves = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')

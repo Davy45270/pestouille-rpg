@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.m01-heros",
+ "source": "assets/source/m01-heros.decoupe.json",
+ "atlas": "public/assets/m01-heros.png",
+ "frames": "public/assets/m01-heros.json",
+ "pixelScale": 1,
+ "directions": [
+  "east"
+ ],
+ "animations": [
+  "borin/attack",
+  "borin/idle",
+  "lila/attack",
+  "lila/idle",
+  "lila/walk",
+  "nox/attack",
+  "nox/idle",
+  "nox/walk",
+  "pestouille/attack",
+  "pestouille/idle",
+  "pestouille/walk"
+ ],
+ "tags": {
+  "pestouille/idle": {
+   "frames": [
+    "sprite-pestouille-cote-a"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "pestouille/walk": {
+   "frames": [
+    "sprite-pestouille-cote-b",
+    "sprite-pestouille-cote-c",
+    "sprite-pestouille-cote-d",
+    "sprite-pestouille-cote-e"
+   ],
+   "durations": [
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "pestouille/attack": {
+   "frames": [
+    "sprite-pestouille-cote-f"
+   ],
+   "durations": [
+    100
+   ]
+  },
+  "lila/idle": {
+   "frames": [
+    "sprite-lila-cote-a"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "lila/walk": {
+   "frames": [
+    "sprite-lila-cote-b",
+    "sprite-lila-cote-c",
+    "sprite-lila-cote-d"
+   ],
+   "durations": [
+    120,
+    120,
+    120
+   ]
+  },
+  "lila/attack": {
+   "frames": [
+    "sprite-lila-cote-e",
+    "sprite-lila-cote-f"
+   ],
+   "durations": [
+    100,
+    100
+   ]
+  },
+  "borin/idle": {
+   "frames": [
+    "sprite-borin-cote-a",
+    "sprite-borin-cote-e"
+   ],
+   "durations": [
+    400,
+    400
+   ]
+  },
+  "borin/attack": {
+   "frames": [
+    "sprite-borin-cote-b",
+    "sprite-borin-cote-c",
+    "sprite-borin-cote-d"
+   ],
+   "durations": [
+    100,
+    100,
+    100
+   ]
+  },
+  "nox/idle": {
+   "frames": [
+    "sprite-nox-cote-a"
+   ],
+   "durations": [
+    400
+   ]
+  },
+  "nox/walk": {
+   "frames": [
+    "sprite-nox-cote-b",
+    "sprite-nox-cote-c",
+    "sprite-nox-cote-d"
+   ],
+   "durations": [
+    120,
+    120,
+    120
+   ]
+  },
+  "nox/attack": {
+   "frames": [
+    "sprite-nox-cote-e",
+    "sprite-nox-cote-f"
+   ],
+   "durations": [
+    100,
+    100
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-borin-cote-a",
+  "sprite-borin-cote-b",
+  "sprite-borin-cote-c",
+  "sprite-borin-cote-d",
+  "sprite-borin-cote-e",
+  "sprite-lila-cote-a",
+  "sprite-lila-cote-b",
+  "sprite-lila-cote-c",
+  "sprite-lila-cote-d",
+  "sprite-lila-cote-e",
+  "sprite-lila-cote-f",
+  "sprite-nox-cote-a",
+  "sprite-nox-cote-b",
+  "sprite-nox-cote-c",
+  "sprite-nox-cote-d",
+  "sprite-nox-cote-e",
+  "sprite-nox-cote-f",
+  "sprite-pestouille-cote-a",
+  "sprite-pestouille-cote-b",
+  "sprite-pestouille-cote-c",
+  "sprite-pestouille-cote-d",
+  "sprite-pestouille-cote-e",
+  "sprite-pestouille-cote-f"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

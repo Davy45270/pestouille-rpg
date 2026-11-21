@@ -1242,6 +1242,1287 @@
    "cadres": 1,
    "source": "assets/redessine/nenuphine.svg",
    "source_sha256": "34c5f7c3e0e4f1670477ae4908cffcab6181fe5f63547b93cd8798be5830acdf"
+  },
+  {
+   "fichier": "assets/export/e03-interface.json",
+   "sha256": "220434a5fa4a1200a1ccf069fb4748274579e3a6b7e44c94affd61b61360e36d",
+   "octets": 1470,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 5
+  },
+  {
+   "fichier": "assets/export/e03-interface.manifest.json",
+   "sha256": "c9e32068d255a971683b0a8b8ff8804e6bcb36833a9f34bf4355d241f6f1fac3",
+   "octets": 496,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 5
+  },
+  {
+   "fichier": "assets/export/e03-menu.json",
+   "sha256": "2e9a8736af149e83420f87bba85a8cf079141fc3a4884e22478a830d5add71e8",
+   "octets": 1710,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 6
+  },
+  {
+   "fichier": "assets/export/e03-menu.manifest.json",
+   "sha256": "cc0122b43ab81e2450b53ab35a3e09e593e3cbd806c4a4d3552d1ccdae9f7a2d",
+   "octets": 509,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 6
+  },
+  {
+   "fichier": "assets/export/e03-objets.json",
+   "sha256": "d8dbd7b8de28fc4d0d4f737fc0fa67e4dc804a5ff24fec8b0b83357e706c5e3b",
+   "octets": 7269,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 28
+  },
+  {
+   "fichier": "assets/export/e03-objets.manifest.json",
+   "sha256": "66a743004958a6eda390ee9122be7e21bfcaecd26bad4e6dc738607221726c9b",
+   "octets": 1028,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 28
+  },
+  {
+   "fichier": "assets/export/e03-personnages.json",
+   "sha256": "21dbacb3451d9c7b7d53bcc4aad65443ae4cfe09dc244f2e9ec13d5b3765da46",
+   "octets": 3480,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 13
+  },
+  {
+   "fichier": "assets/export/e03-personnages.manifest.json",
+   "sha256": "9a355fd32dee0fd63814aa097f0d5417ea9d54ab377c1d04ebbd709294fb5a98",
+   "octets": 694,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 13
+  },
+  {
+   "fichier": "assets/export/e03-portraits.json",
+   "sha256": "f12b1ac21487b000d88554064203f97719d5af2a95fb4112fe2b2e94e48541d5",
+   "octets": 1765,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 8
+  },
+  {
+   "fichier": "assets/export/e03-portraits.manifest.json",
+   "sha256": "77b9ccb6f6218603307a9add2fca0b4e9349271f345190b2e945cf97112cf16d",
+   "octets": 534,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    }
+   ],
+   "cadres": 8
+  },
+  {
+   "fichier": "assets/export/e04-boss.json",
+   "sha256": "c1de58ba86e4ac01699268884217cd519200f2cb8b339fa9a7e7f04c1739810d",
+   "octets": 969,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/e04-boss.manifest.json",
+   "sha256": "f3a6345f6b41383dd9e99ef9695e454259cffb566a62c9ec93f8963f1183004d",
+   "octets": 429,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/e04-heros.json",
+   "sha256": "c9b8d1e9fba6670ef7c81309d9d004ec998b1fbd0eb861dafc7e6ad874b1d458",
+   "octets": 6897,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 26
+  },
+  {
+   "fichier": "assets/export/e04-heros.manifest.json",
+   "sha256": "cc6b1910cb5191285c640c4f48a95e6a3aedf7c1e4e67cd7dc82153bf8fae250",
+   "octets": 3493,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 26
+  },
+  {
+   "fichier": "assets/export/e04-icones.json",
+   "sha256": "80f6102a9362edbc1a224bb055d8d2074f629bd6335c756740f2cdc3b1c0897b",
+   "octets": 4298,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 16
+  },
+  {
+   "fichier": "assets/export/e04-icones.manifest.json",
+   "sha256": "56aad70ac754562d13f81e391c1611ca8bae4851097989f9cb6a96bcc2d4f444",
+   "octets": 816,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 16
+  },
+  {
+   "fichier": "assets/export/e04-monstres.json",
+   "sha256": "ebd1622cc70cf6496f67f61791585db1978e13f57ae037a934c12aa1ac6c4c04",
+   "octets": 2734,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 10
+  },
+  {
+   "fichier": "assets/export/e04-monstres.manifest.json",
+   "sha256": "07b3c5102b1395aa40b1be3d1da3d98777fe73bfb091ebd48083ca81df1bcfc1",
+   "octets": 627,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 10
+  },
+  {
+   "fichier": "assets/export/e04-portraits.json",
+   "sha256": "37098fae020f48abac33da7373289c9a777f4514359eb0fce80632ba60a7e225",
+   "octets": 1204,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/e04-portraits.manifest.json",
+   "sha256": "28479423d2d7c1ac030b6d2eb38a74f62747b11d747509a6cc6a3678ccfd9a41",
+   "octets": 473,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/m01-boutons.json",
+   "sha256": "c39e81927e8224859003f81bea2d3caf08d96e021aa65c7e4283d2d9b4562ef9",
+   "octets": 1472,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 5
+  },
+  {
+   "fichier": "assets/export/m01-boutons.manifest.json",
+   "sha256": "79c825e58d63b1461624c540a0634101f327b3cf8a0fa0c444f5bf787e080424",
+   "octets": 505,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 5
+  },
+  {
+   "fichier": "assets/export/m01-ennemis.json",
+   "sha256": "702c2d72f3c9200918613d019e19f6092edff6ec2be1d0a3f6b7eee21acf6370",
+   "octets": 445,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/m01-ennemis.manifest.json",
+   "sha256": "0358e146d10180c52b1ac7388c6a51b11941ec53a0f9e0239aa1123a4d9f8c11",
+   "octets": 390,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/m01-fonds.json",
+   "sha256": "2823ebcbd5628947eb14ff5763dfeb60854f69d2a7a1ef72f5ebdfbaa1cb7fe6",
+   "octets": 1757,
+   "origine": [
+    "dérivé",
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 6
+  },
+  {
+   "fichier": "assets/export/m01-fonds.manifest.json",
+   "sha256": "2bce903a6cee3359ab4f5efc54361e28aef4cac76e95554245cb48ca994dfad5",
+   "octets": 518,
+   "origine": [
+    "dérivé",
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 6
+  },
+  {
+   "fichier": "assets/export/m01-heros.json",
+   "sha256": "5a4e756d5d52d67224b29226bd3016e161f7aa8b6ac3e3cde6bd929880db2dcd",
+   "octets": 6047,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 23
+  },
+  {
+   "fichier": "assets/export/m01-heros.manifest.json",
+   "sha256": "927ff5a25bd8728d070502f8742eb7a6f1ab3432844b59f13726ce01f7e9cb21",
+   "octets": 2722,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 23
+  },
+  {
+   "fichier": "assets/export/m01-icones.json",
+   "sha256": "4cd3d0397a049615e25a838d550364e1834c3acb35800cb366d891bd941983f2",
+   "octets": 3695,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 14
+  },
+  {
+   "fichier": "assets/export/m01-icones.manifest.json",
+   "sha256": "3c6332b2904f7b20f9fd5de15b0f3f6b073c75d1b9dc99f366d9110749a3408d",
+   "octets": 665,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 14
+  },
+  {
+   "fichier": "assets/export/m02-creatures.json",
+   "sha256": "7b5d98179c035d808dac64c37a1aeeae1a5ac3431c76d524140d5355eb8e89bb",
+   "octets": 2242,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 9
+  },
+  {
+   "fichier": "assets/export/m02-creatures.manifest.json",
+   "sha256": "099374253edc1bdde0704dae05d0c26ace4f27ecbda76975bee7af3954accac3",
+   "octets": 595,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 9
+  },
+  {
+   "fichier": "assets/export/m02-fonds.json",
+   "sha256": "2c8507d98f67a4d83dfa4c3f1e3b61462817d4376139a3849ef51104bb1509de",
+   "octets": 725,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/m02-fonds.manifest.json",
+   "sha256": "83401f2e96aedfb82539e8de4e6c372d62b2818404c288989d853558d8f34ff7",
+   "octets": 422,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/p02-objets.json",
+   "sha256": "8a89444e2358a37c79e67482aae4d90fe7f58255fe281ef88dfef17ee7c8bfa3",
+   "octets": 1191,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 9
+  },
+  {
+   "fichier": "assets/export/p02-objets.manifest.json",
+   "sha256": "01313d7ea422a4c38d25a17e5d7735bedacb987ca82fb997b8c58b8bfd74c6cf",
+   "octets": 451,
+   "origine": [
+    "planche",
+    "redessiné (marque)"
+   ],
+   "licence": [
+    "CC-BY-4.0",
+    "à préciser"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 9
+  },
+  {
+   "fichier": "assets/export/p02-pestouille.json",
+   "sha256": "fe7a2e91e943295857a753d3aa62a455584d930efc9ee9dcf24e740988a9b7d5",
+   "octets": 7555,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 28
+  },
+  {
+   "fichier": "assets/export/p02-pestouille.manifest.json",
+   "sha256": "4750649b57ba0903b1661281f90229ad39a93d1e7aee01b2660f2e2a6a160d88",
+   "octets": 3107,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 28
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-boule-de-feu.png",
+   "sha256": "c2e2c0c41779aa854695bf6e605804e6f180718dad56c34e3c63c753a59e7db5",
+   "octets": 6618,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-boule-de-feu"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-a.png",
+   "sha256": "a8579ab5181bf34543fd6d12d34b299098f37f43fd930ee568c2134dac870ad7",
+   "octets": 9573,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-attaque-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-b.png",
+   "sha256": "727001214b75e665ba313d72560c41a9ffb96b9e0172a82141afe8f1f35bb138",
+   "octets": 10034,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-attaque-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-c.png",
+   "sha256": "0fbfb7675e61b1af8cbbd836eaa05f78a6a63bbd6836b4fe52fa953a9c0fd91e",
+   "octets": 10318,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-attaque-c"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-course-a.png",
+   "sha256": "ef150812c5ca583ce1b4ac15f1c728bb81d5e7c5ba861c517107ac2dab5d2dfd",
+   "octets": 9354,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-course-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-course-b.png",
+   "sha256": "b9e100f92e3c75c6889ad659089eed5d7ac5b62e117ed0d6909e27a5b20e90a2",
+   "octets": 9677,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-course-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-course-c.png",
+   "sha256": "50b2517337d4eb3e23e625759a063fb7009a8b14c222801099d1798706ad2679",
+   "octets": 9632,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-course-c"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-course-d.png",
+   "sha256": "9a7c500196040196cb12c34b3ea6f148510c9abafdb3c2bc3a8c6dda9d1f3f77",
+   "octets": 9587,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-course-d"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-degats-a.png",
+   "sha256": "a7d024a4dae92b68d4d31004e13d0587e79dfb50d5d94bcab36270a1c8829a6c",
+   "octets": 8947,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-degats-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-degats-b.png",
+   "sha256": "fe25461ce2304673a73a261c19f528b5f63ac335aae410eb7d1c7daeee479896",
+   "octets": 9117,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-degats-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-bouderie.png",
+   "sha256": "b5e70d736d6b613eb6089b49473a36a611cd61049da2fdb4a68242e89a78653e",
+   "octets": 10702,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-expression-bouderie"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-colere.png",
+   "sha256": "2b34c176da46e89166a093a8af0b3e8f02ece9b4482a351b019ddc546897be40",
+   "octets": 10790,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-expression-colere"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-joie.png",
+   "sha256": "b02bd7d38dc1584a6a83b8e56d50f295ca6b049ffef8354a3701ee3b50084bbc",
+   "octets": 10840,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-expression-joie"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-mefiance.png",
+   "sha256": "70bcda163e376ffa20c9afb9240306d8130ff79294c1104f8e5eac991b9a4482",
+   "octets": 10478,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-expression-mefiance"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-sommeil.png",
+   "sha256": "6bf7a5717bd4f2476e197d5ddac414dbda3e614a7f43c80907e0b05a23bfe810",
+   "octets": 10296,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-expression-sommeil"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-surprise.png",
+   "sha256": "0eb1bd40895f635a6d7094543ebb5409e71fd27deeaf3be833b3eff9744be8c9",
+   "octets": 10796,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-expression-surprise"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-a.png",
+   "sha256": "549a05e3723f04ea1d03612b87609a404ed29b7b0f537b360c8570b71e5eaede",
+   "octets": 9483,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-marche-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-b.png",
+   "sha256": "5cd67a5fbc3e9f10af16361ef80cd9f78325857adc8e7f940465a98e73bb249a",
+   "octets": 9263,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-marche-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-c.png",
+   "sha256": "741e8b7794776fc2aec61f9330f4cf106239a009e7fe1670960d032e37cb33b2",
+   "octets": 9191,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-marche-c"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-d.png",
+   "sha256": "376ae1917aa575b10ce220d99a3dcbbbd960aff6f49da3735ac42b892506eb12",
+   "octets": 9672,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-marche-d"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-repos-a.png",
+   "sha256": "67504ccd04a2b894c3ad85cdd86913a8dcb1c7a5a541b2c8ff0fa4a1f58db5b8",
+   "octets": 6857,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-repos-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-repos-b.png",
+   "sha256": "8b171b1c5de5f2cc7530fffcca32289d091a239ceded1d265b88dd4dd0eaaa57",
+   "octets": 6514,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-repos-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-souffle.png",
+   "sha256": "1cffa0b3f8f244884433150a74592e0bf9a75d195a9ee7ec0c653fac0dbf0f1c",
+   "octets": 9454,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-souffle"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-victoire-a.png",
+   "sha256": "245b89bf5758806d1df3696a67ef035e6bfaf48ee50099f262dfcfb7b753b733",
+   "octets": 9710,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-victoire-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-victoire-b.png",
+   "sha256": "ef19db6cfe321a9dda8c9f5f02d83904636632262b9767c6644e42de24350534",
+   "octets": 9352,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-victoire-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-a.png",
+   "sha256": "847d7b5e11f419608a6b070d306a432049d1440a0bc0fa3fa76ffeaa9b9a4c3d",
+   "octets": 8683,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-vol-a"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-b.png",
+   "sha256": "2d9f7b4ac62fab7a262d2054cca53f656958e5b89736e15f1ab5463d5d6f8fb2",
+   "octets": 9765,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-vol-b"
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-c.png",
+   "sha256": "ce081edb6d51df0ab595f08490cce9761414adf5a839a1824cb5e8856a6e1802",
+   "octets": 8034,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-pestouille-vol-c"
+  },
+  {
+   "fichier": "assets/aseprite/p02-pestouille.aseprite",
+   "sha256": "f3d6b1959575817b81d94f32334c646e13356bd740cc9f9e7ef1898b7485f21f",
+   "octets": 247483,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 22,
+   "source": "assets/manifests/p02-pestouille.json"
   }
  ]
 }

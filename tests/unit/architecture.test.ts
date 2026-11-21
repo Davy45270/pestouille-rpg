@@ -1,5 +1,5 @@
 import { createBattle, resolveRound } from '@pestouille/combat';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative, resolve } from 'node:path';
 import ts from 'typescript';
 import { expect, it } from 'vitest';
@@ -107,7 +107,7 @@ function checkAcyclic(graph: ReadonlyMap<string, string[]>): void {
     for (const name of graph.keys()) traverse(name);
 }
 
-it('[E006][E110][E111][E112][E113][E114][E115][E116][E117][E118][E334][E997][E998] les domaines du DAT ont un workspace et des exports publics', () => {
+it('[E099][E1006][E006][E110][E111][E112][E113][E114][E115][E116][E117][E118][E334][E997][E998] les domaines du DAT ont un workspace et des exports publics', () => {
     const root = JSON.parse(readFileSync('package.json', 'utf8')) as { workspaces: string[] };
     expect(root.workspaces).toEqual(expect.arrayContaining(['packages/*', 'apps/web']));
     expect(readdirSync('packages').sort()).toEqual(Object.keys(dat).filter(name => name !== 'web').sort());
@@ -116,7 +116,10 @@ it('[E006][E110][E111][E112][E113][E114][E115][E116][E117][E118][E334][E997][E99
         expect(pkg.name).toBe(scope + name);
         const exports = typeof pkg.exports === 'string' ? { '.': pkg.exports } : pkg.exports;
         expect(exports['.'], name).toBeDefined();
-        for (const file of Object.values(exports)) expect(existsSync(join(workspace(name), file)), name).toBe(true);
+        for (const file of Object.values(exports)) {
+            expect(file, name).toMatch(/^\.\/src\/.+\.ts$|^\.\/main\.ts$/);
+            expect(readFileSync(join(workspace(name), file), 'utf8').trim().length, name).toBeGreaterThan(0);
+        }
     }
 });
 

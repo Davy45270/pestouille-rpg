@@ -22,7 +22,7 @@ const referenceBuilds = [
     ['story', 'mage'], ['story', 'healer'], ['tactical', 'mage'], ['tactical', 'healer']
 ] as const;
 
-it.each(referenceBuilds)('[E237][E921][E198][E199][E200] mille combats par rencontre du parcours réel en %s avec Lila %s', (difficulty, job) => {
+it.each(referenceBuilds)('[E876][E237][E921][E198][E199][E200] mille combats par rencontre du parcours réel en %s avec Lila %s', (difficulty, job) => {
     const seen = new Set<string>();
     const simulate = (game: GameState, strategy: Parameters<typeof partyCommands>[2]): void => {
         const battle = game.battle;

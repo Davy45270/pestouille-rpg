@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e03-menu",
+ "source": "assets/source/e03-menu.decoupe.json",
+ "atlas": "public/assets/e03-menu.png",
+ "frames": "public/assets/e03-menu.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-menu-carte",
+  "sprite-menu-competences",
+  "sprite-menu-metiers",
+  "sprite-menu-objets",
+  "sprite-menu-options",
+  "sprite-menu-quetes"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

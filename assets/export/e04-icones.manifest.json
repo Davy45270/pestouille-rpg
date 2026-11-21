@@ -1,0 +1,34 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e04-icones",
+ "source": "assets/source/e04-icones.decoupe.json",
+ "atlas": "public/assets/e04-icones.png",
+ "frames": "public/assets/e04-icones.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-commande-attaque",
+  "sprite-commande-competence",
+  "sprite-commande-defense",
+  "sprite-commande-fuite",
+  "sprite-commande-objet",
+  "sprite-competence-etincelle",
+  "sprite-competence-griffe",
+  "sprite-competence-protection",
+  "sprite-competence-souffle",
+  "sprite-flamme-bleue",
+  "sprite-flamme-cyan",
+  "sprite-flamme-orange",
+  "sprite-flamme-rose",
+  "sprite-flamme-rouge",
+  "sprite-flamme-verte",
+  "sprite-flamme-violette"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

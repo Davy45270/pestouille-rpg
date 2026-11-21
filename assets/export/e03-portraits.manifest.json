@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e03-portraits",
+ "source": "assets/source/e03-portraits.decoupe.json",
+ "atlas": "public/assets/e03-portraits.png",
+ "frames": "public/assets/e03-portraits.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-borin-portrait",
+  "sprite-lila-portrait",
+  "sprite-logo",
+  "sprite-nox-portrait",
+  "sprite-pestouille-portrait",
+  "sprite-pestouille-pose"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

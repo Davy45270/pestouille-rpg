@@ -15,7 +15,7 @@ const variant = (patch: (r: Record<string, unknown> & { constraints: Record<stri
 };
 
 describe('contrat factory_request', () => {
-    it('l’exemple de la spec est valide', () => expect(ok(example)).toBe(true));
+    it('[E1000] l’exemple de la spec est valide', () => expect(ok(example)).toBe(true));
     it('[E944] propriété inconnue rejetée, à la racine comme dans constraints', () => {
         expect(ok(variant(r => { r.extra = 1; }))).toBe(false);
         expect(ok(variant(r => { r.constraints.extra = 1; }))).toBe(false);

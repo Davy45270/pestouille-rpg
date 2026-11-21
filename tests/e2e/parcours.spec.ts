@@ -22,7 +22,7 @@ async function aller(page: Page, info: TestInfo, to: string): Promise<void> {
     }
 }
 
-test('[E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
+test('[E094][E871][E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
     await demarrer(page, info, '/?graine=slice');
     const body = page.locator('body');
     await expect(body).toHaveAttribute('data-x', '16');

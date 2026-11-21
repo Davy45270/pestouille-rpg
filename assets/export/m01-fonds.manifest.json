@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.m01-fonds",
+ "source": "assets/source/m01-fonds.decoupe.json",
+ "atlas": "public/assets/m01-fonds.png",
+ "frames": "public/assets/m01-fonds.json",
+ "pixelScale": 1,
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-carte-monde",
+  "sprite-fond-combat-foret",
+  "sprite-fond-foret",
+  "sprite-fond-temple",
+  "sprite-fond-village",
+  "sprite-panneau-dialogue"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

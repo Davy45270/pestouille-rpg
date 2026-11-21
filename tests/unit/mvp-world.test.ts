@@ -131,7 +131,7 @@ it('[E083][E310][E365][E415] T12 la fresque, le bloc et deux actions sur les int
     expect(back.lines).toEqual(['Salle de la clé']);
 });
 
-it('[E201][E202][E211][E240][E366][E377][E870] T13 et T24 le moteur atteint tous les lieux critiques puis retourne au village', () => {
+it('[E871][E201][E202][E211][E240][E366][E377][E870] T13 et T24 le moteur atteint tous les lieux critiques puis retourne au village', () => {
     const { state, log } = playSlice('graine-1', data, 'slice-1.1', true);
     expect(log).toContain('Églantine\u00a0: Merci, Pestouille. La lumière est revenue au sanctuaire.');
     expect(state.node).toBe('village.place');

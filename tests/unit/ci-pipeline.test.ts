@@ -21,13 +21,18 @@ const scripts = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: 
 const index = (pattern: RegExp): number => checks.findIndex(s => s.commands.some(c => pattern.test(c)));
 
 describe('pipeline Woodpecker', () => {
-    it('[E143][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
+    it('[E033][E104][E108][E461][E143][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
         const order = [/^npm ci$/, /npm run lint$/, /npm run typecheck$/, /npm run validate:content/, /test:suite -- schemas/,
             /test:suite -- unit$/, /test:suite -- property$/, /test:suite -- golden$/, /test:suite -- simulation$/, /npm run build$/,
             /npm run sbom:check/, /check:licenses/, /check:audit/, /gitleaks git/];
         const positions = order.map(index);
         expect(positions.every(p => p >= 0), String(positions)).toBe(true);
         expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+        expect(scripts.test).toMatch(/^vitest run\b/);
+        expect(scripts['test:suite']).toBe('node scripts/ci-suite.ts');
+        expect(config.test?.include).toContain('tests/unit/*.test.ts');
+        expect(suiteFiles('unit').length).toBeGreaterThan(0);
+        expect(readFileSync('eslint.config.mjs', 'utf8')).toMatch(/typescript-eslint/);
         expect(scripts.lint).toMatch(/^oxlint --max-warnings=0 && eslint --max-warnings=0 \.$/);
     });
     it('[E901][E902][E903][E904][E905][E906][E907][E909] une étape nommée par porte automatique G0–G6, aucune pour G7 (manuelle)', () => {
