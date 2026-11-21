@@ -123,7 +123,7 @@
   },
   {
     "id": "bestiaire-loup-givre",
-    "chemin": "/?rejeu=bestiaire&voir=loup-givre",
+    "chemin": "/?rejeu=bestiaire&voir=lapin",
     "attendre": "#fiche[data-ecran=\"camp\"] details[open]",
     "elements": [
       "m02-creatures/sprite-mossling-fleuri",
