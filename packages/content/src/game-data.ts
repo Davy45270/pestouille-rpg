@@ -224,7 +224,10 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             ...Object.entries(scene.heroes).map(([id, h]) => [h.name, id] as const),
             ...Object.entries(personnages).map(([id, p]) => [p.nom, id] as const)
         ]),
-        speakerTitles: Object.fromEntries(Object.values(personnages).map(p => [p.nom, `${p.nom}, ${p.fonction[locale]}`])),
+        speakerTitles: {
+            ...Object.fromEntries(Object.values(personnages).map(p => [p.nom, `${p.nom}, ${p.fonction[locale]}`])),
+            Églantine: localisation[locale].eglantine
+        },
         names, shopItems: Object.fromEntries(Object.values(items).map(i => [i.id, { id: i.id, price: i.price, stackMax: i.stackMax }]))
     };
     return freezeData(structuredClone(data));

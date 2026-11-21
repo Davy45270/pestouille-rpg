@@ -5,6 +5,7 @@
     --or: #fde39b;
     --encre: #dbe7f3;
     --sur-or: #131f33;
+    --selection-combat: #1d5091;
     --parchemin: #fff0c8;
     --taille-texte: 16px;
     font-size: var(--taille-texte);
@@ -246,10 +247,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #actions .commandes-principales { grid-template-rows: repeat(2, minmax(44px, auto)); }
 .commandes-combat button:focus,
 .commandes-combat:not(:has(button:focus)) button:nth-child(1 of button:not(:disabled)) {
-    color: var(--sur-or);
-    background: var(--or);
+    color: white;
+    background: var(--selection-combat);
 }
-.commandes-combat button:focus-visible { outline-color: var(--sur-or); outline-offset: -4px; }
+.commandes-combat button:focus-visible { outline-color: white; outline-offset: -4px; }
 .commandes-combat button { flex-direction: column; gap: 0; }
 .commandes-combat .illustration { width: 26px; }
 .commandes-combat .illustration + .illustration { display: none; }
@@ -347,7 +348,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     padding: 4px 2px;
     color: var(--sur-or);
     background: var(--parchemin);
-    font: 1rem/1.4 Arial, sans-serif;
+    font: max(16px, 1rem)/1.4 Arial, sans-serif;
     letter-spacing: -.025em;
     overflow-wrap: anywhere;
 }

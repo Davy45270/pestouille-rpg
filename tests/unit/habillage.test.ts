@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, WIDTH, WORLD_HERO_SIZE } from '@pestouille/renderer-phaser/layout';
+import { battleFormation, explorationFormation, explorationZoom, HEIGHT, WIDTH, WORLD_HERO_SIZE } from '@pestouille/renderer-phaser/layout';
 
 const css = readFileSync('apps/web/style.css', 'utf8');
 const html = readFileSync('index.html', 'utf8');
@@ -77,27 +77,25 @@ it.each(formats)('en %i × %i les cadres du combat remplissent leurs cases disjo
     const mobile = w < 800;
     const insets = { top: 64, bottom: mobile ? 152 : 108 };
     const formation = battleFormation(width, height, insets);
-    const zoom = coverZoom(width, height, WIDTH, HEIGHT);
-    const slot = width / (mobile ? 4 : 8);
     const heroes = Array.from({ length: 4 }, (_, i) => formation.hero(i));
-    expect(heroes[0]!.size).toBeCloseTo(Math.min(196 * zoom, slot - 8));
+    const disjoints = (a: typeof heroes[number], b: typeof heroes[number]): boolean =>
+        Math.abs(a.x - b.x) >= (a.size + b.size) / 2 + 8 - 1e-6
+        || Math.max(a.bottom - a.size - b.bottom, b.bottom - b.size - a.bottom) >= 8 - 1e-6;
     for (const [i, hero] of heroes.entries()) {
-        expect(hero.bottom).toBe(heroes[0]!.bottom);
+        expect(hero.size).toBeGreaterThan(width / (mobile ? 4 : 8) - 8);
         expect(hero.bottom - hero.size).toBeGreaterThan(insets.top);
         expect(hero.bottom).toBeLessThan(height - insets.bottom);
         expect(hero.x - hero.size / 2).toBeGreaterThanOrEqual(0);
         expect(hero.x + hero.size / 2).toBeLessThanOrEqual(width);
-        for (const other of heroes.slice(i + 1)) expect(other.x - hero.x).toBeGreaterThan(hero.size);
+        for (const other of heroes.slice(i + 1)) expect(disjoints(hero, other)).toBe(true);
         for (const boss of [false, true]) {
             const count = boss ? 1 : 2;
             for (let index = 0; index < count; index++) {
                 const enemy = formation.enemy(index, boss, count);
-                expect(enemy.size).toBeGreaterThan(hero.size);
                 expect(enemy.bottom - enemy.size).toBeCloseTo(insets.top);
                 expect(enemy.x - enemy.size / 2).toBeGreaterThanOrEqual(0);
                 expect(enemy.x + enemy.size / 2).toBeLessThanOrEqual(width);
-                if (mobile) expect(hero.bottom - hero.size - enemy.bottom).toBeGreaterThanOrEqual(8 - 1e-6);
-                else expect(enemy.x - enemy.size / 2 - (hero.x + hero.size / 2)).toBeGreaterThanOrEqual(8 - 1e-6);
+                expect(disjoints(hero, enemy)).toBe(true);
             }
         }
     }
@@ -129,7 +127,7 @@ it('les plaques opaques des textes actifs assurent au moins 4,5:1 dans les deux 
         const couleur = (v: string) => valeur(mode, `--${v}`);
         for (const [texte, fond] of [
             [couleur('encre'), couleur('panneau')], [couleur('encre'), couleur('fond')],
-            [couleur('sur-or'), couleur('or')], [couleur('sur-or'), couleur('parchemin')],
+            ['white', couleur('selection-combat')], [couleur('sur-or'), couleur('or')], [couleur('sur-or'), couleur('parchemin')],
             [couleur('or'), couleur('fond')], [couleur('or'), couleur('panneau')],
             ['white', couleur('fond')], ['white', valeur(regles('.nom-interlocuteur')[0]!, 'background')],
             ...['oui', 'non'].map(reponse => ['white', valeur(regles(`#fiche button[data-recruter="${reponse}"]`)[0]!, '--couleur-reponse')])

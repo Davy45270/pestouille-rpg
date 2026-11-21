@@ -1,5 +1,6 @@
 {
   "fr": {
+    "eglantine": "Princesse Églantine",
     "alchemist": "Alchimiste",
     "bard": "Barde",
     "druid": "Druide",
@@ -16,6 +17,7 @@
     "stormwing": "Aile d’orage"
   },
   "en": {
+    "eglantine": "Princess Églantine",
     "crystalimp": "Cristalin",
     "dewdrop": "Gouttine",
     "emberdrake": "Emberdrake",

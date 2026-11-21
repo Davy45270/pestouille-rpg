@@ -84,7 +84,7 @@ export interface CrochetTest {
     camera(): { x: number; y: number; zoom: number } | null;
     boites(): { width: number; height: number; units: {
         team: 'hero' | 'enemy'; x: number; y: number; width: number; height: number
-    }[] } | null;
+    }[]; landmarks: { x: number; y: number; width: number; height: number }[] } | null;
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 

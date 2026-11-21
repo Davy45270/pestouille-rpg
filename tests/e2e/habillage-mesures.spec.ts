@@ -50,10 +50,11 @@ async function mesurerSprites(page: Page, nombre: number) {
     const scene = await boite(page.locator('#scene'));
     expect(Math.abs(dom.height - scene.height)).toBeLessThanOrEqual(1);
     expect(Math.abs(dom.width - scene.width)).toBeLessThanOrEqual(1);
-    const sprites = rendu.units.map(({ team, x, y, width, height }) => ({
-        team, x: dom.x + x * dom.width / rendu.width, y: dom.y + y * dom.height / rendu.height,
+    const projeter = ({ x, y, width, height }: Boite): Boite => ({
+        x: dom.x + x * dom.width / rendu.width, y: dom.y + y * dom.height / rendu.height,
         width: width * dom.width / rendu.width, height: height * dom.height / rendu.height
-    }));
+    });
+    const sprites = rendu.units.map(sprite => ({ team: sprite.team, ...projeter(sprite) }));
     for (const sprite of sprites) {
         expect(sprite.width).toBeGreaterThan(0);
         expect(sprite.height).toBeGreaterThan(0);
@@ -62,14 +63,22 @@ async function mesurerSprites(page: Page, nombre: number) {
         expect(droite(sprite)).toBeLessThanOrEqual(droite(dom) + 1);
         expect(bas(sprite)).toBeLessThanOrEqual(bas(dom) + 1);
     }
-    return { heros: sprites.filter(s => s.team === 'hero'), ennemis: sprites.filter(s => s.team === 'enemy') };
+    return {
+        heros: sprites.filter(s => s.team === 'hero'),
+        ennemis: sprites.filter(s => s.team === 'enemy'),
+        reperes: rendu.landmarks.map(projeter)
+    };
+}
+
+function ecart(a: Boite, b: Boite): number {
+    return Math.max(b.x - droite(a), a.x - droite(b), b.y - bas(a), a.y - bas(b));
 }
 
 function mesurerRangee(boites: Boite[]): void {
     const [premier, ...suite] = boites;
     expect(boites).toHaveLength(4);
     for (const [index, box] of suite.entries()) {
-        expect(box.x - droite(boites[index]!)).toBeGreaterThanOrEqual(-1);
+        expect(box.x - droite(boites[index]!)).toBeGreaterThanOrEqual(4);
         expect(Math.abs(bas(box) - bas(premier!))).toBeLessThanOrEqual(1);
     }
 }
@@ -102,6 +111,8 @@ async function mesurerDialogue(page: Page, scene: Boite, largeur: number) {
     await expect(fleche).toBeVisible();
     await expect(fleche).toHaveText('▼');
 
+    const tailleTexte = await replique.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    expect(tailleTexte).toBeGreaterThanOrEqual(16);
     const motsParLigne = await replique.evaluate(el => {
         const texte = el.firstChild;
         if (!texte || texte.nodeType !== Node.TEXT_NODE) throw new Error('Texte de réplique absent');
@@ -119,7 +130,7 @@ async function mesurerDialogue(page: Page, scene: Boite, largeur: number) {
     const texte = await boite(replique);
     expect(bas(texte)).toBeLessThanOrEqual(bas(portrait.panneau));
     expect(await dialogue.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
-    return { ...portrait, motsParLigne };
+    return { ...portrait, motsParLigne, tailleTexte };
 }
 
 const noter = (info: TestInfo, nom: string, mesures: object): Promise<void> =>
@@ -137,11 +148,21 @@ for (const [width, height, projet] of formats) {
             await ouvrir(page, ecran('village'));
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene, actions);
-            const { heros } = await mesurerSprites(page, 4);
+            const { heros, reperes } = await mesurerSprites(page, 4);
             mesurerRangee(heros);
+            expect(reperes.length).toBeGreaterThan(0);
+            const bourse = await boite(page.locator('#hud .bourse'));
+            const ecarts = heros.flatMap((hero, i) => {
+                expect(hero.y).toBeGreaterThanOrEqual(scene.y + scene.height / 2);
+                expect(bas(hero)).toBeLessThanOrEqual(hud.y);
+                expect(ecart(hero, bourse)).toBeGreaterThanOrEqual(0);
+                return [...heros.slice(i + 1), ...reperes].map(autre => ecart(hero, autre));
+            });
+            const ecartMinimal = Math.min(...ecarts);
+            expect(ecartMinimal).toBeGreaterThanOrEqual(4);
             const directions = await boite(page.locator('#actions .directions'));
             expect(directions.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
-            await noter(info, 'mesures du village', { scene, hud, fiches, actions, directions, heros });
+            await noter(info, 'mesures du village', { scene, hud, fiches, actions, directions, heros, reperes, ecartMinimal });
         });
 
         test('combat : camps disjoints et six actions encadrées contre les fiches', async ({ page }, info) => {
@@ -149,12 +170,20 @@ for (const [width, height, projet] of formats) {
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene, actions);
             const { heros, ennemis } = await mesurerSprites(page, 6);
-            mesurerRangee(heros);
+            expect(heros).toHaveLength(4);
             expect(ennemis).toHaveLength(2);
-            for (const hero of heros) for (const ennemi of ennemis) {
-                if (projet === 'tactile') expect(hero.y - bas(ennemi)).toBeGreaterThanOrEqual(0);
-                else expect(ennemi.x - droite(hero)).toBeGreaterThanOrEqual(0);
+            const sprites = [...heros, ...ennemis];
+            for (const [index, sprite] of sprites.entries()) {
+                for (const autre of sprites.slice(index + 1)) expect(ecart(sprite, autre)).toBeGreaterThanOrEqual(4);
             }
+            // Les relevés avant correction étaient respectivement de 87,5, 80 et 150 px.
+            const hauteurAvant = width === 390 ? 87.5 : width === 360 ? 80 : 150;
+            const agrandissements = heros.map(hero => hero.height / hauteurAvant);
+            for (const facteur of agrandissements) {
+                expect(facteur).toBeGreaterThanOrEqual(1.4);
+                expect(facteur).toBeLessThanOrEqual(1.6);
+            }
+            for (const hero of heros) expect(bas(hero)).toBeLessThanOrEqual(hud.y);
             const titre = await boite(page.locator('#actions [data-hero]'));
             expect(titre.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
             const cadre = page.locator('#actions > [data-sprite="cadre-bois"]');
@@ -178,13 +207,14 @@ for (const [width, height, projet] of formats) {
             }
             expect(cases[3]!.y).toBeGreaterThanOrEqual(bas(cases[0]!));
             const couleur = await page.locator('[data-cmd="attack"]').evaluate(el => getComputedStyle(el).backgroundColor);
-            expect(couleur).toBe('rgb(253, 227, 155)');
-            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, heros, ennemis });
+            expect(couleur).toBe('rgb(29, 80, 145)');
+            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, heros, ennemis, agrandissements });
         });
 
         test('dialogue : portrait chargé, pleine largeur et passage à la réplique suivante', async ({ page }, info) => {
             await ouvrir(page, ecran('dialogue'));
             const { scene, actions } = await mesurerScene(page, height);
+            await expect(page.locator('.nom-interlocuteur')).toHaveText('Princesse Églantine');
             const eglantine = await mesurerDialogue(page, scene, width);
             const replique = page.locator('.paroles p:visible');
             await expect(replique).toContainText('Les Sept Flammes');
