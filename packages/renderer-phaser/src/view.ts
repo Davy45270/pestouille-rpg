@@ -186,7 +186,7 @@ export class GameView extends Phaser.Scene {
 
         if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));
         const [x, y] = point(position.at);
-        const plaza = s.node === 'village.place';
+        const plaza = gridNode(this.gameData, map.id, position.at) === 'village.place';
         const heroSize = region === 'village' ? 31 : WORLD_HERO_SIZE;
         // Le pied de la fontaine du fond est à 80 % de la hauteur de l’illustration.
         const rowY = plaza ? bounds.top + bounds.height * .811 : y + 3;
