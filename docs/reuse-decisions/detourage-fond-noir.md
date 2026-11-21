@@ -2,9 +2,10 @@
 
 ## Besoin
 
-Les poses de face et de dos de Pestouille (38 images) sont livrées par David en JPEG sur fond noir. Il faut les
+Les poses de face, de dos et de profil droit de Pestouille (57 images) sont livrées par David en JPEG sur fond noir. Il faut les
 détourer sans manger le contour brun foncé du dragon, sans laisser de halo sombre (fond ou artefacts JPEG) et en
-gardant les petits effets isolés (souffle, étoile, spirale, traits).
+gardant les petits effets isolés (souffle, étoile, spirale, traits). La planche de profil comporte un quadrillage
+brun qui dépasse le seuil de détourage, par exemple RVB (146, 115, 94) sur un trait vertical.
 
 ## Candidats
 
@@ -18,8 +19,14 @@ gardant les petits effets isolés (souffle, étoile, spirale, traits).
 
 Le mode `noir-jpeg` de `tools/assets/decouper.py`, construit sur la chaîne existante (`fond`) et Pillow, sans nouvelle
 dépendance. Les WebP de ces atlas sont encodés strictement sans perte (`-near_lossless 100`).
+Pour le profil, `pestouille-east.decoupe.json` déclare les bandes du quadrillage avec une marge pour les
+franges JPEG, en coordonnées de la planche. La chaîne rejette les boîtes qui coupent ces bandes avant de
+calculer le masque et de réduire les images. Les coordonnées permettent de conserver les bruns du dragon.
+Le pivot bas et la hauteur du corps de 45 px sont communs aux trois atlas. Les effets restent dans les boîtes.
 
 ## Tests de qualification
 
-`tests/unit/assets-chaine.test.ts` : « JPEG noir : les 38 cadres gardent leur silhouette à 5 % près et ont au plus 2 % de
-bord opaque quasi noir », mesuré sur le WebP livré et comparé à un seuil indépendant sur le JPEG.
+`tests/unit/assets-chaine.test.ts` compare les 57 silhouettes au JPEG avec une tolérance de 5 % et limite les
+pixels opaques quasi noirs à 2 % du contour. Pour les 19 cadres de profil, le test vérifie aussi les
+intersections des boîtes avec les bandes et recherche les teintes relevées sur les traits (±2 par canal RVB)
+dans tous les pixels visibles du WebP, contour compris.

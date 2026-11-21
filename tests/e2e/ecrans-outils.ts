@@ -11,7 +11,7 @@
 // - Crochet de test en lecture seule, présent dans le build servi :
 //     window.__PESTOUILLE_RPG_TEST__ = {
 //       largeurLogique: number,                    // largeur logique de la scène Phaser (960)
-//       sprites(): { cle: string }[],              // objets d'image VISIBLES de la scène Phaser : nom de cadre
+//       sprites(): { cle: string; miroir: boolean }[], // cadre et miroir des sprites visibles de la scène Phaser
 //                                                  //   (préfixe « sprite- » toléré) ou clé de texture d'une image seule
 //       textes(): { texte: string; taille: number }[] // textes VISIBLES de la scène Phaser : taille de police
 //                                                  //   × échelle monde, en pixels logiques
@@ -79,7 +79,7 @@ export async function feuilleE2e(page: Page, css: string): Promise<() => Promise
 
 export interface CrochetTest {
     largeurLogique: number;
-    sprites(): { cle: string }[];
+    sprites(): { cle: string; miroir: boolean }[];
     textes(): { texte: string; taille: number }[];
     camera(): { x: number; y: number; zoom: number } | null;
 }

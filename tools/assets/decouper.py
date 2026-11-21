@@ -22,6 +22,7 @@ Options de table (en plus de celles du vérificateur) :
            "noir-jpeg"                  JPEG sur noir : masque par luminosité maximale avant réduction BOX avec alpha.
                                         Conserve les effets isolés. Corps à 45 px, ancre bas ; sommet_corps et centre_corps
                                         (coordonnées sur la planche) excluent les effets du calcul d'échelle et du pivot.
+  "quadrillage": {"x": [[début, fin], ...], "y": [...]}  bandes interdites (fin exclusive) des JPEG quadrillés.
   (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
   "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
   "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
@@ -194,6 +195,10 @@ def projeter_noir_jpeg(planche, e, d, seuil=None, garder_noirs_internes=False):
     from PIL import Image, ImageChops, ImageDraw, ImageOps
 
     w, h, x, y = e["boite"]
+    quadrillage = d.get("quadrillage", {})
+    for axe, debut, fin in (("x", x, x + w), ("y", y, y + h)):
+        if any(debut < droite and gauche < fin for gauche, droite in quadrillage.get(axe, [])):
+            raise ValueError(f"{e['id']} : boîte intersecte le quadrillage sur {axe}")
     with Image.open(planche) as source:
         crop = source.convert("RGB").crop((x, y, x + w, y + h))
     if seuil is not None:

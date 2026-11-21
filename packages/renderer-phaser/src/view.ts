@@ -48,10 +48,10 @@ export class GameView extends Phaser.Scene {
         this.ready();
     }
 
-    visibleSprites(): { cle: string }[] {
+    visibleSprites(): { cle: string; miroir: boolean }[] {
         return this.children.list.flatMap(child => {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || child.alpha === 0) return [];
-            return [{ cle: child.frame.name === '__BASE' ? child.texture.key : child.frame.name }];
+            return [{ cle: child.frame.name === '__BASE' ? child.texture.key : child.frame.name, miroir: child.flipX }];
         });
     }
 
@@ -201,18 +201,25 @@ export class GameView extends Phaser.Scene {
             if (pose) sprite.setFlipX(pose.flip);
             const idle = pose?.animation ?? art?.idle;
             if (idle && !this.reduced) sprite.play(idle);
-            formation.push({ sprite, column: 0.16 + (i % 2) * 0.21, y: 246 + Math.floor(i / 2) * 68, size: 98,
-                ...(pose && { scale: pose.scale }) });
+            const placement = { sprite, column: 0.16 + (i % 2) * 0.21, y: 246 + Math.floor(i / 2) * 68,
+                size: 98, scale: pose?.scale ?? 1 };
+            formation.push(placement);
             if (u.hp <= 0) { sprite.setAlpha(0.3).stop(); return; }
             if (this.reduced || action?.type !== 'battle' || !idle) return;
             const { strikes, hit } = battleFeedback(events, u.id);
             const breath = action.commands.some(c => c.actorId === u.id && c.type === 'skill' && c.skillId === this.gameData.presentation?.breath);
             const reaction = strikes ? (breath ? 'breath' : 'attack') : hit ? 'hurt' : undefined;
-            const animation = pose
-                ? reaction && pestouillePose(this.facing, reaction).animation
-                : strikes ? `m01-heros/${u.id}/attack` : undefined;
+            const reactionPose = pose && reaction ? pestouillePose(this.facing, reaction) : undefined;
+            const animation = reactionPose?.animation ?? (!pose && strikes ? `m01-heros/${u.id}/attack` : undefined);
             if (animation) {
-                sprite.once('animationcomplete', () => { sprite.play(idle); });
+                placement.scale = reactionPose?.scale ?? placement.scale;
+                sprite.once('animationcomplete', () => {
+                    sprite.play(idle);
+                    if (pose && placement.scale !== pose.scale) {
+                        sprite.setScale(sprite.scaleX * pose.scale / placement.scale);
+                        placement.scale = pose.scale;
+                    }
+                });
                 sprite.play({ key: animation, repeat: 0 });
             }
         });

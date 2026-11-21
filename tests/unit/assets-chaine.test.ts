@@ -14,8 +14,8 @@ import { atlases as registre, pestouillePose, texture, usedTextures } from '@pes
 interface Rect { x: number; y: number; w: number; h: number }
 interface Rgba { width: number; height: number; data: ArrayLike<number> }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { app: string; version: string; format: string; scale: string; size: { w: number; h: number } } }
-interface Element { id: string; ancre: string; detoure?: boolean; modele?: string; effacements?: unknown[]; derive?: string }
-interface Table { planche: string; status: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
+interface Element { id: string; boite: [number, number, number, number]; ancre: string; detoure?: boolean; modele?: string; effacements?: unknown[]; derive?: string }
+interface Table { planche: string; quadrillage?: Record<'x' | 'y', [number, number][]>; status: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
 interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; pixelScale: number; license: string;
     directions: string[]; animations: string[]; tags: Record<string, { frames: string[]; durations: number[] }>; pivot: { x: number; y: number }; cadres: string[];
@@ -31,7 +31,15 @@ const manifest = (key: string): Manifest => json(`assets/manifests/${key}.json`)
 const table = (key: string): Table => json(`assets/source/${key}.decoupe.json`) as Table;
 const sheet = (key: string): Sheet => json(`public/assets/${key}.json`) as Sheet;
 const images = new Map<string, Rgba>();
-const vuesLongitudinales = ['pestouille-south', 'pestouille-north'];
+const vuesJpeg = ['pestouille-south', 'pestouille-north', 'pestouille-east'];
+const directions = ['south', 'north', 'east', 'west'] as const;
+// Échantillons récurrents au centre des traits du JPEG (verticaux, puis horizontaux).
+const brunsQuadrillage = [
+    [146, 115, 94], [116, 97, 82], [146, 118, 94], [119, 103, 88], [65, 56, 51], [138, 114, 86], [141, 117, 93],
+    [119, 101, 81], [141, 116, 86], [154, 130, 102], [170, 136, 108], [119, 100, 85]
+];
+const brunQuadrillage = (data: ArrayLike<number>, i: number): boolean =>
+    brunsQuadrillage.some(rgb => rgb.every((v, k) => Math.abs(Number(data[i + k]) - v) <= 2));
 const crop = (key: string, id: string): Rgba => {
     const image = images.get(key)!, { x, y, w, h } = sheet(key).frames[id]!.frame, data = new Uint8Array(w * h * 4);
     for (let row = 0; row < h; row++) for (let col = 0; col < w * 4; col++) data[row * w * 4 + col] = Number(image.data[((y + row) * image.width + x) * 4 + col]);
@@ -174,7 +182,7 @@ describe('contrat minimal des manifestes', () => {
         expect(new Set(m.directions)).toEqual(new Set(['south', 'north', 'east', 'west']));
         expect(m.variantes).toEqual({
             south: { atlas: 'pestouille-south' }, north: { atlas: 'pestouille-north' },
-            east: { atlas: 'p02-pestouille', echelle: 45 / 60 }, west: { miroir: 'east' }
+            east: { atlas: 'pestouille-east', repli: { atlas: 'p02-pestouille', echelle: 0.75 } }, west: { miroir: 'east' }
         });
     });
     it('[E290] Pestouille a quatre directions pour idle, walk, attack et hurt dans les atlas chargés', () => {
@@ -192,20 +200,34 @@ describe('contrat minimal des manifestes', () => {
             }
         }
     });
-    const animationAttendue = (animation: string, images: number, fps: number): void => {
-        for (const key of vuesLongitudinales) {
-            const tag = manifest(key).tags[`pestouille/${animation}`]!;
-            expect(new Set(tag.frames).size, key).toBe(images);
-            expect(tag.frames, key).toHaveLength(images);
-            expect(tag.durations, key).toEqual(Array<number>(images).fill(1000 / fps));
+    const animationAttendue = (animation: 'idle' | 'walk' | 'attack' | 'hurt', images: number, fps: number): void => {
+        for (const direction of directions) {
+            const pose = pestouillePose(direction, animation);
+            const key = `pestouille-${direction === 'west' ? 'east' : direction}`;
+            expect(pose).toMatchObject({ key, animation: `${key}/pestouille/${animation}`, flip: direction === 'west', scale: 1 });
+            const tag = manifest(pose.key).tags[`pestouille/${animation}`]!;
+            expect(pose.frame, direction).toBe(tag.frames[0]);
+            expect(new Set(tag.frames).size, direction).toBe(images);
+            expect(tag.frames, direction).toHaveLength(images);
+            expect(tag.durations, direction).toEqual(Array<number>(images).fill(1000 / fps));
         }
     };
-    it('[E958] repos de face et de dos : 4 images à 6 fps', () => { animationAttendue('idle', 4, 6); });
-    it('[E959] marche de face et de dos : 6 images à 8 fps', () => { animationAttendue('walk', 6, 8); });
-    it('[E960] attaque de face et de dos : 6 images à 10 fps', () => { animationAttendue('attack', 6, 10); });
-    it('[E961] blessé de face et de dos : 3 images à 8 fps', () => { animationAttendue('hurt', 3, 8); });
-    it(`[E957] sprite et pivot constant (échelle de la planche 02, pas 32×32 : décision ${['HL', '537'].join('-')} 7-3150)`, () => {
-        for (const direction of ['south', 'north', 'east', 'west'] as const) {
+    it('[E958] repos dans les quatre directions : 4 images à 6 fps', () => { animationAttendue('idle', 4, 6); });
+    it('[E959] marche dans les quatre directions : 6 images à 8 fps', () => { animationAttendue('walk', 6, 8); });
+    it('[E960] attaque dans les quatre directions : 6 images à 10 fps', () => { animationAttendue('attack', 6, 10); });
+    it('[E961] blessé dans les quatre directions : 3 images à 8 fps', () => { animationAttendue('hurt', 3, 8); });
+    it('le profil conserve les cinq animations de la planche 02 à leur échelle de rendu', () => {
+        for (const tag of ['run', 'fly', 'breath', 'sleep', 'victory'] as const) {
+            const east = pestouillePose('east', tag);
+            expect(east).toEqual({
+                key: 'p02-pestouille', frame: manifest('p02-pestouille').tags[`pestouille/${tag}`]?.frames[0],
+                animation: `p02-pestouille/pestouille/${tag}`, flip: false, scale: 0.75
+            });
+            expect(pestouillePose('west', tag)).toEqual({ ...east, flip: true });
+        }
+    });
+    it('[E957] sprite de 64×64, pivot bas et hauteur de corps commune', () => {
+        for (const direction of directions) {
             const { key, scale } = pestouillePose(direction, 'idle');
             const m = manifest(key);
             expect(m.pivot, direction).toEqual({ x: 0.5, y: 1 });
@@ -217,9 +239,12 @@ describe('contrat minimal des manifestes', () => {
                     const ink = Array.from({ length: c.height }, (_, y) => y).filter(y =>
                         Array.from({ length: c.width }, (_, x) => x).some(x => Number(c.data[(y * c.width + x) * 4 + 3]) >= 128));
                     const bas = ink.at(-1) ?? 0;
-                    expect(bas, id).toBeGreaterThanOrEqual(key === 'p02-pestouille' ? 60 : 63);
-                    if (key === 'p02-pestouille' || animation === 'idle' || animation === 'walk') {
-                        expect(Math.abs((bas + 1 - (ink[0] ?? 64)) * scale - 45), id).toBeLessThanOrEqual(2);
+                    expect(bas, id).toBe(63);
+                    if (key === 'pestouille-east' || animation === 'idle' || animation === 'walk') {
+                        // Au profil, la bande centrale contient les cornes et les pattes, hors effets latéraux.
+                        const sommet = key === 'pestouille-east' ? ink.find(y =>
+                            Array.from({ length: 24 }, (_, x) => c.data[(y * c.width + x + 15) * 4 + 3]).includes(255)) : ink[0];
+                        expect(Math.abs((bas + 1 - (sommet ?? 64)) * scale - 45), id).toBeLessThanOrEqual(2);
                     }
                 }
             }
@@ -366,29 +391,43 @@ describe('détourage et segmentation', () => {
         const problems = detoures().flatMap(([key, e, t]) => contour(crop(key, `sprite-${e.id}`), modele(t, e).startsWith('lueur') ? 0.3 : 0.15).map(p => `${key}/${e.id} : ${p}`));
         expect(problems).toEqual([]);
     });
-    it('JPEG noir : les 38 cadres gardent leur silhouette à 5 % près et ont au plus 2 % de bord opaque quasi noir', () => {
+    it('JPEG noir : les 57 cadres gardent leur silhouette à 5 % près, avec bord quasi noir borné et profil sans quadrillage', () => {
         const { cadres } = json('tests/assets/empreintes-planches.json') as {
             cadres: { atlas: string; id: string; aire_reference?: number }[];
         };
-        for (const key of vuesLongitudinales) {
+        for (const key of vuesJpeg) {
+            const source = table(key);
+            const grille = source.quadrillage;
+            if (key === 'pestouille-east') expect(grille).toBeDefined();
             const frames = Object.keys(sheet(key).frames);
             expect(frames).toHaveLength(19);
             for (const frame of frames) {
+                if (grille) {
+                    const [w, h, x, y] = source.elements.find(e => `sprite-${e.id}` === frame)!.boite;
+                    expect(grille.x.some(([a, b]) => x < b && a < x + w), frame).toBe(false);
+                    expect(grille.y.some(([a, b]) => y < b && a < y + h), frame).toBe(false);
+                }
                 const ref = cadres.find(c => c.atlas === key && `sprite-${c.id}` === frame)?.aire_reference;
                 expect(ref, frame).toBeGreaterThan(0);
                 const { width, height, data } = crop(key, frame);
                 const opaque = (x: number, y: number): boolean =>
                     x >= 0 && x < width && y >= 0 && y < height && data[(y * width + x) * 4 + 3] === 255;
-                let area = 0, edge = 0, dark = 0;
+                let area = 0, edge = 0, dark = 0, grid = 0, gridEdge = 0;
                 for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+                    const i = (y * width + x) * 4;
+                    if (!data[i + 3]) continue;
+                    const onEdge = [-1, 0, 1].some(dy => [-1, 0, 1].some(dx => !opaque(x + dx, y + dy)));
+                    if (grille && brunQuadrillage(data, i)) {
+                        grid++;
+                        if (onEdge) gridEdge++;
+                    }
                     if (!opaque(x, y)) continue;
                     area++;
-                    const onEdge = [-1, 0, 1].some(dy => [-1, 0, 1].some(dx => !opaque(x + dx, y + dy)));
                     if (!onEdge) continue;
                     edge++;
-                    const i = (y * width + x) * 4;
                     if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) < 40) dark++;
                 }
+                expect([grid, gridEdge], frame).toEqual([0, 0]);
                 expect(edge, frame).toBeGreaterThan(0);
                 expect(dark / edge, frame).toBeLessThanOrEqual(0.02);
                 expect(Math.abs(area - ref!) / ref!, frame).toBeLessThanOrEqual(0.05);
@@ -409,7 +448,8 @@ describe('détourage et segmentation', () => {
             { direction: 'north', pose: 'attack-d', zone: [30, 8, 49, 17], minimum: 35 }, // flamme
             { direction: 'north', pose: 'hurt-b', zone: [45, 15, 53, 23], minimum: 35 }, // étoile
             { direction: 'north', pose: 'hurt-b', zone: [10, 33, 15, 38], minimum: 10 }, // traits
-            { direction: 'north', pose: 'hurt-c', zone: [40, 11, 46, 16], minimum: 15 } // volute
+            { direction: 'north', pose: 'hurt-c', zone: [40, 11, 46, 16], minimum: 15 }, // volute
+            { direction: 'east', pose: 'attack-d', zone: [52, 41, 61, 54], minimum: 20 } // boule de feu du profil
         ] as const;
         for (const { direction, pose, zone: [left, top, right, bottom], minimum } of effets) {
             const key = `pestouille-${direction}`;

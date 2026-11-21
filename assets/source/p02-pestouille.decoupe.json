@@ -362,8 +362,11 @@
    "atlas": "pestouille-north"
   },
   "east": {
-   "atlas": "p02-pestouille",
-   "echelle": 0.75
+   "atlas": "pestouille-east",
+   "repli": {
+    "atlas": "p02-pestouille",
+    "echelle": 0.75
+   }
   },
   "west": {
    "miroir": "east"

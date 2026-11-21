@@ -1938,8 +1938,8 @@
   },
   {
    "fichier": "assets/export/p02-pestouille.manifest.json",
-   "sha256": "6a3a744182ba41c22976d6b6ddd921bc450d69fae57a700e283b68e906e39274",
-   "octets": 3450,
+   "sha256": "a9be9df6884bdc014c48b950b690cb0fa4666e3f4d5dcae335623ecad5eb1b44",
+   "octets": 3502,
    "origine": [
     "planche"
    ],
@@ -2709,6 +2709,96 @@
     {
      "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
      "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-east.json",
+   "sha256": "698f773b46c06d0ce99d027095572d28758376069bead53ecba98b4cc562bd3b",
+   "octets": 5226,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
+     "sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-east.png",
+   "sha256": "80ed958a356053f396ab1eacbb6d74ee84df83ca356e4c0e41fefaaabcc321c8",
+   "octets": 84911,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
+     "sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-east.webp",
+   "sha256": "6e37848a9ad5769084d84df6345c875b8771f4014e6ff3aa6c1e5f368e364818",
+   "octets": 63128,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
+     "sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "assets/export/pestouille-east.json",
+   "sha256": "698f773b46c06d0ce99d027095572d28758376069bead53ecba98b4cc562bd3b",
+   "octets": 5226,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
+     "sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "assets/export/pestouille-east.manifest.json",
+   "sha256": "712589fdc7e8c4e917859ecfd777dac5bf410e1769dffcb6966f4792a55c02bb",
+   "octets": 2504,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Profil_HL541.jpg",
+     "sha256": "f508008dcb9e859052d65ee27a00cdb34eb5e33c1748681a7225f798e3fa5c1b"
     }
    ],
    "cadres": 19

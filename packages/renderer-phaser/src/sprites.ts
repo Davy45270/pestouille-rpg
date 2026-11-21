@@ -2,7 +2,8 @@ import type { Facing } from '@pestouille/engine';
 
 interface Frame { frame: { x: number; y: number; w: number; h: number }; duration: number }
 interface Atlas { frames: Record<string, Frame>; meta: { size: { w: number; h: number } } }
-type Variant = { atlas: string; echelle?: number } | { miroir: Facing };
+interface AtlasVariant { atlas: string; echelle?: number }
+type Variant = (AtlasVariant & { repli?: AtlasVariant }) | { miroir: Facing };
 interface Manifest {
     pivot: { x: number; y: number };
     variantes?: Record<Facing, Variant>;
@@ -64,7 +65,7 @@ export const heroes = {
 const heroesById: Readonly<Record<string, typeof heroes[typeof heroIds[number]]>> = heroes;
 export function heroArt(id: string) { return heroesById[id]; }
 
-type PestouilleAnimation = 'idle' | 'walk' | 'attack' | 'hurt' | 'breath' | 'victory';
+type PestouilleAnimation = 'idle' | 'walk' | 'attack' | 'hurt' | 'run' | 'fly' | 'breath' | 'sleep' | 'victory';
 
 export function pestouillePose(direction: Facing, animation: PestouilleAnimation) {
     const variants = manifests['../../../assets/manifests/p02-pestouille.json']?.variantes;
@@ -72,15 +73,15 @@ export function pestouillePose(direction: Facing, animation: PestouilleAnimation
     const flip = variant !== undefined && 'miroir' in variant;
     const view = flip ? variants?.[variant.miroir] : variant;
     if (!view || !('atlas' in view)) throw new Error(`Direction de Pestouille absente : ${direction}`);
-    // La victoire existe sur la planche de profil. Les deux vues longitudinales incluent le souffle dans l'attaque.
-    const key = animation === 'victory' ? 'p02-pestouille' : view.atlas;
-    const tag = `pestouille/${animation === 'breath' && key !== 'p02-pestouille' ? 'attack' : animation}`;
-    const atlas = atlases.find(a => a.key === key);
-    const frame = atlas?.tags[tag]?.frames[0];
-    if (!frame) throw new Error(`Pose de Pestouille absente : ${key}/${tag}`);
+    // De face et de dos, le souffle est inclus dans l'attaque.
+    const tag = `pestouille/${animation === 'breath' && !view.repli ? 'attack' : animation}`;
     const profile = variants?.east;
-    const scale = animation === 'victory' && profile && 'atlas' in profile ? profile.echelle ?? 1 : view.echelle ?? 1;
-    return { key, frame, animation: `${key}/${tag}`, flip, scale };
+    const primary = atlases.find(a => a.key === view.atlas);
+    const selected = primary?.tags[tag] ? view : profile && 'atlas' in profile ? profile.repli : undefined;
+    const atlas = selected === view ? primary : atlases.find(a => a.key === selected?.atlas);
+    const frame = atlas?.tags[tag]?.frames[0];
+    if (!selected || !frame) throw new Error(`Pose de Pestouille absente : ${direction}/${tag}`);
+    return { key: selected.atlas, frame, animation: `${selected.atlas}/${tag}`, flip, scale: selected.echelle ?? 1 };
 }
 
 // Habitants du village (plan de contenu, § 3) : chacun a sa figure, découpée du panneau « PNJ (exemples) »
