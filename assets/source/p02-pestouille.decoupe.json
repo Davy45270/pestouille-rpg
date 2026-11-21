@@ -2,13 +2,19 @@
  "status": "provisoire",
  "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
  "marge": 2,
+ "webp_fidelite_cadres": {
+  "sprite-pestouille-expression-colere": 60,
+  "sprite-pestouille-expression-joie": 60,
+  "sprite-pestouille-expression-mefiance": 60,
+  "sprite-pestouille-expression-sommeil": 60,
+  "sprite-pestouille-expression-surprise": 60
+ },
  "taille": 64,
  "detoure": false,
  "alpha_planche": true,
  "elements": [
   {
    "id": "pestouille-marche-a",
-   "livre": false,
    "boite": [
     37,
     45,
@@ -19,7 +25,6 @@
   },
   {
    "id": "pestouille-marche-b",
-   "livre": false,
    "boite": [
     38,
     46,
@@ -30,7 +35,6 @@
   },
   {
    "id": "pestouille-marche-c",
-   "livre": false,
    "boite": [
     38,
     46,
@@ -41,7 +45,6 @@
   },
   {
    "id": "pestouille-marche-d",
-   "livre": false,
    "boite": [
     39,
     46,
@@ -122,7 +125,6 @@
   },
   {
    "id": "pestouille-attaque-a",
-   "livre": false,
    "boite": [
     36,
     40,
@@ -133,7 +135,6 @@
   },
   {
    "id": "pestouille-attaque-b",
-   "livre": false,
    "boite": [
     39,
     43,
@@ -144,7 +145,6 @@
   },
   {
    "id": "pestouille-attaque-c",
-   "livre": false,
    "boite": [
     45,
     46,
@@ -175,7 +175,6 @@
   },
   {
    "id": "pestouille-degats-a",
-   "livre": false,
    "boite": [
     33,
     44,
@@ -186,7 +185,6 @@
   },
   {
    "id": "pestouille-degats-b",
-   "livre": false,
    "boite": [
     38,
     46,

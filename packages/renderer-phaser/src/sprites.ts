@@ -1,4 +1,4 @@
-import type { Facing } from '@pestouille/engine';
+import type { DialogueTone, Facing } from '@pestouille/engine';
 
 interface Frame { frame: { x: number; y: number; w: number; h: number }; duration: number }
 interface Atlas { frames: Record<string, Frame>; meta: { size: { w: number; h: number } } }
@@ -32,11 +32,21 @@ export function texture(name: string, sheet?: string) {
     return { key: atlas.key, frame, atlas };
 }
 
-export function spriteImage(name: string, label = ''): HTMLElement {
-    const { key, frame, atlas } = texture(name);
+export const pestouilleExpressions: Readonly<Record<DialogueTone, string>> = {
+    joie: 'pestouille-expression-joie',
+    mefiance: 'pestouille-expression-mefiance',
+    surprise: 'pestouille-expression-surprise',
+    colere: 'pestouille-expression-colere',
+    bouderie: 'pestouille-expression-bouderie',
+    sommeil: 'pestouille-expression-sommeil'
+};
+
+export function spriteImage(name: string, label = '', sheet?: string): HTMLElement {
+    const { key, frame, atlas } = texture(name, sheet);
     const el = document.createElement(frame ? 'span' : 'img');
     el.className = 'illustration';
     el.dataset.sprite = name;
+    el.dataset.cadre = frame ? `${key}/${frame}` : `redessine/${key}`;
     if (el instanceof HTMLImageElement) {
         el.src = assetUrl(`redessine/${key}.png`);
         el.alt = label;
@@ -70,6 +80,7 @@ export function portraitImage(name: string, label: string): HTMLElement {
     image.src = assetUrl(`${key}.webp`);
     image.alt = label;
     image.dataset.sprite = name;
+    image.dataset.cadre = `${key}/${frame}`;
     if (rect.w === w && rect.h === h) {
         image.classList.add('portrait-dialogue');
         return image;
@@ -92,13 +103,42 @@ export const heroIds = ['pestouille', 'lila', 'borin', 'nox'] as const;
 export const heroes = {
     pestouille: { profile: 'pestouille-cote-a', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'pestouille-east/pestouille/walk', idle: 'pestouille-east/pestouille/idle' },
     lila: { profile: 'lila-cote-a', portrait: 'lila-portrait', mini: 'mini-lila', walk: 'm01-heros/lila/walk', idle: 'm01-heros/lila/idle' },
-    borin: { profile: 'borin-cote-a', portrait: 'borin-portrait', mini: 'mini-borin', walk: 'm01-heros/borin/idle', idle: 'm01-heros/borin/idle' },
+    borin: { profile: 'borin-cote-a', portrait: 'borin-portrait', mini: 'mini-borin', walk: 'm01-heros/borin/walk', idle: 'm01-heros/borin/idle' },
     nox: { profile: 'nox-cote-a', portrait: 'nox-portrait', mini: 'mini-nox', walk: 'm01-heros/nox/walk', idle: 'm01-heros/nox/idle' }
 } as const;
 const heroesById: Readonly<Record<string, typeof heroes[typeof heroIds[number]]>> = heroes;
 export function heroArt(id: string) { return heroesById[id]; }
 
 type PestouilleAnimation = 'idle' | 'walk' | 'attack' | 'hurt' | 'run' | 'fly' | 'breath' | 'sleep' | 'victory';
+
+const pestouilleAnimations: Readonly<Record<PestouilleAnimation, string>> = {
+    idle: 'pestouille/idle', walk: 'pestouille/walk', attack: 'pestouille/attack', hurt: 'pestouille/hurt',
+    run: 'pestouille/run', fly: 'pestouille/fly', breath: 'pestouille/breath',
+    sleep: 'pestouille/sleep', victory: 'pestouille/victory'
+};
+
+export const attaques: Readonly<Partial<Record<string, string>>> = {
+    lila: 'm01-heros/lila/attack', borin: 'm01-heros/borin/attack', nox: 'm01-heros/nox/attack'
+};
+
+export const posesSecondaires = {
+    village: { trajet: 'm01-heros/pestouille/walk', course: 'p02-pestouille/pestouille/run',
+        repos: 'e04-heros/pestouille/sleep', envol: 'e04-heros/pestouille/fly-east' },
+    forest: { trajet: 'p02-pestouille/pestouille/walk', course: 'p02-pestouille/pestouille/run',
+        repos: 'p02-pestouille/pestouille/sleep', envol: 'p02-pestouille/pestouille/fly' },
+    temple: { trajet: 'e04-heros/pestouille/walk-east', course: 'e04-heros/pestouille/run-east',
+        repos: 'p02-pestouille/pestouille/sleep', envol: 'p02-pestouille/pestouille/fly' }
+} as const;
+export const reactionsPestouille = {
+    forest: { attack: 'p02-pestouille/pestouille/attack', hurt: 'p02-pestouille/pestouille/hurt' },
+    temple: { attack: 'e04-heros/pestouille/attack-east', hurt: 'p02-pestouille/pestouille/hurt' }
+} as const;
+export const reposDirectionnel: Readonly<Partial<Record<string, Readonly<Partial<Record<Facing, string>>>>>> = {
+    pestouille: { north: 'e04-heros/pestouille/idle-north', south: 'e04-heros/pestouille/idle-south', east: 'e04-heros/pestouille/idle-east' },
+    borin: { north: 'e04-heros/borin/idle-north', south: 'e04-heros/borin/idle-south' },
+    lila: { north: 'e04-heros/lila/idle-north', south: 'e04-heros/lila/idle-south' },
+    nox: { north: 'e04-heros/nox/idle-north', south: 'e04-heros/nox/idle-south' }
+};
 
 export function pestouillePose(direction: Facing, animation: PestouilleAnimation) {
     const variants = manifests['../../../assets/manifests/p02-pestouille.json']?.variantes;
@@ -107,7 +147,7 @@ export function pestouillePose(direction: Facing, animation: PestouilleAnimation
     const view = flip ? variants?.[variant.miroir] : variant;
     if (!view || !('atlas' in view)) throw new Error(`Direction de Pestouille absente : ${direction}`);
     // De face et de dos, le souffle est inclus dans l'attaque.
-    const tag = `pestouille/${animation === 'breath' && !view.repli ? 'attack' : animation}`;
+    const tag = pestouilleAnimations[animation === 'breath' && !view.repli ? 'attack' : animation];
     const profile = variants?.east;
     const primary = atlases.find(a => a.key === view.atlas);
     const selected = primary?.tags[tag] ? view : profile && 'atlas' in profile ? profile.repli : undefined;
@@ -132,11 +172,11 @@ export const foes: Readonly<Record<string, string>> = {
 export const foeArt = (id: string, unitId = id): string => unitId.startsWith('rejeton') ? 'souche' : foes[id] ?? 'mossling';
 
 export const backgrounds = {
-    village: 'fond-village', forest: 'fond-foret', temple: 'fond-temple', battle: 'fond-combat-foret', boss: 'fond-combat-roncier'
+    village: 'fond-village', forest: 'fond-foret', camp: 'fond-campement', temple: 'fond-temple', battle: 'fond-combat-foret', boss: 'fond-combat-roncier'
 } as const;
 
-export const explorationBackground = (region: string): string =>
-    region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
+export const explorationBackground = (region: string, camp = false): string =>
+    camp ? backgrounds.camp : region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
 
 export const landmarks: Readonly<Record<string, readonly string[]>> = {
     'village.place': ['pnj-sage', 'pnj-fillette', 'panneau'],
@@ -146,11 +186,11 @@ export const landmarks: Readonly<Record<string, readonly string[]>> = {
     'village.forge': ['pnj-villageois', 'chaudron'],
     'village.forest_gate': ['pnj-garde', 'panneau'],
     'forest.entry': ['coffre'], 'forest.glade': ['fleur-bleue'],
-    'forest.spring': ['cristal-socle'], 'forest.camp': ['panneau', 'lanterne'],
+    'forest.spring': ['cristal'], 'forest.camp': ['panneau', 'lanterne'],
     'forest.temple_gate': ['pnj-encapuchonne', 'pont-bois'],
     'temple.hall': ['dalle-mousse'], 'temple.blocks': ['bloc-pousser', 'plaque-pression'],
     'temple.switches': ['levier', 'interrupteur-mural'], 'temple.key': ['coffre-dore'],
-    'temple.antechamber': ['cristal-socle'], 'temple.boss': ['grille']
+    'temple.antechamber': ['cristal-socle', 'parchemin'], 'temple.boss': ['grille']
 };
 
 export const commands: Readonly<Record<string, readonly string[]>> = {
@@ -164,8 +204,20 @@ export const skills: Readonly<Record<string, string>> = {
 };
 export const items: Readonly<Record<string, string>> = {
     healing_herb: 'feuille', root_key: 'cle', first_flame: 'flamme-orange', frost_shard: 'eclat-givre',
-    fire_seed: 'graine-petard', leaf_pollen: 'feuille-doree', bark_charm: 'feuille-doree'
+    fire_seed: 'graine-petard', feather: 'plume', boots: 'bottes', silver_ring: 'anneau-argent', leaf_pollen: 'feuille-doree', bark_charm: 'feuille-doree'
 };
+export const flammes = ['flamme-orange', 'flamme-rouge', 'flamme-bleue', 'flamme-verte',
+    'flamme-cyan', 'flamme-violette', 'flamme-rose'] as const;
+export const iconesEquipement = ['epee', 'bouclier', 'armure', 'anneau', 'bottes', 'anneau-argent'] as const;
+export const iconesObjets = ['potion-rouge', 'potion-bleue', 'livre', 'grimoire', 'plume'] as const;
+export const portraitsMetiers = {
+    guardian: 'metier-guerrier', mage: 'metier-mage', scout: 'metier-eclaireur', dragon: 'metier-sage',
+    healer: 'metier-pretre', artisan: 'metier-artisan', alchemist: 'metier-alchimiste', bard: 'metier-barde'
+} as const;
+export const croquisBestiaire = [
+    'florifeu', 'sanglieron', 'givreloup', 'champignon', 'sanglier-epineux', 'plante-buisson', 'coffre-mimic', 'mage-sombre',
+    'loup-givre', 'mossling-fleuri', 'champignon-mignon', 'champignon-mignon-evolue', 'lapin', 'sanglier-brun', 'sanglier-brun-evolue'
+] as const;
 export const itemArt = (id: string): string => items[id] ?? 'bourse';
 export const menuArt = {
     inventaire: 'menu-objets', equipement: 'epee', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',

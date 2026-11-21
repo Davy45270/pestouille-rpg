@@ -1,0 +1,95 @@
+import { expect, it, vi } from 'vitest';
+import { step } from '@pestouille/engine';
+import { GameView } from '@pestouille/renderer-phaser';
+import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
+import { atlases, foeArt, heroes, texture } from '@pestouille/renderer-phaser/sprites';
+import { data } from '../../apps/web/content';
+import { rejeu } from '../../apps/web/rejeu';
+
+vi.mock('phaser', () => ({
+    default: { Scene: class { constructor(readonly key: string) {} }, Animations: { Events: { ANIMATION_UPDATE: 'animationupdate' } }, Math: {
+        Linear: (a: number, b: number, fraction: number) => a + (b - a) * fraction
+    } }
+}));
+
+class SpriteTemoin {
+    x = 0;
+    y = 0;
+    width = 100;
+    height = 100;
+    originX = 0.5;
+    originY = 0.5;
+    frame = { realWidth: 100, realHeight: 100 };
+    scale = 1;
+    destroy = vi.fn();
+
+    constructor(readonly key: string, readonly name: string, x: number, y: number) { this.setPosition(x, y); }
+    setPosition(x: number, y: number) { this.x = x; this.y = y; return this; }
+    setOrigin(x: number, y = x) { this.originX = x; this.originY = y; return this; }
+    setScale(scale: number) { this.scale = scale; return this; }
+    setDepth() { return this; }
+    setAlpha() { return this; }
+    setFlipX() { return this; }
+    on() { return this; }
+    once() { return this; }
+    play() { return this; }
+    stop() { return this; }
+    getBounds() {
+        return { centerX: this.x + (0.5 - this.originX) * this.width * this.scale,
+            centerY: this.y + (0.5 - this.originY) * this.height * this.scale };
+    }
+}
+
+it('[E1493] le souffle part de Pestouille, atteint l’ennemi visé et détruit le projectile à l’impact', () => {
+    const { state, action } = rejeu('souffle', data);
+    if (action?.type !== 'battle') throw new Error('Tour de combat absent.');
+    const choix = action.commands.find(c => c.type === 'skill' && c.actorId === 'pestouille' && c.skillId === 'fire_breath');
+    if (choix?.type !== 'skill') throw new Error('Souffle absent.');
+    const { events } = step(state, data, action);
+    expect(ciblesSouffle(action, events, 'pestouille', 'fire_breath')).toEqual([choix.targetId]);
+    expect(ciblesSouffle(action, [], 'pestouille', 'fire_breath')).toEqual([]);
+
+    const view = new GameView(data, {}, () => {});
+    const sprites: SpriteTemoin[] = [];
+    const addCounter = vi.fn<(config: { onUpdate: (tween: { getValue: () => number }) => void; onComplete: () => void }) => void>();
+    const camera = {
+        width: 1000, height: 540, setZoom: () => camera, centerOn: () => camera, stopFollow: () => camera, removeBounds: () => camera
+    };
+    Object.assign(view, {
+        scale: { getParentBounds: () => false }, cameras: { main: camera }, children: { list: [] },
+        add: { sprite: (x: number, y: number, key: string, frame: string) => {
+            const sprite = new SpriteTemoin(key, frame, x, y);
+            sprites.push(sprite);
+            return sprite;
+        } },
+        tweens: { killAll: () => {}, addCounter }
+    });
+    const impact = vi.fn();
+    view.render(state, action, events, { fige: false, impact });
+    const projectile = sprites.find(sprite => sprite.name === 'sprite-boule-de-feu')!;
+    expect(projectile.key).toBe('p02-pestouille');
+    const pestouille = sprites.find(sprite => sprite.key === 'pestouille-east')!;
+    const ennemi = state.battle!.units.find(unit => unit.id === choix.targetId)!;
+    const cible = sprites.find(sprite => sprite.name === texture(foeArt(ennemi.definitionId, ennemi.id)).frame)!;
+    const depart = pestouille.getBounds(), arrivee = cible.getBounds();
+    const trajectoire = view.etatSouffle()[0]!;
+    expect(trajectoire).toEqual({
+        cadre: 'boule-de-feu', cible: choix.targetId, depart: { x: depart.centerX, y: depart.centerY },
+        arrivee: { x: arrivee.centerX, y: arrivee.centerY }
+    });
+    expect(projectile).toMatchObject(trajectoire.depart);
+    const tween = addCounter.mock.calls[0]![0];
+    tween.onUpdate({ getValue: () => 1 });
+    expect(projectile.x).toBeCloseTo(trajectoire.arrivee.x);
+    expect(projectile.y).toBeCloseTo(trajectoire.arrivee.y);
+    tween.onComplete();
+    expect(projectile.destroy).toHaveBeenCalledOnce();
+    expect(impact).toHaveBeenCalledOnce();
+    expect(view.etatSouffle()).toEqual([]);
+});
+
+it('Borin marche avec les trois poses de marche de son atlas', () => {
+    expect(heroes.borin.walk).toBe('m01-heros/borin/walk');
+    const atlas = atlases.find(({ key }) => key === 'm01-heros');
+    expect(atlas?.tags['borin/walk']?.frames).toEqual(['sprite-borin-cote-b', 'sprite-borin-cote-c', 'sprite-borin-cote-d']);
+});

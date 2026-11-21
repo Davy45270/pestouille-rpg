@@ -177,8 +177,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     overflow-wrap: anywhere;
     color: var(--encre);
     background: var(--panneau);
+    z-index: 1;
 }
-.membre strong { display: block; }
+.membre strong { display: block; background: var(--panneau); }
+.membre .niveau { background: var(--panneau); }
 .jauge {
     display: grid;
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
@@ -276,6 +278,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--panneau);
 }
 #panneau:not([data-ecran="combat"]) #fiche { margin-top: 48px; max-height: calc(100% - 48px); }
+#panneau:not([data-ecran="combat"]) #fiche[data-ecran="carte"] {
+    margin-bottom: calc(1.3rem + 12px);
+    max-height: calc(100% - 48px - 1.3rem - 12px);
+}
 #fiche .cadre {
     clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
         8px 8px, 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
@@ -326,6 +332,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     grid-column: 1;
     grid-row: 1;
 }
+.portrait-dialogue > .portrait-dialogue { display: block; }
+.portrait-dialogue > img.portrait-dialogue { width: 100%; max-height: inherit; object-fit: contain; }
 .decoupe-portrait {
     position: relative;
     display: block;
@@ -340,7 +348,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     grid-column: 2;
     grid-row: 1;
 }
-.dialogue.narration > * { grid-column: 1 / -1; }
+.dialogue:has(> .portrait-dialogue[hidden]) .parchemin-dialogue { grid-column: 1 / -1; }
 .paroles {
     display: grid;
     gap: 4px;
@@ -417,11 +425,19 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     margin: 8px 8%;
     padding: clamp(8px, 2vw, 22px);
     background: var(--parchemin);
+    color: var(--sur-or);
 }
 .contenu-modale > h2 { justify-self: stretch; }
 #jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) :is(#hud, #journal),
-#jeu:has(#fiche[data-modale]:not([hidden])) :is(#entete, #hud, #combattants, #actions, #journal, #etat-sauvegarde) {
+#jeu:has(#fiche[data-modale]:not([hidden])) :is(#hud, #combattants, #actions, #journal, #etat-sauvegarde) {
     visibility: hidden;
+}
+#jeu:has(#fiche[data-ecran="victoire"]:not([hidden])) .bourse:has([data-sprite="flamme-orange"]) {
+    position: fixed;
+    inset: auto 8px 6px auto;
+    visibility: visible;
+    color: var(--encre);
+    z-index: 11;
 }
 #fiche[data-modale] .inventaire li:not(.case) > span:last-child { background: var(--parchemin); }
 .creature { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(0, 2fr); gap: 10px; align-items: center; width: 100%; }
@@ -506,3 +522,27 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     display: block;
     min-height: 44px;
 }
+
+.index-illustre, .flammes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0;
+    padding: 0;
+    list-style: none;
+}
+.index-illustre li {
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    gap: 4px;
+    width: 100px;
+    text-align: center;
+}
+.index-illustre .illustration { width: 42px; }
+.flammes li {
+    border: 2px dashed var(--bord);
+    border-radius: 6px;
+    padding: 2px;
+}
+.flammes li[data-flamme="trouvee"] { border-style: solid; }

@@ -99,3 +99,9 @@ les plafonds, qui sont donc inchangés.
   atlas dépasse 0,02, il faut repasser à `-near_lossless 60` pour cet atlas, pas relever le seuil.
 - Un atlas ajouté ou agrandi fait échouer `npm run assets:check` ou `tests/ci/dist.test.ts`. On relève
   alors le plafond par une nouvelle mesure consignée ici.
+
+Les neuf poses de profil réemployées portent l’atlas de Pestouille à 28 cadres. Le WebP
+`p02-pestouille` passe de 67 358 à 109 856 octets. Cinq portraits sont encodés au niveau 60
+pour tenir le seuil cadre par cadre. Le contrôle sur le PNG de référence donne une RMSE
+maximale de 0,00804 (seuil 0,00829) et un SSIM minimal de 0,9825 (seuil 0,98).
+Les plafonds images et total du build gagnent les 42 498 octets de l’atlas.

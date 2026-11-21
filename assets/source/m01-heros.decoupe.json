@@ -284,6 +284,13 @@
     "borin-cote-e"
    ]
   },
+  "borin/walk": {
+   "frames": [
+    "borin-cote-b",
+    "borin-cote-c",
+    "borin-cote-d"
+   ]
+  },
   "borin/attack": {
    "frames": [
     "borin-cote-b",

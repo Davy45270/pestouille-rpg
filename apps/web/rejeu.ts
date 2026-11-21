@@ -1,7 +1,8 @@
 import { currentDialogue, newGame, replayGame, step, type GameAction, type GameData, type GameState, type ReplayLog, type Unit } from '@pestouille/engine';
+import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import journal from '../../web/journal-slice.json';
 
-export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'inventaire', 'carte', 'victoire'] as const;
+export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire'] as const;
 export type Etape = typeof etapes[number];
 export const graineSlice = journal.seed;
 export const journalSlice = journal.log as ReplayLog;
@@ -12,12 +13,28 @@ function cibleApaisee(s: GameState, action: GameAction | undefined): Unit | unde
     return command?.type === 'soothe' ? s.battle?.units.find(u => u.id === command.targetId) : undefined;
 }
 
+export function repliqueExpressive(s: GameState, data: GameData): number {
+    const { event } = currentDialogue(s, data);
+    if (event?.kind !== 'talk' && event?.kind !== 'join') return -1;
+    return event.lines.findIndex(line => {
+        const ton = data.dialogueTones?.[line];
+        return /^Pestouille\s*:/u.test(line) && ton !== undefined && ton !== 'joie';
+    });
+}
+
 function correspond(etape: Etape, s: GameState, next: GameAction | undefined, data: GameData): boolean {
     switch (etape) {
         case 'dialogue': {
             // L’appel par les lucioles illustre le panneau de la planche.
             const { event } = currentDialogue(s, data);
             return s.node === data.world.start && event?.kind === 'talk' && event.speaker === 'Églantine';
+        }
+        case 'dialogue-pestouille': return !s.battle && repliqueExpressive(s, data) >= 0;
+        case 'souffle': {
+            const p = data.presentation;
+            if (!p || !s.battle || next?.type !== 'battle' || !next.commands.some(command =>
+                command.type === 'skill' && command.actorId === p.leader && command.skillId === p.breath)) return false;
+            return ciblesSouffle(next, step(s, data, next).events, p.leader, p.breath).length > 0;
         }
         case 'village':
         case 'carte': return s.node === 'village.place' && s.party.length === 4;

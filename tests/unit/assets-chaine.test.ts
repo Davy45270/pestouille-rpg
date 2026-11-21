@@ -496,30 +496,15 @@ describe('détourage et segmentation', () => {
     });
 });
 
-it('les cadres réservés de Pestouille restent prouvables et sont absents des textures et animations chargées', () => {
+it('les 28 cadres de la planche de Pestouille sont livrés avec les mêmes noms, poses et géométries', () => {
     const key = 'p02-pestouille';
     const ref = referenceManifest(key);
     const atlasCharge = registre.find(a => a.key === key)!;
-    const attendu = ['idle', 'walk', 'attack', 'hurt'].flatMap(anim => ref.tags[`pestouille/${anim}`]!.frames);
-    const reserves = table(key).elements.filter(e => e.livre === false).map(e => `sprite-${e.id}`);
-    expect(reserves.sort()).toEqual([...new Set(attendu)].sort());
-    for (const id of reserves) {
-        expect(Object.hasOwn(reference(key).frames, id), id).toBe(true);
-        expect(Object.hasOwn(sheet(key).frames, id), id).toBe(false);
-        // Les identifiants sont qualifiés par l’atlas. Éléments 04 a ses propres poses homonymes.
-        expect(Object.hasOwn(atlasCharge.frames, id), id).toBe(false);
-        expect(Object.values(atlasCharge.tags).some(tag => tag.frames.includes(id)), id).toBe(false);
-        expect(() => texture(id.slice(7), key), id).toThrow('Cadre absent');
-        expect(usedTextures).not.toContain(id.slice(7));
-    }
-    expect(manifest(key).animations).toEqual(['breath', 'fly', 'run', 'sleep', 'victory'].map(name => `pestouille/${name}`));
-    const restaures = ['boule-de-feu', ...['joie', 'mefiance', 'surprise', 'colere', 'bouderie', 'sommeil']
-        .map(expression => `pestouille-expression-${expression}`)];
-    expect(Object.keys(sheet(key).frames)).toHaveLength(19);
-    for (const id of restaures) {
-        expect(texture(id, key)).toMatchObject({ key, frame: `sprite-${id}` });
-        expect(usedTextures).not.toContain(id);
-    }
+    expect(table(key).elements.every(element => element.livre !== false)).toBe(true);
+    expect(sheet(key).frames).toEqual(reference(key).frames);
+    expect(Object.keys(sheet(key).frames)).toHaveLength(28);
+    expect(atlasCharge.tags).toEqual(ref.tags);
+    for (const id of ref.cadres) expect(texture(id.slice(7), key)).toMatchObject({ key, frame: id });
     for (const anim of ['idle', 'walk', 'attack', 'hurt'] as const) {
         expect(pestouillePose('east', anim).key).toBe('pestouille-east');
         expect(pestouillePose('west', anim).key).toBe('pestouille-east');

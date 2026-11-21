@@ -1,9 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
-import { canEnter, gridRoute, newGame, step } from '@pestouille/engine';
+import { canEnter, currentDialogue, gridRoute, newGame, step } from '@pestouille/engine';
+import { sceneContentErrors } from '@pestouille/content';
+import dialogues from '../../content/dialogues/first_flame.json';
+import scene from '../../content/scenes/first_flame.json';
 import { defaults } from '../../apps/web/options';
+import { cadresVisibles } from '../../apps/web/cadres-visibles';
 import { Panel } from '../../apps/web/ui';
-import { rejeu } from '../../apps/web/rejeu';
+import { rejeu, repliqueExpressive } from '../../apps/web/rejeu';
 import { data, playSlice } from './slice-bot';
 
 class ElementTemoin {
@@ -14,6 +18,10 @@ class ElementTemoin {
     readonly classList = { add: vi.fn() };
     readonly controls: Map<string, ElementTemoin> = new Map();
     textContent = '';
+    hidden = false;
+    naturalWidth = 100;
+    checkVisibility(): boolean { return !this.hidden; }
+    getBoundingClientRect() { return { left: 0, right: 20, top: 0, bottom: 20 }; }
     get childElementCount(): number { return this.children.length; }
     toggleAttribute(key: string, force: boolean): void {
         if (force) this.setAttribute(key, '');
@@ -166,4 +174,54 @@ it('affiche une seule réplique et la flèche avance sans conserver la précéde
     expect(lignes()[0]).toContain('Une luciole');
     panel.ouvrir('dialogue', state, data);
     expect(lignes()[0]).toContain('Les Sept Flammes');
+});
+
+
+const expressions = [
+    ['[E1500]', 'joie'], ['[E1501]', 'mefiance'], ['[E1502]', 'surprise'],
+    ['[E1503]', 'colere'], ['[E1504]', 'bouderie'], ['[E1505]', 'sommeil']
+] as const;
+
+it.each(expressions)('%s affiche le cadre de Pestouille correspondant au ton %s', (_, ton) => {
+    const { panel, fiche } = interfaceTemoin();
+    const { state } = rejeu('dialogue-pestouille', data);
+    const index = repliqueExpressive(state, data);
+    const { event } = currentDialogue(state, data);
+    const line = event && 'lines' in event ? event.lines[index] : undefined;
+    expect(line).toMatch(/^Pestouille/u);
+    panel.ouvrir('dialogue', state, { ...data, dialogueTones: { [line!]: ton } }, undefined, undefined, index);
+    const portrait = fiche.descendants().find(el => el.dataset.expression);
+    expect(portrait?.dataset.expression).toBe(ton);
+    expect(portrait?.descendants().find(el => el.dataset.sprite)?.dataset.cadre)
+        .toBe(`p02-pestouille/sprite-pestouille-expression-${ton}`);
+});
+
+it('affiche la joie par défaut et rétablit le portrait de l’interlocuteur à la réplique suivante', () => {
+    const { panel, fiche } = interfaceTemoin();
+    const { state } = rejeu('dialogue-pestouille', data);
+    const index = repliqueExpressive(state, data);
+    panel.ouvrir('dialogue', state, { ...data, dialogueTones: {} }, undefined, undefined, index);
+    expect(fiche.descendants().find(el => el.dataset.expression)?.dataset.expression).toBe('joie');
+    fiche.descendants().find(el => el.attributes['data-replique'] === 'suivante')?.addEventListener.mock.calls[0]![1]();
+    expect(fiche.descendants().some(el => el.dataset.expression)).toBe(false);
+});
+
+it.each([false, true])('relève le cadre de surprise dans le DOM et les cadres Phaser, portrait masqué = %s', masque => {
+    const { panel, fiche } = interfaceTemoin();
+    const { state } = rejeu('dialogue-pestouille', data);
+    panel.ouvrir('dialogue', state, data, undefined, undefined, repliqueExpressive(state, data));
+    const portrait = fiche.descendants().find(el => el.dataset.sprite === 'pestouille-expression-surprise')!;
+    portrait.hidden = masque;
+    vi.stubGlobal('window', { innerWidth: 390, innerHeight: 844 });
+    const dom = { querySelectorAll: () => [portrait] } as unknown as Document;
+    const scene = ['redessine/eglantine-terrain', 'pestouille-east/sprite-pestouille-east-walk-01'];
+    if (masque) expect(cadresVisibles(dom, scene)).toEqual([...scene].sort());
+    else expect(cadresVisibles(dom, scene)).toEqual([...scene, 'p02-pestouille/sprite-pestouille-expression-surprise'].sort());
+});
+
+it('les tons des répliques sont contrôlés par le schéma et visent bien une réplique de Pestouille', () => {
+    expect(sceneContentErrors(scene, { ...dialogues, appel_eglantine: { ...dialogues.appel_eglantine, tons: { '1': 'neutre' } } }))
+        .toContainEqual(expect.stringContaining('dialogues/appel_eglantine/tons/1'));
+    expect(sceneContentErrors(scene, { ...dialogues, appel_eglantine: { ...dialogues.appel_eglantine, tons: { '0': 'surprise' } } }))
+        .toContain('dialogues/appel_eglantine/tons/0: réplique de Pestouille absente (fr)');
 });

@@ -13,6 +13,7 @@
  "animations": [
   "borin/attack",
   "borin/idle",
+  "borin/walk",
   "lila/attack",
   "lila/idle",
   "lila/walk",
@@ -92,6 +93,18 @@
    "durations": [
     400,
     400
+   ]
+  },
+  "borin/walk": {
+   "frames": [
+    "sprite-borin-cote-b",
+    "sprite-borin-cote-c",
+    "sprite-borin-cote-d"
+   ],
+   "durations": [
+    120,
+    120,
+    120
    ]
   },
   "borin/attack": {

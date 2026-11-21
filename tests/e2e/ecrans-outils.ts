@@ -78,6 +78,7 @@ export async function feuilleE2e(page: Page, css: string): Promise<() => Promise
 }
 
 export interface CrochetTest {
+    souffle(): { cadre: string; depart: { x: number; y: number }; arrivee: { x: number; y: number }; cible: string }[];
     largeurLogique: number;
     sprites(): { cle: string; miroir: boolean }[];
     textes(): { texte: string; taille: number }[];

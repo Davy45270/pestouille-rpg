@@ -182,6 +182,7 @@
     ]
   },
   "oree_traces": {
+    "tons": { "3": "surprise" },
     "fr": [
       "Nox : Trois marques en demi-lune, ici. Regarde la terre repoussée derrière chacune. Le Garde-bosquet allait vers le sentier, pas vers nous.",
       "Pestouille : Et ces petits traits à côté ? On dirait qu'un oiseau a traîné une plume dans la terre molle.",
@@ -750,6 +751,7 @@
     ]
   },
   "appel_eglantine": {
+    "tons": { "1": "surprise" },
     "fr": [
       "Églantine : Pestouille ! Les Sept Flammes sont la clé pour libérer notre royaume. Je compte sur toi et tes amis !",
       "Pestouille : Églantine ? Une luciole vient de se poser sur le banc, et j'ai entendu ta voix juste derrière elle.",
@@ -908,6 +910,7 @@
     ]
   },
   "forge_froide": {
+    "tons": { "1": "surprise", "3": "surprise" },
     "fr": [
       "Borin : Laisse la porte ouverte, Pestouille. Il fait plus froid près de l'enclume que dans la rue depuis l'arrivée des brumes.",
       "Pestouille : Ta braise s'est éteinte ? Je ne vois pas même une trace rouge sous les morceaux de charbon.",
@@ -938,6 +941,7 @@
     ]
   },
   "borin_souffle_b": {
+    "tons": { "2": "joie" },
     "fr": [
       "Pestouille : Je vais souffler très fort pour chauffer tout le charbon d'un coup. Attrape la poignée, la braise est déjà rouge !",
       "Borin : J'ai gardé le bouclier devant moi. Comment la suie a-t-elle fait pour se poser jusque sur mon nez ?",

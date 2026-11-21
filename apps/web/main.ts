@@ -1,5 +1,6 @@
 import { deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
+import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
 import { commandeDirection } from './commandes';
 import { data, playableTiledMaps } from './content';
@@ -7,7 +8,8 @@ import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
-import { graineSlice, lireEtape, rejeu } from './rejeu';
+import { graineSlice, lireEtape, rejeu, repliqueExpressive } from './rejeu';
+import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
@@ -36,13 +38,21 @@ if (!etape) {
 let pending = Promise.resolve();
 let saveVersion = 0;
 let walking = false;
+let souffleEnCours = false;
+let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let travelStart: number | undefined;
+const panneau = document.querySelector<HTMLElement>('#panneau')!;
+const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 
 const view = new GameView(data, playableTiledMaps, () => {
     ready = true;
     view.game.canvas.setAttribute('aria-hidden', 'true');
-    view.render(state);
+    if (souffleFige) {
+        view.render(state, souffleFige.action, souffleFige.events, { fige: true, impact: () => {} });
+        panneau.dataset.souffle = '';
+        actions.inert = true;
+    } else view.render(state);
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
@@ -56,7 +66,7 @@ const view = new GameView(data, playableTiledMaps, () => {
         bottom: scene.bottom - Math.min(hud.top, bourse?.top ?? hud.top) + 4
     };
 });
-const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
+const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
 
 function configure(next: Options): void {
     options = next;
@@ -65,7 +75,7 @@ function configure(next: Options): void {
     document.documentElement.dataset.mouvementReduit = String(next.mouvementReduit);
     if (view.reduced !== next.mouvementReduit) {
         view.reduced = next.mouvementReduit;
-        if (ready) view.render(state);
+        if (ready && !souffleEnCours && !souffleFige) view.render(state);
     }
     if (!etape && state) {
         try { sauverOptions(localStorage, next); } catch { /* Réglage valable pour cette session. */ }
@@ -74,12 +84,13 @@ function configure(next: Options): void {
 
 function draw(action?: GameAction, events?: readonly BattleEvent[]): void {
     if (!state) return;
-    panel.render(state, data);
+    const humeur = action?.type === 'rest' ? 'sommeil' : events?.some(event => event.type === 'defeat') ? 'bouderie' : undefined;
+    panel.render(state, data, humeur);
     if (ready) view.render(state, action, events);
 }
 
 function apply(action: GameAction): void {
-    if (!state || walking) return;
+    if (!state || walking || souffleEnCours || souffleFige) return;
     if (action.type === 'move') {
         const route = gridRoute(state, data, action.to);
         if (route?.length) { void follow(route); }
@@ -95,6 +106,7 @@ async function follow(route: readonly GameAction[]): Promise<void> {
     travelStart = performance.now();
     try {
         for (const [index, action] of route.entries()) {
+            view.etapeTrajet = index + 1;
             if (!dispatch(action) || state?.battle) break;
             if (index < route.length - 1 && !options.mouvementReduit) {
                 await new Promise<void>(resolve => { window.setTimeout(resolve, STEP_MS); });
@@ -102,6 +114,7 @@ async function follow(route: readonly GameAction[]): Promise<void> {
         }
     } finally {
         walking = false;
+        view.etapeTrajet = 0;
         delete document.body.dataset.marche;
         travelStart = undefined;
     }
@@ -114,15 +127,29 @@ function dispatch(action: GameAction): boolean {
     const wasFinished = state.finished;
     const r = step(state, data, action);
     state = r.state;
-    panel.log([...narrate(r.events, data), ...r.lines]);
-    if (state === previous) return false;
+    const journal = [...narrate(r.events, data), ...r.lines];
+    if (state === previous) { panel.log(journal); return false; }
     if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
         noterGeste('move');
     }
-    draw(action, r.events);
+    const finirTour = (): void => {
+        actions.inert = false;
+        delete panneau.dataset.souffle;
+        panel.log(journal);
+        const actionARendre = souffleEnCours && state?.battle ? undefined : action;
+        souffleEnCours = false;
+        draw(actionARendre, r.events);
+        if (!wasFinished && state?.finished) panel.ouvrir('victoire', state, data);
+    };
+    const p = data.presentation;
+    if (ready && previous.battle && p && ciblesSouffle(action, r.events, p.leader, p.breath).length) {
+        souffleEnCours = true;
+        actions.inert = true;
+        panneau.dataset.souffle = '';
+        view.render(previous, action, r.events, { fige: false, impact: finirTour });
+    } else finirTour();
     if (ready && !state.battle && gridPosition(previous, data)?.mapId !== gridPosition(state, data)?.mapId) diagnostic.measure(start);
     if (!etape) void saveAfter(previous, state, action, queueSave);
-    if (!wasFinished && state.finished) panel.ouvrir('victoire', state, data);
     return true;
 }
 
@@ -206,6 +233,15 @@ async function boot(): Promise<void> {
             case 'dialogue': case 'inventaire': case 'carte': case 'victoire':
                 panel.ouvrir(etape, state, data);
                 break;
+            case 'dialogue-pestouille':
+                panel.ouvrir('dialogue', state, data, undefined, undefined, repliqueExpressive(state, data));
+                break;
+            case 'souffle':
+                if (replay.action) {
+                    view.reduced = true;
+                    souffleFige = { action: replay.action, events: step(state, data, replay.action).events };
+                }
+                break;
             case 'recrutement': {
                 const action = replay.action;
                 panel.ouvrir(etape, state, data, replay.cible, action ? () => { apply(action); } : undefined);
@@ -241,14 +277,17 @@ async function boot(): Promise<void> {
     startRenderer(view);
 }
 
+window.__cadresVisibles = () => cadresVisibles(document, ready && visibleDansLaFenetre(view.game.canvas) ? view.visibleFrames() : []);
+
 Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze({
+    souffle: () => ready ? view.etatSouffle() : [],
     largeurLogique: WIDTH, sprites: () => ready ? view.visibleSprites() : [], textes: () => [],
     boites: () => ready ? view.spriteBoxes() : null,
     animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null
 }) });
 
 function moveDirection(dir: Dir): boolean {
-    if (!state || intro.open || panel.ficheOuverte) return false;
+    if (!state || intro.open || panel.ficheOuverte || souffleEnCours || souffleFige) return false;
     const action = commandeDirection(state, data, dir);
     if (!action) return false;
     apply(action);
@@ -256,7 +295,7 @@ function moveDirection(dir: Dir): boolean {
 }
 
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && panel.fermerFiche()) { event.preventDefault(); return; }
+    if (event.key === 'Escape' && (panel.fermerFiche() || panel.fermerMenu())) { event.preventDefault(); return; }
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
     const dir = directionPour(options, event.key);
     if (dir && moveDirection(dir)) event.preventDefault();

@@ -28,6 +28,7 @@ export interface MvpEncounter {
     balance: EncounterBalance;
     tacticalBalance?: EncounterBalance;
 }
+export type DialogueTone = 'joie' | 'mefiance' | 'surprise' | 'colere' | 'bouderie' | 'sommeil';
 export interface DialogueChoice { id: string; dialogueId?: string; label?: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
 export type NodeEvent =
     | { kind: 'talk'; speaker?: string; lines: string[]; choices?: readonly DialogueChoice[] }
@@ -51,6 +52,7 @@ export interface GameData {
         regions: Readonly<Record<string, string>>; regionAttributes: Readonly<Record<string, string>>; currency: string;
     };
     onboarding?: { intro: { title: string; lines: readonly string[]; skip: string }; tutorial: Record<TutorialGesture, string> };
+    dialogueTones?: Readonly<Partial<Record<string, DialogueTone>>>;
     speakerIds?: Readonly<Record<string, string>>;
     maps?: Record<string, TileMap>; mapLocations?: Record<string, MapLocation>;
     sideQuests?: readonly QuestPlan[];

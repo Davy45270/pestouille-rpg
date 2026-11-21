@@ -58,7 +58,10 @@ export function battleFormation(width: number, height: number, insets: { top: nu
     const arenaBottom = height - insets.bottom - gap;
     const space = arenaBottom - insets.top;
     const previousSlot = width / (sideBySide ? 8 : 4);
-    const heroSpace = sideBySide ? space : (space - rows * gap) * .70 / rows;
+    // Sur un écran court, garder les héros un peu plus grands que leur ancien cadre
+    // tant qu'au moins 40 px restent disponibles pour le camp adverse.
+    const heroMinimum = Math.min(previousSlot - gap + 1, (space - rows * gap - 40) / rows);
+    const heroSpace = sideBySide ? space : Math.max(heroMinimum, (space - rows * gap) * .70 / rows);
     const heroSize = Math.min(1.5 * (previousSlot - gap), slot - gap, Math.max(1, heroSpace));
     const enemySpace = sideBySide ? space : space - rows * (heroSize + gap);
     return {

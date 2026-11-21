@@ -1,8 +1,9 @@
-import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
-import { commands, foeArt, habitants, heroArt, itemArt, menuArt, portraitImage, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
+import { commands, croquisBestiaire, flammes, foeArt, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
+    pestouilleExpressions, portraitImage, portraitsMetiers, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
 interface Draft { chosen: Command[]; pick: Pick | null }
@@ -33,6 +34,19 @@ function button(text: string, onClick: () => void, attrs: Record<string, string>
     const art = commands[attrs['data-cmd'] ?? ''] ?? (attrs['data-skill'] ? [skillArt[attrs['data-skill']] ?? 'competence-etincelle'] : []);
     if (art.length) b.prepend(...art.map(name => spriteImage(name)));
     return b;
+}
+
+function planche(titre: string, cadres: readonly string[]): HTMLDetailsElement {
+    const details = node('details');
+    const liste = node('ul', undefined, 'index-illustre');
+    for (const cadre of cadres) {
+        const nom = cadre.replace(/^metier-/u, '').replaceAll('-', ' ');
+        const item = node('li');
+        item.append(spriteImage(cadre), node('span', nom));
+        liste.append(item);
+    }
+    details.append(node('summary', titre), liste);
+    return details;
 }
 
 function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, heros?: string): HTMLElement {
@@ -121,10 +135,10 @@ export class Panel {
         }
     }
 
-    ouvrir(fiche: Fiche, s: GameState, d: GameData, target?: Unit, onRecruit?: () => void): void {
+    ouvrir(fiche: Fiche, s: GameState, d: GameData, target?: Unit, onRecruit?: () => void, repliqueInitiale = 0): void {
         this.fiche = fiche;
         if (fiche === 'dialogue') {
-            this.replique = { key: '', index: 0 };
+            this.replique = { key: currentDialogue(s, d).key, index: repliqueInitiale };
             this.branche = undefined;
         }
         this.target = target;
@@ -135,6 +149,13 @@ export class Panel {
 
     get ficheOuverte(): boolean { return this.fiche !== undefined; }
 
+    fermerMenu(): boolean {
+        if (this.menu.hidden) return false;
+        this.toggleMenu(false);
+        this.menuButton.focus({ preventScroll: true });
+        return true;
+    }
+
     fermerFiche(): boolean {
         const p = this.root.querySelector<HTMLElement>('#fiche');
         if (!this.fiche || !p) return false;
@@ -142,7 +163,7 @@ export class Panel {
         return true;
     }
 
-    render(s: GameState, d: GameData): void {
+    render(s: GameState, d: GameData, humeur?: DialogueTone): void {
         if (this.fiche === 'dialogue' && (s.battle || s.puzzle && !solved(s.puzzle))) this.fiche = undefined;
         const region = regionOf(s.node);
         document.body.dataset.mode = s.battle ? 'combat' : s.puzzle ? 'enigme' : s.finished ? 'fin' : 'exploration';
@@ -177,7 +198,7 @@ export class Panel {
             return b;
         }));
 
-        this.hud(s, d);
+        this.hud(s, d, humeur);
         this.combattants(s, d);
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (journal) journal.hidden = false;
@@ -290,7 +311,7 @@ export class Panel {
         container.append(list);
     }
 
-    private hud(s: GameState, d: GameData): void {
+    private hud(s: GameState, d: GameData, humeur?: DialogueTone): void {
         const h = this.root.querySelector<HTMLElement>('#hud');
         if (!h) return;
         h.hidden = false;
@@ -308,7 +329,12 @@ export class Panel {
             const frame = spriteImage('case-inventaire');
             frame.classList.add('cadre');
             card.append(frame);
-            card.append(spriteImage(s.battle ? art?.mini ?? foeArt(m.definitionId) : m.id === d.presentation?.leader ? 'portrait-hud' : art?.mini ?? foeArt(m.definitionId)));
+            const leader = m.id === d.presentation?.leader;
+            const souffle = this.draft.pick?.kind === 'skill' && this.draft.pick.skillId === d.presentation?.breath;
+            const expression = leader ? humeur ?? (souffle ? 'colere' : s.battle?.telegraph ? 'mefiance' : undefined) : undefined;
+            const figurine = expression ? pestouilleExpressions[expression]
+                : leader && !s.battle ? 'portrait-hud' : art?.mini ?? foeArt(m.definitionId);
+            card.append(spriteImage(figurine));
             const stats = node('div');
             const name = node('strong', m.name);
             if (!s.battle) name.append(node('span', ` · Niv. ${m.level}`, 'niveau'));
@@ -389,7 +415,7 @@ export class Panel {
         else if (this.fiche === 'quetes') {
             this.quetes(p, s, d);
         } else if (this.fiche === 'metiers') {
-            const art: Readonly<Record<string, string>> = { guardian: 'metier-guerrier', mage: 'metier-mage', scout: 'metier-eclaireur', dragon: 'metier-sage' };
+            const art: Readonly<Partial<Record<string, string>>> = portraitsMetiers;
             for (const m of s.party) {
                 const row = node('p');
                 const job = m.job ?? d.heroes[m.id]?.job;
@@ -398,9 +424,11 @@ export class Panel {
                 row.append(`${m.name} — ${job === undefined ? 'Sans métier' : d.names[job] ?? job}`);
                 p.append(row);
             }
+            p.append(planche('Illustrations des métiers', Object.values(portraitsMetiers)));
         } else {
             for (const m of s.party) for (const k of memberSkills(d, m)) {
                 const row = node('p');
+                if (k === d.presentation?.breath) row.append(spriteImage('boule-de-feu', '', 'e04-heros'));
                 row.append(spriteImage(skillArt[k] ?? 'competence-etincelle'), `${d.names[k] ?? k} · ${d.rules.skills[k]?.mpCost ?? 0} PM`);
                 p.append(row);
             }
@@ -427,9 +455,20 @@ export class Panel {
             reserve.append(row);
         }
         p.append(camp, node('h3', 'Équipe active'), active, node('h3', 'Réserve'), reserve);
+        if (s.bestiary.length) {
+            const bestiaire = node('ul', undefined, 'index-illustre');
+            for (const id of s.bestiary) {
+                const entry = node('li');
+                entry.append(spriteImage(foeArt(id)), node('span', d.names[id] ?? id));
+                bestiaire.append(entry);
+            }
+            p.append(node('h3', 'Bestiaire'), bestiaire);
+        }
+        p.append(planche('Croquis de créatures', croquisBestiaire));
     }
 
     private fermer(p: HTMLElement): void {
+        this.toggleMenu(false);
         this.fiche = undefined;
         this.target = undefined;
         this.onRecruit = undefined;
@@ -447,40 +486,54 @@ export class Panel {
         const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
         const guide = intro?.kind === 'talk' ? intro.speaker : undefined;
         const narration = event?.kind === 'talk' && speaker === undefined;
-        const card = node('div', undefined, narration ? 'dialogue narration' : 'dialogue');
+        const card = node('div', undefined, 'dialogue');
         const paper = node('div', undefined, 'parchemin-dialogue');
         const frame = spriteImage('panneau-dialogue');
         frame.classList.add('cadre');
         const words = node('div', undefined, 'paroles');
         paper.append(frame, words);
         const name = speaker ?? guide;
-        if (!narration && name) {
-            const id = d.speakerIds?.[name] ?? name.toLowerCase();
-            const art = name === guide ? 'eglantine-portrait' : id === 'aubepin' ? 'aubepin-portrait'
-                : heroArt(id)?.portrait ?? habitants[id] ?? 'pnj-sage';
-            p.dataset.interlocuteur = name === guide ? 'eglantine' : name.toLowerCase();
-            words.append(node('strong', d.speakerTitles?.[name] ?? name, 'nom-interlocuteur'));
-            card.append(portraitImage(art, name));
-        }
+        const portraitSlot = node('div', undefined, 'portrait-dialogue');
+        const nom = node('strong', undefined, 'nom-interlocuteur');
+        card.append(portraitSlot);
         const pageLines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
         const branch = this.branche;
         const lines = branch?.lines.length && s.dialogueChoices[branch.key] === branch.id ? branch.lines : pageLines;
+        if (!narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
         if (this.replique.key !== key) this.replique = { key, index: 0 };
         const replique = node('p');
         replique.setAttribute('aria-live', 'polite');
         const actualiser = (): void => {
             const line = lines[this.replique.index] ?? '';
             const separator = line.indexOf(':');
+            const prefix = separator < 0 ? undefined : line.slice(0, separator).trim();
+            const changeLocuteur = prefix === 'Pestouille' || (name === 'Pestouille' && prefix !== undefined && d.speakerIds?.[prefix] !== undefined);
+            const locuteur = changeLocuteur ? prefix : narration ? undefined : name;
+            portraitSlot.hidden = nom.hidden = !locuteur;
+            if (locuteur) {
+                const id = d.speakerIds?.[locuteur] ?? locuteur.toLowerCase();
+                const expression = locuteur === 'Pestouille' ? d.dialogueTones?.[line] ?? 'joie' : undefined;
+                const art = expression ? pestouilleExpressions[expression]
+                    : locuteur === guide ? 'eglantine-portrait' : id === 'aubepin' ? 'aubepin-portrait'
+                    : heroArt(id)?.portrait ?? habitants[id] ?? 'pnj-sage';
+                p.dataset.interlocuteur = locuteur === guide ? 'eglantine' : locuteur.toLowerCase();
+                nom.textContent = d.speakerTitles?.[locuteur] ?? locuteur;
+                const portrait = portraitImage(art, locuteur);
+                if (expression) portrait.dataset.expression = expression;
+                portraitSlot.replaceChildren(portrait);
+            } else {
+                delete p.dataset.interlocuteur;
+                portraitSlot.replaceChildren();
+            }
             replique.hidden = !line;
-            replique.textContent = separator >= 0 && line.slice(0, separator).trim() === name
+            replique.textContent = separator >= 0 && prefix === locuteur
                 ? line.slice(separator + 1).trimStart() : line;
-            avancer.setAttribute('aria-label', this.replique.index + 1 < lines.length ? 'Réplique suivante' : 'Fermer le dialogue');
         };
         const avancer = button('▼', () => {
             if (this.replique.index + 1 >= lines.length) { this.fermer(p); return; }
             this.replique.index++;
             actualiser();
-        }, { 'data-replique': 'suivante' });
+        }, { 'data-replique': 'suivante', 'aria-label': 'Réplique suivante' });
         avancer.classList.add('replique-suivante');
         actualiser();
         words.append(replique, avancer);
@@ -506,22 +559,29 @@ export class Panel {
         if (owned.length === 0 && !state.party.some(member => Object.keys(member.equipment ?? {}).length)) {
             p.append(node('p', 'Aucun équipement. Les combats peuvent rapporter du butin.'));
         }
+        p.append(planche('Types d’équipement', iconesEquipement));
         for (const member of state.party) {
             const group = node('fieldset');
-            group.append(node('legend', member.name));
+            const legend = node('legend', member.name);
+            if (member.id === data.presentation?.leader) legend.prepend(spriteImage('pestouille-pose'));
+            group.append(legend);
             const stats = maxStats(data, member);
             group.append(node('p', Object.entries(statsFr).map(([key, label]) => `${label} ${stats[key as keyof typeof statsFr]}`).join(' · ')));
             for (const [slot, itemId] of Object.entries(member.equipment ?? {})) {
-                group.append(button(`Retirer ${data.names[itemId] ?? itemId}`, () => {
+                const retirer = button(`Retirer ${data.names[itemId] ?? itemId}`, () => {
                     this.act({ type: 'unequip', memberId: member.id, slot: slot as keyof NonNullable<typeof member.equipment> });
-                }));
+                });
+                retirer.prepend(spriteImage(itemArt(itemId)));
+                group.append(retirer);
             }
             for (const itemId of owned) {
                 const bonus = data.equipment?.[itemId]?.bonus ?? {};
                 const effects = Object.entries(bonus).map(([key, value]) => `+${value} ${statsFr[key as keyof typeof statsFr]}`).join(', ');
-                group.append(button(`Équiper ${data.names[itemId] ?? itemId} (${effects})`, () => {
+                const equiper = button(`Équiper ${data.names[itemId] ?? itemId} (${effects})`, () => {
                     this.act({ type: 'equip', memberId: member.id, itemId });
-                }, { 'data-equiper': itemId }));
+                }, { 'data-equiper': itemId });
+                equiper.prepend(spriteImage(itemArt(itemId)));
+                group.append(equiper);
             }
             p.append(group);
         }
@@ -542,7 +602,7 @@ export class Panel {
             empty.append(spriteImage('case-inventaire'));
             grid.append(empty);
         }
-        p.append(grid);
+        p.append(grid, planche('Types d’objets', iconesObjets));
     }
 
     private recrutement(contenu: HTMLElement, d: GameData, p: HTMLElement): void {
@@ -576,6 +636,16 @@ export class Panel {
     private quetes(p: HTMLElement, s: GameState, d: GameData): void {
         const main = this.quetePrincipale(s, d);
         p.append(node('p', `${d.names[main.id] ?? main.id} · ${s.quest.done.length}/${main.steps.length}`));
+        const progression = node('ol', undefined, 'flammes');
+        progression.setAttribute('aria-label', 'Les Sept Flammes');
+        flammes.forEach((art, index) => {
+            const entree = node('li');
+            const allumee = index === 0 && !!s.inventory.first_flame;
+            entree.dataset.flamme = allumee ? 'trouvee' : 'a-trouver';
+            entree.append(spriteImage(art, `Flamme ${index + 1} ${allumee ? 'retrouvée' : 'à retrouver'}`));
+            progression.append(entree);
+        });
+        p.append(progression);
         const list = node('ul');
         for (const plan of d.sideQuests ?? []) {
             const progress = s.sideQuests?.[plan.id];

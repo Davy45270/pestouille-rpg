@@ -8,6 +8,7 @@
     ".": "./src/view.ts",
     "./animation-check": "./src/animation-check.ts",
     "./layout": "./src/layout.ts",
+    "./souffle": "./src/souffle.ts",
     "./sprites": "./src/sprites.ts"
   },
   "dependencies": {

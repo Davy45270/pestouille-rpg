@@ -990,8 +990,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.json",
-   "sha256": "55fbdd2cbeabb43a7385f44f5863484771b92cddd2a1b44eb2b62191e9a46053",
-   "octets": 5200,
+   "sha256": "fe7a2e91e943295857a753d3aa62a455584d930efc9ee9dcf24e740988a9b7d5",
+   "octets": 7555,
    "origine": [
     "planche"
    ],
@@ -1004,7 +1004,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 19
+   "cadres": 28
   },
   {
    "fichier": "public/assets/p02-pestouille.png",
@@ -1026,8 +1026,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.webp",
-   "sha256": "0cf0044c6b23f9bd230689da1b583bd086911212107b7890fde845caa8dc8b88",
-   "octets": 67358,
+   "sha256": "42a3ab223cf995bfb4d30ee7105196a3c06a48603fcbc9b3032bf8c06349e895",
+   "octets": 109856,
    "origine": [
     "planche"
    ],
@@ -1040,7 +1040,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 19
+   "cadres": 28
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",
@@ -1734,8 +1734,8 @@
   },
   {
    "fichier": "assets/export/m01-heros.manifest.json",
-   "sha256": "afbaba583b615e3924546ce09ce4e3070b2bc76b03bb2e23ca06de264f11d030",
-   "octets": 2821,
+   "sha256": "8908268af9ba58df90236a967adbd5fd1855ec53592bede6f002f7fd67a54116",
+   "octets": 3010,
    "origine": [
     "planche"
    ],

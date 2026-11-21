@@ -96,6 +96,20 @@ export function sceneContentErrors(scene: unknown, script: unknown, bundle?: Con
     if (!checkDialogues(script)) for (const error of checkDialogues.errors ?? []) {
         errors.push(`dialogues${error.instancePath}: ${error.message ?? ''}`);
     }
+    if (typeof script === 'object' && script !== null) {
+        for (const [id, entry] of Object.entries(script)) {
+            const tons = field(entry, 'tons');
+            if (typeof tons !== 'object' || tons === null) continue;
+            for (const index of Object.keys(tons)) {
+                for (const locale of ['fr', 'en']) {
+                    const line = strings(field(entry, locale))[Number(index)];
+                    if (line === undefined || !/^Pestouille\s*:/u.test(line)) {
+                        errors.push(`dialogues/${id}/tons/${index}: réplique de Pestouille absente (${locale})`);
+                    }
+                }
+            }
+        }
+    }
     const playedIds = new Set<string>();
     const dependencies: [string, string][] = [];
     const verifyDialogue = (path: string, id: unknown): void => {

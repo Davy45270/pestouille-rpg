@@ -27,7 +27,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { solveMap, statsAt, type BossDef, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { solveMap, statsAt, type BossDef, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
@@ -95,7 +95,7 @@ for (const [node, location] of Object.entries(mapLocations)) {
 }
 
 type Locale = 'fr' | 'en';
-const dictionary: Readonly<Record<string, Readonly<Record<Locale, readonly string[]>>>> = dialogues;
+const dictionary: Readonly<Record<string, Readonly<Record<Locale, readonly string[]> & { tons?: Readonly<Record<string, string>> }>>> = dialogues;
 
 function freezeData<T>(value: T): T {
     if (value !== null && typeof value === 'object') {
@@ -177,12 +177,20 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         ...(node.questEvents === undefined ? {} : { questEvents: node.questEvents.map(entry =>
             ({ ...entry, event: localizedEvent(entry.event, entry.dialogueId === undefined ? [] : [entry.dialogueId]) })) })
     }]));
+    const dialogueTones: Partial<Record<string, DialogueTone>> = {};
+    for (const entry of Object.values(dictionary)) {
+        for (const [index, tone] of Object.entries(entry.tons ?? {})) {
+            const line = entry[locale][Number(index)];
+            if (line !== undefined) dialogueTones[line] = tone as DialogueTone;
+        }
+    }
     const phaseLines = dictionary.roncier_phases?.[locale] ?? [];
     const mage = jobs['mage'], healer = jobs['healer'];
     const startingJobs = mage && healer ? { lila: { mage, healer } } : {};
     const { presentation, onboarding } = scene;
     const { intro, tutorial } = onboarding;
     const data: GameData = {
+        dialogueTones,
         presentation: { ...presentation, bossWarning: presentation.bossWarning[locale] },
         onboarding: {
             intro: { title: intro.title[locale], lines: intro.lines[locale], skip: intro.skip[locale] },

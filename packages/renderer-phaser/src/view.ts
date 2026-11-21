@@ -4,7 +4,9 @@ import { blockTile, canEnter, encounterAt, exitDestination, facingAfterStep, gri
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
 import { battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
-import { assetUrl, atlases, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, redrawn, texture } from './sprites';
+import { assetUrl, atlases, attaques, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
+
+import { bouleDeFeu, ciblesSouffle, trajetSouffle } from './souffle';
 
 export class GameView extends Phaser.Scene {
     private previousPosition: GridPosition | undefined;
@@ -15,6 +17,10 @@ export class GameView extends Phaser.Scene {
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
     reduced = false;
+    etapeTrajet = 0;
+    private projectiles: ReturnType<typeof trajetSouffle>[] = [];
+
+    etatSouffle() { return structuredClone(this.projectiles); }
 
     constructor(private readonly gameData: GameData, private readonly tiled: Readonly<Record<string, object>>,
         private readonly ready: () => void,
@@ -68,6 +74,17 @@ export class GameView extends Phaser.Scene {
         });
     }
 
+    visibleFrames(): string[] {
+        const camera = this.cameras.main;
+        return this.children.list.flatMap(child => {
+            if (!(child instanceof Phaser.GameObjects.Sprite) || !child.active || !child.visible || !child.willRender(camera)
+                || !Phaser.Geom.Intersects.RectangleToRectangle(child.getBounds(), camera.worldView)) return [];
+            const key = child.texture.key;
+            if (child.frame.name.startsWith('sprite-')) return [`${key}/${child.frame.name}`];
+            return redrawn.some(name => name === key) ? [`redessine/${key}`] : [];
+        });
+    }
+
     cameraPosition(): { x: number; y: number; zoom: number } {
         const { scrollX, scrollY, zoom } = this.cameras.main;
         return { x: scrollX, y: scrollY, zoom };
@@ -90,8 +107,8 @@ export class GameView extends Phaser.Scene {
         };
     }
 
-    private sprite(name: string, x: number, y: number, size: number): Phaser.GameObjects.Sprite {
-        const { key, frame, atlas } = texture(name);
+    private sprite(name: string, x: number, y: number, size: number, sheet?: string): Phaser.GameObjects.Sprite {
+        const { key, frame, atlas } = texture(name, sheet);
         const sprite = this.add.sprite(x, y, key, frame);
         const pivot = atlas?.pivot ?? { x: 0.5, y: 1 };
         return sprite.setOrigin(pivot.x, pivot.y).setScale(size / Math.max(sprite.width, sprite.height));
@@ -103,10 +120,11 @@ export class GameView extends Phaser.Scene {
         return image.setScale(coverZoom(WIDTH, HEIGHT, image.width, image.height));
     }
 
-    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = []): void {
+    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void }): void {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
         this.battleSprites = [];
+        this.projectiles = [];
         this.landmarkSprites = [];
         if (this.scale.getParentBounds()) this.scale.refresh();
         const current = s && gridPosition(s, this.gameData);
@@ -135,15 +153,16 @@ export class GameView extends Phaser.Scene {
                 camera.setZoom(coverZoom(camera.width, camera.height, WIDTH, HEIGHT)).centerOn(WIDTH / 2, HEIGHT / 2);
             };
         }
-        else if (s.battle) this.battle(s, action, events);
-        else if (position) this.world(s, position, action?.type === 'battle' && s.finished);
+        else if (s.battle) this.battle(s, action, events, vol);
+        else if (position) this.world(s, position, action);
         this.cameraFrame?.();
         this.previousPosition = position;
     }
 
-    private world(s: GameState, position: GridPosition, victory: boolean): void {
+    private world(s: GameState, position: GridPosition, action?: GameAction): void {
         const region = regionOf(s.node);
-        const background = explorationBackground(region);
+        const background = explorationBackground(region, s.node === this.gameData.presentation?.camp);
+        const poses = region === 'temple' ? posesSecondaires.temple : region === 'forest' ? posesSecondaires.forest : posesSecondaires.village;
         const { key, frame } = texture(background);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
         const map = this.gameData.maps?.[position.mapId];
@@ -162,7 +181,7 @@ export class GameView extends Phaser.Scene {
             if (marker.type === 'sortie') {
                 const exit = map.exits.find(candidate => candidate.id === marker.name);
                 if (exit && !gridNode(this.gameData, map.id, at) && exitDestination(this.gameData, map.id, exit)) {
-                    this.sprite('panneau', x, y, 38).setDepth(y);
+                    this.sprite('teleporteur', x, y, 38).setDepth(y);
                 }
                 continue;
             }
@@ -174,8 +193,8 @@ export class GameView extends Phaser.Scene {
                 candidate.type === 'rencontre' && candidate.name === encounter && candidate.x === marker.x && candidate.y === marker.y);
             const foe = !placement || encounter === undefined ? undefined : encounter === this.gameData.boss.unit.definitionId
                 ? encounter : this.gameData.encounters[encounter]?.foes[0]?.definitionId;
-            if (!foe && (event?.kind === 'battle' || event?.kind === 'boss' || (event?.kind === 'chest' && !active)
-                || (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle)))) continue;
+            if (!foe && ((event?.kind === 'chest' && !active) ||
+                (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle)))) continue;
             const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
             art.forEach((name, i) => {
                 const sprite = this.sprite(name, x + (i - (art.length - 1) / 2) * 18, y, foe ? 54 : 42).setDepth(y);
@@ -209,10 +228,14 @@ export class GameView extends Phaser.Scene {
             }
             const sprite = hero.setDepth(targetY);
             if (pose) sprite.setFlipX(pose.flip);
-            const idle = pose?.animation ?? art?.idle;
+            const idle = region === 'temple'
+                ? reposDirectionnel[member.id]?.[this.facing] ?? pose?.animation ?? art?.idle
+                : pose?.animation ?? art?.idle;
             if (moving && !this.reduced) {
                 if (!pose && position.at.x !== previous.at.x) sprite.setFlipX(position.at.x < previous.at.x);
-                const walk = pose ? pestouillePose(this.facing, 'walk').animation : art?.walk;
+                const horizontal = this.facing === 'east' || this.facing === 'west';
+                const walk = !pose ? art?.walk : this.etapeTrajet > 0 && horizontal
+                    ? (this.etapeTrajet < 3 ? poses.trajet : poses.course) : pestouillePose(this.facing, 'walk').animation;
                 if (walk) sprite.play(walk, true);
                 const { x: startX, y: startY } = sprite;
                 this.tweens.addCounter({
@@ -228,9 +251,13 @@ export class GameView extends Phaser.Scene {
                 sprite.setPosition(targetX, targetY);
                 if (idle && !this.reduced) sprite.play(idle, true);
             }
-            if (victory && !this.reduced && pose) {
-                const celebration = pestouillePose(this.facing, 'victory');
-                sprite.play(celebration.animation);
+            if (pose && !this.reduced) {
+                if (action?.type === 'battle' && s.finished) sprite.play(pestouillePose(this.facing, 'victory').animation);
+                if (action?.type === 'rest') sprite.play(poses.repos);
+                if (action?.type === 'use_exit') {
+                    sprite.once('animationcomplete', () => { if (idle) sprite.play(idle); });
+                    sprite.play({ key: poses.envol, repeat: 0 });
+                }
             }
         });
         const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
@@ -248,13 +275,14 @@ export class GameView extends Phaser.Scene {
         };
     }
 
-    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[]): void {
+    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void }): void {
         const battle = s.battle;
         if (!battle) return;
         this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
-        const heroes = battle.units.filter(u => u.team === 'player').map(u => {
+        const players = battle.units.filter(u => u.team === 'player');
+        const heroes = players.map(u => {
             const art = heroArt(u.id);
-            const pose = u.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
+            const pose = u.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, vol?.fige ? 'breath' : 'idle') : undefined;
             const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(u.definitionId);
             const sprite = this.sprite(name, 0, 0, 83).setDepth(1);
             if (pose) sprite.setFlipX(pose.flip);
@@ -266,7 +294,13 @@ export class GameView extends Phaser.Scene {
             const breath = action.commands.some(c => c.actorId === u.id && c.type === 'skill' && c.skillId === this.gameData.presentation?.breath);
             const reaction = strikes ? (breath ? 'breath' : 'attack') : hit ? 'hurt' : undefined;
             const reactionPose = pose && reaction ? pestouillePose(this.facing, reaction) : undefined;
-            const animation = reactionPose?.animation ?? (!pose && strikes ? `m01-heros/${u.id}/attack` : undefined);
+            const context = regionOf(s.node) === 'temple' ? 'temple' : 'forest';
+            const attack = s.node === 'forest.entry' ? 'm01-heros/pestouille/attack'
+                : reactionsPestouille[context].attack;
+            const lateral = this.facing === 'east' || this.facing === 'west';
+            const variante = pose && lateral && reaction === 'attack' ? attack
+                : pose && lateral && reaction === 'hurt' ? reactionsPestouille[context].hurt : undefined;
+            const animation = variante ?? reactionPose?.animation ?? (!pose && strikes ? attaques[u.id] : undefined);
             if (animation) {
                 sprite.once('animationcomplete', () => { sprite.play(idle); });
                 sprite.play({ key: animation, repeat: 0 });
@@ -274,7 +308,7 @@ export class GameView extends Phaser.Scene {
             return sprite;
         });
         const enemies = battle.units.filter(u => u.team === 'enemy' && u.hp > 0).map(u => ({
-            sprite: this.sprite(foeArt(u.definitionId, u.id), 0, 0, 115), boss: u.boss
+            sprite: this.sprite(foeArt(u.definitionId, u.id), 0, 0, 115), boss: u.boss, id: u.id
         }));
         this.battleSprites = [
             ...heroes.map(sprite => ({ sprite, team: 'hero' as const })),
@@ -282,6 +316,24 @@ export class GameView extends Phaser.Scene {
         ];
         const placements = new Map<Phaser.GameObjects.Sprite, () => void>();
         for (const sprite of heroes) sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, () => { placements.get(sprite)?.(); });
+        const presentation = this.gameData.presentation;
+        const leader = heroes[players.findIndex(unit => unit.id === presentation?.leader)];
+        const targets = vol && presentation ? ciblesSouffle(action, events, presentation.leader, presentation.breath) : [];
+        const shots = leader ? enemies.filter(enemy => targets.includes(enemy.id)).map(enemy => ({
+            ...enemy, missile: this.sprite(bouleDeFeu, 0, 0, 32, 'p02-pestouille').setOrigin(0.5).setDepth(3)
+        })) : [];
+        let progress = vol?.fige ? 0.5 : this.reduced ? 1 : 0;
+        const centre = (sprite: Phaser.GameObjects.Sprite) => {
+            const box = sprite.getBounds();
+            return { x: box.centerX, y: box.centerY };
+        };
+        const positionProjectiles = (): void => {
+            shots.forEach(({ missile }, index) => {
+                const trajet = this.projectiles[index];
+                if (trajet) missile.setPosition(Phaser.Math.Linear(trajet.depart.x, trajet.arrivee.x, progress),
+                    Phaser.Math.Linear(trajet.depart.y, trajet.arrivee.y, progress));
+            });
+        };
         this.cameraFrame = () => {
             const camera = this.cameras.main;
             const zoom = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
@@ -298,7 +350,24 @@ export class GameView extends Phaser.Scene {
             enemies.forEach(({ sprite, boss }, i) => { place(sprite, formation.enemy(i, boss, enemies.length))(); });
             heroes.forEach((sprite, i) => { placements.set(sprite, place(sprite, formation.hero(i))); });
             for (const update of placements.values()) update();
+            if (leader && shots.length) {
+                const depart = centre(leader);
+                this.projectiles = shots.map(({ sprite, id }) => trajetSouffle(depart, centre(sprite), id));
+                positionProjectiles();
+            }
         };
+        if (!vol) return;
+        if (!shots.length) { this.time.delayedCall(0, vol.impact); return; }
+        if (vol.fige) return;
+        this.tweens.addCounter({
+            from: progress, to: 1, duration: this.reduced ? 110 : 380, ease: 'Linear',
+            onUpdate: tween => { progress = tween.getValue() ?? 1; positionProjectiles(); },
+            onComplete: () => {
+                for (const shot of shots.splice(0)) shot.missile.destroy();
+                this.projectiles = [];
+                vol.impact();
+            }
+        });
     }
 
     private puzzle(s: GameState, point: (at: TilePoint) => [number, number], tile: number): void {

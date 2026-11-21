@@ -9,7 +9,12 @@
       "required": ["fr", "en"],
       "properties": {
         "fr": { "$ref": "#/$defs/lines" },
-        "en": { "$ref": "#/$defs/lines" }
+        "en": { "$ref": "#/$defs/lines" },
+        "tons": {
+          "type": "object",
+          "propertyNames": { "pattern": "^(0|[1-9][0-9]*)$" },
+          "additionalProperties": { "enum": ["joie", "mefiance", "surprise", "colere", "bouderie", "sommeil"] }
+        }
       }
     }
   },

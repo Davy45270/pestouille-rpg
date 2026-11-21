@@ -1,7 +1,7 @@
 import { currentDialogue } from '@pestouille/engine';
 import { describe, expect, it } from 'vitest';
 import { data } from '../../apps/web/content';
-import { etapes, graineSlice, journalSlice, rejeu } from '../../apps/web/rejeu';
+import { etapes, graineSlice, journalSlice, rejeu, repliqueExpressive } from '../../apps/web/rejeu';
 import { playSlice } from './slice-bot';
 
 describe('écrans de contrôle', () => {
@@ -32,6 +32,8 @@ describe('écrans de contrôle', () => {
             boss: state.battle?.units.some(u => u.boss) === true,
             recrutement: !!a.cible?.recruitable && a.cible.hp * 100 <= 30 * a.cible.stats.hp,
             dialogue: state.node === data.world.start,
+            'dialogue-pestouille': repliqueExpressive(state, data) >= 0,
+            souffle: !!state.battle && a.action?.type === 'battle',
             inventaire: state.inventory.root_key === 1,
             carte: state.visited.length > 3,
             victoire: state.finished && state.inventory.first_flame === 1

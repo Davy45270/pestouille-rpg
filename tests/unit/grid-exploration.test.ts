@@ -141,3 +141,26 @@ it('une recrue visible se joint au groupe seulement sur sa case', () => {
     expect(arrived.party.map(member => member.id)).toContain('lila');
     expect(step(arrived, data, { type: 'walk', to: { x: inn.at.x, y: inn.at.y + 1 } }).state.party).toEqual(arrived.party);
 });
+
+it('[E307] les trois trajets depuis la place recrutent les héros avec leur réplique et avancent la quête', () => {
+    const { id, spawn } = data.maps!.village_lucioles_overworld!;
+    let state: GameState = { ...newGame(data, 'graine-1', 'slice-1.1'), grid: { mapId: id, at: spawn } };
+    for (const [lieu, recrue, replique] of [
+        ['village.inn', 'lila', "Lila : Ce sort-là m'obéit."],
+        ['village.forge', 'borin', 'Borin : Le feu ne prend plus.'],
+        ['village.home', 'nox', 'Nox : Sans elle, je ne sors pas.']
+    ] as const) {
+        const progression = state.quest.done.length;
+        const lignes: string[] = [];
+        for (const action of gridRoute(state, data, lieu)!) {
+            const result = step(state, data, action);
+            state = result.state;
+            lignes.push(...result.lines);
+        }
+        expect(lignes.some(line => line.startsWith(replique)), lieu).toBe(true);
+        expect(state.party.at(-1)?.id).toBe(recrue);
+        expect(state.quest.done.length).toBeGreaterThan(progression);
+        for (const action of gridRoute(state, data, 'village.place')!) state = step(state, data, action).state;
+    }
+    expect(state.party.map(member => member.id)).toEqual(['pestouille', 'lila', 'borin', 'nox']);
+});
