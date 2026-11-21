@@ -502,8 +502,7 @@ it('les cadres réservés de Pestouille restent prouvables et sont absents des t
     const atlasCharge = registre.find(a => a.key === key)!;
     const attendu = ['idle', 'walk', 'attack', 'hurt'].flatMap(anim => ref.tags[`pestouille/${anim}`]!.frames);
     const reserves = table(key).elements.filter(e => e.livre === false).map(e => `sprite-${e.id}`);
-    expect(reserves).toEqual(expect.arrayContaining(attendu));
-    expect(reserves).toHaveLength(16);
+    expect(reserves.sort()).toEqual([...new Set(attendu)].sort());
     for (const id of reserves) {
         expect(Object.hasOwn(reference(key).frames, id), id).toBe(true);
         expect(Object.hasOwn(sheet(key).frames, id), id).toBe(false);
@@ -514,7 +513,13 @@ it('les cadres réservés de Pestouille restent prouvables et sont absents des t
         expect(usedTextures).not.toContain(id.slice(7));
     }
     expect(manifest(key).animations).toEqual(['breath', 'fly', 'run', 'sleep', 'victory'].map(name => `pestouille/${name}`));
-    expect(Object.keys(sheet(key).frames)).toHaveLength(12);
+    const restaures = ['boule-de-feu', ...['joie', 'mefiance', 'surprise', 'colere', 'bouderie', 'sommeil']
+        .map(expression => `pestouille-expression-${expression}`)];
+    expect(Object.keys(sheet(key).frames)).toHaveLength(19);
+    for (const id of restaures) {
+        expect(texture(id, key)).toMatchObject({ key, frame: `sprite-${id}` });
+        expect(usedTextures).not.toContain(id);
+    }
     for (const anim of ['idle', 'walk', 'attack', 'hurt'] as const) {
         expect(pestouillePose('east', anim).key).toBe('pestouille-east');
         expect(pestouillePose('west', anim).key).toBe('pestouille-east');

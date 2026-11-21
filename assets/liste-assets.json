@@ -990,8 +990,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.json",
-   "sha256": "f21a64f367a56bee6a7dd995e305265e8de8786ed59a38298d18d9ab0bad9f17",
-   "octets": 3320,
+   "sha256": "55fbdd2cbeabb43a7385f44f5863484771b92cddd2a1b44eb2b62191e9a46053",
+   "octets": 5200,
    "origine": [
     "planche"
    ],
@@ -1004,7 +1004,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 12
+   "cadres": 19
   },
   {
    "fichier": "public/assets/p02-pestouille.png",
@@ -1026,8 +1026,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.webp",
-   "sha256": "79b955a175f816423b2eef9702407cd44198a8d4b11f0c408a1e58ed3744c424",
-   "octets": 41350,
+   "sha256": "0cf0044c6b23f9bd230689da1b583bd086911212107b7890fde845caa8dc8b88",
+   "octets": 67358,
    "origine": [
     "planche"
    ],
@@ -1040,7 +1040,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 12
+   "cadres": 19
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",

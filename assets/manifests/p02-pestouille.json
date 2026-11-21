@@ -81,10 +81,17 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-boule-de-feu",
   "sprite-pestouille-course-a",
   "sprite-pestouille-course-b",
   "sprite-pestouille-course-c",
   "sprite-pestouille-course-d",
+  "sprite-pestouille-expression-bouderie",
+  "sprite-pestouille-expression-colere",
+  "sprite-pestouille-expression-joie",
+  "sprite-pestouille-expression-mefiance",
+  "sprite-pestouille-expression-sommeil",
+  "sprite-pestouille-expression-surprise",
   "sprite-pestouille-repos-a",
   "sprite-pestouille-repos-b",
   "sprite-pestouille-souffle",

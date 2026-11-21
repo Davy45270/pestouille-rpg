@@ -165,7 +165,6 @@
   },
   {
    "id": "boule-de-feu",
-   "livre": false,
    "boite": [
     31,
     25,
@@ -238,7 +237,6 @@
   },
   {
    "id": "pestouille-expression-joie",
-   "livre": false,
    "boite": [
     65,
     65,
@@ -249,7 +247,6 @@
   },
   {
    "id": "pestouille-expression-mefiance",
-   "livre": false,
    "boite": [
     65,
     65,
@@ -260,7 +257,6 @@
   },
   {
    "id": "pestouille-expression-surprise",
-   "livre": false,
    "boite": [
     65,
     65,
@@ -271,7 +267,6 @@
   },
   {
    "id": "pestouille-expression-colere",
-   "livre": false,
    "boite": [
     65,
     65,
@@ -282,7 +277,6 @@
   },
   {
    "id": "pestouille-expression-bouderie",
-   "livre": false,
    "boite": [
     65,
     65,
@@ -293,7 +287,6 @@
   },
   {
    "id": "pestouille-expression-sommeil",
-   "livre": false,
    "boite": [
     65,
     65,
