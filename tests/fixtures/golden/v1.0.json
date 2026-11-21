@@ -243,6 +243,196 @@
    "commands": [
     {
      "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "forest.glade"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "spark",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "dewdrop-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "crystalimp-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "crystalimp-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "gustling-2"
+    }
+   ]
+  },
+  {
+   "type": "move",
+   "to": "forest.glade"
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "lila",
+     "skillId": "spark",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "emberdrake-4"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "emberdrake-4"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "dewdrop-1"
+    },
+    {
+     "type": "skill",
+     "actorId": "nox",
+     "skillId": "aimed_shot",
+     "targetId": "dewdrop-1"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
+     "actorId": "pestouille",
+     "skillId": "fire_breath",
+     "targetId": "crystalimp-3"
+    },
+    {
+     "type": "skill",
+     "actorId": "borin",
+     "skillId": "shield_bash",
+     "targetId": "crystalimp-3"
+    }
+   ]
+  },
+  {
+   "type": "battle",
+   "commands": [
+    {
+     "type": "skill",
      "actorId": "pestouille",
      "skillId": "fire_breath",
      "targetId": "gustling-2"
@@ -555,9 +745,9 @@
   }
  ],
  "expected": {
-  "hash": "ada7a7e4fa15bddc",
+  "hash": "8a5c0d75e4d56702",
   "node": "temple.boss",
   "quest": "completed",
-  "steps": 54
+  "steps": 66
  }
 }

@@ -11,9 +11,9 @@
     "roncier": { "offense": [-12, 27], "health": [] }
   },
   "mvpEncounters": {
-    "forest_glade": { "balance": { "offense": [55, 92], "health": [85, 85, 85, 85] }, "tacticalBalance": { "offense": [40, 110], "health": [165, 165, 165, 165] }, "reinforcements": [{ "creatureId": "crystalimp", "level": 3 }, { "creatureId": "emberdrake", "level": 3 }] },
+    "forest_glade": { "balance": { "offense": [31, 191], "health": [85, 85, 85, 85] }, "tacticalBalance": { "offense": [40, 110], "health": [165, 165, 165, 165] }, "reinforcements": [{ "creatureId": "crystalimp", "level": 3 }, { "creatureId": "emberdrake", "level": 3 }] },
     "forest_intro": { "balance": { "offense": [51, 75], "health": [245, 245, 245, 100] }, "tacticalBalance": { "offense": [45, 69], "health": [245, 245, 245, 100] }, "reinforcements": [{ "creatureId": "groveguard", "level": 3 }, { "creatureId": "nightmoth", "level": 3 }] },
-    "forest_spring": { "balance": { "offense": [61, 84], "health": [120, 120, 120, 120] }, "tacticalBalance": { "offense": [36, 106], "health": [165, 165, 165, 165] }, "reinforcements": [{ "creatureId": "stormwing", "level": 3 }, { "creatureId": "moonmoth", "level": 3 }] },
+    "forest_spring": { "balance": { "offense": [13, 132], "health": [120, 120, 120, 120] }, "tacticalBalance": { "offense": [36, 106], "health": [165, 165, 165, 165] }, "reinforcements": [{ "creatureId": "stormwing", "level": 3 }, { "creatureId": "moonmoth", "level": 3 }] },
     "roncier": { "balance": { "offense": [-42, -20], "health": [465, 290, 290] }, "tacticalBalance": { "offense": [212, 236], "health": [0, 425, 425] }, "reinforcements": [{ "creatureId": "riverwisp", "level": 3 }, { "creatureId": "prismite", "level": 3 }] }
   },
   "bossStats": { "hp": 420, "mp": 99, "attack": 30, "defense": 18, "magic": 26, "resistance": 16, "speed": 9, "luck": 5 },
