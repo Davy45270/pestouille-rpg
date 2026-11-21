@@ -30,7 +30,7 @@ function repo(files: Record<string, string>): string {
 describe.skipIf(!AVAILABLE && !IN_CI)('scanner de secrets', () => {
     it('le binaire gitleaks épinglé est présent', () => {
         expect(AVAILABLE, `${BIN} absent : la CI doit le copier depuis l'image gitleaks`).toBe(true);
-        expect(run(BIN, ['version'], '.').stdout.trim()).toBe('8.30.1');
+        expect(run(BIN, ['version'], '.').stdout.trim().replace(/^v/, '')).toBe('8.30.1');
     });
     it('[E1043][E881] un secret factice est détecté par le scan de la CI, un fichier propre passe', () => {
         const dirty = repo({ 'config.ts': `export const jeton = '${FAKE}';\n` });
