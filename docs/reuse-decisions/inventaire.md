@@ -10,6 +10,7 @@
 | dialogues | `content/dialogues/` | — | [dialogues](dialogues.md) |
 | validation du contenu | `packages/content` | Ajv | [validation-contenu](validation-contenu.md), [validateurs-précompilés](validateurs-precompiles.md) |
 | sauvegarde | `apps/web/store.ts` | IndexedDB du navigateur | [persistance](persistance.md) |
+| diagnostic local | `apps/web/diagnostic.ts` | API Web Performance et Blob, empreinte de l’état | [diagnostic-local](diagnostic-local.md) |
 | tests, couverture | `tests/` | Vitest, fast-check, Playwright | [outillage-qualite](outillage-qualite.md) |
 | lint, typage | `eslint.config.mjs`, `tsconfig.json`, `.oxlintrc.json` | TypeScript, ESLint, oxlint | [lint-et-types](lint-et-types.md) |
 | détourage des poses sur fond noir | `tools/assets/decouper.py` (mode `noir-jpeg`) | Pillow, chaîne `fond` | [detourage-fond-noir](detourage-fond-noir.md) |
