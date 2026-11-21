@@ -24,6 +24,7 @@ const files: Record<string, ValidateFunction> = {
 
 export function contentValidator(path: string): ValidateFunction | undefined {
     if (Object.hasOwn(files, path)) return files[path];
+    if (/^tiled\/[^/]+\.json$/.test(path)) return schemas.tiledMap;
     if (/^maps\/[^/]+\/[^/]+\.json$/.test(path)) return schemas.sourceMap;
     if (/^scenes\/[^/]+\.json$/.test(path)) return schemas.scene;
     if (/^dialogues\/[^/]+\.json$/.test(path)) return schemas.dialogues;

@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Carte Tiled orthogonale de la campagne",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "tiledversion",
+    "orientation",
+    "renderorder",
+    "infinite",
+    "width",
+    "height",
+    "tilewidth",
+    "tileheight",
+    "nextlayerid",
+    "nextobjectid",
+    "tilesets",
+    "layers"
+  ],
+  "properties": {
+    "type": {
+      "const": "map"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tiledversion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "orientation": {
+      "const": "orthogonal"
+    },
+    "renderorder": {
+      "const": "right-down"
+    },
+    "infinite": {
+      "const": false
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tilewidth": {
+      "const": 16
+    },
+    "tileheight": {
+      "const": 16
+    },
+    "nextlayerid": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "nextobjectid": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tilesets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tileset"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/tileLayer"
+        },
+        {
+          "$ref": "#/$defs/tileLayer"
+        },
+        {
+          "$ref": "#/$defs/objectLayer"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "tileLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "y",
+        "visible",
+        "opacity",
+        "name",
+        "type",
+        "width",
+        "height",
+        "data"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x": {
+          "const": 0
+        },
+        "y": {
+          "const": 0
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "name": {
+          "enum": [
+            "sol",
+            "collisions"
+          ]
+        },
+        "type": {
+          "const": "tilelayer"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "objectLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "y",
+        "visible",
+        "opacity",
+        "name",
+        "type",
+        "draworder",
+        "objects"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x": {
+          "const": 0
+        },
+        "y": {
+          "const": 0
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "name": {
+          "const": "reperes"
+        },
+        "type": {
+          "const": "objectgroup"
+        },
+        "draworder": {
+          "const": "topdown"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "point",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "visible"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "lieu",
+            "rencontre",
+            "sortie",
+            "source",
+            "spawn"
+          ]
+        },
+        "point": {
+          "const": true
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "const": 0
+        },
+        "height": {
+          "const": 0
+        },
+        "rotation": {
+          "const": 0
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          }
+        }
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "carte",
+            "definition",
+            "grant",
+            "item",
+            "kind",
+            "lieu",
+            "requires",
+            "spawn"
+          ]
+        },
+        "type": {
+          "const": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "tileset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firstgid",
+        "name",
+        "image",
+        "tilewidth",
+        "tileheight",
+        "columns",
+        "tilecount",
+        "imagewidth",
+        "imageheight",
+        "margin",
+        "spacing"
+      ],
+      "properties": {
+        "firstgid": {
+          "const": 1
+        },
+        "name": {
+          "const": "planches"
+        },
+        "image": {
+          "const": "../../assets/cartes/tuiles.png"
+        },
+        "tilewidth": {
+          "const": 16
+        },
+        "tileheight": {
+          "const": 16
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tilecount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "imagewidth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "imageheight": {
+          "const": 16
+        },
+        "margin": {
+          "const": 0
+        },
+        "spacing": {
+          "const": 0
+        }
+      }
+    }
+  }
+}

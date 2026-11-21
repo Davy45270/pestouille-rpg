@@ -97,6 +97,12 @@
         }
       }
     },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$" }
+    },
     "evolutions": {
       "type": "array",
       "items": {

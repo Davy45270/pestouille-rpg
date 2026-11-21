@@ -60,7 +60,7 @@ it('[E135] le chargement rejette un fichier dépassant 256 Kio', () => {
 it('[E040][E241] les identifiants sont obligatoires et uniques dans chaque collection', () => {
     expect(sourceContentErrors(source, references)).toEqual([]);
     expect((source.creatures as { id: string }[]).map(creature => creature.id).sort()).toEqual(
-        (slice.creatures as { id: string }[]).map(creature => creature.id).sort());
+        (slice.creatures as { id: string }[]).map(creature => creature.id).filter(id => id !== 'sporillon').sort());
     for (const kind of ['creatures', 'jobs', 'quests', 'encounters', 'items', 'skills'] as const) {
         const duplicate = { ...source, [kind]: [...source[kind], source[kind][0]] };
         expect(sourceContentErrors(duplicate, references)).toContainEqual(expect.stringContaining('identifiant en double'));
@@ -446,10 +446,10 @@ it('les variantes du MVP vérifient les renforts et leurs références', () => {
     ]);
 });
 
-it('[E042] le parcours en largeur relie les 17 lieux et signale la suppression d’un passage', () => {
+it('[E042] le parcours en largeur relie les 18 lieux et signale la suppression d’un passage', () => {
     const graph = data.world;
     const reaches = solve(graph, graph.start);
-    expect(reaches.reached).toHaveLength(17);
+    expect(reaches.reached).toHaveLength(18);
     expect(reaches.reached).toContain('temple.boss');
     const withoutForest = { ...graph, transitions: graph.transitions.filter(link => !link.includes('forest.entry')) };
     expect(validateWorld(withoutForest)).toContain('nœud non atteint : temple.boss');

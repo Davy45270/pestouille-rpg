@@ -23,6 +23,7 @@ export interface TileMap {
     tileSize: number;
     terrain: readonly string[];
     spawn: TilePoint;
+    arrival?: TilePoint;
     exits: readonly TileExit[];
     entities: readonly TileEntity[];
 }

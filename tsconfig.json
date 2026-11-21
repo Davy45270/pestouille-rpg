@@ -26,6 +26,7 @@
     "web",
     "tests",
     "scripts/**/*.ts",
+    "tools/cartes/**/*.ts",
     "*.ts"
   ]
 }

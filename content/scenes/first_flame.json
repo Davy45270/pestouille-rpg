@@ -104,6 +104,7 @@
       {"id": "potager_recolte", "questId": "quest_potager", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "potager_recolte"},
       {"id": "potager_recette", "questId": "quest_potager", "afterObjectives": ["objectif_healing_herb"], "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "potager_recette"}
     ]},
+    "forest.pond": {"name": "Mare aux spores", "event": {"kind": "battle", "encounter": "veille_des_spores"}},
     "forest.temple_gate": {"name": "Porte du temple", "dialogueId": "porte_sanctuaire", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}},
     "temple.hall": {"name": "Grand hall", "questEvents": [
       {"id": "hall_racines", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "hall_racines"},
@@ -190,6 +191,7 @@
       "en": "The Bramble Keeper is preparing a thorn storm. Defending halves the damage."
     },
     "clinic": "village.clinic",
+    "camp": "forest.camp",
     "currency": "Cristaux de luciole",
     "regionAttributes": { "forest": "foret" },
     "regions": {

@@ -1,15 +1,16 @@
-import { canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
+import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
 import { commands, foeArt, habitants, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
 interface Draft { chosen: Command[]; pick: Pick | null }
-export type PageMenu = keyof typeof menuArt;
+export type PageMenu = keyof typeof menuArt | 'camp' | 'diagnostic';
 type Fiche = PageMenu | 'dialogue' | 'recrutement' | 'victoire';
 
 const labels: Record<PageMenu, string> = {
-    inventaire: 'Objets', equipement: 'Équipement', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options'
+    inventaire: 'Objets', equipement: 'Équipement', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options', camp: 'Camp', diagnostic: 'Diagnostic'
 };
 const regionDom = (region: string, data: GameData): string => data.presentation?.regionAttributes[region] ?? region;
 const elements: Record<string, string> = { fire: 'Feu', water: 'Eau', earth: 'Terre', wind: 'Vent', ice: 'Glace', light: 'Lumière', shadow: 'Ombre', neutral: 'Neutre' };
@@ -66,7 +67,7 @@ export class Panel {
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
         private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
-        private readonly geste?: (gesture: TutorialGesture) => void) {
+        private readonly diagnostic = new Diagnostic(), private readonly geste?: (gesture: TutorialGesture) => void) {
         const menu = document.querySelector<HTMLElement>('#menus');
         const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
         if (!menu) throw new Error('Élément requis par Panel absent (#menus)');
@@ -158,7 +159,7 @@ export class Panel {
         const banner = document.querySelector<HTMLElement>('[data-bandeau-lieu]');
         if (banner) banner.textContent = d.presentation?.regions[region] ?? s.node;
         if (s.battle) this.toggleMenu(false);
-        this.menu.replaceChildren(...Object.entries(labels).map(([page, label]) => {
+        this.menu.replaceChildren(...Object.entries(labels).filter(([page]) => page !== 'camp' || canManageCamp(s, d)).map(([page, label]) => {
             const key = page as PageMenu;
             const b = button(label, () => {
                 this.opener = this.menuButton;
@@ -166,7 +167,7 @@ export class Panel {
                 this.ouvrir(key, s, d);
                 if (Object.hasOwn(tutorielFiches, key)) this.geste?.(tutorielFiches[key as keyof typeof tutorielFiches]);
             });
-            b.prepend(spriteImage(menuArt[key]));
+            if (key !== 'camp' && key !== 'diagnostic') b.prepend(spriteImage(menuArt[key]));
             return b;
         }));
 
@@ -216,9 +217,11 @@ export class Panel {
             if (canInteract(s, d)) {
                 if (pending?.kind === 'battle' || pending?.kind === 'puzzle') {
                     const attrs = pending.kind === 'battle' ? { 'data-interagir': 'affronter' } : { 'data-interagir': 'examiner' };
-                    other.append(button(pending.kind === 'battle' ? 'Affronter' : 'Examiner', () => {
-                        this.act({ type: 'interact' });
-                    }, attrs));
+                    if (pending.kind !== 'battle' || canInteract(s, d, 0)) {
+                        other.append(button(pending.kind === 'battle' ? 'Affronter' : 'Examiner', () => {
+                            this.act({ type: 'interact' });
+                        }, attrs));
+                    }
                 } else if (event?.kind === 'talk' || event?.kind === 'join' || s.activeQuestEvent || pending) {
                     const dialogue = button('Parler', () => {
                         this.opener = dialogue;
@@ -228,7 +231,7 @@ export class Panel {
                     }, { 'data-interagir': 'parler' });
                     other.append(dialogue);
                 }
-                if (event?.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== d.presentation?.clinic) {
+                if (event?.kind === 'rest') {
                     other.append(button('Se reposer', () => { this.act({ type: 'rest' }); }));
                 }
             }
@@ -362,7 +365,13 @@ export class Panel {
             return;
         }
         if (this.fiche === 'dialogue') this.dialogue(p, s, d);
-        else if (this.fiche === 'equipement') this.equipement(p, s, d);
+        else if (this.fiche === 'camp') this.camp(p, s, d);
+        else if (this.fiche === 'diagnostic') {
+            const { chargementMs, erreurs, hashRejeu } = this.diagnostic.snapshot(s);
+            p.append(node('p', `Dernier chargement : ${chargementMs} ms`),
+                node('p', `Erreurs capturées : ${erreurs}`), node('p', `Hash de rejeu : ${hashRejeu}`),
+                button('Exporter le diagnostic', () => { this.diagnostic.download(s); }));
+        } else if (this.fiche === 'equipement') this.equipement(p, s, d);
         else if (this.fiche === 'carte') {
             const map = node('div', undefined, 'carte');
             map.dataset.region = regionDom(regionOf(s.node), d);
@@ -391,6 +400,27 @@ export class Panel {
             }
         }
         p.append(button('Fermer', () => { this.fermer(p); }));
+    }
+
+    private camp(p: HTMLElement, s: GameState, d: GameData): void {
+        const camp = spriteImage('fond-campement');
+        camp.classList.add('fond-campement');
+        const active = node('ul');
+        active.dataset.actifs = '';
+        for (const member of s.party) active.append(node('li', member.name));
+        const reserve = node('ul');
+        reserve.dataset.reserve = '';
+        if (!s.reserve.length) reserve.append(node('li', 'Réserve vide'));
+        for (const member of s.reserve) {
+            const row = node('li', member.name);
+            for (const choice of s.party.filter(entry => entry.id !== d.presentation?.leader)) {
+                row.append(button(`Échanger ${choice.name} avec ${member.name}`, () => {
+                    this.act({ type: 'swap', activeId: choice.id, reserveId: member.id });
+                }));
+            }
+            reserve.append(row);
+        }
+        p.append(camp, node('h3', 'Équipe active'), active, node('h3', 'Réserve'), reserve);
     }
 
     private fermer(p: HTMLElement): void {

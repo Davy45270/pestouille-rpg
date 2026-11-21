@@ -21,6 +21,7 @@ for (const [key, value] of [
     ['breath', slice.skills.some(skill => (skill as { id: string }).id === scene.presentation.breath)],
     ['basicAttack', slice.skills.some(skill => (skill as { id: string }).id === scene.presentation.basicAttack)],
     ['trophy', slice.items.some(item => (item as { id: string }).id === scene.presentation.trophy)],
+    ['camp', (scene.nodes as Record<string, { event?: { kind: string } }>)[scene.presentation.camp]?.event?.kind === 'rest'],
     ['clinic', Object.hasOwn(scene.nodes, scene.presentation.clinic)]
 ] as const) {
     if (!value) errors.push(`Présentation : référence inconnue pour ${key}`);

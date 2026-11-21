@@ -35,9 +35,17 @@ export function contentErrors(bundle: ContentBundle): string[] {
     }
     const ids = (kind: keyof ContentBundle): Set<string> => new Set(bundle[kind].map(idOf));
     const creatures = ids('creatures'), skills = ids('skills'), items = ids('items');
-    for (const c of bundle.creatures) for (const ev of records(field(c, 'evolutions'))) {
-        const target = String(ev.targetId);
-        if (!creatures.has(target)) errors.push(`creatures/${idOf(c)}: évolution vers ${target} inconnue`);
+    for (const c of bundle.creatures) {
+        for (const skillId of strings(field(c, 'skills'))) {
+            if (!skills.has(skillId)) errors.push(`creatures/${idOf(c)}: compétence inconnue ${skillId}`);
+        }
+        for (const ev of records(field(c, 'evolutions'))) {
+            const target = String(ev.targetId);
+            if (!creatures.has(target)) errors.push(`creatures/${idOf(c)}: évolution vers ${target} inconnue`);
+            if (typeof ev.requiredItem === 'string' && !items.has(ev.requiredItem)) {
+                errors.push(`creatures/${idOf(c)}: objet d’évolution inconnu ${ev.requiredItem}`);
+            }
+        }
     }
     for (const e of bundle.encounters) for (const en of records(field(e, 'enemies'))) {
         const target = String(en.creatureId);

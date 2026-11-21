@@ -1,0 +1,7 @@
+{
+  "id": "veille_des_spores",
+  "regionId": "foret_murmures",
+  "enemies": [{ "creatureId": "sporillon", "level": 4 }],
+  "rewards": { "xp": 25, "gold": 8 },
+  "boss": false
+}

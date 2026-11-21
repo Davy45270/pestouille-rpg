@@ -409,6 +409,7 @@
             "en"
           ]
         },
+        "camp": { "type": "string", "minLength": 1 },
         "clinic": {
           "type": "string",
           "minLength": 1

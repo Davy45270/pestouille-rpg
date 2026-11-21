@@ -30,3 +30,12 @@ destination après chaque recherche.
 - `tests/unit/source-maps.test.ts` : contrôle de chaque plan, murs, coffres, validateur.
 - `tests/unit/sorties-conditionnelles.test.ts` : sorties présentes fermées sans leur drapeau.
 - `tests/unit/mvp-world.test.ts` : lieux du graphe sur les plans et liaisons entre régions.
+
+## Cartes de la tranche jouable
+
+Le JSON Tiled embarqué fournit la grille de collision et les objets du rendu Phaser. L'outillage compare
+la grille au plan et aux emprises d'origine, vérifie les références avec Ajv et rejoue la progression
+du moteur. Les tuiles sont des coupes 16 × 16 de la planche de David. Le rendu utilise les fonds déjà
+composés pour préserver leur cadrage et leurs détails. ImageMagick, déjà utilisé dans la chaîne d'assets
+(licence ImageMagick), assemble les coupes et rend les aperçus hors navigateur. Tiled reste utilisable
+pour inspecter ou modifier les cartes au format JSON. Aucun paquet ajouté.

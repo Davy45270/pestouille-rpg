@@ -1,0 +1,16 @@
+{
+  "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+  "licence": "CC-BY-4.0",
+  "taille": 16,
+  "tuiles": [
+    { "nom": "village-sol", "x": 795, "y": 573 },
+    { "nom": "village-sol-variante", "x": 854, "y": 571 },
+    { "nom": "village-mur", "x": 814, "y": 526 },
+    { "nom": "foret-sol", "x": 1063, "y": 549 },
+    { "nom": "foret-sol-variante", "x": 1103, "y": 551 },
+    { "nom": "foret-mur", "x": 1008, "y": 522 },
+    { "nom": "temple-sol", "x": 642, "y": 889 },
+    { "nom": "temple-sol-variante", "x": 620, "y": 901 },
+    { "nom": "temple-mur", "x": 582, "y": 816 }
+  ]
+}

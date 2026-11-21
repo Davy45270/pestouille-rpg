@@ -91,7 +91,7 @@ export const habitants: Readonly<Record<string, string>> = {
 };
 
 export const foes: Readonly<Record<string, string>> = {
-    mossling: 'mossling', dewdrop: 'nenuphine', flameling: 'bete-ecarlate', gustling: 'plumir', roncier: 'roncier',
+    sporillon: 'champignon-mignon', mossling: 'mossling', dewdrop: 'nenuphine', flameling: 'bete-ecarlate', gustling: 'plumir', roncier: 'roncier',
     groveguard: 'golem-pierre', emberdrake: 'dragon-violet', riverwisp: 'nenuphine-lotus',
     crystalimp: 'golem-glace', nightmoth: 'chauve-souris', moonmoth: 'lapin-aile',
     prismite: 'golemice', stormwing: 'oiseau-dore'

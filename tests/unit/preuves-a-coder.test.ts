@@ -17,7 +17,7 @@ function fichiers(racine: string): string[] {
 const ids = (dossier: string): string[] => readdirSync(dossier).filter(f => f.endsWith('.json')).map(f => (json(join(dossier, f)) as { id: string }).id);
 
 describe('architecture attendue', () => {
-    it.fails('[E103 à coder] la scène d’exploration est construite avec les tilemaps de Phaser', () => {
+    it('[E103] la scène d’exploration est construite avec les tilemaps de Phaser', () => {
         const rendu = ['web', 'apps', ...readdirSync('packages').map(p => join('packages', p))].flatMap(d => existsSync(d) ? fichiers(d) : [])
             .filter(f => /\.(ts|js)$/.test(f) && !f.includes('node_modules')).map(lire).join('\n');
         expect(rendu).toMatch(/\.(make|add)\.tilemap\(|tilemapTiledJSON\(/);

@@ -16,6 +16,7 @@ export const quest: ValidateFunction<unknown>;
 export const sceneEvent: ValidateFunction<unknown>;
 export const scene: ValidateFunction<unknown>;
 export const skill: ValidateFunction<unknown>;
+export const tiledMap: ValidateFunction<unknown>;
 export const worldGraph: ValidateFunction<unknown>;
 export const worldOverlay: ValidateFunction<unknown>;
 export const sourceCreature: ValidateFunction<unknown>;

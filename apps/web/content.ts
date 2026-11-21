@@ -1,5 +1,5 @@
 // Contenu du jeu, embarqué au build (import.meta.glob) : rien n'est demandé au réseau en jeu (T22).
-import { buildGameData, type Scene } from '@pestouille/content/game-data';
+import { buildGameData, playableTiledMaps, type Scene } from '@pestouille/content/game-data';
 import type { ContentBundle } from '@pestouille/content';
 import type { GameData } from '@pestouille/engine';
 import scene from '../../content/scenes/first_flame.json';
@@ -13,3 +13,4 @@ export const bundle: ContentBundle = {
     encounters: kind('encounters'), quests: kind('quests'), bosses: kind('bosses')
 };
 export const data: GameData = buildGameData(bundle, scene as unknown as Scene, world);
+export { playableTiledMaps };

@@ -62,7 +62,8 @@ it('[E069][E367] défaite en combat et retour au checkpoint avec restauration du
 });
 
 it('[E517][E054][E313][E314][E519] les recrues de la réserve peuvent combattre après un échange hors combat', () => {
-    const { state } = playSlice('reserve');
+    const played = playSlice('reserve').state;
+    const state = { ...played, node: 'forest.camp' };
     const creature = state.reserve.find(member => member.definitionId === 'mossling');
     if (!creature) throw new Error('Créature attendue en réserve');
     expect(state.party.some(member => member.id === creature.id)).toBe(false);

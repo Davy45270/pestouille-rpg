@@ -7833,6 +7833,177 @@
    ],
    "atlas": "public/assets/e04-recrutement.png",
    "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "village-sol",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    795,
+    573
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "village-sol-variante",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    854,
+    571
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "village-mur",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    814,
+    526
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "foret-sol",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    1063,
+    549
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "foret-sol-variante",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    1103,
+    551
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "foret-mur",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    1008,
+    522
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "temple-sol",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    642,
+    889
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "temple-sol-variante",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    620,
+    901
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "temple-mur",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    16,
+    16,
+    582,
+    816
+   ],
+   "transformations": [
+    "crop",
+    "assemblage horizontal"
+   ],
+   "source": "assets/cartes/decoupe.json",
+   "atlas": "assets/cartes/tuiles.png",
+   "licence": "CC-BY-4.0"
   }
  ]
 }

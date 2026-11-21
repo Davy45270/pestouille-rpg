@@ -110,8 +110,11 @@ export function erreursDialogues(s: Scene, d: Dico, h: Record<string, Personnage
 export function erreursEnnemis(s: Scene, liste: Rencontre[], creatures: string[], bosses: string[], journal: Pas[]): string[] {
     const erreurs: string[] = [];
     const hors = (ou: string, id: string): void => { if (!MVP.has(id)) erreurs.push(`${ou} : ennemi hors du MVP ${id}`); };
-    for (const id of creatures) hors('content/creatures', id);
-    for (const r of liste) for (const e of r.enemies) hors(`rencontre ${r.id}`, e.creatureId);
+    const detour = (s.nodes['forest.pond']?.event?.kind === 'battle' ? s.nodes['forest.pond'].event.encounter : undefined);
+    for (const id of creatures) if (id !== 'sporillon') hors('content/creatures', id);
+    for (const r of liste) for (const e of r.enemies) {
+        if (r.id !== detour || r.id !== 'veille_des_spores' || e.creatureId !== 'sporillon') hors(`rencontre ${r.id}`, e.creatureId);
+    }
     for (const [id, m] of Object.entries(s.mvpEncounters ?? {})) for (const e of m.reinforcements) hors(`renforts ${id}`, e.creatureId);
     for (const [id, invocation] of Object.entries(s.summons)) hors(`invocation ${id}`, invocation.creatureId);
     if (s.boss !== BOSS || bosses.some(b => b !== BOSS)) erreurs.push(`boss hors du MVP : ${[s.boss, ...bosses].join(', ')}`);
@@ -445,7 +448,7 @@ describe('cohérence du contenu', () => {
             .toContain('ermite : lieu absent grottes.entree');
     });
 
-    it('aucun ennemi hors des douze du MVP, et le Roncier pour seul boss, dans le contenu comme dans le parcours joué', () => {
+    it('le parcours de référence garde ses douze ennemis et le Roncier, avec Sporillon dans son détour facultatif', () => {
         expect(MVP.size).toBe(12);
         const bosses = (contenu.bosses as { id: string }[]).map(b => b.id);
         const creatures = (contenu.creatures as { id: string }[]).map(c => c.id);
@@ -454,6 +457,9 @@ describe('cohérence du contenu', () => {
     it('contre-épreuve : un ennemi étranger, une rencontre absente ou un second boss sont trouvés', () => {
         const liste = [...rencontres, { id: 'intrus', regionId: 'foret_murmures', enemies: [{ creatureId: 'gobelin', level: 3 }] }];
         expect(erreursEnnemis(scene, liste, [], [BOSS], [])).toEqual(['rencontre intrus : ennemi hors du MVP gobelin']);
+        expect(erreursEnnemis(scene, [...rencontres, {
+            id: 'intrus', regionId: 'foret_murmures', enemies: [{ creatureId: 'sporillon', level: 3 }]
+        }], [], [BOSS], [])).toEqual(['rencontre intrus : ennemi hors du MVP sporillon']);
         const s = copie(scene);
         s.nodes['forest.camp']!.questEvents = [{ id: 'x', questId: 'quest_camp', event: { kind: 'battle', encounter: 'inconnue' } }];
         expect(erreursEnnemis(s, rencontres, [], [BOSS], [])).toEqual(['forest.camp : rencontre absente inconnue']);

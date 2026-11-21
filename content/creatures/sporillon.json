@@ -1,0 +1,13 @@
+{
+  "id": "sporillon",
+  "name": "Sporillon",
+  "element": "earth",
+  "recruitable": true,
+  "baseChance": 40,
+  "baseStats": {
+    "hp": 34, "mp": 14, "attack": 12, "defense": 9,
+    "magic": 15, "resistance": 11, "speed": 11, "luck": 9
+  },
+  "skills": ["pollen_vif", "voile_spore"],
+  "evolutions": [{ "targetId": "groveguard", "minLevel": 13, "minAffinity": 55 }]
+}

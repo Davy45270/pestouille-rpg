@@ -64,7 +64,7 @@ it('un pas est cardinal, quitte le repère et garde ses coordonnées en sauvegar
     expect(walk(besideHouse, { x: 6, y: 12 })).toBe(besideHouse);
 });
 
-it('[E384][E498] la sortie exige sa case et ses drapeaux, puis fait apparaître la rencontre à destination', () => {
+it('[E384][E498] la sortie exige sa case et ses drapeaux, puis la rencontre se déclenche au pas suivant', () => {
     const start = newGame(data, 'sortie');
     const cross = { type: 'use_exit', id: 'exit_next' } as const;
     expect(step(start, data, cross).state).toBe(start);
@@ -79,8 +79,10 @@ it('[E384][E498] la sortie exige sa case et ses drapeaux, puis fait apparaître 
     expect(gridRoute(gate, scenario, 'forest.entry')).toBeUndefined();
     const forest = step(gate, data, cross).state;
     expect(forest.node).toBe('forest.entry');
-    expect(forest.battle).not.toBeNull();
-    expect(gridPosition(forest, data)?.at).toEqual(data.maps!.foret_murmures_overworld!.spawn);
+    expect(forest.battle).toBeNull();
+    const mapForest = data.maps!.foret_murmures_overworld!;
+    expect(gridPosition(forest, data)?.at).toEqual(mapForest.arrival);
+    expect(walk(forest, mapForest.spawn).battle).not.toBeNull();
 });
 
 it.each([false, true])('le journal marche jusqu’au sanctuaire et revient au village (quêtes secondaires : %s)', sideQuests => {

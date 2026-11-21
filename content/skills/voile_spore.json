@@ -1,0 +1,9 @@
+{
+  "id": "voile_spore",
+  "name": "Voile de spores",
+  "mpCost": 4,
+  "power": 12,
+  "kind": "heal",
+  "element": "earth",
+  "target": "ally"
+}

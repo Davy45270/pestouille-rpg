@@ -1,0 +1,10 @@
+{
+  "id": "pollen_vif",
+  "name": "Pollen vif",
+  "mpCost": 3,
+  "power": 14,
+  "kind": "damage",
+  "element": "earth",
+  "target": "enemy",
+  "damageType": "magic"
+}

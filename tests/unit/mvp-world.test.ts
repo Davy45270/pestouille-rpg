@@ -18,7 +18,7 @@ it('[E220][E340][E341][E342][E407][E408][E409] les lieux du graphe se trouvent s
         expect(solveMap(map!, map!.spawn, at).status).toBe('solved');
         positions.add(`${mapId}:${at.x},${at.y}`);
     }
-    expect(positions.size).toBe(17);
+    expect(positions.size).toBe(Object.keys(locations).length);
 });
 
 it('[E741][E748] la sortie suivante de la forêt exige la première flamme', () => {
@@ -135,7 +135,7 @@ it('[E871][E201][E202][E211][E240][E366][E377][E870] T13 et T24 le moteur attein
     const { state, log } = playSlice('graine-1', data, 'slice-1.1', true);
     expect(log).toContain('Églantine\u00a0: Merci, Pestouille. La lumière est revenue au sanctuaire.');
     expect(state.node).toBe('village.place');
-    expect(state.visited).toEqual(expect.arrayContaining(Object.keys(data.mapLocations!)));
+    expect(state.visited).toEqual(expect.arrayContaining(Object.keys(data.mapLocations!).filter(node => node !== 'forest.pond')));
     expect(state.cleared).toContain('temple.boss');
     expect(state.quest.status).toBe('completed');
     expect(state.sideQuests?.['quest_retour']?.phase).toBe('COMPLETED');

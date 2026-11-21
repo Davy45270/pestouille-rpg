@@ -2,17 +2,24 @@ import { deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, st
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { newCampaign } from './campaign';
 import { commandeDirection } from './commandes';
-import { data } from './content';
+import { data, playableTiledMaps } from './content';
 import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
 import { graineSlice, lireEtape, rejeu } from './rejeu';
 import { heroArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
+import { Diagnostic } from './diagnostic';
+import { saveAfter } from './sauvegarde';
 import { clearSave, loadSave, writeSave } from './store';
 import { Panel } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
 import './style.css';
+
+const diagnostic = new Diagnostic();
+const bootStart = performance.now();
+window.addEventListener('error', () => { diagnostic.capture(); });
+window.addEventListener('unhandledrejection', () => { diagnostic.capture(); });
 
 const params = new URLSearchParams(location.search);
 const etape = lireEtape(params.get('rejeu'));
@@ -29,19 +36,21 @@ if (!etape) {
 let pending = Promise.resolve();
 let saveVersion = 0;
 let walking = false;
+let travelStart: number | undefined;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 
-const view = new GameView(data, () => {
+const view = new GameView(data, playableTiledMaps, () => {
     ready = true;
     view.game.canvas.setAttribute('aria-hidden', 'true');
     view.render(state);
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
+    diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
 }, () => ({
     top: document.querySelector<HTMLElement>('#combattants')!.offsetHeight + 8,
     bottom: document.querySelector<HTMLElement>('#hud')!.offsetHeight + 8
 }));
-const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, lancerIntroduction, options, configure, etape ? undefined : terminerGeste);
+const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
 
 function configure(next: Options): void {
     options = next;
@@ -71,16 +80,13 @@ function apply(action: GameAction): void {
         else if (!route) panel.log(['Passage fermé.']);
         return;
     }
-    if (dispatch(action)) save();
+    dispatch(action);
 }
 
 async function follow(route: readonly GameAction[]): Promise<void> {
     walking = true;
     document.body.dataset.marche = 'oui';
-    if (!etape) {
-        saveVersion++;
-        document.body.dataset.sauvegarde = 'en-cours';
-    }
+    travelStart = performance.now();
     try {
         for (const [index, action] of route.entries()) {
             if (!dispatch(action) || state?.battle) break;
@@ -91,13 +97,14 @@ async function follow(route: readonly GameAction[]): Promise<void> {
     } finally {
         walking = false;
         delete document.body.dataset.marche;
-        save();
+        travelStart = undefined;
     }
 }
 
 function dispatch(action: GameAction): boolean {
     if (!state) return false;
     const previous = state;
+    const start = travelStart ?? performance.now();
     const wasFinished = state.finished;
     const r = step(state, data, action);
     state = r.state;
@@ -107,6 +114,8 @@ function dispatch(action: GameAction): boolean {
         noterGeste('move');
     }
     draw(action, r.events);
+    if (ready && !state.battle && gridPosition(previous, data)?.mapId !== gridPosition(state, data)?.mapId) diagnostic.measure(start);
+    if (!etape) void saveAfter(previous, state, action, queueSave);
     if (!wasFinished && state.finished) panel.ouvrir('victoire', state, data);
     return true;
 }
@@ -121,20 +130,19 @@ function terminerGeste(gesture: TutorialGesture): void {
     if (!state || regionOf(state.node) !== regionOf(data.world.start) || !noterGeste(gesture)) return;
     const check = document.querySelector<HTMLInputElement>(`[data-tutoriel] [data-geste="${gesture}"] input`);
     if (check) check.checked = true;
-    save();
+    void queueSave(serialize(state));
 }
 
-function save(): void {
-    if (etape || !state) return;
-    const snapshot = serialize(state);
+function queueSave(snapshot: string): Promise<boolean> {
     const version = ++saveVersion;
     document.body.dataset.sauvegarde = 'en-cours';
-    pending = pending.then(async () => {
-        const ok = await writeSave(snapshot);
+    const write = pending.then(() => writeSave(snapshot));
+    pending = write.then(ok => {
         if (version !== saveVersion) return;
         document.body.dataset.sauvegarde = ok ? 'ok' : 'indisponible';
         panel.saveStatus(ok);
     });
+    return write;
 }
 
 function lancerIntroduction(): void {

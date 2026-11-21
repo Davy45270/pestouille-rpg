@@ -8,7 +8,7 @@ const withPatch = (patch: Partial<ContentBundle>): ContentBundle => ({ ...bundle
 describe('contenu du slice', () => {
     it('[E934][E385] T23 le contenu du dépôt est valide, sans référence orpheline', () => {
         expect(validateContent(bundle)).toEqual({ ok: true, value: bundle, events: [] });
-        expect(bundle.creatures).toHaveLength(12);
+        expect(bundle.creatures).toHaveLength(13);
     });
     it('propriété inconnue rejetée', () => {
         const errors = contentErrors(withPatch({ items: [...bundle.items, { id: 'odd', name: 'Bizarre', kind: 'material', price: 1, stackMax: 1, extra: true }] }));

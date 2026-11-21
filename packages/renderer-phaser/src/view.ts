@@ -1,6 +1,7 @@
 // La scène affiche uniquement des illustrations livrées et lit l'état produit par le moteur.
 import Phaser from 'phaser';
-import { blockTile, canEnter, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
+import tilesUrl from '../../../assets/cartes/tuiles.png?url';
+import { blockTile, canEnter, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
 import { battleFeedback, battleFormation, coverZoom, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
@@ -10,18 +11,28 @@ export class GameView extends Phaser.Scene {
     private previousPosition: GridPosition | undefined;
     private facing: Facing = 'east';
     private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
+    private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
     reduced = false;
 
-    constructor(private readonly gameData: GameData, private readonly ready: () => void,
+    constructor(private readonly gameData: GameData, private readonly tiled: Readonly<Record<string, object>>,
+        private readonly ready: () => void,
         private readonly battleInsets: () => { top: number; bottom: number } = () => ({ top: 0, bottom: 0 })) { super('vue'); }
 
     preload(): void {
+        this.load.image('planches-tuiles', tilesUrl);
+        for (const [id, map] of Object.entries(this.tiled)) this.load.tilemapTiledJSON(id, map);
         for (const { key } of atlases) this.load.atlas(key, assetUrl(`${key}.webp`), assetUrl(`${key}.json`));
         for (const key of redrawn) this.load.image(key, assetUrl(`redessine/${key}.png`));
     }
 
     create(): void {
+        for (const id of Object.keys(this.tiled)) {
+            const map = this.make.tilemap({ key: id });
+            map.addTilesetImage('planches', 'planches-tuiles');
+            map.setCollision(1, true, false, 'collisions');
+            this.tilemaps.set(id, map);
+        }
         for (const atlas of atlases) {
             if (this.textures.exists(atlas.key)) {
                 const sheet = this.textures.get(atlas.key);
@@ -116,28 +127,38 @@ export class GameView extends Phaser.Scene {
         const { key, frame } = texture(background);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
         const map = this.gameData.maps?.[position.mapId];
-        if (!map) return;
-        const projection = mapProjection(map, image);
+        const tiled = this.tilemaps.get(position.mapId);
+        if (!map || !tiled) return;
+        const projection = mapProjection(tiled, image);
         image.setScale(projection.scale);
         const { point, cellWidth, cellHeight, bounds } = projection;
 
-        for (const [node, location] of Object.entries(this.gameData.mapLocations ?? {})) {
-            if (location.mapId !== map.id || !node.startsWith(`${region}.`)) continue;
+        const markers = tiled.getObjectLayer('reperes')?.objects ?? [];
+        for (const marker of markers) {
+            if (marker.type !== 'lieu' && marker.type !== 'sortie') continue;
+            const at = { x: (marker.x ?? 0) / tiled.tileWidth, y: (marker.y ?? 0) / tiled.tileHeight };
+            if (tiled.getTileAt(at.x, at.y, false, 'collisions')?.collides) continue;
+            const [x, y] = point(at);
+            if (marker.type === 'sortie') {
+                const exit = map.exits.find(candidate => candidate.id === marker.name);
+                if (exit && !gridNode(this.gameData, map.id, at) && exitDestination(this.gameData, map.id, exit)) {
+                    this.sprite('panneau', x, y, 38).setDepth(y);
+                }
+                continue;
+            }
+            const node = marker.name;
             const active = !s.cleared.includes(node);
             const event = this.gameData.nodes[node]?.event;
-            const foe = event?.kind === 'battle' ? this.gameData.encounters[event.encounter]?.foes[0]?.definitionId
-                : event?.kind === 'boss' ? this.gameData.boss.unit.definitionId : undefined;
-            if ((foe && !active) || (event?.kind === 'chest' && !active)
-                || (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle))) continue;
-            const [x, y] = point(location.at);
+            const encounter = encounterAt(s, this.gameData, node);
+            const placement = encounter === undefined ? undefined : markers.find(candidate =>
+                candidate.type === 'rencontre' && candidate.name === encounter && candidate.x === marker.x && candidate.y === marker.y);
+            const foe = !placement || encounter === undefined ? undefined : encounter === this.gameData.boss.unit.definitionId
+                ? encounter : this.gameData.encounters[encounter]?.foes[0]?.definitionId;
+            if (!foe && (event?.kind === 'battle' || event?.kind === 'boss' || (event?.kind === 'chest' && !active)
+                || (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle)))) continue;
             const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
             art.forEach((name, i) => this.sprite(name, x + (i - (art.length - 1) / 2) * 18, y, foe ? 54 : 42).setDepth(y));
             if (art.length && !canEnter(this.gameData.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);
-        }
-        for (const exit of map.exits) {
-            if (gridNode(this.gameData, map.id, exit.at) || !exitDestination(this.gameData, map.id, exit)) continue;
-            const [x, y] = point(exit.at);
-            this.sprite('panneau', x, y, 38).setDepth(y);
         }
 
         if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));

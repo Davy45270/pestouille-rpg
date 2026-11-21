@@ -5,6 +5,10 @@ import { mapDecor as validateDecor, mapLocations as validateLocations } from './
 import { compileSourceQuest } from './source-content.ts';
 import decor from '../../../content/world/mvp-decor.json' with { type: 'json' };
 import { parseSourceMap } from './map-validation.ts';
+import { readTiledMap, withTiledGeometry } from './tiled-map.ts';
+import villageTiled from '../../../content/tiled/village.json' with { type: 'json' };
+import forestTiled from '../../../content/tiled/foret.json' with { type: 'json' };
+import templeTiled from '../../../content/tiled/temple.json' with { type: 'json' };
 import locations from '../../../content/world/mvp-locations.json' with { type: 'json' };
 import villageMap from '../../../content/maps/village_lucioles/overworld.json' with { type: 'json' };
 import forestMap from '../../../content/maps/foret_murmures/overworld.json' with { type: 'json' };
@@ -32,7 +36,7 @@ import { resolveBossId } from './aliases.ts';
 import mvpAttack from '../../../content/v1.0/skills/basic_attack.json' with { type: 'json' };
 import localisation from '../../../content/v1.0/localisation.json' with { type: 'json' };
 
-interface Creature extends Pick<FoeDef, 'elements' | 'statusImmunities'> { id: string; name: string; element: FoeDef['element']; recruitable: boolean; baseChance: number; baseStats: Stats }
+interface Creature extends Pick<FoeDef, 'elements' | 'statusImmunities' | 'skills'> { id: string; name: string; element: FoeDef['element']; recruitable: boolean; baseChance: number; baseStats: Stats }
 interface Job { id: string; name: string; skills: string[]; growth: Stats }
 interface Item { id: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number; slot?: EquipmentDef['slot']; bonus?: EquipmentDef['bonus'] }
 interface Skill extends SkillDef { name: string }
@@ -73,14 +77,16 @@ if (!checkLocations(locations)) throw new Error('Lieux du MVP invalides');
 const mapLocations: Record<string, MapLocation> = locations;
 if (!validateDecor(decor)) throw new Error('Décor du MVP invalide');
 const footprintsByMap: Record<string, { x: number; y: number; width: number; height: number }[]> = decor;
-const maps = Object.fromEntries([villageMap, forestMap, templeMap].map(raw => {
+const mapsAndTiles = [[villageMap, villageTiled], [forestMap, forestTiled], [templeMap, templeTiled]] as const;
+export const playableTiledMaps = Object.fromEntries(mapsAndTiles.map(([map, tiled]) => [map.id, readTiledMap(tiled)]));
+const maps = Object.fromEntries(mapsAndTiles.map(([raw]) => {
     const footprints = footprintsByMap[raw.id];
     if (!footprints || footprints.some(({ x, y, width, height }) => x + width >= raw.width || y + height >= raw.height)) {
         throw new Error(`Décor absent ou hors carte : ${raw.id}`);
     }
     const terrain = raw.terrain.map((row, y) => Array.from(row, (cell, x) =>
         footprints.some(f => x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height) ? '#' : cell).join(''));
-    return [raw.id, parseSourceMap({ ...raw, terrain })];
+    return [raw.id, withTiledGeometry(parseSourceMap({ ...raw, terrain }), playableTiledMaps[raw.id]!)];
 }));
 if (Object.keys(decor).some(id => !Object.hasOwn(maps, id))) throw new Error('Décor associé à une carte inconnue');
 for (const [node, location] of Object.entries(mapLocations)) {
@@ -111,6 +117,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         return {
             ...(c.elements === undefined ? {} : { elements: { ...c.elements } }),
             ...(c.statusImmunities === undefined ? {} : { statusImmunities: [...c.statusImmunities] }),
+            ...(c.skills === undefined ? {} : { skills: [...c.skills] }),
             baseChance: c.baseChance, definitionId: c.id, name: c.name, level, element: c.element, recruitable: c.recruitable, affinity: c.baseChance - 35, stats: statsAt(c.baseStats, growthOf(c.baseStats), level) };
     };
     const heroes: Record<string, HeroDef> = Object.fromEntries(Object.entries(scene.heroes).map(([id, h]) => {

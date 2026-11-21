@@ -44,7 +44,7 @@ function mapDoor(data: GameData, mapId: string, exit: TileExit, flags: readonly 
     const to = exitDestination(data, mapId, exit);
     if (!to) return undefined;
     const target = data.maps?.[exit.targetMapId];
-    const arrival = target && gridNode(data, target.id, target.spawn);
+    const arrival = target && gridNode(data, target.id, target.arrival ?? target.spawn);
     const open = canUseMapExit(exit, flags) && canEnter(data.world, to, flags)
         && (!arrival || canEnter(data.world, arrival, flags));
     return { id: exit.id, targetMapId: exit.targetMapId, to, open };
@@ -85,7 +85,7 @@ export function gridRoute(state: GameState, data: GameData, to: string): GridAct
         const passage = mapDoor(data, map.id, exit, state.flags);
         if (passage?.to !== to || !passage.open) continue;
         const before = walkingRoute(data, map, from.at, exit.at);
-        const after = walkingRoute(data, target, target.spawn, goal.at);
+        const after = walkingRoute(data, target, target.arrival ?? target.spawn, goal.at);
         if (before && after) return [...before, { type: 'use_exit', id: exit.id }, ...after];
     }
     return undefined;

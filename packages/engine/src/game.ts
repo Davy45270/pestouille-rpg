@@ -12,7 +12,7 @@ import { canUseMapExit, samePoint, moveOnMap, solveMap, type MapLocation, type T
 import { observeLocation, questItemCollections } from './world-quests.ts';
 import { canEnter, transitionWorld, respawnAfterDefeat, type WorldGraph } from '@pestouille/world';
 
-type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
+type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'skills' | 'elements' | 'statusImmunities'>;
 export interface HeroDef { recruitmentMastery?: number; job?: string; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
 export interface FoeDef extends CreatureTraits { baseChance?: number; definitionId: string; name: string; level: number; recruitable: boolean; affinity: number }
 export interface EncounterDef extends EncounterReward {
@@ -47,7 +47,7 @@ interface StartingJob { growth: Stats; skills: string[] }
 export interface GameData {
     equipment?: Record<string, EquipmentDef>;
     presentation?: {
-        leader: string; basicAttack: string; breath: string; trophy: string; bossWarning: string; clinic: string;
+        camp?: string; leader: string; basicAttack: string; breath: string; trophy: string; bossWarning: string; clinic: string;
         regions: Readonly<Record<string, string>>; regionAttributes: Readonly<Record<string, string>>; currency: string;
     };
     onboarding?: { intro: { title: string; lines: readonly string[]; skip: string }; tutorial: Record<TutorialGesture, string> };
@@ -111,7 +111,7 @@ const selectedJob = (data: GameData, member: Member): StartingJob | undefined =>
     member.job === undefined ? undefined : data.startingJobs?.[member.id]?.[member.job];
 
 export const memberSkills = (data: GameData, member: Member): readonly string[] =>
-    [...new Set([...(selectedJob(data, member)?.skills ?? data.heroes[member.id]?.skills ?? []), ...member.learned ?? []])];
+    [...new Set([...(selectedJob(data, member)?.skills ?? data.heroes[member.id]?.skills ?? creatureDefinition(data, member)?.skills ?? []), ...member.learned ?? []])];
 
 function heroUnit(data: GameData, member: Member): Unit {
     const hero = data.heroes[member.id];
@@ -146,7 +146,7 @@ const traits = (definition: CreatureTraits | undefined): Pick<Unit, 'statusImmun
     ...(definition?.elements === undefined ? {} : { elements: { ...definition.elements } })
 });
 const foeUnit = (f: FoeDef, i: number): Unit => ({ id: `${f.definitionId}-${i + 1}`, definitionId: f.definitionId, team: 'enemy', level: f.level,
-    ...traits(f), ...(f.baseChance === undefined ? {} : { baseChance: f.baseChance }), stats: f.stats, hp: f.stats.hp, mp: f.stats.mp, element: f.element, recruitable: f.recruitable, boss: false, affinity: f.affinity });
+    ...traits(f), ...(f.skills === undefined ? {} : { skills: [...f.skills] }), ...(f.baseChance === undefined ? {} : { baseChance: f.baseChance }), stats: f.stats, hp: f.stats.hp, mp: f.stats.mp, element: f.element, recruitable: f.recruitable, boss: false, affinity: f.affinity });
 
 export function campaignEncounter(
     data: GameData, id: string, rulesetVersion: RulesetVersion, fullParty: boolean, difficulty: DifficultyId = 'story'
@@ -290,9 +290,22 @@ export function nextQuestEvent(s: GameState, data: GameData): QuestSceneEvent | 
     });
 }
 
+/** La rencontre affichée et le contact lisent les mêmes événements et le même état de progression. */
+export function encounterAt(state: GameState, data: GameData, node: string): string | undefined {
+    const primary = data.nodes[node]?.event;
+    if (!state.cleared.includes(node)) {
+        if (primary?.kind === 'battle') return primary.encounter;
+        if (primary?.kind === 'boss') return data.boss.unit.definitionId;
+    }
+    const here = node === state.node ? state : { ...state, node, puzzle: null };
+    const pending = nextQuestEvent(here, data)?.event;
+    return pending?.kind === 'battle' ? pending.encounter : undefined;
+}
+
 function playQuestEvents(s: GameState, data: GameData, lines: string[], interact = false): void {
     for (let entry = nextQuestEvent(s, data); entry; entry = nextQuestEvent(s, data)) {
         if (!interact && entry.requiresInteraction) break;
+        if (entry.event.kind === 'battle' && !canInteract(s, data, 0)) break;
         s.activeQuestEvent = entry.id;
         playNodeEvent(s, data, entry.event, entry.id, lines);
         updateLocationObjectives(s, data);
@@ -366,10 +379,11 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
         const targets = [...(data.encounters[id]?.foes ?? []), ...(data.mvpEncounters?.[id]?.reinforcements ?? [])];
         const original = targets.find(foe => foe.definitionId === r.definitionId && foe.level === r.level);
         const stats = original?.stats ?? r.stats;
-        s.reserve.push({ id: r.id, definitionId: r.definitionId, name: data.names[r.definitionId] ?? r.definitionId, level: r.level, xp: xpForLevel(r.level), hp: stats.hp, mp: stats.mp,
-            creature: { ...traits(r), element: r.element, stats: { ...stats } } });
+        const hasRoom = s.party.length < 4;
+        (hasRoom ? s.party : s.reserve).push({ id: r.id, definitionId: r.definitionId, name: data.names[r.definitionId] ?? r.definitionId, level: r.level, xp: xpForLevel(r.level), hp: stats.hp, mp: stats.mp,
+            creature: { ...traits(r), ...(original?.skills === undefined ? {} : { skills: [...original.skills] }), element: r.element, stats: { ...stats } } });
         if (!s.bestiary.includes(r.definitionId)) s.bestiary.push(r.definitionId);
-        lines.push(`${data.names[r.definitionId] ?? r.definitionId} rejoint la réserve !`);
+        lines.push(`${data.names[r.definitionId] ?? r.definitionId} rejoint ${hasRoom ? 'le groupe' : 'la réserve'} !`);
     }
     lines.push('Victoire !');
     if (ev?.kind === 'boss') {
@@ -436,7 +450,7 @@ function canTraverseMaps(state: GameState, data: GameData, destination: string):
     if (map.id === target.id) return replayTiles(map, from.at, to.at);
     return map.exits.some(exit => exit.targetMapId === target.id && exit.targetSpawn === 'main'
         && canUseMapExit(exit, state.flags) && replayTiles(map, from.at, exit.at))
-        && replayTiles(target, target.spawn, to.at);
+        && replayTiles(target, target.arrival ?? target.spawn, to.at);
 }
 
 function gridAction(input: GameState, data: GameData, action: GridAction): StepResult {
@@ -447,10 +461,11 @@ function gridAction(input: GameState, data: GameData, action: GridAction): StepR
         const passage = gridExits(input, data).find(passage => passage.id === action.id && passage.open);
         const target = passage && data.maps?.[passage.targetMapId];
         if (!passage || !target) return blocked;
-        const state = { ...input, grid: { mapId: target.id, at: { ...target.spawn } } };
-        const arrival = gridNode(data, target.id, target.spawn);
+        const at = target.arrival ?? target.spawn;
+        const state = { ...input, grid: { mapId: target.id, at: { ...at } } };
+        const arrival = gridNode(data, target.id, at);
         if (arrival) return enter(state, data, arrival, []);
-        // Au village, le point d'arrivée est à côté de la place.
+        // Une arrivée sans repère garde le nom du lieu relié par le passage.
         const regionStart = data.mapLocations?.[data.world.start]?.mapId === target.id ? data.world.start : passage.to;
         return { state: structuredClone({ ...state, node: regionStart, puzzle: null }), lines: [], events: [] };
     }
@@ -462,19 +477,32 @@ function gridAction(input: GameState, data: GameData, action: GridAction): StepR
     const node = gridNode(data, map.id, moved.at);
     if (node && !canEnter(data.world, node, input.flags)) return blocked;
     const state = { ...input, grid: { mapId: map.id, at: moved.at } };
-    if (node) return enter(state, data, node, []);
+    if (node) {
+        const contact = encounterAt(input, data, node);
+        const result = enter(state, data, node, []);
+        const pending = nextQuestEvent(result.state, data);
+        if (pending?.event.kind === 'battle' && pending.event.encounter === contact) {
+            result.state.activeQuestEvent = pending.id;
+            playNodeEvent(result.state, data, pending.event, pending.id, result.lines);
+        }
+        return result;
+    }
     // Le dernier repère sert encore aux anciens menus. Aucun objectif ne se déclenche ici.
     return { state: structuredClone({ ...state, puzzle: null }), lines: [], events: [] };
 }
 
-export function canInteract(state: GameState, data: GameData): boolean {
+export function canManageCamp(state: GameState, data: GameData): boolean {
+    return state.node === data.presentation?.camp && canInteract(state, data);
+}
+
+export function canInteract(state: GameState, data: GameData, range = 1): boolean {
     if (state.battle) return false;
     if (!state.grid) return true;
     const anchor = data.mapLocations?.[state.node];
     if (!anchor || state.grid.mapId !== anchor.mapId) return false;
     const at = state.puzzle?.kind === 'blocks' && solved(state.puzzle)
         ? blockTile(anchor.at, ...state.puzzle.player) : anchor.at;
-    return Math.abs(at.x - state.grid.at.x) + Math.abs(at.y - state.grid.at.y) <= 1;
+    return Math.abs(at.x - state.grid.at.x) + Math.abs(at.y - state.grid.at.y) <= range;
 }
 
 function changeEquipment(input: GameState, data: GameData, action: Extract<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
@@ -541,7 +569,7 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
     if (a.type === 'swap') {
         const active = input.party.findIndex(member => member.id === a.activeId);
         const reserve = input.reserve.findIndex(member => member.id === a.reserveId);
-        if (input.battle || a.activeId === 'pestouille' || active < 0 || reserve < 0) {
+        if (!canManageCamp(input, data) || a.activeId === (data.presentation?.leader ?? 'pestouille') || active < 0 || reserve < 0) {
             return { state: input, lines: ['Échange indisponible.'], events: [] };
         }
         const state = structuredClone(input);
