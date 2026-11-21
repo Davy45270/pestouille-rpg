@@ -88,7 +88,8 @@ export interface CrochetTest {
     boites(): {
         width: number;
         height: number;
-        units: (BoiteSprite & { id: string; team: 'hero' | 'enemy'; cadre: string; atlas: string; miroir: boolean })[];
+        // L’emplacement réservé et, si distinct, le cadre d’atlas transformé.
+        units: (BoiteSprite & { id: string; team: 'hero' | 'enemy'; cadre: string; atlas: string; miroir: boolean; affiche?: BoiteSprite })[];
         landmarks: BoiteSprite[];
         // Le build témoin précède ce relevé et sa sonde ne trouve aucune traînée.
         projectiles?: { cible: string; boule: BoiteSprite; trainee: BoiteSprite | null; angle: number | null }[];

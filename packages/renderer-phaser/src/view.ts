@@ -6,6 +6,7 @@ import { blockTile, canEnter, encounterAt, exitDestination, facingAfterStep, gri
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, attaques, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
+import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
 export class GameView extends Phaser.Scene {
@@ -13,6 +14,8 @@ export class GameView extends Phaser.Scene {
     private facing: Facing = 'east';
     private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
     private battleSprites: { id: string; sprite: Phaser.GameObjects.Sprite; team: 'hero' | 'enemy' }[] = [];
+    private readonly profils = new Map<string, ReturnType<typeof profilsPestouille>>();
+    private readonly taillesPestouille = new WeakMap<Phaser.GameObjects.Sprite, number>();
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
@@ -42,6 +45,7 @@ export class GameView extends Phaser.Scene {
             this.tilemaps.set(id, map);
         }
         for (const atlas of atlases) {
+            this.profils.set(atlas.key, profilsPestouille(this.textures, atlas));
             if (this.textures.exists(atlas.key)) {
                 const sheet = this.textures.get(atlas.key);
                 for (const id of sheet.getFrameNames()) {
@@ -95,8 +99,7 @@ export class GameView extends Phaser.Scene {
         const camera = this.cameras.main;
         const units = this.battleSprites.length ? this.battleSprites
             : Array.from(this.partySprites, ([id, sprite]) => ({ id, sprite, team: 'hero' as const }));
-        const bounds = (sprite: Phaser.GameObjects.Sprite) => {
-            const box = sprite.getBounds();
+        const bounds = (box: Phaser.Geom.Rectangle) => {
             const topLeft = camera.matrixCombined.transformPoint(box.left, box.top);
             const bottomRight = camera.matrixCombined.transformPoint(box.right, box.bottom);
             return { x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
@@ -104,13 +107,39 @@ export class GameView extends Phaser.Scene {
         return {
             width: camera.width, height: camera.height,
             units: units.map(({ id, sprite, team }) => ({
-                id, team, cadre: sprite.frame.name, atlas: sprite.texture.key, miroir: sprite.flipX, ...bounds(sprite)
+                id, team, cadre: sprite.frame.name, atlas: sprite.texture.key, miroir: sprite.flipX,
+                ...bounds(this.emplacement(sprite)), affiche: bounds(sprite.getBounds())
             })),
             projectiles: this.tirs.map(({ cible, boule, trainee }) => ({
-                cible, boule: bounds(boule), trainee: bounds(trainee), angle: trainee.rotation
+                cible, boule: bounds(boule.getBounds()), trainee: bounds(trainee.getBounds()), angle: trainee.rotation
             })),
-            landmarks: this.landmarkSprites.map(bounds)
+            landmarks: this.landmarkSprites.map(sprite => bounds(sprite.getBounds()))
         };
+    }
+
+    // L’emplacement réservé reste stable pendant les changements de texture.
+    private emplacement(sprite: Phaser.GameObjects.Sprite): Phaser.Geom.Rectangle {
+        const taille = this.taillesPestouille.get(sprite);
+        if (taille === undefined) return sprite.getBounds();
+        const { realWidth, realHeight } = sprite.frame;
+        const scale = taille / Math.max(realWidth, realHeight);
+        const width = scale * realWidth, height = scale * realHeight;
+        return new Phaser.Geom.Rectangle(sprite.x - width / 2, sprite.y - height, width, height);
+    }
+
+    private tailleHeros(sprite: Phaser.GameObjects.Sprite, taille: number, pestouille: boolean): void {
+        const profil = pestouille ? this.profils.get(sprite.texture.key)?.get(sprite.frame.name) : undefined;
+        if (profil) {
+            this.taillesPestouille.set(sprite, taille);
+            ajusterPestouille(sprite, taille, profil);
+        } else {
+            sprite.setScale(taille / Math.max(sprite.frame.realWidth, sprite.frame.realHeight));
+        }
+    }
+
+    private suivreAnimation(sprite: Phaser.GameObjects.Sprite, update: () => void): void {
+        const { ANIMATION_START, ANIMATION_UPDATE, ANIMATION_RESTART } = Phaser.Animations.Events;
+        sprite.on(ANIMATION_START, update).on(ANIMATION_UPDATE, update).on(ANIMATION_RESTART, update);
     }
 
     private sprite(name: string, x: number, y: number, size: number, sheet?: string): Phaser.GameObjects.Sprite {
@@ -228,12 +257,11 @@ export class GameView extends Phaser.Scene {
                 const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(member.definitionId);
                 hero = this.sprite(name, targetX, targetY, heroSize);
                 const sprite = hero;
-                sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, () => {
-                    sprite.setScale(heroSize / Math.max(sprite.frame.realWidth, sprite.frame.realHeight));
-                });
+                this.suivreAnimation(sprite, () => { this.tailleHeros(sprite, heroSize, Boolean(pose)); });
                 this.partySprites.set(member.id, hero);
             }
             const sprite = hero.setDepth(targetY);
+            this.tailleHeros(sprite, heroSize, Boolean(pose));
             if (pose) sprite.setFlipX(pose.flip);
             const idle = region === 'temple'
                 ? reposDirectionnel[member.id]?.[this.facing] ?? pose?.animation ?? art?.idle
@@ -321,7 +349,7 @@ export class GameView extends Phaser.Scene {
             ...enemies.map(({ id, sprite }) => ({ id, sprite, team: 'enemy' as const }))
         ];
         const placements = new Map<Phaser.GameObjects.Sprite, () => void>();
-        for (const sprite of heroes) sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, () => { placements.get(sprite)?.(); });
+        for (const sprite of heroes) this.suivreAnimation(sprite, () => { placements.get(sprite)?.(); });
         const presentation = this.gameData.presentation;
         const leader = heroes[players.findIndex(unit => unit.id === presentation?.leader)];
         const targets = vol && presentation ? ciblesSouffle(action, events, presentation.leader, presentation.breath) : [];
@@ -334,7 +362,7 @@ export class GameView extends Phaser.Scene {
         let progress = vol?.fige ? 0.5 : this.reduced ? 1 : 0;
         let direction: Facing | undefined;
         const centre = (sprite: Phaser.GameObjects.Sprite) => {
-            const box = sprite.getBounds();
+            const box = this.emplacement(sprite);
             return { x: box.centerX, y: box.centerY };
         };
         const positionProjectiles = (): void => {
@@ -356,26 +384,26 @@ export class GameView extends Phaser.Scene {
                 return trajetSouffle(depart, arrivee, id);
             });
         };
-        leader?.on(Phaser.Animations.Events.ANIMATION_UPDATE, positionProjectiles);
+        if (leader) this.suivreAnimation(leader, positionProjectiles);
         this.cameraFrame = () => {
             const camera = this.cameras.main;
             const zoom = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
             const formation = battleFormation(camera.width, camera.height, this.battleInsets(), heroes.length);
             camera.setZoom(zoom).centerOn(WIDTH / 2, HEIGHT / 2);
-            const place = (sprite: Phaser.GameObjects.Sprite, { x, bottom, size }: ReturnType<typeof formation.hero>) => (): void => {
+            const place = (sprite: Phaser.GameObjects.Sprite, { x, bottom, size }: ReturnType<typeof formation.hero>, pestouille = false) => (): void => {
                 const frame = sprite.frame;
                 const scale = size / (zoom * Math.max(frame.realWidth, frame.realHeight));
                 const pivotX = x + (sprite.originX - 0.5) * frame.realWidth * scale * zoom;
-                const pivotY = bottom - (1 - sprite.originY) * frame.realHeight * scale * zoom;
+                const pivotY = pestouille ? bottom : bottom - (1 - sprite.originY) * frame.realHeight * scale * zoom;
                 sprite.setPosition(WIDTH / 2 + (pivotX - camera.width / 2) / zoom, HEIGHT / 2 + (pivotY - camera.height / 2) / zoom);
-                sprite.setScale(scale);
+                this.tailleHeros(sprite, size / zoom, pestouille);
             };
             const enemySlots = enemies.map(({ boss }, i) => formation.enemy(i, boss, enemies.length));
             enemies.forEach(({ sprite }, i) => { place(sprite, enemySlots[i]!)(); });
             const rapprochement = avanceRangee(formation.hero(0), enemySlots);
             heroes.forEach((sprite, i) => {
                 const slot = formation.hero(i);
-                placements.set(sprite, place(sprite, { ...slot, bottom: slot.bottom - rapprochement }));
+                placements.set(sprite, place(sprite, { ...slot, bottom: slot.bottom - rapprochement }, sprite === leader));
             });
             for (const update of placements.values()) update();
             const target = shots[0];

@@ -1,5 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { ecran, ouvrir, type BoiteSprite } from './ecrans-outils';
+import { mesurerOpacite, releverSprites } from './opacite-sprites';
 import { activer } from './outils';
 
 async function joindreCapture(page: Page, info: TestInfo, nom: string, cadre: string): Promise<void> {
@@ -95,6 +96,57 @@ for (const { width, height, projet, bouleAvant } of formats) {
             expect.soft(Math.min(boule.width, boule.height)).toBeGreaterThanOrEqual(bouleAvant * 2);
             expect.soft(trainee?.width).toBeGreaterThan(0);
             expect.soft(angle ?? Number.NaN).toBeCloseTo(Math.atan2(vol.arrivee.y - vol.depart.y, vol.arrivee.x - vol.depart.x), 4);
+        });
+
+        test('hauteur opaque du souffle de dos et du repos dans le même combat', async ({ page }, info) => {
+            await ouvrir(page, ecran('combat'));
+            const cliquer = (selecteur: string) => activer(page, info, page.locator(`#actions ${selecteur}`));
+            await cliquer('[data-cmd=skills]');
+            await cliquer('[data-skill=fire_breath]');
+            await cliquer('[data-target=mossling-1]');
+            await cliquer('[data-cmd=defend]');
+            await cliquer('[data-cmd=defend]');
+
+            const repos = await page.evaluate(releverSprites, false);
+            if (!repos) throw new Error('Repos absent');
+            expect(repos.rendu.units.find(s => s.id === 'pestouille')?.cadre).toMatch(/idle/);
+            const [preuve] = await Promise.all([
+                page.waitForFunction(releverSprites, true, { timeout: 10_000 }),
+                cliquer('[data-cmd=defend]')
+            ]);
+            const dos = await preuve.jsonValue();
+            await preuve.dispose();
+            if (!dos) throw new Error('Souffle absent');
+
+            const [auRepos, enAttaque] = await Promise.all([mesurerOpacite(page, repos), mesurerOpacite(page, dos)]);
+            await info.attach('hauteurs opaques', {
+                body: JSON.stringify({ auRepos, enAttaque }, null, 2), contentType: 'application/json'
+            });
+            const bas = (s: BoiteSprite) => s.y + s.height;
+            const dragonAuRepos = auRepos.find(s => s.id === 'pestouille')!;
+            const dragonDeDos = enAttaque.find(s => s.id === 'pestouille')!;
+            expect.soft(dragonDeDos.cadre).toMatch(/^sprite-pestouille-north-attack-/);
+            expect.soft(Math.abs(dragonDeDos.height / dragonAuRepos.height - 1)).toBeLessThanOrEqual(.10);
+            // Le panneau de commandes se replie au lancement. Reprojeter aussi le
+            // repos dans l’emplacement au départ du souffle pour comparer à échelle commune.
+            const reposAuDepart = dragonAuRepos.height * dragonDeDos.slot.height / dragonAuRepos.slot.height;
+            expect.soft(Math.abs(dragonDeDos.height / reposAuDepart - 1)).toBeLessThanOrEqual(.10);
+            // Avant le lot 21 (21150ae), le souffle latéral occupait 58 lignes,
+            // Borin et Nox au repos 59 et 54, avec des cadres et échelles identiques.
+            const proportionAvant = 58 / ((59 + 54) / 2);
+            for (const scene of [auRepos, enAttaque]) {
+                const dragon = scene.find(s => s.id === 'pestouille')!;
+                const borin = scene.find(s => s.id === 'borin')!;
+                const nox = scene.find(s => s.id === 'nox')!;
+                const reference = (borin.height + nox.height) / 2;
+                expect.soft(Math.abs(dragon.height / reference / proportionAvant - 1)).toBeLessThanOrEqual(.10);
+                expect.soft(Math.abs(bas(dragon) - bas(borin.slot))).toBeLessThanOrEqual(4);
+                for (const autre of scene.filter(s => s !== dragon)) {
+                    const ecart = Math.max(autre.x - dragon.x - dragon.width, dragon.x - autre.x - autre.width,
+                        autre.y - bas(dragon), dragon.y - bas(autre));
+                    expect.soft(ecart).toBeGreaterThanOrEqual(4);
+                }
+            }
         });
 
         test('le souffle joué touche le corps visé puis libère les commandes', async ({ page }, info) => {

@@ -4,6 +4,7 @@
 |---|---|---|---|
 | rendu, entrées | `apps/web/`, `packages/renderer-phaser/` | Phaser 4 | [rendu-et-interface](rendu-et-interface.md), [habillage-adaptatif](habillage-adaptatif.md) |
 | souffle de Pestouille en combat | `packages/renderer-phaser/src/souffle.ts`, `view.ts` | Phaser (sprites et tweens) | [rendu-du-souffle](rendu-du-souffle.md), [projectile-combat](projectile-combat.md) |
+| échelle de Pestouille | `packages/renderer-phaser/src/echelle-pestouille.ts` | Phaser, Canvas 2D | [echelle-visible-pestouille](echelle-visible-pestouille.md) |
 | hasard, empreinte | `packages/core/src/rng.ts`, `hash.ts`, `sha256.ts` | algorithmes publiés | [rng](rng.md), [empreinte-sauvegarde](empreinte-sauvegarde.md) |
 | combat, versions de règles | `packages/combat/src/combat*.ts` | — (règles propres au jeu) | [combat-versionne](combat-versionne.md) |
 | progression, quêtes | `packages/characters/src/progression.ts`, `quests.ts` | — | [progression-et-quetes](progression-et-quetes.md) |

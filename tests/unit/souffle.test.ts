@@ -19,7 +19,8 @@ class SpriteTemoin {
     height = 100;
     originX = 0.5;
     originY = 0.5;
-    frame = { realWidth: 100, realHeight: 100 };
+    get frame() { return { name: this.name, realWidth: this.width, realHeight: this.height }; }
+    get texture() { return { key: this.key }; }
     scale = 1;
     destroy = vi.fn();
 

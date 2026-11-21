@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import { ecran, ouvrir } from './ecrans-outils';
+import { mesurerOpacite, releverSprites } from './opacite-sprites';
 import { activer } from './outils';
 
 interface Boite { x: number; y: number; width: number; height: number }
@@ -44,9 +45,9 @@ async function mesurerSprites(page: Page, nombre: number) {
     await expect(canvas).toBeVisible();
     await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()?.units.length)).toBe(nombre);
     await page.evaluate(() => new Promise<number>(resolve => requestAnimationFrame(resolve)));
-    const rendu = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites());
-    if (!rendu) throw new Error('Caméra Phaser indisponible');
-    const dom = await boite(canvas);
+    const releve = await page.evaluate(releverSprites, false);
+    if (!releve) throw new Error('Caméra Phaser indisponible');
+    const { rendu, canevas: dom } = releve;
     const scene = await boite(page.locator('#scene'));
     expect(Math.abs(dom.height - scene.height)).toBeLessThanOrEqual(1);
     expect(Math.abs(dom.width - scene.width)).toBeLessThanOrEqual(1);
@@ -63,10 +64,21 @@ async function mesurerSprites(page: Page, nombre: number) {
         expect(droite(sprite)).toBeLessThanOrEqual(droite(dom) + 1);
         expect(bas(sprite)).toBeLessThanOrEqual(bas(dom) + 1);
     }
+    const reperes = rendu.landmarks.map(projeter);
+    const peints = await mesurerOpacite(page, releve);
+    const pestouille = peints.find(sprite => sprite.id === 'pestouille')!;
+    expect(pestouille.x).toBeGreaterThanOrEqual(dom.x - 1);
+    expect(pestouille.y).toBeGreaterThanOrEqual(dom.y - 1);
+    expect(droite(pestouille)).toBeLessThanOrEqual(droite(dom) + 1);
+    expect(bas(pestouille)).toBeLessThanOrEqual(bas(dom) + 1);
+    for (const autre of [...peints.filter(sprite => sprite !== pestouille), ...reperes]) {
+        expect(ecart(pestouille, autre)).toBeGreaterThanOrEqual(4);
+    }
     return {
+        pestouille,
         heros: sprites.filter(s => s.team === 'hero'),
         ennemis: sprites.filter(s => s.team === 'enemy'),
-        reperes: rendu.landmarks.map(projeter)
+        reperes
     };
 }
 
@@ -148,7 +160,7 @@ for (const [width, height, projet] of formats) {
             await ouvrir(page, ecran('village'));
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene, actions);
-            const { heros, reperes } = await mesurerSprites(page, 4);
+            const { heros, reperes, pestouille } = await mesurerSprites(page, 4);
             if (width < 800) {
                 const [a, b, c, d] = fiches;
                 expect([b!.y, d!.y]).toEqual([a!.y, c!.y]);
@@ -167,8 +179,12 @@ for (const [width, height, projet] of formats) {
             const cibles = await Promise.all((await page.locator('#actions button:visible, #entete button:visible').all()).map(boite));
             expect(Math.min(...cibles.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
             mesurerRangee(heros);
+            expect(Math.abs(bas(pestouille) - bas(heros[0]!))).toBeLessThanOrEqual(4);
+            expect(pestouille.y).toBeGreaterThanOrEqual(scene.y + scene.height / 2);
+            expect(bas(pestouille)).toBeLessThanOrEqual(hud.y);
             expect(reperes.length).toBeGreaterThan(0);
             const bourse = await boite(page.locator('#hud .bourse'));
+            expect(ecart(pestouille, bourse)).toBeGreaterThanOrEqual(0);
             const ecarts = heros.flatMap((hero, i) => {
                 expect(hero.y).toBeGreaterThanOrEqual(scene.y + scene.height / 2);
                 expect(bas(hero)).toBeLessThanOrEqual(hud.y);
@@ -179,14 +195,14 @@ for (const [width, height, projet] of formats) {
             expect(ecartMinimal).toBeGreaterThanOrEqual(4);
             const directions = await boite(page.locator('#actions .directions'));
             expect(directions.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
-            await noter(info, 'mesures du village', { scene, canvas, hauteurVisible, partVisible, hud, fiches, textes, actions, cibles, directions, heros, reperes, ecartMinimal });
+            await noter(info, 'mesures du village', { scene, canvas, hauteurVisible, partVisible, hud, fiches, textes, actions, cibles, directions, heros, pestouille, reperes, ecartMinimal });
         });
 
         test('combat : quatre héros alignés, camps disjoints et six actions encadrées contre les fiches', async ({ page }, info) => {
             await ouvrir(page, ecran('combat'));
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene, actions);
-            const { heros, ennemis } = await mesurerSprites(page, 6);
+            const { heros, ennemis, pestouille } = await mesurerSprites(page, 6);
             expect(heros).toHaveLength(4);
             expect(ennemis).toHaveLength(2);
             const sprites = [...heros, ...ennemis];
@@ -195,6 +211,9 @@ for (const [width, height, projet] of formats) {
             }
             const bases = heros.map(bas);
             expect(Math.max(...bases) - Math.min(...bases)).toBeLessThanOrEqual(4);
+            expect(Math.abs(bas(pestouille) - bases[0]!)).toBeLessThanOrEqual(4);
+            expect(pestouille.y).toBeGreaterThanOrEqual(Math.max(...ennemis.map(bas)) + 4);
+            expect(bas(pestouille)).toBeLessThanOrEqual(hud.y);
             const hauteurs = heros.map(hero => hero.height);
             const videAvant = width === 390 ? 194.16 : width === 360 ? 112.71 : 8;
             const vide = Math.min(...heros.map(hero => hero.y)) - Math.max(...ennemis.map(bas));
@@ -236,7 +255,7 @@ for (const [width, height, projet] of formats) {
             expect(cases[3]!.y).toBeGreaterThanOrEqual(bas(cases[0]!));
             const couleur = await page.locator('[data-cmd="attack"]').evaluate(el => getComputedStyle(el).backgroundColor);
             expect(couleur).toBe('rgb(29, 80, 145)');
-            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, textes, heros, ennemis, bases, hauteurs, hauteurCible });
+            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, textes, heros, pestouille, ennemis, bases, hauteurs, hauteurCible });
         });
 
         test('dialogue : portrait chargé, pleine largeur et passage à la réplique suivante', async ({ page }, info) => {
