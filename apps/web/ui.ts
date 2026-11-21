@@ -248,6 +248,7 @@ export class Panel {
         const a = this.root.querySelector<HTMLElement>('#actions');
         if (!a) return;
         a.hidden = false;
+        a.classList.toggle('panneau-bois', Boolean(s.battle));
         const previous = document.activeElement instanceof HTMLElement && a.contains(document.activeElement) ? document.activeElement : undefined;
         // Rôle de la commande focalisée : ses attributs data-* (data-go, data-dir, data-cmd, data-target…), puis son libellé.
         const role = previous ? Object.entries(previous.dataset).filter(([k]) => k !== 'sprite' && !k.startsWith('e2e')) : [];
@@ -400,9 +401,10 @@ export class Panel {
         p.hidden = !this.fiche;
         delete p.dataset.ecran;
         delete p.dataset.interlocuteur;
+        const modale = this.fiche !== undefined && modales.includes(this.fiche);
+        p.classList.toggle('panneau-bois', modale);
         if (!this.fiche) return;
         p.dataset.ecran = this.fiche;
-        const modale = modales.includes(this.fiche);
         this.menuButton.disabled = this.fiche === 'inventaire';
         p.toggleAttribute('data-modale', modale);
         if (modale) {
@@ -419,8 +421,8 @@ export class Panel {
         p.setAttribute('aria-labelledby', titleElement.id);
         titleElement.hidden = this.fiche === 'dialogue';
         if (!modale) p.append(titleElement);
-        if (this.fiche !== 'dialogue') {
-            const frame = spriteImage(modale ? 'cadre-bois' : 'case-inventaire');
+        if (!modale && this.fiche !== 'dialogue') {
+            const frame = spriteImage('case-inventaire');
             frame.classList.add('cadre');
             p.append(frame);
         }
@@ -689,10 +691,11 @@ export class Panel {
         fiche.append(portrait, infos);
         contenu.append(fiche);
         const row = node('div', undefined, 'rangee');
-        const oui = button('', () => { const accept = this.onRecruit; this.fermer(p); accept?.(); }, { 'data-recruter': 'oui' });
-        const non = button('', () => { this.fermer(p); }, { 'data-recruter': 'non' });
-        oui.append(spriteImage('bouton-oui'), node('span', 'Oui'));
-        non.append(spriteImage('bouton-non'), node('span', 'Non'));
+        const oui = button('', () => { const accept = this.onRecruit; this.fermer(p); accept?.(); },
+            { 'data-recruter': 'oui', 'aria-label': 'Oui' });
+        const non = button('', () => { this.fermer(p); }, { 'data-recruter': 'non', 'aria-label': 'Non' });
+        oui.append(spriteImage('bouton-oui'));
+        non.append(spriteImage('bouton-non'));
         row.append(oui, non);
         contenu.append(row);
     }
@@ -747,7 +750,8 @@ export class Panel {
             list.append(entry);
         };
         reward('parchemin-quete', `${rewards.xp} XP`);
-        reward('cristal-luciole', `${rewards.gold ?? 0} cristaux`);
+        const gold = rewards.gold ?? 0;
+        if (gold > 0) reward('cristal-luciole', `${gold} cristaux`);
         for (const item of rewards.items) reward(itemArt(item), d.names[item] ?? item);
         for (const { itemId, quantity } of rewards.itemStacks ?? []) {
             reward(itemArt(itemId), `${d.names[itemId] ?? itemId} × ${quantity}`);
@@ -882,15 +886,30 @@ export class Panel {
         };
         const items = Object.values(d.rules.items).filter(item => (b.inventory[item.id] ?? 0) > 0);
         if (!pick) {
+            const boss = b.units.some(u => u.boss);
             const skills = (hero.skills ?? []).filter(k => k !== d.presentation?.basicAttack);
+            const recrutable = hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0);
             row.append(button('Attaque', () => { this.changerCommande(s, d, { kind: 'attack' }); }, { 'data-cmd': 'attack' }));
-            if (skills.length > 0) row.append(button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' }));
-            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' }));
-            row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
-            if (hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
-                row.append(button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' }));
+            if (boss || skills.length) {
+                const skill = button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' });
+                skill.disabled = skills.length === 0;
+                row.append(skill);
             }
-            if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
+            if (boss || items.length) {
+                const count = items.reduce((total, item) => total + (b.inventory[item.id] ?? 0), 0);
+                const item = button(`Objet (${count})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' });
+                item.disabled = count === 0;
+                row.append(item);
+            }
+            row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
+            if (boss || recrutable) {
+                const soothe = button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' });
+                soothe.disabled = !recrutable;
+                row.append(soothe);
+            }
+            const flee = button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' });
+            flee.disabled = boss;
+            row.append(flee);
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
             for (const k of (hero.skills ?? []).filter(x => x !== d.presentation?.basicAttack)) {
                 const def = d.rules.skills[k];
@@ -921,9 +940,6 @@ export class Panel {
             targets(def?.target === 'ally' ? 'player' : 'enemy', t => ({ type: 'skill', actorId: hero.id, skillId: pick.skillId, targetId: t.id }));
         }
         if (pick) row.append(button('Retour', () => { this.changerCommande(s, d, null); }, { 'data-cmd': 'back' }));
-        const frame = spriteImage('cadre-bois');
-        frame.classList.add('cadre');
-        a.prepend(frame);
         a.append(row);
     }
 }

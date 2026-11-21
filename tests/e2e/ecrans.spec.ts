@@ -110,7 +110,9 @@ for (const [width, height] of [[390, 844], [360, 740], [1280, 800]] as const) {
             expect(modale!.width, id).toBeGreaterThanOrEqual(width * (width < 800 ? .70 : .50));
             expect(Math.abs(modale!.x + modale!.width / 2 - width / 2), id).toBeLessThan(1);
             expect(Math.abs(modale!.y + modale!.height / 2 - height / 2), id).toBeLessThan(1);
-            await expect(page.getByRole('dialog').locator('[data-sprite="cadre-bois"]')).toBeVisible();
+            const cadre = page.getByRole('dialog').and(page.locator('.panneau-bois'));
+            await expect(cadre).toBeVisible();
+            await expect(cadre).toHaveCSS('border-top', '4px solid rgb(154, 89, 37)');
         }
     });
 }

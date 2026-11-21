@@ -114,6 +114,7 @@ export class GameView extends Phaser.Scene {
             const bottomRight = camera.matrixCombined.transformPoint(box.right, box.bottom);
             return { x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
         };
+        const unitSprites = new Set(units.map(({ sprite }) => sprite));
         return {
             width: camera.width, height: camera.height,
             units: units.map(({ id, sprite, team }) => ({
@@ -123,7 +124,12 @@ export class GameView extends Phaser.Scene {
             projectiles: this.tirs.map(({ cible, boule, trainee }) => ({
                 cible, boule: bounds(boule.getBounds()), trainee: bounds(trainee.getBounds()), angle: trainee.rotation
             })),
-            landmarks: this.landmarkSprites.map(sprite => bounds(sprite.getBounds()))
+            landmarks: this.landmarkSprites.map(sprite => bounds(sprite.getBounds())),
+            decor: this.children.list.flatMap(child => {
+                if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || !child.willRender(camera)
+                    || child.depth < 0 || unitSprites.has(child)) return [];
+                return [bounds(child.getBounds())];
+            })
         };
     }
 
@@ -208,7 +214,7 @@ export class GameView extends Phaser.Scene {
 
     private world(s: GameState, position: GridPosition, action?: GameAction): void {
         const region = regionOf(s.node);
-        const background = explorationBackground(region, s.node === this.gameData.presentation?.camp);
+        const background = explorationBackground(region);
         const poses = region === 'temple' ? posesSecondaires.temple : region === 'forest' ? posesSecondaires.forest : posesSecondaires.village;
         const { key, frame } = texture(background);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
@@ -266,6 +272,11 @@ export class GameView extends Phaser.Scene {
         const previous = this.previousPosition;
         const moving = previous?.mapId === map.id && !samePoint(previous.at, position.at);
         const formation = explorationFormation(x, s.party.length, bounds, heroSize);
+        const dimensionner = (sprite: Phaser.GameObjects.Sprite, meneur: boolean): void => {
+            this.tailleHeros(sprite, heroSize, meneur);
+            // Les cadres directionnels peuvent déborder de la case réservée de la rangée.
+            if (region === 'forest' && sprite.displayWidth > heroSize) sprite.displayWidth = heroSize;
+        };
         s.party.forEach((member, index) => {
             const targetX = formation.x(index), targetY = rowY;
             const art = heroArt(member.id);
@@ -275,11 +286,11 @@ export class GameView extends Phaser.Scene {
                 const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(member.definitionId);
                 hero = this.sprite(name, targetX, targetY, heroSize);
                 const sprite = hero;
-                this.suivreAnimation(sprite, () => { this.tailleHeros(sprite, heroSize, Boolean(pose)); });
+                this.suivreAnimation(sprite, () => { dimensionner(sprite, Boolean(pose)); });
                 this.partySprites.set(member.id, hero);
             }
             const sprite = hero.setDepth(targetY);
-            this.tailleHeros(sprite, heroSize, Boolean(pose));
+            dimensionner(sprite, Boolean(pose));
             if (pose) sprite.setFlipX(pose.flip);
             const idle = region === 'temple'
                 ? reposDirectionnel[member.id]?.[this.facing] ?? pose?.animation ?? art?.idle

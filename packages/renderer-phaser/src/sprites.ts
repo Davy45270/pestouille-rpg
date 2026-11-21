@@ -175,8 +175,8 @@ export const backgrounds = {
     village: 'fond-village', forest: 'fond-foret', camp: 'fond-campement', temple: 'fond-temple', battle: 'fond-combat-foret', boss: 'fond-combat-roncier'
 } as const;
 
-export const explorationBackground = (region: string, camp = false): string =>
-    camp ? backgrounds.camp : region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
+export const explorationBackground = (region: string): string =>
+    region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
 
 export const landmarks: Readonly<Record<string, readonly string[]>> = {
     'village.place': ['pnj-sage', 'pnj-fillette', 'panneau'],
@@ -224,7 +224,7 @@ export const menuArt = {
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',
-    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'cadre-bois', 'bouton-oui', 'bouton-non', 'aubepin-portrait', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
+    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'bouton-oui', 'bouton-non', 'aubepin-portrait', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
     'metier-guerrier', 'metier-mage', 'metier-eclaireur', 'metier-sage'] as const;
 
 export const usedTextures: readonly string[] = [

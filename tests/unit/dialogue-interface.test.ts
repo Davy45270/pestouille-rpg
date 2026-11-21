@@ -18,7 +18,15 @@ class ElementTemoin {
     readonly dataset: Record<string, string> = {};
     readonly attributes: Record<string, string> = {};
     readonly style = { setProperty: vi.fn() };
-    readonly classList = { add: vi.fn() };
+    className = '';
+    readonly classList = {
+        add: vi.fn(),
+        toggle: (nom: string, present: boolean) => {
+            const classes = this.className.split(/\s+/u).filter(classe => classe && classe !== nom);
+            if (present) classes.push(nom);
+            this.className = classes.join(' ');
+        }
+    };
     readonly controls: Map<string, ElementTemoin> = new Map();
     get textContent(): string {
         return this.childNodes.map(child => typeof child === 'string' ? child : child.textContent).join('');
@@ -155,16 +163,28 @@ it('les trois fiches sont des modales à cadre bois avec leurs commandes et cont
         panel.ouvrir(id, state, data, cible);
         expect(fiche.attributes).toMatchObject({ 'data-modale': '', role: 'dialog', 'aria-modal': 'true' });
         const contenu = fiche.descendants();
-        expect(contenu.some(el => el.dataset.sprite === 'cadre-bois')).toBe(true);
+        expect(fiche.className.split(/\s+/u)).toContain('panneau-bois');
         if (id === 'recrutement') {
             expect(contenu.filter(el => el.tag === 'button').map(el => el.attributes['data-recruter'])).toEqual(['oui', 'non']);
             expect(contenu.flatMap(el => el.dataset.sprite ?? [])).toEqual(expect.arrayContaining(['bouton-oui', 'bouton-non']));
         } else {
             expect(contenu.some(el => el.tag === 'button' && el.textContent === 'Fermer')).toBe(true);
             const liste = contenu.find(el => el.tag === 'ul');
-            expect(liste?.childElementCount).toBeGreaterThan(id === 'inventaire' ? 7 : 2);
+            if (id === 'inventaire') expect(liste?.childElementCount).toBeGreaterThan(7);
+            else expect(liste?.children.map(el => el.textContent)).toEqual(['180 XP', 'Première flamme']);
         }
     }
+});
+
+it('la victoire affiche les cristaux lorsque la récompense en contient', () => {
+    const { panel, fiche } = interfaceTemoin();
+    const { state } = rejeu('victoire', data);
+    const mvp = data.mvpQuest?.id === state.quest.questId ? data.mvpQuest : undefined;
+    panel.ouvrir('victoire', state, mvp
+        ? { ...data, mvpQuest: { ...mvp, rewards: { ...mvp.rewards, gold: 3 } } }
+        : { ...data, quest: { ...data.quest, rewards: { ...data.quest.rewards, gold: 3 } } });
+    expect(fiche.descendants().find(el => el.className === 'recompenses')?.children.map(el => el.textContent))
+        .toEqual(['180 XP', '3 cristaux', 'Première flamme']);
 });
 
 

@@ -14,7 +14,7 @@ function intersection(a: BoiteSprite, b: BoiteSprite): number {
 
 async function boite(element: Locator): Promise<BoiteSprite> {
     const mesure = await element.boundingBox();
-    if (!mesure) throw new Error(`Boîte absente : ${element}`);
+    if (!mesure) throw new Error(`Boîte absente : ${element.toString()}`);
     return mesure;
 }
 
@@ -30,14 +30,16 @@ test('[D1] les fonds de la forêt sont sans personnages et les sprites restent d
             const fond = () => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.sprites()
                 .map(({ cle }) => cle.replace(/^sprite-/u, '')).filter(cle => cle.startsWith('fond-')));
             await expect.poll(fond).toHaveLength(1);
-            expect.soft(await fond(), rejeu).toEqual([expect.stringMatching(/^fond-(village|foret|temple)$/u)]);
+            const fonds = await fond();
+            expect.soft(fonds, rejeu).toEqual([expect.stringMatching(/^fond-(village|foret|temple)$/u)]);
+            if (rejeu === 'foret') expect.soft(fonds, 'fond au campement').toEqual(['fond-foret']);
             const rendu = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites());
             expect(rendu).toBeTruthy();
             if (!rendu) continue;
             const heros = rendu.units.filter(({ team }) => team === 'hero').map(sprite => sprite.affiche ?? sprite);
             expect(heros).toHaveLength(4);
             const canevas = { x: 0, y: 0, width: rendu.width, height: rendu.height };
-            for (const sprite of [...heros, ...rendu.landmarks]) {
+            for (const sprite of [...heros, ...rendu.decor]) {
                 expect(intersection(sprite, canevas) / (canevas.width * canevas.height), rejeu).toBeLessThanOrEqual(.25);
             }
             for (const [index, hero] of heros.entries()) {
@@ -51,6 +53,8 @@ test('[D2] les six commandes du Roncier sont visibles et atteignables sans défi
     for (const format of formats) {
         await page.setViewportSize(format);
         await ouvrir(page, ecran('boss'));
+        await expect(page.getByRole('button', { name: 'Fuite', exact: true })).toBeDisabled();
+        expect(await page.locator('#actions').evaluate(el => [window.scrollY, el.scrollTop])).toEqual([0, 0]);
         const commandes = page.locator('#actions .commandes-principales button');
         const mesures = await commandes.evaluateAll(boutons => boutons.map(bouton => {
             const { left, top, right, bottom, width, height } = bouton.getBoundingClientRect();
@@ -66,7 +70,7 @@ test('[D2] les six commandes du Roncier sont visibles et atteignables sans défi
                 }
             }
             const cible = document.elementFromPoint(left + width / 2, top + height / 2);
-            return { commande: bouton.textContent?.trim(), left, top, right, bottom, width, height, rognages, atteint: bouton.contains(cible) };
+            return { commande: bouton.textContent.trim(), left, top, right, bottom, width, height, rognages, atteint: bouton.contains(cible) };
         }));
         expect.soft(mesures.map(m => m.commande)).toEqual(['Attaque', 'Compétence', expect.stringMatching(/^Objet\b/u), 'Défense', 'Apaiser', 'Fuite']);
         for (const { commande, left, top, right, bottom, width, height, rognages, atteint } of mesures) {
@@ -87,7 +91,7 @@ test('[D3] Oui et Non affichent uniquement le mot dessiné et gardent leur nom a
             const bouton = page.getByRole('button', { name: nom, exact: true });
             await expect(bouton).toBeVisible();
             const libelles = await bouton.locator('span:not(.illustration):visible').evaluateAll(spans => spans
-                .filter(span => span.textContent?.trim()).map(span => {
+                .filter(span => span.textContent.trim()).map(span => {
                     const { width, height } = span.getBoundingClientRect();
                     return { texte: span.textContent, width, height };
                 }));
@@ -119,6 +123,11 @@ test('[D4] les panneaux laissent la place au contenu et la victoire affiche les 
                 const gains = await contenu.locator('.recompenses li').allTextContents();
                 expect(gains.length).toBeGreaterThan(0);
                 expect.soft(gains.filter(gain => /(?:^|\s)0\s+\S|[×x]\s*0(?:\s|$)/u.test(gain))).toEqual([]);
+                const icones = await Promise.all((await contenu.locator('.recompenses .illustration').all()).map(boite));
+                expect(icones).toHaveLength(gains.length);
+                for (const [index, icone] of icones.entries()) {
+                    for (const autre of icones.slice(index + 1)) expect(intersection(icone, autre)).toBe(0);
+                }
             }
         }
     }

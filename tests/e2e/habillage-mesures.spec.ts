@@ -229,9 +229,9 @@ for (const [width, height, projet] of formats) {
             }
             const titre = await boite(page.locator('#actions [data-hero]'));
             expect(titre.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
-            const cadre = page.locator('#actions > [data-sprite="cadre-bois"]');
+            const cadre = page.locator('#actions.panneau-bois');
             await expect(cadre).toBeVisible();
-            expect(await cadre.evaluate(el => getComputedStyle(el).backgroundImage)).toContain('m02-bois.webp');
+            await expect(cadre).toHaveCSS('border-top', '4px solid rgb(154, 89, 37)');
             const commandes = page.locator('.commandes-principales');
             const grille = await commandes.evaluate(el => {
                 const style = getComputedStyle(el);

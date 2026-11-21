@@ -120,7 +120,8 @@ it('les commandes de combat sont encadrées en grille de trois colonnes sur deux
     expect(valeur(regles('#actions .commandes-principales')[0]!, 'grid-template-rows')).toBe('repeat(2, minmax(44px, auto))');
     const source = readFileSync('apps/web/ui.ts', 'utf8');
     const ui = source.slice(source.indexOf('private battle('));
-    expect(ui).toMatch(/spriteImage\('cadre-bois'\)[^]*a\.prepend\(frame\)/);
+    expect(source).toMatch(/a\.classList\.toggle\('panneau-bois', Boolean\(s\.battle\)\)/);
+    expect(valeur(regles('#actions.panneau-bois, #fiche.panneau-bois')[0]!, 'border')).toBe('4px solid #9a5925');
     expect(ui.match(/'data-cmd': '(attack|skills|items|defend|soothe|flee)'/g)).toHaveLength(6);
 });
 

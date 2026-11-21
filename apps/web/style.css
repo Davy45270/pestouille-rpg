@@ -90,6 +90,7 @@ h2 { font-size: 1.125rem; }
     background: linear-gradient(180deg, #101b3099, transparent 60%, #101b30dc);
 }
 #titre .rangee { position: relative; isolation: isolate; padding: 10px; }
+#titre button { font-size: 1.125rem; padding: 10px 16px; }
 #titre:not([hidden]) + #jeu .scene-habillee { grid-row: 1 / -1; }
 #embleme { width: min(96%, 550px, 55dvh); }
 #portraits {
@@ -222,17 +223,19 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #actions > :not(.cadre) + * { margin-top: 4px; }
 #actions .directions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #actions .rangee > button { padding-inline: 5px; }
+#actions.panneau-bois, #fiche.panneau-bois {
+    --ombre-panneau-bois: inset 0 0 0 1px #aa7345, 0 3px 9px #2a161580;
+    border: 4px solid #9a5925;
+    border-radius: 14px;
+    background: var(--parchemin);
+    color: var(--sur-or);
+    box-shadow: var(--ombre-panneau-bois);
+}
 [data-ecran="combat"] #actions {
-    position: relative;
-    isolation: isolate;
-    padding: 3px 10px 8px;
-    border: 1px solid var(--bord);
-    background: var(--panneau);
+    padding: 0 6px 4px;
 }
 [data-ecran="combat"] #actions > h2 {
-    padding-inline: 4px;
-    border-radius: 4px;
-    background: var(--panneau);
+    padding: 3px 4px 0;
 }
 [data-ecran="combat"] #hud {
     display: grid;
@@ -255,6 +258,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .commandes-combat button:focus-visible { outline-color: white; outline-offset: -4px; }
 .commandes-combat button { flex-direction: column; gap: 0; }
+.commandes-principales button:disabled { opacity: 1; background: #424954; }
 .commandes-combat .illustration { width: 26px; }
 .icones-commande { display: flex; align-items: center; gap: 4px; }
 .commandes-combat .icones-commande .illustration + .illustration { width: 18px; }
@@ -392,6 +396,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
     gap: 8px;
 }
+.recompenses {
+    max-width: 520px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+}
 .inventaire li, .recompenses li { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
 .inventaire li:not(.case) > span:last-child { background: var(--panneau); }
 .case { position: relative; display: grid; place-items: center; }
@@ -418,22 +426,15 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     margin: 0;
     padding: 0;
     display: block;
-    border: 0;
-    border-radius: 0;
-    background: var(--parchemin);
-    color: var(--sur-or);
-    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 40%);
+    box-shadow: var(--ombre-panneau-bois), 0 0 0 100vmax rgb(0 0 0 / 40%);
 }
-#fiche[data-modale] > .cadre { clip-path: none; }
 .contenu-modale {
     display: grid;
     gap: 10px;
     justify-items: start;
+    width: 100%;
     min-height: 42dvh;
-    margin: 8px 8%;
     padding: clamp(8px, 2vw, 22px);
-    background: var(--parchemin);
-    color: var(--sur-or);
 }
 .contenu-modale > h2 { justify-self: stretch; }
 #jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) :is(#hud, #journal),
@@ -453,21 +454,17 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .creature > div:last-child { padding: 6px; overflow-wrap: anywhere; }
 .portrait-creature { position: relative; isolation: isolate; display: grid; place-items: center; padding: 8px; }
 .portrait-creature .illustration:not(.cadre) { width: min(100%, 160px); }
-#fiche[data-ecran="recrutement"] .rangee { justify-self: stretch; }
+#fiche[data-ecran="recrutement"] .rangee { justify-self: stretch; justify-content: center; }
 #fiche button[data-recruter] {
-    position: relative;
-    isolation: isolate;
     flex: 1;
-    min-height: 56px;
+    max-width: 210px;
+    padding: 0;
     color: white;
     background: var(--couleur-reponse);
-    font-size: 1.25rem;
-    font-weight: bold;
 }
 #fiche button[data-recruter="oui"] { --couleur-reponse: #285b38; }
 #fiche button[data-recruter="non"] { --couleur-reponse: #453260; }
-[data-recruter] .illustration { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-[data-recruter] span:not(.illustration) { width: 68%; padding: 4px; background: var(--couleur-reponse); }
+[data-recruter] .illustration { width: 100%; min-height: 40px; }
 #fiche[data-ecran="victoire"] .contenu-modale { justify-items: center; }
 .nom-quete, .recompenses span:not(.illustration) { padding: 2px 4px; font-weight: bold; }
 .recompenses .illustration { width: clamp(64px, 9vw, 112px); }
@@ -480,6 +477,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 @media (max-width: 799px) {
     #actions .commandes-combat button { padding: 2px 1px; }
     .commandes-combat .illustration { width: 22px; }
+    #actions .commandes-principales .illustration { width: 18px; }
     #hud .niveau { display: none; }
     .membre { padding: 3px; gap: 3px; }
     #hud .membre > .illustration:not(.cadre) { width: 32px; }
