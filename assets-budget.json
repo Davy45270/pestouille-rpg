@@ -22,5 +22,9 @@
     "p02-pestouille.webp": 103424,
     "pestouille-north.webp": 56000,
     "pestouille-south.webp": 63000
+  },
+  "raisons": {
+    "totalWebpOctets": "1 725 000 → 1 750 000 o (HL-537 7-3156, HL-541) : la hausse vient uniquement des 38 cadres de face et de dos dessinés par David (HL-541), pestouille-north.webp +53 596 o et pestouille-south.webp +60 722 o, encodés sans perte au mieux (-lossless -m 6 -q 100 ; -exact mesuré plus lourd : 56 496 et 64 102 o). Total livré 1 742 516 o.",
+    "m02-fonds.webp": "89 → 120 Kio (HL-537 7-3156) : fond du Roncier découpé dans la zone exacte 532×168 au lieu de 290×134 (décision de David 7-3150) ; aucun encodage sans perte sous 89 Kio (near_lossless 0 : 93 234 o) ; budget total inchangé par ce fond (1 628 198 o sur 1 725 000 avant HL-541)."
   }
 }
