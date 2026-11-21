@@ -1037,3 +1037,13 @@ worker et précache 57 entrées. Le témoin d’architecture échoue avec un app
 inverse de core vers quests. Après retrait du témoin, les quatre contrôles d’architecture passent.
 
 L’[ordre exact des étapes Woodpecker](architecture.md#chaîne-de-qualité) est celui des fichiers de pipeline.
+
+## Lot 12 — Quatre directions de Pestouille
+
+| Exigences | Preuve |
+|---|---|
+| E269, E281 | `tests/unit/assets-chaine.test.ts` vérifie les tags déclarés, les quatre directions et le miroir ouest. |
+| E290 | Le même fichier résout chaque animation dans les atlas chargés. `tests/unit/grid-exploration.test.ts` vérifie le choix de la direction après un pas cardinal. Le rendu de la marche de face puis de dos a sa spec dans `tests/e2e/pestouille-directions.spec.ts`. |
+| E957 | `tests/unit/assets-chaine.test.ts` mesure le sprite dans le WebP livré à l’échelle de la planche 02 et vérifie son pivot. |
+| E958, E959, E960, E961 | Les quatre tests du même fichier vérifient individuellement les nombres de cadres et les cadences de face et de dos. |
+| E963 | Le test du validateur dans le même fichier injecte des erreurs d’alpha, de cadre et de pivot et vérifie leur détection. |

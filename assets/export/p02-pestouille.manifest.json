@@ -6,7 +6,10 @@
  "frames": "public/assets/p02-pestouille.json",
  "pixelScale": 1,
  "directions": [
-  "east"
+  "south",
+  "north",
+  "east",
+  "west"
  ],
  "animations": [
   "pestouille/attack",
@@ -153,5 +156,20 @@
   "sprite-pestouille-vol-b",
   "sprite-pestouille-vol-c"
  ],
- "license": "CC-BY-4.0 (dessins de David Sevin)"
+ "license": "CC-BY-4.0 (dessins de David Sevin)",
+ "variantes": {
+  "south": {
+   "atlas": "pestouille-south"
+  },
+  "north": {
+   "atlas": "pestouille-north"
+  },
+  "east": {
+   "atlas": "p02-pestouille",
+   "echelle": 0.75
+  },
+  "west": {
+   "miroir": "east"
+  }
+ }
 }

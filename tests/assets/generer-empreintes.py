@@ -68,14 +68,23 @@ def main():
                 if cadre.size != ref.size:
                     sys.exit(f"{cle}/{e['id']} : cadre {cadre.size}, recadrage {ref.size}")
                 a, r = cadre.load(), ref.load()
+                mesure = {}
+                if d.get("modele") == "noir-jpeg":
+                    # Aire de référence calculée depuis le JPEG seul, sans lire le masque livré.
+                    reference = decouper.projeter_noir_jpeg(P, e, d, seuil=32).getchannel("A")
+                    mesure["aire_reference"] = sum(reference.histogram()[128:])
+                    # Comparer les couleurs en pleine couverture pour exclure le dé-mélange du fond au bord.
+                    plein = decouper.projeter_noir_jpeg(P, e, d, seuil=36).getchannel("A").load()
                 for seuil in (255, 200, 128):
-                    pos = [(x, y) for y in range(ref.size[1]) for x in range(ref.size[0]) if a[x, y][3] >= seuil and r[x, y][3] >= 242]
+                    pos = [(x, y) for y in range(ref.size[1]) for x in range(ref.size[0])
+                           if a[x, y][3] >= seuil and r[x, y][3] >= 242 and
+                           (not mesure or plein[x, y] == 255)]
                     if len(pos) >= POINTS:
                         break
                 pas = len(pos) / POINTS
                 choisis = [pos[int(i * pas + pas / 2)] for i in range(POINTS)] if len(pos) >= POINTS else pos
                 sortie["cadres"].append({"atlas": cle, "id": e["id"], "planche": d["planche"], "boite": e["boite"],
-                                         "alpha_min": seuil, "points": [[x, y, *r[x, y][:3]] for x, y in choisis]})
+                                         "alpha_min": seuil, "points": [[x, y, *r[x, y][:3]] for x, y in choisis], **mesure})
     for p in prov:
         if p["origine"].startswith("redessiné"):
             w, h, x, y = (int(v) for v in p["boite"].replace("x", "+").split("+"))

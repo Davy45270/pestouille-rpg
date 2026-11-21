@@ -7,11 +7,16 @@ interface Listed { fichier: string; sha256: string; octets: number; licence: str
 interface Provenance { id: string; atlas: string; origine: string; licence: string }
 interface Rect { x: number; y: number; w: number; h: number }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { size: { w: number; h: number } } }
-interface Table { detoure: boolean; animations?: Record<string, { frames: string[] }>; elements: { id: string; detoure?: boolean }[] }
+interface Variant { atlas?: string; echelle?: number; miroir?: string }
+interface Table {
+    detoure: boolean; modele?: string; variantes?: Record<string, Variant>;
+    animations?: Record<string, { frames: string[] }>; elements: { id: string; ancre?: string; detoure?: boolean }[];
+}
 interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; license?: string;
     pixelScale: number; pivot?: { x: number; y: number }; directions: string[]; animations: string[];
     cadres: string[]; tags?: Record<string, { frames: string[]; durations: number[] }>;
+    variantes?: Record<string, Variant>;
 }
 export interface Budget { totalWebpOctets: number; maxWebpOctets: Record<string, number> }
 type Checks = Record<'empreintes' | 'licences' | 'manifestes' | 'tags' | 'cadres' | 'alpha' | 'provenance' | 'budget', string[]>;
@@ -111,6 +116,19 @@ export function checkAssets(root: string): Checks {
             const frames = Object.entries(sheet.frames);
             const { w, h } = sheet.meta.size;
             const tags = Object.keys(m.tags ?? {}).sort();
+            const source = new Map(table.elements.map(entry => [`sprite-${entry.id}`, entry]));
+            if (JSON.stringify(m.variantes) !== JSON.stringify(table.variantes)
+                || (m.variantes && JSON.stringify(Object.keys(m.variantes).sort()) !== JSON.stringify([...m.directions].sort()))) {
+                errors.manifestes.push(`${key} : variantes directionnelles incohérentes`);
+            }
+            if (table.variantes || table.modele === 'noir-jpeg') {
+                const poses = ['idle', 'walk', 'attack', 'hurt', 'breath', 'victory']
+                    .flatMap(name => m.tags?.[`pestouille/${name}`]?.frames ?? []);
+                if (m.pivot?.x !== 0.5 || m.pivot.y !== 1 ||
+                    poses.some(id => source.get(id)?.ancre !== 'bas')) {
+                    errors.manifestes.push(`${key} : pivot bas constant requis pour les cadres animés`);
+                }
+            }
             if (JSON.stringify(tags) !== JSON.stringify([...m.animations].sort()) ||
                 JSON.stringify(tags) !== JSON.stringify(Object.keys(table.animations ?? {}).sort()) ||
                 (key.endsWith('-heros') || key === 'p02-pestouille') && tags.length === 0) {
@@ -131,7 +149,6 @@ export function checkAssets(root: string): Checks {
             } catch (error) { errors.alpha.push(`${key}.webp : ${String(error)}`); }
             if (image && (image.width !== w || image.height !== h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON`);
             const origins = new Map(provenance.filter(entry => entry.atlas === m.atlas).map(entry => [entry.id, entry]));
-            const source = new Map(table.elements.map(entry => [`sprite-${entry.id}`, entry]));
             for (const [id, frame] of frames) {
                 if (!origins.has(id) || !source.has(id)) errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
                 if (!bounds(frame.frame, w, h)) errors.cadres.push(`${key}/${id} : cadre hors atlas`);

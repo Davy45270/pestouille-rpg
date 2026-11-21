@@ -1,5 +1,5 @@
 {
-  "totalWebpOctets": 1725000,
+  "totalWebpOctets": 1750000,
   "maxWebpOctets": {
     "e03-interface.webp": 23552,
     "e03-menu.webp": 5120,
@@ -19,6 +19,8 @@
     "m02-creatures.webp": 48128,
     "m02-fonds.webp": 122880,
     "p02-objets.webp": 7168,
-    "p02-pestouille.webp": 103424
+    "p02-pestouille.webp": 103424,
+    "pestouille-north.webp": 56000,
+    "pestouille-south.webp": 63000
   }
 }

@@ -1,0 +1,107 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.pestouille-north",
+ "source": "assets/source/pestouille-north.decoupe.json",
+ "atlas": "public/assets/pestouille-north.png",
+ "frames": "public/assets/pestouille-north.json",
+ "pixelScale": 1,
+ "directions": [
+  "north"
+ ],
+ "animations": [
+  "pestouille/attack",
+  "pestouille/hurt",
+  "pestouille/idle",
+  "pestouille/walk"
+ ],
+ "tags": {
+  "pestouille/idle": {
+   "frames": [
+    "sprite-pestouille-north-idle-a",
+    "sprite-pestouille-north-idle-b",
+    "sprite-pestouille-north-idle-c",
+    "sprite-pestouille-north-idle-d"
+   ],
+   "durations": [
+    166.66666666666666,
+    166.66666666666666,
+    166.66666666666666,
+    166.66666666666666
+   ]
+  },
+  "pestouille/walk": {
+   "frames": [
+    "sprite-pestouille-north-walk-a",
+    "sprite-pestouille-north-walk-b",
+    "sprite-pestouille-north-walk-c",
+    "sprite-pestouille-north-walk-d",
+    "sprite-pestouille-north-walk-e",
+    "sprite-pestouille-north-walk-f"
+   ],
+   "durations": [
+    125.0,
+    125.0,
+    125.0,
+    125.0,
+    125.0,
+    125.0
+   ]
+  },
+  "pestouille/attack": {
+   "frames": [
+    "sprite-pestouille-north-attack-a",
+    "sprite-pestouille-north-attack-b",
+    "sprite-pestouille-north-attack-c",
+    "sprite-pestouille-north-attack-d",
+    "sprite-pestouille-north-attack-e",
+    "sprite-pestouille-north-attack-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "pestouille/hurt": {
+   "frames": [
+    "sprite-pestouille-north-hurt-a",
+    "sprite-pestouille-north-hurt-b",
+    "sprite-pestouille-north-hurt-c"
+   ],
+   "durations": [
+    125.0,
+    125.0,
+    125.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-pestouille-north-attack-a",
+  "sprite-pestouille-north-attack-b",
+  "sprite-pestouille-north-attack-c",
+  "sprite-pestouille-north-attack-d",
+  "sprite-pestouille-north-attack-e",
+  "sprite-pestouille-north-attack-f",
+  "sprite-pestouille-north-hurt-a",
+  "sprite-pestouille-north-hurt-b",
+  "sprite-pestouille-north-hurt-c",
+  "sprite-pestouille-north-idle-a",
+  "sprite-pestouille-north-idle-b",
+  "sprite-pestouille-north-idle-c",
+  "sprite-pestouille-north-idle-d",
+  "sprite-pestouille-north-walk-a",
+  "sprite-pestouille-north-walk-b",
+  "sprite-pestouille-north-walk-c",
+  "sprite-pestouille-north-walk-d",
+  "sprite-pestouille-north-walk-e",
+  "sprite-pestouille-north-walk-f"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

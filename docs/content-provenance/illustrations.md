@@ -1,6 +1,6 @@
 # Provenance des illustrations
 
-Les planches de référence sont les six PNG attribués à David Sevin dans
+Les planches de référence sont les six PNG et les deux JPEG attribués à David Sevin dans
 `assets/provenance.json`. L’empreinte de chaque planche, la boîte de découpe, l’ancrage
 et les transformations accompagnent les cadres. Les illustrations sources restent
 dans le dossier des planches et ne sont pas incorporées au dépôt. Le dossier
@@ -28,6 +28,20 @@ Aseprite avec `-b --script-param manifeste=...` (JSON dans
 `--script-param sortie=...` (chemin du projet) et
 `--script tools/assets/projet-animation.lua`.
 
+Les tables `pestouille-south` (face) et `pestouille-north` (dos) décrivent chacune
+19 découpes JPEG sous la même licence que la planche 02. Les boîtes incluent le
+souffle et les petits effets. Le détourage retire le fond noir accessible depuis
+l’extérieur, conserve les pupilles et les plis fermés, puis réduit en tenant
+compte de l’alpha. Les deux atlas sont encodés en WebP sans perte pour préserver
+le contour après le détourage.
+
+Échelle de la planche 02, pas 32×32 : décision HL&#45;537 7-3150. La cellule
+commune fait 64×64 et le corps fait environ 45 pixels à cette échelle. Les
+cadres de profil existants sont ramenés à cette hauteur au rendu (45/60 de
+leur hauteur opaque nominale). Le pivot de rendu est (0,5 ; 1). Le manifeste
+`p02-pestouille` relie les quatre directions à leurs atlas et déclare le miroir
+de `east` pour `west`.
+
 Chaque atlas de référence dans `assets/export/` accompagne son PNG du JSON
 de cadres et d’une copie du manifeste de build. La chaîne les écrit ensemble.
 Les copies distribuées sont le WebP et son JSON de cadres dans `public/assets/`.
@@ -38,6 +52,7 @@ Les licences de l’outillage local sont celles des distributions utilisées.
 | --- | --- | --- |
 | Aseprite | EULA Aseprite | Projet éditable et atlas |
 | ImageMagick | ImageMagick | Découpe et normalisation |
+| Pillow | HPND | Détourage et mise à l’échelle des JPEG noirs |
 | rembg | MIT | Détourage |
 | oxipng | MIT | Optimisation PNG |
 | cwebp | BSD-3-Clause | Encodage WebP |

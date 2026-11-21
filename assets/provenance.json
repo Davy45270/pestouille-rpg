@@ -6417,6 +6417,880 @@
    ],
    "atlas": "public/assets/e04-icones.png",
    "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-idle-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    105,
+    125,
+    107,
+    15
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-idle-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    96,
+    129,
+    272,
+    11
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-idle-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    106,
+    126,
+    427,
+    14
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-idle-d",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    101,
+    123,
+    589,
+    17
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-walk-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    98,
+    123,
+    111,
+    172
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-walk-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    100,
+    120,
+    269,
+    173
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-walk-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    100,
+    122,
+    429,
+    173
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-walk-d",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    101,
+    122,
+    586,
+    171
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-walk-e",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    98,
+    125,
+    751,
+    171
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-walk-f",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    100,
+    126,
+    909,
+    167
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-attack-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    105,
+    123,
+    107,
+    336
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-attack-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    113,
+    120,
+    263,
+    337
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-attack-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    125,
+    120,
+    414,
+    336
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-attack-d",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    131,
+    150,
+    570,
+    307
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-attack-e",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    113,
+    137,
+    743,
+    322
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-attack-f",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    99,
+    121,
+    911,
+    337
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-hurt-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    101,
+    126,
+    110,
+    492
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-hurt-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    119,
+    134,
+    262,
+    483
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-north-hurt-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+   "planche_sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa",
+   "boite": [
+    103,
+    129,
+    430,
+    488
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-north.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-idle-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    120,
+    132,
+    45,
+    12
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-idle-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    122,
+    132,
+    258,
+    12
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-idle-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    120,
+    133,
+    472,
+    11
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-idle-d",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    121,
+    132,
+    685,
+    12
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-walk-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    118,
+    136,
+    45,
+    169
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-walk-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    118,
+    140,
+    260,
+    165
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-walk-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    119,
+    137,
+    472,
+    169
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-walk-d",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    114,
+    135,
+    688,
+    170
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-walk-e",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    121,
+    136,
+    897,
+    169
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-walk-f",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    116,
+    139,
+    1114,
+    166
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-attack-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    120,
+    133,
+    45,
+    332
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-attack-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    125,
+    130,
+    257,
+    335
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-attack-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    135,
+    136,
+    467,
+    329
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-attack-d",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    144,
+    136,
+    678,
+    329
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-attack-e",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    122,
+    134,
+    897,
+    331
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-attack-f",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    120,
+    134,
+    1112,
+    331
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-hurt-a",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    128,
+    133,
+    45,
+    490
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-hurt-b",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    135,
+    121,
+    249,
+    503
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "sprite-pestouille-south-hurt-c",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+   "planche_sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f",
+   "boite": [
+    120,
+    132,
+    472,
+    492
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "noir-jpeg",
+    "resize BOX avec alpha",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/pestouille-south.png",
+   "licence": "CC-BY-4.0"
   }
  ]
 }

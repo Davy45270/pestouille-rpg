@@ -663,8 +663,8 @@
   },
   {
    "fichier": "public/assets/m01-fonds.json",
-   "sha256": "2823ebcbd5628947eb14ff5763dfeb60854f69d2a7a1ef72f5ebdfbaa1cb7fe6",
-   "octets": 1757,
+   "sha256": "b273b9455ce4e8081a15fe6a0ca42e9579a5ca4cbd5ebb9660fe198be74219dd",
+   "octets": 1760,
    "origine": [
     "dérivé",
     "planche"
@@ -682,8 +682,8 @@
   },
   {
    "fichier": "public/assets/m01-fonds.png",
-   "sha256": "35a9e5c6bfea90417cef0f5e5e2c050ffc75496b7983bb24c8d7ef2849d05438",
-   "octets": 1291100,
+   "sha256": "9fadac03b17e035c5c11cfcc3ee6afa5951ffdaf30e14172084507e6f2838182",
+   "octets": 1507346,
    "origine": [
     "dérivé",
     "planche"
@@ -701,8 +701,8 @@
   },
   {
    "fichier": "public/assets/m01-fonds.webp",
-   "sha256": "135c0a93010590cf1712a163318481569b4db9453d4652b2ecd1c22dd907f8c2",
-   "octets": 554900,
+   "sha256": "16681054e1f5193103b827a4d3fe7370c4bfd0dc9483848159384fd94aaaac5a",
+   "octets": 652410,
    "origine": [
     "dérivé",
     "planche"
@@ -888,7 +888,7 @@
   },
   {
    "fichier": "public/assets/m02-fonds.json",
-   "sha256": "2c8507d98f67a4d83dfa4c3f1e3b61462817d4376139a3849ef51104bb1509de",
+   "sha256": "fdc2c69d1c480d09b6865547069f902b0307ef0dc44dca0d2fe6f72a46fddbc3",
    "octets": 725,
    "origine": [
     "planche"
@@ -906,8 +906,8 @@
   },
   {
    "fichier": "public/assets/m02-fonds.png",
-   "sha256": "5fdf6b89ea81d8b10842341b23d42a89bc2981f8dc8d217f9b4659178ff0db97",
-   "octets": 202128,
+   "sha256": "876f1949d40553d50122b07aff89a489a8c531704e78ec0eadd769673de30bfd",
+   "octets": 279871,
    "origine": [
     "planche"
    ],
@@ -924,8 +924,8 @@
   },
   {
    "fichier": "public/assets/m02-fonds.webp",
-   "sha256": "c57edc028475941df1145fdeb635e0b32af455caf54b092f82b2211cb33fe453",
-   "octets": 85898,
+   "sha256": "77e619026b9dfba1a31b9db29b1230c08c97b4cb91f6bb7fd0dbefde6fbea1cc",
+   "octets": 120636,
    "origine": [
     "planche"
    ],
@@ -1685,8 +1685,8 @@
   },
   {
    "fichier": "assets/export/m01-fonds.json",
-   "sha256": "2823ebcbd5628947eb14ff5763dfeb60854f69d2a7a1ef72f5ebdfbaa1cb7fe6",
-   "octets": 1757,
+   "sha256": "b273b9455ce4e8081a15fe6a0ca42e9579a5ca4cbd5ebb9660fe198be74219dd",
+   "octets": 1760,
    "origine": [
     "dérivé",
     "planche"
@@ -1835,7 +1835,7 @@
   },
   {
    "fichier": "assets/export/m02-fonds.json",
-   "sha256": "2c8507d98f67a4d83dfa4c3f1e3b61462817d4376139a3849ef51104bb1509de",
+   "sha256": "fdc2c69d1c480d09b6865547069f902b0307ef0dc44dca0d2fe6f72a46fddbc3",
    "octets": 725,
    "origine": [
     "planche"
@@ -1929,8 +1929,8 @@
   },
   {
    "fichier": "assets/export/p02-pestouille.manifest.json",
-   "sha256": "4750649b57ba0903b1661281f90229ad39a93d1e7aee01b2660f2e2a6a160d88",
-   "octets": 3107,
+   "sha256": "addb579a24a3092951b4b7c2e1552a332b0e12db59f0b2384ef0dde411e0642a",
+   "octets": 3359,
    "origine": [
     "planche"
    ],
@@ -2523,6 +2523,186 @@
    ],
    "cadres": 22,
    "source": "assets/manifests/p02-pestouille.json"
+  },
+  {
+   "fichier": "public/assets/pestouille-north.json",
+   "sha256": "76b7c09f863645504616f61e11f798849cbf80fb4bc2c5457120ecf6aab04f0a",
+   "octets": 5246,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+     "sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-north.png",
+   "sha256": "b54bb330f0efc4d67af24b4c49c804d775823116005e617ba84bd7a8f12250d2",
+   "octets": 71614,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+     "sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-north.webp",
+   "sha256": "848ef8a9a868425e0bbd8d91c2716d773d47d97a680d84fc814425d5296c772c",
+   "octets": 53596,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+     "sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "assets/export/pestouille-north.json",
+   "sha256": "76b7c09f863645504616f61e11f798849cbf80fb4bc2c5457120ecf6aab04f0a",
+   "octets": 5246,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+     "sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "assets/export/pestouille-north.manifest.json",
+   "sha256": "c536fac70765450d6d16c1ee29cf93ea24d907aa2615ff4deab0cf239b2ed659",
+   "octets": 2464,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Dos_HL541.jpg",
+     "sha256": "d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-south.json",
+   "sha256": "57edb26b729a40eb03cb3995df4e4444518f6fc0bd7721987d5adf809554f824",
+   "octets": 5246,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-south.png",
+   "sha256": "2c8a348f9c39216844bd2889d0c1abf6ff0389dfd507189ebf5a026f882d7d3a",
+   "octets": 82084,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "public/assets/pestouille-south.webp",
+   "sha256": "97b7669d1fcbe85cd4426122aec1465ad148d549e4587ec3a8c0af19ef0d626f",
+   "octets": 60722,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "assets/export/pestouille-south.json",
+   "sha256": "57edb26b729a40eb03cb3995df4e4444518f6fc0bd7721987d5adf809554f824",
+   "octets": 5246,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+    }
+   ],
+   "cadres": 19
+  },
+  {
+   "fichier": "assets/export/pestouille-south.manifest.json",
+   "sha256": "c2422a1028890076460012b5096ef459780e56bccfb35726bb0a745c02491a8d",
+   "octets": 2464,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
+     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+    }
+   ],
+   "cadres": 19
   }
  ]
 }

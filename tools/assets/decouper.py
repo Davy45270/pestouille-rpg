@@ -19,6 +19,9 @@ Options de table (en plus de celles du vérificateur) :
            "lueur:t0:t1"                objet LUMINEUX sur fond sombre uni (étincelle, rayons) : alpha progressif selon la
                                         distance RGB au fond médian du bord (0 sous t0, 1 au-delà de t1), couleur « dé-mélangée »
                                         du fond ; seules les taches d'au moins 15 % de la plus grande sont gardées (léger halo).
+           "noir-jpeg"                  JPEG sur noir : masque par luminosité maximale avant réduction BOX avec alpha.
+                                        Conserve les effets isolés. Corps à 45 px, ancre bas ; sommet_corps et centre_corps
+                                        (coordonnées sur la planche) excluent les effets du calcul d'échelle et du pivot.
   (non détouré : l'alpha de la planche est gardé tel quel, à 4 % près.)
   "erosion": n                          érode l'alpha de n px après rembg (halo) ; seul l'alpha change.
   "unique": true                        ne garde que la tache principale (morceau de voisin dans la boîte).
@@ -176,6 +179,9 @@ def effacer(planche, effacements, dst):
 
 
 def normaliser(planche, e, d, dst):
+    if d.get("modele") == "noir-jpeg":
+        projeter_noir_jpeg(planche, e, d).save(dst)
+        return
     W, H = taille(e.get("taille", d.get("taille", 96))); m = d["marge"]
     w, h, x, y = e["boite"]; g = "south" if e["ancre"] == "bas" else "center"
     subprocess.run(["magick", planche, "-crop", f"{w+2*m}x{h+2*m}+{x-m}+{y-m}", "+repage", "-channel", "A", "-fx", "u<0.04?0:u",
@@ -183,12 +189,63 @@ def normaliser(planche, e, d, dst):
                     "-extent", f"{W}x{H}", dst], check=True)
 
 
+def projeter_noir_jpeg(planche, e, d, seuil=None, garder_noirs_internes=False):
+    """Projette le JPEG brut (provenance), ou applique un masque avant réduction."""
+    from PIL import Image, ImageChops, ImageDraw, ImageOps
+
+    w, h, x, y = e["boite"]
+    with Image.open(planche) as source:
+        crop = source.convert("RGB").crop((x, y, x + w, y + h))
+    if seuil is not None:
+        r, g, b = crop.split()
+        masque = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v >= seuil else 0)
+        if garder_noirs_internes:
+            # Le noir accessible depuis l'extérieur est du fond. Le noir enfermé (pupilles, plis) est de l'encre.
+            bord = ImageOps.expand(masque, border=1)
+            ImageDraw.floodfill(bord, (0, 0), 128)
+            masque = bord.crop((1, 1, w + 1, h + 1)).point(lambda v: 0 if v == 128 else 255)
+        crop.putalpha(masque)
+    W, H = taille(d["taille"])
+    facteur = 45 / (y + h - e.get("sommet_corps", y))
+    reduit = crop.resize((round(w * facteur), round(h * facteur)), Image.Resampling.BOX).convert("RGBA")
+    gauche = W // 2 - round((e.get("centre_corps", x + w / 2) - x) * facteur)
+    haut = H - reduit.height
+    if e["ancre"] != "bas" or min(gauche, haut) < 0 or gauche + reduit.width > W:
+        raise ValueError(f"{e['id']} : débordement du cadre ou ancre invalide")
+    rendu = Image.new("RGBA", (W, H))
+    rendu.paste(reduit, (gauche, haut))
+    return rendu
+
+
+def detourer_noir_jpeg(planche, e, d, dst):
+    """Retire le noir et les franges faibles avant BOX, puis garde la couverture majoritaire.
+
+    Sur le bord, écarte les éventuels pixels quasi noirs produits par le rééchantillonnage.
+    Les pixels bruns internes et les petits motifs séparés restent dans le masque.
+    """
+    from PIL import ImageChops, ImageFilter, ImageOps
+
+    rendu = projeter_noir_jpeg(planche, e, d, seuil=36, garder_noirs_internes=True)
+    r, g, b, a = rendu.split()
+    opaque = a.point(lambda v: 255 if v >= 128 else 0)
+    clair = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v >= 40 else 0)
+    w, h = opaque.size
+    while True:
+        interieur = ImageOps.expand(opaque, border=1).filter(ImageFilter.MinFilter(3)).crop((1, 1, w + 1, h + 1))
+        nettoye = ImageChops.multiply(opaque, ImageChops.lighter(clair, interieur))
+        if ImageChops.difference(nettoye, opaque).getbbox() is None:
+            break
+        opaque = nettoye
+    rendu.putalpha(opaque)
+    rendu.save(dst)
+
+
 def manifeste(nom, d, frames):
     anims = d.get("animations", {}); tags = {}
     for k, v in anims.items():
         ids = ["sprite-" + i for i in v["frames"]]
         base = k.split("/")[-1].split("-")[0]
-        dur = v.get("duree", DUREES.get(base, 120))
+        dur = 1000 / v["fps"] if "fps" in v else v.get("duree", DUREES.get(base, 120))
         tags[k] = {"frames": ids, "durations": [dur] * len(ids)}
         manque = [i for i in ids if i not in frames]
         if manque:
@@ -199,6 +256,8 @@ def manifeste(nom, d, frames):
          "directions": d.get("directions", []), "animations": sorted(tags), "tags": tags,
          "pivot": {"x": 0.5, "y": 1.0 if bas else 0.5}, "cadres": sorted(frames),
          "license": "CC-BY-4.0 (dessins de David Sevin)"}
+    if "variantes" in d:
+        m["variantes"] = d["variantes"]
     json.dump(m, open(os.path.join(MANIF, f"{nom}.json"), "w"), ensure_ascii=False, indent=1)
 
 
@@ -214,13 +273,15 @@ def verifier_planches(dossier):
 
 # WebP livré (ADR 0009) : VP8L quasi sans perte, mesuré contre la planche par verifier-decoupe.py (seuil 0,02).
 # Le PNG oxipng (assets/export/) reste la référence exacte, hors build.
-WEBP = ["-lossless", "-near_lossless", os.environ.get("NEAR_LOSSLESS", "40"), "-m", "6", "-q", "100"]
+WEBP = ["-lossless", "-m", "6", "-q", "100"]
 
 
-def encoder_webp(png, webp):
+def encoder_webp(png, webp, mode=None):
     if not shutil.which("cwebp"):
         sys.exit("cwebp introuvable")
-    subprocess.run(["cwebp", "-quiet", *WEBP, png, "-o", webp], check=True)
+    # La quantification quasi sans perte peut recréer des pixels sous le seuil au bord du JPEG détouré.
+    fidelite = "100" if mode == "noir-jpeg" else os.environ.get("NEAR_LOSSLESS", "40")
+    subprocess.run(["cwebp", "-quiet", *WEBP, "-near_lossless", fidelite, png, "-o", webp], check=True)
     if os.path.getsize(webp) >= os.path.getsize(png):
         sys.exit(f"{webp} : WebP plus lourd que le PNG")
 
@@ -233,7 +294,8 @@ def main(args):
             nom = os.path.basename(png)[:-4]
             if len(args) == 1 or nom in args[1:]:
                 webp = os.path.join(SORTIE, nom + ".webp")
-                encoder_webp(png, webp)
+                with open(os.path.join(SOURCE, nom + ".decoupe.json")) as table:
+                    encoder_webp(png, webp, json.load(table).get("modele"))
                 print(f"{nom}.webp : {os.path.getsize(webp)} o")
         return
     planches = os.environ.get("PLANCHES")
@@ -254,6 +316,9 @@ def main(args):
         os.makedirs(norm); os.makedirs(spr); travaux = []
         for e in d["elements"]:
             n, s = os.path.join(norm, f"sprite-{e['id']}.png"), os.path.join(spr, f"sprite-{e['id']}.png")
+            if d.get("modele") == "noir-jpeg":
+                detourer_noir_jpeg(P, e, d, s)
+                continue
             if e.get("effacements"):   # dérivé déclaré : planche retouchée dans le dossier temporaire, jamais en place
                 pe = os.path.join(tmp, f"planche-{e['id']}.png"); effacer(P, e["effacements"], pe); normaliser(pe, e, d, n)
             else:
@@ -272,7 +337,7 @@ def main(args):
         if os.environ.get("OXIPNG", "1") != "0":
             subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(EXPORT, f"{nom}.png")], check=True)
         png, webp = os.path.join(EXPORT, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
-        encoder_webp(png, webp)
+        encoder_webp(png, webp, d.get("modele"))
         cadres = os.path.join(EXPORT, f"{nom}.json")
         shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
         frames = json.load(open(cadres))["frames"]

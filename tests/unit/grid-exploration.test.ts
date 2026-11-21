@@ -3,10 +3,25 @@ import village from '../../content/maps/village_lucioles/overworld.json';
 import forest from '../../content/maps/foret_murmures/overworld.json';
 import temple from '../../content/maps/foret_murmures/dungeon.json';
 import { expect, it } from 'vitest';
-import { deserialize, gridPosition, gridRoute, newGame, serialize, solveMap, step, type GameState, type TilePoint } from '@pestouille/engine';
+import { deserialize, facingAfterStep, gridPosition, gridRoute, newGame, serialize, solveMap, step, type Facing, type GameState, type TilePoint } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
 const walk = (state: GameState, to: TilePoint) => step(state, data, { type: 'walk', to }).state;
+
+it('le moteur oriente Pestouille à chaque pas cardinal et conserve sa pose sans déplacement', () => {
+    const map = data.maps!.village_lucioles_overworld!;
+    const start = { ...newGame(data, 'orientation'), grid: { mapId: map.id, at: map.spawn } };
+    const origin = gridPosition(start, data)!;
+    const cases: [number, number, Facing][] = [[0, -1, 'north'], [0, 1, 'south'], [-1, 0, 'west'], [1, 0, 'east']];
+    for (const [dx, dy, facing] of cases) {
+        const moved = walk(start, { x: origin.at.x + dx, y: origin.at.y + dy });
+        expect(moved, facing).not.toBe(start);
+        expect(facingAfterStep('east', origin, gridPosition(moved, data))).toBe(facing);
+    }
+    expect(facingAfterStep('north', origin, gridPosition(walk(start, origin.at), data))).toBe('north');
+    expect(facingAfterStep('west')).toBe('west');
+    expect(facingAfterStep('south', origin, { ...origin, mapId: 'autre' })).toBe('south');
+});
 
 it('[E384][E498] les trois décors livrés bloquent des cases intérieures et laissent tous les repères accessibles', () => {
     for (const map of Object.values(data.maps!)) {

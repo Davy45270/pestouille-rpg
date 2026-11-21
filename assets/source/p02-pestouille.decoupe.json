@@ -287,7 +287,10 @@
   }
  ],
  "directions": [
-  "east"
+  "south",
+  "north",
+  "east",
+  "west"
  ],
  "animations": {
   "pestouille/idle": {
@@ -349,5 +352,20 @@
    ]
   }
  },
- "licence": "CC-BY-4.0"
+ "licence": "CC-BY-4.0",
+ "variantes": {
+  "south": {
+   "atlas": "pestouille-south"
+  },
+  "north": {
+   "atlas": "pestouille-north"
+  },
+  "east": {
+   "atlas": "p02-pestouille",
+   "echelle": 0.75
+  },
+  "west": {
+   "miroir": "east"
+  }
+ }
 }

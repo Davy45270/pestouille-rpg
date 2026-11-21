@@ -9,16 +9,17 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { checkAssets } from '../../scripts/assets-check';
 import { pngAlpha } from '../../packages/assets-pipeline/src/assets-png';
 import { classify } from '../../scripts/ci-suite';
-import { atlases as registre, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
+import { atlases as registre, pestouillePose, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 
 interface Rect { x: number; y: number; w: number; h: number }
 interface Rgba { width: number; height: number; data: ArrayLike<number> }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { app: string; version: string; format: string; scale: string; size: { w: number; h: number } } }
 interface Element { id: string; ancre: string; detoure?: boolean; modele?: string; effacements?: unknown[]; derive?: string }
-interface Table { planche: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number }>; directions?: string[] }
+interface Table { planche: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
 interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; pixelScale: number; license: string;
     directions: string[]; animations: string[]; tags: Record<string, { frames: string[]; durations: number[] }>; pivot: { x: number; y: number }; cadres: string[];
+    variantes?: Record<string, unknown>;
 }
 interface Provenance { id: string; origine: string; atlas: string; planche?: string; planche_sha256?: string; licence: string; transformations?: string[] }
 
@@ -30,6 +31,7 @@ const manifest = (key: string): Manifest => json(`assets/manifests/${key}.json`)
 const table = (key: string): Table => json(`assets/source/${key}.decoupe.json`) as Table;
 const sheet = (key: string): Sheet => json(`public/assets/${key}.json`) as Sheet;
 const images = new Map<string, Rgba>();
+const vuesLongitudinales = ['pestouille-south', 'pestouille-north'];
 const crop = (key: string, id: string): Rgba => {
     const image = images.get(key)!, { x, y, w, h } = sheet(key).frames[id]!.frame, data = new Uint8Array(w * h * 4);
     for (let row = 0; row < h; row++) for (let col = 0; col < w * 4; col++) data[row * w * 4 + col] = Number(image.data[((y + row) * image.width + x) * 4 + col]);
@@ -157,13 +159,70 @@ describe('contrat minimal des manifestes', () => {
         }
         expect(documentation).toContain('../../LICENSE-ASSETS.md');
     });
-    it('[E282] le manifeste de Pestouille déclare idle, walk, attack, hurt et victory, sur des cadres de l’atlas', () => {
+    it('[E269][E282] le manifeste de Pestouille déclare les directions et les tags idle, walk, attack, hurt et victory', () => {
         const m = manifest('p02-pestouille'), s = sheet('p02-pestouille');
+        expect(m.directions).toEqual(['south', 'north', 'east', 'west']);
         for (const anim of ['idle', 'walk', 'attack', 'hurt', 'victory']) {
             expect(m.animations).toContain(`pestouille/${anim}`);
             const tag = m.tags[`pestouille/${anim}`]!;
             expect(tag.frames.length, anim).toBeGreaterThan(0);
             for (const f of tag.frames) expect(Object.hasOwn(s.frames, f), f).toBe(true);
+        }
+    });
+    it('[E281] le manifeste de Pestouille déclare quatre directions dont west par miroir de east', () => {
+        const m = manifest('p02-pestouille');
+        expect(new Set(m.directions)).toEqual(new Set(['south', 'north', 'east', 'west']));
+        expect(m.variantes).toEqual({
+            south: { atlas: 'pestouille-south' }, north: { atlas: 'pestouille-north' },
+            east: { atlas: 'p02-pestouille', echelle: 45 / 60 }, west: { miroir: 'east' }
+        });
+    });
+    it('[E290] Pestouille a quatre directions pour idle, walk, attack et hurt dans les atlas chargés', () => {
+        for (const anim of ['idle', 'walk', 'attack', 'hurt'] as const) {
+            const east = pestouillePose('east', anim);
+            expect(pestouillePose('west', anim)).toEqual({ ...east, flip: true });
+            for (const direction of ['south', 'north', 'east'] as const) {
+                const { key, animation, frame, flip } = pestouillePose(direction, anim);
+                expect(flip).toBe(false);
+                const m = manifest(key);
+                expect(m.directions).toContain(direction);
+                expect(animation).toBe(`${key}/pestouille/${anim}`);
+                expect(frame).toBe(m.tags[`pestouille/${anim}`]?.frames[0]);
+                for (const id of m.tags[`pestouille/${anim}`]!.frames) expect(Object.hasOwn(sheet(key).frames, id), id).toBe(true);
+            }
+        }
+    });
+    const animationAttendue = (animation: string, images: number, fps: number): void => {
+        for (const key of vuesLongitudinales) {
+            const tag = manifest(key).tags[`pestouille/${animation}`]!;
+            expect(new Set(tag.frames).size, key).toBe(images);
+            expect(tag.frames, key).toHaveLength(images);
+            expect(tag.durations, key).toEqual(Array<number>(images).fill(1000 / fps));
+        }
+    };
+    it('[E958] repos de face et de dos : 4 images à 6 fps', () => { animationAttendue('idle', 4, 6); });
+    it('[E959] marche de face et de dos : 6 images à 8 fps', () => { animationAttendue('walk', 6, 8); });
+    it('[E960] attaque de face et de dos : 6 images à 10 fps', () => { animationAttendue('attack', 6, 10); });
+    it('[E961] blessé de face et de dos : 3 images à 8 fps', () => { animationAttendue('hurt', 3, 8); });
+    it(`[E957] sprite et pivot constant (échelle de la planche 02, pas 32×32 : décision ${['HL', '537'].join('-')} 7-3150)`, () => {
+        for (const direction of ['south', 'north', 'east', 'west'] as const) {
+            const { key, scale } = pestouillePose(direction, 'idle');
+            const m = manifest(key);
+            expect(m.pivot, direction).toEqual({ x: 0.5, y: 1 });
+            for (const animation of ['idle', 'walk', 'attack', 'hurt'] as const) {
+                for (const id of m.tags[`pestouille/${animation}`]!.frames) {
+                    const c = crop(key, id);
+                    expect([c.width, c.height], id).toEqual([64, 64]);
+                    expect(table(key).elements.find(e => `sprite-${e.id}` === id)?.ancre, id).toBe('bas');
+                    const ink = Array.from({ length: c.height }, (_, y) => y).filter(y =>
+                        Array.from({ length: c.width }, (_, x) => x).some(x => Number(c.data[(y * c.width + x) * 4 + 3]) >= 128));
+                    const bas = ink.at(-1) ?? 0;
+                    expect(bas, id).toBeGreaterThanOrEqual(key === 'p02-pestouille' ? 60 : 63);
+                    if (key === 'p02-pestouille' || animation === 'idle' || animation === 'walk') {
+                        expect(Math.abs((bas + 1 - (ink[0] ?? 64)) * scale - 45), id).toBeLessThanOrEqual(2);
+                    }
+                }
+            }
         }
     });
     it('[E283] pivot (0,5 ; 1,0) de Pestouille : les cadres de ses animations reposent sur le bas du cadre', () => {
@@ -231,7 +290,7 @@ describe('export Aseprite et intégration Phaser', () => {
         for (const key of keys) {
             const t = table(key), s = sheet(key);
             const tags = Object.fromEntries(Object.entries(t.animations ?? {}).map(([k, v]) => {
-                const dur = v.duree ?? durees[k.split('/').at(-1)!.split('-')[0]!] ?? 120;
+                const dur = v.fps === undefined ? v.duree ?? durees[k.split('/').at(-1)!.split('-')[0]!] ?? 120 : 1000 / v.fps;
                 return [k, { frames: v.frames.map(f => `sprite-${f}`), durations: v.frames.map(() => dur) }];
             }));
             const bas = t.elements.filter(e => e.ancre === 'bas').length * 2 >= t.elements.length;
@@ -239,7 +298,8 @@ describe('export Aseprite et intégration Phaser', () => {
                 schemaVersion: 1, id: `pestouille.${key}`, source: `assets/source/${key}.decoupe.json`,
                 atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
                 directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
-                pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-4.0 (dessins de David Sevin)'
+                pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-4.0 (dessins de David Sevin)',
+                ...(t.variantes && { variantes: t.variantes })
             });
         }
     });
@@ -254,7 +314,7 @@ describe('export Aseprite et intégration Phaser', () => {
 });
 
 describe('validateur des assets', () => {
-    it('[E899][E271] dimensions, cadres, durées, noms, alpha, provenance et références de jeu : chaque altération est signalée', () => {
+    it('[E899][E271][E963] le validateur détecte le cadre hors atlas, l’alpha manquant et le pivot non constant', () => {
         for (const key of keys) for (const [id, { frame }] of Object.entries(sheet(key).frames)) {
             expect(table(key).elements.some(e => `sprite-${e.id}` === id), `${key}/${id}`).toBe(true);
             expect(frame.w * frame.h).toBeGreaterThan(0);
@@ -269,6 +329,10 @@ describe('validateur des assets', () => {
                 change(v); writeFileSync(join(root, path), JSON.stringify(v));
             };
             edit('assets/manifests/e03-menu.json', m => { m.id = 'pestouille.autre'; });
+            edit('assets/manifests/pestouille-north.json', m => { m.pivot = { x: 0.5, y: 0.5 }; });
+            const png = readFileSync(join(root, 'assets/export/pestouille-south.png'));
+            png[25] = 2;
+            writeFileSync(join(root, 'assets/export/pestouille-south.png'), png);
             edit('public/assets/e03-objets.json', s => {
                 const f = (s.frames as Record<string, { frame: Rect; duration: number }>)['sprite-coffre']!;
                 f.duration = 0; f.frame.x = 100_000;
@@ -282,6 +346,8 @@ describe('validateur des assets', () => {
             expect(errors.manifestes).toEqual(expect.arrayContaining(['assets/manifests/e03-menu.json : contrat du manifeste incomplet', 'e04-boss : liste des cadres incohérente']));
             expect(errors.tags).toContain('e03-objets/sprite-coffre : durée de cadre invalide');
             expect(errors.cadres).toContain('e03-objets/sprite-coffre : cadre hors atlas');
+            expect(errors.alpha).toContainEqual(expect.stringMatching(/^pestouille-south\.png : .*canal alpha/));
+            expect(errors.manifestes).toContain('pestouille-north : pivot bas constant requis pour les cadres animés');
             expect(errors.provenance).toEqual(expect.arrayContaining(['e04-boss/sprite-renomme : provenance ou découpe absente', 'p02-objets/sprite-lanterne : provenance ou découpe absente']));
             expect(errors.empreintes.length).toBeGreaterThan(0);
         } finally { rmSync(root, { recursive: true, force: true }); }
@@ -292,17 +358,72 @@ describe('détourage et segmentation', () => {
     const detoures = (): [string, Element, Table][] => keys.flatMap(key => { const t = table(key); return t.elements.filter(e => detoure(t, e)).map(e => [key, e, t] as [string, Element, Table]); });
     it('[E858] chaque élément détouré déclare sa méthode de segmentation ; une retouche est déclarée comme dérivé', () => {
         expect(detoures().length).toBeGreaterThan(150);
-        for (const [key, e, t] of detoures()) expect(modele(t, e), `${key}/${e.id}`).toMatch(/^(u2netp|isnet-anime|fond(:\d+)?(:plein)?|lueur:\d+:\d+)$/);
+        for (const [key, e, t] of detoures()) expect(modele(t, e), `${key}/${e.id}`).toMatch(/^(u2netp|isnet-anime|fond(:\d+)?(:plein)?|lueur:\d+:\d+|noir-jpeg)$/);
         for (const key of keys) for (const e of table(key).elements.filter(x => x.effacements?.length)) expect(e.derive, `${key}/${e.id}`).toMatch(/\S/);
     });
     it('[E859][E265][E287] chaque cadre détouré livré : fond à alpha 0, sujet opaque, aucun pixel isolé, halo borné', () => {
         const problems = detoures().flatMap(([key, e, t]) => contour(crop(key, `sprite-${e.id}`), modele(t, e).startsWith('lueur') ? 0.3 : 0.15).map(p => `${key}/${e.id} : ${p}`));
         expect(problems).toEqual([]);
     });
+    it('JPEG noir : les 38 cadres gardent leur silhouette à 5 % près et ont au plus 2 % de bord opaque quasi noir', () => {
+        const { cadres } = json('tests/assets/empreintes-planches.json') as {
+            cadres: { atlas: string; id: string; aire_reference?: number }[];
+        };
+        for (const key of vuesLongitudinales) {
+            const frames = Object.keys(sheet(key).frames);
+            expect(frames).toHaveLength(19);
+            for (const frame of frames) {
+                const ref = cadres.find(c => c.atlas === key && `sprite-${c.id}` === frame)?.aire_reference;
+                expect(ref, frame).toBeGreaterThan(0);
+                const { width, height, data } = crop(key, frame);
+                const opaque = (x: number, y: number): boolean =>
+                    x >= 0 && x < width && y >= 0 && y < height && data[(y * width + x) * 4 + 3] === 255;
+                let area = 0, edge = 0, dark = 0;
+                for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+                    if (!opaque(x, y)) continue;
+                    area++;
+                    const onEdge = [-1, 0, 1].some(dy => [-1, 0, 1].some(dx => !opaque(x + dx, y + dy)));
+                    if (!onEdge) continue;
+                    edge++;
+                    const i = (y * width + x) * 4;
+                    if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) < 40) dark++;
+                }
+                expect(edge, frame).toBeGreaterThan(0);
+                expect(dark / edge, frame).toBeLessThanOrEqual(0.02);
+                expect(Math.abs(area - ref!) / ref!, frame).toBeLessThanOrEqual(0.05);
+            }
+        }
+    });
+    it('JPEG noir : les pupilles sont opaques et le souffle, la spirale, l’étoile et les traits survivent', () => {
+        const face = crop('pestouille-south', 'sprite-pestouille-south-idle-a');
+        for (const x of [30, 39]) {
+            const i = (37 * face.width + x) * 4;
+            expect(face.data[i + 3]).toBe(255);
+            expect(Math.max(face.data[i]!, face.data[i + 1]!, face.data[i + 2]!)).toBeLessThan(40);
+        }
+        const effets = [
+            { direction: 'south', pose: 'attack-d', zone: [49, 40, 58, 51], minimum: 15 }, // boule de feu
+            { direction: 'south', pose: 'hurt-a', zone: [49, 17, 56, 26], minimum: 20 }, // traits
+            { direction: 'south', pose: 'hurt-c', zone: [42, 15, 53, 21], minimum: 12 }, // spirale
+            { direction: 'north', pose: 'attack-d', zone: [30, 8, 49, 17], minimum: 35 }, // flamme
+            { direction: 'north', pose: 'hurt-b', zone: [45, 15, 53, 23], minimum: 35 }, // étoile
+            { direction: 'north', pose: 'hurt-b', zone: [10, 33, 15, 38], minimum: 10 }, // traits
+            { direction: 'north', pose: 'hurt-c', zone: [40, 11, 46, 16], minimum: 15 } // volute
+        ] as const;
+        for (const { direction, pose, zone: [left, top, right, bottom], minimum } of effets) {
+            const key = `pestouille-${direction}`;
+            const c = crop(key, `sprite-${key}-${pose}`);
+            let opaque = 0;
+            for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
+                if (c.data[(y * c.width + x) * 4 + 3] === 255) opaque++;
+            }
+            expect(opaque, `${direction} ${pose} (${left},${top})`).toBeGreaterThanOrEqual(minimum);
+        }
+    });
     it('[E266] aucun damier peint dans les cadres livrés', () => {
         const peints = keys.flatMap(key => Object.keys(sheet(key).frames).filter(id => damier(crop(key, id))).map(id => `${key}/${id}`));
         expect(peints).toEqual([]);
-    });
+    }, 30_000);
     it('contre-épreuves : un damier peint, un fond resté opaque et un pixel isolé sont détectés', () => {
         const fake = (fill: (x: number, y: number) => number[]): Rgba => {
             const data = new Uint8Array(32 * 32 * 4);

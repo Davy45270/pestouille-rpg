@@ -4,6 +4,16 @@ import { canUseMapExit, samePoint, solveMap, type TileExit, type TileMap, type T
 import { canEnter, transitionWorld } from '@pestouille/world';
 
 export interface GridPosition { mapId: string; at: TilePoint }
+export type Facing = 'north' | 'south' | 'east' | 'west';
+
+/** Un pas sur la grille oriente le groupe. Sans pas, la pose courante est conservée. */
+export function facingAfterStep(facing: Facing, from?: GridPosition, to?: GridPosition): Facing {
+    if (!from || !to || from.mapId !== to.mapId) return facing;
+    const dx = to.at.x - from.at.x, dy = to.at.y - from.at.y;
+    if (Math.abs(dx) + Math.abs(dy) !== 1) return facing;
+    if (dx !== 0) return dx < 0 ? 'west' : 'east';
+    return dy < 0 ? 'north' : 'south';
+}
 
 /** Les sauvegardes et journaux historiques retrouvent les coordonnées de leur dernier repère. */
 export function gridPosition(state: GameState, data: GameData): GridPosition | undefined {
