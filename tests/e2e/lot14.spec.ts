@@ -17,7 +17,7 @@ async function voyage(page: Page, info: TestInfo, id: string): Promise<void> {
 
 test('[E053] le camp permet d’échanger une créature recrutée et un compagnon', async ({ page }, info) => {
     await demarrer(page, info, '/?graine=slice');
-    for (const action of (journal.log as ReplayLog).actions) {
+    for (const action of journal.log.actions) {
         if (action.type === 'move') {
             await voyage(page, info, action.to);
             if (action.to === 'forest.camp') break;
