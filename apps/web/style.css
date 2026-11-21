@@ -25,13 +25,14 @@ h2 { font-size: 1.125rem; }
     min-width: 0;
     position: relative;
     display: grid;
-    grid-template-rows: 67% minmax(0, 1fr) auto;
+    grid-template-rows: minmax(60dvh, 1fr) auto auto;
     gap: 4px;
 }
 .scene-habillee {
     position: relative;
     min-width: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     padding: 8px 4px 4px;
 }
@@ -194,8 +195,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .rail .illustration { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 calc(100% - var(--niveau)) 0 0); }
 .bourse {
-    grid-column: 1 / -1;
-    justify-self: end;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 4px);
     display: flex;
     align-items: center;
     gap: 4px;
@@ -212,11 +214,22 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--fond);
     border-radius: 8px;
 }
-#actions { overflow: auto; overscroll-behavior: contain; align-content: start; }
-#actions > * + * { margin-top: 4px; }
+#actions { max-height: calc(40dvh - 2.1rem - 24px); overflow: auto; overscroll-behavior: contain; }
+#actions > :not(.cadre) + * { margin-top: 4px; }
 #actions .directions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #actions .rangee > button { padding-inline: 5px; }
-#panneau[data-ecran="combat"] { grid-template-rows: 74% minmax(0, 1fr) auto; }
+[data-ecran="combat"] #actions {
+    position: relative;
+    isolation: isolate;
+    padding: 3px 10px 8px;
+    border: 1px solid var(--bord);
+    background: var(--panneau);
+}
+[data-ecran="combat"] #actions > h2 {
+    padding-inline: 4px;
+    border-radius: 4px;
+    background: var(--panneau);
+}
 [data-ecran="combat"] #hud {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -228,8 +241,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     isolation: isolate;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 6px;
+    grid-auto-rows: minmax(44px, auto);
 }
+#actions .commandes-principales { grid-template-rows: repeat(2, minmax(44px, auto)); }
 .commandes-combat button:focus,
 .commandes-combat:not(:has(button:focus)) button:nth-child(1 of button:not(:disabled)) {
     color: var(--sur-or);
@@ -241,7 +255,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .commandes-combat .illustration + .illustration { display: none; }
 #journal { max-height: 2.1em; overflow: auto; border: 1px solid var(--bord); }
 #etat-sauvegarde { position: absolute; inset: auto 6px 6px; z-index: 3; }
-.alerte { color: var(--or); font-weight: bold; }
+.alerte { color: var(--or); background: var(--fond); font-weight: bold; }
 #fiche {
     position: relative;
     isolation: isolate;
@@ -282,48 +296,65 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 [data-region="foret"] .repere { left: 38%; top: 36%; }
 [data-region="temple"] .repere { left: 51%; top: 23%; }
 #panneau #fiche[data-ecran="dialogue"] {
-    grid-row: 2 / -1;
-    align-self: end;
+    position: absolute;
+    inset: auto 0 0;
     width: 100%;
     margin: 0;
-    max-height: calc(100% - 48px);
-    z-index: 1;
-    padding: 6px;
-    gap: 6px;
-    justify-items: end;
+    max-height: calc(100% - 56px);
+    z-index: 2;
+    padding: 4px;
+    gap: 4px;
+    justify-items: stretch;
 }
+#fiche[data-ecran="dialogue"] > button { justify-self: end; }
 .dialogue {
     display: grid;
-    grid-template-columns: min(30%, 224px) minmax(0, 1fr);
-    align-items: end;
+    grid-template-columns: 38% minmax(0, 1fr);
+    align-items: center;
     gap: 4px;
+    min-width: 0;
     width: 100%;
 }
-.dialogue > [role="img"], .dialogue > img {
+.dialogue > .portrait-dialogue {
     width: 100%;
-    max-height: 34dvh;
+    opacity: 1;
+    max-height: var(--hauteur-portrait, 32dvh);
+    align-self: end;
     object-fit: contain;
     object-position: bottom;
     grid-column: 1;
     grid-row: 1;
 }
-.dialogue > [data-sprite="panneau-dialogue"] {
-    align-self: stretch;
-    width: 100%;
-    height: 100%;
+.decoupe-portrait {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin-inline: auto;
+    width: min(100%, calc(var(--hauteur-portrait, 32dvh) * var(--ratio-portrait)));
+}
+.decoupe-portrait img { position: absolute; height: auto; max-width: none; }
+.parchemin-dialogue {
+    position: relative;
+    isolation: isolate;
     grid-column: 2;
     grid-row: 1;
 }
 .dialogue.narration > * { grid-column: 1 / -1; }
 .paroles {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 8px 9px 12px;
-    padding: clamp(6px, 1vw, 14px);
+    display: grid;
+    gap: 4px;
+    margin: 4px 2px;
+    padding: 4px 2px;
     color: var(--sur-or);
     background: var(--parchemin);
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font: 1rem/1.4 Arial, sans-serif;
+    letter-spacing: -.025em;
     overflow-wrap: anywhere;
+}
+.replique-suivante {
+    justify-self: end;
+    color: var(--sur-or);
+    background: var(--or);
 }
 .nom-interlocuteur {
     display: block;
@@ -387,7 +418,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--parchemin);
 }
 .contenu-modale > h2 { justify-self: stretch; }
-#jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) #hud,
+#jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) :is(#hud, #journal),
 #jeu:has(#fiche[data-modale]:not([hidden])) :is(#entete, #hud, #combattants, #actions, #journal, #etat-sauvegarde) {
     visibility: hidden;
 }
@@ -420,13 +451,6 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #fiche input[type="checkbox"] { margin: 0; accent-color: var(--bord); }
 :root[data-mouvement-reduit="true"] * { scroll-behavior: auto; }
 @media (max-width: 799px) {
-    #actions {
-        display: flex;
-        flex-direction: column;
-    }
-    #actions > * { flex-shrink: 0; }
-    #actions > :first-child { margin-block-start: auto; }
-    #actions :is(.directions, .commandes-combat) { flex-shrink: 0; }
     #actions .commandes-combat button { padding: 2px 1px; }
     .commandes-combat .illustration { width: 22px; }
     #hud .niveau { display: none; }
@@ -444,13 +468,13 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 @media (min-width: 800px) {
     main { padding: 8px; }
     #titre { inset: 8px max(8px, calc((100% - 1440px) / 2 + 8px)); }
-    #panneau { height: calc(100dvh - 16px); grid-template-rows: 69% minmax(0, 1fr) auto; }
+    #panneau { height: calc(100dvh - 16px); }
     .scene-habillee { padding: 8px; }
     #hud { display: flex; align-items: end; }
     .membre { flex: 1 1 160px; }
-    #panneau[data-ecran="combat"] { grid-template-rows: 78% minmax(0, 1fr) auto; }
     #actions .directions { width: min(100%, 450px); }
-    #actions .commandes-combat { grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); }
+    .dialogue { --hauteur-portrait: 46dvh; }
+    .paroles { padding: 12px; font-size: 1.125rem; letter-spacing: normal; }
     .commandes-combat .illustration { width: 40px; }
     #entete { grid-template-columns: max-content 1fr; }
     #ouvrir-menus { justify-self: end; }

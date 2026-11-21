@@ -2,6 +2,7 @@
  "status": "provisoire",
  "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
  "marge": 0,
+ "detoure": false,
  "taille": "96x32",
  "elements": [
   {

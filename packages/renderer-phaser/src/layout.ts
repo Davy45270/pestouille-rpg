@@ -31,29 +31,41 @@ export function battleFeedback(events: readonly BattleEvent[], id: string): { st
     };
 }
 
-/** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case, même pendant une animation. */
+export const DESKTOP_WIDTH = 800;
+export const WORLD_HERO_SIZE = 52;
+
+/** Centre la rangée sur le groupe, y compris quand le meneur approche du bord de la carte. */
+export function explorationFormation(x: number, count: number, bounds: { left: number; width: number }) {
+    const spacing = WORLD_HERO_SIZE + 6;
+    const width = WORLD_HERO_SIZE + spacing * (count - 1);
+    const center = Math.min(bounds.left + bounds.width - width / 2, Math.max(bounds.left + width / 2, x));
+    return {
+        width,
+        x: (index: number) => center + (index - (count - 1) / 2) * spacing
+    };
+}
+
+/** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case. */
 export function battleFormation(width: number, height: number, insets: { top: number; bottom: number }) {
+    const sideBySide = width >= DESKTOP_WIDTH;
     const zoom = coverZoom(width, height, WIDTH, HEIGHT);
-    const target = Math.min(196 * zoom, width * 0.4);
-    const columns = target * 4 + 24 <= width ? 4 : 2;
-    const rows = 4 / columns;
     const gap = 8;
+    const teamWidth = sideBySide ? width / 2 : width;
     const arenaBottom = height - insets.bottom - gap;
-    const space = Math.max(1, arenaBottom - insets.top);
-    const size = Math.min(target, Math.max(1, (space - gap * rows) / rows));
-    const heroTop = arenaBottom - (size + gap) * rows + gap;
+    const space = arenaBottom - insets.top;
+    const heroSize = Math.min(196 * zoom, teamWidth / 4 - gap, Math.max(1, (space - gap) / (sideBySide ? 1 : 2)));
+    const enemySpace = sideBySide ? space : space - heroSize - gap;
     return {
         hero: (index: number) => ({
-            x: ((index % columns) + 0.5) * width / columns,
-            bottom: heroTop + Math.floor(index / columns) * (size + gap) + size,
-            size
+            x: (index + 0.5) * teamWidth / 4,
+            bottom: arenaBottom,
+            size: heroSize
         }),
         enemy: (index: number, boss: boolean, count: number) => {
-            const size = boss
-                ? Math.min(680 * zoom, width * 0.92, Math.max(1, height - insets.top - gap))
-                : Math.min(230 * zoom, width * 0.4, width / count, space);
+            const slot = teamWidth / count;
+            const size = Math.min((boss ? 680 : 230) * zoom, slot - gap, Math.max(1, enemySpace));
             return {
-                x: boss ? (columns === 4 ? width - size / 2 - gap : width / 2) : (index + 0.5) * width / count,
+                x: (sideBySide ? teamWidth : 0) + (index + 0.5) * slot,
                 bottom: insets.top + size,
                 size
             };

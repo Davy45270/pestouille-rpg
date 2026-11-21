@@ -2,6 +2,7 @@
  "status": "provisoire",
  "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
  "marge": 0,
+ "detoure": false,
  "taille": "122x126",
  "elements": [
   {

@@ -4,13 +4,14 @@ import tilesUrl from '../../../assets/cartes/tuiles.png?url';
 import { blockTile, canEnter, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { battleFeedback, battleFormation, coverZoom, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
+import { battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, redrawn, texture } from './sprites';
 
 export class GameView extends Phaser.Scene {
     private previousPosition: GridPosition | undefined;
     private facing: Facing = 'east';
     private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
+    private battleSprites: { sprite: Phaser.GameObjects.Sprite; team: 'hero' | 'enemy' }[] = [];
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
     reduced = false;
@@ -72,6 +73,21 @@ export class GameView extends Phaser.Scene {
         return { x: scrollX, y: scrollY, zoom };
     }
 
+    spriteBoxes() {
+        const camera = this.cameras.main;
+        const units = this.battleSprites.length ? this.battleSprites
+            : Array.from(this.partySprites.values(), sprite => ({ sprite, team: 'hero' as const }));
+        return {
+            width: camera.width, height: camera.height,
+            units: units.map(({ sprite, team }) => {
+                const box = sprite.getBounds();
+                const topLeft = camera.matrixCombined.transformPoint(box.left, box.top);
+                const bottomRight = camera.matrixCombined.transformPoint(box.right, box.bottom);
+                return { team, x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
+            })
+        };
+    }
+
     private sprite(name: string, x: number, y: number, size: number): Phaser.GameObjects.Sprite {
         const { key, frame, atlas } = texture(name);
         const sprite = this.add.sprite(x, y, key, frame);
@@ -88,6 +104,7 @@ export class GameView extends Phaser.Scene {
     render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = []): void {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
+        this.battleSprites = [];
         if (this.scale.getParentBounds()) this.scale.refresh();
         const current = s && gridPosition(s, this.gameData);
         if (action?.type === 'walk' || action?.type === 'push') {
@@ -165,19 +182,23 @@ export class GameView extends Phaser.Scene {
         const [x, y] = point(position.at);
         const previous = this.previousPosition;
         const moving = previous?.mapId === map.id && !samePoint(previous.at, position.at);
+        const formation = explorationFormation(x, s.party.length, bounds);
         s.party.forEach((member, index) => {
-            const offset = (index - (s.party.length - 1) / 2) * cellWidth * 0.63;
-            const targetX = Phaser.Math.Clamp(x + offset, bounds.left + 14, bounds.left + bounds.width - 14), targetY = y + 3;
+            const targetX = formation.x(index), targetY = y + 3;
             const art = heroArt(member.id);
             const pose = member.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             let hero = this.partySprites.get(member.id);
             if (!hero) {
                 const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(member.definitionId);
-                hero = this.sprite(name, targetX, targetY, 52);
+                hero = this.sprite(name, targetX, targetY, WORLD_HERO_SIZE);
+                const sprite = hero;
+                sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, () => {
+                    sprite.setScale(WORLD_HERO_SIZE / Math.max(sprite.frame.realWidth, sprite.frame.realHeight));
+                });
                 this.partySprites.set(member.id, hero);
             }
             const sprite = hero.setDepth(targetY);
-            if (pose) sprite.setFlipX(pose.flip).setScale(52 / 64 * pose.scale);
+            if (pose) sprite.setFlipX(pose.flip);
             const idle = pose?.animation ?? art?.idle;
             if (moving && !this.reduced) {
                 if (!pose && position.at.x !== previous.at.x) sprite.setFlipX(position.at.x < previous.at.x);
@@ -199,17 +220,19 @@ export class GameView extends Phaser.Scene {
             }
             if (victory && !this.reduced && pose) {
                 const celebration = pestouillePose(this.facing, 'victory');
-                sprite.setScale(52 / 64 * celebration.scale).play(celebration.animation);
+                sprite.play(celebration.animation);
             }
         });
         const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
         if (!leader) return;
+        const groupCenter = (formation.x(0) + formation.x(s.party.length - 1)) / 2;
+        const followingOffset = formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) - groupCenter;
         this.cameraFrame = () => {
             const camera = this.cameras.main;
-            camera.setZoom(explorationZoom(camera.width, camera.height, bounds));
+            camera.setZoom(Math.min(explorationZoom(camera.width, camera.height, bounds), (camera.width - 16) / formation.width));
             camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
-            if (this.reduced) camera.centerOn(leader.x, leader.y);
-            else camera.startFollow(leader, true);
+            if (this.reduced) camera.centerOn(groupCenter, leader.y);
+            else camera.startFollow(leader, true, 1, 1, followingOffset);
         };
     }
 
@@ -241,20 +264,28 @@ export class GameView extends Phaser.Scene {
         const enemies = battle.units.filter(u => u.team === 'enemy' && u.hp > 0).map(u => ({
             sprite: this.sprite(foeArt(u.definitionId, u.id), 0, 0, 115), boss: u.boss
         }));
+        this.battleSprites = [
+            ...heroes.map(sprite => ({ sprite, team: 'hero' as const })),
+            ...enemies.map(({ sprite }) => ({ sprite, team: 'enemy' as const }))
+        ];
+        const placements = new Map<Phaser.GameObjects.Sprite, () => void>();
+        for (const sprite of heroes) sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, () => { placements.get(sprite)?.(); });
         this.cameraFrame = () => {
             const camera = this.cameras.main;
             const zoom = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
             const formation = battleFormation(camera.width, camera.height, this.battleInsets());
             camera.setZoom(zoom).centerOn(WIDTH / 2, HEIGHT / 2);
-            const place = (sprite: Phaser.GameObjects.Sprite, { x, bottom, size }: ReturnType<typeof formation.hero>): void => {
+            const place = (sprite: Phaser.GameObjects.Sprite, { x, bottom, size }: ReturnType<typeof formation.hero>) => (): void => {
                 const frame = sprite.frame;
                 const scale = size / (zoom * Math.max(frame.realWidth, frame.realHeight));
-                const y = bottom - (1 - sprite.originY) * frame.realHeight * scale * zoom;
-                sprite.setPosition(WIDTH / 2 + (x - camera.width / 2) / zoom, HEIGHT / 2 + (y - camera.height / 2) / zoom);
+                const pivotX = x + (sprite.originX - 0.5) * frame.realWidth * scale * zoom;
+                const pivotY = bottom - (1 - sprite.originY) * frame.realHeight * scale * zoom;
+                sprite.setPosition(WIDTH / 2 + (pivotX - camera.width / 2) / zoom, HEIGHT / 2 + (pivotY - camera.height / 2) / zoom);
                 sprite.setScale(scale);
             };
-            enemies.forEach(({ sprite, boss }, i) => { place(sprite, formation.enemy(i, boss, enemies.length)); });
-            heroes.forEach((sprite, i) => { place(sprite, formation.hero(i)); });
+            enemies.forEach(({ sprite, boss }, i) => { place(sprite, formation.enemy(i, boss, enemies.length))(); });
+            heroes.forEach((sprite, i) => { placements.set(sprite, place(sprite, formation.hero(i))); });
+            for (const update of placements.values()) update();
         };
     }
 
@@ -283,8 +314,11 @@ export class GameView extends Phaser.Scene {
 }
 
 export function startRenderer(view: GameView): void {
-    new Phaser.Game({
+    const game = new Phaser.Game({
         type: Phaser.AUTO, parent: 'scene', width: WIDTH, height: HEIGHT, backgroundColor: '#131f33', pixelArt: true, audio: { noAudio: true },
         scale: { mode: Phaser.Scale.RESIZE }, scene: [view]
     });
+    const observer = new ResizeObserver(() => { if (game.scale.getParentBounds()) game.scale.refresh(); });
+    observer.observe(document.getElementById('scene')!);
+    game.events.once(Phaser.Core.Events.DESTROY, () => { observer.disconnect(); });
 }

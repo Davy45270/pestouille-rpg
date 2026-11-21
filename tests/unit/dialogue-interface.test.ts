@@ -10,7 +10,7 @@ class ElementTemoin {
     readonly children: ElementTemoin[] = [];
     readonly dataset: Record<string, string> = {};
     readonly attributes: Record<string, string> = {};
-    readonly style = {};
+    readonly style = { setProperty: vi.fn() };
     readonly classList = { add: vi.fn() };
     readonly controls: Map<string, ElementTemoin> = new Map();
     textContent = '';
@@ -23,7 +23,7 @@ class ElementTemoin {
 
     constructor(readonly tag: string) {}
     setAttribute(key: string, value: string): void { this.attributes[key] = value; }
-    addEventListener = vi.fn();
+    addEventListener = vi.fn<(event: string, listener: () => void) => void>();
     append(...children: ElementTemoin[]): void { this.children.push(...children); }
     prepend(...children: ElementTemoin[]): void { this.children.unshift(...children); }
     replaceChildren(...children: ElementTemoin[]): void { this.children.splice(0, this.children.length, ...children); }
@@ -82,7 +82,7 @@ it.each([
     const { panel, fiche } = interfaceTemoin();
     panel.ouvrir('dialogue', { ...newGame(data, 'narration'), node, activeQuestEvent }, data);
     const contenu = fiche.descendants();
-    expect(contenu.filter(element => element.tag === 'p').length).toBeGreaterThan(0);
+    expect(contenu.filter(element => element.tag === 'p')).toHaveLength(1);
     expect(contenu.some(element => element.tag === 'strong')).toBe(false);
     expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['panneau-dialogue']);
     expect(fiche.dataset).not.toHaveProperty('interlocuteur');
@@ -123,7 +123,7 @@ it('Églantine et Aubépin ont leur grand portrait et le nom dans le bandeau du 
     ] as const) {
         panel.ouvrir('dialogue', state, data);
         const portraits = fiche.descendants().filter(el => el.dataset.sprite === portrait);
-        expect(portraits).toHaveLength(1);
+        expect(portraits.map(el => el.tag)).toEqual(['img']);
         const bandeau = fiche.descendants().find(el => el.tag === 'strong');
         expect(bandeau).toMatchObject({ className: 'nom-interlocuteur' });
         expect(bandeau?.textContent).toContain(nom);
@@ -149,4 +149,21 @@ it('les trois fiches sont des modales à cadre bois avec leurs commandes et cont
             expect(liste?.childElementCount).toBeGreaterThan(id === 'inventaire' ? 7 : 2);
         }
     }
+});
+
+
+it('affiche une seule réplique et la flèche avance sans conserver la précédente', () => {
+    const { panel, fiche } = interfaceTemoin();
+    const { state } = rejeu('dialogue', data);
+    panel.ouvrir('dialogue', state, data);
+    const lignes = () => fiche.descendants().filter(el => el.tag === 'p').map(el => el.textContent);
+    const suivante = () => fiche.descendants().find(el => el.attributes['data-replique'] === 'suivante')!;
+    expect(lignes()).toHaveLength(1);
+    expect(lignes()[0]).toContain('Les Sept Flammes');
+    expect(suivante().textContent).toBe('▼');
+    suivante().addEventListener.mock.calls[0]![1]();
+    expect(lignes()).toHaveLength(1);
+    expect(lignes()[0]).toContain('Une luciole');
+    panel.ouvrir('dialogue', state, data);
+    expect(lignes()[0]).toContain('Les Sept Flammes');
 });

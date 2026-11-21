@@ -24,8 +24,8 @@ const personnages = JSON.parse(readFileSync('content/dialogues/personnages.json'
 function erreursHabitants(gens: Habitants, figures: Record<string, string>, decor: Record<string, readonly string[]>): string[] {
     const erreurs: string[] = [];
     const vues = new Map<string, string>();
-    for (const p of Object.values(gens)) {
-        const figure = figures[p.nom.toLowerCase()];
+    for (const [id, p] of Object.entries(gens)) {
+        const figure = figures[id];
         if (figure === undefined) { erreurs.push(`${p.nom} sans figure`); continue; }
         if (vues.has(figure)) erreurs.push(`${p.nom} et ${vues.get(figure)} partagent ${figure}`);
         vues.set(figure, p.nom);

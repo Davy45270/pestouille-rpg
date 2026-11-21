@@ -55,6 +55,39 @@ export function spriteImage(name: string, label = ''): HTMLElement {
     return el;
 }
 
+/** Une vraie image pour contrôler le chargement, y compris quand le portrait est dans un atlas. */
+export function portraitImage(name: string, label: string): HTMLElement {
+    const { key, frame, atlas } = texture(name);
+    if (!atlas || !frame) {
+        const image = spriteImage(name, label);
+        image.classList.add('portrait-dialogue');
+        return image;
+    }
+    const rect = atlas.frames[frame]!.frame;
+    const { w, h } = atlas.meta.size;
+    const image = document.createElement('img');
+    image.className = 'illustration';
+    image.src = assetUrl(`${key}.webp`);
+    image.alt = label;
+    image.dataset.sprite = name;
+    if (rect.w === w && rect.h === h) {
+        image.classList.add('portrait-dialogue');
+        return image;
+    }
+    const portrait = document.createElement('span');
+    portrait.className = 'portrait-dialogue';
+    const crop = document.createElement('span');
+    crop.className = 'decoupe-portrait';
+    crop.style.aspectRatio = `${rect.w} / ${rect.h}`;
+    crop.style.setProperty('--ratio-portrait', String(rect.w / rect.h));
+    image.style.width = `${100 * w / rect.w}%`;
+    image.style.left = `${-100 * rect.x / rect.w}%`;
+    image.style.top = `${-100 * rect.y / rect.h}%`;
+    crop.append(image);
+    portrait.append(crop);
+    return portrait;
+}
+
 export const heroIds = ['pestouille', 'lila', 'borin', 'nox'] as const;
 export const heroes = {
     pestouille: { profile: 'pestouille-cote-a', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'pestouille-east/pestouille/walk', idle: 'pestouille-east/pestouille/idle' },
@@ -85,7 +118,7 @@ export function pestouillePose(direction: Facing, animation: PestouilleAnimation
 }
 
 // Habitants du village (plan de contenu, § 3) : chacun a sa figure, découpée du panneau « PNJ (exemples) »
-// d'Éléments 03 (assets/source/e03-personnages.decoupe.json), et paraît à son lieu. Clé : le nom affiché, en minuscules.
+// d'Éléments 03 (assets/source/e03-personnages.decoupe.json), et paraît à son lieu. Clé : l’identifiant du personnage.
 export const habitants: Readonly<Record<string, string>> = {
     aubepin: 'pnj-sage', brioche: 'pnj-boulanger', sauge: 'pnj-villageoise', mirabelle: 'pnj-fillette'
 };
@@ -135,7 +168,7 @@ export const items: Readonly<Record<string, string>> = {
 };
 export const itemArt = (id: string): string => items[id] ?? 'bourse';
 export const menuArt = {
-    inventaire: 'menu-objets', equipement: 'menu-objets', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
+    inventaire: 'menu-objets', equipement: 'epee', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',

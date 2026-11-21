@@ -39,7 +39,10 @@ test('[E217] dialogue avec Églantine : la seule image de princesse est son port
     const dialogue = page.locator('[data-ecran="dialogue"]');
     await expect(dialogue).toHaveAttribute('data-interlocuteur', 'eglantine');
     await expect(dialogue.locator('[data-sprite="eglantine-portrait"]')).toBeVisible();
-    await expect(dialogue.locator('.paroles p').filter({ hasText: /^Églantine.*me retient loin du village/u })).toBeVisible();
+    const replique = dialogue.locator('.paroles p');
+    for (let i = 0; i < 2; i++) await dialogue.getByRole('button', { name: 'Réplique suivante' }).click();
+    await expect(replique).toHaveText(/^Le Seigneur des Brumes.*me retient loin du village\./u);
+    await expect(dialogue.locator('.nom-interlocuteur')).toContainText('Églantine');
 
     const images = await imagesHtml(page, '[data-ecran="dialogue"]');
     expect(images.filter(i => i.sprite === null), 'toute image du panneau porte data-sprite').toEqual([]);

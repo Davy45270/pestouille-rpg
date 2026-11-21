@@ -46,10 +46,16 @@ const view = new GameView(data, playableTiledMaps, () => {
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
-}, () => ({
-    top: document.querySelector<HTMLElement>('#combattants')!.offsetHeight + 8,
-    bottom: document.querySelector<HTMLElement>('#hud')!.offsetHeight + 8
-}));
+}, () => {
+    const scene = document.querySelector('#scene')!.getBoundingClientRect();
+    const ennemis = document.querySelector('#combattants')!.getBoundingClientRect();
+    const hud = document.querySelector('#hud')!.getBoundingClientRect();
+    const bourse = document.querySelector('#hud .bourse')?.getBoundingClientRect();
+    return {
+        top: ennemis.bottom - scene.top + 4,
+        bottom: scene.bottom - Math.min(hud.top, bourse?.top ?? hud.top) + 4
+    };
+});
 const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
 
 function configure(next: Options): void {
@@ -237,6 +243,7 @@ async function boot(): Promise<void> {
 
 Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze({
     largeurLogique: WIDTH, sprites: () => ready ? view.visibleSprites() : [], textes: () => [],
+    boites: () => ready ? view.spriteBoxes() : null,
     animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null
 }) });
 

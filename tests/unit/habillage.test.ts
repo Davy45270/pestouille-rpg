@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { battleFormation, coverZoom, HEIGHT, WIDTH } from '@pestouille/renderer-phaser/layout';
+import { battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, WIDTH, WORLD_HERO_SIZE } from '@pestouille/renderer-phaser/layout';
 
 const css = readFileSync('apps/web/style.css', 'utf8');
 const html = readFileSync('index.html', 'utf8');
@@ -13,37 +13,54 @@ const valeur = (regle: string, propriete: string): string => {
     if (!declaration) throw new Error(`Propriété absente : ${propriete}`);
     return declaration[1]!.trim();
 };
-const hauteurScene = (w: number, h: number, combat = false): number => {
-    const bureau = w >= 800;
-    const regle = regles(combat ? '#panneau[data-ecran="combat"]' : '#panneau')[bureau ? 1 : 0]!;
-    return (h - (bureau ? 16 : 8)) * parseFloat(valeur(regle, 'grid-template-rows')) / 100;
+const largeurScene = (w: number): number => w - (w < 800 ? 8 : 16);
+const hauteurScene = (w: number, h: number): number => {
+    const gap = parseFloat(valeur(regles('#panneau')[0]!, 'gap'));
+    const [part, reserveJournal, reserveCadre] = valeur(regles('#actions')[0]!, 'max-height').match(/\d+(?:\.\d+)?/g)!.map(Number);
+    const journal = parseFloat(valeur(regles('#journal')[0]!, 'max-height')) * 16;
+    return h - (w < 800 ? 8 : 16) - 2 * gap - journal - (h * part! / 100 - reserveJournal! * 16 - reserveCadre!);
 };
 
-it('sur téléphone la scène dépasse 60 %, englobe le HUD et rejoint les commandes en bas', () => {
-    for (const [w, h] of formats.filter(([largeur]) => largeur < 800)) {
-        expect(hauteurScene(w, h)).toBeGreaterThanOrEqual(h * .6);
-        expect(hauteurScene(w, h, true)).toBeGreaterThanOrEqual(h * .6);
-    }
+it.each(formats)('en %i × %i la scène englobe les fiches et reste à 16 px des commandes avec au moins 60 pour cent de hauteur', (w, h) => {
+    expect(hauteurScene(w, h)).toBeGreaterThanOrEqual(h * .60);
     expect(html).toMatch(/class="scene-habillee">\s*<div id="scene"[^\n]+\n\s*<ul id="combattants"[^\n]+\n\s*<div id="hud"[^\n]+\n\s*<section id="fiche"[^\n]+\n\s*<\/div>\s*<div id="actions"/);
     expect(valeur(regles('#scene')[0]!, 'inset')).toBe('0');
-    expect(valeur(regles('#actions > :first-child')[0]!, 'margin-block-start')).toBe('auto');
-    expect(valeur(regles('#panneau')[0]!, 'grid-template-rows')).toMatch(/minmax\(0, 1fr\) auto$/);
+    expect(valeur(regles('#panneau')[0]!, 'grid-template-rows')).toBe('minmax(60dvh, 1fr) auto auto');
+    const gap = parseFloat(valeur(regles('#panneau')[0]!, 'gap'));
+    const paddingHud = parseFloat(valeur(regles('.scene-habillee')[w >= 800 ? 1 : 0]!, 'padding').split(' ').at(-1)!);
+    expect(gap + paddingHud).toBeLessThanOrEqual(16);
 });
 
-it('le dialogue couvre le bas de la scène aux trois formats, avec le portrait à gauche et la parole à droite', () => {
-    const fiche = regles('#panneau #fiche[data-ecran="dialogue"]')[0]!;
-    expect(valeur(fiche, 'align-self')).toBe('end');
-    expect(valeur(fiche, 'width')).toBe('100%');
-    expect(valeur(fiche, 'grid-row')).toBe('2 / -1');
-    const [pourcentage, plafond] = valeur(regles('.dialogue')[0]!, 'grid-template-columns').match(/\d+/g)!.map(Number);
-    expect(css).toMatch(/\.dialogue > \[role="img"\], \.dialogue > img\s*\{[^}]+grid-column: 1;/);
-    expect(valeur(regles('.paroles')[0]!, 'grid-column')).toBe('2');
-    for (const [w] of formats) {
-        const largeur = w - (w < 800 ? 32 : 48);
-        const portrait = Math.min(largeur * pourcentage! / 100, plafond!);
-        expect(portrait).toBeGreaterThanOrEqual(95);
-        expect(largeur - portrait - 4).toBeGreaterThan(portrait * 2);
+it.each(formats)('en %i × %i les quatre héros du village sont sur une ligne dans la largeur cadrée', (w, h) => {
+    const width = largeurScene(w);
+    const map = { left: 0, width: WIDTH, height: HEIGHT };
+    for (const point of [0, WIDTH / 2, WIDTH]) {
+        const group = explorationFormation(point, 4, map);
+        const zoom = Math.min(explorationZoom(width, hauteurScene(w, h), map), (width - 16) / group.width);
+        const positions = Array.from({ length: 4 }, (_, i) => group.x(i));
+        expect(group.width * zoom).toBeLessThanOrEqual(width - 16);
+        expect(positions[0]! - WORLD_HERO_SIZE / 2).toBeGreaterThanOrEqual(map.left);
+        expect(positions[3]! + WORLD_HERO_SIZE / 2).toBeLessThanOrEqual(map.width);
+        for (const [i, x] of positions.slice(1).entries()) expect((x - positions[i]! - WORLD_HERO_SIZE) * zoom).toBeGreaterThan(0);
     }
+});
+
+it.each(formats)('en %i × %i le dialogue remplit le bas de scène et réserve au portrait à gauche au moins 35 pour cent de l’écran', w => {
+    const fiche = regles('#panneau #fiche[data-ecran="dialogue"]')[0]!;
+    expect(valeur(fiche, 'position')).toBe('absolute');
+    expect(valeur(fiche, 'inset')).toBe('auto 0 0');
+    expect(valeur(fiche, 'width')).toBe('100%');
+    expect(valeur(regles('.dialogue > .portrait-dialogue')[0]!, 'grid-column')).toBe('1');
+    expect(valeur(regles('.parchemin-dialogue')[0]!, 'grid-column')).toBe('2');
+    const largeur = largeurScene(w);
+    const padding = parseFloat(valeur(fiche, 'padding'));
+    const bord = parseFloat(valeur(regles('#fiche')[0]!, 'border'));
+    const colonnes = regles('.dialogue')[0]!;
+    const portrait = (largeur - 2 * (padding + bord)) * parseFloat(valeur(colonnes, 'grid-template-columns')) / 100;
+    expect(largeur / w).toBeGreaterThanOrEqual(.95);
+    expect(portrait / w).toBeGreaterThanOrEqual(.35);
+    expect(portrait / w).toBeLessThanOrEqual(.40);
+    expect(largeur - portrait - 2 * (padding + bord) - parseFloat(valeur(colonnes, 'gap'))).toBeGreaterThan(200);
 });
 
 it('inventaire, recrutement et victoire sont centrés et occupent au moins 70 % ou 50 % de la largeur', () => {
@@ -55,27 +72,45 @@ it('inventaire, recrutement et victoire sont centrés et occupent au moins 70 % 
     for (const [w] of formats) expect(Math.min(w * part! / 100, maximum!) / w).toBeGreaterThanOrEqual(w < 800 ? .70 : .50);
 });
 
-it('en combat les quatre sprites des héros sont au moins doublés et leurs cadres restent disjoints', () => {
-    expect(valeur(regles('[data-ecran="combat"] #hud')[0]!, 'grid-template-columns')).toContain('repeat(4,');
-    for (const [w, h] of formats) {
-        const width = w - (w < 800 ? 8 : 16), height = hauteurScene(w, h, true);
-        const insets = { top: 64, bottom: w < 800 ? 152 : 108 };
-        const formation = battleFormation(width, height, insets);
-        const oldSize = Math.min(98 * coverZoom(width, height, WIDTH, HEIGHT), width * .20);
-        const oldEnemy = Math.min(115 * coverZoom(width, height, WIDTH, HEIGHT), width * .20);
-        expect(formation.enemy(0, false, 2).size).toBeGreaterThanOrEqual(2 * oldEnemy);
-        const heroes = Array.from({ length: 4 }, (_, index) => formation.hero(index));
-        for (const [i, box] of heroes.entries()) {
-            expect(box.size).toBeGreaterThanOrEqual(2 * oldSize);
-            expect(box.bottom - box.size).toBeGreaterThan(insets.top);
-            expect(box.bottom).toBeLessThan(height - insets.bottom);
-            expect(box.x - box.size / 2).toBeGreaterThanOrEqual(0);
-            expect(box.x + box.size / 2).toBeLessThanOrEqual(width);
-            for (const other of heroes.slice(i + 1)) {
-                expect(Math.abs(box.x - other.x) >= box.size || Math.abs(box.bottom - other.bottom) >= box.size).toBe(true);
+it.each(formats)('en %i × %i les cadres du combat remplissent leurs cases disjointes', (w, h) => {
+    const width = largeurScene(w), height = hauteurScene(w, h);
+    const mobile = w < 800;
+    const insets = { top: 64, bottom: mobile ? 152 : 108 };
+    const formation = battleFormation(width, height, insets);
+    const zoom = coverZoom(width, height, WIDTH, HEIGHT);
+    const slot = width / (mobile ? 4 : 8);
+    const heroes = Array.from({ length: 4 }, (_, i) => formation.hero(i));
+    expect(heroes[0]!.size).toBeCloseTo(Math.min(196 * zoom, slot - 8));
+    for (const [i, hero] of heroes.entries()) {
+        expect(hero.bottom).toBe(heroes[0]!.bottom);
+        expect(hero.bottom - hero.size).toBeGreaterThan(insets.top);
+        expect(hero.bottom).toBeLessThan(height - insets.bottom);
+        expect(hero.x - hero.size / 2).toBeGreaterThanOrEqual(0);
+        expect(hero.x + hero.size / 2).toBeLessThanOrEqual(width);
+        for (const other of heroes.slice(i + 1)) expect(other.x - hero.x).toBeGreaterThan(hero.size);
+        for (const boss of [false, true]) {
+            const count = boss ? 1 : 2;
+            for (let index = 0; index < count; index++) {
+                const enemy = formation.enemy(index, boss, count);
+                expect(enemy.size).toBeGreaterThan(hero.size);
+                expect(enemy.bottom - enemy.size).toBeCloseTo(insets.top);
+                expect(enemy.x - enemy.size / 2).toBeGreaterThanOrEqual(0);
+                expect(enemy.x + enemy.size / 2).toBeLessThanOrEqual(width);
+                if (mobile) expect(hero.bottom - hero.size - enemy.bottom).toBeGreaterThanOrEqual(8 - 1e-6);
+                else expect(enemy.x - enemy.size / 2 - (hero.x + hero.size / 2)).toBeGreaterThanOrEqual(8 - 1e-6);
             }
         }
     }
+});
+
+it('les commandes de combat sont encadrées en grille de trois colonnes sur deux lignes, près des fiches', () => {
+    expect(valeur(regles('[data-ecran="combat"] #hud')[0]!, 'grid-template-columns')).toContain('repeat(4,');
+    expect(valeur(regles('#actions .commandes-combat')[0]!, 'grid-template-columns')).toBe('repeat(3, minmax(0, 1fr))');
+    expect(valeur(regles('#actions .commandes-principales')[0]!, 'grid-template-rows')).toBe('repeat(2, minmax(44px, auto))');
+    const source = readFileSync('apps/web/ui.ts', 'utf8');
+    const ui = source.slice(source.indexOf('private battle('));
+    expect(ui).toMatch(/spriteImage\('cadre-bois'\)[^]*a\.prepend\(frame\)/);
+    expect(ui.match(/'data-cmd': '(attack|skills|items|defend|soothe|flee)'/g)).toHaveLength(6);
 });
 
 const luminance = (hex: string): number => {

@@ -18,6 +18,8 @@ test('[E038] le joueur parle au doyen, choisit la forge, et lit la réplique de 
     // Les choix du doyen disparaissent ; le dialogue suivant peut proposer les siens.
     await expect(page.locator('[data-choix^="doyen_choix"]')).toHaveCount(0);
     // La réplique de la branche choisie, et non celle de l'autre branche.
-    await expect(page.locator('body')).toContainText('Je commence par la forge.');
+    const replique = page.locator('#fiche .paroles p:visible');
+    await expect(replique).toHaveCount(1);
+    await expect(replique).toContainText('Je commence par la forge.');
     await expect(page.locator('body')).not.toContainText('Je commence par l\'auberge.');
 });

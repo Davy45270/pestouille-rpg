@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -13,9 +12,22 @@ const lire = (path: string): string => readFileSync(path, 'utf8');
 const racine = process.cwd();
 const checks = checkAssets(racine);
 
+const horsArchive = new Set([
+    '.git', '.superpowers', '.npm-cache', '.pw-browsers', '.codex-logs', '.agents', '.aws', '.codex',
+    '.tools', 'node_modules', 'dist', 'test-results', 'playwright-report', 'blob-report', 'coverage', '.vitest-reports'
+]);
+
+function fichiersArchive(root: string, chemin = ''): string[] {
+    return readdirSync(join(root, chemin), { withFileTypes: true }).flatMap(entry => {
+        if (horsArchive.has(entry.name) || entry.name === '.DS_Store' || entry.name.endsWith('.log')) return [];
+        const file = join(chemin, entry.name);
+        return entry.isDirectory() ? fichiersArchive(root, file) : [file];
+    });
+}
+
 it('[E002] le dépôt et ses imports sont autonomes vis-à-vis du jeu d’action', () => {
     const action = /pestouille[-_/](?:action|arcade)(?:[/_.-]|$)|(?:^|[/])action-v1\.0(?:\/|$)/i;
-    const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+    const tracked = fichiersArchive(racine);
     expect(tracked.filter(path => action.test(path))).toEqual([]);
     // Contrats de référence et exemple de puzzle de la spec du jeu d’action.
     const originals = new Set([
@@ -25,7 +37,7 @@ it('[E002] le dépôt et ses imports sont autonomes vis-à-vis du jeu d’action
         '006ba9a3f47bab6a61ed1b6423eef68e91a5c0f3ee87845e03c96cf2e3cb4bb4',
         '76f6455b4f83504c0bbadbed77eaed0e1300d4b38956e6a78dab1c3fb431a261'
     ]);
-    const publicPaths = publicFiles(racine);
+    const publicPaths = publicFiles(racine, () => tracked);
     expect(publicPaths.filter(path => originals.has(createHash('sha256').update(readFileSync(path)).digest('hex')))).toEqual([]);
     const code = publicPaths.filter(path => /\.(?:[cm]?[jt]s)$/.test(path) && !path.startsWith('tests/'));
     expect(code).not.toHaveLength(0);

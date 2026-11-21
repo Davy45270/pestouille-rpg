@@ -2,7 +2,7 @@ import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, exi
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
-import { commands, foeArt, habitants, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
+import { commands, foeArt, habitants, heroArt, itemArt, menuArt, portraitImage, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
 interface Draft { chosen: Command[]; pick: Pick | null }
@@ -57,6 +57,8 @@ function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, hero
 export class Panel {
     private draft: Draft = { chosen: [], pick: null };
     private fiche: Fiche | undefined;
+    private replique = { key: '', index: 0 };
+    private branche: { key: string; id: string; lines: readonly string[] } | undefined;
     private target: Unit | undefined;
     private onRecruit: (() => void) | undefined;
     private messages: string[] = [];
@@ -121,6 +123,10 @@ export class Panel {
 
     ouvrir(fiche: Fiche, s: GameState, d: GameData, target?: Unit, onRecruit?: () => void): void {
         this.fiche = fiche;
+        if (fiche === 'dialogue') {
+            this.replique = { key: '', index: 0 };
+            this.branche = undefined;
+        }
         this.target = target;
         this.onRecruit = onRecruit;
         this.renderFiche(s, d);
@@ -442,8 +448,11 @@ export class Panel {
         const guide = intro?.kind === 'talk' ? intro.speaker : undefined;
         const narration = event?.kind === 'talk' && speaker === undefined;
         const card = node('div', undefined, narration ? 'dialogue narration' : 'dialogue');
+        const paper = node('div', undefined, 'parchemin-dialogue');
+        const frame = spriteImage('panneau-dialogue');
+        frame.classList.add('cadre');
         const words = node('div', undefined, 'paroles');
-        card.append(spriteImage('panneau-dialogue'));
+        paper.append(frame, words);
         const name = speaker ?? guide;
         if (!narration && name) {
             const id = d.speakerIds?.[name] ?? name.toLowerCase();
@@ -451,17 +460,41 @@ export class Panel {
                 : heroArt(id)?.portrait ?? habitants[id] ?? 'pnj-sage';
             p.dataset.interlocuteur = name === guide ? 'eglantine' : name.toLowerCase();
             words.append(node('strong', d.speakerTitles?.[name] ?? name, 'nom-interlocuteur'));
-            card.append(spriteImage(art, name));
+            card.append(portraitImage(art, name));
         }
-        const lines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
-        for (const line of lines) words.append(node('p', line));
-        card.append(words);
+        const pageLines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
+        const branch = this.branche;
+        const lines = branch?.lines.length && s.dialogueChoices[branch.key] === branch.id ? branch.lines : pageLines;
+        if (this.replique.key !== key) this.replique = { key, index: 0 };
+        const replique = node('p');
+        replique.setAttribute('aria-live', 'polite');
+        const actualiser = (): void => {
+            const line = lines[this.replique.index] ?? '';
+            const separator = line.indexOf(':');
+            replique.hidden = !line;
+            replique.textContent = separator >= 0 && line.slice(0, separator).trim() === name
+                ? line.slice(separator + 1).trimStart() : line;
+            avancer.setAttribute('aria-label', this.replique.index + 1 < lines.length ? 'Réplique suivante' : 'Fermer le dialogue');
+        };
+        const avancer = button('▼', () => {
+            if (this.replique.index + 1 >= lines.length) { this.fermer(p); return; }
+            this.replique.index++;
+            actualiser();
+        }, { 'data-replique': 'suivante' });
+        avancer.classList.add('replique-suivante');
+        actualiser();
+        words.append(replique, avancer);
+        card.append(paper);
         p.append(card);
         const choices = node('div', undefined, 'rangee choix-dialogue');
         if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)) {
             for (const choice of event.choices ?? []) {
                 if ((choice.requires ?? []).every(flag => s.flags.includes(flag))) {
-                    choices.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }, { 'data-choix': choice.id }));
+                    choices.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => {
+                        this.branche = { key, id: choice.id, lines: choice.lines ?? [] };
+                        this.replique.index = 0;
+                        this.act({ type: 'choose_dialogue', choiceId: choice.id });
+                    }, { 'data-choix': choice.id }));
                 }
             }
         }
@@ -690,7 +723,7 @@ export class Panel {
         a.append(title);
         if (b.telegraph && d.presentation) a.append(node('p', d.presentation.bossWarning, 'alerte'));
         const row = document.createElement('div');
-        row.className = 'rangee commandes-combat';
+        row.className = this.draft.pick ? 'rangee commandes-combat' : 'rangee commandes-combat commandes-principales';
         const choose = (c: Command): void => {
             this.draft.chosen.push(c); this.draft.pick = null;
             if (this.draft.chosen.length >= heroes.length) { const cmds = this.draft.chosen; this.draft = { chosen: [], pick: null }; this.act({ type: 'battle', commands: cmds }); }
@@ -741,9 +774,9 @@ export class Panel {
             targets(def?.target === 'ally' ? 'player' : 'enemy', t => ({ type: 'skill', actorId: hero.id, skillId: pick.skillId, targetId: t.id }));
         }
         if (pick) row.append(button('Retour', () => { this.draft.pick = null; this.render(s, d); }, { 'data-cmd': 'back' }));
-        const frame = spriteImage('panneau-dialogue');
+        const frame = spriteImage('cadre-bois');
         frame.classList.add('cadre');
-        row.prepend(frame);
+        a.prepend(frame);
         a.append(row);
     }
 }
