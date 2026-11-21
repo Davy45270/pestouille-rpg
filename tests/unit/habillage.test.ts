@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import decode, { init } from '@jsquash/webp/decode.js';
 import { expect, it } from 'vitest';
 import { battleFormation, explorationFormation, explorationZoom, HEIGHT, WIDTH, WORLD_HERO_SIZE } from '@pestouille/renderer-phaser/layout';
 
@@ -134,20 +136,46 @@ const luminance = (hex: string): number => {
     }, 0);
 };
 
-it('les plaques opaques des textes actifs assurent au moins 4,5:1 dans les deux modes de contraste', () => {
+it('les textes actifs assurent au moins 4,5:1 dans les deux modes de contraste', async () => {
+    const wasm = createRequire(import.meta.url).resolve('@jsquash/webp/codec/dec/webp_dec.wasm');
+    await init(await WebAssembly.compile(readFileSync(wasm)));
+    const fichier = readFileSync('public/assets/e04-recrutement.webp');
+    const image = await decode(fichier.buffer.slice(fichier.byteOffset, fichier.byteOffset + fichier.byteLength));
+    const atlas = JSON.parse(readFileSync('public/assets/e04-recrutement.json', 'utf8')) as {
+        frames: Record<string, { frame: { x: number; y: number } }>;
+    };
+    // Un pixel de trait clair et son voisin sombre pour chaque lettre dessinée.
+    const lettres = {
+        oui: [[41, 8, 41, 9], [47, 14, 48, 14], [54, 16, 54, 17]],
+        non: [[43, 10, 42, 10], [50, 12, 49, 12], [57, 12, 56, 12]]
+    } as const;
     const racine = regles(':root')[0]!;
     const renforce = regles(':root[data-contraste="true"]')[0]!;
     for (const mode of [racine, renforce + racine]) {
         const couleur = (v: string) => valeur(mode, `--${v}`);
+        const parchemin = couleur('parchemin').match(/[0-9a-f]{2}/gu)!.map(canal => parseInt(canal, 16));
+        const pixelSurParchemin = (x: number, y: number) => {
+            const index = (y * image.width + x) * 4;
+            const alpha = image.data[index + 3]! / 255;
+            return '#' + parchemin.map((fond, i) => Math.round(image.data[index + i]! * alpha + fond * (1 - alpha))
+                .toString(16).padStart(2, '0')).join('');
+        };
         for (const [texte, fond] of [
             [couleur('encre'), couleur('panneau')], [couleur('encre'), couleur('fond')],
             ['white', couleur('selection-combat')], [couleur('sur-or'), couleur('or')], [couleur('sur-or'), couleur('parchemin')],
             [couleur('or'), couleur('fond')], [couleur('or'), couleur('panneau')],
-            ['white', couleur('fond')], ['white', valeur(regles('.nom-interlocuteur')[0]!, 'background')],
-            ...['oui', 'non'].map(reponse => ['white', valeur(regles(`#fiche button[data-recruter="${reponse}"]`)[0]!, '--couleur-reponse')])
+            ['white', couleur('fond')], ['white', valeur(regles('.nom-interlocuteur')[0]!, 'background')]
         ]) {
             const a = luminance(texte!), b = luminance(fond!);
             expect((Math.max(a, b) + .05) / (Math.min(a, b) + .05), `${texte} / ${fond}`).toBeGreaterThanOrEqual(4.5);
+        }
+        for (const [reponse, points] of Object.entries(lettres)) {
+            const { x, y } = atlas.frames[`sprite-bouton-${reponse}`]!.frame;
+            for (const [tx, ty, fx, fy] of points) {
+                const texte = luminance(pixelSurParchemin(x + tx, y + ty));
+                const fond = luminance(pixelSurParchemin(x + fx, y + fy));
+                expect((texte + .05) / (fond + .05), `${reponse} (${tx}, ${ty})`).toBeGreaterThanOrEqual(4.5);
+            }
         }
     }
 });
