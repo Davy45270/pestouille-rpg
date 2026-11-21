@@ -3106,6 +3106,23 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ]
+  },
+  {
+   "fichier": "public/assets/cartes/tuiles.png",
+   "sha256": "5c1e7de3012639fefdfe01af820191891910da000483eef34689f30f6f313718",
+   "octets": 5417,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ]
   }
  ]
 }

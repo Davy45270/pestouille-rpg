@@ -28,7 +28,9 @@ const exportPath = 'assets/export';
 const cc = 'CC-BY-4.0';
 const stableName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const validStatus = (status: string | undefined): boolean => status === 'provisoire' || status === 'final';
-const remap = (path: string): string => path.startsWith(publicPath + '/') && !path.includes('/redessine/') && path.endsWith('.png')
+// La planche Tiled est livrée en PNG, tandis que les atlas de sprites sont livrés en WebP.
+const remap = (path: string): string => path.startsWith(publicPath + '/') && path !== `${publicPath}/cartes/tuiles.png`
+    && !path.includes('/redessine/') && path.endsWith('.png')
     ? path.replace(publicPath, exportPath) : path;
 
 const files = (root: string, dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true })

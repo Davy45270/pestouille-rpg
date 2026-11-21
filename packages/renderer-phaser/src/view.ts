@@ -1,6 +1,5 @@
 // La scène affiche uniquement des illustrations livrées et lit l'état produit par le moteur.
 import Phaser from 'phaser';
-import tilesUrl from '../../../assets/cartes/tuiles.png?url';
 import { blockTile, canEnter, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
@@ -21,7 +20,7 @@ export class GameView extends Phaser.Scene {
         private readonly battleInsets: () => { top: number; bottom: number } = () => ({ top: 0, bottom: 0 })) { super('vue'); }
 
     preload(): void {
-        this.load.image('planches-tuiles', tilesUrl);
+        this.load.image('planches-tuiles', assetUrl('cartes/tuiles.png'));
         for (const [id, map] of Object.entries(this.tiled)) this.load.tilemapTiledJSON(id, map);
         for (const { key } of atlases) this.load.atlas(key, assetUrl(`${key}.webp`), assetUrl(`${key}.json`));
         for (const key of redrawn) this.load.image(key, assetUrl(`redessine/${key}.png`));

@@ -1,9 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { contentErrors, playableTiledMaps } from '@pestouille/content';
 import { gridRoute, newGame, step } from '@pestouille/engine';
 import { loadContent } from '../../scripts/load-content';
 import { checkMaps, checkProgression, simulateMapEncounters } from '../../tools/cartes/valider';
 import { data } from './slice-bot';
+
+it('livre une copie exacte de la planche de tuiles de Tiled', () => {
+    expect(readFileSync('public/assets/cartes/tuiles.png')).toEqual(readFileSync('assets/cartes/tuiles.png'));
+});
 
 it('[E141][E344][E345] les trois cartes Tiled passent le schéma, les références et les parcours portes et clés', () => {
     const maps = checkMaps(data);

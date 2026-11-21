@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import table from '../../assets/cartes/decoupe.json' with { type: 'json' };
@@ -14,7 +14,10 @@ try {
         execFileSync('magick', [join(root, table.planche), '-crop', `${size}x${size}+${x}+${y}`, '+repage', path]);
         return path;
     });
-    execFileSync('magick', [...tiles, '+append', '-strip', 'PNG24:assets/cartes/tuiles.png']);
+    const reference = 'assets/cartes/tuiles.png';
+    execFileSync('magick', [...tiles, '+append', '-strip', `PNG24:${reference}`]);
+    mkdirSync('public/assets/cartes', { recursive: true });
+    copyFileSync(reference, 'public/assets/cartes/tuiles.png');
 } finally {
     rmSync(work, { recursive: true, force: true });
 }
