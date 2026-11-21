@@ -6068,6 +6068,30 @@
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   },
   {
+   "id": "sprite-trainee-souffle",
+   "origine": "planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    53,
+    31,
+    801,
+    130
+   ],
+   "marge": 2,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/p02-pestouille.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
    "id": "sprite-boule-de-feu",
    "origine": "planche",
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",

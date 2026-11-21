@@ -77,15 +77,22 @@ export async function feuilleE2e(page: Page, css: string): Promise<() => Promise
     };
 }
 
+export interface BoiteSprite { x: number; y: number; width: number; height: number }
+
 export interface CrochetTest {
     souffle(): { cadre: string; depart: { x: number; y: number }; arrivee: { x: number; y: number }; cible: string }[];
     largeurLogique: number;
     sprites(): { cle: string; miroir: boolean }[];
     textes(): { texte: string; taille: number }[];
     camera(): { x: number; y: number; zoom: number } | null;
-    boites(): { width: number; height: number; units: {
-        team: 'hero' | 'enemy'; x: number; y: number; width: number; height: number
-    }[]; landmarks: { x: number; y: number; width: number; height: number }[] } | null;
+    boites(): {
+        width: number;
+        height: number;
+        units: (BoiteSprite & { id: string; team: 'hero' | 'enemy'; cadre: string; atlas: string; miroir: boolean })[];
+        landmarks: BoiteSprite[];
+        // Le build témoin précède ce relevé et sa sonde ne trouve aucune traînée.
+        projectiles?: { cible: string; boule: BoiteSprite; trainee: BoiteSprite | null; angle: number | null }[];
+    } | null;
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 

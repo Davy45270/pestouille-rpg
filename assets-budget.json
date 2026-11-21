@@ -1,5 +1,5 @@
 {
-  "totalWebpOctets": 1744362,
+  "totalWebpOctets": 1746170,
   "maxWebpOctets": {
     "e03-interface.webp": 22136,
     "e03-menu.webp": 4656,
@@ -19,7 +19,7 @@
     "m02-creatures.webp": 45348,
     "m02-fonds.webp": 120636,
     "p02-objets.webp": 6434,
-    "p02-pestouille.webp": 78308,
+    "p02-pestouille.webp": 80116,
     "pestouille-east.webp": 54990,
     "pestouille-north.webp": 47316,
     "pestouille-south.webp": 70080,
@@ -28,10 +28,10 @@
     "e04-recrutement.webp": 4828
   },
   "raisons": {
-    "totalWebpOctets": "Somme mesurée des WebP livrés après changement des sources et retrait des profils remplacés. Poids de 1755510 à 1744362 octets.",
+    "totalWebpOctets": "Somme des WebP livrés avec la traînée du souffle. Poids de 1744362 à 1746170 octets.",
     "m02-fonds.webp": "Le niveau 40 est le premier réglage uniforme conforme. Le poids passe de 101 580 à 120 636 o. SSIM min. sur blanc et noir de 0,98416 à 0,99400, et de 0,97954 à 0,99239 avec la méthode de la barrière.",
     "pestouille-east.webp": "Détourage et projection depuis le PNG original, WebP quasi sans perte au niveau 80. Poids livré de 54378 à 54990 octets.",
-    "p02-pestouille.webp": "Retrait des neuf poses remplacées du WebP livré. Poids livré de 109856 à 78308 octets.",
+    "p02-pestouille.webp": "Ajout du jet de flamme découpé sur la planche 02. Poids livré de 78308 à 80116 octets.",
     "m01-fonds.webp": "Fidélité de 20 par défaut, de 40 pour les deux cadres de forêt et de 0 pour le panneau. 530 114 à 573 418 o, soit 78 992 o économisés par rapport au niveau 40 uniforme. SSIM min. 0,99003 sur blanc et noir, 0,98722 avec la méthode de la barrière.",
     "pestouille-north.webp": "Détourage et projection depuis le PNG original, WebP quasi sans perte au niveau 80. Poids livré de 45454 à 47316 octets.",
     "pestouille-south.webp": "Détourage et projection depuis le PNG original, WebP quasi sans perte au niveau 80. Poids livré de 52154 à 70080 octets."

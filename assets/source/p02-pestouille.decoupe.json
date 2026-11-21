@@ -171,6 +171,17 @@
    "ancre": "bas"
   },
   {
+   "id": "trainee-souffle",
+   "boite": [
+    53,
+    31,
+    801,
+    130
+   ],
+   "taille": [57, 35],
+   "ancre": "centre"
+  },
+  {
    "id": "boule-de-feu",
    "boite": [
     31,

@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { ecran, ouvrir } from './ecrans-outils';
+import { ecran, ouvrir, type BoiteSprite } from './ecrans-outils';
 import { activer } from './outils';
 
 async function joindreCapture(page: Page, info: TestInfo, nom: string, cadre: string): Promise<void> {
@@ -25,49 +25,131 @@ test('[E1502] la réplique surprise de Pestouille change son portrait à gauche'
     await joindreCapture(page, info, 'joie-par-defaut', 'p02-pestouille/sprite-pestouille-expression-joie');
 });
 
-test('[E1493] le souffle figé montre la boule de feu en route vers l’ennemi', async ({ page }, info) => {
-    await ouvrir(page, { id: 'souffle', chemin: '/?rejeu=souffle', attendre: '[data-ecran=combat][data-souffle]' });
-    const vols = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.souffle() ?? []);
-    expect(vols).toHaveLength(1);
-    const vol = vols[0]!;
-    expect(vol.cadre).toBe('boule-de-feu');
-    await expect(page.locator(`#combattants [data-unit="${vol.cible}"]`)).toBeVisible();
-    expect(vol.depart).not.toEqual(vol.arrivee);
-    await joindreCapture(page, info, 'souffle', 'p02-pestouille/sprite-boule-de-feu');
-});
+const formats = [
+    { width: 390, height: 844, projet: 'tactile', bouleAvant: 40.69 },
+    { width: 360, height: 740, projet: 'tactile', bouleAvant: 34.53 },
+    { width: 1280, height: 800, projet: 'clavier', bouleAvant: 42.13 }
+];
 
-
-test('[E1493] un souffle joué atteint sa cible puis libère les commandes du combat', async ({ page }, info) => {
-    await ouvrir(page, ecran('combat'));
-    const cliquer = (selecteur: string) => activer(page, info, page.locator(`#actions ${selecteur}`));
-    await cliquer('[data-cmd=skills]');
-    await cliquer('[data-skill=fire_breath]');
-    await joindreCapture(page, info, 'viser-le-souffle', 'p02-pestouille/sprite-pestouille-expression-colere');
-    await cliquer('[data-target=flameling-2]');
-    await cliquer('[data-cmd=defend]');
-    await cliquer('[data-cmd=defend]');
-
-    const vol = await page.evaluateHandle(() => {
-        const combat = document.querySelector<HTMLElement>('#panneau')!;
-        const vols: ReturnType<NonNullable<Window['__PESTOUILLE_RPG_TEST__']>['souffle']> = [];
-        const observer = new MutationObserver(() => {
-            if (combat.hasAttribute('data-souffle')) vols.push(...window.__PESTOUILLE_RPG_TEST__?.souffle() ?? []);
-        });
-        observer.observe(combat, { attributes: true, attributeFilter: ['data-souffle'] });
-        return { vols, debrancher: () => observer.disconnect() };
+function mesurerSouffle(impact: boolean) {
+    const rendu = window.__PESTOUILLE_RPG_TEST__?.boites();
+    const dom = document.querySelector('#scene canvas')?.getBoundingClientRect();
+    const tir = rendu?.projectiles?.[0];
+    const pestouille = rendu?.units.find(sprite => sprite.id === 'pestouille');
+    const cible = rendu?.units.find(sprite => sprite.id === tir?.cible);
+    if (!rendu || !dom || !tir || !pestouille || !cible) return null;
+    if (impact && Math.abs(tir.boule.x + tir.boule.width / 2 - cible.x - cible.width / 2) >= .25) return null;
+    const projeter = ({ x, y, width, height }: BoiteSprite) => ({
+        x: dom.x + x * dom.width / rendu.width,
+        y: dom.y + y * dom.height / rendu.height,
+        width: width * dom.width / rendu.width,
+        height: height * dom.height / rendu.height
     });
-    try {
-        await cliquer('[data-cmd=defend]');
-        await expect.poll(() => vol.evaluate(preuve => preuve.vols.map(vol => vol.cible))).toContain('flameling-2');
-        await expect(page.locator('[data-ecran=combat][data-souffle]')).toHaveCount(0);
-        await expect.poll(() => page.evaluate(() => window.__cadresVisibles())).not.toContain('p02-pestouille/sprite-boule-de-feu');
-        await expect(page.locator('#actions [data-cmd=attack]')).toBeEnabled();
-    } finally {
-        await vol.evaluate(preuve => { preuve.debrancher(); });
-        await vol.dispose();
-    }
-});
+    return {
+        boule: projeter(tir.boule),
+        trainee: tir.trainee ? projeter(tir.trainee) : null,
+        angle: tir.angle,
+        pestouille: { ...pestouille, ...projeter(pestouille) },
+        ennemi: { ...cible, ...projeter(cible) }
+    };
+}
 
+function verifierPose({ pestouille, ennemi }: NonNullable<ReturnType<typeof mesurerSouffle>>) {
+    const dx = ennemi.x + ennemi.width / 2 - pestouille.x - pestouille.width / 2;
+    const dy = ennemi.y + ennemi.height / 2 - pestouille.y - pestouille.height / 2;
+    const direction = Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'north' : 'south') : (dx < 0 ? 'west' : 'east');
+    if (direction === 'north' || direction === 'south') {
+        expect.soft(pestouille.atlas).toBe(`pestouille-${direction}`);
+        expect.soft(pestouille.cadre).toMatch(new RegExp(`^sprite-pestouille-${direction}-attack-`));
+        expect.soft(pestouille.miroir).toBe(false);
+    } else {
+        expect.soft(pestouille.cadre).toBe('sprite-pestouille-souffle');
+        expect.soft(pestouille.miroir).toBe(direction === 'west');
+    }
+    return direction;
+}
+
+for (const { width, height, projet, bouleAvant } of formats) {
+    test.describe(`souffle en ${width} × ${height}`, () => {
+        test.beforeEach(async ({ page }, info) => {
+            test.skip(info.project.name !== projet);
+            await page.setViewportSize({ width, height });
+        });
+
+        test('le souffle figé montre la pose dirigée et la flamme en vol', async ({ page }, info) => {
+            await ouvrir(page, { id: 'souffle', chemin: '/?rejeu=souffle', attendre: '[data-ecran=combat][data-souffle]' });
+            const vols = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.souffle() ?? []);
+            expect(vols).toHaveLength(1);
+            const vol = vols[0]!;
+            expect(vol.cadre).toBe('boule-de-feu');
+            await expect(page.locator(`#combattants [data-unit="${vol.cible}"]`)).toBeVisible();
+            expect(vol.depart).not.toEqual(vol.arrivee);
+            await joindreCapture(page, info, 'souffle', 'p02-pestouille/sprite-boule-de-feu');
+            const mesures = await page.evaluate(mesurerSouffle, false);
+            expect(mesures).not.toBeNull();
+            const { boule, trainee, angle } = mesures!;
+            await info.attach('mesures du souffle', {
+                body: JSON.stringify({ bouleAvant, ...mesures }, null, 2), contentType: 'application/json'
+            });
+            expect.soft(verifierPose(mesures!)).toBe(width < 800 ? 'north' : 'east');
+            expect.soft(Math.min(boule.width, boule.height)).toBeGreaterThanOrEqual(bouleAvant * 2);
+            expect.soft(trainee?.width).toBeGreaterThan(0);
+            expect.soft(angle ?? Number.NaN).toBeCloseTo(Math.atan2(vol.arrivee.y - vol.depart.y, vol.arrivee.x - vol.depart.x), 4);
+        });
+
+        test('le souffle joué touche le corps visé puis libère les commandes', async ({ page }, info) => {
+            await ouvrir(page, ecran('combat'));
+            const cliquer = (selecteur: string) => activer(page, info, page.locator(`#actions ${selecteur}`));
+            await cliquer('[data-cmd=skills]');
+            await cliquer('[data-skill=fire_breath]');
+            await joindreCapture(page, info, 'viser-le-souffle', 'p02-pestouille/sprite-pestouille-expression-colere');
+            await cliquer('[data-target=flameling-2]');
+            await cliquer('[data-cmd=defend]');
+            await cliquer('[data-cmd=defend]');
+
+            const vol = await page.evaluateHandle(() => {
+                const combat = document.querySelector<HTMLElement>('#panneau')!;
+                const vols: ReturnType<NonNullable<Window['__PESTOUILLE_RPG_TEST__']>['souffle']> = [];
+                const observer = new MutationObserver(() => {
+                    if (combat.hasAttribute('data-souffle')) vols.push(...window.__PESTOUILLE_RPG_TEST__?.souffle() ?? []);
+                });
+                observer.observe(combat, { attributes: true, attributeFilter: ['data-souffle'] });
+                return { vols, debrancher: () => observer.disconnect() };
+            });
+            const impact = page.waitForFunction(mesurerSouffle, true, { timeout: 10_000 })
+                .then(async preuve => {
+                    const mesures = await preuve.jsonValue();
+                    await preuve.dispose();
+                    return mesures;
+                }, () => null);
+            try {
+                await cliquer('[data-cmd=defend]');
+                await expect.poll(() => vol.evaluate(preuve => preuve.vols.map(vol => vol.cible))).toContain('flameling-2');
+                const mesures = await impact;
+                expect(mesures, 'la caméra affiche le projectile à l’impact').not.toBeNull();
+                const { boule, ennemi } = mesures!;
+                verifierPose(mesures!);
+                await info.attach('mesures à l’impact', { body: JSON.stringify(mesures, null, 2), contentType: 'application/json' });
+                const y = boule.y + boule.height / 2;
+                expect(ennemi.id).toBe('flameling-2');
+                expect.soft(boule.x).toBeLessThan(ennemi.x + ennemi.width);
+                expect.soft(boule.x + boule.width).toBeGreaterThan(ennemi.x);
+                expect.soft(boule.y).toBeLessThan(ennemi.y + ennemi.height);
+                expect.soft(boule.y + boule.height).toBeGreaterThan(ennemi.y);
+                expect.soft(y).toBeGreaterThan(ennemi.y);
+                expect.soft(y).toBeLessThan(ennemi.y + ennemi.height / 2 - .1);
+                await expect(page.locator('[data-ecran=combat][data-souffle]')).toHaveCount(0);
+                const cadres = () => page.evaluate(() => window.__cadresVisibles());
+                await expect.poll(cadres).not.toContain('p02-pestouille/sprite-boule-de-feu');
+                await expect.poll(cadres).not.toContain('p02-pestouille/sprite-trainee-souffle');
+                await expect(page.locator('#actions [data-cmd=attack]')).toBeEnabled();
+            } finally {
+                await vol.evaluate(preuve => { preuve.debrancher(); });
+                await vol.dispose();
+            }
+        });
+    });
+}
 
 test('Pestouille utilise la pose et le portrait de repos au camp', async ({ page }, info) => {
     await ouvrir(page, ecran('foret'));

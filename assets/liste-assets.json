@@ -990,8 +990,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.json",
-   "sha256": "55fbdd2cbeabb43a7385f44f5863484771b92cddd2a1b44eb2b62191e9a46053",
-   "octets": 5200,
+   "sha256": "82bf75710500fd62b1ff2ccd69cc0717c2db160a98e33e5d0345c909872ae1aa",
+   "octets": 5458,
    "origine": [
     "planche"
    ],
@@ -1004,12 +1004,12 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 20
   },
   {
    "fichier": "public/assets/p02-pestouille.png",
-   "sha256": "e8e2e31dd70f37998fd1cb661e7bd49043e70802b8287f51b45b3905e811ae08",
-   "octets": 251837,
+   "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "octets": 255565,
    "origine": [
     "planche"
    ],
@@ -1022,12 +1022,12 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 29
   },
   {
    "fichier": "public/assets/p02-pestouille.webp",
-   "sha256": "28eea4dae5f6b2d55c08465cfb9e1aa89212909a82fc897c7682f272eb670f8d",
-   "octets": 78308,
+   "sha256": "a9105ca0f4d3ea2fc4f5fe140170f389b74e1961d58c5fd3b3aadcadc2497bca",
+   "octets": 80116,
    "origine": [
     "planche"
    ],
@@ -1040,7 +1040,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 20
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",
@@ -1900,8 +1900,8 @@
   },
   {
    "fichier": "assets/export/p02-pestouille.json",
-   "sha256": "fe7a2e91e943295857a753d3aa62a455584d930efc9ee9dcf24e740988a9b7d5",
-   "octets": 7555,
+   "sha256": "9ccc4df2eac41bae5647e05e5092896669904306a1aa928273b9deb5fd97aa8e",
+   "octets": 7813,
    "origine": [
     "planche"
    ],
@@ -1914,12 +1914,12 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 29
   },
   {
    "fichier": "assets/export/p02-pestouille.manifest.json",
-   "sha256": "6f6cb0fb0943006746e65c55500e32ab1b066a34d21645b3f7fc4051ec856ef7",
-   "octets": 3511,
+   "sha256": "a7d8c5f0fb6fd78720851561f319e6e6a8478defc75f0bb85ad8d14f11efd8ab",
+   "octets": 3539,
    "origine": [
     "planche"
    ],
@@ -1932,7 +1932,27 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 29
+  },
+  {
+   "fichier": "assets/cutouts/p02-pestouille/sprite-trainee-souffle.png",
+   "sha256": "51c2c4cbab6e0da00f304b37598568bc1e2ea92e90d7df2a9637c9afc94c3c27",
+   "octets": 4120,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    }
+   ],
+   "cadres": 1,
+   "source": "assets/source/p02-pestouille.decoupe.json",
+   "cadre": "sprite-trainee-souffle"
   },
   {
    "fichier": "assets/cutouts/p02-pestouille/sprite-boule-de-feu.png",
@@ -2510,7 +2530,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 22,
+   "cadres": 20,
    "source": "assets/manifests/p02-pestouille.json"
   },
   {

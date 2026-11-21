@@ -507,8 +507,9 @@ it('les neuf poses remplacées restent dans la référence, le profil dédié le
     const atlasCharge = registre.find(a => a.key === key)!;
     const reserves = table(key).elements.filter(e => e.livre === false).map(e => `sprite-${e.id}`).sort();
     expect(reserves).toEqual(['walk', 'attack', 'hurt'].flatMap(anim => ref.tags[`pestouille/${anim}`]!.frames).sort());
-    expect(ref.cadres).toHaveLength(28);
-    expect(Object.keys(sheet(key).frames)).toHaveLength(19);
+    expect(ref.cadres).toHaveLength(29);
+    expect(Object.keys(sheet(key).frames)).toHaveLength(20);
+    expect(sheet(key).frames['sprite-trainee-souffle']).toBeDefined();
     for (const id of reserves) {
         expect(reference(key).frames[id]).toBeDefined();
         expect(sheet(key).frames[id]).toBeUndefined();

@@ -74,3 +74,10 @@ export function battleFormation(width: number, height: number, insets: { top: nu
         }
     };
 }
+
+/** Rapproche la rangée commune en conservant la taille réservée à chaque cadre. */
+export function avanceRangee(hero: { bottom: number; size: number }, ennemis: readonly { bottom: number }[]): number {
+    if (!ennemis.length) return 0;
+    const vide = hero.bottom - hero.size - Math.max(...ennemis.map(ennemi => ennemi.bottom));
+    return Math.max(0, vide * .30);
+}

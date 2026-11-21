@@ -196,6 +196,10 @@ for (const [width, height, projet] of formats) {
             const bases = heros.map(bas);
             expect(Math.max(...bases) - Math.min(...bases)).toBeLessThanOrEqual(4);
             const hauteurs = heros.map(hero => hero.height);
+            const videAvant = width === 390 ? 194.16 : width === 360 ? 112.71 : 8;
+            const vide = Math.min(...heros.map(hero => hero.y)) - Math.max(...ennemis.map(bas));
+            await noter(info, 'vide du combat', { videAvant, vide });
+            expect(vide).toBeLessThanOrEqual(videAvant * .75);
             const hauteurAvant = width === 390 ? 87.5 : width === 360 ? 80 : 150;
             // En mobile, quatre cadres et trois intervalles de 8 px se partagent la largeur disponible.
             const hauteurCible = Math.min(1.2 * hauteurAvant, (scene.width - 3 * 8) / 4);
@@ -220,6 +224,10 @@ for (const [width, height, projet] of formats) {
             const boutons = commandes.locator('button');
             await expect(boutons).toHaveCount(6);
             const cases = await Promise.all((await boutons.all()).map(boite));
+            expect(Math.min(...cases.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
+            const textes = await page.locator('#hud .membre :is(strong, .niveau, .jauge > span:first-child, .jauge-max):visible, #actions button:visible')
+                .evaluateAll(els => els.map(el => parseFloat(getComputedStyle(el).fontSize)));
+            expect(Math.min(...textes)).toBeGreaterThanOrEqual(16);
             for (const [i, box] of cases.entries()) {
                 expect(box.y).toBe(cases[i < 3 ? 0 : 3]!.y);
                 expect(box.x).toBe(cases[i % 3]!.x);
@@ -228,7 +236,7 @@ for (const [width, height, projet] of formats) {
             expect(cases[3]!.y).toBeGreaterThanOrEqual(bas(cases[0]!));
             const couleur = await page.locator('[data-cmd="attack"]').evaluate(el => getComputedStyle(el).backgroundColor);
             expect(couleur).toBe('rgb(29, 80, 145)');
-            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, heros, ennemis, bases, hauteurs, hauteurCible });
+            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, textes, heros, ennemis, bases, hauteurs, hauteurCible });
         });
 
         test('dialogue : portrait chargé, pleine largeur et passage à la réplique suivante', async ({ page }, info) => {

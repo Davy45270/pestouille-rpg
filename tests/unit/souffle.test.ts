@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { step } from '@pestouille/engine';
 import { GameView } from '@pestouille/renderer-phaser';
-import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
+import { ciblesSouffle, directionSouffle } from '@pestouille/renderer-phaser/souffle';
 import { atlases, foeArt, heroes, texture } from '@pestouille/renderer-phaser/sprites';
 import { data } from '../../apps/web/content';
 import { rejeu } from '../../apps/web/rejeu';
@@ -23,10 +23,13 @@ class SpriteTemoin {
     scale = 1;
     destroy = vi.fn();
 
-    constructor(readonly key: string, readonly name: string, x: number, y: number) { this.setPosition(x, y); }
+    constructor(public key: string, public name: string, x: number, y: number) { this.setPosition(x, y); }
     setPosition(x: number, y: number) { this.x = x; this.y = y; return this; }
     setOrigin(x: number, y = x) { this.originX = x; this.originY = y; return this; }
     setScale(scale: number) { this.scale = scale; return this; }
+    setTexture(key: string, name: string) { this.key = key; this.name = name; return this; }
+    setRotation() { return this; }
+    setDisplaySize() { return this; }
     setDepth() { return this; }
     setAlpha() { return this; }
     setFlipX() { return this; }
@@ -35,12 +38,13 @@ class SpriteTemoin {
     play() { return this; }
     stop() { return this; }
     getBounds() {
-        return { centerX: this.x + (0.5 - this.originX) * this.width * this.scale,
-            centerY: this.y + (0.5 - this.originY) * this.height * this.scale };
+        const width = this.width * this.scale, height = this.height * this.scale;
+        const left = this.x - this.originX * width, top = this.y - this.originY * height;
+        return { left, top, width, height, centerX: left + width / 2, centerY: top + height / 2 };
     }
 }
 
-it('[E1493] le souffle part de Pestouille, atteint l’ennemi visé et détruit le projectile à l’impact', () => {
+it('le souffle part de la gueule de Pestouille, atteint l’ennemi visé et retire les deux effets', () => {
     const { state, action } = rejeu('souffle', data);
     if (action?.type !== 'battle') throw new Error('Tour de combat absent.');
     const choix = action.commands.find(c => c.type === 'skill' && c.actorId === 'pestouille' && c.skillId === 'fire_breath');
@@ -49,11 +53,11 @@ it('[E1493] le souffle part de Pestouille, atteint l’ennemi visé et détruit 
     expect(ciblesSouffle(action, events, 'pestouille', 'fire_breath')).toEqual([choix.targetId]);
     expect(ciblesSouffle(action, [], 'pestouille', 'fire_breath')).toEqual([]);
 
-    const view = new GameView(data, {}, () => {});
+    const view = new GameView(data, {}, () => {}, () => ({ top: 64, bottom: 107 }));
     const sprites: SpriteTemoin[] = [];
     const addCounter = vi.fn<(config: { onUpdate: (tween: { getValue: () => number }) => void; onComplete: () => void }) => void>();
     const camera = {
-        width: 1000, height: 540, setZoom: () => camera, centerOn: () => camera, stopFollow: () => camera, removeBounds: () => camera
+        width: 1264, height: 594, setZoom: () => camera, centerOn: () => camera, stopFollow: () => camera, removeBounds: () => camera
     };
     Object.assign(view, {
         scale: { getParentBounds: () => false }, cameras: { main: camera }, children: { list: [] },
@@ -68,22 +72,27 @@ it('[E1493] le souffle part de Pestouille, atteint l’ennemi visé et détruit 
     view.render(state, action, events, { fige: false, impact });
     const projectile = sprites.find(sprite => sprite.name === 'sprite-boule-de-feu')!;
     expect(projectile.key).toBe('p02-pestouille');
-    const pestouille = sprites.find(sprite => sprite.key === 'pestouille-east')!;
+    const trainee = sprites.find(sprite => sprite.name === 'sprite-trainee-souffle')!;
+    expect(trainee.key).toBe('p02-pestouille');
+    const pestouille = sprites.find(sprite => sprite.name === 'sprite-pestouille-souffle')!;
     const ennemi = state.battle!.units.find(unit => unit.id === choix.targetId)!;
     const cible = sprites.find(sprite => sprite.name === texture(foeArt(ennemi.definitionId, ennemi.id)).frame)!;
     const depart = pestouille.getBounds(), arrivee = cible.getBounds();
     const trajectoire = view.etatSouffle()[0]!;
     expect(trajectoire).toEqual({
-        cadre: 'boule-de-feu', cible: choix.targetId, depart: { x: depart.centerX, y: depart.centerY },
-        arrivee: { x: arrivee.centerX, y: arrivee.centerY }
+        cadre: 'boule-de-feu', cible: choix.targetId,
+        depart: { x: depart.left + .92 * depart.width, y: depart.top + .54 * depart.height },
+        arrivee: { x: arrivee.centerX, y: arrivee.top + .49 * arrivee.height }
     });
     expect(projectile).toMatchObject(trajectoire.depart);
+    expect(trainee).toMatchObject(trajectoire.depart);
     const tween = addCounter.mock.calls[0]![0];
     tween.onUpdate({ getValue: () => 1 });
     expect(projectile.x).toBeCloseTo(trajectoire.arrivee.x);
     expect(projectile.y).toBeCloseTo(trajectoire.arrivee.y);
     tween.onComplete();
     expect(projectile.destroy).toHaveBeenCalledOnce();
+    expect(trainee.destroy).toHaveBeenCalledOnce();
     expect(impact).toHaveBeenCalledOnce();
     expect(view.etatSouffle()).toEqual([]);
 });
@@ -92,4 +101,13 @@ it('Borin marche avec les trois poses de marche de son atlas', () => {
     expect(heroes.borin.walk).toBe('m01-heros/borin/walk');
     const atlas = atlases.find(({ key }) => key === 'm01-heros');
     expect(atlas?.tags['borin/walk']?.frames).toEqual(['sprite-borin-cote-b', 'sprite-borin-cote-c', 'sprite-borin-cote-d']);
+});
+
+it.each([
+    [{ x: 8, y: -20 }, 'north'],
+    [{ x: 8, y: 20 }, 'south'],
+    [{ x: 20, y: -8 }, 'east'],
+    [{ x: -20, y: -8 }, 'west']
+] as const)('le vecteur %o dirige la pose vers %s', (cible, orientation) => {
+    expect(directionSouffle({ x: 0, y: 0 }, cible)).toBe(orientation);
 });
