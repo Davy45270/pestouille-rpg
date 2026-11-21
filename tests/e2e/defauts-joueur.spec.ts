@@ -147,3 +147,81 @@ test('[D5] Jouer et Continuer mesurent au moins 44 par 44 pixels CSS', async ({ 
         }
     }
 });
+
+test('[D6] les réponses épousent leur sprite et le portrait suit le titre', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        await ouvrir(page, ecran('recrutement'));
+        const contexte = `${format.width}×${format.height}`;
+        const titre = await boite(page.getByRole('heading', { name: 'Recrutement de créature', exact: true }));
+        const portrait = await boite(page.locator('.portrait-creature'));
+        expect.soft(portrait.y - titre.y - titre.height, contexte).toBeLessThanOrEqual(24);
+        for (const nom of ['Oui', 'Non']) {
+            const bouton = page.getByRole('button', { name: nom, exact: true });
+            const mesure = await boite(bouton);
+            const sprite = await boite(bouton.locator(`[data-sprite="bouton-${nom.toLowerCase()}"]`));
+            const style = await bouton.evaluate(el => {
+                const css = getComputedStyle(el);
+                return {
+                    fond: css.backgroundColor,
+                    image: css.backgroundImage,
+                    bordures: [css.borderTopWidth, css.borderRightWidth, css.borderBottomWidth, css.borderLeftWidth]
+                };
+            });
+            const ecart = Math.max(
+                Math.abs(mesure.x - sprite.x), Math.abs(mesure.y - sprite.y),
+                Math.abs(mesure.x + mesure.width - sprite.x - sprite.width),
+                Math.abs(mesure.y + mesure.height - sprite.y - sprite.height)
+            );
+            expect.soft(sprite.height, `${contexte}, ${nom}`).toBeGreaterThanOrEqual(40);
+            const transparent = style.fond === 'rgba(0, 0, 0, 0)' && style.image === 'none'
+                && style.bordures.every(largeur => largeur === '0px');
+            expect.soft(transparent ? 0 : ecart, `${contexte}, ${nom} : ${JSON.stringify(style)}`).toBeLessThanOrEqual(2);
+        }
+    }
+});
+
+test('[D7] Fermer reste à la taille de son contenu sur la fin de quête', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        await ouvrir(page, ecran('victoire'));
+        const bouton = page.getByRole('dialog').getByRole('button', { name: 'Fermer', exact: true });
+        const { width, height } = await boite(bouton);
+        const contenu = await bouton.evaluate(el => {
+            const texte = document.createRange();
+            texte.selectNodeContents(el);
+            return texte.getBoundingClientRect().width;
+        });
+        const contexte = `${format.width}×${format.height}`;
+        expect.soft(height, contexte).toBeGreaterThanOrEqual(44);
+        expect.soft(height, contexte).toBeLessThanOrEqual(56);
+        expect.soft(width, `${contexte}, contenu de ${contenu} px`).toBeLessThanOrEqual(contenu + 48);
+    }
+});
+
+test('[D8] seules des lignes entières sont visibles dans le journal d’exploration', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        await ouvrir(page, ecran('foret'));
+        const journal = page.locator('#journal');
+        await expect(journal).toBeVisible();
+        const lignes = await journal.evaluate(el => {
+            const cadre = el.getBoundingClientRect();
+            const gauche = Math.max(0, cadre.left + el.clientLeft);
+            const haut = Math.max(0, cadre.top + el.clientTop);
+            const droite = Math.min(innerWidth, cadre.right - parseFloat(getComputedStyle(el).borderRightWidth));
+            const bas = Math.min(innerHeight, cadre.bottom - parseFloat(getComputedStyle(el).borderBottomWidth));
+            return [...el.querySelectorAll('p')].map(ligne => {
+                const { left, top, right, bottom, height } = ligne.getBoundingClientRect();
+                return {
+                    texte: ligne.textContent, hauteur: height,
+                    visible: Math.max(0, Math.min(bas, bottom) - Math.max(haut, top)),
+                    entiere: left >= gauche && top >= haut && right <= droite && bottom <= bas
+                };
+            }).filter(ligne => ligne.visible > 0);
+        });
+        const contexte = `${format.width}×${format.height}`;
+        expect.soft(lignes.length, contexte).toBeGreaterThan(0);
+        expect.soft(lignes.filter(ligne => !ligne.entiere), contexte).toEqual([]);
+    }
+});
