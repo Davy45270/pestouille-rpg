@@ -2,7 +2,7 @@
 
 ## Besoin
 
-Les poses de face et de dos de Pestouille (HL-541, 38 images) sont livrées par David en JPEG sur fond noir. Il faut les
+Les poses de face et de dos de Pestouille (38 images) sont livrées par David en JPEG sur fond noir. Il faut les
 détourer sans manger le contour brun foncé du dragon, sans laisser de halo sombre (fond ou artefacts JPEG) et en
 gardant les petits effets isolés (souffle, étoile, spirale, traits).
 
