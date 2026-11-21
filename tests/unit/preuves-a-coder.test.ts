@@ -40,14 +40,9 @@ describe('contenu attendu', () => {
         expect(fautes).toEqual([]);
     });
 
-    it.fails('[E039 à coder] chaque fichier JSON du contenu est couvert par un schéma JSON', () => {
-        // Fichiers validés par un schéma JSON (ajv) aujourd'hui ; un fichier hors de cette liste n'a pas de schéma.
-        const avecSchema = (f: string): boolean => /^content\/(creatures|skills|items|jobs|encounters|quests|bosses|maps\/[^/]+|dialogues|scenes)\/[^/]+\.json$/.test(f)
-            || /^content\/v1\.0\/(creatures|skills|items|jobs|encounters|quests)\/[^/]+\.json$/.test(f)
-            || /^content\/world\/mvp-(decor|locations)\.json$/.test(f);
-        const sansSchema = fichiers('content').filter(f => f.endsWith('.json')).filter(f => !avecSchema(f));
-        expect(sansSchema).toEqual([]);
-    });
+    // E039 : l'oracle à liste de chemins figée est remplacé par
+    // tests/unit/lot13-preuves.test.ts « [E039] … », qui parcourt le disque, exige un schéma pour chaque JSON de
+    // contenu et porte sa contre-épreuve (JSON sans schéma ou invalide → refusé).
 
     it.fails('[E999 à coder] le contenu suit content/{maps,monsters,skills,quests,dialogues}', () => {
         for (const d of ['maps', 'monsters', 'skills', 'quests', 'dialogues']) {

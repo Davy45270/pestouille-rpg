@@ -53,6 +53,17 @@ it('[E039] chaque fichier de contenu est réellement validé par un schéma AJV'
         expect(validate?.errors?.length, path).toBeGreaterThan(0);
     }
     expect(contentValidator('inconnu.json')).toBeUndefined();
+    // Contre-épreuve : le disque est parcouru, pas seulement le registre. Un JSON de contenu que personne n'a inscrit
+    // est refusé, et un JSON inscrit mais invalide aussi.
+    const copie = mkdtempSync(join(tmpdir(), 'pestouille-contenu-'));
+    try {
+        cpSync('content', copie, { recursive: true });
+        writeFileSync(join(copie, 'divers-sans-schema.json'), '{"id":"temoin"}');
+        writeFileSync(join(copie, 'scenes', 'temoin-invalide.json'), '{}');
+        const erreurs = contentFileErrors(copie);
+        expect(erreurs).toContain('divers-sans-schema.json : schéma absent');
+        expect(erreurs.some(e => e.startsWith('scenes/temoin-invalide.json'))).toBe(true);
+    } finally { rmSync(copie, { recursive: true, force: true }); }
 });
 
 it('[E250] la feuille de route situe le contenu complet comme cible de livraison', () => {
