@@ -100,9 +100,9 @@ const premier = (node: string): Releve => {
 
 test('[E307] Lila, Borin et Nox rejoignent le groupe par leur dialogue et l’étape de quête de chacun', () => {
     const lila = premier('village.inn'), borin = premier('village.forge'), nox = premier('village.home');
-    expect(lila.lignes.join('\n')).toContain('Lila : Mes sorts soignent les blessures');
-    expect(borin.lignes.join('\n')).toContain('Borin : Mon bouclier est prêt');
-    expect(nox.lignes.join('\n')).toContain('Nox : Je connais les sentiers');
+    expect(lila.lignes).toContain("Lila : Ce sort-là m'obéit. Je regarde la main qui a mal, je respire une fois et j'attends que ma main chauffe.");
+    expect(borin.lignes).toContain("Borin : Le feu ne prend plus. Et tant que le métal reste froid, je n'arrive pas à redresser le bord du bouclier.");
+    expect(nox.lignes).toContain("Nox : Sans elle, je ne sors pas. Les brumes ont caché les bornes, et on se perd vite en suivant les mauvais arbres.");
     expect([lila.membres, borin.membres, nox.membres]).toEqual([2, 3, 4]);
     expect(nox.lignes).toContain('Le groupe est au complet.');
     // Chaque rencontre fait avancer la quête principale (micro-quête) : le compteur de la fiche augmente à chaque fois.
@@ -114,7 +114,7 @@ test('[E307] Lila, Borin et Nox rejoignent le groupe par leur dialogue et l’é
 test('[E309] le premier Moussin est apaisé au premier essai, par le tutoriel de l’orée', () => {
     const entree = premier('forest.entry');
     expect(entree.mode).toBe('combat');
-    expect(entree.lignes.join('\n')).toContain('Un Moussin hésite… Apaise-le');
+    expect(entree.lignes).toContain("Nox : Quand tu vois qu'il est prêt, choisis « Apaiser » et montre bien lequel tu appelles. La Flammèche est juste à côté.");
     const apaisements = apres(r => r.action.type === 'battle' && r.action.commands.some(c => c.type === 'soothe'));
     expect(apaisements).toHaveLength(1);
     const essai = apaisements[0]!;
@@ -144,7 +144,7 @@ test('[E387] forêt : trois rencontres jouées et gagnées, et le recrutement du
     expect(releves.at(-1)!.bourse).toContain('Moussin');
 });
 
-test('temple : bloc poussé, lanternes allumées, clé trouvée, puis seulement l’antichambre', () => {
+test('temple : fresque résolue, bloc poussé, lanternes allumées, clé trouvée, puis seulement l’antichambre', () => {
     const hall = premier('temple.hall');
     const cle = premier('temple.key');
     const avantCle = releves.slice(hall.index, cle.index);
@@ -153,12 +153,12 @@ test('temple : bloc poussé, lanternes allumées, clé trouvée, puis seulement 
     const blocs = premier('temple.blocks');
     expect(blocs.mode).toBe('enigme');
     const resolues = apres(r => r.lignes.includes('Énigme résolue : un passage s\'ouvre.'));
-    expect(resolues.map(r => r.node)).toEqual(['temple.blocks', 'temple.switches']);
-    expect(resolues[0]!.sorties).toContain('temple.switches');
-    expect(resolues[1]!.sorties).toContain('temple.key');
+    expect(resolues.map(r => r.node)).toEqual(['temple.hall', 'temple.blocks', 'temple.switches']);
+    expect(resolues[1]!.sorties).toContain('temple.switches');
+    expect(resolues[2]!.sorties).toContain('temple.key');
     expect(apres(r => r.node === 'temple.blocks' && r.action.type === 'push').length).toBeGreaterThan(0);
     expect(apres(r => r.node === 'temple.switches' && r.action.type === 'press').length).toBeGreaterThan(0);
-    expect(cle.lignes).toContain('Un coffre : la clé de racine !');
+    expect(cle.lignes).toContain('Au fond du coffre, une clé de racine repose entre deux feuilles sèches. Elle est tiède comme une graine au soleil.');
     expect(cle.sorties).toContain('temple.antechamber');
     expect(premier('temple.antechamber').index).toBeGreaterThan(cle.index);
 });
