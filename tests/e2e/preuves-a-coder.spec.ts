@@ -4,7 +4,7 @@
 // Le marqueur « [Exxx à coder] » n'est volontairement pas « [Exxx] » : un oracle ne doit pas compter comme preuve.
 import { expect, test } from '@playwright/test';
 import { DELAI_REJEU } from './ecrans-outils';
-import { activer, demarrer } from './outils';
+import { activer, demarrer, ouvrirMenu } from './outils';
 
 test('[E306 à coder][E386 à coder] le village enseigne le déplacement, le dialogue, la carte, l’inventaire et la quête principale', async ({ page }, info) => {
     test.fail();
@@ -15,12 +15,12 @@ test('[E306 à coder][E386 à coder] le village enseigne le déplacement, le dia
     for (const geste of [/déplac/i, /parler/i, /carte/i, /objets|inventaire/i, /quête/i]) await expect(tutoriel).toContainText(geste);
 });
 
-test('[E308 à coder] dans la forêt, le groupe apprend sa première compétence de métier', async ({ page }) => {
+test('[E308 à coder] dans la forêt, le groupe apprend sa première compétence de métier', async ({ page }, info) => {
     test.fail();
     const competences = async (etape: string): Promise<string[]> => {
         await page.goto(`/?rejeu=${etape}`);
         await expect(page.locator(`[data-lieu="${etape}"]`)).toBeVisible({ timeout: DELAI_REJEU });
-        await page.getByRole('button', { name: 'Compétences', exact: true }).click();
+        await ouvrirMenu(page, info, 'Compétences');
         return page.locator('#fiche[data-ecran="competences"] p').allInnerTexts();
     };
     const village = await competences('village');
@@ -51,13 +51,17 @@ test('[E047 à coder] la boucle complète passe par l’amélioration de l’éq
     await expect(page.locator('#fiche [data-equiper]').first()).toBeVisible();
 });
 
-test('[E505 à coder][E507 à coder] la caméra d’exploration suit le héros', async ({ page }, info) => {
-    test.fail();
+test('[E505][E507] la caméra d’exploration suit le héros', async ({ page }, info) => {
     await demarrer(page, info);
-    const camera = (): Promise<{ x: number; y: number } | null> => page.evaluate(() =>
-        (window.__PESTOUILLE_RPG_TEST__ as unknown as { camera?: () => { x: number; y: number } } | undefined)?.camera?.() ?? null);
+    const camera = () => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.camera() ?? null);
     const depart = await camera();
     expect(depart, 'crochet de test camera() exposé par la scène').not.toBeNull();
+    const boite = await page.locator('#scene').boundingBox();
+    expect(boite).not.toBeNull();
+    if (boite && depart) {
+        const pleinCadre = Math.max(boite.width / 960, boite.height / 540);
+        expect(depart.zoom, 'cadrage plus serré que le fond entier').toBeGreaterThan(pleinCadre);
+    }
     for (let i = 0; i < 4; i++) {
         if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
         else await page.keyboard.press('ArrowRight');

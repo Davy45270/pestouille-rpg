@@ -52,10 +52,10 @@ export function spriteImage(name: string, label = ''): HTMLElement {
 
 export const heroIds = ['pestouille', 'lila', 'borin', 'nox'] as const;
 export const heroes = {
-    pestouille: { face: 'pestouille-face', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'p02-pestouille/pestouille/walk', idle: 'p02-pestouille/pestouille/idle' },
-    lila: { face: 'lila-face', portrait: 'lila-portrait', mini: 'mini-lila', walk: 'm01-heros/lila/walk', idle: 'e04-heros/lila/idle-south' },
-    borin: { face: 'borin-face', portrait: 'borin-portrait', mini: 'mini-borin', walk: 'm01-heros/borin/idle', idle: 'e04-heros/borin/idle-south' },
-    nox: { face: 'nox-face', portrait: 'nox-portrait', mini: 'mini-nox', walk: 'm01-heros/nox/walk', idle: 'e04-heros/nox/idle-south' }
+    pestouille: { profile: 'pestouille-cote-a', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'p02-pestouille/pestouille/walk', idle: 'p02-pestouille/pestouille/idle' },
+    lila: { profile: 'lila-cote-a', portrait: 'lila-portrait', mini: 'mini-lila', walk: 'm01-heros/lila/walk', idle: 'm01-heros/lila/idle' },
+    borin: { profile: 'borin-cote-a', portrait: 'borin-portrait', mini: 'mini-borin', walk: 'm01-heros/borin/idle', idle: 'm01-heros/borin/idle' },
+    nox: { profile: 'nox-cote-a', portrait: 'nox-portrait', mini: 'mini-nox', walk: 'm01-heros/nox/walk', idle: 'm01-heros/nox/idle' }
 } as const;
 const heroesById: Readonly<Record<string, typeof heroes[typeof heroIds[number]]>> = heroes;
 export function heroArt(id: string) { return heroesById[id]; }
@@ -112,11 +112,11 @@ export const menuArt = {
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',
-    'carte-monde', 'case-inventaire', 'panneau-dialogue', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
+    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
     'metier-guerrier', 'metier-mage', 'metier-eclaireur', 'metier-sage'] as const;
 
 export const usedTextures: readonly string[] = [
-    ...Object.values(heroes).flatMap(h => [h.face, h.portrait, h.mini]), ...Object.values(backgrounds),
+    ...Object.values(heroes).flatMap(h => [h.profile, h.portrait, h.mini]), ...Object.values(backgrounds),
     ...Object.values(foes), 'souche', ...Object.values(landmarks).flat(), ...Object.values(commands).flat(),
     ...Object.values(skills), ...Object.values(items), ...Object.values(menuArt), ...interfaceArt, ...redrawn
 ];

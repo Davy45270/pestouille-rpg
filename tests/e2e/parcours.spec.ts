@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import type { ReplayLog } from '@pestouille/engine';
-import { activer, capture, demarrer, jouerCommande, lancer } from './outils';
+import { activer, capture, demarrer, jouerCommande, lancer, ouvrirMenu } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 const { checkpoints } = JSON.parse(readFileSync('content/world/world_graph.json', 'utf8')) as { checkpoints: string[] };
@@ -87,7 +87,7 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
     await demarrer(page, info);
     const body = page.locator('body');
     const press = (selector: string): Promise<void> => activer(page, info, page.locator(selector));
-    const quests = (): Promise<void> => activer(page, info, page.getByRole('button', { name: 'Quêtes', exact: true }));
+    const quests = (): Promise<void> => ouvrirMenu(page, info, 'Quêtes');
     const close = (): Promise<void> => activer(page, info, page.getByRole('button', { name: 'Fermer', exact: true }));
 
     await quests();
@@ -120,6 +120,6 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
     await aller(page, info, 'village.inn');
     await expect(body).toHaveAttribute('data-node', 'village.inn');
     await press('[data-starting-job="healer"]');
-    await activer(page, info, page.getByRole('button', { name: 'Métiers', exact: true }));
+    await ouvrirMenu(page, info, 'Métiers');
     await expect(page.locator('#fiche')).toContainText('Lila — Guérisseur');
 });

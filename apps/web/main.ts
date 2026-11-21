@@ -155,6 +155,9 @@ async function boot(): Promise<void> {
         }
     } else {
         document.querySelector('#embleme')?.append(spriteImage('logo', 'Pestouille RPG — Les Chroniques des Sept Flammes'));
+        const frame = spriteImage('case-inventaire');
+        frame.classList.add('cadre');
+        title.querySelector('.rangee')?.prepend(frame);
         document.querySelector('#portraits')?.append(...heroIds.map(id => spriteImage(heroes[id].portrait, data.heroes[id]?.name ?? id)));
         const saved = await loadSave();
         title.hidden = false;
@@ -177,7 +180,7 @@ async function boot(): Promise<void> {
 
 Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze({
     largeurLogique: WIDTH, sprites: () => ready ? view.visibleSprites() : [], textes: () => [],
-    animations: () => structuredClone(animationChecks)
+    animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null
 }) });
 
 function moveDirection(dir: Dir): boolean {

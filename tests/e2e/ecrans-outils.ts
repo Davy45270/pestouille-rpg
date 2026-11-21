@@ -81,6 +81,7 @@ export interface CrochetTest {
     largeurLogique: number;
     sprites(): { cle: string }[];
     textes(): { texte: string; taille: number }[];
+    camera(): { x: number; y: number; zoom: number } | null;
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 

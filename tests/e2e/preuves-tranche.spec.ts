@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import type { GameAction, ReplayLog } from '@pestouille/engine';
-import { activer, demarrer, jouerCommande } from './outils';
+import { demarrer, jouerCommande, ouvrirMenu } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 
@@ -78,7 +78,7 @@ test.beforeAll(async ({ browser }, info) => {
         // Après chaque compagnon rencontré, la quête principale est lue dans la fiche « Quêtes » du jeu.
         if (action.type === 'move' && ['village.inn', 'village.forge', 'village.home'].includes(node) && !vus.has(node)) {
             vus.add(node);
-            await activer(page, info, page.getByRole('button', { name: 'Quêtes', exact: true }));
+            await ouvrirMenu(page, info, 'Quêtes');
             await expect(page.locator('#fiche[data-ecran="quetes"]')).toBeVisible();
             releve.quete = await page.locator('#fiche p').first().innerText();
             await page.keyboard.press('Escape');

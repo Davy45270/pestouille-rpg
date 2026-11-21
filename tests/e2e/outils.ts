@@ -6,6 +6,16 @@ export async function activer(page: Page, info: TestInfo, el: Locator): Promise<
     if (info.project.use.hasTouch) await el.tap();
     else { await el.focus(); await page.keyboard.press('Enter'); }
 }
+export async function ouvrirMenu(page: Page, info: TestInfo, nom: string): Promise<void> {
+    const bouton = page.getByRole('button', { name: 'Menu', exact: true });
+    const navigation = page.getByRole('navigation', { name: 'Menu du jeu' });
+    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+    await activer(page, info, bouton);
+    await expect(bouton).toHaveAttribute('aria-expanded', 'true');
+    await activer(page, info, navigation.getByRole('button', { name: nom, exact: true }));
+    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+}
+
 export const capture = async (page: Page, path: string): Promise<string> => {
     await page.screenshot({ path, fullPage: true });
     return path;

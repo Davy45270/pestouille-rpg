@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { GameAction, ReplayLog } from '@pestouille/engine';
 import { DELAI_REJEU } from './ecrans-outils';
-import { activer, demarrer, jouerCommande } from './outils';
+import { activer, demarrer, jouerCommande, ouvrirMenu } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 
@@ -94,16 +94,16 @@ test('[E038] énigmes : un mauvais pas, recommencer, puis la solution ; lanterne
 test('[E038] menus : objets, compétences, carte, dialogue, fermeture par Échap et par « Fermer »', async ({ page }, info) => {
     await ouvrirRejeu(page, 'village', '[data-lieu="village"]');
     const fiche = page.locator('#fiche');
-    await menu(page, info, 'Objets');
+    await ouvrirMenu(page, info, 'Objets');
     await expect(page.locator('#fiche[data-ecran="inventaire"]')).toContainText('× 3');
     await page.keyboard.press('Escape');
     await expect(fiche).toBeHidden();
-    await menu(page, info, 'Compétences');
+    await ouvrirMenu(page, info, 'Compétences');
     await expect(page.locator('#fiche[data-ecran="competences"] p')).not.toHaveCount(0);
     await expect(page.locator('#fiche[data-ecran="competences"]')).toContainText('PM');
     await menu(page, info, 'Fermer');
     await expect(fiche).toBeHidden();
-    await menu(page, info, 'Carte');
+    await ouvrirMenu(page, info, 'Carte');
     await expect(page.locator('#fiche[data-ecran="carte"]')).toContainText('Lieu actuel : Place du village');
     await menu(page, info, 'Fermer');
     await menu(page, info, 'Parler');
@@ -134,7 +134,7 @@ test('[E038] « Nouvelle partie » demande confirmation puis repart du début', 
 test('[E038] options : taille du texte, animations, contraste, vitesse des messages et touches remappées', async ({ page }, info) => {
     await demarrer(page, info);
     const racine = page.locator('html');
-    await menu(page, info, 'Options');
+    await ouvrirMenu(page, info, 'Options');
     await page.locator('#taille-texte').selectOption('22');
     await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--taille-texte'))).toBe('22px');
     await page.getByLabel('Réduire les animations').check();

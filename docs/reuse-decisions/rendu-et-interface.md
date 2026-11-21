@@ -29,3 +29,13 @@ testée en unitaire.
 - `tests/unit/options-web.test.ts`, `tests/unit/store-web.test.ts` : options et sauvegarde côté navigateur.
 - `tests/e2e/parcours.spec.ts`, `tests/e2e/hors-ligne.spec.ts`, `tests/e2e/accessibilite.spec.ts` : parcours,
   hors-ligne et accessibilité dans un vrai navigateur.
+
+## Habillage et cadrage
+
+| Candidat | Licence | Constat |
+|---|---|---|
+| Caméra et redimensionnement Phaser, panneaux HTML/CSS avec les atlas livrés | MIT pour Phaser, CC BY 4.0 pour les découpes | Le fond et les sprites partagent la même projection. Les commandes conservent leurs libellés et le focus natif. |
+| Interface peinte dans Phaser | MIT pour Phaser, CC BY 4.0 pour les découpes | Le focus, les cibles tactiles et les libellés nécessiteraient une interface HTML parallèle. |
+
+La caméra Phaser suit le sprite du héros dans les limites du fond projeté. Le combat recadre ses deux camps
+selon le format de la fenêtre. L'interface HTML réemploie les sprites découpés des atlas via `spriteImage`.

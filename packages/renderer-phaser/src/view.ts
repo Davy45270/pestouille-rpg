@@ -3,12 +3,13 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, exitDestination, gridNode, gridPosition, samePoint,
     type BattleEvent, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
+import { coverZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
 import { assetUrl, atlases, backgrounds, foeArt, heroArt, landmarks, redrawn, texture } from './sprites';
 
 export class GameView extends Phaser.Scene {
     private previousPosition: GridPosition | undefined;
     private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
+    private cameraFrame: (() => void) | undefined;
     reduced = false;
 
     constructor(private readonly gameData: GameData, private readonly ready: () => void) { super('vue'); }
@@ -38,6 +39,11 @@ export class GameView extends Phaser.Scene {
                 });
             }
         }
+        const resize = (): void => { this.cameraFrame?.(); };
+        this.scale.on(Phaser.Scale.Events.RESIZE, resize);
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+            this.scale.off(Phaser.Scale.Events.RESIZE, resize);
+        });
         this.ready();
     }
 
@@ -48,6 +54,11 @@ export class GameView extends Phaser.Scene {
         });
     }
 
+    cameraPosition(): { x: number; y: number; zoom: number } {
+        const { scrollX, scrollY, zoom } = this.cameras.main;
+        return { x: scrollX, y: scrollY, zoom };
+    }
+
     private sprite(name: string, x: number, y: number, size: number): Phaser.GameObjects.Sprite {
         const { key, frame, atlas } = texture(name);
         const sprite = this.add.sprite(x, y, key, frame);
@@ -55,16 +66,15 @@ export class GameView extends Phaser.Scene {
         return sprite.setOrigin(pivot.x, pivot.y).setScale(size / Math.max(sprite.width, sprite.height));
     }
 
-    private backdrop(name: string): void {
+    private backdrop(name: string): Phaser.GameObjects.Sprite {
         const { key, frame } = texture(name);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5);
-        const scale = name === backgrounds.boss ? WIDTH / image.width : Math.max(WIDTH / image.width, HEIGHT / image.height);
-        image.setScale(scale);
+        return image.setScale(coverZoom(WIDTH, HEIGHT, image.width, image.height));
     }
 
     private hero(id: string, definition: string, x: number, y: number): Phaser.GameObjects.Sprite {
         const art = heroArt(id);
-        const hero = this.sprite(art?.face ?? foeArt(definition), x, y, 83);
+        const hero = this.sprite(art?.profile ?? foeArt(definition), x, y, 83);
         if (art && !this.reduced) hero.play(art.idle);
         return hero;
     }
@@ -77,6 +87,8 @@ export class GameView extends Phaser.Scene {
             if (!party.has(id)) this.partySprites.delete(id);
         }
         const retained = new Set(this.partySprites.values());
+        this.cameras.main.stopFollow().removeBounds();
+        this.cameraFrame = undefined;
         this.tweens.killAll();
         for (const child of [...this.children.list]) {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !retained.has(child) || this.reduced) {
@@ -84,9 +96,16 @@ export class GameView extends Phaser.Scene {
             }
         }
         if (this.reduced) this.partySprites.clear();
-        if (!s) this.backdrop(backgrounds.village);
+        if (!s) {
+            this.backdrop(backgrounds.village);
+            this.cameraFrame = () => {
+                const camera = this.cameras.main;
+                camera.setZoom(coverZoom(camera.width, camera.height, WIDTH, HEIGHT)).centerOn(WIDTH / 2, HEIGHT / 2);
+            };
+        }
         else if (s.battle) this.battle(s, action, events);
         else if (position) this.world(s, position, action?.type === 'battle' && s.finished);
+        this.cameraFrame?.();
         this.previousPosition = position;
     }
 
@@ -99,7 +118,7 @@ export class GameView extends Phaser.Scene {
         if (!map) return;
         const projection = mapProjection(map, image);
         image.setScale(projection.scale);
-        const { point, cellWidth, cellHeight } = projection;
+        const { point, cellWidth, cellHeight, bounds } = projection;
 
         for (const [node, location] of Object.entries(this.gameData.mapLocations ?? {})) {
             if (location.mapId !== map.id || !node.startsWith(`${region}.`)) continue;
@@ -126,33 +145,51 @@ export class GameView extends Phaser.Scene {
         const moving = previous?.mapId === map.id && !samePoint(previous.at, position.at);
         s.party.forEach((member, index) => {
             const offset = (index - (s.party.length - 1) / 2) * cellWidth * 0.63;
-            const targetX = Phaser.Math.Clamp(x + offset, 20, WIDTH - 20), targetY = y + 3;
+            const targetX = Phaser.Math.Clamp(x + offset, bounds.left + 14, bounds.left + bounds.width - 14), targetY = y + 3;
             const art = heroArt(member.id);
             let hero = this.partySprites.get(member.id);
             if (!hero) {
-                hero = this.sprite(art?.face ?? foeArt(member.definitionId), targetX, targetY, 44);
+                hero = this.sprite(art?.profile ?? foeArt(member.definitionId), targetX, targetY, 52);
                 this.partySprites.set(member.id, hero);
             }
             const sprite = hero.setDepth(targetY);
             if (moving && !this.reduced) {
                 if (position.at.x !== previous.at.x) sprite.setFlipX(position.at.x < previous.at.x);
                 if (art) sprite.play(art.walk, true);
-                this.tweens.add({ targets: sprite, x: targetX, y: targetY, duration: STEP_MS + 20,
-                    onComplete: () => { if (art) sprite.play(art.idle, true); } });
+                const { x: startX, y: startY } = sprite;
+                this.tweens.addCounter({
+                    from: 0, to: 1, duration: STEP_MS + 20, ease: 'Sine.InOut',
+                    onUpdate: tween => {
+                        const progress = tween.getValue() ?? 1;
+                        const lift = Math.sin(Math.PI * progress) * 3;
+                        sprite.setPosition(Phaser.Math.Linear(startX, targetX, progress), Phaser.Math.Linear(startY, targetY, progress) - lift);
+                    },
+                    onComplete: () => { if (art) sprite.play(art.idle, true); }
+                });
             } else {
                 sprite.setPosition(targetX, targetY);
                 if (art && !this.reduced) sprite.play(art.idle, true);
             }
             if (victory && !this.reduced && member.id === 'pestouille') sprite.play('p02-pestouille/pestouille/victory');
         });
+        const leader = this.partySprites.get('pestouille') ?? this.partySprites.values().next().value;
+        if (!leader) return;
+        this.cameraFrame = () => {
+            const camera = this.cameras.main;
+            camera.setZoom(1.55 * coverZoom(camera.width, camera.height, bounds.width, bounds.height));
+            camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
+            camera.startFollow(leader, true);
+        };
     }
 
     private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[]): void {
         const battle = s.battle;
         if (!battle) return;
         this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
+        const formation: { sprite: Phaser.GameObjects.Sprite; column: number; y: number; size: number }[] = [];
         battle.units.filter(u => u.team === 'player').forEach((u, i) => {
-            const sprite = this.hero(u.id, u.definitionId, 210 + (i % 2) * 90, 305 + i * 57);
+            const sprite = this.hero(u.id, u.definitionId, 0, 0);
+            formation.push({ sprite, column: 0.16 + (i % 2) * 0.21, y: 246 + Math.floor(i / 2) * 68, size: 98 });
             if (u.hp <= 0) { sprite.setAlpha(0.3).stop(); return; }
             if (this.reduced || action?.type !== 'battle') return;
             const art = heroArt(u.id);
@@ -170,8 +207,23 @@ export class GameView extends Phaser.Scene {
         });
         battle.units.filter(u => u.team === 'enemy').forEach((u, i) => {
             if (u.hp <= 0) return;
-            this.sprite(foeArt(u.definitionId, u.id), u.boss ? 675 : 610 + (i % 2) * 108, u.boss ? 402 : 328 + i * 60, u.boss ? 340 : 105);
+            const size = u.boss ? 340 : 115;
+            const sprite = this.sprite(foeArt(u.definitionId, u.id), 0, 0, size);
+            formation.push({ sprite, column: u.boss ? 0.75 : 0.62 + (i % 2) * 0.23, y: u.boss ? 313 : 248 + (i % 3) * 31, size });
         });
+        this.cameraFrame = () => {
+            const camera = this.cameras.main;
+            const zoom = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
+            const visibleWidth = camera.width / zoom;
+            camera.setZoom(zoom).centerOn(WIDTH / 2, HEIGHT / 2);
+            for (const { sprite, column, y, size } of formation) {
+                sprite.setPosition(WIDTH / 2 + (column - 0.5) * visibleWidth, y);
+                // Deux camps visibles également en portrait, même devant un grand boss.
+                const fittedSize = Math.min(size, visibleWidth * (size > 150 ? 0.46 : 0.20));
+                const frame = sprite.texture.get(sprite.frame.name);
+                sprite.setScale(fittedSize / Math.max(frame.realWidth, frame.realHeight));
+            }
+        };
     }
 
     private puzzle(s: GameState, point: (at: TilePoint) => [number, number], tile: number): void {
@@ -201,6 +253,6 @@ export class GameView extends Phaser.Scene {
 export function startRenderer(view: GameView): void {
     new Phaser.Game({
         type: Phaser.AUTO, parent: 'scene', width: WIDTH, height: HEIGHT, backgroundColor: '#131f33', pixelArt: true, audio: { noAudio: true },
-        scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_HORIZONTALLY }, scene: [view]
+        scale: { mode: Phaser.Scale.RESIZE }, scene: [view]
     });
 }

@@ -23,7 +23,7 @@ test('[E009][E506] la scène Phaser d’exploration est redessinée à chaque pa
     await expect(body).toHaveAttribute('data-x', String(x + 1));
     await expect.poll(async () => Buffer.compare(avant, await scene(page)), { message: 'le pas du moteur est dessiné' }).not.toBe(0);
     // Les images de la scène sont celles que le moteur place : le groupe et les repères du village.
-    expect(await spritesScene(page)).toContain('pestouille-face');
+    expect(await spritesScene(page)).toContain('pestouille-cote-a');
 });
 
 test('[E509][E508] l’interface de combat montre combattants, PV, PM, commandes et la scène des deux camps', async ({ page }) => {

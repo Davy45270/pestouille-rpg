@@ -56,11 +56,22 @@ export class Panel {
     private messages: string[] = [];
     private timer: number | undefined;
     private opener: HTMLElement | undefined;
+    private readonly menu = document.querySelector<HTMLElement>('#menus')!;
+    private readonly menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus')!;
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
-        private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {}
+        private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {
+        this.menuButton.prepend(spriteImage(menuArt.inventaire));
+        this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
+    }
+
+    private toggleMenu(open: boolean): void {
+        this.menu.hidden = !open;
+        this.menuButton.setAttribute('aria-expanded', String(open));
+    }
 
     resetDraft(): void {
+        this.toggleMenu(false);
         this.draft = { chosen: [], pick: null };
         this.fiche = undefined;
         this.target = undefined;
@@ -134,15 +145,20 @@ export class Panel {
         if (header) header.hidden = !!s.battle;
         const banner = document.querySelector<HTMLElement>('[data-bandeau-lieu]');
         if (banner) banner.textContent = REGION_LABELS[region] ?? s.node;
-        const menus = document.querySelector<HTMLElement>('#menus');
-        menus?.replaceChildren(...Object.entries(labels).map(([page, label]) => {
+        if (s.battle) this.toggleMenu(false);
+        this.menu.replaceChildren(...Object.entries(labels).map(([page, label]) => {
             const key = page as PageMenu;
-            const b = button(label, () => { this.opener = b; this.ouvrir(key, s, d); });
+            const b = button(label, () => {
+                this.opener = this.menuButton;
+                this.toggleMenu(false);
+                this.ouvrir(key, s, d);
+            });
             b.prepend(spriteImage(menuArt[key]));
             return b;
         }));
 
         this.hud(s, d);
+        this.combattants(s, d);
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (journal) journal.hidden = false;
         const a = this.root.querySelector<HTMLElement>('#actions');
@@ -157,7 +173,7 @@ export class Panel {
         else {
             if (s.puzzle) this.puzzle(a, s);
             if (position && (s.puzzle?.kind !== 'blocks' || solved(s.puzzle))) {
-                const movement = node('div', undefined, 'rangee');
+                const movement = node('div', undefined, 'rangee directions');
                 for (const dir of directions) {
                     movement.append(button(directionsFr[dir], () => { this.move(dir); }, { 'data-dir': dir }));
                 }
@@ -175,10 +191,11 @@ export class Panel {
                 }
                 a.append(links);
             }
-            a.append(node('h2', 'Aller vers'));
-            const row = node('div', undefined, 'rangee');
+            const row = node('div', undefined, 'rangee destinations');
+            row.setAttribute('role', 'group');
+            row.setAttribute('aria-label', 'Aller vers');
             for (const n of exits(d.world, s.node, s.flags)) row.append(button(d.nodes[n]?.name ?? n, () => { this.act({ type: 'move', to: n }); }, { 'data-go': n }));
-            a.append(row);
+            if (row.childElementCount) a.append(row);
             const other = node('div', undefined, 'rangee discret');
             const event = d.nodes[s.node]?.event;
             const pending = nextQuestEvent(s, d)?.event;
@@ -218,7 +235,9 @@ export class Panel {
             other.append(button('Nouvelle partie', () => { if (confirm('Recommencer depuis le début ?')) this.reset(); }, { 'data-cmd': 'reset' }));
             a.append(other);
         }
+        const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
         this.renderFiche(s, d);
+        if (focusedFiche && this.fiche) this.root.querySelector<HTMLElement>('#fiche button')?.focus({ preventScroll: true });
         if (previous && !this.fiche) {
             const candidats = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
             const next = (role.length ? candidats.find(b => role.every(([k, v]) => b.dataset[k] === v)) : undefined)
@@ -241,6 +260,9 @@ export class Panel {
             const card = node('div', undefined, 'membre');
             card.dataset.membre = m.id;
             const art = heroArt(m.id);
+            const frame = spriteImage('case-inventaire');
+            frame.classList.add('cadre');
+            card.append(frame);
             card.append(spriteImage(s.battle ? art?.mini ?? foeArt(m.definitionId) : m.id === 'pestouille' ? 'portrait-hud' : art?.mini ?? foeArt(m.definitionId)));
             const stats = node('div');
             stats.append(node('strong', `${m.name} · Niv. ${m.level}`),
@@ -253,7 +275,9 @@ export class Panel {
         if (roncier && boss) {
             const health = jauge('pv', d.boss.name, roncier.hp, roncier.stats.hp);
             health.dataset.boss = '';
-            boss.append(node('strong', `${d.boss.name} · Niv. ${roncier.level}`), health);
+            const frame = spriteImage('case-inventaire');
+            frame.classList.add('cadre');
+            boss.append(frame, node('strong', `${d.boss.name} · Niv. ${roncier.level}`), health);
         }
         const purse = node('div', undefined, 'bourse');
         purse.append(spriteImage('cristal-luciole', 'Cristaux de luciole'), node('span', String(s.gold)));
@@ -277,7 +301,9 @@ export class Panel {
         const titleElement = node('h2', title);
         titleElement.id = 'titre-fiche';
         p.setAttribute('aria-labelledby', titleElement.id);
-        p.append(titleElement);
+        const frame = spriteImage(this.fiche === 'victoire' ? 'panneau-dialogue' : 'case-inventaire');
+        frame.classList.add('cadre');
+        p.append(titleElement, frame);
         if (this.fiche === 'dialogue') this.dialogue(p, s, d);
         else if (this.fiche === 'inventaire') this.inventaire(p, s, d);
         else if (this.fiche === 'carte') {
@@ -318,7 +344,9 @@ export class Panel {
         this.onRecruit = undefined;
         p.hidden = true;
         delete p.dataset.ecran;
-        if (this.opener?.isConnected) this.opener.focus();
+        const opener = this.opener?.isConnected ? this.opener
+            : this.opener?.dataset.interagir === 'parler' ? this.root.querySelector<HTMLElement>('[data-interagir="parler"]') : undefined;
+        opener?.focus({ preventScroll: true });
         this.opener = undefined;
     }
 
@@ -356,9 +384,15 @@ export class Panel {
         for (const [id, count] of Object.entries(s.inventory).filter(([, n]) => n > 0)) {
             const item = node('li');
             const images = node('span', undefined, 'case');
-            images.append(spriteImage('case-inventaire'), spriteImage(itemArt(id)));
-            item.append(images, node('span', `${d.names[id] ?? id} × ${count}`));
+            images.append(spriteImage('case-inventaire'), spriteImage(itemArt(id)), node('span', `× ${count}`, 'quantite'));
+            item.append(images, node('span', d.names[id] ?? id));
             grid.append(item);
+        }
+        while (grid.childElementCount < 8) {
+            const empty = node('li', undefined, 'case');
+            empty.setAttribute('aria-hidden', 'true');
+            empty.append(spriteImage('case-inventaire'));
+            grid.append(empty);
         }
         p.append(grid);
     }
@@ -368,12 +402,20 @@ export class Panel {
         if (!target) return;
         const name = d.names[target.definitionId] ?? target.definitionId;
         const reactions = { immune: 'Immunisé', resistant: 'Résiste', neutral: 'Neutre', weak: 'Vulnérable' };
-        p.append(spriteImage(foeArt(target.definitionId), name), node('p', `Apaiser ${name} ?`),
+        const fiche = node('div', undefined, 'creature');
+        const portrait = node('div', undefined, 'portrait-creature');
+        const frame = spriteImage('case-inventaire');
+        frame.classList.add('cadre');
+        portrait.append(frame, spriteImage(foeArt(target.definitionId), name));
+        const infos = node('div');
+        infos.append(node('p', `Apaiser ${name} ?`),
             node('p', `Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`));
         if (target.elements) {
             const affinities = Object.entries(target.elements).map(([element, response]) => `${elements[element] ?? element} : ${reactions[response]}`);
-            if (affinities.length) p.append(node('p', affinities.join(' · ')));
+            if (affinities.length) infos.append(node('p', affinities.join(' · ')));
         }
+        fiche.append(portrait, infos);
+        p.append(fiche);
         const row = node('div', undefined, 'rangee');
         row.append(button('Oui', () => { const accept = this.onRecruit; this.fermer(p); accept?.(); }, { 'data-recruter': 'oui' }),
             button('Non', () => { this.fermer(p); }, { 'data-recruter': 'non' }));
@@ -411,15 +453,20 @@ export class Panel {
     private victoire(p: HTMLElement, s: GameState, d: GameData): void {
         const quest = this.quetePrincipale(s, d);
         const rewards = quest.rewards;
-        p.append(node('p', d.names[quest.id] ?? quest.id), node('p', `${rewards.xp} XP`));
-        const crystals = node('p');
-        crystals.append(spriteImage('cristal-luciole'), `${rewards.gold ?? 0} cristaux`);
-        p.append(crystals);
-        for (const item of [...rewards.items, ...(rewards.itemStacks ?? []).map(stack => stack.itemId)]) {
-            const row = node('p');
-            row.append(spriteImage(itemArt(item)), d.names[item] ?? item);
-            p.append(row);
+        p.append(node('p', d.names[quest.id] ?? quest.id, 'nom-quete'));
+        const list = node('ul', undefined, 'recompenses');
+        const reward = (art: string, label: string): void => {
+            const entry = node('li');
+            entry.append(spriteImage(art), node('span', label));
+            list.append(entry);
+        };
+        reward('parchemin-quete', `${rewards.xp} XP`);
+        reward('cristal-luciole', `${rewards.gold ?? 0} cristaux`);
+        for (const item of rewards.items) reward(itemArt(item), d.names[item] ?? item);
+        for (const { itemId, quantity } of rewards.itemStacks ?? []) {
+            reward(itemArt(itemId), `${d.names[itemId] ?? itemId} × ${quantity}`);
         }
+        p.append(list);
     }
 
     private reglages(p: HTMLElement): void {
@@ -497,19 +544,22 @@ export class Panel {
         a.append(row);
     }
 
-    private battle(a: Element, s: GameState, d: GameData): void {
-        const b = s.battle;
-        if (!b) return;
-        const list = document.createElement('ul');
-        list.id = 'combattants';
-        list.className = 'combattants';
-        for (const u of b.units.filter(x => x.hp > 0)) {
-            const li = document.createElement('li');
+    private combattants(s: GameState, d: GameData): void {
+        const list = this.root.querySelector<HTMLUListElement>('#combattants');
+        if (!list) return;
+        list.hidden = !s.battle;
+        list.replaceChildren();
+        for (const u of s.battle?.units.filter(x => x.hp > 0) ?? []) {
+            const li = node('li');
             Object.assign(li.dataset, { unit: u.id, team: u.team, hp: String(u.hp), max: String(u.stats.hp), recruitable: String(u.recruitable), def: u.definitionId });
             li.textContent = `${u.team === 'player' ? '' : 'Ennemi : '}${d.names[u.id] ?? d.names[u.definitionId] ?? u.id} — PV ${u.hp}/${u.stats.hp}`;
             list.append(li);
         }
-        a.append(list);
+    }
+
+    private battle(a: Element, s: GameState, d: GameData): void {
+        const b = s.battle;
+        if (!b) return;
         const heroes = b.units.filter(u => u.team === 'player' && u.hp > 0);
         const hero = heroes[this.draft.chosen.length];
         if (!hero) { this.draft = { chosen: [], pick: null }; return; }
@@ -519,7 +569,7 @@ export class Panel {
         a.append(title);
         if (b.telegraph) { const w = document.createElement('p'); w.className = 'alerte'; w.textContent = 'Le Roncier prépare sa tempête de ronces : se défendre réduit les dégâts de moitié.'; a.append(w); }
         const row = document.createElement('div');
-        row.className = 'rangee';
+        row.className = 'rangee commandes-combat';
         const choose = (c: Command): void => {
             this.draft.chosen.push(c); this.draft.pick = null;
             if (this.draft.chosen.length >= heroes.length) { const cmds = this.draft.chosen; this.draft = { chosen: [], pick: null }; this.act({ type: 'battle', commands: cmds }); }

@@ -65,24 +65,24 @@ describe('ressources de l’interface', () => {
             expect(hero && tags.has(hero.walk)).toBe(true);
         }
     });
-    it('[E213] Pestouille a un portrait, un cadre de terrain et un mini-portrait', () => {
+    it('[E213] Pestouille a un portrait, un profil de terrain et un mini-portrait', () => {
         expect(Object.values(heroes.pestouille).slice(0, 3).map(name => texture(name).frame)).toEqual([
-            'sprite-pestouille-face', 'sprite-pestouille-portrait', 'sprite-mini-pestouille'
+            'sprite-pestouille-cote-a', 'sprite-pestouille-portrait', 'sprite-mini-pestouille'
         ]);
     });
-    it('[E214] Lila a un portrait, un cadre de terrain et un mini-portrait', () => {
+    it('[E214] Lila a un portrait, un profil de terrain et un mini-portrait', () => {
         expect(Object.values(heroes.lila).slice(0, 3).map(name => texture(name).frame)).toEqual([
-            'sprite-lila-face', 'sprite-lila-portrait', 'sprite-mini-lila'
+            'sprite-lila-cote-a', 'sprite-lila-portrait', 'sprite-mini-lila'
         ]);
     });
-    it('[E215] Borin a un portrait, un cadre de terrain et un mini-portrait', () => {
+    it('[E215] Borin a un portrait, un profil de terrain et un mini-portrait', () => {
         expect(Object.values(heroes.borin).slice(0, 3).map(name => texture(name).frame)).toEqual([
-            'sprite-borin-face', 'sprite-borin-portrait', 'sprite-mini-borin'
+            'sprite-borin-cote-a', 'sprite-borin-portrait', 'sprite-mini-borin'
         ]);
     });
-    it('[E216] Nox a un portrait, un cadre de terrain et un mini-portrait', () => {
+    it('[E216] Nox a un portrait, un profil de terrain et un mini-portrait', () => {
         expect(Object.values(heroes.nox).slice(0, 3).map(name => texture(name).frame)).toEqual([
-            'sprite-nox-face', 'sprite-nox-portrait', 'sprite-mini-nox'
+            'sprite-nox-cote-a', 'sprite-nox-portrait', 'sprite-mini-nox'
         ]);
     });
     it('[E217] Églantine a les deux fichiers redessinés', () => {

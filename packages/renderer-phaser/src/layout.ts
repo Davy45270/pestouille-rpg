@@ -13,8 +13,13 @@ export function mapProjection(map: { width: number; height: number }, frame: { w
     const left = (WIDTH - width) / 2, top = (HEIGHT - height) / 2;
     const cellWidth = width / map.width, cellHeight = height / map.height;
     return {
-        scale, cellWidth, cellHeight,
+        scale, cellWidth, cellHeight, bounds: { left, top, width, height },
         point: ({ x, y }: TilePoint): [number, number] =>
             [left + (x + 0.5) * cellWidth, top + (y + 0.85) * cellHeight]
     };
+}
+
+/** Échelle en pixels du canevas par unité de scène, en couvrant toute la fenêtre. */
+export function coverZoom(width: number, height: number, artWidth: number, artHeight: number): number {
+    return Math.max(width / artWidth, height / artHeight);
 }

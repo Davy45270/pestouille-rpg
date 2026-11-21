@@ -61,3 +61,26 @@ test('le rejeu ne modifie pas la sauvegarde du joueur', async ({ page }) => {
     await expect(page.locator('#jouer')).toBeVisible({ timeout: DELAI_REJEU });
     expect(await stockage(page), 'IndexedDB et localStorage inchangés par ?rejeu=').toBe(avant);
 });
+
+for (const [width, height] of [[390, 844], [360, 740]] as const) {
+    test(`scène et commandes dans le viewport de ${width} × ${height}`, async ({ page }, info) => {
+        test.skip(info.project.name !== 'tactile');
+        await page.setViewportSize({ width, height });
+        for (const id of ['village', 'foret', 'temple', 'combat', 'boss']) {
+            await ouvrir(page, ecran(id));
+            const mesures = await page.evaluate(() => {
+                const scene = document.querySelector('#scene')!.getBoundingClientRect();
+                const canvas = document.querySelector('#scene canvas')!.getBoundingClientRect();
+                const actions = document.querySelector('#actions')!.getBoundingClientRect();
+                return { hauteur: scene.height, canevas: canvas.height, bas: actions.bottom,
+                    page: document.documentElement.scrollHeight, viewport: innerHeight,
+                    commandes: actions.height, contenu: document.querySelector('#actions')!.scrollHeight };
+            });
+            expect(mesures.hauteur, id).toBeGreaterThanOrEqual(height * .55);
+            expect(mesures.canevas, id).toBeGreaterThanOrEqual(mesures.hauteur - 1);
+            expect(mesures.bas, id).toBeLessThanOrEqual(mesures.viewport);
+            expect(mesures.page, id).toBeLessThanOrEqual(mesures.viewport);
+            expect(mesures.contenu, id).toBeLessThanOrEqual(Math.ceil(mesures.commandes));
+        }
+    });
+}
