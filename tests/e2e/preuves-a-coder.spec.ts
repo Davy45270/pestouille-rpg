@@ -37,16 +37,9 @@ test('[E230] une cinématique se passe d’une commande', async ({ page }, info)
     await expect(page.locator('[data-lieu]')).toBeVisible();
 });
 
-test('[E047 à coder] la boucle complète passe par l’amélioration de l’équipement', async ({ page }, info) => {
-    test.fail();
-    await demarrer(page, info);
-    // Après combat et butin, le joueur équipe un objet : un menu « Équipement » et un objet d'équipement à porter.
-    const equipement = page.getByRole('button', { name: 'Équipement', exact: true });
-    await expect(equipement).toBeVisible({ timeout: 5_000 });
-    await activer(page, info, equipement);
-    await expect(page.locator('#fiche[data-ecran="equipement"]')).toBeVisible({ timeout: 5_000 });
-    await expect(page.locator('#fiche [data-equiper]').first()).toBeVisible();
-});
+// E047 : l'ancien oracle cherchait le menu « Équipement » dès le démarrage, avant tout combat. La spec fonctionnelle
+// (« Boucle de jeu ») place l'amélioration de l'équipement APRÈS le combat et le butin ; l'oracle conforme à cet ordre
+// est `tests/e2e/parcours.spec.ts` « [E047] le butin de la forêt améliore l'équipement avant l'entrée au temple ».
 
 test('[E505][E507] la caméra d’exploration suit le héros', async ({ page }, info) => {
     await demarrer(page, info);
