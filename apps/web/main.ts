@@ -1,14 +1,14 @@
-import { deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState } from '@pestouille/engine';
+import { deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { newCampaign } from './campaign';
 import { commandeDirection } from './commandes';
 import { data } from './content';
-import { STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
+import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
 import { graineSlice, lireEtape, rejeu } from './rejeu';
-import { heroIds, heroes, spriteImage } from '@pestouille/renderer-phaser/sprites';
+import { heroArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { clearSave, loadSave, writeSave } from './store';
 import { Panel } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
@@ -29,6 +29,7 @@ if (!etape) {
 let pending = Promise.resolve();
 let saveVersion = 0;
 let walking = false;
+const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 
 const view = new GameView(data, () => {
     ready = true;
@@ -37,7 +38,7 @@ const view = new GameView(data, () => {
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     document.body.dataset.pret = 'oui';
 });
-const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, restart, options, configure);
+const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, lancerIntroduction, options, configure, etape ? undefined : terminerGeste);
 
 function configure(next: Options): void {
     options = next;
@@ -97,9 +98,25 @@ function dispatch(action: GameAction): boolean {
     state = r.state;
     panel.log([...narrate(r.events, data), ...r.lines]);
     if (state === previous) return false;
+    if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
+        noterGeste('move');
+    }
     draw(action, r.events);
     if (!wasFinished && state.finished) panel.ouvrir('victoire', state, data);
     return true;
+}
+
+function noterGeste(gesture: TutorialGesture): boolean {
+    if (!state || state.tutorial?.includes(gesture)) return false;
+    state = { ...state, tutorial: [...state.tutorial ?? [], gesture] };
+    return true;
+}
+
+function terminerGeste(gesture: TutorialGesture): void {
+    if (!state || regionOf(state.node) !== regionOf(data.world.start) || !noterGeste(gesture)) return;
+    const check = document.querySelector<HTMLInputElement>(`[data-tutoriel] [data-geste="${gesture}"] input`);
+    if (check) check.checked = true;
+    save();
 }
 
 function save(): void {
@@ -114,6 +131,29 @@ function save(): void {
         panel.saveStatus(ok);
     });
 }
+
+function lancerIntroduction(): void {
+    if (walking) return;
+    if (etape || !data.onboarding) { restart(); return; }
+    const { title, lines, skip } = data.onboarding.intro;
+    intro.querySelector('h2')!.textContent = title;
+    const texte = intro.querySelector('[data-intro-texte]')!;
+    texte.replaceChildren(...lines.map(line => {
+        const p = document.createElement('p');
+        p.textContent = line;
+        return p;
+    }));
+    const passer = intro.querySelector('button')!;
+    passer.textContent = skip;
+    intro.showModal();
+    passer.focus();
+}
+
+intro.querySelector('button')!.addEventListener('click', () => { intro.close(); });
+intro.addEventListener('close', () => {
+    restart();
+    document.querySelector<HTMLElement>('#actions button')?.focus();
+});
 
 function restart(): void {
     if (walking) return;
@@ -141,6 +181,7 @@ async function boot(): Promise<void> {
     if (etape) {
         const replay = rejeu(etape, data);
         state = replay.state;
+        if (etape === 'foret') panel.log(replay.lines.slice(-40));
         draw();
         switch (etape) {
             case 'dialogue': case 'inventaire': case 'carte': case 'victoire':
@@ -154,15 +195,18 @@ async function boot(): Promise<void> {
             default: break;
         }
     } else {
-        document.querySelector('#embleme')?.append(spriteImage('logo', 'Pestouille RPG — Les Chroniques des Sept Flammes'));
+        document.querySelector('#embleme')?.append(spriteImage('logo', document.title));
         const frame = spriteImage('case-inventaire');
         frame.classList.add('cadre');
         title.querySelector('.rangee')?.prepend(frame);
-        document.querySelector('#portraits')?.append(...heroIds.map(id => spriteImage(heroes[id].portrait, data.heroes[id]?.name ?? id)));
+        document.querySelector('#portraits')?.append(...Object.entries(data.heroes).flatMap(([id, hero]) => {
+            const art = heroArt(id);
+            return art ? [spriteImage(art.portrait, hero.name)] : [];
+        }));
         const saved = await loadSave();
         title.hidden = false;
         resume.disabled = saved === null;
-        start.addEventListener('click', () => { title.hidden = true; restart(); document.querySelector<HTMLElement>('#actions button')?.focus(); });
+        start.addEventListener('click', () => { title.hidden = true; lancerIntroduction(); });
         resume.addEventListener('click', () => {
             if (!saved) return;
             try { state = deserialize(saved); panel.log(['Partie reprise.']); }
@@ -184,7 +228,7 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
 }) });
 
 function moveDirection(dir: Dir): boolean {
-    if (!state || panel.ficheOuverte) return false;
+    if (!state || intro.open || panel.ficheOuverte) return false;
     const action = commandeDirection(state, data, dir);
     if (!action) return false;
     apply(action);

@@ -329,3 +329,18 @@ button[data-recruter="non"] { background: #453260; color: white; }
     #entete { grid-template-columns: max-content 1fr; }
     #ouvrir-menus { justify-self: end; }
 }
+
+[data-cinematique] {
+    width: min(30rem, calc(100% - 2rem));
+    box-sizing: border-box;
+    padding: 1rem;
+    border: 1px solid var(--bord);
+    border-radius: 14px;
+    color: var(--encre);
+    background: var(--panneau);
+}
+[data-cinematique]::backdrop { background: rgb(0 0 0 / 65%); }
+[data-cinematique] > * + * { margin-top: .75rem; }
+[data-tutoriel] { list-style: none; margin: 0; padding: .25rem; }
+[data-tutoriel] label { display: flex; gap: .4em; align-items: baseline; }
+[data-tutoriel] input { accent-color: var(--or); }

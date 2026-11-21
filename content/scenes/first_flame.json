@@ -137,5 +137,65 @@
       {"id": "premiere_flamme", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Églantine", "lines": []}, "dialogueId": "premiere_flamme"},
       {"id": "flamme_abri", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "flamme_abri", "after": ["premiere_flamme"]}
     ]}
+  },
+  "onboarding": {
+    "intro": {
+      "title": {
+        "fr": "La première flamme",
+        "en": "The first flame"
+      },
+      "lines": {
+        "fr": [
+          "La flamme du village s’est éteinte. Au matin, Pestouille suit les lucioles jusqu’à la place."
+        ],
+        "en": [
+          "The village flame has gone out. At dawn, Pestouille follows the fireflies to the square."
+        ]
+      },
+      "skip": {
+        "fr": "Passer",
+        "en": "Skip"
+      }
+    },
+    "tutorial": {
+      "move": {
+        "fr": "Déplace-toi avec les flèches ou les boutons de direction.",
+        "en": "Move using the arrow keys or direction buttons."
+      },
+      "talk": {
+        "fr": "Choisis Parler près d’un habitant.",
+        "en": "Choose Talk near a villager."
+      },
+      "map": {
+        "fr": "Ouvre la Carte depuis le Menu.",
+        "en": "Open the Map from the menu."
+      },
+      "inventory": {
+        "fr": "Consulte tes Objets dans le Menu.",
+        "en": "Check your Items in the menu."
+      },
+      "quest": {
+        "fr": "Ouvre Quêtes pour suivre la quête principale.",
+        "en": "Open Quests to follow the main quest."
+      }
+    }
+  },
+  "presentation": {
+    "leader": "pestouille",
+    "basicAttack": "basic_attack",
+    "breath": "fire_breath",
+    "trophy": "first_flame",
+    "bossWarning": {
+      "fr": "Le Roncier prépare sa tempête de ronces : se défendre réduit les dégâts de moitié.",
+      "en": "The Bramble Keeper is preparing a thorn storm. Defending halves the damage."
+    },
+    "clinic": "village.clinic",
+    "currency": "Cristaux de luciole",
+    "regionAttributes": { "forest": "foret" },
+    "regions": {
+      "village": "Village des Lucioles",
+      "forest": "Forêt des Murmures",
+      "temple": "Temple des Racines"
+    }
   }
 }

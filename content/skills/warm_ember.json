@@ -1,0 +1,10 @@
+{
+  "id": "warm_ember",
+  "name": "Braise douce",
+  "mpCost": 3,
+  "power": 12,
+  "kind": "damage",
+  "element": "fire",
+  "target": "enemy",
+  "damageType": "magic"
+}

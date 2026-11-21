@@ -13,7 +13,18 @@
   ],
   "rewards": {
     "xp": 35,
-    "gold": 12
+    "gold": 12,
+    "loot": {
+      "bark_charm": 1
+    }
   },
-  "boss": false
+  "boss": false,
+  "lesson": {
+    "hero": "pestouille",
+    "skill": "warm_ember",
+    "line": {
+      "fr": "Pestouille apprend Braise douce, une compétence de son métier.",
+      "en": "Pestouille learns Gentle Ember, a skill of his trade."
+    }
+  }
 }

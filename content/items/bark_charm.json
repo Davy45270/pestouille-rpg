@@ -1,0 +1,11 @@
+{
+  "id": "bark_charm",
+  "name": "Talisman d’écorce",
+  "kind": "equipment",
+  "price": 12,
+  "stackMax": 1,
+  "slot": "accessory",
+  "bonus": {
+    "defense": 3
+  }
+}

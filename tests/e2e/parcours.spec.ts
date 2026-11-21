@@ -123,3 +123,36 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
     await ouvrirMenu(page, info, 'Métiers');
     await expect(page.locator('#fiche')).toContainText('Lila — Guérisseur');
 });
+
+test('[E047] le butin de la forêt améliore l’équipement avant l’entrée au temple', async ({ page }, info) => {
+    await demarrer(page, info, '/?graine=slice');
+    let butinAnnonce = false;
+    for (const action of log.actions) {
+        if (action.type === 'move') {
+            await aller(page, info, action.to);
+            await expect(page.locator('body')).toHaveAttribute('data-node', action.to);
+            if (action.to === 'forest.camp') break;
+        } else {
+            await jouerCommande(page, info, action);
+            if (action.type === 'battle' && !butinAnnonce
+                && await page.locator('body').getAttribute('data-node') === 'forest.entry'
+                && await page.locator('body').getAttribute('data-mode') === 'exploration') {
+                await expect(page.locator('#journal')).toContainText('Talisman d’écorce');
+                butinAnnonce = true;
+            }
+        }
+    }
+    expect(butinAnnonce).toBe(true);
+    await ouvrirMenu(page, info, 'Équipement');
+    const fiche = page.locator('#fiche[data-ecran="equipement"]');
+    const premier = fiche.locator('fieldset').first();
+    const avant = await premier.locator('p').innerText();
+    const defense = Number(/Défense (\d+)/.exec(avant)?.[1]);
+    expect(defense).toBeGreaterThan(0);
+    await activer(page, info, premier.locator('[data-equiper="bark_charm"]'));
+    await expect(premier.locator('p')).toContainText(`Défense ${defense + 3} ·`);
+    await activer(page, info, fiche.getByRole('button', { name: 'Fermer' }));
+    await aller(page, info, 'forest.temple_gate');
+    await aller(page, info, 'temple.hall');
+    await expect(page.locator('body')).toHaveAttribute('data-node', 'temple.hall');
+});

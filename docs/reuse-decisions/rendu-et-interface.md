@@ -39,3 +39,12 @@ testée en unitaire.
 
 La caméra Phaser suit le sprite du héros dans les limites du fond projeté. Le combat recadre ses deux camps
 selon le format de la fenêtre. L'interface HTML réemploie les sprites découpés des atlas via `spriteImage`.
+
+## Initiation et équipement
+
+| Candidat | Licence | Constat |
+|---|---|---|
+| Boutons, liste et boîte de dialogue HTML native | Standard du navigateur | Réemploie le focus et les commandes de la manette. |
+| Scène modale et widgets Phaser | MIT | Nécessite des commandes DOM en parallèle pour l’accessibilité. |
+
+Choix du HTML natif. La boîte modale isole le bouton de l’introduction. Les gestes du tutoriel et l’équipement utilisent la sauvegarde et les fiches existantes.

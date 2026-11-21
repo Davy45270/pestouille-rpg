@@ -51,6 +51,66 @@
         "armor",
         "accessory"
       ]
+    },
+    "bonus": {
+      "type": "object",
+      "properties": {
+        "attack": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "defense": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "magic": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "resistance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "luck": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "equipment"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "slot",
+      "bonus"
+    ],
+    "properties": {
+      "slot": true,
+      "bonus": true
+    }
+  },
+  "else": {
+    "properties": {
+      "slot": false,
+      "bonus": false
     }
   }
 }

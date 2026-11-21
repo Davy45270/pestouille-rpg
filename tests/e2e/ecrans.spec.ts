@@ -49,6 +49,7 @@ test('le rejeu ne modifie pas la sauvegarde du joueur', async ({ page }) => {
     // Une vraie partie d'abord, pour qu'une sauvegarde existe et qu'on voie aussi un écrasement.
     await ouvrir(page, ecran('titre'));
     await page.locator('#jouer').click();
+    await page.locator('[data-cinematique] button').click();
     await page.locator('#actions [data-go]').first().click();
     await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
     const avant = await stockage(page);

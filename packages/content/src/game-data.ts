@@ -23,7 +23,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { solveMap, statsAt, type BossDef, type EncounterBalance, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { solveMap, statsAt, type BossDef, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
@@ -34,13 +34,18 @@ import localisation from '../../../content/v1.0/localisation.json' with { type: 
 
 interface Creature extends Pick<FoeDef, 'elements' | 'statusImmunities'> { id: string; name: string; element: FoeDef['element']; recruitable: boolean; baseChance: number; baseStats: Stats }
 interface Job { id: string; name: string; skills: string[]; growth: Stats }
-interface Item { id: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number }
+interface Item { id: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number; slot?: EquipmentDef['slot']; bonus?: EquipmentDef['bonus'] }
 interface Skill extends SkillDef { name: string }
-interface Encounter { id: string; enemies: { creatureId: string; level: number }[]; rewards: { xp: number; gold: number } }
+interface Encounter { id: string; enemies: { creatureId: string; level: number }[]; rewards: { xp: number; gold: number; loot?: Record<string, number> }; lesson?: { hero: string; skill: string; line: Record<Locale, string> } }
 interface Boss { id: string; phases: { id: 'A' | 'B' | 'C'; skills: string[] }[] }
 interface Quest { id: string; steps: string[]; rewards: { xp: number; items: string[] } }
 interface HeroScene { recruitmentMastery?: number; name: string; job: string; level: number; element: FoeDef['element']; baseStats: Stats }
 export interface Scene {
+    onboarding: {
+        intro: { title: Record<Locale, string>; lines: Record<Locale, string[]>; skip: Record<Locale, string> };
+        tutorial: Record<TutorialGesture, Record<Locale, string>>;
+    };
+    presentation: Omit<NonNullable<GameData['presentation']>, 'bossWarning'> & { bossWarning: Record<Locale, string> };
     balance?: Record<string, EncounterBalance>;
     mvpEncounters?: Record<string, { balance: EncounterBalance; tacticalBalance?: EncounterBalance; reinforcements: Encounter['enemies'] }>;
     quest: string; boss: string; bossStats: Stats; summons: Record<string, { creatureId: string; level: number }>;
@@ -168,7 +173,17 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     const phaseLines = dictionary.roncier_phases?.[locale] ?? [];
     const mage = jobs['mage'], healer = jobs['healer'];
     const startingJobs = mage && healer ? { lila: { mage, healer } } : {};
+    const { presentation, onboarding } = scene;
+    const { intro, tutorial } = onboarding;
     const data: GameData = {
+        presentation: { ...presentation, bossWarning: presentation.bossWarning[locale] },
+        onboarding: {
+            intro: { title: intro.title[locale], lines: intro.lines[locale], skip: intro.skip[locale] },
+            tutorial: { move: tutorial.move[locale], talk: tutorial.talk[locale], map: tutorial.map[locale],
+                inventory: tutorial.inventory[locale], quest: tutorial.quest[locale] }
+        },
+        equipment: Object.fromEntries(Object.values(items).flatMap(item =>
+            item.slot && item.bonus ? [[item.id, { slot: item.slot, bonus: item.bonus }]] : [])),
         world: toWorld(world), mvpQuest, sideQuests, maps, mapLocations, startingJobs,
         flameReturn: [...dialogues.retour_eglantine[locale]],
         bossPhaseLines: { B: phaseLines.slice(0, 2), C: phaseLines.slice(2) },
@@ -190,13 +205,18 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         heroes, startParty: scene.startParty, partyFlag: scene.partyFlag, nodes,
         encounters: Object.fromEntries(Object.values(encounters).map(e => [e.id, {
             foes: e.enemies.map(x => foe(x.creatureId, x.level)), ...encounterBalance(e.id),
-            xp: e.rewards.xp, gold: e.rewards.gold
+            ...e.rewards,
+            ...(e.lesson === undefined ? {} : { lesson: { ...e.lesson, line: e.lesson.line[locale] } })
         } satisfies EncounterDef])),
         mvpEncounters: Object.fromEntries(Object.entries(scene.mvpEncounters ?? {}).map(([id, entry]) => [id, {
             balance: entry.balance, ...(entry.tacticalBalance === undefined ? {} : { tacticalBalance: entry.tacticalBalance }),
             reinforcements: entry.reinforcements.map(enemy => foe(enemy.creatureId, enemy.level))
         } satisfies MvpEncounter])),
         boss: { unit: { id: boss.id, definitionId: boss.id, team: 'enemy', level: 8, stats: scene.bossStats, hp: scene.bossStats.hp, mp: scene.bossStats.mp, element: 'earth', skills: [...new Set(Object.values(def.phases).flat())], recruitable: false, boss: true, affinity: 0 }, def, name: names[boss.id]!, ...encounterBalance(boss.id) },
+        speakerIds: Object.fromEntries<string>([
+            ...Object.entries(scene.heroes).map(([id, h]) => [h.name, id] as const),
+            ...Object.entries(personnages).map(([id, p]) => [p.nom, id] as const)
+        ]),
         speakerTitles: Object.fromEntries(Object.values(personnages).map(p => [p.nom, `${p.nom}, ${p.fonction[locale]}`])),
         names, shopItems: Object.fromEntries(Object.values(items).map(i => [i.id, { id: i.id, price: i.price, stackMax: i.stackMax }]))
     };

@@ -78,12 +78,12 @@ describe('contenu livré', () => {
 
     it('[E463] les contrats JSON et leurs validateurs précompilés sont livrés, à jour et branchés', () => {
         const contrats = readdirSync('packages/content/src/schemas/v1.0').sort();
-        expect(contrats).toEqual(['creature', 'encounter', 'item', 'job', 'map', 'point', 'quest', 'skill', 'stats'].map(k => `${k}.schema.json`));
+        expect(contrats).toEqual(['creature', 'encounter', 'item', 'job', 'localisation', 'map', 'point', 'quest', 'references', 'skill', 'stats'].map(k => `${k}.schema.json`));
         // Le module généré correspond octet pour octet aux schémas (le générateur rend 1 sinon).
         const verif = spawnSync(process.execPath, ['scripts/generate-validators.mjs', '--check'], { encoding: 'utf8' });
         expect(verif.status, verif.stderr).toBe(0);
         const genere = lire('packages/content/src/generated/validators.mjs');
-        for (const nom of ['sourceCreature', 'sourceEncounter', 'sourceItem', 'sourceJob', 'sourceMap', 'sourcePoint', 'sourceQuest', 'sourceSkill', 'sourceStats']) {
+        for (const nom of ['sourceCreature', 'sourceEncounter', 'sourceItem', 'sourceJob', 'sourceLocalisation', 'sourceMap', 'sourcePoint', 'sourceQuest', 'sourceReferences', 'sourceSkill', 'sourceStats']) {
             expect(genere).toContain(`export const ${nom}`);
         }
         // Branchés : un contenu valide passe, un contenu invalide est refusé par le validateur du jeu.

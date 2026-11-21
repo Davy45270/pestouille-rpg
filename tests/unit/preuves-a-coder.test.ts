@@ -25,7 +25,7 @@ describe('architecture attendue', () => {
 });
 
 describe('contenu attendu', () => {
-    it.fails('[E019 à coder] les composants d’interface ne codent en dur aucune donnée de jeu', () => {
+    it('[E019] les composants d’interface ne codent en dur aucune donnée de jeu', () => {
         // Identifiants et noms du contenu : objets, compétences, créatures, héros, boss.
         const donnees = new Set([...ids('content/items'), ...ids('content/skills'), ...ids('content/creatures'), ...ids('content/bosses'),
             ...Object.keys((json('content/scenes/first_flame.json') as { heroes: Record<string, unknown> }).heroes)]);

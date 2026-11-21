@@ -2,7 +2,7 @@
 // step(état, données, action) rend un nouvel état et les lignes à afficher. L'interface ne fait qu'appeler step.
 import { enemyCommands, type BossDef } from '@pestouille/combat';
 import { createBattle, resolveRound, type EncounterBalance } from '@pestouille/combat';
-import { awardEncounter, changeInventory, type EncounterReward, type ShopItem } from '@pestouille/inventory';
+import { awardEncounter, changeInventory, equip, type EquipmentSlot, type EncounterReward, type ShopItem } from '@pestouille/inventory';
 import { gainXp, statsAt, xpForLevel, type DifficultyId } from '@pestouille/characters';
 import { blockTile, newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from '@pestouille/world';
 import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from '@pestouille/quests';
@@ -15,7 +15,14 @@ import { canEnter, transitionWorld, respawnAfterDefeat, type WorldGraph } from '
 type CreatureTraits = Pick<Unit, 'element' | 'stats' | 'elements' | 'statusImmunities'>;
 export interface HeroDef { recruitmentMastery?: number; job?: string; name: string; level: number; element: Element; baseStats: Stats; growth: Stats; skills: string[] }
 export interface FoeDef extends CreatureTraits { baseChance?: number; definitionId: string; name: string; level: number; recruitable: boolean; affinity: number }
-export interface EncounterDef extends EncounterReward { foes: FoeDef[]; balance?: EncounterBalance }
+export interface EncounterDef extends EncounterReward {
+    foes: FoeDef[]; balance?: EncounterBalance;
+    lesson?: { hero: string; skill: string; line: string };
+}
+export interface EquipmentDef {
+    slot: EquipmentSlot;
+    bonus: Partial<Omit<Stats, 'hp' | 'mp'>>;
+}
 export interface MvpEncounter {
     reinforcements: FoeDef[];
     balance: EncounterBalance;
@@ -38,6 +45,13 @@ export interface QuestSceneEvent {
 interface StartingJob { growth: Stats; skills: string[] }
 
 export interface GameData {
+    equipment?: Record<string, EquipmentDef>;
+    presentation?: {
+        leader: string; basicAttack: string; breath: string; trophy: string; bossWarning: string; clinic: string;
+        regions: Readonly<Record<string, string>>; regionAttributes: Readonly<Record<string, string>>; currency: string;
+    };
+    onboarding?: { intro: { title: string; lines: readonly string[]; skip: string }; tutorial: Record<TutorialGesture, string> };
+    speakerIds?: Readonly<Record<string, string>>;
     maps?: Record<string, TileMap>; mapLocations?: Record<string, MapLocation>;
     sideQuests?: readonly QuestPlan[];
     startingJobs?: Record<string, Record<string, StartingJob>>;
@@ -53,21 +67,28 @@ export interface GameData {
     speakerTitles?: Readonly<Record<string, string>>;
     names: Record<string, string>; shopItems?: Record<string, ShopItem>;
 }
-export interface Member { id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; job?: string; creature?: CreatureTraits }
+export interface Member {
+    learned?: string[];
+    equipment?: Partial<Record<EquipmentDef['slot'], string>>;
+    id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; job?: string; creature?: CreatureTraits }
 export interface GameState {
     version: 1; rulesetVersion: RulesetVersion; difficulty: DifficultyId; seed: string; node: string; flags: string[]; visited: string[]; cleared: string[];
     party: Member[]; reserve: Member[]; bestiary: string[]; inventory: Record<string, number>; gold: number;
     grid?: GridPosition;
+    tutorial?: TutorialGesture[];
     sideQuests?: Record<string, QuestProgress>;
     quest: QuestState; achieved: string[]; rewardedEncounters: string[]; dialogueChoices: Record<string, string>;
     questEventsPlayed?: string[]; activeQuestEvent?: string;
     battle: Battle | null; battleNode: string | null; battles: number;
     puzzle: PuzzleState | null; finished: boolean;
 }
+export type TutorialGesture = 'move' | 'talk' | 'map' | 'inventory' | 'quest';
 export type GridAction = { type: 'walk'; to: TilePoint } | { type: 'use_exit'; id: string };
 export type GameAction = GridAction
     | { type: 'move'; to: string }
     | { type: 'interact' }
+    | { type: 'equip'; memberId: string; itemId: string }
+    | { type: 'unequip'; memberId: string; slot: EquipmentDef['slot'] }
     | { type: 'rest' }
     | { type: 'collect_quest_item'; itemId?: string }
     | { type: 'claim_quest'; questId: string }
@@ -90,7 +111,7 @@ const selectedJob = (data: GameData, member: Member): StartingJob | undefined =>
     member.job === undefined ? undefined : data.startingJobs?.[member.id]?.[member.job];
 
 export const memberSkills = (data: GameData, member: Member): readonly string[] =>
-    [...(selectedJob(data, member)?.skills ?? data.heroes[member.id]?.skills ?? [])];
+    [...new Set([...(selectedJob(data, member)?.skills ?? data.heroes[member.id]?.skills ?? []), ...member.learned ?? []])];
 
 function heroUnit(data: GameData, member: Member): Unit {
     const hero = data.heroes[member.id];
@@ -104,9 +125,15 @@ function heroUnit(data: GameData, member: Member): Unit {
 }
 export const maxStats = (data: GameData, member: Member): Stats => {
     const hero = data.heroes[member.id];
-    if (hero) return statsAt(hero.baseStats, selectedJob(data, member)?.growth ?? hero.growth, member.level);
-    return { ...(creatureDefinition(data, member)?.stats
-        ?? { hp: member.hp, mp: member.mp, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 }) };
+    const stats = hero ? statsAt(hero.baseStats, selectedJob(data, member)?.growth ?? hero.growth, member.level)
+        : { ...(creatureDefinition(data, member)?.stats
+            ?? { hp: member.hp, mp: member.mp, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 }) };
+    for (const itemId of Object.values(member.equipment ?? {})) {
+        const bonus = data.equipment?.[itemId]?.bonus;
+        if (!bonus) continue;
+        for (const key of Object.keys(bonus) as (keyof EquipmentDef['bonus'])[]) stats[key] += bonus[key] ?? 0;
+    }
+    return stats;
 };
 function newMember(data: GameData, id: string): Member {
     const h = data.heroes[id];
@@ -369,7 +396,16 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
             s.gold = reward.value.inventory.gold;
             s.inventory = reward.value.inventory.items;
             s.rewardedEncounters = reward.value.claimed;
-            if (reward.events.length > 0) lines.push(`${enc.xp} XP, ${enc.gold} pièces.`);
+            if (reward.events.length > 0) {
+                lines.push(`${enc.xp} XP, ${enc.gold} pièces.`);
+                for (const itemId of Object.keys(enc.loot ?? {})) lines.push(`Objet obtenu : ${data.names[itemId] ?? itemId}.`);
+                const lesson = enc.lesson;
+                const learner = s.party.find(member => member.id === lesson?.hero);
+                if (lesson && learner && !memberSkills(data, learner).includes(lesson.skill)) {
+                    learner.learned = [...learner.learned ?? [], lesson.skill];
+                    lines.push(lesson.line);
+                }
+            }
             grantXp(s, reward.value.xp, lines);
         } else {
             lines.push(reward.error.message);
@@ -441,7 +477,36 @@ export function canInteract(state: GameState, data: GameData): boolean {
     return Math.abs(at.x - state.grid.at.x) + Math.abs(at.y - state.grid.at.y) <= 1;
 }
 
-function playAction(input: GameState, data: GameData, a: GameAction): StepResult {
+function changeEquipment(input: GameState, data: GameData, action: Extract<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
+    const unchanged = { state: input, lines: [], events: [] };
+    const index = input.party.findIndex(member => member.id === action.memberId);
+    const member = input.party[index];
+    if (input.battle || !member) return unchanged;
+    const inventory = { gold: input.gold, items: input.inventory };
+    let equipment = { ...member.equipment };
+    const items = data.shopItems ?? {};
+    let nextInventory;
+    if (action.type === 'equip') {
+        const definition = data.equipment?.[action.itemId];
+        if (!definition || equipment[definition.slot] === action.itemId || !Object.hasOwn(items, action.itemId)) return unchanged;
+        const result = equip({ inventory, slots: equipment }, definition.slot, action.itemId,
+            { ...items, [action.itemId]: { ...items[action.itemId]!, slot: definition.slot } });
+        if (!result.ok) return unchanged;
+        equipment = result.value.slots;
+        nextInventory = result.value.inventory;
+    } else {
+        const itemId = equipment[action.slot];
+        if (itemId === undefined) return unchanged;
+        const result = changeInventory(inventory, [{ itemId, quantity: 1 }], items);
+        if (!result.ok) return unchanged;
+        equipment = Object.fromEntries(Object.entries(equipment).filter(([slot]) => slot !== action.slot));
+        nextInventory = result.value;
+    }
+    const party = input.party.map((entry, position) => position === index ? { ...entry, equipment } : entry);
+    return { state: { ...input, inventory: nextInventory.items, party }, lines: [], events: [] };
+}
+
+function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
     if (a.type === 'interact') {
         if (!canInteract(input, data)) return { state: input, lines: [], events: [] };
         const state = structuredClone(input);
@@ -591,6 +656,7 @@ function claimSideQuest(input: GameState, data: GameData, id: string): StepResul
 }
 
 export function step(input: GameState, data: GameData, action: GameAction): StepResult {
+    if (action.type === 'equip' || action.type === 'unequip') return changeEquipment(input, data, action);
     const result = playAction(input, data, action);
     const position = gridPosition(result.state, data);
     const location = data.mapLocations?.[result.state.node];

@@ -33,3 +33,12 @@ contenu.
 - `tests/unit/progression.test.ts` : courbe d'expérience et statistiques par niveau.
 - `tests/unit/quest-schema-ajv.test.ts` : contraintes des objectifs et des récompenses, une par une.
 - `tests/unit/content.test.ts` : références et dépendances cycliques refusées.
+
+## Récompenses de la forêt
+
+| Candidat | Licence | Constat |
+|---|---|---|
+| Résolution de rencontre et inventaire existants | MIT | Réutilise l’attribution unique du butin et les statistiques calculées au démarrage du combat. |
+| Progression et inventaire distincts pour le butin de métier | MIT | Duplique le suivi des victoires et la sauvegarde. |
+
+Choix de la résolution existante. Le personnage conserve la compétence apprise et les objets équipés dans sa fiche.

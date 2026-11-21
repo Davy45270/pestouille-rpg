@@ -410,7 +410,7 @@ it('la campagne classique joue sa première flamme et règle le butin intégral 
         questId: 'quest_first_flame', done: ['reach_forest', 'defeat_root_guardian'], status: 'completed', rewarded: true
     });
     expect(run.state.gold).toBe(142);
-    expect(run.state.inventory).toEqual({ healing_herb: 6 - usedHerbs, root_key: 1 });
+    expect(run.state.inventory).toEqual({ healing_herb: 6 - usedHerbs, root_key: 1, bark_charm: 1 });
     expect(run.log.filter(line => line === 'Quête « quest_first_flame » accomplie : 250 XP.')).toHaveLength(1);
     const before = step(run.state, data, { type: 'move', to: 'temple.antechamber' }).state;
     const after = step(before, data, { type: 'move', to: 'temple.boss' }).state;

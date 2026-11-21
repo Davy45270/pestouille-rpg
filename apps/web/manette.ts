@@ -10,7 +10,8 @@ export function brancherManette(move: (dir: Dir) => boolean): void {
         const pressed = new Set([0, 12, 13, 14, 15].filter(i => pad?.buttons[i]?.pressed));
         const direction = [12, 13, 14, 15].find(i => pressed.has(i) && !previous.has(i));
         if (direction !== undefined) {
-            const all = Array.from(document.querySelectorAll<HTMLElement>('button:not(:disabled), select, input:not(:disabled), a[href]'))
+            const scope = document.querySelector('dialog[open]') ?? document;
+            const all = Array.from(scope.querySelectorAll<HTMLElement>('button:not(:disabled), select, input:not(:disabled), a[href]'))
                 .filter(el => el.checkVisibility());
             const index = all.findIndex(el => el === document.activeElement);
             const offset = direction === 12 || direction === 14 ? -1 : 1;

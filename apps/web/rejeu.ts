@@ -34,12 +34,17 @@ function correspond(etape: Etape, s: GameState, next: GameAction | undefined, da
 export function rejeu(etape: Etape, data: GameData) {
     const initial = newGame(data, graineSlice);
     let state = initial;
+    const lines: string[] = [];
     for (const [index, next] of [...journalSlice.actions, undefined].entries()) {
         if (correspond(etape, state, next, data)) {
             const result = replayGame(initial, data, { ...journalSlice, actions: journalSlice.actions.slice(0, index) });
-            return { ...result, cible: cibleApaisee(result.state, next), action: next };
+            return { ...result, lines, cible: cibleApaisee(result.state, next), action: next };
         }
-        if (next) state = step(state, data, next).state;
+        if (next) {
+            const result = step(state, data, next);
+            state = result.state;
+            if (next.type === 'battle') lines.push(...result.lines);
+        }
     }
     throw new Error(`Le journal du slice n’atteint pas « ${etape} ».`);
 }

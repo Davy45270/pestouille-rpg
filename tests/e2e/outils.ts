@@ -4,7 +4,11 @@ import type { GameAction } from '@pestouille/engine';
 
 export async function activer(page: Page, info: TestInfo, el: Locator): Promise<void> {
     if (info.project.use.hasTouch) await el.tap();
-    else { await el.focus(); await page.keyboard.press('Enter'); }
+    else {
+        await expect(el).toBeVisible();
+        await el.focus();
+        await page.keyboard.press('Enter');
+    }
 }
 export async function ouvrirMenu(page: Page, info: TestInfo, nom: string): Promise<void> {
     const bouton = page.getByRole('button', { name: 'Menu', exact: true });
@@ -26,6 +30,7 @@ export async function lancer(page: Page, info: TestInfo, continuer = false): Pro
     await expect(start).toBeVisible();
     await expect(start).toBeEnabled();
     await activer(page, info, start);
+    if (!continuer) await activer(page, info, page.locator('[data-cinematique]').getByRole('button', { name: 'Passer' }));
     await expect(page.locator('[data-lieu]')).toBeVisible();
 }
 

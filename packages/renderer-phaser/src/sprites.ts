@@ -86,7 +86,7 @@ export function pestouillePose(direction: Facing, animation: PestouilleAnimation
 // Habitants du village (plan de contenu, § 3) : chacun a sa figure, découpée du panneau « PNJ (exemples) »
 // d'Éléments 03 (assets/source/e03-personnages.decoupe.json), et paraît à son lieu. Clé : le nom affiché, en minuscules.
 export const habitants: Readonly<Record<string, string>> = {
-    'aubépin': 'pnj-sage', brioche: 'pnj-boulanger', sauge: 'pnj-villageoise', mirabelle: 'pnj-fillette'
+    aubepin: 'pnj-sage', brioche: 'pnj-boulanger', sauge: 'pnj-villageoise', mirabelle: 'pnj-fillette'
 };
 
 export const foes: Readonly<Record<string, string>> = {
@@ -100,6 +100,9 @@ export const foeArt = (id: string, unitId = id): string => unitId.startsWith('re
 export const backgrounds = {
     village: 'fond-village', forest: 'fond-foret', temple: 'fond-temple', battle: 'fond-combat-foret', boss: 'fond-combat-roncier'
 } as const;
+
+export const explorationBackground = (region: string): string =>
+    region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
 
 export const landmarks: Readonly<Record<string, readonly string[]>> = {
     'village.place': ['pnj-sage', 'pnj-fillette', 'panneau'],
@@ -127,11 +130,11 @@ export const skills: Readonly<Record<string, string>> = {
 };
 export const items: Readonly<Record<string, string>> = {
     healing_herb: 'feuille', root_key: 'cle', first_flame: 'flamme-orange', frost_shard: 'eclat-givre',
-    fire_seed: 'graine-petard', leaf_pollen: 'feuille-doree'
+    fire_seed: 'graine-petard', leaf_pollen: 'feuille-doree', bark_charm: 'feuille-doree'
 };
 export const itemArt = (id: string): string => items[id] ?? 'bourse';
 export const menuArt = {
-    inventaire: 'menu-objets', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
+    inventaire: 'menu-objets', equipement: 'menu-objets', competences: 'menu-competences', metiers: 'menu-metiers', quetes: 'menu-quetes',
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',

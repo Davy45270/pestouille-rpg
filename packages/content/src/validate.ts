@@ -43,6 +43,13 @@ export function contentErrors(bundle: ContentBundle): string[] {
         const target = String(en.creatureId);
         if (!creatures.has(target)) errors.push(`encounters/${idOf(e)}: créature inconnue ${target}`);
     }
+    for (const encounter of bundle.encounters) {
+        for (const itemId of Object.keys(field(field(encounter, 'rewards'), 'loot') ?? {})) {
+            if (!items.has(itemId)) errors.push(`encounters/${idOf(encounter)}: butin inconnu ${itemId}`);
+        }
+        const lesson = field(field(encounter, 'lesson'), 'skill');
+        if (typeof lesson === 'string' && !skills.has(lesson)) errors.push(`encounters/${idOf(encounter)}: compétence inconnue ${lesson}`);
+    }
     for (const j of bundle.jobs) {
         const learned = strings(field(j, 'skills'));
         for (const s of learned) if (!skills.has(s)) errors.push(`jobs/${idOf(j)}: compétence inconnue ${s}`);

@@ -57,11 +57,60 @@
         "gold": {
           "type": "integer",
           "minimum": 0
+        },
+        "loot": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minProperties": 1
         }
       }
     },
     "boss": {
       "type": "boolean"
+    },
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "hero": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "skill": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "line": {
+          "type": "object",
+          "properties": {
+            "fr": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "fr",
+            "en"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "hero",
+        "skill",
+        "line"
+      ]
     }
   }
 }

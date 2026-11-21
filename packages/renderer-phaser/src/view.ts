@@ -3,8 +3,8 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { coverZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
-import { assetUrl, atlases, backgrounds, foeArt, heroArt, landmarks, pestouillePose, redrawn, texture } from './sprites';
+import { battleFeedback, coverZoom, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
+import { assetUrl, atlases, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, redrawn, texture } from './sprites';
 
 export class GameView extends Phaser.Scene {
     private previousPosition: GridPosition | undefined;
@@ -109,7 +109,7 @@ export class GameView extends Phaser.Scene {
 
     private world(s: GameState, position: GridPosition, victory: boolean): void {
         const region = regionOf(s.node);
-        const background = region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
+        const background = explorationBackground(region);
         const { key, frame } = texture(background);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
         const map = this.gameData.maps?.[position.mapId];
@@ -145,7 +145,7 @@ export class GameView extends Phaser.Scene {
             const offset = (index - (s.party.length - 1) / 2) * cellWidth * 0.63;
             const targetX = Phaser.Math.Clamp(x + offset, bounds.left + 14, bounds.left + bounds.width - 14), targetY = y + 3;
             const art = heroArt(member.id);
-            const pose = member.id === 'pestouille' ? pestouillePose(this.facing, 'idle') : undefined;
+            const pose = member.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             let hero = this.partySprites.get(member.id);
             if (!hero) {
                 const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(member.definitionId);
@@ -178,11 +178,11 @@ export class GameView extends Phaser.Scene {
                 sprite.setScale(52 / 64 * celebration.scale).play(celebration.animation);
             }
         });
-        const leader = this.partySprites.get('pestouille') ?? this.partySprites.values().next().value;
+        const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
         if (!leader) return;
         this.cameraFrame = () => {
             const camera = this.cameras.main;
-            camera.setZoom(1.55 * coverZoom(camera.width, camera.height, bounds.width, bounds.height));
+            camera.setZoom(explorationZoom(camera.width, camera.height, bounds));
             camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
             camera.startFollow(leader, true);
         };
@@ -195,7 +195,7 @@ export class GameView extends Phaser.Scene {
         const formation: { sprite: Phaser.GameObjects.Sprite; column: number; y: number; size: number; scale?: number }[] = [];
         battle.units.filter(u => u.team === 'player').forEach((u, i) => {
             const art = heroArt(u.id);
-            const pose = u.id === 'pestouille' ? pestouillePose(this.facing, 'idle') : undefined;
+            const pose = u.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(u.definitionId);
             const sprite = this.sprite(name, 0, 0, 83);
             if (pose) sprite.setFlipX(pose.flip);
@@ -205,9 +205,8 @@ export class GameView extends Phaser.Scene {
                 ...(pose && { scale: pose.scale }) });
             if (u.hp <= 0) { sprite.setAlpha(0.3).stop(); return; }
             if (this.reduced || action?.type !== 'battle' || !idle) return;
-            const strikes = events.some(e => e.actorId === u.id && (e.type === 'damage' || e.type === 'heal'));
-            const hit = events.some(e => e.targetId === u.id && e.type === 'damage');
-            const breath = action.commands.some(c => c.actorId === u.id && c.type === 'skill' && c.skillId === 'fire_breath');
+            const { strikes, hit } = battleFeedback(events, u.id);
+            const breath = action.commands.some(c => c.actorId === u.id && c.type === 'skill' && c.skillId === this.gameData.presentation?.breath);
             const reaction = strikes ? (breath ? 'breath' : 'attack') : hit ? 'hurt' : undefined;
             const animation = pose
                 ? reaction && pestouillePose(this.facing, reaction).animation

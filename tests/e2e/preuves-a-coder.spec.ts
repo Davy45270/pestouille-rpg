@@ -6,8 +6,7 @@ import { expect, test } from '@playwright/test';
 import { DELAI_REJEU } from './ecrans-outils';
 import { activer, demarrer, ouvrirMenu } from './outils';
 
-test('[E306 à coder][E386 à coder] le village enseigne le déplacement, le dialogue, la carte, l’inventaire et la quête principale', async ({ page }, info) => {
-    test.fail();
+test('[E306][E386] le village enseigne le déplacement, le dialogue, la carte, l’inventaire et la quête principale', async ({ page }, info) => {
     await demarrer(page, info);
     // Un tutoriel guide le joueur dès son arrivée : une consigne par geste, dans une zone dédiée.
     const tutoriel = page.locator('[data-tutoriel]');
@@ -15,8 +14,7 @@ test('[E306 à coder][E386 à coder] le village enseigne le déplacement, le dia
     for (const geste of [/déplac/i, /parler/i, /carte/i, /objets|inventaire/i, /quête/i]) await expect(tutoriel).toContainText(geste);
 });
 
-test('[E308 à coder] dans la forêt, le groupe apprend sa première compétence de métier', async ({ page }, info) => {
-    test.fail();
+test('[E308] dans la forêt, le groupe apprend sa première compétence de métier', async ({ page }, info) => {
     const competences = async (etape: string): Promise<string[]> => {
         await page.goto(`/?rejeu=${etape}`);
         await expect(page.locator(`[data-lieu="${etape}"]`)).toBeVisible({ timeout: DELAI_REJEU });
@@ -29,8 +27,7 @@ test('[E308 à coder] dans la forêt, le groupe apprend sa première compétence
     await expect(page.locator('#journal')).toContainText(/apprend/i);
 });
 
-test('[E230 à coder] une cinématique se passe d’une commande', async ({ page }, info) => {
-    test.fail();
+test('[E230] une cinématique se passe d’une commande', async ({ page }, info) => {
     await page.goto('/');
     await activer(page, info, page.locator('#jouer'));
     const cinematique = page.locator('[data-cinematique]');
@@ -67,4 +64,22 @@ test('[E505][E507] la caméra d’exploration suit le héros', async ({ page }, 
         else await page.keyboard.press('ArrowRight');
     }
     await expect.poll(async () => (await camera())?.x).not.toBe(depart?.x);
+});
+
+test('[E306][E386] les cinq gestes du village sont cochés après leur réalisation', async ({ page }, info) => {
+    await demarrer(page, info);
+    const tutoriel = page.locator('[data-tutoriel]');
+    await expect(tutoriel.getByRole('checkbox', { checked: false })).toHaveCount(5);
+    const fermer = () => activer(page, info, page.locator('#fiche').getByRole('button', { name: 'Fermer' }));
+    await activer(page, info, page.locator('[data-interagir="parler"]'));
+    await fermer();
+    await expect(tutoriel.locator('[data-geste="talk"] input')).toBeChecked();
+    for (const [nom, geste] of [['Carte', 'map'], ['Objets', 'inventory'], ['Quêtes', 'quest']] as const) {
+        await ouvrirMenu(page, info, nom);
+        await fermer();
+        await expect(tutoriel.locator(`[data-geste="${geste}"] input`)).toBeChecked();
+    }
+    if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
+    else await page.keyboard.press('ArrowRight');
+    await expect(tutoriel.locator('[data-geste="move"] input')).toBeChecked();
 });

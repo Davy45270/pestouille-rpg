@@ -59,7 +59,7 @@ async function naviguerJusqua(page: Page, ok: (f: { id: string; go: string | nul
     return ok(await focalise(page));
 }
 
-test('[E528][E086][E525] manette : la croix déplace le focus et A lance la partie', async ({ page }) => {
+test('[E528][E086][E525][E230] manette : la croix déplace le focus et A lance la partie puis passe l’introduction', async ({ page }) => {
     await brancherManette(page);
     await ouvrir(page, ecran('titre'));
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.__manette?.brancher(); });
@@ -68,6 +68,10 @@ test('[E528][E086][E525] manette : la croix déplace le focus et A lance la part
     expect(await naviguerJusqua(page, f => f.id === 'jouer'), 'la croix atteint « Jouer »').toBe(true);
     await appui(page, A);
     await expect(page.locator('#jouer')).toBeHidden({ timeout: DELAI_REJEU });
+    const passer = page.locator('[data-cinematique]').getByRole('button', { name: 'Passer' });
+    await expect(passer).toBeFocused();
+    await appui(page, A);
+    await expect(passer).toBeHidden();
     await expect(page.locator('[data-lieu]').first()).toBeVisible({ timeout: DELAI_REJEU });
 });
 

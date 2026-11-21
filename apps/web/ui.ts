@@ -1,5 +1,5 @@
-import { canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
-import { REGION_LABELS, regionOf } from '@pestouille/renderer-phaser/layout';
+import { canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { directions, remapper, type Options } from './options';
 import { commands, foeArt, habitants, heroArt, itemArt, menuArt, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
@@ -9,10 +9,12 @@ export type PageMenu = keyof typeof menuArt;
 type Fiche = PageMenu | 'dialogue' | 'recrutement' | 'victoire';
 
 const labels: Record<PageMenu, string> = {
-    inventaire: 'Objets', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options'
+    inventaire: 'Objets', equipement: 'Équipement', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options'
 };
-const regionDom = (node: string): string => regionOf(node) === 'forest' ? 'foret' : regionOf(node);
+const regionDom = (region: string, data: GameData): string => data.presentation?.regionAttributes[region] ?? region;
 const elements: Record<string, string> = { fire: 'Feu', water: 'Eau', earth: 'Terre', wind: 'Vent', ice: 'Glace', light: 'Lumière', shadow: 'Ombre', neutral: 'Neutre' };
+const tutorielFiches = { carte: 'map', inventaire: 'inventory', quetes: 'quest' } as const;
+const statsFr = { attack: 'Attaque', defense: 'Défense', magic: 'Magie', resistance: 'Résistance', speed: 'Vitesse', luck: 'Chance' } as const;
 const directionsFr = { up: 'Haut', down: 'Bas', left: 'Gauche', right: 'Droite' };
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
@@ -60,7 +62,8 @@ export class Panel {
     private readonly menuButton: HTMLButtonElement;
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
-        private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {
+        private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
+        private readonly geste?: (gesture: TutorialGesture) => void) {
         const menu = document.querySelector<HTMLElement>('#menus');
         const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
         if (!menu) throw new Error('Élément requis par Panel absent (#menus)');
@@ -142,7 +145,7 @@ export class Panel {
         }
         const jeu = document.querySelector<HTMLElement>('#jeu');
         if (jeu) {
-            if (!s.battle) jeu.dataset.lieu = regionDom(s.node);
+            if (!s.battle) jeu.dataset.lieu = regionDom(regionOf(s.node), d);
             else delete jeu.dataset.lieu;
         }
         if (s.battle) this.root.dataset.ecran = 'combat';
@@ -150,7 +153,7 @@ export class Panel {
         const header = document.querySelector<HTMLElement>('#entete');
         if (header) header.hidden = !!s.battle;
         const banner = document.querySelector<HTMLElement>('[data-bandeau-lieu]');
-        if (banner) banner.textContent = REGION_LABELS[region] ?? s.node;
+        if (banner) banner.textContent = d.presentation?.regions[region] ?? s.node;
         if (s.battle) this.toggleMenu(false);
         this.menu.replaceChildren(...Object.entries(labels).map(([page, label]) => {
             const key = page as PageMenu;
@@ -158,6 +161,7 @@ export class Panel {
                 this.opener = this.menuButton;
                 this.toggleMenu(false);
                 this.ouvrir(key, s, d);
+                if (Object.hasOwn(tutorielFiches, key)) this.geste?.(tutorielFiches[key as keyof typeof tutorielFiches]);
             });
             b.prepend(spriteImage(menuArt[key]));
             return b;
@@ -185,11 +189,12 @@ export class Panel {
                 }
                 a.append(movement);
             }
+            this.renderTutoriel(a, s, d);
             const passages = gridExits(s, d);
             if (passages.length) {
                 const links = node('div', undefined, 'rangee');
                 for (const { id, to, open } of passages) {
-                    const destination = REGION_LABELS[regionOf(to)] ?? d.nodes[to]?.name ?? to;
+                    const destination = d.presentation?.regions[regionOf(to)] ?? d.nodes[to]?.name ?? to;
                     const label = open ? `Passer vers ${destination}` : `Passage fermé vers ${destination}`;
                     const control = button(label, () => { this.act({ type: 'use_exit', id }); }, { 'data-exit': id });
                     control.disabled = !open;
@@ -215,11 +220,12 @@ export class Panel {
                     const dialogue = button('Parler', () => {
                         this.opener = dialogue;
                         this.ouvrir('dialogue', s, d);
+                        this.geste?.('talk');
                         this.act({ type: 'interact' });
                     }, { 'data-interagir': 'parler' });
                     other.append(dialogue);
                 }
-                if (event?.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== 'village.clinic') {
+                if (event?.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== d.presentation?.clinic) {
                     other.append(button('Se reposer', () => { this.act({ type: 'rest' }); }));
                 }
             }
@@ -253,6 +259,25 @@ export class Panel {
         }
     }
 
+    private renderTutoriel(container: HTMLElement, state: GameState, data: GameData): void {
+        if (!this.geste || !data.onboarding || regionOf(state.node) !== regionOf(data.world.start)) return;
+        const list = node('ul');
+        list.dataset.tutoriel = '';
+        for (const [gesture, text] of Object.entries(data.onboarding.tutorial)) {
+            const row = node('li');
+            row.dataset.geste = gesture;
+            const checkbox = node('input');
+            checkbox.type = 'checkbox';
+            checkbox.disabled = true;
+            checkbox.checked = state.tutorial?.includes(gesture as TutorialGesture) ?? false;
+            const label = node('label');
+            label.append(checkbox, text);
+            row.append(label);
+            list.append(row);
+        }
+        container.append(list);
+    }
+
     private hud(s: GameState, d: GameData): void {
         const h = this.root.querySelector<HTMLElement>('#hud');
         const boss = this.root.querySelector<HTMLElement>('#boss');
@@ -269,7 +294,7 @@ export class Panel {
             const frame = spriteImage('case-inventaire');
             frame.classList.add('cadre');
             card.append(frame);
-            card.append(spriteImage(s.battle ? art?.mini ?? foeArt(m.definitionId) : m.id === 'pestouille' ? 'portrait-hud' : art?.mini ?? foeArt(m.definitionId)));
+            card.append(spriteImage(s.battle ? art?.mini ?? foeArt(m.definitionId) : m.id === d.presentation?.leader ? 'portrait-hud' : art?.mini ?? foeArt(m.definitionId)));
             const stats = node('div');
             stats.append(node('strong', `${m.name} · Niv. ${m.level}`),
                 jauge('pv', m.name, unit?.hp ?? m.hp, unit?.stats.hp ?? max.hp, m.id),
@@ -286,8 +311,9 @@ export class Panel {
             boss.append(frame, node('strong', `${d.boss.name} · Niv. ${roncier.level}`), health);
         }
         const purse = node('div', undefined, 'bourse');
-        purse.append(spriteImage('cristal-luciole', 'Cristaux de luciole'), node('span', String(s.gold)));
-        if (s.inventory.first_flame) purse.append(spriteImage(itemArt('first_flame'), 'première flamme'));
+        purse.append(spriteImage('cristal-luciole', d.presentation?.currency ?? 'Or'), node('span', String(s.gold)));
+        const trophy = d.presentation?.trophy;
+        if (trophy && s.inventory[trophy]) purse.append(spriteImage(itemArt(trophy), (d.names[trophy] ?? trophy).toLowerCase()));
         if (s.reserve.length) purse.append(node('span', `Réserve : ${s.reserve.map(r => r.name).join(', ')}`));
         if (!s.battle) purse.append(spriteImage('minicarte', 'Mini-carte'));
         h.append(purse);
@@ -312,9 +338,10 @@ export class Panel {
         p.append(titleElement, frame);
         if (this.fiche === 'dialogue') this.dialogue(p, s, d);
         else if (this.fiche === 'inventaire') this.inventaire(p, s, d);
+        else if (this.fiche === 'equipement') this.equipement(p, s, d);
         else if (this.fiche === 'carte') {
             const map = node('div', undefined, 'carte');
-            map.dataset.region = regionDom(s.node);
+            map.dataset.region = regionDom(regionOf(s.node), d);
             const marker = node('span', '◆', 'repere');
             marker.setAttribute('aria-hidden', 'true');
             map.append(spriteImage('carte-monde', 'Carte du monde'), marker);
@@ -360,15 +387,16 @@ export class Panel {
         const { key, event } = currentDialogue(s, d);
         const intro = d.nodes[d.world.start]?.event;
         const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
-        const eglantine = speaker === 'Églantine' || !speaker;
+        const guide = intro?.kind === 'talk' ? intro.speaker : undefined;
         const narration = event?.kind === 'talk' && speaker === undefined;
         const card = node('div', undefined, narration ? 'dialogue narration' : 'dialogue');
-        const art = eglantine ? 'eglantine-portrait' : heroArt(speaker.toLowerCase())?.portrait ?? habitants[speaker.toLowerCase()] ?? 'pnj-sage';
         const words = node('div', undefined, 'paroles');
         card.append(spriteImage('panneau-dialogue'));
-        if (!narration) {
-            const name = speaker ?? 'Églantine';
-            p.dataset.interlocuteur = eglantine ? 'eglantine' : name.toLowerCase();
+        const name = speaker ?? guide;
+        if (!narration && name) {
+            const id = d.speakerIds?.[name] ?? name.toLowerCase();
+            const art = name === guide ? 'eglantine-portrait' : heroArt(id)?.portrait ?? habitants[id] ?? 'pnj-sage';
+            p.dataset.interlocuteur = name === guide ? 'eglantine' : name.toLowerCase();
             words.append(node('strong', d.speakerTitles?.[name] ?? name));
             card.append(spriteImage(art, name));
         }
@@ -382,6 +410,32 @@ export class Panel {
                     p.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => { this.act({ type: 'choose_dialogue', choiceId: choice.id }); }, { 'data-choix': choice.id }));
                 }
             }
+        }
+    }
+
+    private equipement(p: HTMLElement, state: GameState, data: GameData): void {
+        const owned = Object.keys(state.inventory).filter(id => (state.inventory[id] ?? 0) > 0 && data.equipment?.[id]);
+        if (owned.length === 0 && !state.party.some(member => Object.keys(member.equipment ?? {}).length)) {
+            p.append(node('p', 'Aucun équipement. Les combats peuvent rapporter du butin.'));
+        }
+        for (const member of state.party) {
+            const group = node('fieldset');
+            group.append(node('legend', member.name));
+            const stats = maxStats(data, member);
+            group.append(node('p', Object.entries(statsFr).map(([key, label]) => `${label} ${stats[key as keyof typeof statsFr]}`).join(' · ')));
+            for (const [slot, itemId] of Object.entries(member.equipment ?? {})) {
+                group.append(button(`Retirer ${data.names[itemId] ?? itemId}`, () => {
+                    this.act({ type: 'unequip', memberId: member.id, slot: slot as keyof NonNullable<typeof member.equipment> });
+                }));
+            }
+            for (const itemId of owned) {
+                const bonus = data.equipment?.[itemId]?.bonus ?? {};
+                const effects = Object.entries(bonus).map(([key, value]) => `+${value} ${statsFr[key as keyof typeof statsFr]}`).join(', ');
+                group.append(button(`Équiper ${data.names[itemId] ?? itemId} (${effects})`, () => {
+                    this.act({ type: 'equip', memberId: member.id, itemId });
+                }, { 'data-equiper': itemId }));
+            }
+            p.append(group);
         }
     }
 
@@ -573,7 +627,7 @@ export class Panel {
         title.textContent = `${d.names[hero.id] ?? hero.id} : que faire ?`;
         title.dataset.hero = hero.id;
         a.append(title);
-        if (b.telegraph) { const w = document.createElement('p'); w.className = 'alerte'; w.textContent = 'Le Roncier prépare sa tempête de ronces : se défendre réduit les dégâts de moitié.'; a.append(w); }
+        if (b.telegraph && d.presentation) a.append(node('p', d.presentation.bossWarning, 'alerte'));
         const row = document.createElement('div');
         row.className = 'rangee commandes-combat';
         const choose = (c: Command): void => {
@@ -585,18 +639,19 @@ export class Panel {
         const targets = (team: 'player' | 'enemy', make: (t: Unit) => Command): void => {
             for (const t of b.units.filter(u => u.team === team && u.hp > 0)) row.append(button(d.names[t.id] ?? d.names[t.definitionId] ?? t.id, () => { choose(make(t)); }, { 'data-target': t.id }));
         };
+        const items = Object.values(d.rules.items).filter(item => (b.inventory[item.id] ?? 0) > 0);
         if (!pick) {
-            const skills = (hero.skills ?? []).filter(k => k !== 'basic_attack');
+            const skills = (hero.skills ?? []).filter(k => k !== d.presentation?.basicAttack);
             row.append(button('Attaque', () => { this.draft.pick = { kind: 'attack' }; this.render(s, d); }, { 'data-cmd': 'attack' }));
             if (skills.length > 0) row.append(button('Compétence', () => { this.draft.pick = { kind: 'menu', menu: 'skill' }; this.render(s, d); }, { 'data-cmd': 'skills' }));
-            if ((b.inventory.healing_herb ?? 0) > 0) row.append(button(`Objet (${b.inventory.healing_herb ?? 0})`, () => { this.draft.pick = { kind: 'menu', menu: 'item' }; this.render(s, d); }, { 'data-cmd': 'items' }));
+            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.draft.pick = { kind: 'menu', menu: 'item' }; this.render(s, d); }, { 'data-cmd': 'items' }));
             row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
-            if (hero.id === 'pestouille' && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
+            if (hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
                 row.append(button('Apaiser', () => { this.draft.pick = { kind: 'soothe' }; this.render(s, d); }, { 'data-cmd': 'soothe' }));
             }
             if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
-            for (const k of (hero.skills ?? []).filter(x => x !== 'basic_attack')) {
+            for (const k of (hero.skills ?? []).filter(x => x !== d.presentation?.basicAttack)) {
                 const def = d.rules.skills[k];
                 if (!def) continue;
                 const btn = button(`${d.names[k] ?? k} (${def.mpCost} PM)`, () => { this.draft.pick = { kind: 'skill', skillId: k }; this.render(s, d); }, { 'data-skill': k });
@@ -604,7 +659,11 @@ export class Panel {
                 row.append(btn);
             }
         } else if (pick.kind === 'menu') {
-            row.append(button(`${d.names.healing_herb ?? 'Herbe'} (+${d.rules.items.healing_herb?.heal ?? 0} PV)`, () => { this.draft.pick = { kind: 'item', itemId: 'healing_herb' }; this.render(s, d); }, { 'data-item': 'healing_herb' }));
+            for (const item of items) {
+                row.append(button(`${d.names[item.id] ?? item.id} (+${item.heal} PV)`, () => {
+                    this.draft.pick = { kind: 'item', itemId: item.id }; this.render(s, d);
+                }, { 'data-item': item.id }));
+            }
         } else if (pick.kind === 'attack') targets('enemy', t => ({ type: 'attack', actorId: hero.id, targetId: t.id }));
         else if (pick.kind === 'soothe') {
             for (const t of b.units.filter(u => u.team === 'enemy' && u.hp > 0 && u.recruitable)) {
