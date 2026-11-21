@@ -18,7 +18,8 @@ brun qui dépasse le seuil de détourage, par exemple RVB (146, 115, 94) sur un 
 ## Choix
 
 Le mode `noir-jpeg` de `tools/assets/decouper.py`, construit sur la chaîne existante (`fond`) et Pillow, sans nouvelle
-dépendance. Les WebP de ces atlas sont encodés strictement sans perte (`-near_lossless 100`).
+dépendance. Les trois tables fixent l’encodage WebP à `-near_lossless 80`. La mesure du lot 23
+donne un masque alpha identique à celui du codage sans perte pour chacun des trois atlas.
 Pour le profil, `pestouille-east.decoupe.json` déclare les bandes du quadrillage avec une marge pour les
 franges JPEG, en coordonnées de la planche. La chaîne rejette les boîtes qui coupent ces bandes avant de
 calculer le masque et de réduire les images. Les coordonnées permettent de conserver les bruns du dragon.

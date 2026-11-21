@@ -32,7 +32,8 @@ Options de table (en plus de celles du vérificateur) :
                                         "miroir": true retourne horizontalement la source avant le collage (optionnel).
   "livre": false (par élément)         cadre et tags exclus de la livraison, conservés dans la référence.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
-  python3 tools/assets/decouper.py --webp [table ...]   ré-encode seulement les WebP (NEAR_LOSSLESS, défaut 40)
+  "webp_near_lossless": n               fidélité WebP propre à la table (0 à 100).
+  python3 tools/assets/decouper.py --webp [table ...]   ré-encode les WebP. NEAR_LOSSLESS fixe le défaut hors JPEG noir (40).
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
 """
 import glob, hashlib, json, os, shutil, subprocess, sys, tempfile
@@ -286,11 +287,12 @@ def verifier_planches(dossier):
 WEBP = ["-lossless", "-m", "6", "-q", "100"]
 
 
-def encoder_webp(png, webp, mode=None):
+def encoder_webp(png, webp, table):
     if not shutil.which("cwebp"):
         sys.exit("cwebp introuvable")
-    # La quantification quasi sans perte peut recréer des pixels sous le seuil au bord du JPEG détouré.
-    fidelite = "100" if mode == "noir-jpeg" else os.environ.get("NEAR_LOSSLESS", "40")
+    # Un JPEG détouré garde l’encodage sans perte par défaut pour préserver ses contours.
+    defaut = "100" if table.get("modele") == "noir-jpeg" else os.environ.get("NEAR_LOSSLESS", "40")
+    fidelite = str(table.get("webp_near_lossless", defaut))
     subprocess.run(["cwebp", "-quiet", *WEBP, "-near_lossless", fidelite, png, "-o", webp], check=True)
     if os.path.getsize(webp) >= os.path.getsize(png):
         sys.exit(f"{webp} : WebP plus lourd que le PNG")
@@ -308,7 +310,7 @@ def livrer(nom, table):
     frames = json.load(open(cadres))["frames"]
     reserves = {"sprite-" + e["id"] for e in table["elements"] if e.get("livre") is False}
     if not reserves:
-        encoder_webp(png, webp, table.get("modele"))
+        encoder_webp(png, webp, table)
         shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
         shutil.copyfile(os.path.join(EXPORT, f"{nom}.manifest.json"), os.path.join(MANIF, f"{nom}.json"))
         return
@@ -322,7 +324,7 @@ def livrer(nom, table):
             subprocess.run(["magick", png, "-crop", "{w}x{h}+{x}+{y}".format(**f), "+repage", dst], check=True)
             sprites.append(dst)
         emballer(nom, sprites, tmp)
-        encoder_webp(os.path.join(tmp, f"{nom}.png"), webp, table.get("modele"))
+        encoder_webp(os.path.join(tmp, f"{nom}.png"), webp, table)
         cadres = os.path.join(tmp, f"{nom}.json")
         manifeste(nom, table, json.load(open(cadres))["frames"], os.path.join(MANIF, f"{nom}.json"), reserves)
         shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
@@ -341,7 +343,7 @@ def main(args):
                 if any(e.get("livre") is False for e in d["elements"]):
                     livrer(nom, d)
                 else:
-                    encoder_webp(png, webp, d.get("modele"))
+                    encoder_webp(png, webp, d)
                 print(f"{nom}.webp : {os.path.getsize(webp)} o")
         return
     planches = os.environ.get("PLANCHES")
