@@ -56,11 +56,17 @@ export class Panel {
     private messages: string[] = [];
     private timer: number | undefined;
     private opener: HTMLElement | undefined;
-    private readonly menu = document.querySelector<HTMLElement>('#menus')!;
-    private readonly menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus')!;
+    private readonly menu: HTMLElement;
+    private readonly menuButton: HTMLButtonElement;
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
         private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void) {
+        const menu = document.querySelector<HTMLElement>('#menus');
+        const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
+        if (!menu) throw new Error('Élément requis par Panel absent (#menus)');
+        if (!menuButton) throw new Error('Élément requis par Panel absent (#ouvrir-menus)');
+        this.menu = menu;
+        this.menuButton = menuButton;
         this.menuButton.prepend(spriteImage(menuArt.inventaire));
         this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
     }

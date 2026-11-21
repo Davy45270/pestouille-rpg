@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { canEnter, gridRoute, newGame, step } from '@pestouille/engine';
 import { defaults } from '../../apps/web/options';
@@ -9,6 +10,7 @@ class ElementTemoin {
     readonly dataset: Record<string, string> = {};
     readonly attributes: Record<string, string> = {};
     readonly style = {};
+    readonly classList = { add: vi.fn() };
     readonly controls: Map<string, ElementTemoin> = new Map();
     textContent = '';
 
@@ -17,21 +19,35 @@ class ElementTemoin {
     addEventListener = vi.fn();
     append(...children: ElementTemoin[]): void { this.children.push(...children); }
     prepend(...children: ElementTemoin[]): void { this.children.unshift(...children); }
-    replaceChildren(): void { this.children.length = 0; }
+    replaceChildren(...children: ElementTemoin[]): void { this.children.splice(0, this.children.length, ...children); }
     querySelector(selector: string): ElementTemoin | null { return this.controls.get(selector) ?? null; }
     descendants(): ElementTemoin[] { return this.children.flatMap(child => [child, ...child.descendants()]); }
+    contains(element: ElementTemoin | undefined): boolean { return element !== undefined && (this === element || this.descendants().includes(element)); }
+}
+
+const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+
+function elementDeLaPage(id: string): ElementTemoin {
+    const tag = html.match(new RegExp(`<([a-z][\\w-]*)\\s+[^>]*\\bid="${id}"[^>]*>`))?.[1];
+    if (!tag) throw new Error(`Élément absent de index.html (#${id})`);
+    return new ElementTemoin(tag);
 }
 
 function interfaceTemoin() {
-    const root = new ElementTemoin('main');
-    const fiche = new ElementTemoin('section');
-    const actions = new ElementTemoin('section');
+    const root = elementDeLaPage('panneau');
+    const fiche = elementDeLaPage('fiche');
+    const actions = elementDeLaPage('actions');
+    const menus = new Map([
+        ['#ouvrir-menus', elementDeLaPage('ouvrir-menus')],
+        ['#menus', elementDeLaPage('menus')]
+    ]);
     root.controls.set('#fiche', fiche);
     root.controls.set('#actions', actions);
     vi.stubGlobal('HTMLElement', ElementTemoin);
     vi.stubGlobal('HTMLImageElement', class extends ElementTemoin {});
     vi.stubGlobal('document', {
-        body: new ElementTemoin('body'), createElement: (tag: string) => new ElementTemoin(tag), querySelector: () => null
+        body: new ElementTemoin('body'), createElement: (tag: string) => new ElementTemoin(tag),
+        querySelector: (selector: string) => menus.get(selector) ?? null
     });
     const panel = new Panel(root as unknown as HTMLElement, () => {}, () => false, () => {}, defaults, () => {});
     return { panel, fiche, actions };
@@ -61,7 +77,7 @@ it.each([
     const contenu = fiche.descendants();
     expect(contenu.filter(element => element.tag === 'p').length).toBeGreaterThan(0);
     expect(contenu.some(element => element.tag === 'strong')).toBe(false);
-    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['panneau-dialogue']);
+    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['case-inventaire', 'panneau-dialogue']);
     expect(fiche.dataset).not.toHaveProperty('interlocuteur');
 });
 
