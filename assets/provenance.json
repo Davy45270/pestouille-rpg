@@ -3104,7 +3104,7 @@
    ],
    "atlas": "public/assets/m01-fonds.png",
    "licence": "CC-BY-4.0",
-   "derive": "même zone que fond-combat-foret : le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
+   "derive": "le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
    "effacements": [
     {
      "zone": [
@@ -3184,17 +3184,15 @@
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    530,
-    234,
-    588,
-    320
+    424,
+    222,
+    16,
+    586
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "effacement clonage : zone 44x34+793+452 <- source +793+418, plume 4 px (tête du petit dragon (herbe au-dessus))",
-    "effacement clonage : zone 52x34+778+478 <- source +778+512, plume 4 px (corps du petit dragon (chemin de pierres au-dessous))",
-    "effacement clonage : zone 14x36+826+476 <- source +852+476, plume 4 px (ombre du petit dragon (chemin à droite))",
+    "effacement par clonage (retournement horizontal pour les sources marquées miroir)",
     "crop",
     "alpha<4%=0",
     "trim",
@@ -3203,52 +3201,439 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "derive": "zone « Forêt » de la maquette (seule forêt de combat sans les combattants) ; la maquette de combat 424x222+16+586 montrait la plante carnivore, deux souches et trois héros",
+   "derive": "plante carnivore, deux souches et trois héros peints effacés par clonage du décor de la même planche",
    "effacements": [
     {
      "zone": [
-      44,
-      34,
-      793,
-      452
+      130,
+      48,
+      26,
+      622
      ],
      "source": [
-      793,
-      418
+      156,
+      606
      ],
      "methode": "clonage",
      "plume": 4,
-     "motif": "tête du petit dragon (herbe au-dessus)"
+     "miroir": false,
+     "motif": "plante carnivore (sous-bois de la même scène)"
     },
     {
      "zone": [
-      52,
-      34,
-      778,
-      478
+      84,
+      26,
+      26,
+      670
      ],
      "source": [
-      778,
-      512
+      215,
+      774
      ],
      "methode": "clonage",
      "plume": 4,
-     "motif": "corps du petit dragon (chemin de pierres au-dessous)"
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
     },
     {
      "zone": [
-      14,
+      46,
+      26,
+      110,
+      670
+     ],
+     "source": [
+      204,
+      757
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      130,
+      26,
+      26,
+      696
+     ],
+     "source": [
+      196,
+      757
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      62,
+      26,
+      26,
+      722
+     ],
+     "source": [
+      174,
+      751
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      68,
+      26,
+      88,
+      722
+     ],
+     "source": [
+      244,
+      748
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      94,
+      18,
+      26,
+      748
+     ],
+     "source": [
+      213,
+      787
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
       36,
-      826,
-      476
+      18,
+      120,
+      748
      ],
      "source": [
-      852,
-      476
+      196,
+      785
      ],
      "methode": "clonage",
      "plume": 4,
-     "motif": "ombre du petit dragon (chemin à droite)"
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      115,
+      18,
+      159,
+      652
+     ],
+     "source": [
+      156,
+      621
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (sous-bois de la même scène)"
+    },
+    {
+     "zone": [
+      56,
+      26,
+      159,
+      670
+     ],
+     "source": [
+      164,
+      749
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      59,
+      26,
+      215,
+      670
+     ],
+     "source": [
+      186,
+      747
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      115,
+      26,
+      159,
+      696
+     ],
+     "source": [
+      212,
+      758
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      89,
+      26,
+      159,
+      722
+     ],
+     "source": [
+      193,
+      777
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      26,
+      26,
+      248,
+      722
+     ],
+     "source": [
+      273,
+      763
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      82,
+      2,
+      159,
+      748
+     ],
+     "source": [
+      166,
+      791
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      33,
+      2,
+      241,
+      748
+     ],
+     "source": [
+      214,
+      778
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      122,
+      46,
+      318,
+      624
+     ],
+     "source": [
+      166,
+      607
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (sous-bois de la même scène)"
+    },
+    {
+     "zone": [
+      74,
+      26,
+      318,
+      670
+     ],
+     "source": [
+      228,
+      752
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      48,
+      26,
+      392,
+      670
+     ],
+     "source": [
+      230,
+      770
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      60,
+      26,
+      318,
+      696
+     ],
+     "source": [
+      264,
+      746
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      62,
+      26,
+      378,
+      696
+     ],
+     "source": [
+      272,
+      749
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      86,
+      26,
+      318,
+      722
+     ],
+     "source": [
+      246,
+      771
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      36,
+      26,
+      404,
+      722
+     ],
+     "source": [
+      206,
+      763
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      77,
+      26,
+      318,
+      748
+     ],
+     "source": [
+      198,
+      746
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      45,
+      26,
+      395,
+      748
+     ],
+     "source": [
+      186,
+      754
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      71,
+      18,
+      318,
+      774
+     ],
+     "source": [
+      157,
+      749
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      51,
+      18,
+      389,
+      774
+     ],
+     "source": [
+      201,
+      781
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
     }
    ],
    "controle": "verifier-decoupe.py : RMSE hors zones effacées (masquées), seuil 0,02",
@@ -4421,18 +4806,19 @@
   },
   {
    "id": "sprite-fond-combat-roncier",
-   "origine": "planche",
+   "origine": "dérivé",
    "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
    "planche_sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477",
    "boite": [
-    290,
-    134,
-    1043,
-    660
+    532,
+    168,
+    148,
+    680
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
+    "effacement par clonage (retournement horizontal pour les sources marquées miroir)",
     "crop",
     "alpha<4%=0",
     "trim",
@@ -4441,7 +4827,715 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-fonds.png",
-   "licence": "CC-BY-4.0"
+   "licence": "CC-BY-4.0",
+   "derive": "Roncier et quatre héros peints effacés par clonage sur la même planche, avec des sources du sol dans la clairière aux slimes",
+   "effacements": [
+    {
+     "zone": [
+      140,
+      80,
+      400,
+      680
+     ],
+     "source": [
+      148,
+      680
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "cime du Roncier (colonnes en ruine de la même scène, retournées)"
+    },
+    {
+     "zone": [
+      140,
+      80,
+      540,
+      680
+     ],
+     "source": [
+      188,
+      680
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "fleurs et branches du Roncier (colonnes en ruine de la même scène)"
+    },
+    {
+     "zone": [
+      48,
+      20,
+      166,
+      756
+     ],
+     "source": [
+      1123,
+      262
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      54,
+      20,
+      214,
+      756
+     ],
+     "source": [
+      1116,
+      262
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      45,
+      20,
+      268,
+      756
+     ],
+     "source": [
+      1122,
+      265
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      52,
+      20,
+      313,
+      756
+     ],
+     "source": [
+      1119,
+      265
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      40,
+      20,
+      365,
+      756
+     ],
+     "source": [
+      1128,
+      266
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      45,
+      20,
+      405,
+      756
+     ],
+     "source": [
+      1127,
+      268
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      45,
+      20,
+      450,
+      756
+     ],
+     "source": [
+      1116,
+      264
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      54,
+      20,
+      495,
+      756
+     ],
+     "source": [
+      1115,
+      262
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      46,
+      20,
+      549,
+      756
+     ],
+     "source": [
+      1117,
+      264
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      49,
+      20,
+      595,
+      756
+     ],
+     "source": [
+      1118,
+      270
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      36,
+      20,
+      644,
+      756
+     ],
+     "source": [
+      1121,
+      268
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "jonction : buissons de la clairière aux slimes (même planche)"
+    },
+    {
+     "zone": [
+      79,
+      22,
+      166,
+      774
+     ],
+     "source": [
+      1213,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      119,
+      22,
+      245,
+      774
+     ],
+     "source": [
+      1164,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      79,
+      22,
+      364,
+      774
+     ],
+     "source": [
+      1235,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      98,
+      22,
+      443,
+      774
+     ],
+     "source": [
+      1203,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      79,
+      22,
+      541,
+      774
+     ],
+     "source": [
+      1199,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      60,
+      22,
+      620,
+      774
+     ],
+     "source": [
+      1221,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      105,
+      22,
+      166,
+      790
+     ],
+     "source": [
+      1192,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      120,
+      22,
+      271,
+      790
+     ],
+     "source": [
+      1214,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      61,
+      22,
+      391,
+      790
+     ],
+     "source": [
+      1213,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      84,
+      22,
+      452,
+      790
+     ],
+     "source": [
+      1161,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      62,
+      22,
+      536,
+      790
+     ],
+     "source": [
+      1239,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      82,
+      22,
+      598,
+      790
+     ],
+     "source": [
+      1219,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      92,
+      22,
+      166,
+      806
+     ],
+     "source": [
+      1227,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      109,
+      22,
+      258,
+      806
+     ],
+     "source": [
+      1207,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      62,
+      22,
+      367,
+      806
+     ],
+     "source": [
+      1171,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      81,
+      22,
+      429,
+      806
+     ],
+     "source": [
+      1206,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      81,
+      22,
+      510,
+      806
+     ],
+     "source": [
+      1249,
+      320
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      65,
+      22,
+      591,
+      806
+     ],
+     "source": [
+      1200,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      24,
+      22,
+      656,
+      806
+     ],
+     "source": [
+      1198,
+      320
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      104,
+      22,
+      166,
+      822
+     ],
+     "source": [
+      1221,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      106,
+      22,
+      270,
+      822
+     ],
+     "source": [
+      1228,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      62,
+      22,
+      376,
+      822
+     ],
+     "source": [
+      1236,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      112,
+      22,
+      438,
+      822
+     ],
+     "source": [
+      1213,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      63,
+      22,
+      550,
+      822
+     ],
+     "source": [
+      1241,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      67,
+      22,
+      613,
+      822
+     ],
+     "source": [
+      1267,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      68,
+      10,
+      166,
+      838
+     ],
+     "source": [
+      1232,
+      320
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      100,
+      10,
+      234,
+      838
+     ],
+     "source": [
+      1212,
+      319
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      70,
+      10,
+      334,
+      838
+     ],
+     "source": [
+      1179,
+      318
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      114,
+      10,
+      404,
+      838
+     ],
+     "source": [
+      1178,
+      325
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      119,
+      10,
+      518,
+      838
+     ],
+     "source": [
+      1214,
+      320
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": false,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    },
+    {
+     "zone": [
+      43,
+      10,
+      637,
+      838
+     ],
+     "source": [
+      1284,
+      329
+     ],
+     "methode": "clonage",
+     "plume": 6,
+     "miroir": true,
+     "motif": "héros et racines du Roncier (sol de la clairière aux slimes, même planche)"
+    }
+   ],
+   "controle": "verifier-decoupe.py : RMSE hors zones effacées (masquées), seuil 0,02"
   },
   {
    "id": "sprite-lanterne",

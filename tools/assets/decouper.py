@@ -25,6 +25,7 @@ Options de table (en plus de celles du vérificateur) :
   "effacements": [{"zone": [w,h,x,y], "source": [x,y], "methode": "clonage", "plume": n}, ...]
                                         DÉRIVÉ DÉCLARÉ (par élément) : personnage peint effacé d'un fond par clonage
                                         d'une zone voisine de la même planche ; verifier-decoupe.py masque ces zones.
+                                        "miroir": true retourne horizontalement la source avant le collage (optionnel).
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
   python3 tools/assets/decouper.py --webp [table ...]   ré-encode seulement les WebP (NEAR_LOSSLESS, défaut 40)
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
@@ -156,8 +157,8 @@ def masque_fond(im, seuil, trous=True):
 
 def effacer(planche, effacements, dst):
     """Dérivé déclaré : efface un personnage peint dans un fond en clonant une zone voisine de la MÊME planche.
-    Chaque effacement : {"zone": [w, h, x, y], "source": [x, y], "methode": "clonage", "plume": n} (coordonnées de
-    planche). Le rectangle source (même taille) est collé sur la zone, fondu sur <plume> px (flou gaussien du masque).
+    Les coordonnées de "zone" et de "source" sont celles de la planche. Le rectangle source (même taille) est
+    retourné horizontalement si "miroir" vaut true, puis collé sur la zone avec un fondu de "plume" pixels.
     verifier-decoupe.py masque ces zones et prouve que tout le reste du cadre vient de la planche."""
     cmd = ["magick", planche]
     for z in effacements:
@@ -165,7 +166,8 @@ def effacer(planche, effacements, dst):
             sys.exit(f"méthode d'effacement inconnue : {z.get('methode')}")
         (w, h, x, y), (sx, sy), p = z["zone"], z["source"], int(z.get("plume", 4))
         W, H = w + 2 * p, h + 2 * p
-        cmd += ["(", planche, "-crop", f"{W}x{H}+{sx - p}+{sy - p}", "+repage",
+        miroir = ["-flop"] if z.get("miroir") else []   # retournement horizontal : casse la répétition d'une même source
+        cmd += ["(", planche, "-crop", f"{W}x{H}+{sx - p}+{sy - p}", "+repage", *miroir,
                 "(", "-size", f"{W}x{H}", "xc:black", "-fill", "white", "-draw", f"rectangle {p},{p} {p + w - 1},{p + h - 1}",
                 *(["-blur", f"0x{p / 2:g}"] if p else []), ")",
                 "-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",

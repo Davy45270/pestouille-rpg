@@ -1415,6 +1415,22 @@
    "atlas": "p02-pestouille",
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "zone": "65x65+1460+112"
+  },
+  {
+   "exigence": "E1424",
+   "id": "fond-combat-foret",
+   "atlas": "m01-fonds",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "zone": "424x222+16+586",
+   "motif": "fond retouché : plante carnivore, deux souches et trois héros peints effacés par clonage (dérivé déclaré)"
+  },
+  {
+   "exigence": "E1473",
+   "id": "fond-combat-roncier",
+   "atlas": "m02-fonds",
+   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+   "zone": "532x168+148+680",
+   "motif": "fond retouché : Roncier et quatre héros peints effacés par clonage (dérivé déclaré)"
   }
  ],
  "marques": [
@@ -1491,24 +1507,6 @@
    "zone": "530x234+588+320",
    "famille": "decoupes",
    "motif": "fond retouché : petit dragon peint effacé par clonage (dérivé déclaré dans la table)"
-  },
-  {
-   "exigence": "E1424",
-   "id": "fond-combat-foret",
-   "atlas": "m01-fonds",
-   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
-   "zone": "424x222+16+586",
-   "famille": "decoupes",
-   "motif": "découpé dans la zone 530x234+588+320 (forêt d'exploration), pas dans la zone de combat exigée"
-  },
-  {
-   "exigence": "E1473",
-   "id": "fond-combat-roncier",
-   "atlas": "m02-fonds",
-   "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
-   "zone": "532x168+148+680",
-   "famille": "decoupes",
-   "motif": "découpé dans la zone 290x134+1043+660, pas dans la zone exigée, sans dérivé déclaré dans la table"
   }
  ]
 }

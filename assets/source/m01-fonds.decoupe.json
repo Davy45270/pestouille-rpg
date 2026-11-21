@@ -117,7 +117,7 @@
    ],
    "ancre": "centre",
    "taille": "530x234",
-   "derive": "même zone que fond-combat-foret : le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
+   "derive": "le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
    "effacements": [
     {
      "zone": [
@@ -180,61 +180,450 @@
   {
    "id": "fond-combat-foret",
    "boite": [
-    530,
-    234,
-    588,
-    320
+    424,
+    222,
+    16,
+    586
    ],
    "ancre": "centre",
-   "taille": "530x234",
-   "derive": "zone « Forêt » de la maquette (seule forêt de combat sans les combattants) ; la maquette de combat 424x222+16+586 montrait la plante carnivore, deux souches et trois héros",
+   "taille": "424x222",
+   "derive": "plante carnivore, deux souches et trois héros peints effacés par clonage du décor de la même planche",
    "effacements": [
     {
      "zone": [
-      44,
-      34,
-      793,
-      452
+      130,
+      48,
+      26,
+      622
      ],
      "source": [
-      793,
-      418
+      156,
+      606
      ],
      "methode": "clonage",
      "plume": 4,
-     "motif": "tête du petit dragon (herbe au-dessus)"
+     "miroir": false,
+     "motif": "plante carnivore (sous-bois de la même scène)"
     },
     {
      "zone": [
-      52,
-      34,
-      778,
-      478
+      84,
+      26,
+      26,
+      670
      ],
      "source": [
-      778,
-      512
+      215,
+      774
      ],
      "methode": "clonage",
      "plume": 4,
-     "motif": "corps du petit dragon (chemin de pierres au-dessous)"
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
     },
     {
      "zone": [
-      14,
+      46,
+      26,
+      110,
+      670
+     ],
+     "source": [
+      204,
+      757
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      130,
+      26,
+      26,
+      696
+     ],
+     "source": [
+      196,
+      757
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      62,
+      26,
+      26,
+      722
+     ],
+     "source": [
+      174,
+      751
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      68,
+      26,
+      88,
+      722
+     ],
+     "source": [
+      244,
+      748
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      94,
+      18,
+      26,
+      748
+     ],
+     "source": [
+      213,
+      787
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
       36,
-      826,
-      476
+      18,
+      120,
+      748
      ],
      "source": [
-      852,
-      476
+      196,
+      785
      ],
      "methode": "clonage",
      "plume": 4,
-     "motif": "ombre du petit dragon (chemin à droite)"
+     "miroir": false,
+     "motif": "plante carnivore (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      115,
+      18,
+      159,
+      652
+     ],
+     "source": [
+      156,
+      621
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (sous-bois de la même scène)"
+    },
+    {
+     "zone": [
+      56,
+      26,
+      159,
+      670
+     ],
+     "source": [
+      164,
+      749
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      59,
+      26,
+      215,
+      670
+     ],
+     "source": [
+      186,
+      747
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      115,
+      26,
+      159,
+      696
+     ],
+     "source": [
+      212,
+      758
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      89,
+      26,
+      159,
+      722
+     ],
+     "source": [
+      193,
+      777
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      26,
+      26,
+      248,
+      722
+     ],
+     "source": [
+      273,
+      763
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      82,
+      2,
+      159,
+      748
+     ],
+     "source": [
+      166,
+      791
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      33,
+      2,
+      241,
+      748
+     ],
+     "source": [
+      214,
+      778
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "deux souches (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      122,
+      46,
+      318,
+      624
+     ],
+     "source": [
+      166,
+      607
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (sous-bois de la même scène)"
+    },
+    {
+     "zone": [
+      74,
+      26,
+      318,
+      670
+     ],
+     "source": [
+      228,
+      752
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      48,
+      26,
+      392,
+      670
+     ],
+     "source": [
+      230,
+      770
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      60,
+      26,
+      318,
+      696
+     ],
+     "source": [
+      264,
+      746
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      62,
+      26,
+      378,
+      696
+     ],
+     "source": [
+      272,
+      749
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      86,
+      26,
+      318,
+      722
+     ],
+     "source": [
+      246,
+      771
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      36,
+      26,
+      404,
+      722
+     ],
+     "source": [
+      206,
+      763
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      77,
+      26,
+      318,
+      748
+     ],
+     "source": [
+      198,
+      746
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": true,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      45,
+      26,
+      395,
+      748
+     ],
+     "source": [
+      186,
+      754
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      71,
+      18,
+      318,
+      774
+     ],
+     "source": [
+      157,
+      749
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
+    },
+    {
+     "zone": [
+      51,
+      18,
+      389,
+      774
+     ],
+     "source": [
+      201,
+      781
+     ],
+     "methode": "clonage",
+     "plume": 4,
+     "miroir": false,
+     "motif": "dragon, mage et nain (herbe et chemin de la même scène)"
     }
-   ]
+   ],
+   "masque_max": 0.65,
+   "raison": "décision de David, commentaire 7-3150 : effacer les personnages des zones exactes, ce qui impose cette surface retouchée (mesure : union des zones 59 % du cadre)"
   },
   {
    "id": "carte-monde",

@@ -1,4 +1,4 @@
-// Les cadres livrés viennent-ils de la zone de planche que nomme chaque exigence, sans retouche ? Les éléments de marque
+// Les cadres livrés viennent-ils de la zone de planche que nomme chaque exigence, avec les éventuelles retouches déclarées ? Les éléments de marque
 // sont-ils redessinés dans la palette de la planche, et non recopiés ?
 // Les planches restent hors du dépôt : tests/assets/generer-empreintes.py les a relues une fois et a relevé, pour chaque
 // cadre, la couleur de la PLANCHE (recadrage et mise à l'échelle de la chaîne, sans détourage) en 24 points où le cadre
@@ -16,7 +16,7 @@ export interface Rgba { width: number; height: number; data: ArrayLike<number> }
 interface Cadre { atlas: string; id: string; planche: string; boite: number[]; alpha_min: number; points: number[][] }
 interface Marque { id: string; planche: string; boite: string; element: string; palette: number[][]; luminance: number[] }
 interface Empreintes { points: number; planches: Record<string, string>; cadres: Cadre[]; marques: Marque[] }
-interface Exigence { exigence: string; id: string; atlas?: string; planche: string; zone: string }
+interface Exigence { exigence: string; id: string; atlas?: string; planche: string; zone: string; motif?: string }
 interface Element { id: string; boite: number[]; effacements?: unknown[]; derive?: string; taille?: unknown }
 interface Table { planche: string; taille: unknown; elements: Element[] }
 interface Provenance { id: string; origine: string; planche?: string; planche_sha256?: string; boite?: unknown; licence: string }
@@ -125,7 +125,7 @@ describe('éléments de planche découpés et employés tels quels', () => {
             for (const [id, { frame }] of Object.entries(a.frames)) {
                 if (id === `sprite-${c.id}` || frame.w !== own.w || frame.h !== own.h) continue;
                 const other = tables.get(c.atlas)!.elements.find(e => `sprite-${e.id}` === id);
-                const memeZone = other && zone(other.boite) === zone(c.boite);   // fond-foret et fond-combat-foret : même zone déclarée
+                const memeZone = other && zone(other.boite) === zone(c.boite);
                 if (!memeZone && rmse(c, id) <= SEUIL) confondus.push(`${c.atlas}/${c.id} ~ ${id}`);
             }
         }
@@ -144,14 +144,20 @@ describe('éléments de planche découpés et employés tels quels', () => {
     });
 
     for (const ex of exigences.decoupes) {
-        it(`[${ex.exigence}] « ${ex.id} » (${ex.atlas}) : zone ${ex.zone} de la planche, sans retouche, couleurs de la planche`, () => {
+        it(`[${ex.exigence}] « ${ex.id} » (${ex.atlas}) : zone ${ex.zone} de la planche, ${ex.motif ?? 'sans retouche'}`, () => {
             const table = tables.get(ex.atlas!);
             const element = table?.elements.find(e => e.id === ex.id);
             expect(table?.planche).toBe(ex.planche);
             expect(element && zone(element.boite)).toBe(ex.zone);
-            expect(element?.effacements ?? []).toEqual([]);
+            if (ex.motif?.startsWith('fond retouché :')) {
+                expect(element?.derive).toBeTruthy();
+                expect(element?.effacements?.length).toBeGreaterThan(0);
+            } else {
+                expect(element?.effacements ?? []).toEqual([]);
+            }
             const c = cadre(ex.atlas!, ex.id)!;
             expect(c.planche).toBe(ex.planche);
+            expect(zone(c.boite)).toBe(ex.zone);
             expect(rmse(c)).toBeLessThanOrEqual(SEUIL);
         });
     }

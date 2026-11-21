@@ -1,6 +1,6 @@
 { "frames": {
    "sprite-fond-campement": {
-    "frame": { "x": 0, "y": 0, "w": 295, "h": 132 },
+    "frame": { "x": 532, "y": 0, "w": 295, "h": 132 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 295, "h": 132 },
@@ -8,11 +8,11 @@
     "duration": 100
    },
    "sprite-fond-combat-roncier": {
-    "frame": { "x": 295, "y": 0, "w": 290, "h": 134 },
+    "frame": { "x": 0, "y": 0, "w": 532, "h": 168 },
     "rotated": false,
     "trimmed": false,
-    "spriteSourceSize": { "x": 0, "y": 0, "w": 290, "h": 134 },
-    "sourceSize": { "w": 290, "h": 134 },
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 532, "h": 168 },
+    "sourceSize": { "w": 532, "h": 168 },
     "duration": 100
    }
  },
@@ -21,7 +21,7 @@
   "version": "1.3.18.6-dev",
   "image": "m02-fonds.png",
   "format": "RGBA8888",
-  "size": { "w": 585, "h": 134 },
+  "size": { "w": 827, "h": 168 },
   "scale": "1"
  }
 }
