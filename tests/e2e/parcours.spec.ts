@@ -91,6 +91,17 @@ test('les commandes de quête, de collecte et de métier sont jouables dans la c
     const close = (): Promise<void> => activer(page, info, page.getByRole('button', { name: 'Fermer', exact: true }));
 
     await quests();
+    await expect(page.locator('#fiche')).toContainText('La vigie des Lucioles · 1/2');
+    await expect(page.locator('[data-claim="quest_vigie"]')).toHaveCount(0);
+    await close();
+
+    await press('#actions [data-interagir="parler"]');
+    await press('[data-choix="doyen_choix_a"]');
+    await expect(page.locator('#fiche[data-ecran="dialogue"]')).toHaveAttribute('data-interlocuteur', 'mirabelle');
+    await press('[data-choix="vigie_choix_a"]');
+    await close();
+
+    await quests();
     await press('[data-claim="quest_vigie"]');
     await expect(page.locator('#fiche')).toContainText('La vigie des Lucioles · Terminée');
     await close();

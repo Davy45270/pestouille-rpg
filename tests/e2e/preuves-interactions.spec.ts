@@ -107,7 +107,7 @@ test('[E038] menus : objets, compétences, carte, dialogue, fermeture par Échap
     await expect(page.locator('#fiche[data-ecran="carte"]')).toContainText('Lieu actuel : Place du village');
     await menu(page, info, 'Fermer');
     await menu(page, info, 'Parler');
-    await expect(page.locator('#fiche[data-ecran="dialogue"]')).toHaveAttribute('data-interlocuteur', 'eglantine');
+    await expect(page.locator('#fiche[data-ecran="dialogue"]')).toHaveAttribute('data-interlocuteur', 'aubépin');
     await page.keyboard.press('Escape');
     await expect(fiche).toBeHidden();
 });
