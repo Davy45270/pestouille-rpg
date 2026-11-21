@@ -11,13 +11,21 @@ import { rejeu, repliqueExpressive } from '../../apps/web/rejeu';
 import { data, playSlice } from './slice-bot';
 
 class ElementTemoin {
-    readonly children: ElementTemoin[] = [];
+    private readonly childNodes: (ElementTemoin | string)[] = [];
+    get children(): ElementTemoin[] {
+        return this.childNodes.filter(child => typeof child !== 'string');
+    }
     readonly dataset: Record<string, string> = {};
     readonly attributes: Record<string, string> = {};
     readonly style = { setProperty: vi.fn() };
     readonly classList = { add: vi.fn() };
     readonly controls: Map<string, ElementTemoin> = new Map();
-    textContent = '';
+    get textContent(): string {
+        return this.childNodes.map(child => typeof child === 'string' ? child : child.textContent).join('');
+    }
+    set textContent(value: string) {
+        this.replaceChildren(...(value ? [value] : []));
+    }
     hidden = false;
     naturalWidth = 100;
     checkVisibility(): boolean { return !this.hidden; }
@@ -32,9 +40,9 @@ class ElementTemoin {
     constructor(readonly tag: string) {}
     setAttribute(key: string, value: string): void { this.attributes[key] = value; }
     addEventListener = vi.fn<(event: string, listener: () => void) => void>();
-    append(...children: ElementTemoin[]): void { this.children.push(...children); }
-    prepend(...children: ElementTemoin[]): void { this.children.unshift(...children); }
-    replaceChildren(...children: ElementTemoin[]): void { this.children.splice(0, this.children.length, ...children); }
+    append(...children: (ElementTemoin | string)[]): void { this.childNodes.push(...children); }
+    prepend(...children: (ElementTemoin | string)[]): void { this.childNodes.unshift(...children); }
+    replaceChildren(...children: (ElementTemoin | string)[]): void { this.childNodes.splice(0, this.childNodes.length, ...children); }
     querySelector(selector: string): ElementTemoin | null { return this.controls.get(selector) ?? null; }
     descendants(): ElementTemoin[] { return this.children.flatMap(child => [child, ...child.descendants()]); }
     contains(element: ElementTemoin | undefined): boolean { return element !== undefined && (this === element || this.descendants().includes(element)); }

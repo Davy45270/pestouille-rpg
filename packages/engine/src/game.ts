@@ -48,7 +48,7 @@ interface StartingJob { growth: Stats; skills: string[] }
 export interface GameData {
     equipment?: Record<string, EquipmentDef>;
     presentation?: {
-        camp?: string; leader: string; basicAttack: string; breath: string; trophy: string; bossWarning: string; clinic: string;
+        camp?: string; leader: string; basicAttack: string; breath: string; claw?: string; trophy: string; bossWarning: string; clinic: string;
         regions: Readonly<Record<string, string>>; regionAttributes: Readonly<Record<string, string>>; currency: string;
     };
     onboarding?: { intro: { title: string; lines: readonly string[]; skip: string }; tutorial: Record<TutorialGesture, string> };

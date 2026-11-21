@@ -184,6 +184,7 @@
   "presentation": {
     "leader": "pestouille",
     "basicAttack": "basic_attack",
+    "claw": "dragon_claw",
     "breath": "fire_breath",
     "trophy": "first_flame",
     "bossWarning": {

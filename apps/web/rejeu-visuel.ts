@@ -61,11 +61,12 @@ function tourVisuel(variante: Variant, state: GameState, action: GameAction | un
     if (regionOf(state.node) !== (variante.etape === 'boss' ? 'temple' : 'forest')) return undefined;
     const leader = data.presentation.leader;
     const cible = state.battle.units.find(u => u.team === 'enemy' && u.hp > 0);
-    if (variante.griffe && !cible) return undefined;
+    const griffe = variante.griffe ? data.presentation.claw : undefined;
+    if (variante.griffe && (!cible || !griffe)) return undefined;
     const commande: Extract<GameAction, { type: 'battle' }> = variante.pose === 'degats' || variante.griffe
         ? { type: 'battle', commands: state.battle.units.filter(u => u.team === 'player' && u.hp > 0)
-            .map(u => variante.griffe && cible && u.id === leader
-                ? { type: 'skill', actorId: u.id, skillId: 'dragon_claw', targetId: cible.id }
+            .map(u => griffe && cible && u.id === leader
+                ? { type: 'skill', actorId: u.id, skillId: griffe, targetId: cible.id }
                 : { type: 'defend', actorId: u.id }) }
         : action;
     const { events } = step(state, data, commande);

@@ -48,6 +48,8 @@ export class GameView extends Phaser.Scene {
     }
 
     create(): void {
+        // La projection Canvas conserve ses coordonnées fractionnaires, même en mode pixelArt.
+        if (this.game.renderer.type === Phaser.CANVAS) this.cameras.main.setRoundPixels(false);
         for (const id of Object.keys(this.tiled)) {
             const map = this.make.tilemap({ key: id });
             map.addTilesetImage('planches', 'planches-tuiles');
@@ -256,7 +258,8 @@ export class GameView extends Phaser.Scene {
         const rowY = plaza ? bounds.top + bounds.height * .811 : y + 3;
         if (s.party.length === 1 && s.node === this.gameData.world.start) {
             const guide = currentDialogue(s, this.gameData).event;
-            if (guide?.kind === 'talk' && guide.speaker === 'Églantine') {
+            const opening = this.gameData.nodes[this.gameData.world.start]?.event;
+            if (guide?.kind === 'talk' && opening?.kind === 'talk' && guide.speaker === opening.speaker) {
                 this.sprite('eglantine-terrain', x - 42, rowY - 6, 44).setDepth(rowY - 6);
             }
         }
@@ -349,7 +352,7 @@ export class GameView extends Phaser.Scene {
             const context = regionOf(s.node) === 'temple' ? 'temple' : 'forest';
             const attack = reactionsPestouille[context].attack;
             const lateral = this.facing === 'east' || this.facing === 'west';
-            const griffe = action.commands.some(c => c.type === 'skill' && c.actorId === u.id && c.skillId === 'dragon_claw');
+            const griffe = action.commands.some(c => c.type === 'skill' && c.actorId === u.id && c.skillId === this.gameData.presentation?.claw);
             const variante = pose && lateral && reaction === 'attack' ? (griffe ? 'm01-heros/pestouille/attack' : attack)
                 : pose && lateral && reaction === 'hurt' ? reactionsPestouille[context].hurt : undefined;
             const animation = variante ?? reactionPose?.animation ?? (!pose && strikes ? attaques[u.id] : undefined);
@@ -489,8 +492,7 @@ export function startRenderer(view: GameView): void {
     const canvas = !probe || logiciel;
     const game = new Phaser.Game({
         type: canvas ? Phaser.CANVAS : Phaser.WEBGL, parent: 'scene', width: WIDTH, height: HEIGHT, backgroundColor: '#131f33',
-        // Le Canvas dessine sans l’arrondi supplémentaire de pixelArt. La texture reste échantillonnée au plus proche.
-        pixelArt: !canvas, antialias: false, audio: { noAudio: true },
+        pixelArt: true, antialias: false, audio: { noAudio: true },
         scale: { mode: Phaser.Scale.RESIZE }, scene: [view]
     });
     const observer = new ResizeObserver(() => { if (game.scale.getParentBounds()) game.scale.refresh(); });

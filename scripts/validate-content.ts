@@ -19,6 +19,7 @@ for (const [id, { lieu }] of Object.entries(personnages)) {
 for (const [key, value] of [
     ['leader', Object.hasOwn(scene.heroes, scene.presentation.leader)],
     ['breath', slice.skills.some(skill => (skill as { id: string }).id === scene.presentation.breath)],
+    ['claw', slice.skills.some(skill => (skill as { id: string }).id === scene.presentation.claw)],
     ['basicAttack', slice.skills.some(skill => (skill as { id: string }).id === scene.presentation.basicAttack)],
     ['trophy', slice.items.some(item => (item as { id: string }).id === scene.presentation.trophy)],
     ['camp', (scene.nodes as Record<string, { event?: { kind: string } }>)[scene.presentation.camp]?.event?.kind === 'rest'],

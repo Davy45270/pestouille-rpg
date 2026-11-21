@@ -14,6 +14,7 @@
 | sauvegarde | `apps/web/store.ts` | IndexedDB du navigateur | [persistance](persistance.md) |
 | diagnostic local | `apps/web/diagnostic.ts` | API Web Performance et Blob, empreinte de l’état | [diagnostic-local](diagnostic-local.md) |
 | tests, couverture | `tests/` | Vitest, fast-check, Playwright | [outillage-qualite](outillage-qualite.md) |
+| rejeux visuels | `apps/web/rejeu-visuel.ts`, `tests/e2e/rejeux-assets.spec.ts` | journal de partie, moteur de rejeu, Phaser | [rejeux-visuels](rejeux-visuels.md) |
 | lint, typage | `eslint.config.mjs`, `tsconfig.json`, `.oxlintrc.json` | TypeScript, ESLint, oxlint | [lint-et-types](lint-et-types.md) |
 | détourage des poses sur fond noir | `tools/assets/decouper.py` (mode `noir-jpeg`) | Pillow, chaîne `fond` | [detourage-fond-noir](detourage-fond-noir.md) |
 | SBOM, licences, vulnérabilités | `scripts/sbom.ts`, `check-licenses.ts`, `audit.ts` | `npm audit` | [sbom-et-licences](sbom-et-licences.md) |

@@ -387,6 +387,10 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]{1,63}$"
         },
+        "claw": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
         "trophy": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]{1,63}$"
