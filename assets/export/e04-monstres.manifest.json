@@ -5,6 +5,8 @@
  "atlas": "public/assets/e04-monstres.png",
  "frames": "public/assets/e04-monstres.json",
  "pixelScale": 1,
+ "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+ "status": "provisoire",
  "directions": [],
  "animations": [],
  "tags": {},

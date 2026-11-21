@@ -5,6 +5,8 @@
  "atlas": "public/assets/pestouille-south.png",
  "frames": "public/assets/pestouille-south.json",
  "pixelScale": 1,
+ "palette": "Pestouille_RPG_Animations_Face_HL541.jpg",
+ "status": "provisoire",
  "directions": [
   "south"
  ],

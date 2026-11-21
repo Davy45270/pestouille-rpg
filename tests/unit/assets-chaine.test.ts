@@ -15,7 +15,7 @@ interface Rect { x: number; y: number; w: number; h: number }
 interface Rgba { width: number; height: number; data: ArrayLike<number> }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { app: string; version: string; format: string; scale: string; size: { w: number; h: number } } }
 interface Element { id: string; ancre: string; detoure?: boolean; modele?: string; effacements?: unknown[]; derive?: string }
-interface Table { planche: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
+interface Table { planche: string; status: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
 interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; pixelScale: number; license: string;
     directions: string[]; animations: string[]; tags: Record<string, { frames: string[]; durations: number[] }>; pivot: { x: number; y: number }; cadres: string[];
@@ -297,6 +297,7 @@ describe('export Aseprite et intégration Phaser', () => {
             expect(manifest(key), key).toEqual({
                 schemaVersion: 1, id: `pestouille.${key}`, source: `assets/source/${key}.decoupe.json`,
                 atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
+                palette: t.planche, status: t.status,
                 directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
                 pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-4.0 (dessins de David Sevin)',
                 ...(t.variantes && { variantes: t.variantes })

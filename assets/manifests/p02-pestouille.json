@@ -5,6 +5,8 @@
  "atlas": "public/assets/p02-pestouille.png",
  "frames": "public/assets/p02-pestouille.json",
  "pixelScale": 1,
+ "palette": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+ "status": "provisoire",
  "directions": [
   "south",
   "north",

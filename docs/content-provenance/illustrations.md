@@ -63,3 +63,18 @@ L’EULA d’Aseprite limite la redistribution de l’éditeur compilé. Les
 projets et exports illustrés relèvent de [l’avis des ressources](../../LICENSE-ASSETS.md).
 Les outils sont utilisés en production des ressources, hors des dépendances
 d’exécution du jeu.
+
+## Inventaire vérifiable
+
+| Fichiers | Provenance et licence |
+| --- | --- |
+| `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de David Sevin (MIT pour les instructions de découpe, illustrations sous CC-BY-4.0) |
+| `assets/manifests/*.json` | Manifestes produits par `tools/assets/decouper.py` à partir des tables (CC-BY-4.0) |
+| `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (CC-BY-4.0) |
+| `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (CC-BY-4.0) |
+| `assets/liste-assets.json`, `assets/provenance.json` | Inventaires du projet (MIT pour les métadonnées) |
+
+La palette déclarée par un manifeste est celle de sa planche, conservée en couleurs directes. Le statut
+du manifeste est issu de sa table. Les atlas livrés sont marqués `provisoire` en l’absence de validation
+finale de leurs sources. Un manifeste `final` exige une source déclarée `final`.
+Les PNG redessinés suivent la même règle dans la liste de livraison et dans leur provenance.

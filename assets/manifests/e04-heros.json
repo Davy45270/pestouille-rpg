@@ -5,6 +5,8 @@
  "atlas": "public/assets/e04-heros.png",
  "frames": "public/assets/e04-heros.json",
  "pixelScale": 1,
+ "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+ "status": "provisoire",
  "directions": [
   "south",
   "north",

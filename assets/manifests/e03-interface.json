@@ -5,6 +5,8 @@
  "atlas": "public/assets/e03-interface.png",
  "frames": "public/assets/e03-interface.json",
  "pixelScale": 1,
+ "palette": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+ "status": "provisoire",
  "directions": [],
  "animations": [],
  "tags": {},

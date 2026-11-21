@@ -253,6 +253,7 @@ def manifeste(nom, d, frames):
     bas = sum(e["ancre"] == "bas" for e in d["elements"]) * 2 >= len(d["elements"])
     m = {"schemaVersion": 1, "id": f"pestouille.{nom}", "source": f"assets/source/{nom}.decoupe.json",
          "atlas": f"public/assets/{nom}.png", "frames": f"public/assets/{nom}.json", "pixelScale": 1,
+         "palette": d["planche"], "status": d["status"],
          "directions": d.get("directions", []), "animations": sorted(tags), "tags": tags,
          "pivot": {"x": 0.5, "y": 1.0 if bas else 0.5}, "cadres": sorted(frames),
          "license": "CC-BY-4.0 (dessins de David Sevin)"}

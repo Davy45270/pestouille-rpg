@@ -1056,6 +1056,7 @@
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",
+   "status": "provisoire",
    "sha256": "d4dd698d682d7bb7d3a06d4bf8c7e0b7f24b3ff4429ed3e1d6e0be2ee98d499c",
    "octets": 1222,
    "origine": [
@@ -1077,6 +1078,7 @@
   },
   {
    "fichier": "public/assets/redessine/eglantine-portrait.png",
+   "status": "provisoire",
    "sha256": "603981e16256a6a377d4b2738e2607bce68f58e4232ea7e5d91be79bc3b322d9",
    "octets": 21521,
    "origine": [
@@ -1098,6 +1100,7 @@
   },
   {
    "fichier": "public/assets/redessine/eglantine-terrain.png",
+   "status": "provisoire",
    "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8",
    "octets": 6124,
    "origine": [
@@ -1119,6 +1122,7 @@
   },
   {
    "fichier": "public/assets/redessine/flammeche-pleine.png",
+   "status": "provisoire",
    "sha256": "b40cd22230510e865616a67f2c79e0372855676231c9d79c1389502e654b91bc",
    "octets": 1651,
    "origine": [
@@ -1140,6 +1144,7 @@
   },
   {
    "fichier": "public/assets/redessine/flammeche-vide.png",
+   "status": "provisoire",
    "sha256": "f6a3b08bca3a05588c8871ab1437c1bb799dfe73e21c649e1f2cdc9e03bc3b15",
    "octets": 1580,
    "origine": [
@@ -1161,6 +1166,7 @@
   },
   {
    "fichier": "public/assets/redessine/fronde-lianes.png",
+   "status": "provisoire",
    "sha256": "a86eff6c94e3ff6f1ca6353d0cce70b36d3aa47ddf28073b8f7c0795b82b6451",
    "octets": 2474,
    "origine": [
@@ -1182,6 +1188,7 @@
   },
   {
    "fichier": "public/assets/redessine/graine-petard.png",
+   "status": "provisoire",
    "sha256": "a98b81e4c1a741266d911bc3fc6c190b80103d958a7e60e05308e7a30bea2eaa",
    "octets": 3200,
    "origine": [
@@ -1203,6 +1210,7 @@
   },
   {
    "fichier": "public/assets/redessine/nenuphine-lotus.png",
+   "status": "provisoire",
    "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0",
    "octets": 10588,
    "origine": [
@@ -1224,6 +1232,7 @@
   },
   {
    "fichier": "public/assets/redessine/nenuphine.png",
+   "status": "provisoire",
    "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c",
    "octets": 9644,
    "origine": [
@@ -1263,8 +1272,8 @@
   },
   {
    "fichier": "assets/export/e03-interface.manifest.json",
-   "sha256": "c9e32068d255a971683b0a8b8ff8804e6bcb36833a9f34bf4355d241f6f1fac3",
-   "octets": 496,
+   "sha256": "87baef0053c040c3474adea6b4fa7fe532d954bb41e8264dab2675bfae914508",
+   "octets": 583,
    "origine": [
     "planche"
    ],
@@ -1299,8 +1308,8 @@
   },
   {
    "fichier": "assets/export/e03-menu.manifest.json",
-   "sha256": "cc0122b43ab81e2450b53ab35a3e09e593e3cbd806c4a4d3552d1ccdae9f7a2d",
-   "octets": 509,
+   "sha256": "69e64363d30b035c51a8e9c31c49bf58cba8bf4fa9872ec8fe17787ea9ac53c7",
+   "octets": 596,
    "origine": [
     "planche"
    ],
@@ -1335,8 +1344,8 @@
   },
   {
    "fichier": "assets/export/e03-objets.manifest.json",
-   "sha256": "66a743004958a6eda390ee9122be7e21bfcaecd26bad4e6dc738607221726c9b",
-   "octets": 1028,
+   "sha256": "5c01e80883bdff7931494896636272db207f98503db554bf93473628feb7caf6",
+   "octets": 1115,
    "origine": [
     "planche"
    ],
@@ -1371,8 +1380,8 @@
   },
   {
    "fichier": "assets/export/e03-personnages.manifest.json",
-   "sha256": "9a355fd32dee0fd63814aa097f0d5417ea9d54ab377c1d04ebbd709294fb5a98",
-   "octets": 694,
+   "sha256": "3dec775b401aacb03e62d967da7ae90a8f0bc5cccabbffee8023b3a16970011c",
+   "octets": 781,
    "origine": [
     "planche"
    ],
@@ -1409,8 +1418,8 @@
   },
   {
    "fichier": "assets/export/e03-portraits.manifest.json",
-   "sha256": "77b9ccb6f6218603307a9add2fca0b4e9349271f345190b2e945cf97112cf16d",
-   "octets": 534,
+   "sha256": "2f1984914937b04b0717c6308a8a2c81d8a6a5865759e503544d709f1846f240",
+   "octets": 621,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1449,8 +1458,8 @@
   },
   {
    "fichier": "assets/export/e04-boss.manifest.json",
-   "sha256": "f3a6345f6b41383dd9e99ef9695e454259cffb566a62c9ec93f8963f1183004d",
-   "octets": 429,
+   "sha256": "479f1e8b143cd6435cd12ea7f6cddf20b396f8835485f728d63107140fbaf541",
+   "octets": 519,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1487,8 +1496,8 @@
   },
   {
    "fichier": "assets/export/e04-heros.manifest.json",
-   "sha256": "cc6b1910cb5191285c640c4f48a95e6a3aedf7c1e4e67cd7dc82153bf8fae250",
-   "octets": 3493,
+   "sha256": "00c4991eee76c17304687e248a059718b0895a5b9ba867b5c60bb0421b3290ed",
+   "octets": 3583,
    "origine": [
     "planche"
    ],
@@ -1523,8 +1532,8 @@
   },
   {
    "fichier": "assets/export/e04-icones.manifest.json",
-   "sha256": "56aad70ac754562d13f81e391c1611ca8bae4851097989f9cb6a96bcc2d4f444",
-   "octets": 816,
+   "sha256": "e2f8a38bb85a33862d0f46ab7a462d274a9b3f6d7197d95b1834e140a7d8d2a5",
+   "octets": 906,
    "origine": [
     "planche"
    ],
@@ -1559,8 +1568,8 @@
   },
   {
    "fichier": "assets/export/e04-monstres.manifest.json",
-   "sha256": "07b3c5102b1395aa40b1be3d1da3d98777fe73bfb091ebd48083ca81df1bcfc1",
-   "octets": 627,
+   "sha256": "d0ba8799dc2da754bf06d2d8287845a9b7e35507bd01fe9125f05faf9d4d9243",
+   "octets": 717,
    "origine": [
     "planche"
    ],
@@ -1595,8 +1604,8 @@
   },
   {
    "fichier": "assets/export/e04-portraits.manifest.json",
-   "sha256": "28479423d2d7c1ac030b6d2eb38a74f62747b11d747509a6cc6a3678ccfd9a41",
-   "octets": 473,
+   "sha256": "ea84464fb6ff18993cfbdfe36dbbb01bff8690ee38e9b48f905f8186353af959",
+   "octets": 563,
    "origine": [
     "planche"
    ],
@@ -1631,8 +1640,8 @@
   },
   {
    "fichier": "assets/export/m01-boutons.manifest.json",
-   "sha256": "79c825e58d63b1461624c540a0634101f327b3cf8a0fa0c444f5bf787e080424",
-   "octets": 505,
+   "sha256": "6ff55ca60be7a09f3fc74483a61fcfdf20bd5ac100f6086505ce0b09f50b4ff2",
+   "octets": 595,
    "origine": [
     "planche"
    ],
@@ -1667,8 +1676,8 @@
   },
   {
    "fichier": "assets/export/m01-ennemis.manifest.json",
-   "sha256": "0358e146d10180c52b1ac7388c6a51b11941ec53a0f9e0239aa1123a4d9f8c11",
-   "octets": 390,
+   "sha256": "fe726e2c8e01a16760cce6d3bb64fd5e0bee5548dc730e828e90547bc69221c5",
+   "octets": 480,
    "origine": [
     "planche"
    ],
@@ -1704,8 +1713,8 @@
   },
   {
    "fichier": "assets/export/m01-fonds.manifest.json",
-   "sha256": "2bce903a6cee3359ab4f5efc54361e28aef4cac76e95554245cb48ca994dfad5",
-   "octets": 518,
+   "sha256": "64e14ba604d4dcda138d283addfe62ea6bda06cac671eb90c87d1efdc63ccfc6",
+   "octets": 608,
    "origine": [
     "dérivé",
     "planche"
@@ -1741,8 +1750,8 @@
   },
   {
    "fichier": "assets/export/m01-heros.manifest.json",
-   "sha256": "927ff5a25bd8728d070502f8742eb7a6f1ab3432844b59f13726ce01f7e9cb21",
-   "octets": 2722,
+   "sha256": "6f9cce2c2d6e3b987ca35ba067e4fec7a8aa81708eafcb03286c45b7b5a64878",
+   "octets": 2812,
    "origine": [
     "planche"
    ],
@@ -1777,8 +1786,8 @@
   },
   {
    "fichier": "assets/export/m01-icones.manifest.json",
-   "sha256": "3c6332b2904f7b20f9fd5de15b0f3f6b073c75d1b9dc99f366d9110749a3408d",
-   "octets": 665,
+   "sha256": "c6b604dcd6ff87b18e4767269ee83f95c61028477d81dca45c3435bf7e5191b0",
+   "octets": 755,
    "origine": [
     "planche"
    ],
@@ -1815,8 +1824,8 @@
   },
   {
    "fichier": "assets/export/m02-creatures.manifest.json",
-   "sha256": "099374253edc1bdde0704dae05d0c26ace4f27ecbda76975bee7af3954accac3",
-   "octets": 595,
+   "sha256": "bb9b5769282c1d6c3ee1ec504ba1a56c257ea56fd224d2af9d0a2c41dae62882",
+   "octets": 686,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1853,8 +1862,8 @@
   },
   {
    "fichier": "assets/export/m02-fonds.manifest.json",
-   "sha256": "83401f2e96aedfb82539e8de4e6c372d62b2818404c288989d853558d8f34ff7",
-   "octets": 422,
+   "sha256": "6e0837aff35e639471dc2cb50ad11da078bb2022b7814ef6f4156cb87043c22d",
+   "octets": 513,
    "origine": [
     "planche"
    ],
@@ -1891,8 +1900,8 @@
   },
   {
    "fichier": "assets/export/p02-objets.manifest.json",
-   "sha256": "01313d7ea422a4c38d25a17e5d7735bedacb987ca82fb997b8c58b8bfd74c6cf",
-   "octets": 451,
+   "sha256": "b04d878a12bdfbcbd45f85b53db8266a98857413fc36814b9d1e2bb5727b1d1c",
+   "octets": 542,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1929,8 +1938,8 @@
   },
   {
    "fichier": "assets/export/p02-pestouille.manifest.json",
-   "sha256": "addb579a24a3092951b4b7c2e1552a332b0e12db59f0b2384ef0dde411e0642a",
-   "octets": 3359,
+   "sha256": "6a3a744182ba41c22976d6b6ddd921bc450d69fae57a700e283b68e906e39274",
+   "octets": 3450,
    "origine": [
     "planche"
    ],
@@ -2598,8 +2607,8 @@
   },
   {
    "fichier": "assets/export/pestouille-north.manifest.json",
-   "sha256": "c536fac70765450d6d16c1ee29cf93ea24d907aa2615ff4deab0cf239b2ed659",
-   "octets": 2464,
+   "sha256": "4773d0b5fbe813f328f9eb5347c9983ab3def6703ea27d774aa4b4d2f82e33ac",
+   "octets": 2544,
    "origine": [
     "planche"
    ],
@@ -2688,8 +2697,8 @@
   },
   {
    "fichier": "assets/export/pestouille-south.manifest.json",
-   "sha256": "c2422a1028890076460012b5096ef459780e56bccfb35726bb0a745c02491a8d",
-   "octets": 2464,
+   "sha256": "8984a4d8f543074a8afbc80ba0a92a254a12673fe39332ea36c4d0477553be13",
+   "octets": 2545,
    "origine": [
     "planche"
    ],

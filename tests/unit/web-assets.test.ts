@@ -3,7 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkAssets, budgetProblems } from '../../scripts/assets-check';
-import { HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
+import { gridPosition, newGame, step } from '@pestouille/engine';
+import { coverZoom, explorationZoom, HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { atlases, backgrounds, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 import { data } from './slice-bot';
 
@@ -91,4 +92,28 @@ describe('ressources de l’interface', () => {
             expect(readFileSync(`public/assets/redessine/${id}.png`).length).toBeGreaterThan(0);
         }
     });
+});
+
+it('[E505][E507] le cadrage zoomé conserve une marge de suivi sur quatre pas depuis le village', () => {
+    const initial = newGame(data, 'camera');
+    const position = gridPosition(initial, data)!;
+    const map = data.maps?.[position.mapId];
+    const { atlas, frame } = texture(backgrounds.village);
+    const rect = frame && atlas.frames[frame]?.frame;
+    if (!map || !rect) throw new Error('Carte ou fond du village absent');
+    const { bounds, point } = mapProjection(map, { width: rect.w, height: rect.h });
+    let moved = initial;
+    for (let offset = 1; offset <= 4; offset++) {
+        moved = step(moved, data, { type: 'walk', to: { x: position.at.x + offset, y: position.at.y } }).state;
+    }
+    const [startX] = point(position.at);
+    const [endX] = point(gridPosition(moved, data)!.at);
+    expect(endX).toBeGreaterThan(startX);
+    for (const [width, height] of [[390, 475], [360, 415], [1280, 610]] as const) {
+        const zoom = explorationZoom(width, height, bounds);
+        expect(zoom).toBeGreaterThan(coverZoom(width, height, WIDTH, HEIGHT));
+        const halfView = width / (2 * zoom);
+        const clamped = (x: number) => Math.max(bounds.left + halfView, Math.min(x, bounds.left + bounds.width - halfView));
+        expect(clamped(endX)).toBeGreaterThan(clamped(startX));
+    }
 });

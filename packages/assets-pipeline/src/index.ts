@@ -3,16 +3,18 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pngAlpha } from './assets-png.ts';
 
-interface Listed { fichier: string; sha256: string; octets: number; licence: string[] }
-interface Provenance { id: string; atlas: string; origine: string; licence: string }
+interface Listed { fichier: string; sha256: string; octets: number; licence: string[]; status?: string }
+interface Provenance { id: string; atlas: string; origine: string; licence: string; element?: string; status?: string }
 interface Rect { x: number; y: number; w: number; h: number }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { size: { w: number; h: number } } }
 interface Variant { atlas?: string; echelle?: number; miroir?: string }
 interface Table {
+    planche: string; status?: string;
     detoure: boolean; modele?: string; variantes?: Record<string, Variant>;
     animations?: Record<string, { frames: string[] }>; elements: { id: string; ancre?: string; detoure?: boolean }[];
 }
 interface Manifest {
+    palette?: string; status?: string;
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; license?: string;
     pixelScale: number; pivot?: { x: number; y: number }; directions: string[]; animations: string[];
     cadres: string[]; tags?: Record<string, { frames: string[]; durations: number[] }>;
@@ -24,6 +26,8 @@ type Checks = Record<'empreintes' | 'licences' | 'manifestes' | 'tags' | 'cadres
 const publicPath = 'public/assets';
 const exportPath = 'assets/export';
 const cc = 'CC-BY-4.0';
+const stableName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const validStatus = (status: string | undefined): boolean => status === 'provisoire' || status === 'final';
 const remap = (path: string): string => path.startsWith(publicPath + '/') && !path.includes('/redessine/') && path.endsWith('.png')
     ? path.replace(publicPath, exportPath) : path;
 
@@ -69,7 +73,7 @@ function webpDimensions(file: Buffer): { w: number; h: number } {
 }
 
 function manifestProblems(m: Manifest, key: string): boolean {
-    return m.schemaVersion !== 1 || m.id !== `pestouille.${key}` || m.source !== `assets/source/${key}.decoupe.json`
+    return !stableName.test(key) || m.schemaVersion !== 1 || m.id !== `pestouille.${key}` || m.source !== `assets/source/${key}.decoupe.json`
         || m.atlas !== `${publicPath}/${key}.png` || m.frames !== `${publicPath}/${key}.json`
         || !Number.isFinite(m.pixelScale) || m.pixelScale <= 0 || m.pivot?.x !== 0.5 || ![0.5, 1].includes(m.pivot.y)
         || !Array.isArray(m.directions) || m.directions.some(d => !['north', 'south', 'east', 'west'].includes(d))
@@ -81,12 +85,19 @@ export function checkAssets(root: string): Checks {
     const json = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
     const listed = (json('assets/liste-assets.json') as { assets: Listed[] }).assets;
     const provenance = (json('assets/provenance.json') as { assets: Provenance[] }).assets;
+    const standalone = new Map(provenance.flatMap(entry => entry.element ? [[entry.element, entry]] as const : []));
     const locked = new Set<string>();
     const weights: Record<string, number> = {};
     for (const entry of listed) {
         const path = remap(entry.fichier);
         if (locked.has(path)) errors.empreintes.push(`${path} : doublon dans la liste livrée`);
         locked.add(path);
+        if (path.startsWith(`${publicPath}/redessine/`)) {
+            const source = standalone.get(path);
+            if (!validStatus(entry.status) || !validStatus(source?.status) || entry.status === 'final' && source?.status !== 'final') {
+                errors.manifestes.push(`${path} : statut incompatible avec la source`);
+            }
+        }
         if (!entry.licence.includes(cc)) errors.licences.push(`${path} : licence manquante`);
         try {
             const file = readFileSync(join(root, path));
@@ -113,8 +124,22 @@ export function checkAssets(root: string): Checks {
             if (manifestProblems(m, key)) errors.manifestes.push(`${path} : contrat du manifeste incomplet`);
             const sheet = json(m.frames) as Sheet;
             const table = json(m.source) as Table;
+            if (JSON.stringify(m) !== JSON.stringify(json(`${exportPath}/${key}.manifest.json`))) {
+                errors.manifestes.push(`${key} : manifeste de référence différent du manifeste livré`);
+            }
             const frames = Object.entries(sheet.frames);
             const { w, h } = sheet.meta.size;
+            if (!m.palette || m.palette !== table.planche) errors.manifestes.push(`${key} : palette de la planche attendue`);
+            if (!validStatus(m.status) || !validStatus(table.status) || m.status === 'final' && table.status !== 'final') {
+                errors.manifestes.push(`${key} : statut incompatible avec la source`);
+            }
+            const pivotY = table.elements.filter(entry => entry.ancre === 'bas').length * 2 >= table.elements.length ? 1 : 0.5;
+            if (m.pivot?.y !== pivotY) errors.manifestes.push(`${key} : pivot incohérent avec les ancrages de découpe`);
+            if (table.elements.some(entry => !stableName.test(entry.id))
+                || new Set(table.elements.map(entry => entry.id)).size !== table.elements.length
+                || frames.some(([id]) => !id.startsWith('sprite-') || !stableName.test(id.slice(7)))) {
+                errors.manifestes.push(`${key} : noms de cadres instables ou dupliqués`);
+            }
             const tags = Object.keys(m.tags ?? {}).sort();
             const source = new Map(table.elements.map(entry => [`sprite-${entry.id}`, entry]));
             if (JSON.stringify(m.variantes) !== JSON.stringify(table.variantes)
@@ -149,6 +174,7 @@ export function checkAssets(root: string): Checks {
             } catch (error) { errors.alpha.push(`${key}.webp : ${String(error)}`); }
             if (image && (image.width !== w || image.height !== h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON`);
             const origins = new Map(provenance.filter(entry => entry.atlas === m.atlas).map(entry => [entry.id, entry]));
+            if (m.cadres.length !== source.size) errors.provenance.push(`${key} : nombre de découpes différent du nombre de cadres`);
             for (const [id, frame] of frames) {
                 if (!origins.has(id) || !source.has(id)) errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
                 if (!bounds(frame.frame, w, h)) errors.cadres.push(`${key}/${id} : cadre hors atlas`);

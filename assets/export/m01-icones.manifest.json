@@ -5,6 +5,8 @@
  "atlas": "public/assets/m01-icones.png",
  "frames": "public/assets/m01-icones.json",
  "pixelScale": 1,
+ "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+ "status": "provisoire",
  "directions": [],
  "animations": [],
  "tags": {},

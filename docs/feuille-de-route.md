@@ -13,3 +13,5 @@ donnent le découpage suivant.
 
 Les [preuves de conformité](conformite.md) consignent l’état réel, y compris les écarts de chronologie et
 les contrôles restant à exécuter. Les régions suivantes appartiennent à la cible de campagne.
+
+Le contenu complet est une cible de conception et de planification. Sa livraison ne constitue pas un engagement.

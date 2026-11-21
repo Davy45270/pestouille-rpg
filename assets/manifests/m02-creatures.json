@@ -5,6 +5,8 @@
  "atlas": "public/assets/m02-creatures.png",
  "frames": "public/assets/m02-creatures.json",
  "pixelScale": 1,
+ "palette": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+ "status": "provisoire",
  "directions": [],
  "animations": [],
  "tags": {},

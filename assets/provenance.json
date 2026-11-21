@@ -1382,6 +1382,7 @@
   {
    "id": "sprite-redessine-eglantine-portrait",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "la planche montre une princesse blonde en robe rose à couronne dorée (marque : une princesse célèbre) ; le redessin s'en distingue : cheveux dorés-roux en anglaises, couronne de fleurs roses au lieu de la couronne dorée, yeux verts, une fleur au col",
    "boite": "110x145+462+590",
    "source": "assets/redessine/eglantine-portrait.svg",
@@ -1395,6 +1396,7 @@
   {
    "id": "sprite-redessine-nenuphine",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "goutte bleue à visage « Slimo » (marque : mascotte de RPG célèbre)",
    "boite": "62x42+1080+51",
    "source": "assets/redessine/nenuphine.svg",
@@ -1480,6 +1482,7 @@
   {
    "id": "sprite-redessine-nenuphine-lotus",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "goutte bleue couronnée « Gluroi » (marque : mascotte de RPG célèbre)",
    "boite": "75x70+1575+215",
    "source": "assets/redessine/nenuphine-lotus.svg",
@@ -4770,6 +4773,7 @@
   {
    "id": "sprite-redessine-eglantine-terrain",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "la planche montre une princesse blonde à diadème en robe rose et rouge (marque : une princesse célèbre) ; le sprite redessiné s'en distingue : cheveux dorés-roux, couronne de fleurs blanches au lieu du diadème, robe orange et brune, cohérent avec le portrait",
    "boite": "40x50+850+10",
    "source": "assets/redessine/eglantine-terrain.svg",
@@ -5636,6 +5640,7 @@
   {
    "id": "sprite-redessine-flammeche-pleine",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "cœur de vie du HUD (marque : série d'aventure célèbre)",
    "boite": "27x23+999+349",
    "source": "assets/redessine/flammeche-pleine.svg",
@@ -5649,6 +5654,7 @@
   {
    "id": "sprite-redessine-flammeche-vide",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "cœur de vie vide du HUD (marque : série d'aventure célèbre)",
    "boite": "27x23+999+349",
    "source": "assets/redessine/flammeche-vide.svg",
@@ -5662,6 +5668,7 @@
   {
    "id": "sprite-redessine-cristal-luciole",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "gemme en losange, monnaie (marque : série d'aventure célèbre) ; référence de palette = la gemme ambrée de la même rangée (la gemme verte 27x32+1416+356 donne 9,7 %, cf. rapport)",
    "boite": "32x51+499+341",
    "source": "assets/redessine/cristal-luciole.svg",
@@ -5675,6 +5682,7 @@
   {
    "id": "sprite-redessine-fronde-lianes",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "boomerang / grappin (marque : série d'aventure célèbre)",
    "boite": "42x38+137+345",
    "source": "assets/redessine/fronde-lianes.svg",
@@ -5688,6 +5696,7 @@
   {
    "id": "sprite-redessine-graine-petard",
    "origine": "redessiné (marque)",
+   "status": "provisoire",
    "raison": "bombe (marque : série d'aventure célèbre)",
    "boite": "38x44+192+341",
    "source": "assets/redessine/graine-petard.svg",

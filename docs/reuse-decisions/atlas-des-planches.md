@@ -38,3 +38,12 @@ focus des commandes HTML.
 - `tests/unit/atlas-generation.test.ts` : pixels des atlas livrés, cadres, durées et provenance.
 - `tests/unit/web-assets.test.ts` : empreintes, manifestes, tags et textures employées.
 - `tests/unit/rejeu-web.test.ts`, `tests/unit/options-web.test.ts` : rejeu jusqu'à un écran et réglages.
+
+## Métadonnées de palette et de livraison
+
+| Candidat | Licence | Constat |
+|---|---|---|
+| Tables de découpe et validateur Node existants | MIT | Relient le nom de la planche, le pivot, les cadres et la décision de livraison. |
+| Palette indexée et manifestes reconstruits par l’éditeur Aseprite | Licence de l’éditeur | La quantification modifierait les couleurs et les exports livrés. |
+
+Choix des métadonnées dans les tables et de leur vérification par le validateur existant. La palette désigne les couleurs de la planche source.
