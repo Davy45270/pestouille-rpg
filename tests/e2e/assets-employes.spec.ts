@@ -35,8 +35,9 @@ test('les planches des objets, équipements et métiers se consultent dans leurs
 
 test('le camp et son bestiaire emploient le décor et les croquis de créatures', async ({ page }, info) => {
     await ouvrir(page, ecran('foret'));
-    await preuve(page, info, 'campement', ['m02-fonds/sprite-fond-campement']);
+    // Le décor du campement est employé dans la fiche Camp ; l'exploration pose le fond de forêt, sans héros peints.
     await ouvrirMenu(page, info, 'Camp');
+    await preuve(page, info, 'campement', ['m02-fonds/sprite-fond-campement']);
     await activer(page, info, page.locator('#fiche summary').filter({ hasText: 'Croquis de créatures' }));
     const groupes = {
         'e03-personnages': ['florifeu', 'sanglieron', 'givreloup'],

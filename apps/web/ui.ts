@@ -886,30 +886,16 @@ export class Panel {
         };
         const items = Object.values(d.rules.items).filter(item => (b.inventory[item.id] ?? 0) > 0);
         if (!pick) {
-            const boss = b.units.some(u => u.boss);
             const skills = (hero.skills ?? []).filter(k => k !== d.presentation?.basicAttack);
-            const recrutable = hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0);
             row.append(button('Attaque', () => { this.changerCommande(s, d, { kind: 'attack' }); }, { 'data-cmd': 'attack' }));
-            if (boss || skills.length) {
-                const skill = button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' });
-                skill.disabled = skills.length === 0;
-                row.append(skill);
-            }
-            if (boss || items.length) {
-                const count = items.reduce((total, item) => total + (b.inventory[item.id] ?? 0), 0);
-                const item = button(`Objet (${count})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' });
-                item.disabled = count === 0;
-                row.append(item);
-            }
+            if (skills.length > 0) row.append(button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' }));
+            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' }));
             row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
-            if (boss || recrutable) {
-                const soothe = button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' });
-                soothe.disabled = !recrutable;
-                row.append(soothe);
+            if (hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
+                row.append(button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' }));
             }
-            const flee = button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' });
-            flee.disabled = boss;
-            row.append(flee);
+            // Contre un boss vivant, la fuite est refusée sans tirage (docs/game-rules/combat.md) : pas de bouton.
+            if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
             for (const k of (hero.skills ?? []).filter(x => x !== d.presentation?.basicAttack)) {
                 const def = d.rules.skills[k];

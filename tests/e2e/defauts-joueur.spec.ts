@@ -49,11 +49,12 @@ test('[D1] les fonds de la forêt sont sans personnages et les sprites restent d
     }
 });
 
-test('[D2] les six commandes du Roncier sont visibles et atteignables sans défilement', async ({ page }) => {
+test('[D2] les commandes permises face au Roncier sont toutes visibles et atteignables sans défilement', async ({ page }) => {
     for (const format of formats) {
         await page.setViewportSize(format);
         await ouvrir(page, ecran('boss'));
-        await expect(page.getByRole('button', { name: 'Fuite', exact: true })).toBeDisabled();
+        // Contre un boss vivant, la fuite est refusée sans tirage (docs/game-rules/combat.md) : aucun bouton Fuite.
+        await expect(page.locator('#actions [data-cmd="flee"]')).toHaveCount(0);
         expect(await page.locator('#actions').evaluate(el => [window.scrollY, el.scrollTop])).toEqual([0, 0]);
         const commandes = page.locator('#actions .commandes-principales button');
         const mesures = await commandes.evaluateAll(boutons => boutons.map(bouton => {
@@ -72,7 +73,7 @@ test('[D2] les six commandes du Roncier sont visibles et atteignables sans défi
             const cible = document.elementFromPoint(left + width / 2, top + height / 2);
             return { commande: bouton.textContent.trim(), left, top, right, bottom, width, height, rognages, atteint: bouton.contains(cible) };
         }));
-        expect.soft(mesures.map(m => m.commande)).toEqual(['Attaque', 'Compétence', expect.stringMatching(/^Objet\b/u), 'Défense', 'Apaiser', 'Fuite']);
+        expect.soft(mesures.map(m => m.commande)).toEqual(['Attaque', 'Compétence', expect.stringMatching(/^Objet\b/u), 'Défense']);
         for (const { commande, left, top, right, bottom, width, height, rognages, atteint } of mesures) {
             const contexte = `${format.width}×${format.height}, ${commande}`;
             expect.soft(Math.min(left, top, format.width - right, format.height - bottom), contexte).toBeGreaterThanOrEqual(0);

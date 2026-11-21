@@ -58,3 +58,9 @@ Une contre-épreuve de D5 fixe les deux boutons à 40 px dans une copie temporai
 La lecture de `tests/e2e/preuves-rendu.spec.ts:63`, hors sélection d’exécution, relève également une ancienne attente d’absence du bouton Fuite. D2 vérifie désormais sa présence à l’écran et son état désactivé face au Roncier.
 
 Le contrôle Git des chemins gelés donne zéro différence pour les images, le budget et les captures de référence. Les vérifications locales ont porté sur les fichiers de test nommés.
+
+## Relecture du coordinateur
+
+- **D2** : la fuite contre un boss vivant est refusée sans tirage (`docs/game-rules/combat.md`), et `preuves-rendu.spec.ts` exige l'absence du bouton Fuite face au Roncier. Les boutons désactivés ajoutés face au boss (Compétence, Objet, Apaiser, Fuite) sont retirés : les commandes suivent de nouveau les règles du combat. D2 vérifie maintenant que les commandes permises (Attaque, Compétence, Objet, Défense) sont toutes visibles, atteignables et à au moins 44 px, sans défilement, et qu'il n'y a pas de bouton Fuite.
+- **Décor du campement** : `assets-employes.spec.ts` relevait le décor du campement en exploration, ce qui encodait le défaut D1. Il le relève maintenant dans la fiche Camp, où il est employé.
+- **Garde unitaire** : le témoin DOM de `tests/unit/web-assets.test.ts` ne connaissait pas `classList.toggle` (`p.classList.toggle is not a function`). Il est complété, sans retirer aucune assertion.

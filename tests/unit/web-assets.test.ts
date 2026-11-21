@@ -66,7 +66,10 @@ describe('ressources de l’interface', () => {
             readonly dataset: Record<string, string> = {};
             readonly style = {};
             readonly classes = new Set<string>();
-            readonly classList = { add: (value: string) => this.classes.add(value) };
+            readonly classList = {
+                add: (value: string) => this.classes.add(value),
+                toggle: (value: string, present: boolean) => { if (present) this.classes.add(value); else this.classes.delete(value); return present; }
+            };
             textContent = '';
             append(...children: ElementTemoin[]): void { this.children.push(...children); }
             prepend(...children: ElementTemoin[]): void { this.children.unshift(...children); }
