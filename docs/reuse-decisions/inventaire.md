@@ -2,7 +2,7 @@
 
 | Domaine | Composant du dépôt | Réutilisé | Fiche |
 |---|---|---|---|
-| rendu, entrées | `apps/web/`, `packages/renderer-phaser/` | Phaser 4 | [rendu-et-interface](rendu-et-interface.md) |
+| rendu, entrées | `apps/web/`, `packages/renderer-phaser/` | Phaser 4 | [rendu-et-interface](rendu-et-interface.md), [habillage-adaptatif](habillage-adaptatif.md) |
 | hasard, empreinte | `packages/core/src/rng.ts`, `hash.ts`, `sha256.ts` | algorithmes publiés | [rng](rng.md), [empreinte-sauvegarde](empreinte-sauvegarde.md) |
 | combat, versions de règles | `packages/combat/src/combat*.ts` | — (règles propres au jeu) | [combat-versionne](combat-versionne.md) |
 | progression, quêtes | `packages/characters/src/progression.ts`, `quests.ts` | — | [progression-et-quetes](progression-et-quetes.md) |

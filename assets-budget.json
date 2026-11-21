@@ -1,5 +1,5 @@
 {
-  "totalWebpOctets": 1810000,
+  "totalWebpOctets": 1792000,
   "maxWebpOctets": {
     "e03-interface.webp": 23552,
     "e03-menu.webp": 5120,
@@ -19,14 +19,18 @@
     "m02-creatures.webp": 48128,
     "m02-fonds.webp": 122880,
     "p02-objets.webp": 7168,
-    "p02-pestouille.webp": 103424,
+    "p02-pestouille.webp": 41500,
     "pestouille-east.webp": 63128,
     "pestouille-north.webp": 56000,
-    "pestouille-south.webp": 63000
+    "pestouille-south.webp": 63000,
+    "m01-dialogue.webp": 17500,
+    "m02-bois.webp": 21000,
+    "e04-recrutement.webp": 5000
   },
   "raisons": {
-    "totalWebpOctets": "1 725 000 → 1 810 000 o : la hausse vient uniquement des 57 cadres de Pestouille de face, de dos et de profil dessinés par David : pestouille-south.webp +60 722 o, pestouille-north.webp +53 596 o, pestouille-east.webp +63 128 o, encodés sans perte au mieux (-lossless -m 6 -q 100 ; -exact mesuré plus lourd : 64 102, 56 496 et 66 898 o). Total livré 1 805 644 o. Les poses de profil de la planche 02 restent livrées : leurs cadres sont des éléments de planche prouvés et servent encore à run, fly, breath, sleep et victory.",
+    "totalWebpOctets": "Les découpes de l’habillage ajoutent 42 824 o. Les 16 cadres de la planche 02 réservés à la référence retirent 57 012 o du WebP livré. Le total passe de 1 805 644 o à 1 791 456 o, sous le plafond de 1 792 000 o.",
     "m02-fonds.webp": "89 → 120 Kio : fond du Roncier découpé dans la zone exacte 532×168 au lieu de 290×134 (décision de David du 21/11/2026) ; aucun encodage sans perte sous 89 Kio (near_lossless 0 : 93 234 o) ; budget total inchangé par ce fond (1 628 198 o sur 1 725 000 avant les poses de face et de dos).",
-    "pestouille-east.webp": "Profil de David, 19 cadres encodés sans perte (63 128 o ; 66 898 o avec -exact). Total mesuré 1 805 644 o, plafond global maintenu à 1 750 000 o."
+    "pestouille-east.webp": "Profil de David, 19 cadres encodés sans perte (63 128 o, contre 66 898 o avec l’option exact).",
+    "p02-pestouille.webp": "L’atlas livré contient les 12 cadres des animations de course, vol, souffle, sommeil et victoire. Les anciennes poses de profil, les expressions et le projectile sans appel en jeu restent dans la référence."
   }
 }

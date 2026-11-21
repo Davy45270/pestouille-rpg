@@ -1,0 +1,20 @@
+{
+ "status": "provisoire",
+ "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+ "marge": 0,
+ "taille": "96x32",
+ "elements": [
+  {
+   "id": "cadre-bois",
+   "boite": [
+    476,
+    196,
+    531,
+    443
+   ],
+   "taille": "240x98",
+   "ancre": "centre"
+  }
+ ],
+ "licence": "CC-BY-4.0"
+}

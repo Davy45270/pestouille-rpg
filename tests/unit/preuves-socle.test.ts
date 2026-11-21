@@ -107,7 +107,7 @@ it('[E1036] les règles, formules et conventions de rejeu sont documentées avec
 
 it('[E260][E262] le projet batch contient les calques, images et tags du manifeste', () => {
     const key = 'p02-pestouille';
-    const manifeste = JSON.parse(lire(`assets/manifests/${key}.json`)) as {
+    const manifeste = JSON.parse(lire(`assets/export/${key}.manifest.json`)) as {
         animations: string[];
         tags: Record<string, { durations: number[] }>;
     };
@@ -180,7 +180,9 @@ it('[E260][E262] le projet batch contient les calques, images et tags du manifes
     }
     expect(durees.length).toBe(debut);
     expect(lire('tools/assets/projet-animation.lua')).toMatch(/newCel[\s\S]*newTag[\s\S]*saveAs/);
-    expect(lire('tools/assets/decouper.py')).toMatch(/--rembg[\s\S]*--sheet-pack/);
+    const decoupe = lire('tools/assets/decouper.py');
+    expect(decoupe).toMatch(/def emballer\([\s\S]*--sheet-pack/);
+    expect(decoupe).toMatch(/--rembg[\s\S]*emballer\(nom, sprites, EXPORT\)/);
     expect(scripts.scripts['assets:check']).toBe('node scripts/assets-check.ts');
     expect(checks).toMatch(/^\s+- npm run assets:check$/m);
 });

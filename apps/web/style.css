@@ -25,7 +25,7 @@ h2 { font-size: 1.125rem; }
     min-width: 0;
     position: relative;
     display: grid;
-    grid-template-rows: 57% minmax(0, 1fr) auto;
+    grid-template-rows: 67% minmax(0, 1fr) auto;
     gap: 4px;
 }
 .scene-habillee {
@@ -98,7 +98,7 @@ h2 { font-size: 1.125rem; }
     align-items: end;
 }
 #embleme .illustration, #portraits .illustration, .carte > .illustration { width: 100%; }
-#jouer, button[data-recruter="oui"] { background: var(--or); color: var(--sur-or); font-weight: bold; }
+#jouer { background: var(--or); color: var(--sur-or); font-weight: bold; }
 button, select, input {
     min-height: 44px;
     min-width: 44px;
@@ -123,37 +123,33 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .cadre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 :root[data-contraste="true"] .cadre { opacity: .25; }
-#boss, #hud, #combattants { position: relative; }
-#boss:empty, #journal:empty { display: none; }
-#boss {
-    grid-row: 1;
-    justify-self: end;
-    isolation: isolate;
-    width: min(72%, 340px);
-    padding: 4px 8px;
-    border: 2px solid var(--bord);
-    border-radius: 10px;
-    background: var(--panneau);
-}
-#boss .rail { height: 10px; }
+#journal:empty { display: none; }
 #combattants {
-    grid-row: 2;
-    margin: 0 4px;
+    position: relative;
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 720px);
+    margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 3px;
-    max-width: 560px;
+    gap: 4px;
 }
-#boss:not(:empty) + #combattants { margin-top: 4px; }
 .combattants li {
-    padding: 2px 6px;
+    flex: 1 1 108px;
+    max-width: 340px;
+    min-width: 0;
+    padding: 4px 6px;
     border: 1px solid var(--bord);
     border-radius: 6px;
+    overflow-wrap: anywhere;
     background: var(--panneau);
 }
+.combattants strong { display: block; }
 #hud {
+    position: relative;
     grid-row: 4;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -181,10 +177,6 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--panneau);
 }
 .membre strong { display: block; }
-#boss strong, #boss .jauge > span:first-child {
-    color: var(--encre);
-    background: var(--panneau);
-}
 .jauge {
     display: grid;
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
@@ -224,7 +216,26 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #actions > * + * { margin-top: 4px; }
 #actions .directions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #actions .rangee > button { padding-inline: 5px; }
-#actions .commandes-combat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#panneau[data-ecran="combat"] { grid-template-rows: 74% minmax(0, 1fr) auto; }
+[data-ecran="combat"] #hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+}
+[data-ecran="combat"] .membre[aria-current="true"] { outline: 2px solid var(--or); }
+#actions .commandes-combat {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 6px;
+}
+.commandes-combat button:focus,
+.commandes-combat:not(:has(button:focus)) button:nth-child(1 of button:not(:disabled)) {
+    color: var(--sur-or);
+    background: var(--or);
+}
+.commandes-combat button:focus-visible { outline-color: var(--sur-or); outline-offset: -4px; }
 .commandes-combat button { flex-direction: column; gap: 0; }
 .commandes-combat .illustration { width: 26px; }
 .commandes-combat .illustration + .illustration { display: none; }
@@ -270,25 +281,60 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 [data-region="foret"] .repere { left: 38%; top: 36%; }
 [data-region="temple"] .repere { left: 51%; top: 23%; }
+#panneau #fiche[data-ecran="dialogue"] {
+    grid-row: 2 / -1;
+    align-self: end;
+    width: 100%;
+    margin: 0;
+    max-height: calc(100% - 48px);
+    z-index: 1;
+    padding: 6px;
+    gap: 6px;
+    justify-items: end;
+}
 .dialogue {
     display: grid;
-    grid-template-columns: minmax(70px, 28%) minmax(0, 1fr);
+    grid-template-columns: min(30%, 224px) minmax(0, 1fr);
     align-items: end;
     gap: 4px;
     width: 100%;
 }
-.dialogue > [role="img"], .dialogue > img { width: 100%; grid-column: 1; grid-row: 1; }
-.dialogue > [data-sprite="panneau-dialogue"] { align-self: stretch; width: 100%; height: 100%; grid-column: 2; grid-row: 1; }
+.dialogue > [role="img"], .dialogue > img {
+    width: 100%;
+    max-height: 34dvh;
+    object-fit: contain;
+    object-position: bottom;
+    grid-column: 1;
+    grid-row: 1;
+}
+.dialogue > [data-sprite="panneau-dialogue"] {
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    grid-column: 2;
+    grid-row: 1;
+}
 .dialogue.narration > * { grid-column: 1 / -1; }
 .paroles {
     grid-column: 2;
     grid-row: 1;
-    margin: 8px 8px 16px;
-    padding: 4px;
+    margin: 8px 9px 12px;
+    padding: clamp(6px, 1vw, 14px);
     color: var(--sur-or);
     background: var(--parchemin);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
     overflow-wrap: anywhere;
 }
+.nom-interlocuteur {
+    display: block;
+    width: fit-content;
+    margin-bottom: 4px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: white;
+    background: #453260;
+}
+.choix-dialogue { justify-content: end; }
 .inventaire, .recompenses {
     width: 100%;
     margin: 0;
@@ -313,28 +359,88 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--fond);
     font-weight: bold;
 }
-#fiche[data-ecran="recrutement"] { max-width: 480px; }
-.creature { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(0, 2fr); gap: 10px; align-items: center; width: 100%; }
-.creature > div:last-child { padding: 6px; background: var(--panneau); }
-.portrait-creature { position: relative; isolation: isolate; display: grid; place-items: center; padding: 8px; }
-.portrait-creature .illustration:not(.cadre) { width: 100%; }
-#fiche[data-ecran="recrutement"] .rangee { justify-self: stretch; }
-#fiche[data-ecran="recrutement"] button { flex: 1; }
-button[data-recruter="oui"] { background: #285b38; color: white; }
-button[data-recruter="non"] { background: #453260; color: white; }
-#fiche[data-ecran="victoire"] {
-    width: min(calc(100% - 4px), 490px);
-    justify-items: center;
+#panneau #fiche[data-modale] {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: min(92vw, 760px);
+    min-height: 42dvh;
+    max-height: 88dvh;
+    margin: 0;
+    padding: 0;
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: var(--parchemin);
     color: var(--sur-or);
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 65%);
+}
+#fiche[data-modale] > .cadre { clip-path: none; }
+.contenu-modale {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    min-height: 42dvh;
+    margin: 8px 8%;
+    padding: clamp(8px, 2vw, 22px);
     background: var(--parchemin);
 }
-.nom-quete, .recompenses span:not(.illustration) { padding: 2px 4px; background: var(--parchemin); font-weight: bold; }
-.recompenses .illustration { width: 58px; }
+.contenu-modale > h2 { justify-self: stretch; }
+#jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) #hud,
+#jeu:has(#fiche[data-modale]:not([hidden])) :is(#entete, #hud, #combattants, #actions, #journal, #etat-sauvegarde) {
+    visibility: hidden;
+}
+#fiche[data-modale] .inventaire li:not(.case) > span:last-child { background: var(--parchemin); }
+.creature { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(0, 2fr); gap: 10px; align-items: center; width: 100%; }
+.creature > div:last-child { padding: 6px; overflow-wrap: anywhere; }
+.portrait-creature { position: relative; isolation: isolate; display: grid; place-items: center; padding: 8px; }
+.portrait-creature .illustration:not(.cadre) { width: min(100%, 160px); }
+#fiche[data-ecran="recrutement"] .rangee { justify-self: stretch; }
+#fiche button[data-recruter] {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    min-height: 56px;
+    color: white;
+    background: var(--couleur-reponse);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+#fiche button[data-recruter="oui"] { --couleur-reponse: #285b38; }
+#fiche button[data-recruter="non"] { --couleur-reponse: #453260; }
+[data-recruter] .illustration { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+[data-recruter] span:not(.illustration) { width: 68%; padding: 4px; background: var(--couleur-reponse); }
+#fiche[data-ecran="victoire"] .contenu-modale { justify-items: center; }
+.nom-quete, .recompenses span:not(.illustration) { padding: 2px 4px; font-weight: bold; }
+.recompenses .illustration { width: clamp(64px, 9vw, 112px); }
 #fiche label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 #fiche fieldset { display: grid; gap: 6px; max-width: 100%; min-width: 0; }
 #fiche input:not([type="checkbox"]) { width: min(100%, 12ch); }
 #fiche input[type="checkbox"] { margin: 0; accent-color: var(--bord); }
 :root[data-mouvement-reduit="true"] * { scroll-behavior: auto; }
+@media (max-width: 799px) {
+    #actions {
+        display: flex;
+        flex-direction: column;
+    }
+    #actions > * { flex-shrink: 0; }
+    #actions > :first-child { margin-block-start: auto; }
+    #actions :is(.directions, .commandes-combat) { flex-shrink: 0; }
+    #actions .commandes-combat button { padding: 2px 1px; }
+    .commandes-combat .illustration { width: 22px; }
+    #hud .niveau { display: none; }
+    .membre { padding: 3px; gap: 3px; }
+    #hud .membre > .illustration:not(.cadre) { width: 32px; }
+    [data-ecran="combat"] .membre { flex-direction: column; padding-inline: 2px; }
+    [data-ecran="combat"] .membre > div { width: 100%; padding-inline: 0; }
+    [data-ecran="combat"] #hud .jauge-max { display: none; }
+    [data-ecran="combat"] .membre .jauge {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    [data-ecran="combat"] .membre .rail { height: 4px; }
+}
 @media (min-width: 800px) {
     main { padding: 8px; }
     #titre { inset: 8px max(8px, calc((100% - 1440px) / 2 + 8px)); }
@@ -342,7 +448,7 @@ button[data-recruter="non"] { background: #453260; color: white; }
     .scene-habillee { padding: 8px; }
     #hud { display: flex; align-items: end; }
     .membre { flex: 1 1 160px; }
-    #combattants { max-width: min(66%, 780px); }
+    #panneau[data-ecran="combat"] { grid-template-rows: 78% minmax(0, 1fr) auto; }
     #actions .directions { width: min(100%, 450px); }
     #actions .commandes-combat { grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); }
     .commandes-combat .illustration { width: 40px; }

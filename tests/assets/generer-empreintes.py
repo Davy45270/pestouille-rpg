@@ -5,8 +5,8 @@
 
 Les planches restent hors du dépôt (AGENTS.md). Ce script les relit une fois, refait pour chaque élément des tables
 `assets/source/*.decoupe.json` le recadrage de la chaîne (`normaliser` et `effacer` de tools/assets/decouper.py, sans
-détourage) et relève, en des points où le cadre livré est opaque, la couleur de la PLANCHE. Le test compare ces
-couleurs au WebP livré décodé : un cadre redessiné, décalé ou pris ailleurs dans la planche n'y correspond plus.
+détourage) et relève, en des points où le cadre est opaque, la couleur de la PLANCHE. Le test compare ces
+couleurs au WebP livré ou au PNG de référence pour les cadres réservés : un cadre redessiné, décalé ou pris ailleurs dans la planche n'y correspond plus.
 Pour les éléments de marque, il relève la palette de la zone remplacée (16 couleurs, coupe médiane des pixels opaques,
 comme le contrôle de style des planches) et une grille de luminance 8×8 de cette zone.
 Écrit tests/assets/empreintes-planches.json. Vérifie l'empreinte SHA-256 de chaque planche contre la provenance.
@@ -55,6 +55,9 @@ def main():
         cle = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
         sheet = json.load(open(os.path.join(RACINE, f"public/assets/{cle}.json")))["frames"]
         atlas = Image.open(os.path.join(RACINE, f"public/assets/{cle}.webp")).convert("RGBA")
+        reserves = any(e.get("livre") is False for e in d["elements"])
+        reference = Image.open(os.path.join(RACINE, f"assets/export/{cle}.png")).convert("RGBA") if reserves else atlas
+        cadres_reference = json.load(open(os.path.join(RACINE, f"assets/export/{cle}.json")))["frames"] if reserves else sheet
         with tempfile.TemporaryDirectory() as tmp:
             for e in d["elements"]:
                 n = os.path.join(tmp, "n.png")
@@ -63,8 +66,9 @@ def main():
                 else:
                     decouper.normaliser(P, e, d, n)
                 ref = Image.open(n).convert("RGBA")
-                f = sheet[f"sprite-{e['id']}"]["frame"]
-                cadre = atlas.crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"]))
+                livre = e.get("livre") is not False
+                f = (sheet if livre else cadres_reference)[f"sprite-{e['id']}"]["frame"]
+                cadre = (atlas if livre else reference).crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"]))
                 if cadre.size != ref.size:
                     sys.exit(f"{cle}/{e['id']} : cadre {cadre.size}, recadrage {ref.size}")
                 a, r = cadre.load(), ref.load()

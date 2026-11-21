@@ -16,7 +16,7 @@ test('[E009][E506] la scène Phaser d’exploration est redessinée à chaque pa
     await expect(body).toHaveAttribute('data-mode', 'exploration');
     const x = Number(await body.getAttribute('data-x'));
     // Une capture du locator inclut aussi les éléments HTML peints devant lui.
-    const restaurer = await feuilleE2e(page, '#entete, #boss, #combattants, #hud, #fiche { visibility: hidden }');
+    const restaurer = await feuilleE2e(page, '#entete, #combattants, #hud, #fiche { visibility: hidden }');
     try {
         const hauteurs = await page.locator('#scene canvas').evaluate(canvas => ({
             canevas: canvas.getBoundingClientRect().height,
@@ -44,7 +44,9 @@ test('[E509][E508] l’interface de combat montre combattants, PV, PM, commandes
     await page.goto('/?rejeu=combat');
     await expect(page.locator('#panneau[data-ecran="combat"]')).toBeVisible({ timeout: DELAI_REJEU });
     const lignes = page.locator('#combattants li');
-    await expect(lignes).toHaveCount(6);
+    await expect(lignes).toHaveCount(2);
+    await expect(page.locator('#hud .membre')).toHaveCount(4);
+    await expect(page.locator('#hud [aria-current="true"]')).toHaveAttribute('data-membre', 'pestouille');
     await expect(page.locator('#combattants li[data-team="enemy"]')).toHaveCount(2);
     await expect(lignes.first()).toContainText(/PV \d+\/\d+/);
     await expect(page.locator('#actions [data-hero]')).toHaveText(/que faire \?/);
@@ -59,7 +61,7 @@ test('[E509][E508] l’interface de combat montre combattants, PV, PM, commandes
     await page.goto('/?rejeu=boss');
     await expect(page.locator('#panneau[data-ecran="combat"]')).toBeVisible({ timeout: DELAI_REJEU });
     await expect(page.locator('#actions [data-cmd="flee"]')).toHaveCount(0);
-    await expect(page.locator('#boss [data-boss]')).toBeVisible();
+    await expect(page.locator('#combattants [data-boss]')).toBeVisible();
 });
 
 test('[E510][E508] une attaque joue l’animation d’attaque du héros dans la scène', async ({ page }, info) => {

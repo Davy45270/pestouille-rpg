@@ -30,6 +30,7 @@ Options de table (en plus de celles du vérificateur) :
                                         DÉRIVÉ DÉCLARÉ (par élément) : personnage peint effacé d'un fond par clonage
                                         d'une zone voisine de la même planche ; verifier-decoupe.py masque ces zones.
                                         "miroir": true retourne horizontalement la source avant le collage (optionnel).
+  "livre": false (par élément)         cadre et tags exclus de la livraison, conservés dans la référence.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
   python3 tools/assets/decouper.py --webp [table ...]   ré-encode seulement les WebP (NEAR_LOSSLESS, défaut 40)
 Variables : REMBG_PY (python qui importe rembg), ASEPRITE (binaire), OXIPNG (0 pour sauter).
@@ -245,10 +246,12 @@ def detourer_noir_jpeg(planche, e, d, dst):
     rendu.save(dst)
 
 
-def manifeste(nom, d, frames):
+def manifeste(nom, d, frames, destination, reserves=frozenset()):
     anims = d.get("animations", {}); tags = {}
     for k, v in anims.items():
         ids = ["sprite-" + i for i in v["frames"]]
+        if ids and all(i in reserves for i in ids):
+            continue
         base = k.split("/")[-1].split("-")[0]
         dur = 1000 / v["fps"] if "fps" in v else v.get("duree", DUREES.get(base, 120))
         tags[k] = {"frames": ids, "durations": [dur] * len(ids)}
@@ -264,7 +267,8 @@ def manifeste(nom, d, frames):
          "license": "CC-BY-4.0 (dessins de David Sevin)"}
     if "variantes" in d:
         m["variantes"] = d["variantes"]
-    json.dump(m, open(os.path.join(MANIF, f"{nom}.json"), "w"), ensure_ascii=False, indent=1)
+    with open(destination, "w") as fichier:
+        json.dump(m, fichier, ensure_ascii=False, indent=1)
 
 
 def verifier_planches(dossier):
@@ -292,6 +296,38 @@ def encoder_webp(png, webp, mode=None):
         sys.exit(f"{webp} : WebP plus lourd que le PNG")
 
 
+def emballer(nom, sprites, dossier):
+    subprocess.run([ASEPRITE, "-b", *sprites, "--sheet-pack", "--sheet", f"{nom}.png", "--data", f"{nom}.json",
+                    "--format", "json-hash", "--filename-format", "{title}"], cwd=dossier, check=True, capture_output=True)
+
+
+def livrer(nom, table):
+    png = os.path.join(EXPORT, f"{nom}.png")
+    cadres = os.path.join(EXPORT, f"{nom}.json")
+    webp = os.path.join(SORTIE, f"{nom}.webp")
+    frames = json.load(open(cadres))["frames"]
+    reserves = {"sprite-" + e["id"] for e in table["elements"] if e.get("livre") is False}
+    if not reserves:
+        encoder_webp(png, webp, table.get("modele"))
+        shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
+        shutil.copyfile(os.path.join(EXPORT, f"{nom}.manifest.json"), os.path.join(MANIF, f"{nom}.json"))
+        return
+    with tempfile.TemporaryDirectory(prefix=f"livraison-{nom}-") as tmp:
+        sprites = []
+        for id, cadre in sorted(frames.items()):
+            if id in reserves:
+                continue
+            f = cadre["frame"]
+            dst = os.path.join(tmp, id + ".png")
+            subprocess.run(["magick", png, "-crop", "{w}x{h}+{x}+{y}".format(**f), "+repage", dst], check=True)
+            sprites.append(dst)
+        emballer(nom, sprites, tmp)
+        encoder_webp(os.path.join(tmp, f"{nom}.png"), webp, table.get("modele"))
+        cadres = os.path.join(tmp, f"{nom}.json")
+        manifeste(nom, table, json.load(open(cadres))["frames"], os.path.join(MANIF, f"{nom}.json"), reserves)
+        shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
+
+
 def main(args):
     if args[:1] == ["--rembg"]:
         return detourer(json.load(open(args[1])))
@@ -301,7 +337,11 @@ def main(args):
             if len(args) == 1 or nom in args[1:]:
                 webp = os.path.join(SORTIE, nom + ".webp")
                 with open(os.path.join(SOURCE, nom + ".decoupe.json")) as table:
-                    encoder_webp(png, webp, json.load(table).get("modele"))
+                    d = json.load(table)
+                if any(e.get("livre") is False for e in d["elements"]):
+                    livrer(nom, d)
+                else:
+                    encoder_webp(png, webp, d.get("modele"))
                 print(f"{nom}.webp : {os.path.getsize(webp)} o")
         return
     planches = os.environ.get("PLANCHES")
@@ -338,17 +378,15 @@ def main(args):
             py = py or rembg_py(); j = os.path.join(tmp, "travaux.json"); json.dump(travaux, open(j, "w"))
             subprocess.run(["nice", "-n", "10", py, os.path.abspath(__file__), "--rembg", j], check=True)
         sprites = sorted(glob.glob(os.path.join(spr, "sprite-*.png")))
-        subprocess.run([ASEPRITE, "-b", *sprites, "--sheet-pack", "--sheet", f"{nom}.png", "--data", f"{nom}.json",
-                        "--format", "json-hash", "--filename-format", "{title}"], cwd=EXPORT, check=True, capture_output=True)
+        emballer(nom, sprites, EXPORT)
+        png = os.path.join(EXPORT, f"{nom}.png")
         if os.environ.get("OXIPNG", "1") != "0":
-            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", os.path.join(EXPORT, f"{nom}.png")], check=True)
-        png, webp = os.path.join(EXPORT, f"{nom}.png"), os.path.join(SORTIE, f"{nom}.webp")
-        encoder_webp(png, webp, d.get("modele"))
-        cadres = os.path.join(EXPORT, f"{nom}.json")
-        shutil.copyfile(cadres, os.path.join(SORTIE, f"{nom}.json"))
-        frames = json.load(open(cadres))["frames"]
-        manifeste(nom, d, frames)
-        shutil.copyfile(os.path.join(MANIF, f"{nom}.json"), os.path.join(EXPORT, f"{nom}.manifest.json"))
+            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", png], check=True)
+        frames = json.load(open(os.path.join(EXPORT, f"{nom}.json")))["frames"]
+        if set(frames) != {"sprite-" + e["id"] for e in d["elements"]}:
+            sys.exit(f"{nom}: les cadres de référence ne correspondent pas à la table")
+        manifeste(nom, d, frames, os.path.join(EXPORT, f"{nom}.manifest.json"))
+        livrer(nom, d)
         if os.environ.get("GARDER"):
             dst = os.path.join(os.environ["GARDER"], nom); shutil.rmtree(dst, ignore_errors=True); shutil.copytree(spr, dst)
         shutil.rmtree(tmp)

@@ -24,7 +24,7 @@ dérivent de la même planche et relèvent du même avis de licence. Pour les
 reproduire, demander à `tools/assets/decouper.py` la table `p02-pestouille`
 avec `PLANCHES` et `GARDER` (dossier de destination des cadres), puis lancer
 Aseprite avec `-b --script-param manifeste=...` (JSON dans
-`assets/manifests/`), `--script-param cutouts=...` (dossier des cadres),
+`assets/export/p02-pestouille.manifest.json`), `--script-param cutouts=...` (dossier des cadres),
 `--script-param sortie=...` (chemin du projet) et
 `--script tools/assets/projet-animation.lua`.
 
@@ -42,8 +42,12 @@ et gardent leur facteur de rendu de 0,75. Le pivot de rendu est (0,5 ; 1). Le 
 de `east` pour `west`.
 
 Chaque atlas de référence dans `assets/export/` accompagne son PNG du JSON
-de cadres et d’une copie du manifeste de build. La chaîne les écrit ensemble.
-Les copies distribuées sont le WebP et son JSON de cadres dans `public/assets/`.
+de cadres et de son manifeste de référence. La chaîne les écrit ensemble.
+Les atlas distribués sont les WebP et leurs JSON de cadres dans `public/assets/`.
+Le jeu lit leurs animations dans `assets/manifests/`. Pour la planche 02, les découpes
+marquées `livre: false` et leurs tags sont réservés à la référence. La commande
+`python3 tools/assets/decouper.py --webp p02-pestouille` rempile les cadres conservés
+depuis le PNG de référence et réécrit les métadonnées de livraison.
 
 Les licences de l’outillage local sont celles des distributions utilisées.
 

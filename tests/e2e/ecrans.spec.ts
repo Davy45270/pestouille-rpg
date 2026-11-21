@@ -73,15 +73,44 @@ for (const [width, height] of [[390, 844], [360, 740]] as const) {
                 const scene = document.querySelector('#scene')!.getBoundingClientRect();
                 const canvas = document.querySelector('#scene canvas')!.getBoundingClientRect();
                 const actions = document.querySelector('#actions')!.getBoundingClientRect();
+                const panneau = document.querySelector('#panneau')!.getBoundingClientRect();
+                const journal = document.querySelector('#journal')!.getBoundingClientRect();
+                const hud = document.querySelector('#hud')!.getBoundingClientRect();
                 return { hauteur: scene.height, canevas: canvas.height, bas: actions.bottom,
                     page: document.documentElement.scrollHeight, viewport: innerHeight,
+                    videSousCommandes: panneau.bottom - actions.bottom - journal.height,
+                    hudDansScene: hud.top >= scene.top && hud.bottom <= scene.bottom,
                     commandes: actions.height, contenu: document.querySelector('#actions')!.scrollHeight };
             });
-            expect(mesures.hauteur, id).toBeGreaterThanOrEqual(height * .55);
+            expect(mesures.hauteur, id).toBeGreaterThanOrEqual(height * .60);
             expect(mesures.canevas, id).toBeGreaterThanOrEqual(mesures.hauteur - 1);
             expect(mesures.bas, id).toBeLessThanOrEqual(mesures.viewport);
+            expect(mesures.videSousCommandes, id).toBeLessThanOrEqual(5);
+            expect(mesures.hudDansScene, id).toBe(true);
             expect(mesures.page, id).toBeLessThanOrEqual(mesures.viewport);
             expect(mesures.contenu, id).toBeLessThanOrEqual(Math.ceil(mesures.commandes));
+        }
+    });
+}
+
+for (const [width, height] of [[390, 844], [360, 740], [1280, 800]] as const) {
+    test(`placement du dialogue et des modales à ${width} × ${height}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await ouvrir(page, ecran('dialogue'));
+        const portrait = await page.locator('.dialogue [data-sprite="eglantine-portrait"]').boundingBox();
+        const parchemin = await page.locator('.dialogue .paroles').boundingBox();
+        const scene = await page.locator('#scene').boundingBox();
+        const dialogue = await page.locator('#fiche').boundingBox();
+        expect(portrait!.x + portrait!.width).toBeLessThan(parchemin!.x);
+        expect(Math.abs(dialogue!.y + dialogue!.height - scene!.y - scene!.height)).toBeLessThanOrEqual(8);
+        await expect(page.locator('.nom-interlocuteur')).toContainText('Églantine');
+        for (const id of ['inventaire', 'recrutement', 'victoire']) {
+            await ouvrir(page, ecran(id));
+            const modale = await page.getByRole('dialog').boundingBox();
+            expect(modale!.width, id).toBeGreaterThanOrEqual(width * (width < 800 ? .70 : .50));
+            expect(Math.abs(modale!.x + modale!.width / 2 - width / 2), id).toBeLessThan(1);
+            expect(Math.abs(modale!.y + modale!.height / 2 - height / 2), id).toBeLessThan(1);
+            await expect(page.getByRole('dialog').locator('[data-sprite="cadre-bois"]')).toBeVisible();
         }
     });
 }

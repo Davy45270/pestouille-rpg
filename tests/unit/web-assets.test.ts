@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -35,6 +35,19 @@ describe('ressources de l’interface', () => {
     it('[E296] les tags désignent des cadres avec des durées positives', () => { expect(checks.tags).toEqual([]); });
     it('[E932][E297] aucun cadre ne sort de son atlas', () => { expect(checks.cadres).toEqual([]); });
     it('les WebP livrés respectent les plafonds individuels et le plafond global', () => { expect(checks.budget).toEqual([]); });
+    it('les plafonds du total WebP et de la planche 02 suivent le poids livré avec au plus 2 % de marge', () => {
+        const { totalWebpOctets, maxWebpOctets } = JSON.parse(readFileSync('assets-budget.json', 'utf8')) as {
+            totalWebpOctets: number; maxWebpOctets: Record<string, number>;
+        };
+        const root = 'public/assets';
+        const taille = (file: string): number => statSync(join(root, file)).size;
+        const total = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.webp'))
+            .reduce((somme, f) => somme + taille(f), 0);
+        for (const [poids, plafond] of [[total, totalWebpOctets], [taille('p02-pestouille.webp'), maxWebpOctets['p02-pestouille.webp']!]] as const) {
+            expect(plafond).toBeGreaterThanOrEqual(poids);
+            expect(plafond).toBeLessThanOrEqual(poids * 1.02);
+        }
+    });
     it('[E300] le validateur identifie un asset absent et un atlas sans alpha', () => {
         const root = mkdtempSync(join(tmpdir(), 'pestouille-assets-'));
         try {

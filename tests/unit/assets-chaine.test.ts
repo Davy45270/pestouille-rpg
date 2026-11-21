@@ -14,7 +14,7 @@ import { atlases as registre, pestouillePose, texture, usedTextures } from '@pes
 interface Rect { x: number; y: number; w: number; h: number }
 interface Rgba { width: number; height: number; data: ArrayLike<number> }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { app: string; version: string; format: string; scale: string; size: { w: number; h: number } } }
-interface Element { id: string; boite: [number, number, number, number]; ancre: string; detoure?: boolean; modele?: string; effacements?: unknown[]; derive?: string }
+interface Element { id: string; boite: [number, number, number, number]; ancre: string; detoure?: boolean; livre?: false; modele?: string; effacements?: unknown[]; derive?: string }
 interface Table { planche: string; quadrillage?: Record<'x' | 'y', [number, number][]>; status: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
 interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; pixelScale: number; license: string;
@@ -30,6 +30,8 @@ const keys = (json('assets/liste-assets.json') as { assets: { fichier: string }[
 const manifest = (key: string): Manifest => json(`assets/manifests/${key}.json`) as Manifest;
 const table = (key: string): Table => json(`assets/source/${key}.decoupe.json`) as Table;
 const sheet = (key: string): Sheet => json(`public/assets/${key}.json`) as Sheet;
+const reference = (key: string): Sheet => json(`assets/export/${key}.json`) as Sheet;
+const referenceManifest = (key: string): Manifest => json(`assets/export/${key}.manifest.json`) as Manifest;
 const images = new Map<string, Rgba>();
 const vuesJpeg = ['pestouille-south', 'pestouille-north', 'pestouille-east'];
 const directions = ['south', 'north', 'east', 'west'] as const;
@@ -128,12 +130,18 @@ describe('contrat minimal des manifestes', () => {
     });
     it('[E261][E279][E962][E967] source, export PNG RGBA, JSON de cadres et manifeste concordent', () => {
         for (const key of keys) {
-            const m = manifest(key), s = sheet(key);
-            expect(table(key).elements.length, key).toBeGreaterThan(0);
+            const m = manifest(key), s = sheet(key), ref = reference(key), source = table(key).elements;
+            expect(source.length, key).toBeGreaterThan(0);
             const png = pngAlpha(readFileSync(`assets/export/${key}.png`));
-            expect(json(`assets/export/${key}.json`), key).toEqual(s);
-            expect(json(`assets/export/${key}.manifest.json`), key).toEqual(m);
-            expect([png.width, png.height], key).toEqual([s.meta.size.w, s.meta.size.h]);
+            const livre = source.filter(e => e.livre !== false).map(e => `sprite-${e.id}`).sort();
+            expect(Object.keys(s.frames).sort(), key).toEqual(livre);
+            expect(Object.keys(ref.frames).sort(), key).toEqual(source.map(e => `sprite-${e.id}`).sort());
+            expect(referenceManifest(key).cadres, key).toEqual(Object.keys(ref.frames).sort());
+            if (livre.length === source.length) {
+                expect(ref, key).toEqual(s);
+                expect(referenceManifest(key), key).toEqual(m);
+            }
+            expect([png.width, png.height], key).toEqual([ref.meta.size.w, ref.meta.size.h]);
             expect(m.frames).toBe(`public/assets/${key}.json`);
             expect(Object.keys(s.frames).sort(), key).toEqual([...m.cadres].sort());
         }
@@ -148,7 +156,7 @@ describe('contrat minimal des manifestes', () => {
     it('[E878][E284][E285][E138] provenance et droits des cadres, des sorties et de leurs outils', () => {
         const planches = new Set(provenance.assets.filter(p => p.origine === 'planche').map(p => p.planche_sha256));
         expect(planches.size).toBeGreaterThanOrEqual(5);
-        for (const key of keys) for (const id of manifest(key).cadres) {
+        for (const key of keys) for (const id of referenceManifest(key).cadres) {
             const p = provenance.assets.find(e => e.id === id && e.atlas === `public/assets/${key}.png`);
             expect(p, `${key}/${id}`).toBeDefined();
             expect(['planche', 'dérivé'], `${key}/${id}`).toContain(p!.origine);
@@ -167,8 +175,8 @@ describe('contrat minimal des manifestes', () => {
         }
         expect(documentation).toContain('../../LICENSE-ASSETS.md');
     });
-    it('[E269][E282] le manifeste de Pestouille déclare les directions et les tags idle, walk, attack, hurt et victory', () => {
-        const m = manifest('p02-pestouille'), s = sheet('p02-pestouille');
+    it('[E269][E282] le manifeste de référence conserve les directions et les tags idle, walk, attack, hurt et victory', () => {
+        const m = referenceManifest('p02-pestouille'), s = reference('p02-pestouille');
         expect(m.directions).toEqual(['south', 'north', 'east', 'west']);
         for (const anim of ['idle', 'walk', 'attack', 'hurt', 'victory']) {
             expect(m.animations).toContain(`pestouille/${anim}`);
@@ -251,14 +259,17 @@ describe('contrat minimal des manifestes', () => {
         }
     });
     it('[E283] pivot (0,5 ; 1,0) de Pestouille : les cadres de ses animations reposent sur le bas du cadre', () => {
-        const m = manifest('p02-pestouille'), t = table('p02-pestouille');
+        const key = 'p02-pestouille', m = referenceManifest(key), t = table(key), ref = reference(key);
+        const png = pngAlpha(readFileSync(`assets/export/${key}.png`));
         expect(m.pivot).toEqual({ x: 0.5, y: 1 });
         for (const anim of ['idle', 'walk', 'attack', 'hurt', 'victory']) for (const id of m.tags[`pestouille/${anim}`]!.frames) {
             expect(t.elements.find(e => `sprite-${e.id}` === id)?.ancre, id).toBe('bas');
-            const c = crop('p02-pestouille', id);
+            const { x, y, w, h } = ref.frames[id]!.frame;
             let bas = -1;
-            for (let y = c.height - 1; y >= 0 && bas < 0; y--) for (let x = 0; x < c.width; x++) if (Number(c.data[(y * c.width + x) * 4 + 3]) >= 128) { bas = y; break; }
-            expect(c.height - 1 - bas, id).toBeLessThanOrEqual(Math.ceil(0.05 * c.height));
+            for (let row = h - 1; row >= 0 && bas < 0; row--) for (let col = 0; col < w; col++) {
+                if (png.alpha[(y + row) * png.width + x + col]! >= 128) { bas = row; break; }
+            }
+            expect(h - 1 - bas, id).toBeLessThanOrEqual(Math.ceil(0.05 * h));
         }
     });
 });
@@ -313,20 +324,25 @@ describe('export Aseprite et intégration Phaser', () => {
     it('[E302] chaque manifeste est celui que la chaîne produit depuis sa table, sans retouche manuelle', () => {
         const durees: Record<string, number> = { idle: 400, walk: 120, run: 90, fly: 120, attack: 100, breath: 120, hurt: 150, victory: 200, sleep: 600 };
         for (const key of keys) {
-            const t = table(key), s = sheet(key);
-            const tags = Object.fromEntries(Object.entries(t.animations ?? {}).map(([k, v]) => {
-                const dur = v.fps === undefined ? v.duree ?? durees[k.split('/').at(-1)!.split('-')[0]!] ?? 120 : 1000 / v.fps;
-                return [k, { frames: v.frames.map(f => `sprite-${f}`), durations: v.frames.map(() => dur) }];
-            }));
-            const bas = t.elements.filter(e => e.ancre === 'bas').length * 2 >= t.elements.length;
-            expect(manifest(key), key).toEqual({
-                schemaVersion: 1, id: `pestouille.${key}`, source: `assets/source/${key}.decoupe.json`,
-                atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
-                palette: t.planche, status: t.status,
-                directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
-                pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-4.0 (dessins de David Sevin)',
-                ...(t.variantes && { variantes: t.variantes })
-            });
+            const t = table(key);
+            for (const livre of [false, true]) {
+                const s = livre ? sheet(key) : reference(key);
+                const repertoire = Object.entries(t.animations ?? {}).filter(([, tag]) =>
+                    !livre || tag.frames.some(id => t.elements.find(e => e.id === id)?.livre !== false));
+                const tags = Object.fromEntries(repertoire.map(([k, v]) => {
+                    const dur = v.fps === undefined ? v.duree ?? durees[k.split('/').at(-1)!.split('-')[0]!] ?? 120 : 1000 / v.fps;
+                    return [k, { frames: v.frames.map(f => `sprite-${f}`), durations: v.frames.map(() => dur) }];
+                }));
+                const bas = t.elements.filter(e => e.ancre === 'bas').length * 2 >= t.elements.length;
+                expect(livre ? manifest(key) : referenceManifest(key), key).toEqual({
+                    schemaVersion: 1, id: `pestouille.${key}`, source: `assets/source/${key}.decoupe.json`,
+                    atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
+                    palette: t.planche, status: t.status,
+                    directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
+                    pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-4.0 (dessins de David Sevin)',
+                    ...(t.variantes && { variantes: t.variantes })
+                });
+            }
         }
     });
     it('[E253] la CI bloque sur les atlas : étape G3 et validateur des ressources', () => {
@@ -478,4 +494,29 @@ describe('détourage et segmentation', () => {
         expect(contour(fake((x, y) => x === 3 && y === 3 || x > 16 ? [1, 2, 3, 255] : [0, 0, 0, 0]))).toContain('1 pixel(s) opaque(s) isolé(s)');
         expect(contour(fake((x) => x > 16 ? [1, 2, 3, 255] : x > 8 ? [1, 2, 3, 100] : [0, 0, 0, 0]))[0]).toMatch(/^halo/);
     });
+});
+
+it('les cadres réservés de Pestouille restent prouvables et sont absents des textures et animations chargées', () => {
+    const key = 'p02-pestouille';
+    const ref = referenceManifest(key);
+    const atlasCharge = registre.find(a => a.key === key)!;
+    const attendu = ['idle', 'walk', 'attack', 'hurt'].flatMap(anim => ref.tags[`pestouille/${anim}`]!.frames);
+    const reserves = table(key).elements.filter(e => e.livre === false).map(e => `sprite-${e.id}`);
+    expect(reserves).toEqual(expect.arrayContaining(attendu));
+    expect(reserves).toHaveLength(16);
+    for (const id of reserves) {
+        expect(Object.hasOwn(reference(key).frames, id), id).toBe(true);
+        expect(Object.hasOwn(sheet(key).frames, id), id).toBe(false);
+        // Les identifiants sont qualifiés par l’atlas. Éléments 04 a ses propres poses homonymes.
+        expect(Object.hasOwn(atlasCharge.frames, id), id).toBe(false);
+        expect(Object.values(atlasCharge.tags).some(tag => tag.frames.includes(id)), id).toBe(false);
+        expect(() => texture(id.slice(7), key), id).toThrow('Cadre absent');
+        expect(usedTextures).not.toContain(id.slice(7));
+    }
+    expect(manifest(key).animations).toEqual(['breath', 'fly', 'run', 'sleep', 'victory'].map(name => `pestouille/${name}`));
+    expect(Object.keys(sheet(key).frames)).toHaveLength(12);
+    for (const anim of ['idle', 'walk', 'attack', 'hurt'] as const) {
+        expect(pestouillePose('east', anim).key).toBe('pestouille-east');
+        expect(pestouillePose('west', anim).key).toBe('pestouille-east');
+    }
 });

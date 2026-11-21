@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.e04-recrutement",
+ "source": "assets/source/e04-recrutement.decoupe.json",
+ "atlas": "public/assets/e04-recrutement.png",
+ "frames": "public/assets/e04-recrutement.json",
+ "pixelScale": 1,
+ "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-bouton-non",
+  "sprite-bouton-oui"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

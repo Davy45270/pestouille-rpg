@@ -11,7 +11,7 @@ interface Variant { atlas?: string; echelle?: number; miroir?: string }
 interface Table {
     planche: string; status?: string;
     detoure: boolean; modele?: string; variantes?: Record<string, Variant>;
-    animations?: Record<string, { frames: string[] }>; elements: { id: string; ancre?: string; detoure?: boolean }[];
+    animations?: Record<string, { frames: string[] }>; elements: { id: string; ancre?: string; detoure?: boolean; livre?: false }[];
 }
 interface Manifest {
     palette?: string; status?: string;
@@ -80,6 +80,20 @@ function manifestProblems(m: Manifest, key: string): boolean {
         || !Array.isArray(m.animations) || !Array.isArray(m.cadres) || !m.license?.startsWith(cc);
 }
 
+function verifierTags(m: Manifest, sheet: Sheet, animations: NonNullable<Table['animations']>, key: string, errors: Checks): void {
+    const tags = Object.keys(m.tags ?? {}).sort();
+    if (JSON.stringify(tags) !== JSON.stringify([...m.animations].sort()) ||
+        JSON.stringify(tags) !== JSON.stringify(Object.keys(animations).sort()) ||
+        (key.endsWith('-heros') || key === 'p02-pestouille') && tags.length === 0) {
+        errors.tags.push(`${key} : liste des tags incomplète`);
+    }
+    for (const [name, tag] of Object.entries(m.tags ?? {})) if (!tag.frames.length || tag.frames.length !== tag.durations.length
+        || tag.frames.some(id => !Object.hasOwn(sheet.frames, id)) || tag.durations.some(d => !Number.isFinite(d) || d <= 0) ||
+        JSON.stringify(tag.frames) !== JSON.stringify(animations[name]?.frames.map(id => `sprite-${id}`))) {
+        errors.tags.push(`${key}/${name} : cadre ou durée invalide`);
+    }
+}
+
 export function checkAssets(root: string): Checks {
     const errors: Checks = { empreintes: [], licences: [], manifestes: [], tags: [], cadres: [], alpha: [], provenance: [], budget: [] };
     const json = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -124,8 +138,11 @@ export function checkAssets(root: string): Checks {
             if (manifestProblems(m, key)) errors.manifestes.push(`${path} : contrat du manifeste incomplet`);
             const sheet = json(m.frames) as Sheet;
             const table = json(m.source) as Table;
-            if (JSON.stringify(m) !== JSON.stringify(json(`${exportPath}/${key}.manifest.json`))) {
-                errors.manifestes.push(`${key} : manifeste de référence différent du manifeste livré`);
+            const reference = json(`${exportPath}/${key}.manifest.json`) as Manifest;
+            const refSheet = json(`${exportPath}/${key}.json`) as Sheet;
+            const communs = Object.keys(m).filter(cle => !['tags', 'animations', 'cadres'].includes(cle)) as (keyof Manifest)[];
+            if (communs.some(cle => JSON.stringify(reference[cle]) !== JSON.stringify(m[cle])) || manifestProblems(reference, key)) {
+                errors.manifestes.push(`${key} : attributs communs des manifestes incohérents`);
             }
             const frames = Object.entries(sheet.frames);
             const { w, h } = sheet.meta.size;
@@ -140,7 +157,6 @@ export function checkAssets(root: string): Checks {
                 || frames.some(([id]) => !id.startsWith('sprite-') || !stableName.test(id.slice(7)))) {
                 errors.manifestes.push(`${key} : noms de cadres instables ou dupliqués`);
             }
-            const tags = Object.keys(m.tags ?? {}).sort();
             const source = new Map(table.elements.map(entry => [`sprite-${entry.id}`, entry]));
             if (JSON.stringify(m.variantes) !== JSON.stringify(table.variantes)
                 || (m.variantes && JSON.stringify(Object.keys(m.variantes).sort()) !== JSON.stringify([...m.directions].sort()))) {
@@ -154,17 +170,28 @@ export function checkAssets(root: string): Checks {
                     errors.manifestes.push(`${key} : pivot bas constant requis pour les cadres animés`);
                 }
             }
-            if (JSON.stringify(tags) !== JSON.stringify([...m.animations].sort()) ||
-                JSON.stringify(tags) !== JSON.stringify(Object.keys(table.animations ?? {}).sort()) ||
-                (key.endsWith('-heros') || key === 'p02-pestouille') && tags.length === 0) {
-                errors.tags.push(`${key} : liste des tags incomplète`);
+            const livres = [...source].filter(([, e]) => e.livre !== false).map(([id]) => id).sort();
+            const refs = [...source.keys()].sort();
+            const refIds = Object.keys(refSheet.frames).sort();
+            if (JSON.stringify(refIds) !== JSON.stringify(refs) || JSON.stringify(refIds) !== JSON.stringify([...reference.cadres].sort())) {
+                errors.provenance.push(`${key} : les cadres de référence doivent couvrir toutes les découpes`);
             }
-            for (const [name, tag] of Object.entries(m.tags ?? {})) if (!tag.frames.length || tag.frames.length !== tag.durations.length
-                || tag.frames.some(id => !Object.hasOwn(sheet.frames, id)) || tag.durations.some(d => !Number.isFinite(d) || d <= 0) ||
-                JSON.stringify(tag.frames) !== JSON.stringify(table.animations?.[name]?.frames.map(id => `sprite-${id}`))) {
-                errors.tags.push(`${key}/${name} : cadre ou durée invalide`);
+            const ids = Object.keys(sheet.frames).sort();
+            if (JSON.stringify(ids) !== JSON.stringify([...m.cadres].sort())) errors.manifestes.push(`${key} : liste des cadres incohérente`);
+            if (JSON.stringify(ids) !== JSON.stringify(livres)) {
+                errors.provenance.push(`${key} : les cadres livrés doivent couvrir exactement les découpes livrables`);
             }
-            if (JSON.stringify(frames.map(([id]) => id).sort()) !== JSON.stringify([...m.cadres].sort())) errors.manifestes.push(`${key} : liste des cadres incohérente`);
+            const animationsSource = table.animations ?? {};
+            const animationsLivrees = Object.fromEntries(Object.entries(animationsSource).filter(([, tag]) =>
+                tag.frames.some(id => source.get(`sprite-${id}`)?.livre !== false)));
+            verifierTags(m, sheet, animationsLivrees, key, errors);
+            if (livres.length === refs.length) {
+                if (JSON.stringify(m) !== JSON.stringify(reference) || JSON.stringify(sheet) !== JSON.stringify(refSheet)) {
+                    errors.manifestes.push(`${key} : la référence et la livraison devraient avoir les mêmes métadonnées`);
+                }
+            } else {
+                verifierTags(reference, refSheet, animationsSource, `${key} (référence)`, errors);
+            }
             let image: ReturnType<typeof pngAlpha> | undefined;
             try { image = pngAlpha(readFileSync(join(root, remap(m.atlas)))); }
             catch (error) { errors.alpha.push(`${key}.png : ${String(error)}`); }
@@ -172,16 +199,23 @@ export function checkAssets(root: string): Checks {
                 const webp = webpDimensions(readFileSync(join(root, publicPath, `${key}.webp`)));
                 if (webp.w !== w || webp.h !== h) errors.cadres.push(`${key}.webp : dimensions différentes du JSON`);
             } catch (error) { errors.alpha.push(`${key}.webp : ${String(error)}`); }
-            if (image && (image.width !== w || image.height !== h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON`);
+            const refSize = refSheet.meta.size;
+            if (image && (image.width !== refSize.w || image.height !== refSize.h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON de référence`);
             const origins = new Map(provenance.filter(entry => entry.atlas === m.atlas).map(entry => [entry.id, entry]));
-            if (m.cadres.length !== source.size) errors.provenance.push(`${key} : nombre de découpes différent du nombre de cadres`);
             for (const [id, frame] of frames) {
                 if (!origins.has(id) || !source.has(id)) errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
                 if (!bounds(frame.frame, w, h)) errors.cadres.push(`${key}/${id} : cadre hors atlas`);
+                if (!(frame.duration > 0)) errors.tags.push(`${key}/${id} : durée de cadre invalide`);
+            }
+            for (const [id, frame] of Object.entries(refSheet.frames)) {
+                if (!Object.hasOwn(sheet.frames, id) && (!origins.has(id) || !source.has(id))) {
+                    errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
+                }
+                if (!bounds(frame.frame, refSize.w, refSize.h)) errors.cadres.push(`${key}/${id} : cadre hors atlas de référence`);
                 else if (image && (source.get(id)?.detoure ?? table.detoure) && !alphaIn(frame.frame, image)) {
                     errors.alpha.push(`${key}/${id} : pixels transparents et opaques attendus`);
                 }
-                if (!(frame.duration > 0)) errors.tags.push(`${key}/${id} : durée de cadre invalide`);
+                if (!(frame.duration > 0)) errors.tags.push(`${key}/${id} : durée de cadre de référence invalide`);
             }
         } catch (error) { errors.manifestes.push(`${path} : ${String(error)}`); }
     }

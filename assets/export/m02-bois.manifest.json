@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.m02-bois",
+ "source": "assets/source/m02-bois.decoupe.json",
+ "atlas": "public/assets/m02-bois.png",
+ "frames": "public/assets/m02-bois.json",
+ "pixelScale": 1,
+ "palette": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "cadres": [
+  "sprite-cadre-bois"
+ ],
+ "license": "CC-BY-4.0 (dessins de David Sevin)"
+}

@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { canEnter, gridRoute, newGame, step } from '@pestouille/engine';
 import { defaults } from '../../apps/web/options';
 import { Panel } from '../../apps/web/ui';
+import { rejeu } from '../../apps/web/rejeu';
 import { data, playSlice } from './slice-bot';
 
 class ElementTemoin {
@@ -13,6 +14,12 @@ class ElementTemoin {
     readonly classList = { add: vi.fn() };
     readonly controls: Map<string, ElementTemoin> = new Map();
     textContent = '';
+    get childElementCount(): number { return this.children.length; }
+    toggleAttribute(key: string, force: boolean): void {
+        if (force) this.setAttribute(key, '');
+        else this.removeAttribute(key);
+    }
+    removeAttribute(key: string): void { Reflect.deleteProperty(this.attributes, key); }
 
     constructor(readonly tag: string) {}
     setAttribute(key: string, value: string): void { this.attributes[key] = value; }
@@ -77,7 +84,7 @@ it.each([
     const contenu = fiche.descendants();
     expect(contenu.filter(element => element.tag === 'p').length).toBeGreaterThan(0);
     expect(contenu.some(element => element.tag === 'strong')).toBe(false);
-    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['case-inventaire', 'panneau-dialogue']);
+    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['panneau-dialogue']);
     expect(fiche.dataset).not.toHaveProperty('interlocuteur');
 });
 
@@ -105,4 +112,41 @@ it('la fresque démarre sans quête annexe, montre son motif et autorise la clé
     expect(indices()).toEqual([]);
     expect(accesCle()).toBe(true);
     expect(gridRoute(etat, data, 'temple.blocks')?.length).toBeGreaterThan(0);
+});
+
+it('Églantine et Aubépin ont leur grand portrait et le nom dans le bandeau du parchemin', () => {
+    const { panel, fiche } = interfaceTemoin();
+    const start = newGame(data, 'portrait');
+    for (const [state, portrait, nom] of [
+        [start, 'eglantine-portrait', 'Églantine'],
+        [{ ...start, activeQuestEvent: 'doyen_choix' }, 'aubepin-portrait', 'Aubépin']
+    ] as const) {
+        panel.ouvrir('dialogue', state, data);
+        const portraits = fiche.descendants().filter(el => el.dataset.sprite === portrait);
+        expect(portraits).toHaveLength(1);
+        const bandeau = fiche.descendants().find(el => el.tag === 'strong');
+        expect(bandeau).toMatchObject({ className: 'nom-interlocuteur' });
+        expect(bandeau?.textContent).toContain(nom);
+        expect(fiche.descendants().some(el => el.dataset.sprite === 'panneau-dialogue')).toBe(true);
+    }
+});
+
+
+it('les trois fiches sont des modales à cadre bois avec leurs commandes et contenus propres', () => {
+    const { panel, fiche } = interfaceTemoin();
+    for (const id of ['inventaire', 'recrutement', 'victoire'] as const) {
+        const { state, cible } = rejeu(id, data);
+        panel.ouvrir(id, state, data, cible);
+        expect(fiche.attributes).toMatchObject({ 'data-modale': '', role: 'dialog', 'aria-modal': 'true' });
+        const contenu = fiche.descendants();
+        expect(contenu.some(el => el.dataset.sprite === 'cadre-bois')).toBe(true);
+        if (id === 'recrutement') {
+            expect(contenu.filter(el => el.tag === 'button').map(el => el.attributes['data-recruter'])).toEqual(['oui', 'non']);
+            expect(contenu.flatMap(el => el.dataset.sprite ?? [])).toEqual(expect.arrayContaining(['bouton-oui', 'bouton-non']));
+        } else {
+            expect(contenu.some(el => el.tag === 'button' && el.textContent === 'Fermer')).toBe(true);
+            const liste = contenu.find(el => el.tag === 'ul');
+            expect(liste?.childElementCount).toBeGreaterThan(id === 'inventaire' ? 7 : 2);
+        }
+    }
 });

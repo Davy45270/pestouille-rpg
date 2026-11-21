@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { battleFeedback, coverZoom, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
+import { battleFeedback, battleFormation, coverZoom, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH } from './layout';
 import { assetUrl, atlases, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, redrawn, texture } from './sprites';
 
 export class GameView extends Phaser.Scene {
@@ -13,7 +13,8 @@ export class GameView extends Phaser.Scene {
     private cameraFrame: (() => void) | undefined;
     reduced = false;
 
-    constructor(private readonly gameData: GameData, private readonly ready: () => void) { super('vue'); }
+    constructor(private readonly gameData: GameData, private readonly ready: () => void,
+        private readonly battleInsets: () => { top: number; bottom: number } = () => ({ top: 0, bottom: 0 })) { super('vue'); }
 
     preload(): void {
         for (const { key } of atlases) this.load.atlas(key, assetUrl(`${key}.webp`), assetUrl(`${key}.json`));
@@ -195,55 +196,44 @@ export class GameView extends Phaser.Scene {
         const battle = s.battle;
         if (!battle) return;
         this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
-        const formation: { sprite: Phaser.GameObjects.Sprite; column: number; y: number; size: number; scale?: number }[] = [];
-        battle.units.filter(u => u.team === 'player').forEach((u, i) => {
+        const heroes = battle.units.filter(u => u.team === 'player').map(u => {
             const art = heroArt(u.id);
             const pose = u.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             const name = pose?.frame.slice('sprite-'.length) ?? art?.profile ?? foeArt(u.definitionId);
-            const sprite = this.sprite(name, 0, 0, 83);
+            const sprite = this.sprite(name, 0, 0, 83).setDepth(1);
             if (pose) sprite.setFlipX(pose.flip);
             const idle = pose?.animation ?? art?.idle;
             if (idle && !this.reduced) sprite.play(idle);
-            const placement = { sprite, column: 0.16 + (i % 2) * 0.21, y: 246 + Math.floor(i / 2) * 68,
-                size: 98, scale: pose?.scale ?? 1 };
-            formation.push(placement);
-            if (u.hp <= 0) { sprite.setAlpha(0.3).stop(); return; }
-            if (this.reduced || action?.type !== 'battle' || !idle) return;
+            if (u.hp <= 0) return sprite.setAlpha(0.3).stop();
+            if (this.reduced || action?.type !== 'battle' || !idle) return sprite;
             const { strikes, hit } = battleFeedback(events, u.id);
             const breath = action.commands.some(c => c.actorId === u.id && c.type === 'skill' && c.skillId === this.gameData.presentation?.breath);
             const reaction = strikes ? (breath ? 'breath' : 'attack') : hit ? 'hurt' : undefined;
             const reactionPose = pose && reaction ? pestouillePose(this.facing, reaction) : undefined;
             const animation = reactionPose?.animation ?? (!pose && strikes ? `m01-heros/${u.id}/attack` : undefined);
             if (animation) {
-                placement.scale = reactionPose?.scale ?? placement.scale;
-                sprite.once('animationcomplete', () => {
-                    sprite.play(idle);
-                    if (pose && placement.scale !== pose.scale) {
-                        sprite.setScale(sprite.scaleX * pose.scale / placement.scale);
-                        placement.scale = pose.scale;
-                    }
-                });
+                sprite.once('animationcomplete', () => { sprite.play(idle); });
                 sprite.play({ key: animation, repeat: 0 });
             }
+            return sprite;
         });
-        battle.units.filter(u => u.team === 'enemy').forEach((u, i) => {
-            if (u.hp <= 0) return;
-            const size = u.boss ? 340 : 115;
-            const sprite = this.sprite(foeArt(u.definitionId, u.id), 0, 0, size);
-            formation.push({ sprite, column: u.boss ? 0.75 : 0.62 + (i % 2) * 0.23, y: u.boss ? 313 : 248 + (i % 3) * 31, size });
-        });
+        const enemies = battle.units.filter(u => u.team === 'enemy' && u.hp > 0).map(u => ({
+            sprite: this.sprite(foeArt(u.definitionId, u.id), 0, 0, 115), boss: u.boss
+        }));
         this.cameraFrame = () => {
             const camera = this.cameras.main;
             const zoom = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
-            const visibleWidth = camera.width / zoom;
+            const formation = battleFormation(camera.width, camera.height, this.battleInsets());
             camera.setZoom(zoom).centerOn(WIDTH / 2, HEIGHT / 2);
-            for (const { sprite, column, y, size, scale = 1 } of formation) {
-                sprite.setPosition(WIDTH / 2 + (column - 0.5) * visibleWidth, y);
-                // Deux camps visibles également en portrait, même devant un grand boss.
-                const fittedSize = Math.min(size, visibleWidth * (size > 150 ? 0.46 : 0.20));
-                const frame = sprite.texture.get(sprite.frame.name);
-                sprite.setScale(fittedSize / Math.max(frame.realWidth, frame.realHeight) * scale);
-            }
+            const place = (sprite: Phaser.GameObjects.Sprite, { x, bottom, size }: ReturnType<typeof formation.hero>): void => {
+                const frame = sprite.frame;
+                const scale = size / (zoom * Math.max(frame.realWidth, frame.realHeight));
+                const y = bottom - (1 - sprite.originY) * frame.realHeight * scale * zoom;
+                sprite.setPosition(WIDTH / 2 + (x - camera.width / 2) / zoom, HEIGHT / 2 + (y - camera.height / 2) / zoom);
+                sprite.setScale(scale);
+            };
+            enemies.forEach(({ sprite, boss }, i) => { place(sprite, formation.enemy(i, boss, enemies.length)); });
+            heroes.forEach((sprite, i) => { place(sprite, formation.hero(i)); });
         };
     }
 

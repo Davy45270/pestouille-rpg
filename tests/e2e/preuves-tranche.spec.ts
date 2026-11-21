@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import type { GameAction, ReplayLog } from '@pestouille/engine';
-import { demarrer, jouerCommande, ouvrirMenu } from './outils';
+import { activer, demarrer, jouerCommande, ouvrirMenu } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 
@@ -67,6 +67,11 @@ test.beforeAll(async ({ browser }, info) => {
             const n = await page.evaluate(() => (window as unknown as { __lignesE2e: string[] }).__lignesE2e.length);
             const stable = n === compte; compte = n; return stable;
         }, { timeout: 10_000, intervals: [300] }).toBe(true);
+        const victoire = page.locator('#fiche[data-ecran="victoire"]');
+        if (await victoire.isVisible()) {
+            await activer(page, info, victoire.getByRole('button', { name: 'Fermer' }));
+            await expect(victoire).toBeHidden();
+        }
         const node = await body.getAttribute('data-node') ?? '';
         const releve: Releve = {
             index, action, node, mode: await body.getAttribute('data-mode') ?? '',

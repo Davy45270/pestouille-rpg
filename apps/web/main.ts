@@ -37,7 +37,10 @@ const view = new GameView(data, () => {
     view.render(state);
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     document.body.dataset.pret = 'oui';
-});
+}, () => ({
+    top: document.querySelector<HTMLElement>('#combattants')!.offsetHeight + 8,
+    bottom: document.querySelector<HTMLElement>('#hud')!.offsetHeight + 8
+}));
 const panel = new Panel(document.querySelector<HTMLElement>('#panneau')!, apply, moveDirection, lancerIntroduction, options, configure, etape ? undefined : terminerGeste);
 
 function configure(next: Options): void {
@@ -56,8 +59,8 @@ function configure(next: Options): void {
 
 function draw(action?: GameAction, events?: readonly BattleEvent[]): void {
     if (!state) return;
-    if (ready) view.render(state, action, events);
     panel.render(state, data);
+    if (ready) view.render(state, action, events);
 }
 
 function apply(action: GameAction): void {

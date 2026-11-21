@@ -57,7 +57,7 @@ export function spriteImage(name: string, label = ''): HTMLElement {
 
 export const heroIds = ['pestouille', 'lila', 'borin', 'nox'] as const;
 export const heroes = {
-    pestouille: { profile: 'pestouille-cote-a', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'p02-pestouille/pestouille/walk', idle: 'p02-pestouille/pestouille/idle' },
+    pestouille: { profile: 'pestouille-cote-a', portrait: 'pestouille-portrait', mini: 'mini-pestouille', walk: 'pestouille-east/pestouille/walk', idle: 'pestouille-east/pestouille/idle' },
     lila: { profile: 'lila-cote-a', portrait: 'lila-portrait', mini: 'mini-lila', walk: 'm01-heros/lila/walk', idle: 'm01-heros/lila/idle' },
     borin: { profile: 'borin-cote-a', portrait: 'borin-portrait', mini: 'mini-borin', walk: 'm01-heros/borin/idle', idle: 'm01-heros/borin/idle' },
     nox: { profile: 'nox-cote-a', portrait: 'nox-portrait', mini: 'mini-nox', walk: 'm01-heros/nox/walk', idle: 'm01-heros/nox/idle' }
@@ -139,7 +139,7 @@ export const menuArt = {
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',
-    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
+    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'cadre-bois', 'bouton-oui', 'bouton-non', 'aubepin-portrait', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
     'metier-guerrier', 'metier-mage', 'metier-eclaireur', 'metier-sage'] as const;
 
 export const usedTextures: readonly string[] = [

@@ -1002,8 +1002,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.json",
-   "sha256": "fe7a2e91e943295857a753d3aa62a455584d930efc9ee9dcf24e740988a9b7d5",
-   "octets": 7555,
+   "sha256": "f21a64f367a56bee6a7dd995e305265e8de8786ed59a38298d18d9ab0bad9f17",
+   "octets": 3320,
    "origine": [
     "planche"
    ],
@@ -1016,7 +1016,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 12
   },
   {
    "fichier": "public/assets/p02-pestouille.png",
@@ -1038,8 +1038,8 @@
   },
   {
    "fichier": "public/assets/p02-pestouille.webp",
-   "sha256": "53c8fac46ecbc377207c33b7a0277ce7f00952bdafc7522daf5d3b0f314f6001",
-   "octets": 98362,
+   "sha256": "79b955a175f816423b2eef9702407cd44198a8d4b11f0c408a1e58ed3744c424",
+   "octets": 41350,
    "origine": [
     "planche"
    ],
@@ -1052,7 +1052,7 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ],
-   "cadres": 28
+   "cadres": 12
   },
   {
    "fichier": "public/assets/redessine/cristal-luciole.png",
@@ -2802,6 +2802,276 @@
     }
    ],
    "cadres": 19
+  },
+  {
+   "fichier": "public/assets/m01-dialogue.json",
+   "sha256": "7ab73fd48c4a8613f1b3d13a55d1517337349b7fe8c07aab6fe3a6be6c2b7fa0",
+   "octets": 464,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/m01-dialogue.png",
+   "sha256": "b8664a3b633fc2888b9690d8d237fc3aed41fad6a8b5ce147ba36c03cbdaf3e0",
+   "octets": 39194,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/m01-dialogue.webp",
+   "sha256": "9e870277dde2b3430c6433bf3a9f828da9f0b4a5c4827f4b4c706c8c6050c031",
+   "octets": 17450,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/m01-dialogue.json",
+   "sha256": "7ab73fd48c4a8613f1b3d13a55d1517337349b7fe8c07aab6fe3a6be6c2b7fa0",
+   "octets": 464,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/m01-dialogue.manifest.json",
+   "sha256": "ba054e973c9867e363fde637aa7e7277ff2f5f4f5e075d38ef86f23efc24476f",
+   "octets": 494,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/m02-bois.json",
+   "sha256": "a77418a627e18258b496c1b9e938671dfc7af2a66191a49285266ca631d0a8f4",
+   "octets": 450,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/m02-bois.png",
+   "sha256": "8ae5e49b4e099601b490bf4b5897d8c1ea9647aff9cc626f9c6856d85deeae09",
+   "octets": 48358,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/m02-bois.webp",
+   "sha256": "cb08c92a672c3d047edce695504048e8bfd7e2e15c9f9c2254d4ac27d1cb6305",
+   "octets": 20546,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/m02-bois.json",
+   "sha256": "a77418a627e18258b496c1b9e938671dfc7af2a66191a49285266ca631d0a8f4",
+   "octets": 450,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/m02-bois.manifest.json",
+   "sha256": "18e33ae0fb3e1ebd7421f688832accef85debd0c90e58f1943d297548fd0d135",
+   "octets": 473,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
+     "sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/e04-recrutement.json",
+   "sha256": "ac336dc183fa4334f55d62b6540aff9d2570d7d29ea8f73502346eb560bc23b7",
+   "octets": 704,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "public/assets/e04-recrutement.png",
+   "sha256": "72f052c688193a433ab513ea3ca6b2d10c1c6cb1ef9a2c13d4e569c6eacd5c3d",
+   "octets": 8859,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "public/assets/e04-recrutement.webp",
+   "sha256": "6ebaae0ca444da368d5fbfbbe91e1874a799fa146d47a33dd18bac8058a11523",
+   "octets": 4828,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/e04-recrutement.json",
+   "sha256": "ac336dc183fa4334f55d62b6540aff9d2570d7d29ea8f73502346eb560bc23b7",
+   "octets": 704,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/e04-recrutement.manifest.json",
+   "sha256": "34498691ca50a3c8dd67354539abc1c6047631e720b3bc041621926b925a7349",
+   "octets": 523,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "CC-BY-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+     "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
+    }
+   ],
+   "cadres": 2
   }
  ]
 }

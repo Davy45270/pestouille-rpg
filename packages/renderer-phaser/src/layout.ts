@@ -30,3 +30,33 @@ export function battleFeedback(events: readonly BattleEvent[], id: string): { st
         hit: events.some(event => event.targetId === id && event.type === 'damage')
     };
 }
+
+/** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case, même pendant une animation. */
+export function battleFormation(width: number, height: number, insets: { top: number; bottom: number }) {
+    const zoom = coverZoom(width, height, WIDTH, HEIGHT);
+    const target = Math.min(196 * zoom, width * 0.4);
+    const columns = target * 4 + 24 <= width ? 4 : 2;
+    const rows = 4 / columns;
+    const gap = 8;
+    const arenaBottom = height - insets.bottom - gap;
+    const space = Math.max(1, arenaBottom - insets.top);
+    const size = Math.min(target, Math.max(1, (space - gap * rows) / rows));
+    const heroTop = arenaBottom - (size + gap) * rows + gap;
+    return {
+        hero: (index: number) => ({
+            x: ((index % columns) + 0.5) * width / columns,
+            bottom: heroTop + Math.floor(index / columns) * (size + gap) + size,
+            size
+        }),
+        enemy: (index: number, boss: boolean, count: number) => {
+            const size = boss
+                ? Math.min(680 * zoom, width * 0.92, Math.max(1, height - insets.top - gap))
+                : Math.min(230 * zoom, width * 0.4, width / count, space);
+            return {
+                x: boss ? (columns === 4 ? width - size / 2 - gap : width / 2) : (index + 0.5) * width / count,
+                bottom: insets.top + size,
+                size
+            };
+        }
+    };
+}
