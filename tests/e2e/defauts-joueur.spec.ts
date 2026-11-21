@@ -1,0 +1,139 @@
+import { expect, test, type Locator } from '@playwright/test';
+import { ecran, ouvrir, type BoiteSprite } from './ecrans-outils';
+
+const formats = [
+    { width: 390, height: 844 },
+    { width: 360, height: 640 },
+    { width: 1280, height: 800 }
+];
+
+function intersection(a: BoiteSprite, b: BoiteSprite): number {
+    return Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x))
+        * Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+}
+
+async function boite(element: Locator): Promise<BoiteSprite> {
+    const mesure = await element.boundingBox();
+    if (!mesure) throw new Error(`Boîte absente : ${element}`);
+    return mesure;
+}
+
+test('[D1] les fonds de la forêt sont sans personnages et les sprites restent distincts', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        for (const rejeu of [
+            'foret', 'pont', 'camp-inventaire', 'butin-camp', 'bestiaire', 'envol-village',
+            'course-foret', 'sommeil-camp', 'marche-nord', 'marche-sud', 'marche-est', 'marche-ouest'
+        ]) {
+            await ouvrir(page, { id: rejeu, chemin: `/?rejeu=${rejeu}`, attendre: 'body[data-node^="forest."] #scene canvas' });
+            if (rejeu === 'foret') await expect(page.locator('body')).toHaveAttribute('data-node', 'forest.camp');
+            const fond = () => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.sprites()
+                .map(({ cle }) => cle.replace(/^sprite-/u, '')).filter(cle => cle.startsWith('fond-')));
+            await expect.poll(fond).toHaveLength(1);
+            expect.soft(await fond(), rejeu).toEqual([expect.stringMatching(/^fond-(village|foret|temple)$/u)]);
+            const rendu = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites());
+            expect(rendu).toBeTruthy();
+            if (!rendu) continue;
+            const heros = rendu.units.filter(({ team }) => team === 'hero').map(sprite => sprite.affiche ?? sprite);
+            expect(heros).toHaveLength(4);
+            const canevas = { x: 0, y: 0, width: rendu.width, height: rendu.height };
+            for (const sprite of [...heros, ...rendu.landmarks]) {
+                expect(intersection(sprite, canevas) / (canevas.width * canevas.height), rejeu).toBeLessThanOrEqual(.25);
+            }
+            for (const [index, hero] of heros.entries()) {
+                for (const autre of heros.slice(index + 1)) expect(intersection(hero, autre), rejeu).toBe(0);
+            }
+        }
+    }
+});
+
+test('[D2] les six commandes du Roncier sont visibles et atteignables sans défilement', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        await ouvrir(page, ecran('boss'));
+        const commandes = page.locator('#actions .commandes-principales button');
+        const mesures = await commandes.evaluateAll(boutons => boutons.map(bouton => {
+            const { left, top, right, bottom, width, height } = bouton.getBoundingClientRect();
+            const rognages: string[] = [];
+            for (let parent = bouton.parentElement; parent; parent = parent.parentElement) {
+                const style = getComputedStyle(parent);
+                const cadre = parent.getBoundingClientRect();
+                const x = cadre.left + parent.clientLeft;
+                const y = cadre.top + parent.clientTop;
+                if ((style.overflowX !== 'visible' && (left < x || right > x + parent.clientWidth))
+                    || (style.overflowY !== 'visible' && (top < y || bottom > y + parent.clientHeight))) {
+                    rognages.push(parent.id || parent.tagName);
+                }
+            }
+            const cible = document.elementFromPoint(left + width / 2, top + height / 2);
+            return { commande: bouton.textContent?.trim(), left, top, right, bottom, width, height, rognages, atteint: bouton.contains(cible) };
+        }));
+        expect.soft(mesures.map(m => m.commande)).toEqual(['Attaque', 'Compétence', expect.stringMatching(/^Objet\b/u), 'Défense', 'Apaiser', 'Fuite']);
+        for (const { commande, left, top, right, bottom, width, height, rognages, atteint } of mesures) {
+            const contexte = `${format.width}×${format.height}, ${commande}`;
+            expect.soft(Math.min(left, top, format.width - right, format.height - bottom), contexte).toBeGreaterThanOrEqual(0);
+            expect.soft(rognages, contexte).toEqual([]);
+            expect.soft(atteint, contexte).toBe(true);
+            expect.soft(Math.min(width, height), contexte).toBeGreaterThanOrEqual(44);
+        }
+    }
+});
+
+test('[D3] Oui et Non affichent uniquement le mot dessiné et gardent leur nom accessible', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        await ouvrir(page, ecran('recrutement'));
+        for (const nom of ['Oui', 'Non']) {
+            const bouton = page.getByRole('button', { name: nom, exact: true });
+            await expect(bouton).toBeVisible();
+            const libelles = await bouton.locator('span:not(.illustration):visible').evaluateAll(spans => spans
+                .filter(span => span.textContent?.trim()).map(span => {
+                    const { width, height } = span.getBoundingClientRect();
+                    return { texte: span.textContent, width, height };
+                }));
+            expect.soft(libelles, nom).toEqual([]);
+            const sprite = bouton.locator(`[data-sprite="bouton-${nom.toLowerCase()}"]`);
+            const { hauteur, opacite, atteint } = await sprite.evaluate(el => {
+                const { x, y, width, height } = el.getBoundingClientRect();
+                const cible = document.elementFromPoint(x + width / 2, y + height / 2);
+                return { hauteur: height, opacite: getComputedStyle(el).opacity, atteint: cible === el || cible === el.closest('button') };
+            });
+            expect.soft(hauteur, nom).toBeGreaterThanOrEqual(40);
+            expect.soft(opacite, nom).toBe('1');
+            expect.soft(atteint, nom).toBe(true);
+        }
+    }
+});
+
+test('[D4] les panneaux laissent la place au contenu et la victoire affiche les gains effectifs', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        for (const rejeu of ['inventaire', 'victoire', 'recrutement', 'boss']) {
+            await ouvrir(page, ecran(rejeu));
+            await expect.soft(page.locator('[data-sprite="cadre-bois"]:visible'), rejeu).toHaveCount(0, { timeout: 500 });
+            if (rejeu === 'boss') continue;
+            const panneau = page.getByRole('dialog');
+            const contenu = panneau.locator('.contenu-modale');
+            expect.soft((await boite(contenu)).width / (await boite(panneau)).width, rejeu).toBeGreaterThanOrEqual(.90);
+            if (rejeu === 'victoire') {
+                const gains = await contenu.locator('.recompenses li').allTextContents();
+                expect(gains.length).toBeGreaterThan(0);
+                expect.soft(gains.filter(gain => /(?:^|\s)0\s+\S|[×x]\s*0(?:\s|$)/u.test(gain))).toEqual([]);
+            }
+        }
+    }
+});
+
+test('[D5] Jouer et Continuer mesurent au moins 44 par 44 pixels CSS', async ({ page }) => {
+    for (const format of formats) {
+        await page.setViewportSize(format);
+        await ouvrir(page, ecran('titre'));
+        const personnages = await boite(page.locator('#portraits'));
+        for (const nom of ['Jouer', 'Continuer']) {
+            const bouton = await boite(page.getByRole('button', { name: nom, exact: true }));
+            const contexte = `${format.width}×${format.height}, ${nom}`;
+            expect.soft(Math.min(bouton.width, bouton.height), contexte).toBeGreaterThanOrEqual(44);
+            expect.soft(intersection(bouton, personnages), contexte).toBe(0);
+        }
+    }
+});
