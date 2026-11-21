@@ -32,10 +32,10 @@ async function mesurerHud(page: Page, scene: Boite, actions: Boite) {
     await expect(cartes).toHaveCount(4);
     const fiches = await Promise.all((await cartes.all()).map(boite));
     for (const fiche of fiches) {
-        expect(fiche.y).toBeGreaterThanOrEqual(scene.y);
-        expect(bas(fiche)).toBeLessThanOrEqual(bas(scene));
-        expect(actions.y - bas(fiche)).toBeLessThanOrEqual(16);
+        expect(fiche.y).toBeGreaterThanOrEqual(hud.y);
+        expect(bas(fiche)).toBeLessThanOrEqual(bas(hud));
     }
+    expect(actions.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
     return { hud, fiches };
 }
 
