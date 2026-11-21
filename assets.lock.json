@@ -1,0 +1,799 @@
+{
+  "assets": [
+    {
+      "assetId": "asset-image-pestouille-rpg-tuiles-0001",
+      "assetVersion": "1",
+      "path": "assets/cartes/tuiles.png",
+      "role": "image",
+      "scene": "assets/cartes/tuiles.png",
+      "sha256": "5c1e7de3012639fefdfe01af820191891910da000483eef34689f30f6f313718"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-boule-de-f-0001",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-boule-de-feu.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-boule-de-feu.png",
+      "sha256": "c2e2c0c41779aa854695bf6e605804e6f180718dad56c34e3c63c753a59e7db5"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0001",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-a.png",
+      "sha256": "a8579ab5181bf34543fd6d12d34b299098f37f43fd930ee568c2134dac870ad7"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0002",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-b.png",
+      "sha256": "727001214b75e665ba313d72560c41a9ffb96b9e0172a82141afe8f1f35bb138"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0003",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-c.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-attaque-c.png",
+      "sha256": "0fbfb7675e61b1af8cbbd836eaa05f78a6a63bbd6836b4fe52fa953a9c0fd91e"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0004",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-course-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-course-a.png",
+      "sha256": "ef150812c5ca583ce1b4ac15f1c728bb81d5e7c5ba861c517107ac2dab5d2dfd"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0005",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-course-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-course-b.png",
+      "sha256": "b9e100f92e3c75c6889ad659089eed5d7ac5b62e117ed0d6909e27a5b20e90a2"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0006",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-course-c.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-course-c.png",
+      "sha256": "50b2517337d4eb3e23e625759a063fb7009a8b14c222801099d1798706ad2679"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0007",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-course-d.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-course-d.png",
+      "sha256": "9a7c500196040196cb12c34b3ea6f148510c9abafdb3c2bc3a8c6dda9d1f3f77"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0008",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-degats-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-degats-a.png",
+      "sha256": "a7d024a4dae92b68d4d31004e13d0587e79dfb50d5d94bcab36270a1c8829a6c"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0009",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-degats-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-degats-b.png",
+      "sha256": "fe25461ce2304673a73a261c19f528b5f63ac335aae410eb7d1c7daeee479896"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0010",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-bouderie.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-bouderie.png",
+      "sha256": "b5e70d736d6b613eb6089b49473a36a611cd61049da2fdb4a68242e89a78653e"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0011",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-colere.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-colere.png",
+      "sha256": "2b34c176da46e89166a093a8af0b3e8f02ece9b4482a351b019ddc546897be40"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0012",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-joie.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-joie.png",
+      "sha256": "b02bd7d38dc1584a6a83b8e56d50f295ca6b049ffef8354a3701ee3b50084bbc"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0013",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-mefiance.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-mefiance.png",
+      "sha256": "70bcda163e376ffa20c9afb9240306d8130ff79294c1104f8e5eac991b9a4482"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0014",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-sommeil.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-sommeil.png",
+      "sha256": "6bf7a5717bd4f2476e197d5ddac414dbda3e614a7f43c80907e0b05a23bfe810"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0015",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-surprise.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-expression-surprise.png",
+      "sha256": "0eb1bd40895f635a6d7094543ebb5409e71fd27deeaf3be833b3eff9744be8c9"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0016",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-a.png",
+      "sha256": "549a05e3723f04ea1d03612b87609a404ed29b7b0f537b360c8570b71e5eaede"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0017",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-b.png",
+      "sha256": "5cd67a5fbc3e9f10af16361ef80cd9f78325857adc8e7f940465a98e73bb249a"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0018",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-c.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-c.png",
+      "sha256": "741e8b7794776fc2aec61f9330f4cf106239a009e7fe1670960d032e37cb33b2"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0019",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-d.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-marche-d.png",
+      "sha256": "376ae1917aa575b10ce220d99a3dcbbbd960aff6f49da3735ac42b892506eb12"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0020",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-repos-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-repos-a.png",
+      "sha256": "67504ccd04a2b894c3ad85cdd86913a8dcb1c7a5a541b2c8ff0fa4a1f58db5b8"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0021",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-repos-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-repos-b.png",
+      "sha256": "8b171b1c5de5f2cc7530fffcca32289d091a239ceded1d265b88dd4dd0eaaa57"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0022",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-souffle.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-souffle.png",
+      "sha256": "1cffa0b3f8f244884433150a74592e0bf9a75d195a9ee7ec0c653fac0dbf0f1c"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0023",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-victoire-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-victoire-a.png",
+      "sha256": "245b89bf5758806d1df3696a67ef035e6bfaf48ee50099f262dfcfb7b753b733"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0024",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-victoire-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-victoire-b.png",
+      "sha256": "ef19db6cfe321a9dda8c9f5f02d83904636632262b9767c6644e42de24350534"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0025",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-a.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-a.png",
+      "sha256": "847d7b5e11f419608a6b070d306a432049d1440a0bc0fa3fa76ffeaa9b9a4c3d"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0026",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-b.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-b.png",
+      "sha256": "2d9f7b4ac62fab7a262d2054cca53f656958e5b89736e15f1ab5463d5d6f8fb2"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-pestouille-0027",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-c.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-pestouille-vol-c.png",
+      "sha256": "ce081edb6d51df0ab595f08490cce9761414adf5a839a1824cb5e8856a6e1802"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-sprite-trainee-so-0001",
+      "assetVersion": "1",
+      "path": "assets/cutouts/p02-pestouille/sprite-trainee-souffle.png",
+      "role": "image",
+      "scene": "assets/cutouts/p02-pestouille/sprite-trainee-souffle.png",
+      "sha256": "51c2c4cbab6e0da00f304b37598568bc1e2ea92e90d7df2a9637c9afc94c3c27"
+    },
+    {
+      "assetId": "asset-image-e03-interface-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e03-interface.png",
+      "role": "atlas",
+      "scene": "assets/export/e03-interface.json",
+      "sha256": "d1e992aefa13d9e0d0a978b0a89856a81c72a460c0c8eb437fcd60201fc77670"
+    },
+    {
+      "assetId": "asset-image-e03-menu-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e03-menu.png",
+      "role": "atlas",
+      "scene": "assets/export/e03-menu.json",
+      "sha256": "1db6581d25ff2a4b4cbf69cf1d86a1d4ede80b9cfc5dbad4c25b429cc02414ad"
+    },
+    {
+      "assetId": "asset-image-e03-objets-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e03-objets.png",
+      "role": "atlas",
+      "scene": "assets/export/e03-objets.json",
+      "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    },
+    {
+      "assetId": "asset-image-e03-personnages-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e03-personnages.png",
+      "role": "atlas",
+      "scene": "assets/export/e03-personnages.json",
+      "sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd"
+    },
+    {
+      "assetId": "asset-image-e03-portraits-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e03-portraits.png",
+      "role": "atlas",
+      "scene": "assets/export/e03-portraits.json",
+      "sha256": "42e804220e8bdb77afaf21e862e8906bc33e2e829d1aa0934ba191fb43b26956"
+    },
+    {
+      "assetId": "asset-image-e04-boss-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e04-boss.png",
+      "role": "atlas",
+      "scene": "assets/export/e04-boss.json",
+      "sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c"
+    },
+    {
+      "assetId": "asset-image-e04-heros-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e04-heros.png",
+      "role": "atlas",
+      "scene": "assets/export/e04-heros.json",
+      "sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61"
+    },
+    {
+      "assetId": "asset-image-e04-icones-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e04-icones.png",
+      "role": "atlas",
+      "scene": "assets/export/e04-icones.json",
+      "sha256": "dedc1417633c9b11d795ee28fa606ce0a3c15371a50675e7197f8edb16278998"
+    },
+    {
+      "assetId": "asset-image-e04-monstres-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e04-monstres.png",
+      "role": "atlas",
+      "scene": "assets/export/e04-monstres.json",
+      "sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209"
+    },
+    {
+      "assetId": "asset-image-e04-portraits-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e04-portraits.png",
+      "role": "atlas",
+      "scene": "assets/export/e04-portraits.json",
+      "sha256": "cb416cf8d5ebb26747fc8033b13726ead6f4e8ddfd665a9a84707b375cd47887"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-e04-recrute-0001",
+      "assetVersion": "1",
+      "path": "assets/export/e04-recrutement.png",
+      "role": "atlas",
+      "scene": "assets/export/e04-recrutement.json",
+      "sha256": "72f052c688193a433ab513ea3ca6b2d10c1c6cb1ef9a2c13d4e569c6eacd5c3d"
+    },
+    {
+      "assetId": "asset-image-m01-boutons-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m01-boutons.png",
+      "role": "atlas",
+      "scene": "assets/export/m01-boutons.json",
+      "sha256": "f2232ddca4f5a2502dd790d6eb11060c903bc2db77f8b8861ff947a0fb7d6fac"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-m01-dialogu-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m01-dialogue.png",
+      "role": "atlas",
+      "scene": "assets/export/m01-dialogue.json",
+      "sha256": "b8664a3b633fc2888b9690d8d237fc3aed41fad6a8b5ce147ba36c03cbdaf3e0"
+    },
+    {
+      "assetId": "asset-image-m01-ennemis-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m01-ennemis.png",
+      "role": "atlas",
+      "scene": "assets/export/m01-ennemis.json",
+      "sha256": "d95eaafec08ce409526d635ade0822443927df3bd41b78d42889b60d76e7e4a2"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-m01-fonds-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m01-fonds.png",
+      "role": "atlas",
+      "scene": "assets/export/m01-fonds.json",
+      "sha256": "9fadac03b17e035c5c11cfcc3ee6afa5951ffdaf30e14172084507e6f2838182"
+    },
+    {
+      "assetId": "asset-image-m01-heros-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m01-heros.png",
+      "role": "atlas",
+      "scene": "assets/export/m01-heros.json",
+      "sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1"
+    },
+    {
+      "assetId": "asset-image-m01-icones-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m01-icones.png",
+      "role": "atlas",
+      "scene": "assets/export/m01-icones.json",
+      "sha256": "e910f0c0d4fc8530c99630fc3247584b3127e5b02100ec0fa4fdad695e19a0f2"
+    },
+    {
+      "assetId": "asset-image-m02-creatures-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m02-creatures.png",
+      "role": "atlas",
+      "scene": "assets/export/m02-creatures.json",
+      "sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-m02-fonds-0001",
+      "assetVersion": "1",
+      "path": "assets/export/m02-fonds.png",
+      "role": "atlas",
+      "scene": "assets/export/m02-fonds.json",
+      "sha256": "876f1949d40553d50122b07aff89a489a8c531704e78ec0eadd769673de30bfd"
+    },
+    {
+      "assetId": "asset-image-p02-objets-0002",
+      "assetVersion": "1",
+      "path": "assets/export/p02-objets.png",
+      "role": "atlas",
+      "scene": "assets/export/p02-objets.json",
+      "sha256": "8a2dc3c1197335cd566b0797946015744b6b79db91f07a5b8d12ee5cb4a825b8"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-p02-pestoui-0001",
+      "assetVersion": "1",
+      "path": "assets/export/p02-pestouille.png",
+      "role": "atlas",
+      "scene": "assets/export/p02-pestouille.json",
+      "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-pestouille-0001",
+      "assetVersion": "1",
+      "path": "assets/export/pestouille-east.png",
+      "role": "atlas",
+      "scene": "assets/export/pestouille-east.json",
+      "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-pestouille-0002",
+      "assetVersion": "1",
+      "path": "assets/export/pestouille-north.png",
+      "role": "atlas",
+      "scene": "assets/export/pestouille-north.json",
+      "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-pestouille-0003",
+      "assetVersion": "1",
+      "path": "assets/export/pestouille-south.png",
+      "role": "atlas",
+      "scene": "assets/export/pestouille-south.json",
+      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+      "assetId": "asset-svg-cristal-luciole-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/cristal-luciole.svg",
+      "role": "image",
+      "scene": "assets/redessine/cristal-luciole.svg",
+      "sha256": "8dc06db03ec6c6307f0eb9b2f970968db91b3fabdb9252807627e17f27df1aac"
+    },
+    {
+      "assetId": "asset-svg-eglantine-portrait-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/eglantine-portrait.svg",
+      "role": "image",
+      "scene": "assets/redessine/eglantine-portrait.svg",
+      "sha256": "cb572ca062c1889956d7aaa3dd4a08094bfd99c26fa8d4aa0400e3736ebc6e33"
+    },
+    {
+      "assetId": "asset-svg-eglantine-terrain-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/eglantine-terrain.svg",
+      "role": "image",
+      "scene": "assets/redessine/eglantine-terrain.svg",
+      "sha256": "ba1913287ef96256a87a5d701d8e5651de9b1261475ea15326495a1cc5ce2799"
+    },
+    {
+      "assetId": "asset-svg-flammeche-pleine-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/flammeche-pleine.svg",
+      "role": "image",
+      "scene": "assets/redessine/flammeche-pleine.svg",
+      "sha256": "77cb7375ac9f41efcf72c475470fac74966b4d5781b36f461872991bb15f0dfd"
+    },
+    {
+      "assetId": "asset-svg-flammeche-vide-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/flammeche-vide.svg",
+      "role": "image",
+      "scene": "assets/redessine/flammeche-vide.svg",
+      "sha256": "2ba496253e85cc4c27247898ac77a3c9eb129263060fd14ea459b97ccb247700"
+    },
+    {
+      "assetId": "asset-svg-fronde-lianes-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/fronde-lianes.svg",
+      "role": "image",
+      "scene": "assets/redessine/fronde-lianes.svg",
+      "sha256": "8163b5c40dc8c2dc5acf0382ca941dc8e557be98808acd3640440cf100a0a080"
+    },
+    {
+      "assetId": "asset-svg-graine-petard-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/graine-petard.svg",
+      "role": "image",
+      "scene": "assets/redessine/graine-petard.svg",
+      "sha256": "c9f511cb09b6e5a927cc6a95c98d15025d1f66f1115913f1f69b685c10c188d0"
+    },
+    {
+      "assetId": "asset-svg-nenuphine-lotus-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/nenuphine-lotus.svg",
+      "role": "image",
+      "scene": "assets/redessine/nenuphine-lotus.svg",
+      "sha256": "ee15806b9889f229f89657071c7dbad706c6044866d1eed4c636b563b1ec9ad7"
+    },
+    {
+      "assetId": "asset-svg-nenuphine-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/nenuphine.svg",
+      "role": "image",
+      "scene": "assets/redessine/nenuphine.svg",
+      "sha256": "34c5f7c3e0e4f1670477ae4908cffcab6181fe5f63547b93cd8798be5830acdf"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-tuiles-0001",
+      "assetVersion": "1",
+      "path": "public/assets/cartes/tuiles.png",
+      "role": "image",
+      "scene": "public/assets/cartes/tuiles.png",
+      "sha256": "5c1e7de3012639fefdfe01af820191891910da000483eef34689f30f6f313718"
+    },
+    {
+      "assetId": "asset-image-e03-interface-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e03-interface.webp",
+      "role": "atlas",
+      "scene": "public/assets/e03-interface.json",
+      "sha256": "a777717a7af13284d7d9dc40f22763f1e7f6e67814006bf7b99ab447b54362c8"
+    },
+    {
+      "assetId": "asset-image-e03-menu-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e03-menu.webp",
+      "role": "atlas",
+      "scene": "public/assets/e03-menu.json",
+      "sha256": "6258ef643b8e95bbd97399c50ec115357bf941ca10ef5022278b4b6958c6fcba"
+    },
+    {
+      "assetId": "asset-image-e03-objets-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e03-objets.webp",
+      "role": "atlas",
+      "scene": "public/assets/e03-objets.json",
+      "sha256": "ee125257bfcd022e5d820b7e366b730d8d1e47d788bf58f507cbb0aa939f24fd"
+    },
+    {
+      "assetId": "asset-image-e03-personnages-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e03-personnages.webp",
+      "role": "atlas",
+      "scene": "public/assets/e03-personnages.json",
+      "sha256": "87c34769138b60bee87c0f882afc26ef3b5cd7ebc985b80ca9408bb0e6cc747c"
+    },
+    {
+      "assetId": "asset-image-e03-portraits-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e03-portraits.webp",
+      "role": "atlas",
+      "scene": "public/assets/e03-portraits.json",
+      "sha256": "cbf7e99bc6c8a5e3157c84742948b7ec5aafe94986adede65db140e3b9db5d7c"
+    },
+    {
+      "assetId": "asset-image-e04-boss-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e04-boss.webp",
+      "role": "atlas",
+      "scene": "public/assets/e04-boss.json",
+      "sha256": "4c5d4f01b13ee59b4eba61a12ee8dbdab63785c5028ea6446d452c4692ed5391"
+    },
+    {
+      "assetId": "asset-image-e04-heros-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e04-heros.webp",
+      "role": "atlas",
+      "scene": "public/assets/e04-heros.json",
+      "sha256": "75d853d824bfe085aa819e2926fa6be11b5f847b23f03901a8dadb29868babf0"
+    },
+    {
+      "assetId": "asset-image-e04-icones-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e04-icones.webp",
+      "role": "atlas",
+      "scene": "public/assets/e04-icones.json",
+      "sha256": "16c2c4d32a12e586dfa7f085d7c56e45d92e75ccecda3f99137e98e2f97cca24"
+    },
+    {
+      "assetId": "asset-image-e04-monstres-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e04-monstres.webp",
+      "role": "atlas",
+      "scene": "public/assets/e04-monstres.json",
+      "sha256": "8a4218e180a5bbfc0a51a80173596eb83d54cbd10e4a53342732b9acec898e25"
+    },
+    {
+      "assetId": "asset-image-e04-portraits-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e04-portraits.webp",
+      "role": "atlas",
+      "scene": "public/assets/e04-portraits.json",
+      "sha256": "baea038abc7afc1a1ba1b6728d9cd444804d9bf1b3c7d3b921c68ed155096329"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-e04-recrute-0002",
+      "assetVersion": "1",
+      "path": "public/assets/e04-recrutement.webp",
+      "role": "atlas",
+      "scene": "public/assets/e04-recrutement.json",
+      "sha256": "6ebaae0ca444da368d5fbfbbe91e1874a799fa146d47a33dd18bac8058a11523"
+    },
+    {
+      "assetId": "asset-image-m01-boutons-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m01-boutons.webp",
+      "role": "atlas",
+      "scene": "public/assets/m01-boutons.json",
+      "sha256": "14e139334b7601fbd2c3be85e4a1353b2d835cbcaf265bf5c5a78cf1a2885683"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-m01-dialogu-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m01-dialogue.webp",
+      "role": "atlas",
+      "scene": "public/assets/m01-dialogue.json",
+      "sha256": "9e870277dde2b3430c6433bf3a9f828da9f0b4a5c4827f4b4c706c8c6050c031"
+    },
+    {
+      "assetId": "asset-image-m01-ennemis-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m01-ennemis.webp",
+      "role": "atlas",
+      "scene": "public/assets/m01-ennemis.json",
+      "sha256": "18b6ec975da1c8d63b41a4f44a952ee4190de57c114f9c7d7f845bea1ca58b1f"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-m01-fonds-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m01-fonds.webp",
+      "role": "atlas",
+      "scene": "public/assets/m01-fonds.json",
+      "sha256": "a17721c841c5f842d9e0133132b672a92c6fad28441bbb2f7f94e22154da9bf0"
+    },
+    {
+      "assetId": "asset-image-m01-heros-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m01-heros.webp",
+      "role": "atlas",
+      "scene": "public/assets/m01-heros.json",
+      "sha256": "f22853a130c1f80e961e68b2bb28fd7025e0354cfb622e386f432411c6c75ee7"
+    },
+    {
+      "assetId": "asset-image-m01-icones-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m01-icones.webp",
+      "role": "atlas",
+      "scene": "public/assets/m01-icones.json",
+      "sha256": "ff7e4d481b9314f554d19192fc07e241d6b4082cc76a6c679f8c36a5496d4efb"
+    },
+    {
+      "assetId": "asset-image-m02-creatures-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m02-creatures.webp",
+      "role": "atlas",
+      "scene": "public/assets/m02-creatures.json",
+      "sha256": "ff6056bf4d44b4139e18bb80db6cffa6de7e64588af754b386d22896c36d8937"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-m02-fonds-0002",
+      "assetVersion": "1",
+      "path": "public/assets/m02-fonds.webp",
+      "role": "atlas",
+      "scene": "public/assets/m02-fonds.json",
+      "sha256": "77e619026b9dfba1a31b9db29b1230c08c97b4cb91f6bb7fd0dbefde6fbea1cc"
+    },
+    {
+      "assetId": "asset-image-p02-objets-0003",
+      "assetVersion": "1",
+      "path": "public/assets/p02-objets.webp",
+      "role": "atlas",
+      "scene": "public/assets/p02-objets.json",
+      "sha256": "6301041e7e60975654dd220fc52f74faf103223e30a62fd84e36895335a60952"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-p02-pestoui-0002",
+      "assetVersion": "1",
+      "path": "public/assets/p02-pestouille.webp",
+      "role": "atlas",
+      "scene": "public/assets/p02-pestouille.json",
+      "sha256": "a9105ca0f4d3ea2fc4f5fe140170f389b74e1961d58c5fd3b3aadcadc2497bca"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-pestouille-0004",
+      "assetVersion": "1",
+      "path": "public/assets/pestouille-east.webp",
+      "role": "atlas",
+      "scene": "public/assets/pestouille-east.json",
+      "sha256": "4425e1f159d2f355d63481b721555aac2165eb790ce99f5671d9832198034706"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-pestouille-0005",
+      "assetVersion": "1",
+      "path": "public/assets/pestouille-north.webp",
+      "role": "atlas",
+      "scene": "public/assets/pestouille-north.json",
+      "sha256": "2a8c8d7c80fd5d867abb5080cfb08b339299a308e8c2fe4101d717eb1137bc44"
+    },
+    {
+      "assetId": "asset-atlas-pestouille-rpg-atlas-pestouille-0006",
+      "assetVersion": "1",
+      "path": "public/assets/pestouille-south.webp",
+      "role": "atlas",
+      "scene": "public/assets/pestouille-south.json",
+      "sha256": "27d0b16e0fb49577eb264ade6f3d0580836f64888869d02ee55b53196320e492"
+    },
+    {
+      "assetId": "asset-image-cristal-luciole-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/cristal-luciole.png",
+      "role": "image",
+      "scene": "public/assets/redessine/cristal-luciole.png",
+      "sha256": "d4dd698d682d7bb7d3a06d4bf8c7e0b7f24b3ff4429ed3e1d6e0be2ee98d499c"
+    },
+    {
+      "assetId": "asset-image-eglantine-portrait-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/eglantine-portrait.png",
+      "role": "image",
+      "scene": "public/assets/redessine/eglantine-portrait.png",
+      "sha256": "603981e16256a6a377d4b2738e2607bce68f58e4232ea7e5d91be79bc3b322d9"
+    },
+    {
+      "assetId": "asset-image-eglantine-terrain-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/eglantine-terrain.png",
+      "role": "image",
+      "scene": "public/assets/redessine/eglantine-terrain.png",
+      "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8"
+    },
+    {
+      "assetId": "asset-image-flammeche-pleine-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/flammeche-pleine.png",
+      "role": "image",
+      "scene": "public/assets/redessine/flammeche-pleine.png",
+      "sha256": "b40cd22230510e865616a67f2c79e0372855676231c9d79c1389502e654b91bc"
+    },
+    {
+      "assetId": "asset-image-flammeche-vide-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/flammeche-vide.png",
+      "role": "image",
+      "scene": "public/assets/redessine/flammeche-vide.png",
+      "sha256": "f6a3b08bca3a05588c8871ab1437c1bb799dfe73e21c649e1f2cdc9e03bc3b15"
+    },
+    {
+      "assetId": "asset-image-fronde-lianes-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/fronde-lianes.png",
+      "role": "image",
+      "scene": "public/assets/redessine/fronde-lianes.png",
+      "sha256": "a86eff6c94e3ff6f1ca6353d0cce70b36d3aa47ddf28073b8f7c0795b82b6451"
+    },
+    {
+      "assetId": "asset-image-graine-petard-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/graine-petard.png",
+      "role": "image",
+      "scene": "public/assets/redessine/graine-petard.png",
+      "sha256": "a98b81e4c1a741266d911bc3fc6c190b80103d958a7e60e05308e7a30bea2eaa"
+    },
+    {
+      "assetId": "asset-image-nenuphine-lotus-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/nenuphine-lotus.png",
+      "role": "image",
+      "scene": "public/assets/redessine/nenuphine-lotus.png",
+      "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0"
+    },
+    {
+      "assetId": "asset-image-nenuphine-0001",
+      "assetVersion": "1",
+      "path": "public/assets/redessine/nenuphine.png",
+      "role": "image",
+      "scene": "public/assets/redessine/nenuphine.png",
+      "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c"
+    },
+    {
+      "assetId": "asset-image-pestouille-192-0001",
+      "assetVersion": "1",
+      "path": "public/icons/pestouille-192.png",
+      "role": "image",
+      "scene": "public/icons/pestouille-192.png",
+      "sha256": "57184c6f524adada823a1ffd7a1751bdc05df26ffeb6b56189fb29d1be05121f"
+    },
+    {
+      "assetId": "asset-image-pestouille-512-0001",
+      "assetVersion": "1",
+      "path": "public/icons/pestouille-512.png",
+      "role": "image",
+      "scene": "public/icons/pestouille-512.png",
+      "sha256": "d7dd616db3c1c5e565fa67d288a5537efa442d6ff4b3b35f327f60140e4d00aa"
+    }
+  ],
+  "game": "pestouille-rpg",
+  "registryCommit": "0a6aaa14ec11194f57fd3288bfc5d9bf59d12232",
+  "schemaVersion": "1.0"
+}
