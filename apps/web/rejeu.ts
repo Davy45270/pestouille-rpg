@@ -1,4 +1,4 @@
-import { newGame, replayGame, step, type GameAction, type GameData, type GameState, type ReplayLog, type Unit } from '@pestouille/engine';
+import { currentDialogue, newGame, replayGame, step, type GameAction, type GameData, type GameState, type ReplayLog, type Unit } from '@pestouille/engine';
 import journal from '../../web/journal-slice.json';
 
 export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'inventaire', 'carte', 'victoire'] as const;
@@ -12,9 +12,13 @@ function cibleApaisee(s: GameState, action: GameAction | undefined): Unit | unde
     return command?.type === 'soothe' ? s.battle?.units.find(u => u.id === command.targetId) : undefined;
 }
 
-function correspond(etape: Etape, s: GameState, next: GameAction | undefined): boolean {
+function correspond(etape: Etape, s: GameState, next: GameAction | undefined, data: GameData): boolean {
     switch (etape) {
-        case 'dialogue':
+        case 'dialogue': {
+            // L’appel par les lucioles illustre le panneau de la planche.
+            const { event } = currentDialogue(s, data);
+            return s.node === data.world.start && event?.kind === 'talk' && event.speaker === 'Églantine';
+        }
         case 'village':
         case 'carte': return s.node === 'village.place' && s.party.length === 4;
         case 'inventaire': return s.node === 'temple.key' && !!s.inventory.root_key;
@@ -31,7 +35,7 @@ export function rejeu(etape: Etape, data: GameData) {
     const initial = newGame(data, graineSlice);
     let state = initial;
     for (const [index, next] of [...journalSlice.actions, undefined].entries()) {
-        if (correspond(etape, state, next)) {
+        if (correspond(etape, state, next, data)) {
             const result = replayGame(initial, data, { ...journalSlice, actions: journalSlice.actions.slice(0, index) });
             return { ...result, cible: cibleApaisee(result.state, next), action: next };
         }

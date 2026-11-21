@@ -1,3 +1,4 @@
+import { currentDialogue } from '@pestouille/engine';
 import { describe, expect, it } from 'vitest';
 import { data } from '../../apps/web/content';
 import { etapes, graineSlice, journalSlice, rejeu } from '../../apps/web/rejeu';
@@ -11,6 +12,15 @@ describe('écrans de contrôle', () => {
         const victory = rejeu('victoire', data);
         expect(victory.events.flat().filter(event => event.type === 'defeat').length).toBeGreaterThan(0);
         expect(victory.state.finished).toBe(true);
+    });
+    it('le panneau de contrôle du dialogue montre l’appel d’Églantine par les lucioles', () => {
+        const { state } = rejeu('dialogue', data);
+        const { event } = currentDialogue(state, data);
+        expect(event).toMatchObject({
+            kind: 'talk',
+            speaker: 'Églantine',
+            lines: expect.arrayContaining([expect.stringMatching(/^Églantine.*me retient loin du village/u)])
+        });
     });
     it.each(etapes)('%s est atteint par le moteur avec la même empreinte au second rejeu', etape => {
         const a = rejeu(etape, data), b = rejeu(etape, data);
