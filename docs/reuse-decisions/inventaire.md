@@ -12,6 +12,7 @@
 | sauvegarde | `apps/web/store.ts` | IndexedDB du navigateur | [persistance](persistance.md) |
 | tests, couverture | `tests/` | Vitest, fast-check, Playwright | [outillage-qualite](outillage-qualite.md) |
 | lint, typage | `eslint.config.mjs`, `tsconfig.json`, `.oxlintrc.json` | TypeScript, ESLint, oxlint | [lint-et-types](lint-et-types.md) |
+| détourage des poses sur fond noir | `tools/assets/decouper.py` (mode `noir-jpeg`) | Pillow, chaîne `fond` | [detourage-fond-noir](detourage-fond-noir.md) |
 | SBOM, licences, vulnérabilités | `scripts/sbom.ts`, `check-licenses.ts`, `audit.ts` | `npm audit` | [sbom-et-licences](sbom-et-licences.md) |
 | secrets | `.githooks/pre-commit` | gitleaks | [secrets](secrets.md) |
 | cartes, parcours | `content/maps/`, `packages/world/src/tile-map.ts` | — | [cartes-et-parcours](cartes-et-parcours.md), [exploration](exploration.md) |
