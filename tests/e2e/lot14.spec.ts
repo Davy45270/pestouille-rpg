@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import journal from '../../web/journal-slice.json';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import type { ReplayLog } from '@pestouille/engine';
 import { activer, demarrer, jouerCommande, lancer, ouvrirMenu } from './outils';
+
+// Lecture comme les autres specs : l'import JSON sans attribut `type: json` fait échouer tout le chargement de Playwright.
+const journal = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 
 const body = (page: Page) => page.locator('body');
 const destination = (page: Page, id: string) => page.locator(`[data-go="${id}"]`);
