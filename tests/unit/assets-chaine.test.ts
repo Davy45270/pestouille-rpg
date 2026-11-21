@@ -15,7 +15,7 @@ interface Rect { x: number; y: number; w: number; h: number }
 interface Rgba { width: number; height: number; data: ArrayLike<number> }
 interface Sheet { frames: Record<string, { frame: Rect; duration: number }>; meta: { app: string; version: string; format: string; scale: string; size: { w: number; h: number } } }
 interface Element { id: string; boite: [number, number, number, number]; ancre: string; detoure?: boolean; livre?: false; modele?: string; effacements?: unknown[]; derive?: string }
-interface Table { planche: string; quadrillage?: Record<'x' | 'y', [number, number][]>; status: string; detoure?: boolean; modele?: string; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
+interface Table { planche: string; quadrillage?: Record<'x' | 'y', [number, number][]>; status: string; detoure?: boolean; modele?: string; alpha_plein?: number; elements: Element[]; animations?: Record<string, { frames: string[]; duree?: number; fps?: number }>; directions?: string[]; variantes?: Record<string, unknown> }
 interface Manifest {
     schemaVersion: number; id: string; source: string; atlas: string; frames: string; pixelScale: number; license: string;
     directions: string[]; animations: string[]; tags: Record<string, { frames: string[]; durations: number[] }>; pivot: { x: number; y: number }; cadres: string[];
@@ -324,6 +324,16 @@ describe('export Aseprite et intégration Phaser', () => {
         const durees: Record<string, number> = { idle: 400, walk: 120, run: 90, fly: 120, attack: 100, breath: 120, hurt: 150, victory: 200, sleep: 600 };
         for (const key of keys) {
             const t = table(key);
+            const transformations = t.alpha_plein === undefined ? undefined : [
+                'crop', 'alpha doux, support à 2 px', 'resize BOX avec alpha', 'extent+ancre',
+                `alpha_plein : alpha ≥ ${t.alpha_plein} → 255`, 'atlas json-hash'
+            ];
+            if (transformations) {
+                for (const e of t.elements) {
+                    const origine = provenance.assets.find(p => p.atlas === `public/assets/${key}.png` && p.id === `sprite-${e.id}`);
+                    expect(origine?.transformations, e.id).toEqual(transformations);
+                }
+            }
             for (const livre of [false, true]) {
                 const s = livre ? sheet(key) : reference(key);
                 const repertoire = Object.entries(t.animations ?? {}).filter(([, tag]) =>
@@ -339,7 +349,8 @@ describe('export Aseprite et intégration Phaser', () => {
                     palette: t.planche, status: t.status,
                     directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
                     pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'LicenseRef-David-Prive-Tous-Droits-Reserves',
-                    ...(t.variantes && { variantes: t.variantes })
+                    ...(t.variantes && { variantes: t.variantes }),
+                    ...(transformations && { transformations })
                 });
             }
         }

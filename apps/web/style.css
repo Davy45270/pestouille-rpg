@@ -218,7 +218,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     background: var(--fond);
     border-radius: 8px;
 }
-#actions { max-height: calc(40dvh - 2.1rem - 24px); overflow: auto; overscroll-behavior: contain; }
+#actions { max-height: calc(40dvh - max(44px, 2.1rem) - 24px); overflow: auto; overscroll-behavior: contain; }
 #actions > :not(.cadre) + * { margin-top: 4px; }
 #actions .directions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #actions .rangee > button { padding-inline: 5px; }

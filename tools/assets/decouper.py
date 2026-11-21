@@ -21,6 +21,8 @@ Options de table (en plus de celles du vérificateur) :
                                         du fond ; seules les taches d'au moins 15 % de la plus grande sont gardées (léger halo).
            "alpha"                      PNG avec alpha doux : conserve les valeurs à deux pixels du
                                         support (alpha ≥ 64), éteint le RVB parasite hors silhouette.
+                                        Avec "alpha_plein" (1–254), retouche après projection :
+                                        alpha ≥ seuil devient 255, les autres valeurs sont conservées.
                                         Avec "seuil_alpha" (0–255), masque binaire avant réduction,
                                         puis couverture majoritaire pour ôter le voile. Même pivot que noir-jpeg.
   "hauteur_corps": n                     hauteur après projection (45 px par défaut), aussi par élément.
@@ -244,7 +246,11 @@ def projeter_alpha(planche, e, d):
         crop.putalpha(ImageChops.multiply(alpha, support))
     else:
         crop.putalpha(alpha.point(lambda v: 255 if v >= seuil else 0))
-    return projeter_corps(crop, e, d)
+    rendu = projeter_corps(crop, e, d)
+    plein = d.get("alpha_plein")
+    if plein is not None:
+        rendu.putalpha(rendu.getchannel("A").point(lambda v: 255 if v >= plein else v))
+    return rendu
 
 
 def projeter_corps(crop, e, d):
@@ -294,6 +300,40 @@ def verifier_licence(table):
         sys.exit(f"{table['planche']} : licence {LICENCE_DESSINS} requise")
 
 
+def recette_alpha_plein(table):
+    seuil = table["alpha_plein"]
+    if table.get("modele") != "alpha" or "seuil_alpha" in table or type(seuil) is not int or not 1 <= seuil <= 254:
+        sys.exit(f"{table['planche']} : alpha_plein requiert un entier de 1 à 254 et le modèle alpha doux")
+    return ["crop", "alpha doux, support à 2 px", "resize BOX avec alpha", "extent+ancre",
+            f"alpha_plein : alpha ≥ {seuil} → 255", "atlas json-hash"]
+
+
+def actualiser_provenance_alpha(nom, table, planche):
+    chemin = os.path.join(RACINE, "assets/provenance.json")
+    with open(chemin) as fichier:
+        provenance = json.load(fichier)
+    with open(planche, "rb") as fichier:
+        empreinte = hashlib.sha256(fichier.read()).hexdigest()
+    atlas = f"public/assets/{nom}.png"
+    recette = recette_alpha_plein(table)
+    cadres = {
+        "sprite-" + e["id"]: {
+            "id": "sprite-" + e["id"], "origine": "planche", "planche": table["planche"],
+            "planche_sha256": empreinte, "boite": e["boite"], "marge": table["marge"],
+            "ancre": e["ancre"], "transformations": recette, "atlas": atlas, "licence": table["licence"],
+        }
+        for e in table["elements"]
+    }
+    # Préserve la position des cadres déjà recensés et ajoute les nouveaux dans l'ordre de la table.
+    provenance["assets"] = [
+        cadres.pop(e["id"]) if e["atlas"] == atlas and e["id"] in cadres else e
+        for e in provenance["assets"] if e["atlas"] != atlas or e["id"] in cadres
+    ] + list(cadres.values())
+    with open(chemin, "w") as fichier:
+        json.dump(provenance, fichier, ensure_ascii=False, indent=1)
+        fichier.write("\n")
+
+
 def manifeste(nom, d, frames, destination, reserves=frozenset()):
     verifier_licence(d)
     anims = d.get("animations", {}); tags = {}
@@ -314,6 +354,8 @@ def manifeste(nom, d, frames, destination, reserves=frozenset()):
          "directions": d.get("directions", []), "animations": sorted(tags), "tags": tags,
          "pivot": {"x": 0.5, "y": 1.0 if bas else 0.5}, "cadres": sorted(frames),
          "license": d["licence"]}
+    if "alpha_plein" in d:
+        m["transformations"] = recette_alpha_plein(d)
     if "variantes" in d:
         m["variantes"] = d["variantes"]
     with open(destination, "w") as fichier:
@@ -443,6 +485,8 @@ def main(args):
     for t in tables:
         nom = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
         verifier_licence(d)
+        if "alpha_plein" in d:
+            recette_alpha_plein(d)
         tmp = tempfile.mkdtemp(prefix=f"decoupe-{nom}-"); norm, spr = os.path.join(tmp, "norm"), os.path.join(tmp, "sprites")
         os.makedirs(norm); os.makedirs(spr); travaux = []
         for e in d["elements"]:
@@ -480,6 +524,8 @@ def main(args):
             sys.exit(f"{nom}: les cadres de référence ne correspondent pas à la table")
         manifeste(nom, d, frames, os.path.join(EXPORT, f"{nom}.manifest.json"))
         livrer(nom, d)
+        if "alpha_plein" in d:
+            actualiser_provenance_alpha(nom, d, P)
         if os.environ.get("GARDER"):
             dst = os.path.join(os.environ["GARDER"], nom); shutil.rmtree(dst, ignore_errors=True); shutil.copytree(spr, dst)
         shutil.rmtree(tmp)

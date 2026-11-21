@@ -15,10 +15,20 @@ const valeur = (regle: string, propriete: string): string => {
 };
 const largeurScene = (w: number): number => w - (w < 800 ? 8 : 16);
 const hauteurScene = (w: number, h: number): number => {
+    const tailleTexte = parseFloat(valeur(regles(':root')[0]!, '--taille-texte'));
     const gap = parseFloat(valeur(regles('#panneau')[0]!, 'gap'));
-    const [part, reserveJournal, reserveCadre] = valeur(regles('#actions')[0]!, 'max-height').match(/\d+(?:\.\d+)?/g)!.map(Number);
-    const journal = parseFloat(valeur(regles('#journal')[0]!, 'max-height')) * 16;
-    return h - (w < 800 ? 8 : 16) - 2 * gap - journal - (h * part! / 100 - reserveJournal! * 16 - reserveCadre!);
+    const maxActions = valeur(regles('#actions')[0]!, 'max-height');
+    const actions = /^calc\(([\d.]+)dvh - max\(([\d.]+)px,\s*([\d.]+)rem\) - ([\d.]+)px\)$/.exec(maxActions);
+    if (!actions) throw new Error(`Hauteur maximale des actions non prise en charge (${maxActions})`);
+    const [, part, reservePx, reserveRem, reserveCadre] = actions.map(Number);
+    const regleJournal = regles('#journal')[0]!;
+    const maxJournal = valeur(regleJournal, 'max-height');
+    const limites = /^max\(([\d.]+)px,\s*([\d.]+)em\)$/.exec(maxJournal);
+    if (!limites) throw new Error(`Hauteur maximale du journal non prise en charge (${maxJournal})`);
+    const journal = Math.max(parseFloat(valeur(regleJournal, 'min-height')), Number(limites[1]), Number(limites[2]) * tailleTexte);
+    const plafondActions = h * part! / 100 - Math.max(reservePx!, reserveRem! * tailleTexte) - reserveCadre!;
+    // Borne basse lorsque les deux rangées sous la scène atteignent leur hauteur maximale.
+    return h - (w < 800 ? 8 : 16) - 2 * gap - journal - plafondActions;
 };
 
 it.each(formats)('en %i × %i la scène englobe les fiches et reste à 16 px des commandes avec au moins 60 pour cent de hauteur', (w, h) => {

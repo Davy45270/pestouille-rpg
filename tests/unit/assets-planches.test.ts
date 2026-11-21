@@ -17,8 +17,9 @@ interface Cadre { atlas: string; id: string; planche: string; boite: number[]; a
 interface Marque { id: string; planche: string; boite: string; element: string; palette: number[][]; luminance: number[] }
 interface Empreintes { points: number; planches: Record<string, string>; cadres: Cadre[]; marques: Marque[] }
 interface Exigence { exigence: string; id: string; atlas?: string; planche: string; zone: string; motif?: string }
-interface Element { id: string; boite: number[]; effacements?: unknown[]; derive?: string; taille?: unknown; livre?: false }
-interface Table { planche: string; taille: unknown; elements: Element[] }
+type Taille = number | string | [number, number];
+interface Element { id: string; boite: number[]; effacements?: unknown[]; derive?: string; taille?: Taille; livre?: false }
+interface Table { planche: string; taille: Taille; elements: Element[] }
 interface Provenance { id: string; origine: string; planche?: string; planche_sha256?: string; boite?: unknown; licence: string }
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
@@ -188,7 +189,7 @@ describe('éléments de planche découpés et employés tels quels', () => {
     it('[E267] tailles normalisées par table et silhouettes non déformées (points de la planche mise à l’échelle proportionnelle)', () => {
         for (const [key, table] of tables) for (const e of table.elements) {
             const t = e.taille ?? table.taille;
-            const [w, h] = typeof t === 'string' ? t.split('x').map(Number) : [Number(t), Number(t)];
+            const [w, h] = Array.isArray(t) ? t : typeof t === 'string' && t.includes('x') ? t.split('x').map(Number) : [Number(t), Number(t)];
             expect(atlasCadre(cadre(key, e.id)!)!.frames[`sprite-${e.id}`]!.frame, `${key}/${e.id}`).toMatchObject({ w, h });
             expect(rmse(cadre(key, e.id)!), `${key}/${e.id}`).toBeLessThanOrEqual(SEUIL);
         }

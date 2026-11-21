@@ -19,7 +19,11 @@ opaque et un quadrillage orange.
 
 La face utilise `alpha`. Le support est délimité par les pixels à 64/255 ou
 plus, étendu de deux pixels. Dans ce support, la chaîne conserve l’alpha de la
-planche, y compris ses franges. Hors support, elle annule l’alpha. Les bandes
+planche, y compris ses franges. Hors support, elle annule l’alpha. Après la
+projection BOX, la retouche déclarée `alpha_plein: 250` porte à 255 les alphas
+d’au moins 250. Le RVB et les alphas inférieurs à 250 sont conservés.
+La chaîne inscrit cette transformation et son seuil dans les manifestes et
+dans la provenance de chaque cadre. Les bandes
 du quadrillage sont exclues des boîtes.
 
 Le dos utilise `alpha` avec `seuil_alpha: 96` (37,65 %). Sur la planche entière,

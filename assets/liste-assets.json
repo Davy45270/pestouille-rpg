@@ -2635,16 +2635,16 @@
    ],
    "planches": [
     {
-     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+     "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+     "sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d"
     }
    ],
    "cadres": 19
   },
   {
    "fichier": "public/assets/pestouille-south.png",
-   "sha256": "109d6e5da1ee72edf220a55ce623855711081694757278c8ddfa63ffc0197b32",
-   "octets": 95616,
+   "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "octets": 97144,
    "origine": [
     "planche"
    ],
@@ -2653,16 +2653,16 @@
    ],
    "planches": [
     {
-     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+     "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+     "sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d"
     }
    ],
    "cadres": 19
   },
   {
    "fichier": "public/assets/pestouille-south.webp",
-   "sha256": "88c1a7ca190a98843fa23c7d3df14fc061e0899563911e4bc0c7e252da367277",
-   "octets": 70080,
+   "sha256": "27d0b16e0fb49577eb264ade6f3d0580836f64888869d02ee55b53196320e492",
+   "octets": 69960,
    "origine": [
     "planche"
    ],
@@ -2671,8 +2671,8 @@
    ],
    "planches": [
     {
-     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+     "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+     "sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d"
     }
    ],
    "cadres": 19
@@ -2689,16 +2689,16 @@
    ],
    "planches": [
     {
-     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+     "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+     "sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d"
     }
    ],
    "cadres": 19
   },
   {
    "fichier": "assets/export/pestouille-south.manifest.json",
-   "sha256": "9a9ab62d6e838a661b3946c4743c632fbc10152043c21b1e968e7ef2e65adbe0",
-   "octets": 2554,
+   "sha256": "3c010dbbcfe5bf3053dcee7b6a8604b7ea70967a4996f0f709cb075ef6849338",
+   "octets": 2729,
    "origine": [
     "planche"
    ],
@@ -2707,8 +2707,8 @@
    ],
    "planches": [
     {
-     "planche": "Pestouille_RPG_Animations_Face_HL541.jpg",
-     "sha256": "299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f"
+     "planche": "Pestouille_RPG_Animations_Face_Drive.png",
+     "sha256": "139937dd0f0dd17791cf71120c8185ff5f650ecdc4635ba20e632db4a323623d"
     }
    ],
    "cadres": 19

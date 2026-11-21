@@ -105,5 +105,13 @@
   "sprite-pestouille-south-walk-e",
   "sprite-pestouille-south-walk-f"
  ],
- "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "transformations": [
+  "crop",
+  "alpha doux, support à 2 px",
+  "resize BOX avec alpha",
+  "extent+ancre",
+  "alpha_plein : alpha ≥ 250 → 255",
+  "atlas json-hash"
+ ]
 }
