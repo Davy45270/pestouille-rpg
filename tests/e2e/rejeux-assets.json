@@ -1,0 +1,577 @@
+[
+  {
+    "id": "menu",
+    "chemin": "/?rejeu=menu",
+    "attendre": "#menus:not([hidden])",
+    "elements": [
+      "e03-menu/sprite-menu-competences",
+      "e03-menu/sprite-menu-metiers",
+      "e03-menu/sprite-menu-quetes",
+      "e03-menu/sprite-menu-carte",
+      "e03-menu/sprite-menu-options"
+    ]
+  },
+  {
+    "id": "metiers",
+    "chemin": "/?rejeu=metiers",
+    "attendre": "#fiche[data-ecran=\"metiers\"] details[open]",
+    "elements": [
+      "e03-objets/sprite-metier-guerrier",
+      "e03-objets/sprite-metier-mage",
+      "e03-objets/sprite-metier-pretre",
+      "e03-objets/sprite-metier-eclaireur",
+      "e03-objets/sprite-metier-artisan",
+      "e03-objets/sprite-metier-alchimiste",
+      "e03-objets/sprite-metier-barde",
+      "e03-objets/sprite-metier-sage"
+    ]
+  },
+  {
+    "id": "competences",
+    "chemin": "/?rejeu=competences",
+    "attendre": "#fiche[data-ecran=\"competences\"]",
+    "elements": [
+      "e04-heros/sprite-boule-de-feu",
+      "e04-icones/sprite-competence-souffle",
+      "e04-icones/sprite-competence-griffe",
+      "e04-icones/sprite-competence-etincelle",
+      "m01-heros/sprite-pestouille-cote-a"
+    ]
+  },
+  {
+    "id": "competences-fronde-lianes",
+    "chemin": "/?rejeu=competences&voir=fronde-lianes",
+    "attendre": "#fiche[data-ecran=\"competences\"] [data-sprite=\"fronde-lianes\"]",
+    "elements": [
+      "redessine/fronde-lianes"
+    ]
+  },
+  {
+    "id": "equipement",
+    "chemin": "/?rejeu=equipement",
+    "attendre": "#fiche[data-ecran=\"equipement\"] details[open]",
+    "elements": [
+      "e03-portraits/sprite-pestouille-pose",
+      "m01-icones/sprite-epee",
+      "m01-icones/sprite-bouclier",
+      "m01-icones/sprite-armure",
+      "m01-icones/sprite-anneau",
+      "p02-objets/sprite-bottes",
+      "p02-objets/sprite-anneau-argent"
+    ]
+  },
+  {
+    "id": "objets",
+    "chemin": "/?rejeu=objets",
+    "attendre": "#fiche[data-ecran=\"inventaire\"] details[open]",
+    "elements": [
+      "m01-icones/sprite-potion-rouge",
+      "m01-icones/sprite-potion-bleue",
+      "m01-icones/sprite-eclat-givre",
+      "m01-icones/sprite-livre",
+      "m01-icones/sprite-grimoire",
+      "p02-objets/sprite-plume",
+      "redessine/graine-petard"
+    ]
+  },
+  {
+    "id": "butin-camp",
+    "chemin": "/?rejeu=butin-camp",
+    "attendre": "#fiche[data-ecran=\"inventaire\"]",
+    "elements": [
+      "m01-icones/sprite-bourse"
+    ]
+  },
+  {
+    "id": "quetes-victoire",
+    "chemin": "/?rejeu=quetes-victoire",
+    "attendre": "#fiche[data-ecran=\"quetes\"] .flammes",
+    "elements": [
+      "e04-icones/sprite-flamme-rouge",
+      "e04-icones/sprite-flamme-bleue",
+      "e04-icones/sprite-flamme-verte",
+      "e04-icones/sprite-flamme-cyan",
+      "e04-icones/sprite-flamme-violette",
+      "e04-icones/sprite-flamme-rose",
+      "redessine/flammeche-pleine",
+      "redessine/flammeche-vide"
+    ]
+  },
+  {
+    "id": "bestiaire",
+    "chemin": "/?rejeu=bestiaire",
+    "attendre": "#fiche[data-ecran=\"camp\"] details[open]",
+    "elements": [
+      "e03-personnages/sprite-florifeu",
+      "e03-personnages/sprite-sanglieron",
+      "e03-personnages/sprite-givreloup",
+      "e04-monstres/sprite-champignon",
+      "e04-monstres/sprite-sanglier-epineux",
+      "e04-monstres/sprite-plante-buisson",
+      "e04-monstres/sprite-coffre-mimic",
+      "e04-monstres/sprite-mage-sombre",
+      "e04-monstres/sprite-loup-givre"
+    ]
+  },
+  {
+    "id": "bestiaire-loup-givre",
+    "chemin": "/?rejeu=bestiaire&voir=loup-givre",
+    "attendre": "#fiche[data-ecran=\"camp\"] details[open]",
+    "elements": [
+      "m02-creatures/sprite-mossling-fleuri",
+      "m02-creatures/sprite-champignon-mignon-evolue",
+      "m02-creatures/sprite-lapin",
+      "m02-creatures/sprite-sanglier-brun",
+      "m02-creatures/sprite-sanglier-brun-evolue"
+    ]
+  },
+  {
+    "id": "apparition-eglantine",
+    "chemin": "/?rejeu=apparition-eglantine",
+    "attendre": "body[data-node=\"village.place\"] #scene canvas",
+    "elements": [
+      "redessine/eglantine-terrain"
+    ]
+  },
+  {
+    "id": "dialogue-aubepin",
+    "chemin": "/?rejeu=dialogue-aubepin",
+    "attendre": "#fiche[data-ecran=\"dialogue\"] [data-sprite=\"aubepin-portrait\"]",
+    "elements": [
+      "m01-dialogue/sprite-aubepin-portrait"
+    ]
+  },
+  {
+    "id": "dialogue-joie",
+    "chemin": "/?rejeu=dialogue-joie",
+    "attendre": "#fiche[data-ecran=\"dialogue\"] [data-expression=\"joie\"]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-expression-joie"
+    ]
+  },
+  {
+    "id": "souffle-cible",
+    "chemin": "/?rejeu=souffle-cible",
+    "attendre": "#panneau[data-ecran=\"combat\"] [data-target]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-expression-colere"
+    ]
+  },
+  {
+    "id": "retour-apres-defaite",
+    "chemin": "/?rejeu=retour-apres-defaite",
+    "attendre": "body[data-node=\"village.place\"] #scene canvas",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-expression-bouderie"
+    ]
+  },
+  {
+    "id": "lisiere",
+    "chemin": "/?rejeu=lisiere",
+    "attendre": "body[data-node=\"village.forest_gate\"] #scene canvas",
+    "elements": [
+      "e03-personnages/sprite-pnj-garde"
+    ]
+  },
+  {
+    "id": "pont",
+    "chemin": "/?rejeu=pont",
+    "attendre": "body[data-node=\"forest.temple_gate\"] #scene canvas",
+    "elements": [
+      "e03-objets/sprite-pont-bois",
+      "e03-personnages/sprite-pnj-encapuchonne",
+      "m01-fonds/sprite-fond-foret"
+    ]
+  },
+  {
+    "id": "blocs",
+    "chemin": "/?rejeu=blocs",
+    "attendre": "body[data-node=\"temple.blocks\"] #scene canvas",
+    "elements": [
+      "e03-objets/sprite-dalles",
+      "e03-objets/sprite-bloc-pierre"
+    ]
+  },
+  {
+    "id": "combat",
+    "chemin": "/?rejeu=combat",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "e04-icones/sprite-commande-attaque",
+      "e04-icones/sprite-commande-objet",
+      "e04-icones/sprite-commande-defense",
+      "e04-icones/sprite-commande-fuite"
+    ]
+  },
+  {
+    "id": "combat-oree",
+    "chemin": "/?rejeu=combat-oree",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "e04-monstres/sprite-chauve-souris",
+      "e04-monstres/sprite-golem-pierre"
+    ]
+  },
+  {
+    "id": "combat-clairiere",
+    "chemin": "/?rejeu=combat-clairiere",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "e03-personnages/sprite-plumir",
+      "e04-boss/sprite-golem-glace",
+      "e04-boss/sprite-dragon-violet",
+      "redessine/nenuphine"
+    ]
+  },
+  {
+    "id": "combat-source",
+    "chemin": "/?rejeu=combat-source",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "e04-monstres/sprite-oiseau-dore",
+      "m02-creatures/sprite-lapin-aile"
+    ]
+  },
+  {
+    "id": "combat-potager",
+    "chemin": "/?rejeu=combat-potager",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "redessine/nenuphine-lotus"
+    ]
+  },
+  {
+    "id": "combat-prismite",
+    "chemin": "/?rejeu=combat-prismite",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "e03-personnages/sprite-golemice"
+    ]
+  },
+  {
+    "id": "roncier-rejetons",
+    "chemin": "/?rejeu=roncier-rejetons",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "m01-ennemis/sprite-souche"
+    ]
+  },
+  {
+    "id": "boss-menace",
+    "chemin": "/?rejeu=boss-menace",
+    "attendre": "#panneau[data-ecran=\"combat\"]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-expression-mefiance"
+    ]
+  },
+  {
+    "id": "repos-nord",
+    "chemin": "/?rejeu=repos-nord",
+    "attendre": "#jeu[data-rejeu-anime=\"repos\"]",
+    "elements": [
+      "pestouille-north/sprite-pestouille-north-idle-a",
+      "pestouille-north/sprite-pestouille-north-idle-b",
+      "pestouille-north/sprite-pestouille-north-idle-c",
+      "pestouille-north/sprite-pestouille-north-idle-d"
+    ]
+  },
+  {
+    "id": "repos-sud",
+    "chemin": "/?rejeu=repos-sud",
+    "attendre": "#jeu[data-rejeu-anime=\"repos\"]",
+    "elements": [
+      "pestouille-south/sprite-pestouille-south-idle-a",
+      "pestouille-south/sprite-pestouille-south-idle-b",
+      "pestouille-south/sprite-pestouille-south-idle-c",
+      "pestouille-south/sprite-pestouille-south-idle-d"
+    ]
+  },
+  {
+    "id": "temple-dos",
+    "chemin": "/?rejeu=temple-dos",
+    "attendre": "#jeu[data-rejeu-anime=\"repos\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-dos",
+      "e04-heros/sprite-lila-dos",
+      "e04-heros/sprite-borin-dos",
+      "e04-heros/sprite-nox-dos"
+    ]
+  },
+  {
+    "id": "temple-face",
+    "chemin": "/?rejeu=temple-face",
+    "attendre": "#jeu[data-rejeu-anime=\"repos\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-face",
+      "e04-heros/sprite-lila-face",
+      "e04-heros/sprite-borin-face",
+      "e04-heros/sprite-nox-face"
+    ]
+  },
+  {
+    "id": "trajet-village",
+    "chemin": "/?rejeu=trajet-village",
+    "attendre": "#jeu[data-rejeu-anime=\"trajet\"]",
+    "elements": [
+      "m01-heros/sprite-pestouille-cote-b",
+      "m01-heros/sprite-pestouille-cote-c",
+      "m01-heros/sprite-pestouille-cote-d",
+      "m01-heros/sprite-pestouille-cote-e",
+      "m01-heros/sprite-lila-cote-b",
+      "m01-heros/sprite-lila-cote-c",
+      "m01-heros/sprite-lila-cote-d",
+      "m01-heros/sprite-borin-cote-b",
+      "m01-heros/sprite-borin-cote-c",
+      "m01-heros/sprite-borin-cote-d",
+      "m01-heros/sprite-nox-cote-b",
+      "m01-heros/sprite-nox-cote-c",
+      "m01-heros/sprite-nox-cote-d"
+    ]
+  },
+  {
+    "id": "trajet-temple",
+    "chemin": "/?rejeu=trajet-temple",
+    "attendre": "#jeu[data-rejeu-anime=\"trajet\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-marche-a",
+      "e04-heros/sprite-pestouille-marche-b",
+      "e04-heros/sprite-pestouille-marche-c",
+      "e04-heros/sprite-pestouille-marche-d",
+      "e04-heros/sprite-pestouille-marche-e"
+    ]
+  },
+  {
+    "id": "course-foret",
+    "chemin": "/?rejeu=course-foret",
+    "attendre": "#jeu[data-rejeu-anime=\"course\"]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-course-a",
+      "p02-pestouille/sprite-pestouille-course-b",
+      "p02-pestouille/sprite-pestouille-course-c",
+      "p02-pestouille/sprite-pestouille-course-d"
+    ]
+  },
+  {
+    "id": "course-temple",
+    "chemin": "/?rejeu=course-temple",
+    "attendre": "#jeu[data-rejeu-anime=\"course\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-course-a",
+      "e04-heros/sprite-pestouille-course-b",
+      "e04-heros/sprite-pestouille-course-c",
+      "e04-heros/sprite-pestouille-course-d",
+      "e04-heros/sprite-pestouille-course-e"
+    ]
+  },
+  {
+    "id": "envol-village",
+    "chemin": "/?rejeu=envol-village",
+    "attendre": "#jeu[data-rejeu-anime=\"envol\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-vol-a",
+      "e04-heros/sprite-pestouille-vol-b"
+    ]
+  },
+  {
+    "id": "envol-foret",
+    "chemin": "/?rejeu=envol-foret",
+    "attendre": "#jeu[data-rejeu-anime=\"envol\"]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-vol-a",
+      "p02-pestouille/sprite-pestouille-vol-b",
+      "p02-pestouille/sprite-pestouille-vol-c"
+    ]
+  },
+  {
+    "id": "sommeil-village",
+    "chemin": "/?rejeu=sommeil-village",
+    "attendre": "#jeu[data-rejeu-anime=\"sommeil\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-sommeil"
+    ]
+  },
+  {
+    "id": "sommeil-camp",
+    "chemin": "/?rejeu=sommeil-camp",
+    "attendre": "#jeu[data-rejeu-anime=\"sommeil\"]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-repos-a",
+      "p02-pestouille/sprite-pestouille-repos-b",
+      "p02-pestouille/sprite-pestouille-expression-sommeil"
+    ]
+  },
+  {
+    "id": "fin-du-combat",
+    "chemin": "/?rejeu=fin-du-combat",
+    "attendre": "#jeu[data-rejeu-anime=\"victoire\"]",
+    "elements": [
+      "p02-pestouille/sprite-pestouille-victoire-a",
+      "p02-pestouille/sprite-pestouille-victoire-b"
+    ]
+  },
+  {
+    "id": "marche-nord",
+    "chemin": "/?rejeu=marche-nord",
+    "attendre": "#jeu[data-rejeu-anime=\"marche\"]",
+    "elements": [
+      "pestouille-north/sprite-pestouille-north-walk-a",
+      "pestouille-north/sprite-pestouille-north-walk-b",
+      "pestouille-north/sprite-pestouille-north-walk-c",
+      "pestouille-north/sprite-pestouille-north-walk-d",
+      "pestouille-north/sprite-pestouille-north-walk-e",
+      "pestouille-north/sprite-pestouille-north-walk-f"
+    ]
+  },
+  {
+    "id": "marche-sud",
+    "chemin": "/?rejeu=marche-sud",
+    "attendre": "#jeu[data-rejeu-anime=\"marche\"]",
+    "elements": [
+      "pestouille-south/sprite-pestouille-south-walk-a",
+      "pestouille-south/sprite-pestouille-south-walk-b",
+      "pestouille-south/sprite-pestouille-south-walk-c",
+      "pestouille-south/sprite-pestouille-south-walk-d",
+      "pestouille-south/sprite-pestouille-south-walk-e",
+      "pestouille-south/sprite-pestouille-south-walk-f"
+    ]
+  },
+  {
+    "id": "marche-est",
+    "chemin": "/?rejeu=marche-est",
+    "attendre": "#jeu[data-rejeu-anime=\"marche\"]",
+    "elements": [
+      "pestouille-east/sprite-pestouille-east-walk-a",
+      "pestouille-east/sprite-pestouille-east-walk-b",
+      "pestouille-east/sprite-pestouille-east-walk-d",
+      "pestouille-east/sprite-pestouille-east-walk-e",
+      "pestouille-east/sprite-pestouille-east-walk-c",
+      "pestouille-east/sprite-pestouille-east-walk-f"
+    ]
+  },
+  {
+    "id": "marche-ouest",
+    "chemin": "/?rejeu=marche-ouest",
+    "attendre": "#jeu[data-rejeu-anime=\"marche\"]",
+    "elements": [
+      "pestouille-east/sprite-pestouille-east-walk-a",
+      "pestouille-east/sprite-pestouille-east-walk-b",
+      "pestouille-east/sprite-pestouille-east-walk-d",
+      "pestouille-east/sprite-pestouille-east-walk-e",
+      "pestouille-east/sprite-pestouille-east-walk-c",
+      "pestouille-east/sprite-pestouille-east-walk-f"
+    ]
+  },
+  {
+    "id": "attaque-nord",
+    "chemin": "/?rejeu=attaque-nord",
+    "attendre": "#jeu[data-rejeu-anime=\"attaque\"]",
+    "elements": [
+      "pestouille-north/sprite-pestouille-north-attack-b",
+      "pestouille-north/sprite-pestouille-north-attack-c",
+      "pestouille-north/sprite-pestouille-north-attack-d",
+      "pestouille-north/sprite-pestouille-north-attack-e",
+      "pestouille-north/sprite-pestouille-north-attack-f"
+    ]
+  },
+  {
+    "id": "attaque-sud",
+    "chemin": "/?rejeu=attaque-sud",
+    "attendre": "#jeu[data-rejeu-anime=\"attaque\"]",
+    "elements": [
+      "pestouille-south/sprite-pestouille-south-attack-a",
+      "pestouille-south/sprite-pestouille-south-attack-b",
+      "pestouille-south/sprite-pestouille-south-attack-c",
+      "pestouille-south/sprite-pestouille-south-attack-d",
+      "pestouille-south/sprite-pestouille-south-attack-e",
+      "pestouille-south/sprite-pestouille-south-attack-f"
+    ]
+  },
+  {
+    "id": "attaque-est",
+    "chemin": "/?rejeu=attaque-est",
+    "attendre": "#jeu[data-rejeu-anime=\"attaque\"]",
+    "elements": [
+      "m01-heros/sprite-lila-cote-e",
+      "m01-heros/sprite-lila-cote-f",
+      "m01-heros/sprite-nox-cote-e",
+      "m01-heros/sprite-nox-cote-f",
+      "pestouille-east/sprite-pestouille-east-attack-a",
+      "pestouille-east/sprite-pestouille-east-attack-c",
+      "pestouille-east/sprite-pestouille-east-attack-d",
+      "pestouille-east/sprite-pestouille-east-attack-b",
+      "pestouille-east/sprite-pestouille-east-attack-e",
+      "pestouille-east/sprite-pestouille-east-attack-f"
+    ]
+  },
+  {
+    "id": "attaque-ouest",
+    "chemin": "/?rejeu=attaque-ouest",
+    "attendre": "#jeu[data-rejeu-anime=\"attaque\"]",
+    "elements": [
+      "pestouille-east/sprite-pestouille-east-attack-a",
+      "pestouille-east/sprite-pestouille-east-attack-c",
+      "pestouille-east/sprite-pestouille-east-attack-d",
+      "pestouille-east/sprite-pestouille-east-attack-b",
+      "pestouille-east/sprite-pestouille-east-attack-e",
+      "pestouille-east/sprite-pestouille-east-attack-f"
+    ]
+  },
+  {
+    "id": "degats-nord",
+    "chemin": "/?rejeu=degats-nord",
+    "attendre": "#jeu[data-rejeu-anime=\"degats\"]",
+    "elements": [
+      "pestouille-north/sprite-pestouille-north-hurt-a",
+      "pestouille-north/sprite-pestouille-north-hurt-b",
+      "pestouille-north/sprite-pestouille-north-hurt-c"
+    ]
+  },
+  {
+    "id": "degats-sud",
+    "chemin": "/?rejeu=degats-sud",
+    "attendre": "#jeu[data-rejeu-anime=\"degats\"]",
+    "elements": [
+      "pestouille-south/sprite-pestouille-south-hurt-a",
+      "pestouille-south/sprite-pestouille-south-hurt-b",
+      "pestouille-south/sprite-pestouille-south-hurt-c"
+    ]
+  },
+  {
+    "id": "degats-est",
+    "chemin": "/?rejeu=degats-est",
+    "attendre": "#jeu[data-rejeu-anime=\"degats\"]",
+    "elements": [
+      "pestouille-east/sprite-pestouille-east-hurt-a",
+      "pestouille-east/sprite-pestouille-east-hurt-b",
+      "pestouille-east/sprite-pestouille-east-hurt-c"
+    ]
+  },
+  {
+    "id": "degats-ouest",
+    "chemin": "/?rejeu=degats-ouest",
+    "attendre": "#jeu[data-rejeu-anime=\"degats\"]",
+    "elements": [
+      "pestouille-east/sprite-pestouille-east-hurt-a",
+      "pestouille-east/sprite-pestouille-east-hurt-b",
+      "pestouille-east/sprite-pestouille-east-hurt-c"
+    ]
+  },
+  {
+    "id": "attaque-temple",
+    "chemin": "/?rejeu=attaque-temple",
+    "attendre": "#jeu[data-rejeu-anime=\"attaque\"]",
+    "elements": [
+      "e04-heros/sprite-pestouille-attaque-a",
+      "e04-heros/sprite-pestouille-attaque-b",
+      "e04-heros/sprite-pestouille-attaque-c"
+    ]
+  },
+  {
+    "id": "attaque-griffe",
+    "chemin": "/?rejeu=attaque-griffe",
+    "attendre": "#jeu[data-rejeu-anime=\"attaque\"]",
+    "elements": [
+      "m01-heros/sprite-pestouille-cote-f"
+    ]
+  }
+]

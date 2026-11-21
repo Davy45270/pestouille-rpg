@@ -200,7 +200,7 @@ export const commands: Readonly<Record<string, readonly string[]>> = {
 };
 export const skills: Readonly<Record<string, string>> = {
     fire_breath: 'competence-souffle', dragon_claw: 'competence-griffe', dragon_guard: 'competence-protection',
-    spark: 'competence-etincelle', heal: 'competence-protection'
+    spark: 'competence-etincelle', aimed_shot: 'fronde-lianes', heal: 'competence-protection'
 };
 export const items: Readonly<Record<string, string>> = {
     healing_herb: 'feuille', root_key: 'cle', first_flame: 'flamme-orange', frost_shard: 'eclat-givre',
@@ -209,7 +209,7 @@ export const items: Readonly<Record<string, string>> = {
 export const flammes = ['flamme-orange', 'flamme-rouge', 'flamme-bleue', 'flamme-verte',
     'flamme-cyan', 'flamme-violette', 'flamme-rose'] as const;
 export const iconesEquipement = ['epee', 'bouclier', 'armure', 'anneau', 'bottes', 'anneau-argent'] as const;
-export const iconesObjets = ['potion-rouge', 'potion-bleue', 'livre', 'grimoire', 'plume'] as const;
+export const iconesObjets = ['potion-rouge', 'potion-bleue', 'livre', 'grimoire', 'plume', 'eclat-givre', 'graine-petard'] as const;
 export const portraitsMetiers = {
     guardian: 'metier-guerrier', mage: 'metier-mage', scout: 'metier-eclaireur', dragon: 'metier-sage',
     healer: 'metier-pretre', artisan: 'metier-artisan', alchemist: 'metier-alchimiste', bard: 'metier-barde'

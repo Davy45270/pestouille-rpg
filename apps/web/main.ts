@@ -1,4 +1,4 @@
-import { deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture } from '@pestouille/engine';
+import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
@@ -8,7 +8,8 @@ import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
-import { graineSlice, lireEtape, rejeu, repliqueExpressive } from './rejeu';
+import { graineSlice, repliqueExpressive } from './rejeu';
+import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
@@ -24,7 +25,8 @@ window.addEventListener('error', () => { diagnostic.capture(); });
 window.addEventListener('unhandledrejection', () => { diagnostic.capture(); });
 
 const params = new URLSearchParams(location.search);
-const etape = lireEtape(params.get('rejeu'));
+const variante = lireRejeuVisuel(params.get('rejeu'));
+const etape = variante?.etape;
 const startGame = (): GameState => params.get('graine') === 'slice'
     ? newGame(data, graineSlice, 'slice-1.1')
     : newCampaign(data, `partie-${Date.now().toString(36)}`);
@@ -40,6 +42,7 @@ let pending = Promise.resolve();
 let saveVersion = 0;
 let walking = false;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
+let montrerRejeu: (() => void) | undefined;
 let travelStart: number | undefined;
 const panneau = document.querySelector<HTMLElement>('#panneau')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
@@ -52,7 +55,9 @@ const view = new GameView(data, playableTiledMaps, () => {
         view.render(state, souffleFige.action, souffleFige.events, { fige: true, impact: () => {} });
         panneau.dataset.souffle = '';
         actions.inert = true;
-    } else view.render(state);
+    } else if (montrerRejeu) montrerRejeu();
+    else view.render(state);
+    placerRejeu();
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
@@ -109,10 +114,12 @@ async function follow(route: readonly GameAction[]): Promise<void> {
     travelStart = performance.now();
     try {
         for (const [index, action] of route.entries()) {
+            const debutPas = performance.now();
             view.etapeTrajet = index + 1;
             if (!dispatch(action) || state?.battle) break;
             if (index < route.length - 1 && !options.mouvementReduit) {
-                await new Promise<void>(resolve => { window.setTimeout(resolve, STEP_MS); });
+                const reste = Math.max(0, STEP_MS - (performance.now() - debutPas));
+                await new Promise<void>(resolve => { window.setTimeout(resolve, reste); });
             }
         }
     } finally {
@@ -223,24 +230,74 @@ function restart(): void {
     draw();
 }
 
+function placerRejeu(): void {
+    if (!variante) return;
+    const fiche = document.querySelector('#fiche');
+    const details = variante.deplier && fiche?.querySelector('details');
+    if (details) details.open = true;
+    const cadre = params.get('voir');
+    if (cadre) {
+        const support = fiche?.hasAttribute('hidden') ? actions : fiche;
+        const image = Array.from(support?.querySelectorAll<HTMLElement>('[data-sprite]') ?? [])
+            .find(element => element.dataset.sprite === cadre);
+        image?.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+}
+
 async function boot(): Promise<void> {
     configure(options);
     const title = document.querySelector<HTMLElement>('#titre')!;
     const start = document.querySelector<HTMLButtonElement>('#jouer')!;
     const resume = document.querySelector<HTMLButtonElement>('#continuer')!;
 
-    if (etape) {
-        const replay = rejeu(etape, data);
+    if (variante && etape) {
+        const { pose } = variante;
+        const replay = preparerRejeuVisuel(variante, data);
         state = replay.state;
+        const animation = replay.animation;
+        if (animation) {
+            montrerRejeu = () => {
+                view.rejouer(animation.direction, () => {
+                    if (animation.depart) view.render(animation.depart);
+                    view.etapeTrajet = animation.etapeTrajet;
+                    try { view.render(replay.state, animation.action, animation.events); }
+                    finally { view.etapeTrajet = 0; }
+                });
+                document.querySelector('#jeu')?.setAttribute('data-rejeu-anime', animation.pose);
+            };
+        }
         if (etape === 'foret') panel.log(replay.lines.slice(-40));
         draw();
+        if (pose === 'sommeil') panel.render(state, data, 'sommeil');
+        if (variante.emotion === 'bouderie') panel.render(state, data, 'bouderie');
+        if (variante.emotion === 'colere') {
+            actions.querySelector<HTMLButtonElement>('[data-cmd="skills"]')?.click();
+            const skill = Array.from(actions.querySelectorAll<HTMLButtonElement>('[data-skill]'))
+                .find(button => button.dataset.skill === data.presentation?.breath);
+            skill?.click();
+        }
+        if (variante.fiche) panel.ouvrir(variante.fiche, state, data);
+        if (params.get('rejeu') === 'menu') document.querySelector<HTMLButtonElement>('#ouvrir-menus')?.click();
+        if (ready && montrerRejeu) montrerRejeu();
         switch (etape) {
-            case 'dialogue': case 'inventaire': case 'carte': case 'victoire':
+            case 'inventaire': case 'carte': case 'dialogue':
                 panel.ouvrir(etape, state, data);
                 break;
-            case 'dialogue-pestouille':
-                panel.ouvrir('dialogue', state, data, undefined, undefined, repliqueExpressive(state, data));
+            case 'victoire':
+                if (!pose && !variante.fiche) panel.ouvrir(etape, state, data);
                 break;
+            case 'aubepin':
+                panel.ouvrir('dialogue', state, data);
+                break;
+            case 'dialogue-pestouille': {
+                const expressive = repliqueExpressive(state, data);
+                const { event } = currentDialogue(state, data);
+                const joie = variante.emotion === 'joie' && event?.kind === 'talk'
+                    ? event.lines.findIndex((line, index) => index > expressive && /^Pestouille\s*:/u.test(line)
+                        && (data.dialogueTones?.[line] ?? 'joie') === 'joie') : -1;
+                panel.ouvrir('dialogue', state, data, undefined, undefined, joie < 0 ? expressive : joie);
+                break;
+            }
             case 'souffle':
                 if (replay.action) {
                     view.reduced = true;
@@ -254,6 +311,7 @@ async function boot(): Promise<void> {
             }
             default: break;
         }
+        if (ready) placerRejeu();
     } else {
         document.querySelector('#embleme')?.append(spriteImage('logo', document.title));
         const frame = spriteImage('case-inventaire');

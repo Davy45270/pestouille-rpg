@@ -1,15 +1,17 @@
 // La scène affiche uniquement des illustrations livrées et lit l'état produit par le moteur.
 import Phaser from 'phaser';
-import { blockTile, canEnter, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
+import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, attaques, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
+import { cadresAnimation } from './cadres-animation';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
 export class GameView extends Phaser.Scene {
+    private previousNode: string | undefined;
     private previousPosition: GridPosition | undefined;
     private facing: Facing = 'east';
     private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
@@ -20,6 +22,14 @@ export class GameView extends Phaser.Scene {
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
     reduced = false;
+    private boucleRejeu = false;
+
+    rejouer(direction: Facing, afficher: () => void): void {
+        this.facing = direction;
+        this.boucleRejeu = true;
+        try { afficher(); }
+        finally { this.boucleRejeu = false; }
+    }
     etapeTrajet = 0;
     private projectiles: ReturnType<typeof trajetSouffle>[] = [];
     private tirs: { cible: string; boule: Phaser.GameObjects.Sprite; trainee: Phaser.GameObjects.Sprite }[] = [];
@@ -82,11 +92,9 @@ export class GameView extends Phaser.Scene {
     visibleFrames(): string[] {
         const camera = this.cameras.main;
         return this.children.list.flatMap(child => {
-            if (!(child instanceof Phaser.GameObjects.Sprite) || !child.active || !child.visible || !child.willRender(camera)
+            if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || !child.willRender(camera)
                 || !Phaser.Geom.Intersects.RectangleToRectangle(child.getBounds(), camera.worldView)) return [];
-            const key = child.texture.key;
-            if (child.frame.name.startsWith('sprite-')) return [`${key}/${child.frame.name}`];
-            return redrawn.some(name => name === key) ? [`redessine/${key}`] : [];
+            return cadresAnimation(child, redrawn);
         });
     }
 
@@ -193,6 +201,7 @@ export class GameView extends Phaser.Scene {
         else if (position) this.world(s, position, action);
         this.cameraFrame?.();
         this.previousPosition = position;
+        this.previousNode = s?.node;
     }
 
     private world(s: GameState, position: GridPosition, action?: GameAction): void {
@@ -245,6 +254,12 @@ export class GameView extends Phaser.Scene {
         const heroSize = region === 'village' ? 31 : WORLD_HERO_SIZE;
         // Le pied de la fontaine du fond est à 80 % de la hauteur de l’illustration.
         const rowY = plaza ? bounds.top + bounds.height * .811 : y + 3;
+        if (s.party.length === 1 && s.node === this.gameData.world.start) {
+            const guide = currentDialogue(s, this.gameData).event;
+            if (guide?.kind === 'talk' && guide.speaker === 'Églantine') {
+                this.sprite('eglantine-terrain', x - 42, rowY - 6, 44).setDepth(rowY - 6);
+            }
+        }
         const previous = this.previousPosition;
         const moving = previous?.mapId === map.id && !samePoint(previous.at, position.at);
         const formation = explorationFormation(x, s.party.length, bounds, heroSize);
@@ -273,14 +288,15 @@ export class GameView extends Phaser.Scene {
                     ? (this.etapeTrajet < 3 ? poses.trajet : poses.course) : pestouillePose(this.facing, 'walk').animation;
                 if (walk) sprite.play(walk, true);
                 const { x: startX, y: startY } = sprite;
+                const boucleRejeu = this.boucleRejeu;
                 this.tweens.addCounter({
-                    from: 0, to: 1, duration: STEP_MS + 20, ease: 'Sine.InOut',
+                    from: 0, to: 1, duration: STEP_MS + 20, ease: 'Sine.InOut', repeat: boucleRejeu ? -1 : 0,
                     onUpdate: tween => {
                         const progress = tween.getValue() ?? 1;
                         const lift = Math.sin(Math.PI * progress) * 3;
                         sprite.setPosition(Phaser.Math.Linear(startX, targetX, progress), Phaser.Math.Linear(startY, targetY, progress) - lift);
                     },
-                    onComplete: () => { if (idle) sprite.play(idle, true); }
+                    onComplete: () => { if (idle && !boucleRejeu) sprite.play(idle, true); }
                 });
             } else {
                 sprite.setPosition(targetX, targetY);
@@ -290,8 +306,9 @@ export class GameView extends Phaser.Scene {
                 if (action?.type === 'battle' && s.finished) sprite.play(pestouillePose(this.facing, 'victory').animation);
                 if (action?.type === 'rest') sprite.play(poses.repos);
                 if (action?.type === 'use_exit') {
-                    sprite.once('animationcomplete', () => { if (idle) sprite.play(idle); });
-                    sprite.play({ key: poses.envol, repeat: 0 });
+                    if (!this.boucleRejeu) sprite.once('animationcomplete', () => { if (idle) sprite.play(idle); });
+                    const departVillage = this.previousNode && regionOf(this.previousNode) === 'village';
+                    sprite.play({ key: departVillage ? posesSecondaires.village.envol : poses.envol, repeat: this.boucleRejeu ? -1 : 0 });
                 }
             }
         });
@@ -306,7 +323,7 @@ export class GameView extends Phaser.Scene {
             camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
             const lookBelow = plaza ? bounds.top + bounds.height - rowY : 0;
             if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow);
-            else camera.startFollow(leader, true, 1, 1, followingOffset, -lookBelow);
+            else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow);
         };
     }
 
@@ -332,12 +349,13 @@ export class GameView extends Phaser.Scene {
             const context = regionOf(s.node) === 'temple' ? 'temple' : 'forest';
             const attack = reactionsPestouille[context].attack;
             const lateral = this.facing === 'east' || this.facing === 'west';
-            const variante = pose && lateral && reaction === 'attack' ? attack
+            const griffe = action.commands.some(c => c.type === 'skill' && c.actorId === u.id && c.skillId === 'dragon_claw');
+            const variante = pose && lateral && reaction === 'attack' ? (griffe ? 'm01-heros/pestouille/attack' : attack)
                 : pose && lateral && reaction === 'hurt' ? reactionsPestouille[context].hurt : undefined;
             const animation = variante ?? reactionPose?.animation ?? (!pose && strikes ? attaques[u.id] : undefined);
             if (animation) {
-                sprite.once('animationcomplete', () => { sprite.play(idle); });
-                sprite.play({ key: animation, repeat: 0 });
+                if (!this.boucleRejeu) sprite.once('animationcomplete', () => { sprite.play(idle); });
+                sprite.play({ key: animation, repeat: this.boucleRejeu ? -1 : 0 });
             }
             return sprite;
         });
@@ -462,8 +480,17 @@ export class GameView extends Phaser.Scene {
 }
 
 export function startRenderer(view: GameView): void {
+    // Un contexte WebGL émulé peut saturer le navigateur, y compris la file des entrées.
+    const probe = document.createElement('canvas').getContext('webgl');
+    const rendererInfo = probe?.getExtension('WEBGL_debug_renderer_info');
+    const renderer: unknown = probe && rendererInfo ? probe.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL) : undefined;
+    const logiciel = typeof renderer === 'string' && /swiftshader|llvmpipe|softpipe|software rasterizer/iu.test(renderer);
+    probe?.getExtension('WEBGL_lose_context')?.loseContext();
+    const canvas = !probe || logiciel;
     const game = new Phaser.Game({
-        type: Phaser.AUTO, parent: 'scene', width: WIDTH, height: HEIGHT, backgroundColor: '#131f33', pixelArt: true, audio: { noAudio: true },
+        type: canvas ? Phaser.CANVAS : Phaser.WEBGL, parent: 'scene', width: WIDTH, height: HEIGHT, backgroundColor: '#131f33',
+        // Le Canvas dessine sans l’arrondi supplémentaire de pixelArt. La texture reste échantillonnée au plus proche.
+        pixelArt: !canvas, antialias: false, audio: { noAudio: true },
         scale: { mode: Phaser.Scale.RESIZE }, scene: [view]
     });
     const observer = new ResizeObserver(() => { if (game.scale.getParentBounds()) game.scale.refresh(); });

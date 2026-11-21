@@ -58,3 +58,7 @@ Choix du HTML natif. La boîte modale isole le bouton de l’introduction. Les g
 | Distribution minifiée sans moteur Matter | MIT | Le paquet épinglé fournit une distribution Arcade avec la scène, la caméra, les entrées et les textures qu’utilise le jeu. |
 
 Le build utilise la distribution Arcade minifiée et conserve la correction CSP du runtime Webpack. Le serveur de développement utilise l’ESM standard pour faciliter le débogage.
+
+## Contexte graphique émulé
+
+Phaser WebGL (MIT) reste le choix sur les pilotes accélérés. Le Canvas de Phaser (MIT) évite de saturer la file des commandes avec un contexte WebGL émulé et emploie les mêmes sprites et animations. Sur le Canvas, l’échantillonnage reste au plus proche et Phaser laisse les coordonnées de destination fractionnaires. L’arrondi additionnel du Canvas décalait les contours des sprites et des fonds par rapport à WebGL.

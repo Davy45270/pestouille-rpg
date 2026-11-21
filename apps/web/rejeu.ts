@@ -1,8 +1,10 @@
-import { currentDialogue, newGame, replayGame, step, type GameAction, type GameData, type GameState, type ReplayLog, type Unit } from '@pestouille/engine';
+import { currentDialogue, newGame, stateHash, step, type GameAction, type BattleEvent, type GameData, type GameState, type ReplayLog, type Unit } from '@pestouille/engine';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
+import { newCampaign } from './campaign';
+import campagne from '../../web/journal-campagne.json';
 import journal from '../../web/journal-slice.json';
 
-export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire'] as const;
+export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire', 'lisiere', 'pont', 'blocs', 'aubepin', 'village-inventaire', 'camp-inventaire', 'roncier-rejetons', 'boss-menace', 'clinique'] as const;
 export type Etape = typeof etapes[number];
 export const graineSlice = journal.seed;
 export const journalSlice = journal.log as ReplayLog;
@@ -24,6 +26,18 @@ export function repliqueExpressive(s: GameState, data: GameData): number {
 
 function correspond(etape: Etape, s: GameState, next: GameAction | undefined, data: GameData): boolean {
     switch (etape) {
+        case 'clinique': return s.node === 'village.clinic';
+        case 'lisiere': return s.node === 'village.forest_gate';
+        case 'pont': return s.node === 'forest.temple_gate';
+        case 'blocs': return s.node === 'temple.blocks' && s.puzzle?.kind === 'blocks';
+        case 'aubepin': {
+            const { event } = currentDialogue(s, data);
+            return !s.battle && event?.kind === 'talk' && event.speaker === 'Aubépin';
+        }
+        case 'village-inventaire': return s.node === 'village.place' && s.party.length === 1;
+        case 'camp-inventaire': return s.node === 'forest.camp' && !s.battle;
+        case 'roncier-rejetons': return !!s.battle?.units.some(u => u.id.startsWith('rejeton') && u.hp > 0);
+        case 'boss-menace': return !!s.battle?.telegraph;
         case 'dialogue': {
             // L’appel par les lucioles illustre le panneau de la planche.
             const { event } = currentDialogue(s, data);
@@ -48,22 +62,26 @@ function correspond(etape: Etape, s: GameState, next: GameAction | undefined, da
     }
 }
 
-export function rejeu(etape: Etape, data: GameData) {
-    const initial = newGame(data, graineSlice);
+export function rejeu(etape: Etape, data: GameData,
+    critere = (s: GameState, action: GameAction | undefined) => correspond(etape, s, action, data), partie = etape === 'clinique') {
+    const initial = partie ? newCampaign(data, campagne.seed) : newGame(data, graineSlice);
+    const log = partie ? campagne.log as ReplayLog : journalSlice;
+    if (log.initialHash !== stateHash(initial)) throw new RangeError('État de départ incompatible avec le journal');
     let state = initial;
     const lines: string[] = [];
-    for (const [index, next] of [...journalSlice.actions, undefined].entries()) {
-        if (correspond(etape, state, next, data)) {
-            const result = replayGame(initial, data, { ...journalSlice, actions: journalSlice.actions.slice(0, index) });
-            return { ...result, lines, cible: cibleApaisee(result.state, next), action: next };
+    const events: BattleEvent[][] = [];
+    for (const next of [...log.actions, undefined]) {
+        if (critere(state, next)) {
+            return { state, events, hash: stateHash(state), lines, cible: cibleApaisee(state, next), action: next };
         }
         if (next) {
             const result = step(state, data, next);
             state = result.state;
+            events.push(result.events);
             if (next.type === 'battle') lines.push(...result.lines);
         }
     }
-    throw new Error(`Le journal du slice n’atteint pas « ${etape} ».`);
+    throw new Error(`Le journal de rejeu n’atteint pas « ${etape} ».`);
 }
 
 export const lireEtape = (value: string | null): Etape | undefined => etapes.find(etape => etape === value);

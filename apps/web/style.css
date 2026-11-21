@@ -256,7 +256,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .commandes-combat button:focus-visible { outline-color: white; outline-offset: -4px; }
 .commandes-combat button { flex-direction: column; gap: 0; }
 .commandes-combat .illustration { width: 26px; }
-.commandes-combat .illustration + .illustration { display: none; }
+.icones-commande { display: flex; align-items: center; gap: 4px; }
+.commandes-combat .icones-commande .illustration + .illustration { width: 18px; }
 #journal {
     min-height: 44px;
     max-height: max(44px, 2.1em);
@@ -436,7 +437,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .contenu-modale > h2 { justify-self: stretch; }
 #jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) :is(#hud, #journal),
-#jeu:has(#fiche[data-modale]:not([hidden])) :is(#hud, #combattants, #actions, #journal, #etat-sauvegarde, #ouvrir-menus, #menus) {
+#jeu:has(#fiche[data-modale]:not([hidden])) :is(#hud, #combattants, #actions, #journal, #etat-sauvegarde, #menus),
+#jeu:has(#fiche[data-modale]:not([hidden], [data-ecran="inventaire"])) #ouvrir-menus {
     visibility: hidden;
 }
 #jeu:has(#fiche[data-ecran="victoire"]:not([hidden])) .bourse:has([data-sprite="flamme-orange"]) {
@@ -580,7 +582,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     text-align: center;
 }
 .index-illustre .illustration { width: 42px; }
-.index-illustre .silhouette { filter: brightness(0); }
+.index-illustre .silhouette { filter: grayscale(1); opacity: .85; }
 .flammes li {
     border: 2px dashed var(--bord);
     border-radius: 6px;

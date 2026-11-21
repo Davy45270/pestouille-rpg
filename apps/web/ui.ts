@@ -32,7 +32,11 @@ function button(text: string, onClick: () => void, attrs: Record<string, string>
     for (const [key, value] of Object.entries(attrs)) b.setAttribute(key, value);
     b.addEventListener('click', onClick);
     const art = commands[attrs['data-cmd'] ?? ''] ?? (attrs['data-skill'] ? [skillArt[attrs['data-skill']] ?? 'competence-etincelle'] : []);
-    if (art.length) b.prepend(...art.map(name => spriteImage(name)));
+    if (art.length) {
+        const icones = node('span', undefined, 'icones-commande');
+        icones.append(...art.map(name => spriteImage(name)));
+        b.prepend(icones);
+    }
     return b;
 }
 
@@ -134,6 +138,7 @@ export class Panel {
         this.toggleMenu(false);
         this.draft = { chosen: [], pick: null };
         this.fiche = undefined;
+        this.menuButton.disabled = false;
         this.target = undefined;
         this.onRecruit = undefined;
         window.clearTimeout(this.timer);
@@ -233,6 +238,13 @@ export class Panel {
         this.combattants(s, d);
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (journal) journal.hidden = false;
+        this.renderActions(s, d);
+        const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
+        this.renderFiche(s, d);
+        if (focusedFiche && this.fiche) this.root.querySelector<HTMLElement>('#fiche button')?.focus({ preventScroll: true });
+    }
+
+    private renderActions(s: GameState, d: GameData): void {
         const a = this.root.querySelector<HTMLElement>('#actions');
         if (!a) return;
         a.hidden = false;
@@ -244,7 +256,7 @@ export class Panel {
         if (s.battle) this.battle(a, s, d);
         else {
             if (s.puzzle) this.puzzle(a, s);
-            if (position && (s.puzzle?.kind !== 'blocks' || solved(s.puzzle))) {
+            if (gridPosition(s, d) && (s.puzzle?.kind !== 'blocks' || solved(s.puzzle))) {
                 const movement = node('div', undefined, 'rangee directions');
                 for (const dir of directions) {
                     movement.append(button(directionsFr[dir], () => { this.move(dir); }, { 'data-dir': dir }));
@@ -311,9 +323,6 @@ export class Panel {
             other.append(button('Nouvelle partie', () => { if (confirm('Recommencer depuis le début ?')) this.reset(); }, { 'data-cmd': 'reset' }));
             a.append(other);
         }
-        const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
-        this.renderFiche(s, d);
-        if (focusedFiche && this.fiche) this.root.querySelector<HTMLElement>('#fiche button')?.focus({ preventScroll: true });
         if (previous && !this.fiche) {
             const candidats = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
             const next = (role.length ? candidats.find(b => role.every(([k, v]) => b.dataset[k] === v)) : undefined)
@@ -394,6 +403,7 @@ export class Panel {
         if (!this.fiche) return;
         p.dataset.ecran = this.fiche;
         const modale = modales.includes(this.fiche);
+        this.menuButton.disabled = this.fiche === 'inventaire';
         p.toggleAttribute('data-modale', modale);
         if (modale) {
             p.setAttribute('role', 'dialog');
@@ -457,11 +467,19 @@ export class Panel {
             }
             p.append(planche('Illustrations des métiers', Object.values(portraitsMetiers)));
         } else {
-            for (const m of s.party) for (const k of memberSkills(d, m)) {
-                const row = node('p');
-                if (k === d.presentation?.breath) row.append(spriteImage('boule-de-feu', '', 'e04-heros'));
-                row.append(spriteImage(skillArt[k] ?? 'competence-etincelle'), `${d.names[k] ?? k} · ${d.rules.skills[k]?.mpCost ?? 0} PM`);
-                p.append(row);
+            for (const m of s.party) {
+                const groupe = node('section');
+                const titre = node('h3');
+                const art = heroArt(m.id);
+                titre.append(...(art ? [spriteImage(art.profile)] : []), m.name);
+                groupe.append(titre);
+                for (const k of memberSkills(d, m)) {
+                    const row = node('p');
+                    if (k === d.presentation?.breath) row.append(spriteImage('boule-de-feu', '', 'e04-heros'));
+                    row.append(spriteImage(skillArt[k] ?? 'competence-etincelle'), `${d.names[k] ?? k} · ${d.rules.skills[k]?.mpCost ?? 0} PM`);
+                    groupe.append(row);
+                }
+                p.append(groupe);
             }
         }
         p.append(button('Fermer', () => { this.fermer(p); }));
@@ -501,6 +519,7 @@ export class Panel {
     private fermer(p: HTMLElement): void {
         this.toggleMenu(false);
         this.fiche = undefined;
+        this.menuButton.disabled = false;
         this.branche = undefined;
         this.target = undefined;
         this.onRecruit = undefined;
@@ -642,6 +661,11 @@ export class Panel {
             empty.append(spriteImage('case-inventaire'));
             grid.append(empty);
         }
+        if (s.gold > 0) {
+            const bourse = node('p');
+            bourse.append(spriteImage('bourse'), ` ${s.gold} ${d.presentation?.currency ?? 'or'}`);
+            p.append(bourse);
+        }
         p.append(grid, planche('Types d’objets', iconesObjets));
     }
 
@@ -682,7 +706,8 @@ export class Panel {
             const entree = node('li');
             const allumee = index === 0 && !!s.inventory.first_flame;
             entree.dataset.flamme = allumee ? 'trouvee' : 'a-trouver';
-            entree.append(spriteImage(art, `Flamme ${index + 1} ${allumee ? 'retrouvée' : 'à retrouver'}`));
+            entree.append(spriteImage(art, `Flamme ${index + 1} ${allumee ? 'retrouvée' : 'à retrouver'}`),
+                spriteImage(allumee ? 'flammeche-pleine' : 'flammeche-vide'));
             progression.append(entree);
         });
         p.append(progression);
@@ -821,6 +846,15 @@ export class Panel {
         }
     }
 
+    private changerCommande(s: GameState, d: GameData, pick: Pick | null): void {
+        const souffle = (choix: Pick | null): boolean =>
+            choix?.kind === 'skill' && choix.skillId === d.presentation?.breath;
+        const actualiserHud = souffle(this.draft.pick) !== souffle(pick);
+        this.draft.pick = pick;
+        if (actualiserHud) this.hud(s, d);
+        this.renderActions(s, d);
+    }
+
     private battle(a: Element, s: GameState, d: GameData): void {
         const b = s.battle;
         if (!b) return;
@@ -837,7 +871,10 @@ export class Panel {
         const choose = (c: Command): void => {
             this.draft.chosen.push(c); this.draft.pick = null;
             if (this.draft.chosen.length >= heroes.length) { const cmds = this.draft.chosen; this.draft = { chosen: [], pick: null }; this.act({ type: 'battle', commands: cmds }); }
-            else this.render(s, d);
+            else {
+                this.hud(s, d);
+                this.renderActions(s, d);
+            }
         };
         const pick = this.draft.pick;
         const targets = (team: 'player' | 'enemy', make: (t: Unit) => Command): void => {
@@ -846,19 +883,19 @@ export class Panel {
         const items = Object.values(d.rules.items).filter(item => (b.inventory[item.id] ?? 0) > 0);
         if (!pick) {
             const skills = (hero.skills ?? []).filter(k => k !== d.presentation?.basicAttack);
-            row.append(button('Attaque', () => { this.draft.pick = { kind: 'attack' }; this.render(s, d); }, { 'data-cmd': 'attack' }));
-            if (skills.length > 0) row.append(button('Compétence', () => { this.draft.pick = { kind: 'menu', menu: 'skill' }; this.render(s, d); }, { 'data-cmd': 'skills' }));
-            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.draft.pick = { kind: 'menu', menu: 'item' }; this.render(s, d); }, { 'data-cmd': 'items' }));
+            row.append(button('Attaque', () => { this.changerCommande(s, d, { kind: 'attack' }); }, { 'data-cmd': 'attack' }));
+            if (skills.length > 0) row.append(button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' }));
+            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' }));
             row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
             if (hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
-                row.append(button('Apaiser', () => { this.draft.pick = { kind: 'soothe' }; this.render(s, d); }, { 'data-cmd': 'soothe' }));
+                row.append(button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' }));
             }
             if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
             for (const k of (hero.skills ?? []).filter(x => x !== d.presentation?.basicAttack)) {
                 const def = d.rules.skills[k];
                 if (!def) continue;
-                const btn = button(`${d.names[k] ?? k} (${def.mpCost} PM)`, () => { this.draft.pick = { kind: 'skill', skillId: k }; this.render(s, d); }, { 'data-skill': k });
+                const btn = button(`${d.names[k] ?? k} (${def.mpCost} PM)`, () => { this.changerCommande(s, d, { kind: 'skill', skillId: k }); }, { 'data-skill': k });
                 btn.disabled = hero.mp < def.mpCost;
                 row.append(btn);
             }
@@ -883,7 +920,7 @@ export class Panel {
             const def = d.rules.skills[pick.skillId];
             targets(def?.target === 'ally' ? 'player' : 'enemy', t => ({ type: 'skill', actorId: hero.id, skillId: pick.skillId, targetId: t.id }));
         }
-        if (pick) row.append(button('Retour', () => { this.draft.pick = null; this.render(s, d); }, { 'data-cmd': 'back' }));
+        if (pick) row.append(button('Retour', () => { this.changerCommande(s, d, null); }, { 'data-cmd': 'back' }));
         const frame = spriteImage('cadre-bois');
         frame.classList.add('cadre');
         a.prepend(frame);

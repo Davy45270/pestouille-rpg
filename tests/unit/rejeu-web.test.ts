@@ -1,5 +1,7 @@
 import { currentDialogue } from '@pestouille/engine';
 import { describe, expect, it } from 'vitest';
+import campagne from '../../web/journal-campagne.json';
+import { campaignRuleset } from '../../apps/web/campaign';
 import { data } from '../../apps/web/content';
 import { etapes, graineSlice, journalSlice, rejeu, repliqueExpressive } from '../../apps/web/rejeu';
 import { playSlice } from './slice-bot';
@@ -7,6 +9,11 @@ import { playSlice } from './slice-bot';
 describe('écrans de contrôle', () => {
     it('les commandes embarquées proviennent du bot du slice', () => {
         expect(journalSlice.actions).toEqual(playSlice(graineSlice).actions);
+    });
+    it('le journal de campagne reprend les commandes du bot jusqu’au départ du camp vers le temple', () => {
+        const { actions } = playSlice(campagne.seed, data, campaignRuleset, true);
+        expect(campagne.log.actions).toEqual(actions.slice(0, campagne.log.actions.length));
+        expect(campagne.log.actions.at(-1)).toEqual({ type: 'move', to: 'forest.temple_gate' });
     });
     it('[E347] le journal franchit les défaites puis rejoint la fin du slice', () => {
         const victory = rejeu('victoire', data);
@@ -24,6 +31,7 @@ describe('écrans de contrôle', () => {
         const a = rejeu(etape, data), b = rejeu(etape, data);
         expect(a.hash).toBe(b.hash);
         const state = a.state;
+        const dialogue = currentDialogue(state, data).event;
         const reached = {
             village: state.node.startsWith('village.') && state.party.length === 4,
             foret: state.node.startsWith('forest.') && !state.battle,
@@ -36,7 +44,16 @@ describe('écrans de contrôle', () => {
             souffle: !!state.battle && a.action?.type === 'battle',
             inventaire: state.inventory.root_key === 1,
             carte: state.visited.length > 3,
-            victoire: state.finished && state.inventory.first_flame === 1
+            victoire: state.finished && state.inventory.first_flame === 1,
+            lisiere: state.node === 'village.forest_gate',
+            pont: state.node === 'forest.temple_gate',
+            blocs: state.node === 'temple.blocks' && state.puzzle?.kind === 'blocks',
+            aubepin: dialogue?.kind === 'talk' && dialogue.speaker === 'Aubépin',
+            'village-inventaire': state.node === 'village.place' && state.party.length === 1,
+            'camp-inventaire': state.node === 'forest.camp' && !state.battle,
+            'roncier-rejetons': !!state.battle?.units.some(u => u.id.startsWith('rejeton') && u.hp > 0),
+            'boss-menace': !!state.battle?.telegraph,
+            clinique: state.node === 'village.clinic'
         };
         expect(reached[etape]).toBe(true);
     });
