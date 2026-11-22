@@ -1,0 +1,20 @@
+/* Éditeur de cartes : tout l'écran du téléphone, la grille prend la hauteur restante et défile au doigt. */
+:root { --fond: #131f33; --texte: #f4ecd8; --doux: #b7c2d4; --acc: #f2b84b; --bouton: #24344f; --bord: #3b4f72; }
+* { box-sizing: border-box; }
+html, body.editeur { margin: 0; height: 100%; background: var(--fond); color: var(--texte); font: 15px/1.35 system-ui, sans-serif; }
+body.editeur { display: flex; flex-direction: column; height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.editeur header { padding: 8px 12px 2px; }
+.editeur h1 { font-size: 17px; margin: 0 0 2px; }
+.editeur .aide { margin: 0; color: var(--doux); font-size: 13px; }
+.editeur .barre { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; align-items: center; }
+.editeur select, .editeur button, .editeur label.bouton { font: inherit; color: var(--texte); background: var(--bouton);
+  border: 1px solid var(--bord); border-radius: 8px; padding: 8px 12px; min-height: 44px; min-width: 44px; }
+.editeur select { flex: 1; min-width: 0; }
+.editeur button.jouer { background: var(--acc); color: #2a1a00; border-color: var(--acc); font-weight: 700; }
+.editeur .outils button[aria-pressed="true"] { outline: 3px solid var(--acc); outline-offset: -3px; }
+.editeur input[type=file] { display: none; }
+.editeur #message { margin: 4px 12px 0; min-height: 1.35em; color: var(--acc); font-size: 13px; }
+.editeur .grille { flex: 1; min-height: 0; overflow: auto; margin: 4px 0 0; padding: 0 12px 12px; touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch; }
+.editeur canvas { display: block; image-rendering: pixelated; }

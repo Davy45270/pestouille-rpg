@@ -1,5 +1,6 @@
 // Contenu du jeu, embarqué au build (import.meta.glob) : rien n'est demandé au réseau en jeu (T22).
-import { buildGameData, playableTiledMaps, type Scene } from '@pestouille/content/game-data';
+import { appliquerCarte, buildGameData, playableTiledMaps as tiledOrigine, type Scene } from '@pestouille/content/game-data';
+import { decoderCarte } from './carte-url';
 import type { ContentBundle } from '@pestouille/content';
 import type { GameData } from '@pestouille/engine';
 import scene from '../../content/scenes/first_flame.json';
@@ -15,5 +16,24 @@ export const bundle: ContentBundle = {
     creatures: kind('creatures'), skills: kind('skills'), items: kind('items'), jobs: kind('jobs'),
     encounters: kind('encounters'), quests: kind('quests'), bosses: kind('bosses')
 };
-export const data: GameData = buildGameData(bundle, scene as unknown as Scene, world);
-export { playableTiledMaps };
+const origine: GameData = buildGameData(bundle, scene as unknown as Scene, world);
+
+// « Jouer » de l'éditeur de cartes : ?carte=<base64url> remplace le relief de sa carte de base. Le moteur juge la carte
+// (appliquerCarte) ; refusée, la partie garde la carte d'origine et le motif est affiché.
+function carteDemandee(): { data: GameData; tiled: typeof tiledOrigine; carte?: { nom: string; base: string }; refus?: string } {
+    const code = new URLSearchParams(location.search).get('carte');
+    if (code === null) return { data: origine, tiled: tiledOrigine };
+    const carte = decoderCarte(code);
+    if (!carte) return { data: origine, tiled: tiledOrigine, refus: 'adresse de carte illisible' };
+    try {
+        const r = appliquerCarte(origine, carte);
+        return { ...r, carte: { nom: carte.nom, base: carte.base } };
+    } catch (erreur) {
+        return { data: origine, tiled: tiledOrigine, refus: erreur instanceof Error ? erreur.message : String(erreur) };
+    }
+}
+const choix = carteDemandee();
+export const data: GameData = choix.data;
+export const playableTiledMaps = choix.tiled;
+export const carteJouee = choix.carte;
+export const carteRefusee = choix.refus;

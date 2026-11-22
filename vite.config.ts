@@ -25,7 +25,8 @@ function phaserGlobal(): Plugin {
 
 export default defineConfig({
     base: './',
-    build: { chunkSizeWarningLimit: 2000 },
+    // Deux pages : le jeu, et l'éditeur de cartes (pilote.html) dont « Jouer » relance le jeu sur la carte éditée.
+    build: { chunkSizeWarningLimit: 2000, rolldownOptions: { input: { index: 'index.html', pilote: 'pilote.html' } } },
     // La prévisualisation sert dist/ avec l'en-tête CSP de production, en plus du <meta> injecté au build.
     preview: { headers: { 'Content-Security-Policy': CSP } },
     plugins: [phaserGlobal(), cspPlugin(), VitePWA({

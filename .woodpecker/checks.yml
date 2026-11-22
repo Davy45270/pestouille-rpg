@@ -56,6 +56,12 @@ steps:
     commands:
       - npm run test:coverage
       - npm run test:suite -- acceptance
+  # Étape « niveaux » du gabarit de l'usine : chaque carte générée est rejouée par le moteur du jeu.
+  - name: niveaux
+    image: *node
+    when: *toujours
+    commands:
+      - npm run --if-present test:levels
   - name: G4 niveau atteignable et équilibrage
     image: *node
     when: *toujours

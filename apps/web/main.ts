@@ -3,7 +3,7 @@ import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-p
 import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
 import { commandeDirection } from './commandes';
-import { data, playableTiledMaps } from './content';
+import { carteJouee, carteRefusee, data, playableTiledMaps } from './content';
 import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
@@ -161,7 +161,8 @@ function dispatch(action: GameAction): boolean {
     if (ready && !souffle) view.render(suivant, action, r.events);
     if (!wasFinished && suivant.finished) panel.ouvrir('victoire', suivant, data);
     if (ready && !state.battle && gridPosition(previous, data)?.mapId !== gridPosition(state, data)?.mapId) diagnostic.measure(start);
-    if (!etape) void saveAfter(previous, state, action, queueSave);
+    // Une carte éditée se joue sans toucher à la sauvegarde de la vraie partie.
+    if (!etape && !carteJouee) void saveAfter(previous, state, action, queueSave);
     return true;
 }
 
@@ -312,7 +313,14 @@ async function boot(): Promise<void> {
             default: break;
         }
         if (ready) placerRejeu();
+    } else if (carteJouee) {
+        // « Jouer » de l'éditeur : la partie démarre tout de suite sur la carte éditée, sans écran titre.
+        state = startGame();
+        panel.log([`Carte « ${carteJouee.nom} » chargée.`]);
+        draw();
+        document.querySelector<HTMLElement>('#actions button')?.focus();
     } else {
+        if (carteRefusee) panel.log([`Carte refusée : ${carteRefusee}.`]);
         document.querySelector('#embleme')?.append(spriteImage('logo', document.title));
         const frame = spriteImage('case-inventaire');
         frame.classList.add('cadre');
@@ -346,7 +354,10 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     souffle: () => ready ? view.etatSouffle() : [],
     largeurLogique: WIDTH, sprites: () => ready ? view.visibleSprites() : [], textes: () => [],
     boites: () => ready ? view.spriteBoxes() : null,
-    animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null
+    animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null,
+    carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
+        carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
+    carteRefusee: () => carteRefusee ?? null
 }) });
 
 function moveDirection(dir: Dir): boolean {

@@ -5,7 +5,7 @@ import { mapDecor as validateDecor, mapLocations as validateLocations } from './
 import { compileSourceQuest } from './source-content.ts';
 import decor from '../../../content/world/mvp-decor.json' with { type: 'json' };
 import { parseSourceMap } from './map-validation.ts';
-import { readTiledMap, withTiledGeometry } from './tiled-map.ts';
+import { readTiledMap, tiledPoint, withTiledGeometry, type TiledMap } from './tiled-map.ts';
 import villageTiled from '../../../content/tiled/village.json' with { type: 'json' };
 import forestTiled from '../../../content/tiled/foret.json' with { type: 'json' };
 import templeTiled from '../../../content/tiled/temple.json' with { type: 'json' };
@@ -92,6 +92,65 @@ if (Object.keys(decor).some(id => !Object.hasOwn(maps, id))) throw new Error('D�
 for (const [node, location] of Object.entries(mapLocations)) {
     const map = maps[location.mapId];
     if (!map || solveMap(map, map.spawn, location.at).status !== 'solved') throw new Error(`Lieu inaccessible : ${node}`);
+}
+
+/** Carte éditée (éditeur tactile) : relief d'une carte jouable, en lignes « # » mur, « - » chemin, « . » herbe. */
+export interface CarteEditee { nom: string; base: string; graine?: number; lignes: readonly string[] }
+export interface CarteEditable { base: string; lignes: string[]; fixe: string[] }
+
+const dansEmprise = (id: string, x: number, y: number): boolean =>
+    (footprintsByMap[id] ?? []).some(f => x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height);
+
+/** Relief d'une carte Tiled et masque des cases fixes (bordure, emprises du décor, repères) : « , » = case libre. */
+export function carteEditable(id: string, tiled: unknown = playableTiledMaps[id]): CarteEditable {
+    // Les propriétés Tiled d'une carte générée (base, graine, générateur, nom) ne font pas partie du schéma de jeu.
+    const { properties: _proprietes, ...sansProprietes } = (tiled ?? {}) as Record<string, unknown>;
+    const map = readTiledMap(sansProprietes);
+    const [sol, collisions, reperes] = map.layers;
+    const chemin = [...new Set(sol.data)].sort((a, b) => a - b)[1];
+    const lignes = Array.from({ length: map.height }, (_, y) => Array.from({ length: map.width }, (_, x) => {
+        const i = y * map.width + x;
+        return collisions.data[i] ? '#' : sol.data[i] === chemin ? '-' : '.';
+    }).join(''));
+    const marques = new Set(reperes.objects.map(o => { const p = tiledPoint(map, o); return `${p.x},${p.y}`; }));
+    const fixe = lignes.map((ligne, y) => Array.from(ligne, (c, x) =>
+        x === 0 || y === 0 || x === map.width - 1 || y === map.height - 1 || dansEmprise(id, x, y) || marques.has(`${x},${y}`)
+            ? c : ',').join(''));
+    return { base: id, lignes, fixe };
+}
+
+/** Le jeu avec une carte éditée à la place de sa base. Le moteur juge : relief conforme au masque, chaque lieu et
+ *  chaque sortie de la carte atteignables depuis l'arrivée. Lève une erreur lisible sinon ; ne modifie pas `data`. */
+export function appliquerCarte(data: GameData, carte: CarteEditee): { data: GameData; tiled: Record<string, TiledMap> } {
+    const base = mapsAndTiles.find(([raw]) => raw.id === carte.base);
+    const origine = base && playableTiledMaps[carte.base];
+    if (!base || !origine) throw new Error(`Carte de base inconnue : ${carte.base}`);
+    const { lignes, fixe } = carteEditable(carte.base);
+    if (carte.lignes.length !== lignes.length || carte.lignes.some((l, y) => l.length !== lignes[y]!.length || /[^#.-]/u.test(l))) {
+        throw new Error('Relief de taille ou de caractères invalides');
+    }
+    if (carte.lignes.some((l, y) => Array.from(l).some((c, x) => fixe[y]![x] !== ',' && fixe[y]![x] !== c))) {
+        throw new Error('Une case fixe (bordure, décor ou repère) a été modifiée');
+    }
+    const [herbe, chemin, mur] = [...new Set(origine.layers[0].data)].sort((a, b) => a - b);
+    const tiled = structuredClone(origine);
+    const cases = carte.lignes.join('');
+    tiled.layers[0].data = Array.from(cases, c => (c === '#' ? mur : c === '-' ? chemin : herbe) ?? 1);
+    tiled.layers[1].data = Array.from(cases, c => c === '#' ? 1 : 0);
+    const terrain = carte.lignes.map(l => l.replace(/-/gu, '.'));
+    const map = withTiledGeometry(parseSourceMap({ ...base[0], terrain }), readTiledMap(tiled));
+    for (const [node, location] of Object.entries(data.mapLocations ?? {})) {
+        if (location.mapId === map.id && solveMap(map, map.spawn, location.at).status !== 'solved') {
+            throw new Error(`Lieu inaccessible sur la carte éditée : ${node}`);
+        }
+    }
+    for (const exit of map.exits) {
+        if (solveMap(map, map.spawn, exit.at).status !== 'solved') throw new Error(`Sortie inaccessible : ${exit.id}`);
+    }
+    return {
+        data: freezeData({ ...structuredClone(data), maps: { ...structuredClone(data.maps), [map.id]: map } }),
+        tiled: { ...playableTiledMaps, [map.id]: tiled }
+    };
 }
 
 type Locale = 'fr' | 'en';

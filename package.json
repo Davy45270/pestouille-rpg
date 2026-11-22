@@ -21,6 +21,7 @@
     "lint": "oxlint --max-warnings=0 && eslint --max-warnings=0 .",
     "test": "vitest run --pool=threads --maxWorkers=2",
     "test:e2e": "playwright test",
+    "test:levels": "vitest run tests/unit/cartes-generees.test.ts",
     "sbom": "node scripts/sbom.ts",
     "validate:content": "node scripts/generate-validators.mjs --check && node scripts/validate-content.ts",
     "sbom:check": "node scripts/sbom.ts --check",

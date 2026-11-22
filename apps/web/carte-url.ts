@@ -1,0 +1,22 @@
+// Adresse d'une carte éditée : JSON encodé en base64url depuis l'UTF-8. `btoa` seul refuse tout caractère hors
+// Latin-1 (le « é » de « retouchée ») : le bouton « Jouer » ne ferait alors rien.
+import type { CarteEditee } from '@pestouille/content';
+
+export function encoderCarte(carte: CarteEditee): string {
+    return btoa(JSON.stringify(carte)).replace(/\+/gu, '-').replace(/\//gu, '_').replace(/=+$/u, '');
+}
+
+export function decoderCarte(code: string): CarteEditee | undefined {
+    try {
+        const binaire = atob(code.replace(/-/gu, '+').replace(/_/gu, '/'));
+        const valeur: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true })
+            .decode(Uint8Array.from(binaire, c => c.charCodeAt(0))));
+        if (typeof valeur !== 'object' || valeur === null) return undefined;
+        const { nom, base, graine, lignes } = valeur as Record<string, unknown>;
+        if (typeof nom !== 'string' || typeof base !== 'string' || !Array.isArray(lignes)
+            || !lignes.every(l => typeof l === 'string') || (graine !== undefined && !Number.isInteger(graine))) return undefined;
+        return { nom, base, ...(graine === undefined ? {} : { graine: graine as number }), lignes };
+    } catch {
+        return undefined;
+    }
+}
