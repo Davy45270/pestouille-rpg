@@ -256,6 +256,11 @@ export class GameView extends Phaser.Scene {
             if (art.length && !canEnter(this.gameData.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);
         }
 
+        // Carte éditée : les murs ajoutés, absents de l'illustration, sont dessinés (bloc de pierre des planches).
+        for (const mur of tiled.getObjectLayer('obstacles')?.objects ?? []) {
+            const [mx, my] = point({ x: (mur.x ?? 0) / tiled.tileWidth, y: (mur.y ?? 0) / tiled.tileHeight });
+            this.sprite('bloc-pierre', mx, my + cellHeight * 0.15, Math.min(cellWidth, cellHeight) * 1.05).setDepth(my);
+        }
         if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));
         const [x, y] = point(position.at);
         const plaza = gridNode(this.gameData, map.id, position.at) === 'village.place';

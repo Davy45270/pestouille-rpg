@@ -31,6 +31,11 @@ describe('cartes générées', () => {
         expect(tiled[base]!.layers[0].data).toEqual(t.layers[0]!.data);
         expect(tiled[base]!.layers[1].data).toEqual(t.layers[1]!.data);
         expect(lignes).not.toEqual(carteEditable(base).lignes);
+        // Les murs ajoutés (absents de l'illustration du lieu) sont listés pour le rendu.
+        const ajoutes = lignes.join('').split('').filter((c, i) => c === '#' && !playableTiledMaps[base]!.layers[1].data[i]).length;
+        const obstacles = (tiled[base]!.layers as unknown as { name: string; objects?: unknown[] }[]).find(l => l.name === 'obstacles');
+        expect(ajoutes).toBeGreaterThan(0);
+        expect(obstacles?.objects).toHaveLength(ajoutes);
     });
 
     it('cartes toutes différentes les unes des autres', () => {

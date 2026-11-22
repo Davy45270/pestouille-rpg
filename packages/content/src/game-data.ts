@@ -147,9 +147,17 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
     for (const exit of map.exits) {
         if (solveMap(map, map.spawn, exit.at).status !== 'solved') throw new Error(`Sortie inaccessible : ${exit.id}`);
     }
+    // Les murs ajoutés n'existent pas dans l'illustration du lieu : un calque « obstacles » dit au rendu où les dessiner.
+    const murOrigine = origine.layers[1].data;
+    const obstacles = Array.from(cases).flatMap((c, i) => c === '#' && !murOrigine[i] ? [{
+        id: 100000 + i, name: 'mur', type: 'obstacle', x: (i % map.width) * tiled.tilewidth, y: Math.floor(i / map.width) * tiled.tileheight,
+        width: 0, height: 0, rotation: 0, visible: true, point: true
+    }] : []);
+    const avecObstacles = { ...tiled, layers: [...tiled.layers, { id: 99, name: 'obstacles', type: 'objectgroup', visible: true,
+        opacity: 1, x: 0, y: 0, objects: obstacles }] } as unknown as TiledMap;
     return {
         data: freezeData({ ...structuredClone(data), maps: { ...structuredClone(data.maps), [map.id]: map } }),
-        tiled: { ...playableTiledMaps, [map.id]: tiled }
+        tiled: { ...playableTiledMaps, [map.id]: avecObstacles }
     };
 }
 
