@@ -3,7 +3,9 @@
 import type { CarteEditee } from '@pestouille/content';
 
 export function encoderCarte(carte: CarteEditee): string {
-    return btoa(JSON.stringify(carte)).replace(/\+/gu, '-').replace(/\//gu, '_').replace(/=+$/u, '');
+    let binaire = '';
+    for (const octet of new TextEncoder().encode(JSON.stringify(carte))) binaire += String.fromCharCode(octet);
+    return btoa(binaire).replace(/\+/gu, '-').replace(/\//gu, '_').replace(/=+$/u, '');
 }
 
 export function decoderCarte(code: string): CarteEditee | undefined {

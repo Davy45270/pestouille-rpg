@@ -48,6 +48,7 @@ test('éditeur : une case touchée puis « Jouer » lance la partie sur la carte
     const attendu = avant.map((l, yy) => yy === y ? l.slice(0, x) + '.' + l.slice(x + 1) : l);
     await expect.poll(() => page.evaluate(() => (window as unknown as { __EDITEUR__: { lignes(): string[] } }).__EDITEUR__.lignes())).toEqual(attendu);
 
+    await page.screenshot({ path: info.outputPath('editeur-390x844.png') });
     await page.locator('#jouer-carte').tap();
     await page.waitForURL(/[?&]carte=/u);
     await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
@@ -58,5 +59,6 @@ test('éditeur : une case touchée puis « Jouer » lance la partie sur la carte
     await expect(page.locator('#titre')).toBeHidden();
     await expect(page.locator('[data-lieu]')).toBeVisible();
     expect(await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carteRefusee())).toBeNull();
+    await page.screenshot({ path: info.outputPath('partie-carte-editee-390x844.png') });
     expect(erreurs).toEqual([]);
 });
