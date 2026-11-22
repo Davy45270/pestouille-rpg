@@ -21,7 +21,8 @@ const origine: GameData = buildGameData(bundle, scene as unknown as Scene, world
 // « Jouer » de l'éditeur de cartes : ?carte=<base64url> remplace le relief de sa carte de base. Le moteur juge la carte
 // (appliquerCarte) ; refusée, la partie garde la carte d'origine et le motif est affiché.
 function carteDemandee(): { data: GameData; tiled: typeof tiledOrigine; carte?: { nom: string; base: string }; refus?: string } {
-    const code = new URLSearchParams(location.search).get('carte');
+    // Hors navigateur (tests unitaires sous Node), pas d'adresse : le contenu d'origine.
+    const code = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('carte');
     if (code === null) return { data: origine, tiled: tiledOrigine };
     const carte = decoderCarte(code);
     if (!carte) return { data: origine, tiled: tiledOrigine, refus: 'adresse de carte illisible' };

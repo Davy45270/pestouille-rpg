@@ -1,5 +1,5 @@
-// Adresse d'une carte éditée : JSON encodé en base64url depuis l'UTF-8. `btoa` seul refuse tout caractère hors
-// Latin-1 (le « é » de « retouchée ») : le bouton « Jouer » ne ferait alors rien.
+// Adresse d'une carte éditée : JSON encodé en base64url depuis l'utf-8. `btoa` seul refuse tout caractère hors
+// latin-1 (le « é » de « retouchée ») : le bouton « Jouer » ne ferait alors rien.
 import type { CarteEditee } from '@pestouille/content';
 
 export function encoderCarte(carte: CarteEditee): string {

@@ -149,11 +149,18 @@ def main():
                     [sys.executable, "tile2scheme.py", "--outfile", str(travail / "cartes.scheme"), "--tilefile",
                      str(travail / "cartes.tile"), "--count-divs", "1", "1", "--pattern", "nbr-plus", "--quiet"]):
             subprocess.run(cmd, cwd=depot, check=True, capture_output=True)
+        index = []
         for g in a.graines:
             lignes = generer(depot, g, travail, village)
             f = SORTIE / f"village-{g}.tmj"
-            f.write_text(json.dumps(en_tiled(village, lignes, g, version), ensure_ascii=False, indent=1) + "\n")
+            tmj = en_tiled(village, lignes, g, version)
+            f.write_text(json.dumps(tmj, ensure_ascii=False, indent=1) + "\n")
+            props = {p["name"]: p["value"] for p in tmj["properties"]}
+            index.append({"fichier": f.name, "nom": props["nom"], "base": CARTE_ID, "graine": g, "generateur": version,
+                          "lignes": lignes})
             print(f"{f.relative_to(RACINE)} : {sum(l.count('#') for l in lignes)} murs, {sum(l.count('-') for l in lignes)} chemins")
+    # Index léger pour l'éditeur (le relief seul) : le jeu n'embarque pas les .tmj complets (budget du build).
+    (RACINE / "apps/web/pilote-cartes.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":

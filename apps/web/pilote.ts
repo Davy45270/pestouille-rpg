@@ -1,25 +1,20 @@
-// Éditeur tactile des cartes d'exploration : cartes générées (Sturgeon, content/cartes-generees/*.tmj), édition case par
-// case, export et import Tiled (.tmj), et « Jouer » qui lance la partie sur la carte éditée (?carte=, encodée en UTF-8).
+// Éditeur tactile des cartes d'exploration : cartes générées (Sturgeon, content/cartes-generees/), édition case par
+// case, export et import Tiled (.tmj), et « Jouer » qui lance la partie sur la carte éditée (?carte=, encodée en utf-8).
 import { appliquerCarte, carteEditable, playableTiledMaps, type CarteEditable } from '@pestouille/content/game-data';
 import { assetUrl } from '@pestouille/renderer-phaser/sprites';
 import { encoderCarte } from './carte-url';
+import generees from './pilote-cartes.json';
 import { data } from './content';
 import './pilote.css';
 
 const BASE = 'village_lucioles_overworld';
 const CASE = 44;                                   // cible tactile : 44 px au moins
-interface Choix { nom: string; graine?: number; tmj: unknown }
+interface Choix { nom: string; graine?: number; lignes: readonly string[] }
 
-const generees = import.meta.glob<string>('../../content/cartes-generees/*.tmj', { eager: true, query: '?raw', import: 'default' });
-const propriete = (tmj: unknown, nom: string): unknown =>
-    ((tmj as { properties?: { name: string; value: unknown }[] }).properties ?? []).find(p => p.name === nom)?.value;
+// Relief des cartes générées (index léger écrit par tools/cartes/sturgeon.py à côté des .tmj).
 const choix: Choix[] = [
-    ...Object.keys(generees).sort().map(chemin => {
-        const tmj: unknown = JSON.parse(generees[chemin]!);
-        const graine = propriete(tmj, 'graine'), nom = propriete(tmj, 'nom');
-        return { nom: typeof nom === 'string' ? nom : chemin, ...(typeof graine === 'number' ? { graine } : {}), tmj };
-    }),
-    { nom: 'Village des Lucioles — carte d’origine', tmj: playableTiledMaps[BASE] }
+    ...(generees as { nom: string; graine: number; lignes: string[] }[]).map(({ nom, graine, lignes }) => ({ nom, graine, lignes })),
+    { nom: 'Village des Lucioles — carte d’origine', lignes: carteEditable(BASE).lignes }
 ];
 
 const toile = document.querySelector<HTMLCanvasElement>('#toile')!;
@@ -57,8 +52,8 @@ function dessiner(): void {
 
 function charger(i: number): void {
     courant = choix[i]!;
-    carte = carteEditable(BASE, courant.tmj);
-    lignes = [...carte.lignes];
+    carte = carteEditable(BASE);
+    lignes = [...courant.lignes];
     historique.length = 0;
     message.textContent = '';
     dessiner();
@@ -100,7 +95,8 @@ document.querySelector('#jouer-carte')!.addEventListener('click', () => {
 document.querySelector('#exporter')!.addEventListener('click', () => {
     const jugee = juger();
     if (!jugee) return;
-    const tmj = { ...jugee.tiled[BASE], properties: [
+    const { layers } = jugee.tiled[BASE]!;
+    const tmj = { ...jugee.tiled[BASE], layers: layers.slice(0, 3), properties: [
         { name: 'base', type: 'string', value: BASE }, { name: 'nom', type: 'string', value: retouchee() },
         ...(courant.graine === undefined ? [] : [{ name: 'graine', type: 'int', value: courant.graine }])] };
     const lien = document.createElement('a');

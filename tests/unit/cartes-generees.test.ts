@@ -38,6 +38,12 @@ describe('cartes générées', () => {
         expect(obstacles?.objects).toHaveLength(ajoutes);
     });
 
+    it('l’index de l’éditeur reprend le relief de chaque .tmj', () => {
+        const index = JSON.parse(readFileSync('apps/web/pilote-cartes.json', 'utf8')) as { fichier: string; base: string; lignes: string[] }[];
+        expect(index.map(e => e.fichier).sort()).toEqual(fichiers);
+        for (const e of index) expect(e.lignes).toEqual(carteEditable(e.base, lire(e.fichier)).lignes);
+    });
+
     it('cartes toutes différentes les unes des autres', () => {
         const empreintes = new Set(fichiers.map(f => JSON.stringify(lire(f).layers[1]!.data)));
         expect(empreintes.size).toBe(fichiers.length);
@@ -69,7 +75,7 @@ describe('juge : le moteur refuse une carte injouable', () => {
 });
 
 describe('adresse de la carte éditée', () => {
-    it('encode en UTF-8 (base64url) : un nom hors Latin-1 fait l’aller-retour', () => {
+    it('encode en utf-8 (base64url) : un nom hors latin-1 fait l’aller-retour', () => {
         const carte = { nom: 'Village — variante 1 (retouchée) ✿', base: 'village_lucioles_overworld', graine: 1, lignes: ['#.-'] };
         const code = encoderCarte(carte);
         expect(code).toMatch(/^[A-Za-z0-9_-]+$/u);
