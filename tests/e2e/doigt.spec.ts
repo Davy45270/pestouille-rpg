@@ -297,3 +297,25 @@ for (const [largeur, hauteur] of FORMATS) {
         });
     }
 }
+
+// Le dernier message du journal se lit toujours : le journal reste calé sur sa dernière ligne, même quand sa hauteur
+// change après l'ajout (affichage, polices, bandeaux).
+for (const [largeur, hauteur] of FORMATS) {
+    for (const id of ['village', 'foret'] as const) {
+        test(`[E3] ${id} en ${largeur}×${hauteur} : la dernière ligne du journal est entièrement visible`, async ({ page, isMobile }) => {
+            test.skip(!isMobile, 'mesures de téléphone : projet tactile');
+            await page.setViewportSize({ width: largeur, height: hauteur });
+            await ouvrir(page, ecran(id));
+            await page.evaluate(() => new Promise<void>(r => { requestAnimationFrame(() => requestAnimationFrame(() => r())); }));
+            const derniere = await page.evaluate(() => {
+                const journal = document.querySelector('#journal');
+                const p = journal?.lastElementChild;
+                if (!journal || !p || !(journal as HTMLElement).checkVisibility()) return null;
+                const j = journal.getBoundingClientRect(), r = p.getBoundingClientRect();
+                return { texte: p.textContent.slice(0, 40), cachee: Math.max(0, Math.round(r.bottom - Math.min(j.bottom, innerHeight))) };
+            });
+            if (!derniere) return;
+            expect(derniere.cachee, `« ${derniere.texte} » cachée de ${derniere.cachee} px sous le bas du journal`).toBeLessThanOrEqual(1);
+        });
+    }
+}
