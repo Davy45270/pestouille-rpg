@@ -161,7 +161,7 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
                 const sous = p && document.elementFromPoint(p.x, p.y);
                 return `${e.x},${e.y}:${p ? `${Math.round(p.x)},${Math.round(p.y)} ${sous ? `${sous.tagName}#${sous.id}` : '-'}` : 'hors écran'}`;
             }).join(' ') + ` | ici ${document.body.dataset.x},${document.body.dataset.y} | gardes ${Array.from(document.querySelectorAll('#gardes > div'))
-                .map(g => { const r = g.getBoundingClientRect(); return `${Math.round(r.top)}-${Math.round(r.bottom)}`; }).join(' ')}`, troncon);
+                .map(g => { const r = g.getBoundingClientRect(); return `${Math.round(r.top)}-${Math.round(r.bottom)}`; }).join(' ')} | caméra ${JSON.stringify(window.__PESTOUILLE_RPG_TEST__?.etatCamera())} | meneur ${JSON.stringify(window.__PESTOUILLE_RPG_TEST__?.meneurEcran())}`, troncon);
             expect(cible, `une case du trajet vers ${lieu} est visible à l'écran : ${pourquoi}`).not.toBeNull();
         }
         dernier = cible;
