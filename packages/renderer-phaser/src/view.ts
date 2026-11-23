@@ -443,7 +443,9 @@ export class GameView extends Phaser.Scene {
             const haut = Math.max(0, marges.haut / camera.zoom - 0.85 * cellHeight);
             const bas = Math.max(0, marges.bas / camera.zoom - 0.15 * cellHeight);
             camera.setBounds(bounds.left, bounds.top - haut, bounds.width, bounds.height + haut + bas);
-            const decal = (marges.haut - marges.bas) / 2 / camera.zoom;
+            // La caméra vise la case de Pestouille, pas sa silhouette : sur la place, le groupe est dessiné plus bas
+            // (premier plan) et la case au-dessus de lui passerait sous le bandeau.
+            const decal = (marges.haut - marges.bas) / 2 / camera.zoom + (rowY - (y + 3));
             const lookBelow = -Math.min(24, heroSize * .35);
             if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow - decal);
             else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow + decal);
