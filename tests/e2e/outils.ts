@@ -140,7 +140,8 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
         expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
         await toucher(page, cible!);
     }
-    throw new Error(`${lieu} non atteint au bout de 40 touchers`);
+    const etat = await page.evaluate(() => Object.fromEntries(Object.entries(document.body.dataset)));
+    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)}`);
 }
 
 /** Choisit une cible de combat : au doigt, on touche l'ennemi sur la scène ; sinon, son bouton `[data-target]`. */
