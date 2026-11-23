@@ -99,8 +99,8 @@ function poserGardes(): void {
     } : undefined;
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
-    // En énigme aussi, on touche les cases (pousser un bloc).
-    if (['exploration', 'enigme'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
+    // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
+    if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
         const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal'));
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
