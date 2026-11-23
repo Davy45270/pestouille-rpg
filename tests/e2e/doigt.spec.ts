@@ -214,11 +214,15 @@ const MARGE_SOUS_BOUTON = 32;
 // et Chromium y attire un toucher voisin).
 const COMMANDES = '#entete button, #hud button, #actions button, [data-tutoriel] summary';
 for (const [largeur, hauteur] of FORMATS) {
-    for (const id of ['village', 'foret', 'temple'] as const) {
-        test(`[D3][E4] ${id} en ${largeur}×${hauteur} : bandeaux du HUD pleins, la case la plus proche de chaque bouton répond au doigt`, async ({ page, isMobile }) => {
+    // « depart » : une partie neuve, volet « Premiers pas » ouvert, comme au premier lancement.
+    for (const id of ['depart', 'village', 'foret', 'temple'] as const) {
+        test(`[D3][E4] ${id} en ${largeur}×${hauteur} : bandeaux du HUD pleins, la case la plus proche de chaque bouton répond au doigt`, async ({ page, isMobile }, info) => {
             test.skip(!isMobile, 'gestes tactiles : projet tactile seulement');
             await page.setViewportSize({ width: largeur, height: hauteur });
-            await ouvrir(page, ecran(id));
+            if (id === 'depart') {
+                await demarrer(page, info, '/?graine=slice');
+                await expect(page.locator('[data-tutoriel] summary'), 'volet « Premiers pas » au départ').toBeVisible();
+            } else await ouvrir(page, ecran(id));
             const body = page.locator('body');
             await expect(body).toHaveAttribute('data-mode', /^(exploration|enigme)$/);
             await attendreArret(page);
