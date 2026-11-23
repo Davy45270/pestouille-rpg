@@ -36,7 +36,15 @@ export async function lancer(page: Page, info: TestInfo, continuer = false): Pro
     await expect(page.locator('[data-lieu]')).toBeVisible();
 }
 
+/** Erreurs de la page, citées par allerA quand il échoue. */
+const erreursPage = new WeakMap<Page, string[]>();
+
 export async function demarrer(page: Page, info: TestInfo, chemin = '/'): Promise<void> {
+    if (!erreursPage.has(page)) {
+        const erreurs: string[] = [];
+        erreursPage.set(page, erreurs);
+        page.on('pageerror', e => { erreurs.push(String(e.stack ?? e).slice(0, 300)); });
+    }
     await page.goto(chemin);
     await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
     await lancer(page, info);
@@ -150,7 +158,7 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
         journal.push(`(${troncon.length} étapes, case ${cible!.i} = ${JSON.stringify(troncon[cible!.i])} -> ${apres})`);
     }
     const etat = await page.evaluate(() => Object.fromEntries(Object.entries(document.body.dataset)));
-    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)} ; derniers touchers : ${journal.slice(-3).join(' ')}`);
+    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)} ; derniers touchers : ${journal.slice(-3).join(' ')} ; erreurs : ${(erreursPage.get(page) ?? []).slice(-2).join(' | ')}`);
 }
 
 /** Choisit une cible de combat : au doigt, on touche l'ennemi sur la scène ; sinon, son bouton `[data-target]`. */
