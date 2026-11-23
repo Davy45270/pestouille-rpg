@@ -169,6 +169,16 @@ async function relever(page: Page) {
             horsEcran: boutons.filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).map(nom),
             petites: boutons.filter(e => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height) < 44; }).map(nom),
             croix: Array.from(document.querySelectorAll('[data-dir], [data-go], .destinations')).filter(visible).length,
+            // Un mot coupé en deux lignes (« Compétenc / e ») : chaque mot d'un bouton tient sur une seule ligne.
+            motsCoupes: boutons.flatMap(b => Array.from(b.querySelectorAll('*')).concat(b).flatMap(e => Array.from(e.childNodes))
+                .filter(n => n.nodeType === Node.TEXT_NODE).flatMap(n => {
+                    const t = n.textContent ?? '';
+                    return Array.from(t.matchAll(/\S+/g)).filter(m => {
+                        const r = document.createRange();
+                        r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+                        return new Set(Array.from(r.getClientRects()).map(q => Math.round(q.top))).size > 1;
+                    }).map(m => `${nom(b)} « ${m[0]} »`);
+                })),
             scene: { largeur: scene.width / innerWidth, hauteur: scene.height / innerHeight },
             commandesCombat: Array.from(document.querySelectorAll('#actions [data-cmd]')).filter(visible).map(e => {
                 const r = e.getBoundingClientRect();
@@ -192,6 +202,7 @@ test.describe('plein écran et lisibilité, 7 formats', () => {
                 expect(m.horsEcran, 'commandes hors de l’écran').toEqual([]);
                 expect(m.petites, 'cibles < 44 px').toEqual([]);
                 expect(m.croix, 'croix de directions ou liste de lieux visibles').toBe(0);
+                expect(m.motsCoupes, 'mots coupés en deux lignes dans un bouton').toEqual([]);
                 if (id !== 'titre') {
                     expect(m.scene.largeur, 'la scène occupe toute la largeur').toBeGreaterThanOrEqual(0.98);
                     expect(m.scene.hauteur, 'la scène occupe toute la hauteur').toBeGreaterThanOrEqual(0.98);
@@ -222,6 +233,9 @@ for (const [largeur, hauteur] of FORMATS) {
             if (id === 'depart') {
                 await demarrer(page, info, '/?graine=slice');
                 await expect(page.locator('[data-tutoriel] summary'), 'volet « Premiers pas » au départ').toBeVisible();
+                const petits = await page.locator('[data-tutoriel] :is(summary, label)').evaluateAll(es => es
+                    .filter(e => Number.parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.textContent.trim().slice(0, 20)));
+                expect(petits, 'textes du volet « Premiers pas » sous 16 px').toEqual([]);
             } else await ouvrir(page, ecran(id));
             const body = page.locator('body');
             await expect(body).toHaveAttribute('data-mode', /^(exploration|enigme)$/);
