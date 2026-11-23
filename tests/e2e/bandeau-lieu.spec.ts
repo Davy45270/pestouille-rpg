@@ -73,3 +73,26 @@ test.describe('bandeau de lieu en 390×844', () => {
         });
     }
 });
+
+// Le nom du lieu tient sur une ligne et ne recouvre pas les cartes du groupe, sur les formats de téléphone.
+test.describe('bandeau de lieu et cartes du groupe', () => {
+    test.use({ hasTouch: true, isMobile: true });
+    for (const [width, height] of [[360, 740], [390, 844], [412, 488], [390, 664], [844, 390]] as const) {
+        for (const lieu of LIEUX) {
+            test(`${lieu.id} en ${width}×${height} : le nom tient sur une ligne, au-dessus des cartes du groupe`, async ({ page }, info) => {
+                test.skip(info.project.name !== 'tactile', 'mesure téléphone : projet tactile');
+                await page.setViewportSize({ width, height });
+                await ouvrir(page, ecran(lieu.id));
+                const m = await page.locator(`[data-lieu="${lieu.id}"] [data-bandeau-lieu]`).evaluate(el => {
+                    const r = el.getBoundingClientRect(), hud = document.querySelector('#hud')?.getBoundingClientRect();
+                    const ligne = parseFloat(getComputedStyle(el).lineHeight);
+                    const range = document.createRange();
+                    range.selectNodeContents(el);
+                    return { lignes: Math.round(range.getBoundingClientRect().height / ligne), bas: r.bottom, hudHaut: hud?.top ?? Infinity };
+                });
+                expect(m.lignes, 'lignes du nom du lieu').toBe(1);
+                expect(m.bas, 'le bandeau s’arrête au-dessus des cartes du groupe').toBeLessThanOrEqual(m.hudHaut);
+            });
+        }
+    }
+});
