@@ -82,6 +82,24 @@ const view = new GameView(data, playableTiledMaps, () => {
         minEnemySize: cadre.height * .25
     };
 });
+// Repère de la case touchée : un rond posé sur la scène (vert = on y va, rouge barré = refusé).
+const viseur = document.createElement('div');
+viseur.className = 'viseur';
+viseur.hidden = true;
+viseur.setAttribute('aria-hidden', 'true');
+scene.append(viseur);
+view.surViseur = v => {
+    viseur.hidden = !v;
+    if (!v) return;
+    const camera = view.cameras.main, rect = view.game.canvas.getBoundingClientRect(), cadre = scene.getBoundingClientRect();
+    const sx = rect.width / camera.width, sy = rect.height / camera.height;
+    const r = Math.max(10, v.rayon * Math.min(sx, sy));
+    viseur.dataset.ok = String(v.ok);
+    Object.assign(viseur.style, {
+        left: `${rect.left - cadre.left + v.x * sx - r}px`, top: `${rect.top - cadre.top + v.y * sy - r}px`,
+        width: `${2 * r}px`, height: `${2 * r}px`
+    });
+};
 const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
 
 function configure(next: Options): void {

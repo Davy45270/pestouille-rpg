@@ -24,7 +24,8 @@ export class GameView extends Phaser.Scene {
     private cameraFrame: (() => void) | undefined;
     private projection: ReturnType<typeof mapProjection> | undefined;
     private cible: { at: TilePoint; ok: boolean } | undefined;
-    private viseur: Phaser.GameObjects.Graphics | undefined;
+    /** Repère de la case visée, dessiné par l'habillage (la vue ne dessine que des sprites). Coordonnées caméra. */
+    surViseur: ((viseur: { x: number; y: number; rayon: number; ok: boolean } | undefined) => void) | undefined;
     private expiration: Phaser.Time.TimerEvent | undefined;
     reduced = false;
 
@@ -70,18 +71,10 @@ export class GameView extends Phaser.Scene {
     }
 
     private dessinerCible(): void {
-        this.viseur?.destroy();
-        this.viseur = undefined;
-        if (!this.projection || !this.cible) return;
-        const { at, ok } = this.cible;
-        const [x, y] = this.projection.point(at);
-        const radius = Math.min(this.projection.cellWidth, this.projection.cellHeight) * .35;
-        const color = ok ? 0x9fffd5 : 0xff796e;
-        const mark = this.add.graphics().setDepth(10000);
-        mark.fillStyle(0x131f33, .75).fillCircle(x, y, radius);
-        mark.lineStyle(2, color).strokeCircle(x, y, radius);
-        if (!ok) mark.lineBetween(x - radius / 2, y - radius / 2, x + radius / 2, y + radius / 2);
-        this.viseur = mark;
+        const point = this.projection && this.cible && this.ecranDeCase(this.cible.at);
+        if (!point || !this.projection || !this.cible) { this.surViseur?.(undefined); return; }
+        const rayon = Math.min(this.projection.cellWidth, this.projection.cellHeight) * .35 * this.cameras.main.zoom;
+        this.surViseur?.({ ...point, rayon, ok: this.cible.ok });
     }
     private boucleRejeu = false;
 
@@ -236,8 +229,7 @@ export class GameView extends Phaser.Scene {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
         this.projection = undefined;
-        this.viseur?.destroy();
-        this.viseur = undefined;
+        this.surViseur?.(undefined);
         this.battleSprites = [];
         this.projectiles = [];
         this.tirs = [];
