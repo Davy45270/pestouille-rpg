@@ -114,6 +114,7 @@ export async function pas(page: Page, info: TestInfo, dir: Dir): Promise<void> {
 export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<void> {
     const body = page.locator('body');
     const journal: string[] = [];
+    let dernier: Point | null = null;
     for (let essai = 0; essai < 40; essai++) {
         await attendreArret(page);
         if (await body.getAttribute('data-mode') === 'combat') return;
@@ -152,13 +153,16 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
             return null;
         }, troncon);
         expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
+        dernier = cible;
         await page.evaluate(() => { delete document.body.dataset.cible; });
         await toucher(page, cible!);
         const apres = await page.evaluate(() => { const b = document.body.dataset; return [b.cible, b.x, b.y, b.geste ?? '-', b.marche ?? '-', document.querySelector('#fiche:not([hidden])')?.getAttribute('data-ecran') ?? '-', ...(window.__PESTOUILLE_RPG_TEST__?.bloqueurs() ?? [])].join(','); });
         journal.push(`(${troncon.length} étapes, case ${cible!.i} = ${JSON.stringify(troncon[cible!.i])} -> ${apres})`);
     }
+    await page.screenshot({ path: info.outputPath('allerA-echec.png') });
+    const pile = await page.evaluate(p => p && document.elementsFromPoint(p.x, p.y).slice(0, 5).map(e => `${e.tagName}#${e.id}.${e.className}`), dernier);
     const etat = await page.evaluate(() => Object.fromEntries(Object.entries(document.body.dataset)));
-    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)} ; derniers touchers : ${journal.slice(-3).join(' ')} ; erreurs : ${(erreursPage.get(page) ?? []).slice(-2).join(' | ')}`);
+    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)} ; derniers touchers : ${journal.slice(-3).join(' ')} ; erreurs : ${(erreursPage.get(page) ?? []).slice(-2).join(' | ')} ; sous le doigt : ${JSON.stringify(pile)} en ${JSON.stringify(dernier)}`);
 }
 
 /** Choisit une cible de combat : au doigt, on touche l'ennemi sur la scène ; sinon, son bouton `[data-target]`. */
