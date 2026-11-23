@@ -21,7 +21,7 @@ body {
     --bas: max(6px, env(safe-area-inset-bottom));
     --gauche: max(8px, env(safe-area-inset-left));
     --droite: max(8px, env(safe-area-inset-right));
-    /* Deux lignes entières (20 px exacts, sans reste sous le pixel) plus le rembourrage de 4 px en haut et en bas. */
+    /* Deux lignes entières (20 px exacts, sans reste sous le pixel) plus la bordure de 4 px en haut et en bas. */
     --journal-hauteur: calc(2.5rem + 8px);
     background: var(--fond);
     color: var(--encre);
@@ -329,6 +329,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     width: min(32rem, 100%);
     pointer-events: auto;
     max-height: var(--journal-hauteur);
+    /* L'espace vertical est une bordure transparente, pas un rembourrage : le texte défilé n'y déborde pas, seules des
+       lignes entières se voient. Le fond passe sous la bordure. */
+    padding-block: 0;
+    border-block: 4px solid transparent;
     line-height: 1.25;
     overflow: auto;
     overflow-wrap: anywhere;
