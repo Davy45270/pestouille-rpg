@@ -103,13 +103,6 @@ function poserGardes(): void {
         const haut = Number.isFinite(max) ? Math.max(r.height, max) : r.height;
         return new DOMRect(r.left, r.bottom - haut, r.width, haut);
     });
-    // Combat : les étiquettes des combattants passent sous le bas du HUD, bourse comprise (sinon la bourse les recouvre).
-    const combattants = document.querySelector<HTMLElement>('#combattants');
-    const repere = combattants?.offsetParent;
-    const basHud = Math.max(...boites('#hud, #hud .bourse').map(r => r.bottom));
-    if (combattants && repere && Number.isFinite(basHud)) {
-        combattants.style.setProperty('--hud-bas', `${Math.round(basHud - repere.getBoundingClientRect().top)}px`);
-    }
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.

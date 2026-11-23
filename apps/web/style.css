@@ -313,7 +313,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 [data-ecran="combat"] .membre[aria-current="true"] { outline: 2px solid var(--or); }
 [data-ecran="combat"] .bourse { left: auto; right: 0; z-index: 1; }
-[data-ecran="combat"] #combattants { top: calc(var(--hud-bas, var(--haut) + 6.5rem) + 4px); }
+/* En combat, la bourse recouvrirait les étiquettes des combattants, juste sous le groupe : elle revient à la victoire. */
+[data-ecran="combat"]:not(:has(#fiche[data-ecran="victoire"]:not([hidden]))) .bourse { display: none; }
 #actions .commandes-combat {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
