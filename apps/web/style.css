@@ -67,7 +67,8 @@ body[data-mode="combat"] #entete { justify-content: end; }
 body[data-mode="combat"] :is([data-bandeau-lieu], #ouvrir-menus > .illustration) { display: none; }
 [data-bandeau-lieu] {
     width: fit-content;
-    max-width: 65%;
+    min-width: 0;
+    white-space: nowrap;
     padding: 5px 10px;
     border: 1px solid var(--bord);
     border-radius: 1em;
@@ -75,7 +76,10 @@ body[data-mode="combat"] :is([data-bandeau-lieu], #ouvrir-menus > .illustration)
     color: var(--sur-or);
     /* Le nom du lieu se lit d'un coup d'œil : 20 px au moins (exigence du bandeau de lieu). */
     font: bold max(20px, 1.25rem)/1.25 system-ui, sans-serif;
-    overflow-wrap: anywhere;
+}
+/* Téléphone étroit : le nom reste sur une ligne, au-dessus des cartes du groupe, à côté du menu. */
+@media (max-width: 439px) {
+    [data-bandeau-lieu] { padding-inline: 8px; font-weight: normal; letter-spacing: -.01em; }
 }
 #ouvrir-menus { min-width: 48px; min-height: 48px; font-size: 1rem; }
 #menus, .rangee { display: flex; flex-wrap: wrap; gap: 8px; }
