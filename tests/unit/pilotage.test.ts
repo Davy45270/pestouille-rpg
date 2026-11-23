@@ -1,6 +1,6 @@
 import { gridRoute, newGame, type TilePoint } from '@pestouille/engine';
 import { expect, it } from 'vitest';
-import { cibleCase } from '../../apps/web/pilotage';
+import { cibleCase, routeVers } from '../../apps/web/pilotage';
 import { data } from './slice-bot';
 
 const initial = newGame(data, 'pilotage', 'slice-1.1');
@@ -69,4 +69,14 @@ it('distingue la visite d’une porte et le franchissement de son téléporteur'
     const passer = { type: 'use_exit', id: sortie.id };
     expect(cibleCase(state, data, porte, sortie.id)).toEqual({ type: 'trajet', actions: [...visite.actions, passer] });
     expect(cibleCase({ ...state, grid: { mapId, at: porte } }, data, porte)).toEqual({ type: 'trajet', actions: [passer] });
+});
+
+it('toucher la case du lieu où l’on se tient déjà, quand un combat y attend au contact : on y marche', () => {
+    const foret = data.maps!['foret_murmures_overworld']!;
+    const entree = data.mapLocations!['forest.entry']!.at;
+    const arrivee = { ...initial, node: 'forest.entry', flags: [...initial.flags], grid: { mapId: foret.id, at: foret.arrival ?? foret.spawn } };
+    const ordre = cibleCase(arrivee, data, entree);
+    expect(ordre?.type).toBe('trajet');
+    if (ordre?.type === 'trajet') expect(ordre.actions.at(-1)).toEqual({ type: 'walk', to: entree });
+    expect(routeVers(arrivee, data, 'forest.entry')).toEqual(ordre?.type === 'trajet' ? ordre.actions : undefined);
 });

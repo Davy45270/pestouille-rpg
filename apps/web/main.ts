@@ -16,7 +16,7 @@ import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
 import { clearSave, loadSave, writeSave } from './store';
 import { directionDominante } from './gestes';
-import { cibleCase } from './pilotage';
+import { cibleCase, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
@@ -79,7 +79,7 @@ const view = new GameView(data, playableTiledMaps, () => {
         bottom: portrait ? Math.max(cadre.height * .4, cadre.bottom - actions.top + 4)
             : Math.max(12, journal.height ? cadre.bottom - journal.top + 4 : 0),
         right: portrait ? 0 : cadre.width * .46,
-        minEnemySize: cadre.height * .25
+        minEnemySize: Math.ceil(cadre.height * .25) + 1
     };
 });
 // Repère de la case touchée : un rond posé sur la scène (vert = on y va, rouge barré = refusé).
@@ -232,7 +232,7 @@ function terrain(): string[] | null {
 
 function trajet(lieu: string) {
     if (!state || state.battle) return null;
-    const route = gridRoute(state, data, lieu);
+    const route = routeVers(state, data, lieu);
     const position = gridPosition(state, data);
     if (!route || !position) return null;
     let mapId = position.mapId;

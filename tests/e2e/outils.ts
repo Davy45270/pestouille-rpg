@@ -57,6 +57,20 @@ export function caseEcran(page: Page, x: number, y: number): Promise<Point | nul
     return page.evaluate(([x, y]) => window.__PESTOUILLE_RPG_TEST__?.caseEcran(x, y) ?? null, [x, y] as const);
 }
 
+/** Attend que la caméra ne bouge plus : la case de Pestouille reste au même endroit de l'écran sur 150 ms. */
+async function attendreCameraPosee(page: Page): Promise<void> {
+    const position = () => page.evaluate(() => {
+        const b = document.body.dataset;
+        return window.__PESTOUILLE_RPG_TEST__?.caseEcran(Number(b.x), Number(b.y)) ?? null;
+    });
+    await expect.poll(async () => {
+        const avant = await position();
+        await page.waitForTimeout(150);
+        const apres = await position();
+        return Boolean(avant && apres && Math.abs(avant.x - apres.x) < .5 && Math.abs(avant.y - apres.y) < .5);
+    }, { timeout: 10_000 }).toBe(true);
+}
+
 /** Attend la fin de toute marche en cours (`body[data-marche]`). */
 export async function attendreArret(page: Page): Promise<void> {
     await expect(page.locator('body[data-marche]')).toHaveCount(0, { timeout: 60_000 });
@@ -69,6 +83,9 @@ export async function attendreArret(page: Page): Promise<void> {
 export async function pas(page: Page, info: TestInfo, dir: Dir): Promise<void> {
     if (!info.project.use.hasTouch) { await page.keyboard.press(FLECHE[dir]); return; }
     const body = page.locator('body');
+    // Comme un joueur : on touche une fois la marche finie et la caméra posée.
+    await attendreArret(page);
+    await attendreCameraPosee(page);
     const [dx, dy] = DECALAGE[dir];
     let cible: Point | null;
     if (await body.getAttribute('data-poussee') !== null) {
@@ -90,9 +107,13 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
     const body = page.locator('body');
     for (let essai = 0; essai < 40; essai++) {
         await attendreArret(page);
-        if (await body.getAttribute('data-node') === lieu || await body.getAttribute('data-mode') === 'combat') return;
+        if (await body.getAttribute('data-mode') === 'combat') return;
+        // Arrivé : sur la case du lieu (c'est en y posant le pied qu'un combat au contact s'engage).
         const trajet = await page.evaluate(l => window.__PESTOUILLE_RPG_TEST__?.trajet(l) ?? null, lieu);
+        if (await body.getAttribute('data-node') === lieu && (trajet === null || trajet.length === 0)) return;
         expect(trajet, `trajet vers ${lieu} depuis ${await body.getAttribute('data-node')}`).not.toBeNull();
+        if (!info.project.use.hasTouch) await attendreArret(page);
+        else await attendreCameraPosee(page);
         const sortie = trajet!.findIndex(e => e.type === 'use_exit');
         const troncon = sortie < 0 ? trajet! : trajet!.slice(0, sortie + 1);
         if (!info.project.use.hasTouch) {
