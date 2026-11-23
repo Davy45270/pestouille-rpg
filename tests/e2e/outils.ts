@@ -154,7 +154,16 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
             }
             return null;
         }, troncon);
-        expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
+        if (!cible) {
+            // Pourquoi aucune case : position à l'écran et élément touché, case par case, et les gardes du HUD.
+            const pourquoi = await page.evaluate(etapes => etapes.map(e => {
+                const p = window.__PESTOUILLE_RPG_TEST__?.caseEcran(e.x, e.y);
+                const sous = p && document.elementFromPoint(p.x, p.y);
+                return `${e.x},${e.y}:${p ? `${Math.round(p.x)},${Math.round(p.y)} ${sous ? `${sous.tagName}#${sous.id}` : '-'}` : 'hors écran'}`;
+            }).join(' ') + ` | ici ${document.body.dataset.x},${document.body.dataset.y} | gardes ${Array.from(document.querySelectorAll('#gardes > div'))
+                .map(g => { const r = g.getBoundingClientRect(); return `${Math.round(r.top)}-${Math.round(r.bottom)}`; }).join(' ')}`, troncon);
+            expect(cible, `une case du trajet vers ${lieu} est visible à l'écran : ${pourquoi}`).not.toBeNull();
+        }
         dernier = cible;
         await page.evaluate(() => { delete document.body.dataset.cible; });
         await toucher(page, cible!);
