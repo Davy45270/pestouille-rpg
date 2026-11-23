@@ -329,7 +329,12 @@ export class GameView extends Phaser.Scene {
         if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));
         const [x, y] = point(position.at);
         const plaza = gridNode(this.gameData, map.id, position.at) === 'village.place';
-        const heroSize = WORLD_HERO_SIZE;
+        // Quand le fond doit être agrandi pour couvrir un écran étroit, la rangée du groupe se resserre pour tenir
+        // entière dans la largeur (16 px de marge) ; elle n'est jamais plus grande qu'à l'échelle de référence.
+        const camera = this.cameras.main;
+        const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
+        const membres = Math.max(1, s.party.length);
+        const heroSize = Math.min(WORLD_HERO_SIZE, ((camera.width - 16) / couvrir - 6 * (membres - 1)) / membres);
         // Les silhouettes de la place restent au premier plan, sous les habitants.
         const rowY = plaza ? y + heroSize + 10 : y + 3;
         if (s.party.length === 1 && s.node === this.gameData.world.start) {
