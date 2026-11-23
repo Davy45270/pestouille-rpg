@@ -64,8 +64,9 @@ const view = new GameView(data, playableTiledMaps, () => {
     } else if (montrerRejeu) montrerRejeu();
     else view.render(state);
     placerRejeu();
-    // Les gardes mesurées avant le démarrage de la scène n'ont pas encore atteint la caméra.
-    prevoirGardes();
+    // Les gardes mesurées avant le démarrage de la scène n'ont pas encore atteint la caméra : tout de suite, avant
+    // « prêt », pour que la scène ne saute pas d'une rangée sous le premier toucher.
+    poserGardes();
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
@@ -98,7 +99,8 @@ function poserGardes(): void {
     } : undefined;
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
-    if (document.body.dataset.mode === 'exploration' && zone.height > 0) {
+    // En énigme aussi, on touche les cases (pousser un bloc).
+    if (['exploration', 'enigme'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
         const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal'));
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
