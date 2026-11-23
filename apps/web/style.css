@@ -167,10 +167,11 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     overflow-wrap: anywhere;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 4px;
+    column-gap: 4px;
 }
-.combattants :is(strong, .jauge) { font-size: .875rem; }
+.combattants strong { overflow-wrap: normal; }
 .combattants .jauge { display: block; }
 .combattants .jauge > span:first-child { white-space: nowrap; }
 .combattants .rail { display: block; height: 4px; }
@@ -312,6 +313,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 [data-ecran="combat"] .membre[aria-current="true"] { outline: 2px solid var(--or); }
 [data-ecran="combat"] .bourse { left: auto; right: 0; z-index: 1; }
+[data-ecran="combat"] #combattants { top: calc(var(--hud-bas, var(--haut) + 6.5rem) + 4px); }
 #actions .commandes-combat {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -517,6 +519,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .contenu-modale > h2 { justify-self: stretch; }
 #jeu:has(#fiche[data-ecran="dialogue"]:not([hidden])) :is(#hud, #journal, #actions, [data-tutoriel]),
+#jeu:has(#fiche[data-ecran="carte"]:not([hidden])) :is(#hud, [data-tutoriel]),
 #jeu:has(#fiche[data-modale]:not([hidden])) :is(#hud, #combattants, #actions, #journal, #etat-sauvegarde, #menus, [data-tutoriel]),
 #jeu:has(#fiche[data-modale]:not([hidden], [data-ecran="inventaire"])) #ouvrir-menus {
     visibility: hidden;
