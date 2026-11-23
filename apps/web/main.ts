@@ -107,11 +107,12 @@ function poserGardes(): void {
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
-        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union([...boites('#actions:not(:empty)'), ...journalReserve()]);
+        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union([...boites('#actions:not(:empty), [data-tutoriel]'), ...journalReserve()]);
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
         if (bas) rects.push({ ...bas, bottom: zone.bottom });
-        for (const b of boites('#entete button, #hud button, #actions button')) {
+        // Le résumé du volet « Premiers pas » est un bouton : Chromium y attire un toucher voisin, comme vers les autres.
+        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary')) {
             rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
         }
     }
@@ -150,7 +151,7 @@ for (const sel of ['#gardes', '#entete', '#hud', '#bas-interface', '#actions', '
     if (e) observateurGardes.observe(e);
 }
 new MutationObserver(prevoirGardes).observe(document.body, { attributeFilter: ['data-mode'] });
-new MutationObserver(r => { if (r.some(m => !gardes.contains(m.target))) prevoirGardes(); }).observe(document.querySelector('#panneau')!, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+new MutationObserver(r => { if (r.some(m => !gardes.contains(m.target))) prevoirGardes(); }).observe(document.querySelector('#panneau')!, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 
 // Repère de la case touchée : un rond posé sur la scène (vert = on y va, rouge barré = refusé).
 const viseur = document.createElement('div');
