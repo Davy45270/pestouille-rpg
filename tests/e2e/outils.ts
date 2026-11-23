@@ -109,7 +109,11 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
         await attendreArret(page);
         if (await body.getAttribute('data-mode') === 'combat') return;
         // Arrivé : sur la case du lieu (c'est en y posant le pied qu'un combat au contact s'engage).
-        const trajet = await page.evaluate(l => window.__PESTOUILLE_RPG_TEST__?.trajet(l) ?? null, lieu);
+        // La partie peut finir de s'installer (fin de cinématique) : on attend qu'un trajet existe.
+        const lireTrajet = () => page.evaluate(l => window.__PESTOUILLE_RPG_TEST__?.trajet(l) ?? null, lieu);
+        await expect.poll(async () => await lireTrajet() !== null || await body.getAttribute('data-node') === lieu,
+            { timeout: 5_000 }).toBe(true);
+        const trajet = await lireTrajet();
         if (await body.getAttribute('data-node') === lieu && (trajet === null || trajet.length === 0)) return;
         expect(trajet, `trajet vers ${lieu} depuis ${await body.getAttribute('data-node')}`).not.toBeNull();
         if (!info.project.use.hasTouch) await attendreArret(page);
@@ -131,9 +135,10 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
         }
         const cible = await page.evaluate(etapes => {
             const crochet = window.__PESTOUILLE_RPG_TEST__;
+            // Comme un joueur : la case la plus lointaine qu'on voit vraiment, pas une case cachée par le journal ou le groupe.
             for (let i = etapes.length - 1; i >= 0; i--) {
                 const p = crochet?.caseEcran(etapes[i]!.x, etapes[i]!.y);
-                if (p) return p;
+                if (p && document.elementFromPoint(p.x, p.y)?.closest('#scene')) return p;
             }
             return null;
         }, troncon);
