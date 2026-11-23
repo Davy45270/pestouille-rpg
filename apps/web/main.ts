@@ -116,8 +116,10 @@ function poserGardes(): void {
         });
         return garde;
     }));
+    // Avant le démarrage de la scène, pas de caméra : les gardes seules, la vue les recevra au rendu suivant.
+    if (!ready) return;
     const camera = view.cameras.main, canevas = view.game.canvas.getBoundingClientRect();
-    const k = canevas.height > 0 && camera ? camera.height / canevas.height : 1;
+    const k = canevas.height > 0 ? camera.height / canevas.height : 1;
     // Quelques pixels de plus : la case du bord sort franchement de la garde.
     view.poserMarges(haut ? (haut + 8) * k : 0, bas ? (bas + 8) * k : 0);
 }
