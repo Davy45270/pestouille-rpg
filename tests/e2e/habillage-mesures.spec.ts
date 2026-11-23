@@ -13,30 +13,44 @@ async function boite(locator: Locator): Promise<Boite> {
     return box;
 }
 
+// Lot 1 de la v2 : la scène remplit l'écran ; le lieu, le menu, le groupe (bandeau fin) et les commandes sont posés
+// dessus. On ne mesure plus un empilement « scène, fiches, commandes » mais ce qui reste du décor (E2).
 async function mesurerScene(page: Page, hauteur: number) {
     const scene = await boite(page.locator('#scene'));
     const actions = await boite(page.locator('#actions'));
-    expect(scene.height).toBeGreaterThanOrEqual(hauteur * .60);
-    expect(actions.y - bas(scene)).toBeGreaterThanOrEqual(-1);
-    expect(actions.y - bas(scene)).toBeLessThanOrEqual(16);
+    const largeur = page.viewportSize()!.width;
+    expect(scene.height).toBeGreaterThanOrEqual(hauteur * .98);
+    expect(scene.width).toBeGreaterThanOrEqual(largeur * .98);
     expect(bas(actions)).toBeLessThanOrEqual(hauteur);
     return { scene, actions };
 }
 
-async function mesurerHud(page: Page, scene: Boite, actions: Boite) {
+/** Part de la scène couverte par les éléments posés dessus (lieu et menu, groupe, commandes), en surface. */
+async function couverture(page: Page, scene: Boite): Promise<number> {
+    const boites = await page.locator('#entete:visible, #hud:visible, #actions:visible').evaluateAll(els => els.map(el => {
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+    }));
+    // Somme des intersections avec la scène : un majorant de l'union (les éléments ne se recouvrent pas).
+    const aire = boites.reduce((somme, b) => {
+        const l = Math.max(0, Math.min(droite(b), droite(scene)) - Math.max(b.x, scene.x));
+        const h = Math.max(0, Math.min(bas(b), bas(scene)) - Math.max(b.y, scene.y));
+        return somme + l * h;
+    }, 0);
+    return aire / (scene.width * scene.height);
+}
+
+async function mesurerHud(page: Page, scene: Boite) {
     const hud = await boite(page.locator('#hud'));
-    expect(hud.y).toBeGreaterThanOrEqual(scene.y);
+    expect(hud.y).toBeGreaterThanOrEqual(scene.y - 1);
     expect(bas(hud)).toBeLessThanOrEqual(bas(scene) + 1);
-    expect(bas(scene) - bas(hud)).toBeLessThanOrEqual(16);
-    expect(actions.y - bas(hud)).toBeLessThanOrEqual(16);
     const cartes = page.locator('#hud .membre');
     await expect(cartes).toHaveCount(4);
     const fiches = await Promise.all((await cartes.all()).map(boite));
     for (const fiche of fiches) {
-        expect(fiche.y).toBeGreaterThanOrEqual(hud.y);
-        expect(bas(fiche)).toBeLessThanOrEqual(bas(hud));
+        expect(fiche.y).toBeGreaterThanOrEqual(hud.y - 1);
+        expect(bas(fiche)).toBeLessThanOrEqual(bas(hud) + 1);
     }
-    expect(actions.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
     return { hud, fiches };
 }
 
@@ -156,23 +170,14 @@ for (const [width, height, projet] of formats) {
             await page.setViewportSize({ width, height });
         });
 
-        test('village : au moins 60 % de jeu visible et quatre héros côte à côte', async ({ page }, info) => {
+        test('village : la scène remplit l’écran, le décor reste visible à 70 % et quatre héros côte à côte', async ({ page }, info) => {
             await ouvrir(page, ecran('village'));
             const { scene, actions } = await mesurerScene(page, height);
-            const { hud, fiches } = await mesurerHud(page, scene, actions);
+            const { hud, fiches } = await mesurerHud(page, scene);
             const { heros, reperes, pestouille } = await mesurerSprites(page, 4);
-            if (width < 800) {
-                const [a, b, c, d] = fiches;
-                expect([b!.y, d!.y]).toEqual([a!.y, c!.y]);
-                expect(c!.y).toBeGreaterThanOrEqual(bas(a!));
-                expect([c!.x, d!.x]).toEqual([a!.x, b!.x]);
-                expect(b!.x).toBeGreaterThanOrEqual(droite(a!));
-            }
-            const canvas = await boite(page.locator('#scene canvas'));
-            // La bande de jeu s’arrête au début des fiches, même si le canevas continue derrière.
-            const hauteurVisible = Math.min(bas(canvas), hud.y, actions.y, height) - Math.max(canvas.y, 0);
-            const partVisible = hauteurVisible / height;
-            expect(partVisible).toBeGreaterThanOrEqual(.60);
+            // E2 : le décor non couvert par le lieu, le menu, le groupe et les commandes.
+            const couvert = await couverture(page, scene);
+            expect(couvert, 'part de la scène couverte').toBeLessThanOrEqual(.30);
             const textes = await page.locator('#hud .membre :is(strong, .niveau, .jauge > span:first-child, .jauge-max):visible')
                 .evaluateAll(els => els.map(el => parseFloat(getComputedStyle(el).fontSize)));
             expect(Math.min(...textes)).toBeGreaterThanOrEqual(16);
@@ -180,28 +185,21 @@ for (const [width, height, projet] of formats) {
             expect(Math.min(...cibles.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
             mesurerRangee(heros);
             expect(Math.abs(bas(pestouille) - bas(heros[0]!))).toBeLessThanOrEqual(4);
-            expect(pestouille.y).toBeGreaterThanOrEqual(scene.y + scene.height / 2);
-            expect(bas(pestouille)).toBeLessThanOrEqual(hud.y);
             expect(reperes.length).toBeGreaterThan(0);
-            const bourse = await boite(page.locator('#hud .bourse'));
-            expect(ecart(pestouille, bourse)).toBeGreaterThanOrEqual(0);
-            const ecarts = heros.flatMap((hero, i) => {
-                expect(hero.y).toBeGreaterThanOrEqual(scene.y + scene.height / 2);
-                expect(bas(hero)).toBeLessThanOrEqual(hud.y);
-                expect(ecart(hero, bourse)).toBeGreaterThanOrEqual(0);
-                return [...heros.slice(i + 1), ...reperes].map(autre => ecart(hero, autre));
-            });
+            // Les héros ne passent pas sous le groupe ni sous les commandes.
+            for (const hero of heros) {
+                for (const recouvrant of [hud, ...cibles]) expect(ecart(hero, recouvrant)).toBeGreaterThanOrEqual(0);
+            }
+            const ecarts = heros.flatMap((hero, i) => [...heros.slice(i + 1), ...reperes].map(autre => ecart(hero, autre)));
             const ecartMinimal = Math.min(...ecarts);
             expect(ecartMinimal).toBeGreaterThanOrEqual(4);
-            const directions = await boite(page.locator('#actions .directions'));
-            expect(directions.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
-            await noter(info, 'mesures du village', { scene, canvas, hauteurVisible, partVisible, hud, fiches, textes, actions, cibles, directions, heros, pestouille, reperes, ecartMinimal });
+            await noter(info, 'mesures du village', { scene, couvert, hud, fiches, textes, actions, cibles, heros, pestouille, reperes, ecartMinimal });
         });
 
-        test('combat : quatre héros alignés, camps disjoints et six actions encadrées contre les fiches', async ({ page }, info) => {
+        test('combat : quatre héros alignés, camps disjoints, ennemis grands et six actions au pouce', async ({ page }, info) => {
             await ouvrir(page, ecran('combat'));
             const { scene, actions } = await mesurerScene(page, height);
-            const { hud, fiches } = await mesurerHud(page, scene, actions);
+            const { hud } = await mesurerHud(page, scene);
             const { heros, ennemis, pestouille } = await mesurerSprites(page, 6);
             expect(heros).toHaveLength(4);
             expect(ennemis).toHaveLength(2);
@@ -213,49 +211,26 @@ for (const [width, height, projet] of formats) {
             expect(Math.max(...bases) - Math.min(...bases)).toBeLessThanOrEqual(4);
             expect(Math.abs(bas(pestouille) - bases[0]!)).toBeLessThanOrEqual(4);
             expect(pestouille.y).toBeGreaterThanOrEqual(Math.max(...ennemis.map(bas)) + 4);
-            expect(bas(pestouille)).toBeLessThanOrEqual(hud.y);
-            const hauteurs = heros.map(hero => hero.height);
-            const videAvant = width === 390 ? 194.16 : width === 360 ? 112.71 : 8;
-            const vide = Math.min(...heros.map(hero => hero.y)) - Math.max(...ennemis.map(bas));
-            await noter(info, 'vide du combat', { videAvant, vide });
-            expect(vide).toBeLessThanOrEqual(videAvant * .75);
-            const hauteurAvant = width === 390 ? 87.5 : width === 360 ? 80 : 150;
-            // En mobile, quatre cadres et trois intervalles de 8 px se partagent la largeur disponible.
-            const hauteurCible = Math.min(1.2 * hauteurAvant, (scene.width - 3 * 8) / 4);
-            for (const [i, hero] of heros.entries()) {
-                expect(hauteurs[i]).toBeCloseTo(hauteurCible, 0);
-                expect(hero.y).toBeGreaterThanOrEqual(Math.max(...ennemis.map(bas)) + 4);
-                expect(bas(hero)).toBeLessThanOrEqual(hud.y);
+            // E4 : un ennemi ordinaire fait au moins le quart de la hauteur de la scène.
+            expect(Math.max(...ennemis.map(e => e.height))).toBeGreaterThanOrEqual(.25 * scene.height);
+            const commandes = page.locator('.commandes-principales button');
+            await expect(commandes).toHaveCount(6);
+            const cases = await Promise.all((await commandes.all()).map(boite));
+            // D7 : cibles ≥ 48 px, dans le tiers bas en portrait, sur le côté droit en paysage et sur le bureau.
+            expect(Math.min(...cases.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(48);
+            for (const c of cases) {
+                if (height > width) expect(c.y).toBeGreaterThanOrEqual(height * .62);
+                else expect(c.x).toBeGreaterThanOrEqual(width * .55);
+                expect(bas(c)).toBeLessThanOrEqual(height);
+                for (const sprite of sprites) expect(ecart(c, sprite), 'les commandes ne cachent aucun combattant').toBeGreaterThanOrEqual(0);
             }
-            const titre = await boite(page.locator('#actions [data-hero]'));
-            expect(titre.y - Math.max(...fiches.map(bas))).toBeLessThanOrEqual(16);
-            const cadre = page.locator('#actions.panneau-bois');
-            await expect(cadre).toBeVisible();
-            await expect(cadre).toHaveCSS('border-top', '4px solid rgb(154, 89, 37)');
-            const commandes = page.locator('.commandes-principales');
-            const grille = await commandes.evaluate(el => {
-                const style = getComputedStyle(el);
-                return { display: style.display, columns: style.gridTemplateColumns, rows: style.gridTemplateRows };
-            });
-            expect(grille.display).toBe('grid');
-            expect(grille.columns.split(' ')).toHaveLength(3);
-            expect(grille.rows.split(' ')).toHaveLength(2);
-            const boutons = commandes.locator('button');
-            await expect(boutons).toHaveCount(6);
-            const cases = await Promise.all((await boutons.all()).map(boite));
-            expect(Math.min(...cases.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
+            for (const sprite of sprites) expect(ecart(sprite, hud), 'le groupe ne cache aucun combattant').toBeGreaterThanOrEqual(0);
             const textes = await page.locator('#hud .membre :is(strong, .niveau, .jauge > span:first-child, .jauge-max):visible, #actions button:visible')
                 .evaluateAll(els => els.map(el => parseFloat(getComputedStyle(el).fontSize)));
             expect(Math.min(...textes)).toBeGreaterThanOrEqual(16);
-            for (const [i, box] of cases.entries()) {
-                expect(box.y).toBe(cases[i < 3 ? 0 : 3]!.y);
-                expect(box.x).toBe(cases[i % 3]!.x);
-                expect(bas(box)).toBeLessThanOrEqual(bas(actions));
-            }
-            expect(cases[3]!.y).toBeGreaterThanOrEqual(bas(cases[0]!));
             const couleur = await page.locator('[data-cmd="attack"]').evaluate(el => getComputedStyle(el).backgroundColor);
             expect(couleur).toBe('rgb(29, 80, 145)');
-            await noter(info, 'mesures du combat', { scene, hud, fiches, actions, titre, grille, cases, textes, heros, pestouille, ennemis, bases, hauteurs, hauteurCible });
+            await noter(info, 'mesures du combat', { scene, hud, actions, cases, textes, heros, pestouille, ennemis, bases });
         });
 
         test('dialogue : portrait chargé, pleine largeur et passage à la réplique suivante', async ({ page }, info) => {

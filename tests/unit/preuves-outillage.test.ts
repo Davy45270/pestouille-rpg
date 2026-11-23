@@ -81,7 +81,11 @@ const INTERACTIONS: Record<string, RegExp> = {
     'data-cmd=flee': /data-cmd="flee"/,
     'data-cmd=back': /data-cmd="back"/,
     'data-cmd=reset_puzzle': /data-cmd="reset_puzzle"/,
-    'data-cmd=reset': /data-cmd="reset"/,
+    'data-cmd=reset': /data-cmd="reset"|ouvrirMenu\(page, info, 'Nouvelle partie'\)/,
+    'menu Nouvelle partie': /ouvrirMenu\(page, info, 'Nouvelle partie'\)/,
+    // Lot 1 de la v2 : la scène se pilote au doigt.
+    'toucher la scène': /toucher\(page, |touchscreen\.tap/,
+    'glisser sur la scène': /Input\.dispatchTouchEvent/,
     'menu Équipement': /ouvrirMenu\(page, info, 'Équipement'\)/,
     'menu Camp': /ouvrirMenu\(page, info, 'Camp'\)/,
     'menu Diagnostic': /ouvrirMenu\(page, info, 'Diagnostic'\)/,

@@ -1,0 +1,208 @@
+// Lot 1 de la v2 : le jeu se pilote au doigt et remplit l'écran du téléphone.
+// Critères du plan d'action (D2 à D7, E3, E4) mesurés au format du téléphone de David, Chrome ouvert : 412×488.
+// - D3 toucher une case : Pestouille y va par le plus court chemin ; une case inaccessible est signalée, sans un pas.
+// - D4 glisser : joystick invisible né sous le pouce, marche continue tant que le doigt reste posé.
+// - D5 toucher un ennemi : on s'en approche et le combat s'engage ; toucher un PNJ où l'on se tient : on lui parle.
+// - D6 le premier pas part en 100 ms au plus après le toucher.
+// - D2 et E3 : ni croix ni liste de lieux ; aucun texte coupé, aucun défilement, cibles ≥ 44 px, sur 7 formats.
+import { expect, test, type CDPSession, type Page } from '@playwright/test';
+import { DELAI_REJEU, ouvrir, ecran } from './ecrans-outils';
+import { allerA, attendreArret, caseEcran, demarrer, toucher, viser } from './outils';
+
+const TELEPHONE = { width: 412, height: 488 };
+
+test.describe('au doigt, en 412×488', () => {
+    test.skip(({ isMobile }) => !isMobile, 'gestes tactiles : projet tactile seulement');
+    test.use({ viewport: TELEPHONE });
+
+    test('[D3][D6] toucher une case accessible : Pestouille y arrive par le plus court chemin, premier pas en ≤ 100 ms', async ({ page }, info) => {
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        await expect(body).toHaveAttribute('data-x', '16');
+        await expect(body).toHaveAttribute('data-y', '12');
+        // Case libre à 4 pas (3 à droite, 1 en bas), hors de tout lieu et de toute sortie du village.
+        const cible = await caseEcran(page, 19, 13);
+        expect(cible, 'case (19,13) visible à l’écran').not.toBeNull();
+        const pasFaits = await page.evaluateHandle(() => {
+            const r = { toucher: 0, premierPas: 0, cases: [] as string[] };
+            addEventListener('touchend', () => { r.toucher = performance.now(); }, { capture: true, once: true });
+            new MutationObserver(() => {
+                const c = `${document.body.dataset.x},${document.body.dataset.y}`;
+                if (r.cases.at(-1) !== c) r.cases.push(c);
+                if (!r.premierPas) r.premierPas = performance.now();
+            }).observe(document.body, { attributeFilter: ['data-x', 'data-y'] });
+            return r;
+        });
+        await toucher(page, cible!);
+        await expect(body).toHaveAttribute('data-cible', 'ok');
+        await expect(body).toHaveAttribute('data-x', '19', { timeout: 10_000 });
+        await expect(body).toHaveAttribute('data-y', '13');
+        await attendreArret(page);
+        const r = await pasFaits.evaluate(x => ({ ...x }));
+        expect(r.cases, 'plus court chemin : 4 pas').toHaveLength(4);
+        expect(r.premierPas - r.toucher, 'délai entre le toucher et le premier pas (ms)').toBeLessThanOrEqual(100);
+        await expect(page.locator('[data-dir], [data-go], .destinations')).toHaveCount(0);
+    });
+
+    test('[D3] toucher un mur : repère « inaccessible », aucun pas', async ({ page }, info) => {
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        await expect(body).toHaveAttribute('data-x', '16');
+        // Le mur visible le plus proche de Pestouille.
+        const mur = await page.evaluate(() => {
+            const t = window.__PESTOUILLE_RPG_TEST__;
+            const relief = t?.terrain() ?? [];
+            const x0 = Number(document.body.dataset.x), y0 = Number(document.body.dataset.y);
+            const murs = relief.flatMap((ligne, y) => Array.from(ligne).flatMap((c, x) => c === '#' ? [{ x, y }] : []))
+                .sort((a, b) => Math.abs(a.x - x0) + Math.abs(a.y - y0) - Math.abs(b.x - x0) - Math.abs(b.y - y0));
+            for (const m of murs) {
+                const p = t?.caseEcran(m.x, m.y);
+                if (p) return p;
+            }
+            return null;
+        });
+        expect(mur, 'un mur visible à l’écran').not.toBeNull();
+        await toucher(page, mur!);
+        await expect(body).toHaveAttribute('data-cible', 'bloquee');
+        await page.waitForTimeout(400);
+        await expect(body).toHaveAttribute('data-x', '16');
+        await expect(body).toHaveAttribute('data-y', '12');
+    });
+
+    test('[D4] glisser : marche continue tant que le doigt reste posé, arrêt au lever', async ({ page }, info) => {
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        await expect(body).toHaveAttribute('data-x', '16');
+        const scene = (await page.locator('#scene').boundingBox())!;
+        // Le pouce se pose n'importe où sur la scène (ici au centre) : le joystick naît sous lui.
+        const depart = { x: Math.round(scene.x + scene.width / 2), y: Math.round(scene.y + scene.height / 2) };
+        const cdp: CDPSession = await page.context().newCDPSession(page);
+        const doigt = (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number, y: number) => cdp.send('Input.dispatchTouchEvent', {
+            type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }]
+        });
+        await doigt('touchStart', depart.x, depart.y);
+        for (let i = 1; i <= 6; i++) await doigt('touchMove', depart.x + i * 10, depart.y);
+        await page.waitForTimeout(1_000);
+        const pendant = Number(await body.getAttribute('data-x'));
+        expect(pendant - 16, 'pas faits vers la droite, doigt posé pendant 1 s').toBeGreaterThanOrEqual(2);
+        await page.waitForTimeout(400);
+        expect(Number(await body.getAttribute('data-x')), 'la marche continue sans bouger le doigt').toBeGreaterThan(pendant);
+        await doigt('touchEnd', depart.x + 60, depart.y);
+        await attendreArret(page);
+        const leve = await body.getAttribute('data-x');
+        await page.waitForTimeout(600);
+        await expect(body, 'arrêt au lever du doigt').toHaveAttribute('data-x', leve ?? '');
+        await expect(body, 'un glisser n’est pas un toucher de case').not.toHaveAttribute('data-cible', 'bloquee');
+    });
+
+    test('[D5] toucher un ennemi sur la scène : Pestouille s’en approche et le combat s’engage', async ({ page }, info) => {
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        await allerA(page, info, 'village.forest_gate');
+        await expect(body).toHaveAttribute('data-node', 'village.forest_gate');
+        // La sortie de la lisière : on la touche (elle est sous Pestouille) pour passer en forêt.
+        const ici = await caseEcran(page, Number(await body.getAttribute('data-x')), Number(await body.getAttribute('data-y')));
+        expect(ici).not.toBeNull();
+        await toucher(page, ici!);
+        await expect(page.locator('[data-lieu="foret"]')).toBeVisible();
+        await attendreArret(page);
+        // Le Moussin de l'orée est dessiné sur la case de forest.entry : on le touche.
+        const repere = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.repere('forest.entry') ?? null);
+        expect(repere).not.toBeNull();
+        const moussin = await caseEcran(page, repere!.x, repere!.y);
+        expect(moussin, 'le Moussin est visible à l’écran').not.toBeNull();
+        await toucher(page, moussin!);
+        await expect(body).toHaveAttribute('data-mode', 'combat', { timeout: 10_000 });
+        await expect(body).toHaveAttribute('data-node', 'forest.entry');
+    });
+
+    test('[D5] en combat, toucher l’ennemi choisit la cible de l’attaque', async ({ page }, info) => {
+        await page.goto('/?rejeu=combat');
+        await expect(page.locator('#panneau[data-ecran="combat"]')).toBeVisible({ timeout: DELAI_REJEU });
+        const ennemis = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.ennemisEcran() ?? []);
+        expect(ennemis.length).toBeGreaterThan(0);
+        await expect(page.locator('#actions [data-hero]')).toHaveAttribute('data-hero', 'pestouille');
+        await page.locator('#actions [data-cmd="attack"]').tap();
+        await viser(page, info, ennemis[0]!.id);
+        // Le tour de Pestouille est donné : le héros suivant choisit.
+        await expect(page.locator('#actions [data-hero]')).toHaveAttribute('data-hero', 'lila');
+    });
+
+    test('[D5] toucher le PNJ du lieu où l’on se tient ouvre le dialogue', async ({ page }, info) => {
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        await allerA(page, info, 'village.place');
+        await expect(body).toHaveAttribute('data-node', 'village.place');
+        const repere = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.repere('village.place') ?? null);
+        const pnj = await caseEcran(page, repere!.x, repere!.y);
+        expect(pnj).not.toBeNull();
+        await toucher(page, pnj!);
+        await expect(page.locator('#fiche[data-ecran="dialogue"]')).toBeVisible();
+    });
+
+    test('[E4] Pestouille ≥ 48 px en exploration ; un ennemi ordinaire ≥ 25 % de la hauteur de la scène en combat', async ({ page }) => {
+        await ouvrir(page, ecran('village'));
+        await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()?.units
+            .find(u => u.id === 'pestouille')?.height ?? 0), { message: 'hauteur de Pestouille au village (px CSS)' }).toBeGreaterThanOrEqual(48);
+        await ouvrir(page, ecran('combat'));
+        const hauteurScene = (await page.locator('#scene').boundingBox())!.height;
+        await expect.poll(() => page.evaluate(() => Math.max(0, ...(window.__PESTOUILLE_RPG_TEST__?.boites()?.units
+            .filter(u => u.team === 'enemy').map(u => u.height) ?? [])))).toBeGreaterThanOrEqual(0.25 * hauteurScene);
+    });
+});
+
+// E3, D2, D7 et la scène plein écran, sur les 6 formats de P18 plus le plein écran du téléphone (412×915).
+const FORMATS = [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664], [412, 915]] as const;
+const ECRANS_MESURES = ['titre', 'village', 'foret', 'temple', 'combat', 'dialogue', 'recrutement'] as const;
+
+async function relever(page: Page) {
+    return page.evaluate(() => {
+        const visible = (e: Element) => (e as HTMLElement).checkVisibility({ opacityProperty: true, visibilityProperty: true })
+            && e.getBoundingClientRect().width > 0;
+        const nom = (e: Element) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''}[${e.textContent.trim().slice(0, 30)}]`;
+        const boutons = Array.from(document.querySelectorAll('button, select, summary, [role="button"]')).filter(visible);
+        const textes = Array.from(document.querySelectorAll('button, [data-bandeau-lieu], #fiche p, #fiche h2, #fiche li, label')).filter(visible);
+        const scene = document.querySelector('#scene')!.getBoundingClientRect();
+        return {
+            defilement: Math.max(document.scrollingElement!.scrollHeight - innerHeight, document.scrollingElement!.scrollWidth - innerWidth),
+            coupes: textes.filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).map(nom),
+            horsEcran: boutons.filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).map(nom),
+            petites: boutons.filter(e => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height) < 44; }).map(nom),
+            croix: Array.from(document.querySelectorAll('[data-dir], [data-go], .destinations')).filter(visible).length,
+            scene: { largeur: scene.width / innerWidth, hauteur: scene.height / innerHeight },
+            commandesCombat: Array.from(document.querySelectorAll('#actions [data-cmd]')).filter(visible).map(e => {
+                const r = e.getBoundingClientRect();
+                return { nom: nom(e), haut: r.top / innerHeight, min: Math.min(r.width, r.height) };
+            })
+        };
+    });
+}
+
+test.describe('plein écran et lisibilité, 7 formats', () => {
+    test.skip(({ isMobile }) => !isMobile, 'mesures de téléphone : projet tactile (le bureau 1280×800 y est inclus)');
+    for (const [largeur, hauteur] of FORMATS) {
+        for (const id of ECRANS_MESURES) {
+            test(`[E3][D2][D7] ${id} en ${largeur}×${hauteur} : ni croix ni liste, aucun texte coupé, aucun défilement, cibles ≥ 44 px`, async ({ page }) => {
+                await page.setViewportSize({ width: largeur, height: hauteur });
+                await ouvrir(page, ecran(id));
+                await page.evaluate(() => new Promise<void>(r => { requestAnimationFrame(() => requestAnimationFrame(() => r())); }));
+                const m = await relever(page);
+                expect(m.defilement, 'défilement de la page (px)').toBeLessThanOrEqual(1);
+                expect(m.coupes, 'textes coupés').toEqual([]);
+                expect(m.horsEcran, 'commandes hors de l’écran').toEqual([]);
+                expect(m.petites, 'cibles < 44 px').toEqual([]);
+                expect(m.croix, 'croix de directions ou liste de lieux visibles').toBe(0);
+                if (id !== 'titre') {
+                    expect(m.scene.largeur, 'la scène occupe toute la largeur').toBeGreaterThanOrEqual(0.98);
+                    expect(m.scene.hauteur, 'la scène occupe toute la hauteur').toBeGreaterThanOrEqual(0.98);
+                }
+                if (id === 'combat' && hauteur > largeur) {
+                    for (const c of m.commandesCombat) {
+                        expect(c.haut, `${c.nom} dans le tiers bas (portrait)`).toBeGreaterThanOrEqual(0.62);
+                        expect(c.min, `${c.nom} ≥ 48 px`).toBeGreaterThanOrEqual(48);
+                    }
+                }
+            });
+        }
+    }
+});

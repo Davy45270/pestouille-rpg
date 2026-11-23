@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { GameAction, ReplayLog } from '@pestouille/engine';
 import { DELAI_REJEU } from './ecrans-outils';
-import { activer, demarrer, jouerCommande, ouvrirMenu } from './outils';
+import { activer, allerA, demarrer, jouerCommande, ouvrirMenu } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 
@@ -71,7 +71,7 @@ test('[E038] combat : apaiser puis renoncer, apaiser et accepter, et tenter la f
 test('[E038] énigmes : un mauvais pas, recommencer, puis la solution ; lanternes allumées puis remises', async ({ page }, info) => {
     await ouvrirRejeu(page, 'temple', '[data-lieu="temple"]');
     const body = page.locator('body');
-    await appuyer(page, info, '[data-go="temple.blocks"]');
+    await allerA(page, info, 'temple.blocks');
     await expect(body).toHaveAttribute('data-mode', 'enigme');
     await jouerCommande(page, info, { type: 'push', dir: 'right' });
     await appuyer(page, info, '[data-cmd="reset_puzzle"]');
@@ -80,7 +80,7 @@ test('[E038] énigmes : un mauvais pas, recommencer, puis la solution ; lanterne
     const fin = log.actions.findIndex(a => a.type === 'move' && a.to === 'temple.switches');
     for (const action of log.actions.slice(debut + 1, fin)) await jouerCommande(page, info, action);
     await expect(page.locator('#journal')).toContainText('Énigme résolue');
-    await appuyer(page, info, '[data-go="temple.switches"]');
+    await allerA(page, info, 'temple.switches');
     await expect(body).toHaveAttribute('data-node', 'temple.switches');
     await appuyer(page, info, '[data-lanterne="0"]');
     await expect(bouton(page, '[data-lanterne="0"]')).toContainText('allumée');
@@ -88,7 +88,8 @@ test('[E038] énigmes : un mauvais pas, recommencer, puis la solution ; lanterne
     await expect(bouton(page, '[data-lanterne]').filter({ hasText: 'allumée' })).toHaveCount(0);
     const presses = log.actions.slice(fin + 1).filter((a): a is Extract<GameAction, { type: 'press' }> => a.type === 'press');
     for (const action of presses) await appuyer(page, info, `[data-lanterne="${action.index}"]`);
-    await expect(bouton(page, '[data-go="temple.key"]')).toBeVisible();
+    // La porte de la clé s'ouvre : le temple y donne désormais un trajet.
+    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.trajet('temple.key') ?? null)).not.toBeNull();
 });
 
 test('[E038] menus : objets, compétences, carte, dialogue, fermeture par Échap et par « Fermer »', async ({ page }, info) => {
@@ -118,7 +119,7 @@ test('[E038] menus : objets, compétences, carte, dialogue, fermeture par Échap
 test('[E038] sortie de carte : « Passer vers » mène du village à la forêt', async ({ page }, info) => {
     await ouvrirRejeu(page, 'village', '[data-lieu="village"]');
     const body = page.locator('body');
-    await appuyer(page, info, '[data-go="village.forest_gate"]');
+    await allerA(page, info, 'village.forest_gate');
     await expect(body).toHaveAttribute('data-node', 'village.forest_gate');
     await expect(bouton(page, '[data-exit]')).toBeEnabled();
     await appuyer(page, info, '[data-exit]');
@@ -129,7 +130,8 @@ test('[E038] « Nouvelle partie » demande confirmation puis repart du début', 
     await ouvrirRejeu(page, 'village', '[data-lieu="village"]');
     await expect(page.locator('#hud .membre')).toHaveCount(4);
     page.once('dialog', dialogue => { void dialogue.accept(); });
-    await activer(page, info, page.locator('#actions [data-cmd="reset"]'));
+    // « Nouvelle partie » est rangée dans le menu (elle n'encombre plus les actions de l'exploration).
+    await ouvrirMenu(page, info, 'Nouvelle partie');
     await expect(page.locator('#journal')).toContainText('Nouvelle partie.');
     await expect(page.locator('#hud .membre')).toHaveCount(1);
 });

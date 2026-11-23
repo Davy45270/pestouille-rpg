@@ -7,10 +7,11 @@
 // - `/?rejeu=combat|boss` : `[data-ecran="combat"]` visible.
 // - `/?rejeu=recrutement|dialogue|inventaire|carte|victoire` : `[data-ecran="<étape>"]` visible.
 // - Aucune exception de page pendant le rejeu.
-// - `?rejeu=` n'écrit rien dans IndexedDB ni dans localStorage ; `#jouer` lance une partie dont la première sortie
-//   `#actions [data-go]` est sauvegardée (`body[data-sauvegarde="ok"]`, comme aujourd'hui).
+// - `?rejeu=` n'écrit rien dans IndexedDB ni dans localStorage ; `#jouer` lance une partie dont le premier lieu
+//   atteint (l'auberge) est sauvegardé (`body[data-sauvegarde="ok"]`, comme aujourd'hui).
 import { expect, test, type Page } from '@playwright/test';
 import { DELAI_REJEU, ECRANS, ecran, ouvrir } from './ecrans-outils';
+import { allerA } from './outils';
 
 for (const e of ECRANS) {
     test(`écran ${e.id} atteint par ${e.chemin}`, async ({ page }) => {
@@ -45,12 +46,12 @@ async function stockage(page: Page): Promise<string> {
     });
 }
 
-test('le rejeu ne modifie pas la sauvegarde du joueur', async ({ page }) => {
+test('le rejeu ne modifie pas la sauvegarde du joueur', async ({ page }, info) => {
     // Une vraie partie d'abord, pour qu'une sauvegarde existe et qu'on voie aussi un écrasement.
     await ouvrir(page, ecran('titre'));
     await page.locator('#jouer').click();
     await page.locator('[data-cinematique] button').click();
-    await page.locator('#actions [data-go]').first().click();
+    await allerA(page, info, 'village.inn');
     await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
     const avant = await stockage(page);
     expect(avant, 'une sauvegarde existe').not.toBe(JSON.stringify({ bases: {}, local: {} }));
@@ -69,23 +70,21 @@ for (const [width, height] of [[390, 844], [360, 740]] as const) {
         await page.setViewportSize({ width, height });
         for (const id of ['village', 'foret', 'temple', 'combat', 'boss']) {
             await ouvrir(page, ecran(id));
+            // Lot 1 de la v2 : la scène remplit l'écran, les commandes et le groupe sont posés dessus.
             const mesures = await page.evaluate(() => {
                 const scene = document.querySelector('#scene')!.getBoundingClientRect();
                 const canvas = document.querySelector('#scene canvas')!.getBoundingClientRect();
                 const actions = document.querySelector('#actions')!.getBoundingClientRect();
-                const panneau = document.querySelector('#panneau')!.getBoundingClientRect();
-                const journal = document.querySelector('#journal')!.getBoundingClientRect();
                 const hud = document.querySelector('#hud')!.getBoundingClientRect();
-                return { hauteur: scene.height, canevas: canvas.height, bas: actions.bottom,
+                return { hauteur: scene.height, largeur: scene.width, canevas: canvas.height, bas: actions.bottom,
                     page: document.documentElement.scrollHeight, viewport: innerHeight,
-                    videSousCommandes: panneau.bottom - actions.bottom - journal.height,
-                    hudDansScene: hud.top >= scene.top && hud.bottom <= scene.bottom,
+                    hudDansScene: hud.top >= scene.top - 1 && hud.bottom <= scene.bottom + 1,
                     commandes: actions.height, contenu: document.querySelector('#actions')!.scrollHeight };
             });
-            expect(mesures.hauteur, id).toBeGreaterThanOrEqual(height * .60);
+            expect(mesures.hauteur, id).toBeGreaterThanOrEqual(height * .98);
+            expect(mesures.largeur, id).toBeGreaterThanOrEqual(width * .98);
             expect(mesures.canevas, id).toBeGreaterThanOrEqual(mesures.hauteur - 1);
             expect(mesures.bas, id).toBeLessThanOrEqual(mesures.viewport);
-            expect(mesures.videSousCommandes, id).toBeLessThanOrEqual(5);
             expect(mesures.hudDansScene, id).toBe(true);
             expect(mesures.page, id).toBeLessThanOrEqual(mesures.viewport);
             expect(mesures.contenu, id).toBeLessThanOrEqual(Math.ceil(mesures.commandes));

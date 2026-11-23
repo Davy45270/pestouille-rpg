@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { DELAI_REJEU, feuilleE2e, spritesScene, type CrochetTest } from './ecrans-outils';
-import { activer, demarrer } from './outils';
+import { activer, demarrer, pas } from './outils';
 
 async function scene(page: Page): Promise<Buffer> {
     return page.locator('#scene canvas').screenshot({ animations: 'disabled' });
@@ -29,8 +29,7 @@ test('[E009][E506] la scène Phaser d’exploration est redessinée à chaque pa
         const avant = await scene(page);
         await page.waitForTimeout(600);
         expect(Buffer.compare(avant, await scene(page)), 'état inchangé : image inchangée').toBe(0);
-        if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
-        else await page.keyboard.press('ArrowRight');
+        await pas(page, info, 'right');
         await expect(body).toHaveAttribute('data-x', String(x + 1));
         await expect.poll(async () => Buffer.compare(avant, await scene(page)), { message: 'le pas du moteur est dessiné' }).not.toBe(0);
     } finally {

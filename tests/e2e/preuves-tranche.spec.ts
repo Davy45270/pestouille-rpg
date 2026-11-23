@@ -5,8 +5,10 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import type { GameAction, ReplayLog } from '@pestouille/engine';
 import { activer, demarrer, jouerCommande, ouvrirMenu } from './outils';
+import './ecrans-outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
+const LIEUX = Object.keys(JSON.parse(readFileSync('content/world/mvp-locations.json', 'utf8')) as Record<string, unknown>);
 
 interface Releve {
     index: number; action: GameAction; node: string; mode: string; lignes: string[];
@@ -42,21 +44,9 @@ test.beforeAll(async ({ browser }, info) => {
     for (const [index, action] of log.actions.entries()) {
         await jouerCommande(page, info, action);
         if (action.type === 'move') {
-            // Le groupe marche case par case, et un ordre donné pendant une marche est ignoré : tant que le groupe
-            // n'est pas arrivé, l'ordre est redonné dès qu'il est immobile.
-            let precedente = '';
-            await expect.poll(async () => {
-                if (await body.getAttribute('data-node') === action.to) return true;
-                const ici = `${await body.getAttribute('data-x')},${await body.getAttribute('data-y')}`;
-                if (ici === precedente && await body.getAttribute('data-mode') === 'exploration') {
-                    // Relance : Entrée envoyé au bouton lui-même (le panneau d'actions peut être reconstruit entre le
-                    // focus et la touche, et le focus retombe alors sur « Haut »).
-                    const sortie = page.locator(`#actions [data-go="${action.to}"]`);
-                    if (info.project.use.hasTouch) await sortie.tap(); else await sortie.press('Enter');
-                }
-                precedente = ici;
-                return false;
-            }, { timeout: 30_000, intervals: [1_000] }).toBe(true);
+            // allerA (outils.ts) touche ou marche jusqu'au lieu ; seul un combat en route l'arrête avant.
+            await expect.poll(async () => await body.getAttribute('data-node') === action.to
+                || await body.getAttribute('data-mode') === 'combat', { timeout: 30_000 }).toBe(true);
         } else if (action.type === 'battle') {
             await expect.poll(async () => await body.getAttribute('data-mode') !== 'combat'
                 || await page.locator('#actions [data-hero]').count() > 0, { timeout: 15_000 }).toBe(true);
@@ -78,7 +68,8 @@ test.beforeAll(async ({ browser }, info) => {
             lignes: await page.evaluate(() => (window as unknown as { __lignesE2e: string[] }).__lignesE2e.splice(0)),
             membres: await page.locator('#hud .membre').count(),
             bourse: await page.locator('#hud .bourse').innerText(),
-            sorties: await page.locator('#actions [data-go]').evaluateAll(els => els.map(e => (e as HTMLElement).dataset.go ?? ''))
+            // Lieux où l'on peut aller d'ici : ceux vers lesquels le jeu trace un trajet (il n'y a plus de liste de lieux).
+            sorties: await page.evaluate(lieux => lieux.filter(l => window.__PESTOUILLE_RPG_TEST__?.trajet(l)), LIEUX)
         };
         // Après chaque compagnon rencontré, la quête principale est lue dans la fiche « Quêtes » du jeu.
         if (action.type === 'move' && ['village.inn', 'village.forge', 'village.home'].includes(node) && !vus.has(node)) {

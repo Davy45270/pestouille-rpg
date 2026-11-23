@@ -1,6 +1,8 @@
-// Joue les commandes par les contrôles HTML accessibles au clavier et au doigt.
+// Joue les commandes par les contrôles du jeu : au doigt (projet tactile) en touchant la scène et les boutons, au clavier
+// (projet clavier) par les flèches et les boutons focalisés. Aucune liste de lieux ni croix de directions (lot 1 de la v2).
 import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
-import type { GameAction } from '@pestouille/engine';
+import type { Dir, GameAction } from '@pestouille/engine';
+import './ecrans-outils';
 
 export async function activer(page: Page, info: TestInfo, el: Locator): Promise<void> {
     if (info.project.use.hasTouch) await el.tap();
@@ -40,17 +42,100 @@ export async function demarrer(page: Page, info: TestInfo, chemin = '/'): Promis
     await lancer(page, info);
 }
 
+const DECALAGE: Record<Dir, readonly [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const FLECHE: Record<Dir, string> = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+
+type Point = { x: number; y: number };
+
+/** Touche un point de l'écran (px CSS client), au doigt. */
+export async function toucher(page: Page, p: Point): Promise<void> {
+    await page.touchscreen.tap(Math.round(p.x), Math.round(p.y));
+}
+
+/** Centre à l'écran d'une case de la carte courante ; null si elle n'est pas visible. */
+export function caseEcran(page: Page, x: number, y: number): Promise<Point | null> {
+    return page.evaluate(([x, y]) => window.__PESTOUILLE_RPG_TEST__?.caseEcran(x, y) ?? null, [x, y] as const);
+}
+
+/** Attend la fin de toute marche en cours (`body[data-marche]`). */
+export async function attendreArret(page: Page): Promise<void> {
+    await expect(page.locator('body[data-marche]')).toHaveCount(0, { timeout: 60_000 });
+}
+
+/**
+ * Un pas dans une direction. Au clavier : la flèche. Au doigt : toucher la case voisine ; pendant l'énigme des blocs
+ * (`body[data-poussee]`), toucher la scène à côté de Pestouille, dans la direction de la poussée.
+ */
+export async function pas(page: Page, info: TestInfo, dir: Dir): Promise<void> {
+    if (!info.project.use.hasTouch) { await page.keyboard.press(FLECHE[dir]); return; }
+    const body = page.locator('body');
+    const [dx, dy] = DECALAGE[dir];
+    let cible: Point | null;
+    if (await body.getAttribute('data-poussee') !== null) {
+        const meneur = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.meneurEcran() ?? null);
+        cible = meneur && { x: meneur.x + dx * 56, y: meneur.y + dy * 56 };
+    } else {
+        cible = await caseEcran(page, Number(await body.getAttribute('data-x')) + dx, Number(await body.getAttribute('data-y')) + dy);
+    }
+    expect(cible, `pas vers ${dir} : point à toucher visible à l'écran`).not.toBeNull();
+    await toucher(page, cible!);
+}
+
+/**
+ * Va jusqu'à un lieu comme un joueur. Au doigt : touche la case la plus lointaine du trajet qui est visible à l'écran
+ * (le lieu lui-même dès qu'il l'est, ou la sortie quand il faut changer de carte), puis recommence à l'arrêt. Au clavier :
+ * une flèche par case, et le bouton contextuel `[data-exit]` sur une sortie. S'arrête si un combat commence en route.
+ */
+export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<void> {
+    const body = page.locator('body');
+    for (let essai = 0; essai < 40; essai++) {
+        await attendreArret(page);
+        if (await body.getAttribute('data-node') === lieu || await body.getAttribute('data-mode') === 'combat') return;
+        const trajet = await page.evaluate(l => window.__PESTOUILLE_RPG_TEST__?.trajet(l) ?? null, lieu);
+        expect(trajet, `trajet vers ${lieu} depuis ${await body.getAttribute('data-node')}`).not.toBeNull();
+        const sortie = trajet!.findIndex(e => e.type === 'use_exit');
+        const troncon = sortie < 0 ? trajet! : trajet!.slice(0, sortie + 1);
+        if (!info.project.use.hasTouch) {
+            for (const etape of troncon) {
+                if (etape.type === 'use_exit') { await activer(page, info, page.locator('#actions [data-exit]')); break; }
+                const x = Number(await body.getAttribute('data-x')), y = Number(await body.getAttribute('data-y'));
+                const dir = (Object.keys(DECALAGE) as Dir[]).find(d => DECALAGE[d][0] === etape.x - x && DECALAGE[d][1] === etape.y - y);
+                expect(dir, `case suivante (${etape.x},${etape.y}) voisine de (${x},${y})`).toBeDefined();
+                await page.keyboard.press(FLECHE[dir!]);
+                await expect(body).toHaveAttribute('data-x', String(etape.x));
+                await expect(body).toHaveAttribute('data-y', String(etape.y));
+                if (await body.getAttribute('data-mode') === 'combat') return;
+            }
+            continue;
+        }
+        const cible = await page.evaluate(etapes => {
+            const crochet = window.__PESTOUILLE_RPG_TEST__;
+            for (let i = etapes.length - 1; i >= 0; i--) {
+                const p = crochet?.caseEcran(etapes[i]!.x, etapes[i]!.y);
+                if (p) return p;
+            }
+            return null;
+        }, troncon);
+        expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
+        await toucher(page, cible!);
+    }
+    throw new Error(`${lieu} non atteint au bout de 40 touchers`);
+}
+
+/** Choisit une cible de combat : au doigt, on touche l'ennemi sur la scène ; sinon, son bouton `[data-target]`. */
+export async function viser(page: Page, info: TestInfo, cible: string): Promise<void> {
+    if (info.project.use.hasTouch) {
+        const boite = await page.evaluate(id => window.__PESTOUILLE_RPG_TEST__?.ennemisEcran().find(e => e.id === id) ?? null, cible);
+        if (boite) { await toucher(page, { x: boite.x + boite.width / 2, y: boite.y + boite.height / 2 }); return; }
+    }
+    await activer(page, info, page.locator(`#actions [data-target="${cible}"]`));
+}
+
 export async function jouerCommande(page: Page, info: TestInfo, action: GameAction): Promise<void> {
     const click = (selector: string): Promise<void> => activer(page, info, page.locator(selector));
     switch (action.type) {
-        case 'move': await click(`#actions [data-go="${action.to}"]`); return;
-        case 'push':
-            if (info.project.use.hasTouch) await click(`#actions [data-dir="${action.dir}"]`);
-            else {
-                const touches = { down: 'ArrowDown', right: 'ArrowRight', up: 'ArrowUp', left: 'ArrowLeft' };
-                await page.keyboard.press(touches[action.dir]);
-            }
-            return;
+        case 'move': await allerA(page, info, action.to); return;
+        case 'push': await pas(page, info, action.dir); return;
         case 'press': await click(`#actions [data-lanterne="${action.index}"]`); return;
         case 'battle':
             for (const command of action.commands) {
@@ -64,7 +149,7 @@ export async function jouerCommande(page: Page, info: TestInfo, action: GameActi
                     await click('#actions [data-cmd="items"]');
                     await click(`#actions [data-item="${command.itemId}"]`);
                 } else throw new Error(`Commande de combat absente de l’interface : ${command.type}`);
-                if ('targetId' in command) await click(`#actions [data-target="${command.targetId}"]`);
+                if ('targetId' in command) await viser(page, info, command.targetId);
                 if (command.type === 'soothe') await click('[data-recruter="oui"]');
             }
             return;

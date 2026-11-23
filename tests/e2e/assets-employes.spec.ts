@@ -1,6 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { ecran, ouvrir } from './ecrans-outils';
-import { activer, demarrer, ouvrirMenu } from './outils';
+import { activer, allerA, demarrer, ouvrirMenu } from './outils';
 
 async function preuve(page: Page, info: TestInfo, nom: string, attendus: readonly string[]): Promise<void> {
     const relever = () => page.evaluate(() => window.__cadresVisibles());
@@ -52,7 +52,7 @@ test('[E307] à pied depuis la place, chaque compagnon rejoint le groupe et fait
     await demarrer(page, info, '/?graine=slice');
     const body = page.locator('body');
     async function aller(lieu: string): Promise<void> {
-        await activer(page, info, page.locator(`#actions [data-go="${lieu}"]`));
+        await allerA(page, info, lieu);
         await expect(body).toHaveAttribute('data-node', lieu, { timeout: 15_000 });
         await expect(body).not.toHaveAttribute('data-marche', 'oui');
     }
