@@ -210,6 +210,9 @@ test.describe('plein écran et lisibilité, 7 formats', () => {
 // Le HUD ne fait jamais écran au pouce : ses bandeaux sont pleins (aucune case touchable dans un interstice) et la case
 // jouable la plus proche de chaque bouton répond au doigt, visée en son centre exact, sur les 6 formats et le plein écran.
 const MARGE_SOUS_BOUTON = 32;
+// Tout ce qui se touche par-dessus la scène : boutons du HUD et volet « Premiers pas » (son résumé est un bouton,
+// et Chromium y attire un toucher voisin).
+const COMMANDES = '#entete button, #hud button, #actions button, [data-tutoriel] summary';
 for (const [largeur, hauteur] of FORMATS) {
     for (const id of ['village', 'foret', 'temple'] as const) {
         test(`[D3][E4] ${id} en ${largeur}×${hauteur} : bandeaux du HUD pleins, la case la plus proche de chaque bouton répond au doigt`, async ({ page, isMobile }) => {
@@ -229,7 +232,7 @@ for (const [largeur, hauteur] of FORMATS) {
                     top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
                 } : null;
                 // Bandes à boucher : l'en-tête, les cartes du groupe prolongées jusqu'à l'en-tête, le bandeau du bas.
-                const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal'));
+                const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal, [data-tutoriel]'));
                 const bandes = [entete, hud && { ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) }, bas && { ...bas, bottom: innerHeight }];
                 const trous: string[] = [];
                 for (const b of bandes) {
@@ -261,12 +264,12 @@ for (const [largeur, hauteur] of FORMATS) {
             // En énigme, toucher une case pousse un bloc : la visée près des boutons se mesure en exploration.
             if (await body.getAttribute('data-mode') !== 'exploration') return;
             // Les boutons relevés une fois : un pas peut changer les commandes (« Se reposer », « Parler »…).
-            const libelles = await page.locator('#entete button:visible, #hud button:visible, #actions button:visible')
+            const libelles = await page.locator(COMMANDES).filter({ visible: true })
                 .evaluateAll(es => es.map(e => e.textContent.trim() || (e.getAttribute('aria-label') ?? '')));
             expect(libelles.length, 'boutons du HUD en exploration').toBeGreaterThan(0);
             for (const libelle of libelles) {
-                const visee = await page.evaluate(libelle => {
-                    const bouton = Array.from(document.querySelectorAll('#entete button, #hud button, #actions button'))
+                const visee = await page.evaluate(([libelle, commandes]) => {
+                    const bouton = Array.from(document.querySelectorAll(commandes))
                         .find(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0 && (e.textContent.trim() || (e.getAttribute('aria-label') ?? '')) === libelle);
                     if (!bouton) return null;
                     const r = bouton.getBoundingClientRect();
@@ -282,7 +285,7 @@ for (const [largeur, hauteur] of FORMATS) {
                         if (!meilleure || d < meilleure.d) meilleure = { ...p, cx, cy, d };
                     }
                     return { bouton: libelle.slice(0, 20), case: meilleure };
-                }, libelle);
+                }, [libelle, COMMANDES] as const);
                 if (!visee) continue;
                 expect(visee.case, `une case jouable visible près du bouton « ${visee.bouton} »`).not.toBeNull();
                 expect(visee.case!.d, `la case (${visee.case!.cx},${visee.case!.cy}) garde ${MARGE_SOUS_BOUTON} px du bouton « ${visee.bouton} »`)
