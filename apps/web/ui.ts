@@ -359,7 +359,9 @@ export class Panel {
         }
         const tutoriel = node('details');
         tutoriel.dataset.tutoriel = '';
-        tutoriel.open = this.tutorielOuvert ?? !state.tutorial?.includes('move');
+        // Sur un écran bas (téléphone couché, Chrome ouvert), la liste ouverte couvrirait les cases autour de Pestouille :
+        // le volet part replié, son résumé « Premiers pas » reste à portée du doigt.
+        tutoriel.open = this.tutorielOuvert ?? (!state.tutorial?.includes('move') && matchMedia('(min-height: 600px)').matches);
         tutoriel.addEventListener('toggle', () => { this.tutorielOuvert = tutoriel.open; });
         const list = node('ul');
         for (const [gesture, text] of Object.entries(data.onboarding.tutorial)) {
