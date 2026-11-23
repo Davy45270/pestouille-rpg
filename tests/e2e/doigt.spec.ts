@@ -241,6 +241,13 @@ for (const [largeur, hauteur] of FORMATS) {
                 return { trous: trous.length, exemples: trous.slice(0, 4) };
             });
             expect(bandeaux.exemples, `interstices des bandeaux où une case reste touchable (${bandeaux.trous})`).toEqual([]);
+            // Les gardes restent dans l'écran : une garde qui déborde agrandit la page (bande vide, capture pleine page).
+            const debords = await page.evaluate(() => Array.from(document.querySelectorAll('#gardes > div')).map(g => g.getBoundingClientRect())
+                .filter(r => r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)
+                .map(r => `${Math.round(r.left)},${Math.round(r.top)}→${Math.round(r.right)},${Math.round(r.bottom)}`)
+                .concat(document.documentElement.scrollWidth > innerWidth + 1 || document.documentElement.scrollHeight > innerHeight + 1
+                    ? [`document ${document.documentElement.scrollWidth}×${document.documentElement.scrollHeight}`] : []));
+            expect(debords, 'gardes ou document hors de l’écran').toEqual([]);
             // La caméra dégage les abords de Pestouille : chaque case voisine qui existe se touche, hors des gardes.
             const voisines = await page.evaluate(() => {
                 const x = Number(document.body.dataset.x), y = Number(document.body.dataset.y);
