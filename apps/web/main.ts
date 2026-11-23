@@ -522,6 +522,15 @@ document.addEventListener('keydown', event => {
     const dir = directionPour(options, event.key);
     if (dir && moveDirection(dir)) event.preventDefault();
 });
+function proposerPleinEcran(event: PointerEvent): void {
+    if (event.pointerType !== 'touch' || !state || intro.open) return;
+    document.removeEventListener('pointerup', proposerPleinEcran, true);
+    if (document.fullscreenElement) return;
+    const racine: { requestFullscreen?: () => Promise<void> } = document.documentElement;
+    void racine.requestFullscreen?.().catch(() => {});
+}
+
+document.addEventListener('pointerup', proposerPleinEcran, { capture: true });
 brancherManette(moveDirection);
 brancherGestes(scene, peutToucher, toucher, glisser);
 void boot();
