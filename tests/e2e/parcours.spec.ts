@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import type { ReplayLog } from '@pestouille/engine';
-import { activer, capture, demarrer, jouerCommande, lancer, ouvrirMenu } from './outils';
+import { activer, capture, demarrer, jouerCommande, lancer, ouvrirMenu, pas } from './outils';
 
 const { log } = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 const { checkpoints } = JSON.parse(readFileSync('content/world/world_graph.json', 'utf8')) as { checkpoints: string[] };
@@ -22,17 +22,23 @@ async function aller(page: Page, info: TestInfo, to: string): Promise<void> {
     }
 }
 
-test('[E094][E871][E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
+// D1 (lot 1 de la v2) : au projet tactile, tout le parcours se joue au doigt sur le format du téléphone de David
+// (412×488, Chrome ouvert) — touchers et glisser seulement, aucune touche du clavier.
+test('[D1][E094][E871][E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E529][E873] de la place du village au Roncier, clavier et tactile avec reprise après défaite', async ({ page }, info) => {
+    const tactile = Boolean(info.project.use.hasTouch);
+    if (tactile) {
+        await page.setViewportSize({ width: 412, height: 488 });
+        await page.addInitScript(() => {
+            // Compteur gardé à travers les rechargements du parcours.
+            addEventListener('keydown', () => { sessionStorage.setItem('touches', String(Number(sessionStorage.getItem('touches') ?? 0) + 1)); }, { capture: true });
+        });
+    }
     await demarrer(page, info, '/?graine=slice');
     const body = page.locator('body');
     await expect(body).toHaveAttribute('data-x', '16');
-    const pas = async (dir: 'left' | 'right', key: string): Promise<void> => {
-        if (info.project.use.hasTouch) await activer(page, info, page.locator(`#actions [data-dir="${dir}"]`));
-        else await page.keyboard.press(key);
-    };
-    await pas('right', 'ArrowRight');
+    await pas(page, info, 'right');
     await expect(body).toHaveAttribute('data-x', '17');
-    await pas('left', 'ArrowLeft');
+    await pas(page, info, 'left');
     await expect(body).toHaveAttribute('data-x', '16');
 
     let defeats = 0;
@@ -81,6 +87,7 @@ test('[E094][E871][E374][E010][E305][E311][E392][E524][E086][E525][E351][E527][E
     await lancer(page, info, true);
     await expect(body).toHaveAttribute('data-node', 'village.place');
     await expect(page.locator('#hud [aria-label="première flamme"]')).toBeVisible();
+    if (tactile) expect(await page.evaluate(() => Number(sessionStorage.getItem('touches') ?? 0)), 'touches du clavier pendant le parcours au doigt').toBe(0);
 });
 
 test('les commandes de quête, de collecte et de métier sont jouables dans la campagne', async ({ page }, info) => {

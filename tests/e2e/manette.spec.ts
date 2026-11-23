@@ -8,11 +8,12 @@
 //   HTML visibles ; le premier appui, sans focus, le pose sur une commande.
 // - Bouton A (0) : active la commande focalisée, comme Entrée.
 // - Sur `/` : A sur `#jouer` lance la partie (`#jouer` disparaît, un lieu `[data-lieu]` s'affiche).
-// - Sur `/?rejeu=village` : A sur une sortie `#actions [data-go]` déplace le groupe (`body[data-node]`).
+// - Sur `/?rejeu=village` : le stick gauche (axes 0 et 1) fait un pas dans sa direction (il n'y a plus de liste de lieux
+//   à parcourir à la croix depuis le lot 1 de la v2).
 import { expect, test, type Page } from '@playwright/test';
 import { DELAI_REJEU, ecran, ouvrir } from './ecrans-outils';
 
-declare global { interface Window { __manette?: { appuyer(i: number, bas: boolean): void; brancher(): void } } }
+declare global { interface Window { __manette?: { appuyer(i: number, bas: boolean): void; incliner(x: number, y: number): void; brancher(): void } } }
 
 const HAUT = 12, BAS = 13, DROITE = 15, A = 0;
 
@@ -25,6 +26,7 @@ async function brancherManette(page: Page): Promise<void> {
             value(): unknown[] { manette.timestamp = performance.now(); return [manette, null, null, null]; } });
         window.__manette = {
             appuyer(i: number, bas: boolean): void { boutons[i] = { pressed: bas, touched: bas, value: bas ? 1 : 0 }; },
+            incliner(x: number, y: number): void { manette.axes[0] = x; manette.axes[1] = y; },
             brancher(): void {
                 const ev = new Event('gamepadconnected');
                 Object.defineProperty(ev, 'gamepad', { value: manette });
@@ -75,16 +77,14 @@ test('[E528][E086][E525][E230] manette : la croix déplace le focus et A lance l
     await expect(page.locator('[data-lieu]').first()).toBeVisible({ timeout: DELAI_REJEU });
 });
 
-test('[E528][E086][E525] manette : dans un lieu, la croix choisit une sortie et A déplace le groupe', async ({ page }) => {
+test('[E528][E086][E525] manette : dans un lieu, le stick fait marcher le groupe', async ({ page }) => {
     await brancherManette(page);
     await ouvrir(page, ecran('village'));
-    const depart = await page.locator('body').getAttribute('data-node');
+    const body = page.locator('body');
+    const x = Number(await body.getAttribute('data-x'));
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.__manette?.brancher(); });
-    await appui(page, BAS);
-    const premier = await focalise(page);
-    expect(premier.bouton, 'un appui sur la croix pose le focus sur une commande').toBe(true);
-    expect(await naviguerJusqua(page, f => f.go !== null && f.go !== depart), 'la croix atteint une sortie').toBe(true);
-    const cible = (await focalise(page)).go;
-    await appui(page, A);
-    await expect(page.locator('body')).toHaveAttribute('data-node', cible ?? '');
+    await page.evaluate(() => { window.__manette?.incliner(1, 0); });
+    await page.waitForTimeout(200);
+    await page.evaluate(() => { window.__manette?.incliner(0, 0); });
+    await expect(body).toHaveAttribute('data-x', String(x + 1));
 });

@@ -15,32 +15,20 @@ const valeur = (regle: string, propriete: string): string => {
     if (!declaration) throw new Error(`Propriété absente : ${propriete}`);
     return declaration[1]!.trim();
 };
-const largeurScene = (w: number): number => w - (w < 800 ? 8 : 16);
-const hauteurScene = (w: number, h: number): number => {
-    const tailleTexte = parseFloat(valeur(regles(':root')[0]!, '--taille-texte'));
-    const gap = parseFloat(valeur(regles('#panneau')[0]!, 'gap'));
-    const maxActions = valeur(regles('#actions')[0]!, 'max-height');
-    const actions = /^calc\(([\d.]+)dvh - max\(([\d.]+)px,\s*([\d.]+)rem\) - ([\d.]+)px\)$/.exec(maxActions);
-    if (!actions) throw new Error(`Hauteur maximale des actions non prise en charge (${maxActions})`);
-    const [, part, reservePx, reserveRem, reserveCadre] = actions.map(Number);
-    const regleJournal = regles('#journal')[0]!;
-    const maxJournal = valeur(regleJournal, 'max-height');
-    const limites = /^max\(([\d.]+)px,\s*([\d.]+)em\)$/.exec(maxJournal);
-    if (!limites) throw new Error(`Hauteur maximale du journal non prise en charge (${maxJournal})`);
-    const journal = Math.max(parseFloat(valeur(regleJournal, 'min-height')), Number(limites[1]), Number(limites[2]) * tailleTexte);
-    const plafondActions = h * part! / 100 - Math.max(reservePx!, reserveRem! * tailleTexte) - reserveCadre!;
-    // Borne basse lorsque les deux rangées sous la scène atteignent leur hauteur maximale.
-    return h - (w < 800 ? 8 : 16) - 2 * gap - journal - plafondActions;
-};
+// Lot 1 de la v2 : la scène remplit tout l'écran ; le lieu, le groupe, les commandes et le journal sont posés dessus.
+const largeurScene = (w: number): number => w;
+const hauteurScene = (_w: number, h: number): number => h;
 
-it.each(formats)('en %i × %i la scène englobe les fiches et reste à 16 px des commandes avec au moins 60 pour cent de hauteur', (w, h) => {
-    expect(hauteurScene(w, h)).toBeGreaterThanOrEqual(h * .60);
-    expect(html).toMatch(/class="scene-habillee">\s*<div id="scene"[^\n]+\n\s*<ul id="combattants"[^\n]+\n\s*<div id="hud"[^\n]+\n\s*<section id="fiche"[^\n]+\n\s*<\/div>\s*<div id="actions"/);
+it('la scène occupe tout l’écran, sans marge, et les éléments du jeu sont posés dessus', () => {
+    expect(html).toMatch(/class="scene-habillee">\s*<div id="scene"/);
     expect(valeur(regles('#scene')[0]!, 'inset')).toBe('0');
-    expect(valeur(regles('#panneau')[0]!, 'grid-template-rows')).toBe('minmax(60dvh, 1fr) auto auto');
-    const gap = parseFloat(valeur(regles('#panneau')[0]!, 'gap'));
-    const paddingHud = parseFloat(valeur(regles('.scene-habillee')[w >= 800 ? 1 : 0]!, 'padding').split(' ').at(-1)!);
-    expect(gap + paddingHud).toBeLessThanOrEqual(16);
+    expect(valeur(regles('#scene')[0]!, 'position')).toBe('absolute');
+    expect(valeur(regles('#scene')[0]!, 'touch-action')).toBe('none');
+    const pleinEcran = regles('main, #jeu, #panneau, .scene-habillee')[0]!;
+    expect(valeur(pleinEcran, 'height')).toBe('100dvh');
+    expect(valeur(pleinEcran, 'width')).toBe('100%');
+    expect(css).toMatch(/env\(safe-area-inset-(top|bottom|left|right)/);
+    expect(html).toMatch(/viewport-fit=cover/);
 });
 
 it.each(formats)('en %i × %i les quatre héros du village sont sur une ligne dans la largeur cadrée', (w, h) => {
@@ -116,10 +104,9 @@ it.each(formats)('en %i × %i les cadres du combat remplissent leurs cases disjo
     }
 });
 
-it('les commandes de combat sont encadrées en grille de trois colonnes sur deux lignes, près des fiches', () => {
-    expect(valeur(regles('[data-ecran="combat"] #hud')[0]!, 'grid-template-columns')).toContain('repeat(4,');
+it('les commandes de combat sont au pouce : grille de trois colonnes sur deux lignes, cases d’au moins 48 px', () => {
     expect(valeur(regles('#actions .commandes-combat')[0]!, 'grid-template-columns')).toBe('repeat(3, minmax(0, 1fr))');
-    expect(valeur(regles('#actions .commandes-principales')[0]!, 'grid-template-rows')).toBe('repeat(2, minmax(44px, auto))');
+    expect(valeur(regles('#actions .commandes-principales')[0]!, 'grid-template-rows')).toBe('repeat(2, minmax(48px, auto))');
     const source = readFileSync('apps/web/ui.ts', 'utf8');
     const ui = source.slice(source.indexOf('private battle('));
     expect(source).toMatch(/a\.classList\.toggle\('panneau-bois', Boolean\(s\.battle\)\)/);

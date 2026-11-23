@@ -2,15 +2,14 @@ import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import type { ReplayLog } from '@pestouille/engine';
-import { activer, demarrer, jouerCommande, lancer, ouvrirMenu } from './outils';
+import { activer, allerA, demarrer, jouerCommande, lancer, ouvrirMenu, pas } from './outils';
 
 // Lecture comme les autres specs : l'import JSON sans attribut `type: json` fait échouer tout le chargement de Playwright.
 const journal = JSON.parse(readFileSync('web/journal-slice.json', 'utf8')) as { log: ReplayLog };
 
 const body = (page: Page) => page.locator('body');
-const destination = (page: Page, id: string) => page.locator(`[data-go="${id}"]`);
 async function voyage(page: Page, info: TestInfo, id: string): Promise<void> {
-    await activer(page, info, destination(page, id));
+    await allerA(page, info, id);
     await expect(body(page)).toHaveAttribute('data-node', id, { timeout: 15_000 });
     await expect(page.locator('[data-marche]')).toHaveCount(0);
 }
@@ -41,8 +40,7 @@ test('[E084] le sprite de l’orée précède le combat déclenché au contact',
     await expect.poll(() => page.evaluate(() =>
         window.__PESTOUILLE_RPG_TEST__?.sprites().some(sprite => sprite.cle.startsWith('sprite-mossling'))
     )).toBe(true);
-    if (info.project.use.hasTouch) await activer(page, info, page.locator('[data-dir="up"]'));
-    else await page.keyboard.press('ArrowUp');
+    await pas(page, info, 'up');
     await expect(body(page)).toHaveAttribute('data-node', 'forest.entry');
     await expect(body(page)).toHaveAttribute('data-mode', 'combat');
 });
@@ -65,7 +63,7 @@ test('[E085] reprend après une transition sûre et après Se reposer', async ({
     await activer(page, info, page.locator('[data-exit="exit_next"]'));
     await expect(body(page)).toHaveAttribute('data-sauvegarde', 'ok');
     const departure = await body(page).getAttribute('data-y');
-    await activer(page, info, page.locator('[data-dir="up"]'));
+    await pas(page, info, 'up');
     await expect(body(page)).toHaveAttribute('data-mode', 'combat');
     await page.reload();
     await lancer(page, info, true);
@@ -93,9 +91,10 @@ test('[E097] le voyage de la forêt au temple affiche la région en moins de tro
     await expect(body(page)).toHaveAttribute('data-pret', 'oui');
     await voyage(page, info, 'forest.temple_gate');
     const start = performance.now();
-    await activer(page, info, destination(page, 'temple.hall'));
+    const versLeHall = allerA(page, info, 'temple.hall');
     await expect(page.locator('[data-lieu="temple"]')).toBeVisible();
     const ms = performance.now() - start;
+    await versLeHall;
     await info.attach('voyage-temple-ms', { body: String(ms), contentType: 'text/plain' });
     expect(ms).toBeLessThan(3_000);
 });

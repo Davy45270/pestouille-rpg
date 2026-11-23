@@ -3,7 +3,8 @@ import { demarrer, lancer, ouvrirMenu } from './outils';
 
 test('[E087] le réglage agrandit le texte et persiste après rechargement', async ({ page }, info) => {
     await demarrer(page, info);
-    const sortie = page.locator('#actions [data-go]').first();
+    // Le bouton du menu suit la taille de texte réglée (1rem).
+    const sortie = page.locator('#ouvrir-menus');
     await expect(sortie).toHaveCSS('font-size', '16px');
     await ouvrirMenu(page, info, 'Options');
     await page.getByLabel('Taille du texte').selectOption('22');

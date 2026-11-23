@@ -4,7 +4,7 @@
 // Le marqueur « [Exxx à coder] » n'est volontairement pas « [Exxx] » : un oracle ne doit pas compter comme preuve.
 import { expect, test } from '@playwright/test';
 import { DELAI_REJEU } from './ecrans-outils';
-import { activer, demarrer, ouvrirMenu } from './outils';
+import { activer, demarrer, ouvrirMenu, pas } from './outils';
 
 test('[E306][E386] le village enseigne le déplacement, le dialogue, la carte, l’inventaire et la quête principale', async ({ page }, info) => {
     await demarrer(page, info);
@@ -53,8 +53,7 @@ test('[E505][E507] la caméra d’exploration suit le héros', async ({ page }, 
         expect(depart.zoom, 'cadrage plus serré que le fond entier').toBeGreaterThan(pleinCadre);
     }
     for (let i = 0; i < 4; i++) {
-        if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
-        else await page.keyboard.press('ArrowRight');
+        await pas(page, info, 'right');
     }
     await expect.poll(async () => (await camera())?.x).not.toBe(depart?.x);
 });
@@ -72,7 +71,6 @@ test('[E306][E386] les cinq gestes du village sont cochés après leur réalisat
         await fermer();
         await expect(tutoriel.locator(`[data-geste="${geste}"] input`)).toBeChecked();
     }
-    if (info.project.use.hasTouch) await activer(page, info, page.locator('#actions [data-dir="right"]'));
-    else await page.keyboard.press('ArrowRight');
+    await pas(page, info, 'right');
     await expect(tutoriel.locator('[data-geste="move"] input')).toBeChecked();
 });

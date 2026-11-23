@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { activer, demarrer } from './outils';
+import { demarrer, pas } from './outils';
 
 test('[E290] Pestouille marche dans les quatre directions', async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -7,7 +7,7 @@ test('[E290] Pestouille marche dans les quatre directions', async ({ page }, inf
     const body = page.locator('body');
     const y = Number(await body.getAttribute('data-y'));
     const x = Number(await body.getAttribute('data-x'));
-    for (const [direction, key, atlas, axis, target, flip] of [
+    for (const [direction, , atlas, axis, target, flip] of [
         ['down', 'ArrowDown', 'south', 'y', y + 1, false], ['up', 'ArrowUp', 'north', 'y', y, false],
         ['right', 'ArrowRight', 'east', 'x', x + 1, false], ['left', 'ArrowLeft', 'east', 'x', x, true]
     ] as const) {
@@ -27,8 +27,7 @@ test('[E290] Pestouille marche dans les quatre directions', async ({ page }, inf
             return resultat;
         }, { axis, target });
         try {
-            if (info.project.use.hasTouch) await activer(page, info, page.locator(`#actions [data-dir="${direction}"]`));
-            else await page.keyboard.press(key);
+            await pas(page, info, direction);
             await expect(body, `coordonnée après le pas vers ${direction}`).toHaveAttribute(`data-${axis}`, String(target));
             expect(await observation.evaluate(r => r.sprites), `pose de marche vers ${direction}`)
                 .toContainEqual({ cle: expect.stringMatching(`^sprite-pestouille-${atlas}-walk-`), miroir: flip });

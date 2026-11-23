@@ -55,7 +55,8 @@ it('[E093][E140][E543] le service worker précache l’entrée, les scripts et l
     expect(config).toMatch(/VitePWA\(\{\s*strategies: 'generateSW', registerType: 'autoUpdate', manifest,/);
     const extensions = /workbox: \{[^\n]*globPatterns: \['\*\*\/\*\.\{([^}]+)\}'\]/.exec(config)?.[1]?.split(',');
     expect(extensions).toEqual(expect.arrayContaining(['html', 'js', 'css', 'png', 'webp', 'json', 'webmanifest']));
-    expect(manifest).toMatchObject({ display: 'standalone', start_url: './', scope: './' });
+    // Plein écran d'abord (lot 1 de la v2), avec repli sur le mode autonome.
+    expect(manifest).toMatchObject({ display: 'fullscreen', display_override: ['fullscreen', 'standalone'], start_url: './', scope: './' });
 });
 
 it('[E004][E1002] les rubriques du dépôt donnent accès aux contrats, cartes, règles et contributions', () => {

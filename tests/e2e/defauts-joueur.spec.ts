@@ -27,8 +27,9 @@ test('[D1] les fonds de la forêt sont sans personnages et les sprites restent d
         ]) {
             await ouvrir(page, { id: rejeu, chemin: `/?rejeu=${rejeu}`, attendre: 'body[data-node^="forest."] #scene canvas' });
             if (rejeu === 'foret') await expect(page.locator('body')).toHaveAttribute('data-node', 'forest.camp');
-            const fond = () => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.sprites()
-                .map(({ cle }) => cle.replace(/^sprite-/u, '')).filter(cle => cle.startsWith('fond-')));
+            // Au-delà des bords nord et sud, le fond se prolonge en miroir (copies du même art) : on compte les arts.
+            const fond = () => page.evaluate(() => [...new Set(window.__PESTOUILLE_RPG_TEST__?.sprites()
+                .map(({ cle }) => cle.replace(/^sprite-/u, '')).filter(cle => cle.startsWith('fond-')))]);
             await expect.poll(fond).toHaveLength(1);
             const fonds = await fond();
             expect.soft(fonds, rejeu).toEqual([expect.stringMatching(/^fond-(village|foret|temple)$/u)]);

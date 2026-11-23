@@ -19,6 +19,7 @@
 | détourage des poses sur fond noir | `tools/assets/decouper.py` (mode `noir-jpeg`) | Pillow, chaîne `fond` | [detourage-fond-noir](detourage-fond-noir.md) |
 | SBOM, licences, vulnérabilités | `scripts/sbom.ts`, `check-licenses.ts`, `audit.ts` | `npm audit` | [sbom-et-licences](sbom-et-licences.md) |
 | secrets | `.githooks/pre-commit` | gitleaks | [secrets](secrets.md) |
+| pilotage au doigt | `apps/web/gestes.ts`, `scene-gestes.ts`, `pilotage.ts` | Pointer Events, Phaser, solveurs du dépôt | [pilotage-tactile](pilotage-tactile.md) |
 | cartes, parcours | `content/maps/`, `packages/world/src/tile-map.ts` | — | [cartes-et-parcours](cartes-et-parcours.md), [exploration](exploration.md) |
 | cartes générées, éditeur de cartes | `tools/cartes/sturgeon.py`, `content/cartes-generees/`, `apps/web/pilote.ts` | Sturgeon (hors build), format Tiled | [generateur-de-cartes](generateur-de-cartes.md) |
 | atlas, planches | `assets/`, `public/assets/` | Aseprite, Phaser | [atlas-des-planches](atlas-des-planches.md), [encodage-fonds](encodage-fonds.md) |

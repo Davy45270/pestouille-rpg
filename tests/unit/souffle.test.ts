@@ -58,7 +58,7 @@ it('le souffle part de la gueule de Pestouille, atteint l’ennemi visé et reti
     const sprites: SpriteTemoin[] = [];
     const addCounter = vi.fn<(config: { onUpdate: (tween: { getValue: () => number }) => void; onComplete: () => void }) => void>();
     const camera = {
-        width: 1264, height: 594, setZoom: () => camera, centerOn: () => camera, stopFollow: () => camera, removeBounds: () => camera
+        width: 1264, height: 594, preRender: () => {}, setZoom: () => camera, centerOn: () => camera, stopFollow: () => camera, removeBounds: () => camera
     };
     Object.assign(view, {
         scale: { getParentBounds: () => false }, cameras: { main: camera }, children: { list: [] },

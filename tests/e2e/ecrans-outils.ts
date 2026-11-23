@@ -7,7 +7,12 @@
 //     combat | boss             → `[data-ecran="combat"]` ;
 //     recrutement | dialogue | inventaire | carte | victoire → `[data-ecran="<étape>"]`.
 //   Le paramètre ne modifie ni IndexedDB ni localStorage (la sauvegarde du joueur).
-// - `body[data-node]` reste le lieu courant du moteur ; `#actions [data-go="<lieu>"]` reste un bouton de sortie.
+// - `body[data-node]` reste le lieu courant du moteur. Depuis le lot 1 de la v2 (au doigt), il n'y a plus ni croix
+//   `[data-dir]` ni liste de lieux `[data-go]` : on touche la case, le lieu, la sortie ou l'ennemi sur la scène
+//   (`allerA`, `pas` de outils.ts). Restent des boutons d'action contextuels : `[data-interagir]`, `[data-exit]` (sur
+//   une sortie), `[data-collect]`, `[data-lanterne]`, et en combat `[data-cmd]`, `[data-skill]`, `[data-target]`.
+// - Après un toucher de case : `body[data-cible="ok"]` (repère posé, la marche part) ou `"bloquee"` (case inaccessible,
+//   aucun pas).
 // - Crochet de test en lecture seule, présent dans le build servi :
 //     window.__PESTOUILLE_RPG_TEST__ = {
 //       largeurLogique: number,                    // largeur logique de la scène Phaser (960)
@@ -98,6 +103,25 @@ export interface CrochetTest {
     // Carte éditée (« Jouer » de l'éditeur) : relief appliqué par le moteur, carte où se tient le groupe.
     carte(): { nom: string; base: string; terrain: string[]; carteCourante: string | null; pret: boolean } | null;
     carteRefusee(): string | null;
+    // Pilotage au doigt (lot 1 de la v2). Lecture seule : ces fonctions ne jouent aucun coup, elles disent OÙ toucher.
+    // Coordonnées « client » : px CSS de la fenêtre, celles que reçoit `page.touchscreen.tap(x, y)`.
+    /** Centre d'une case de la carte courante à l'écran ; null hors exploration ou si la case n'est pas visible dans #scene. */
+    caseEcran(x: number, y: number): { x: number; y: number } | null;
+    etatCamera(): { scrollY: number; zoom: number; hauteur: number; bornes: [number, number]; marges: { haut: number; bas: number }; suivi: [number, number] | null; decalage: number };
+    /** Centre de Pestouille à l'écran (exploration et combat) ; null avant le premier rendu. */
+    meneurEcran(): { x: number; y: number } | null;
+    /** Case d'un repère (lieu) du monde ; null s'il n'est pas sur une grille. */
+    repere(lieu: string): { mapId: string; x: number; y: number } | null;
+    /** Relief de la carte courante (« # » = mur) ; null hors exploration. */
+    terrain(): string[] | null;
+    /**
+     * Trajet que le moteur ferait vers un lieu (même calcul que le toucher du lieu) : cases à parcourir, et la case de
+     * sortie à toucher quand il faut changer de carte. null si le lieu est inaccessible d'ici.
+     */
+    trajet(lieu: string): { type: 'walk' | 'use_exit'; x: number; y: number }[] | null;
+    /** Boîtes à l'écran des ennemis vivants du combat (px CSS client) ; [] hors combat. */
+    ennemisEcran(): { id: string; x: number; y: number; width: number; height: number }[];
+    bloqueurs(): string[];
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 

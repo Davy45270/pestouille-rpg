@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#131f33">
   <title>Pestouille RPG — Les Chroniques des Sept Flammes</title>
   <link rel="icon" href="icons/pestouille-192.png">
@@ -26,12 +26,16 @@
       <div id="panneau">
         <div class="scene-habillee">
           <div id="scene" role="img" aria-label="Scène du jeu"></div>
+          <div id="gardes" aria-hidden="true"></div>
           <ul id="combattants" class="combattants" aria-label="Ennemis" hidden></ul>
           <div id="hud" aria-label="Groupe" hidden></div>
           <section id="fiche" hidden></section>
         </div>
-        <div id="actions" hidden></div>
-        <div id="journal" role="log" aria-label="Journal de l’aventure" tabindex="0" aria-live="polite" hidden></div>
+        <div id="bas-interface">
+          <div id="actions" hidden></div>
+          <div id="journal" role="log" aria-label="Journal de l’aventure" tabindex="0" aria-live="polite" hidden></div>
+        </div>
+        <div id="aide"></div>
         <p id="etat-sauvegarde" role="status" hidden></p>
       </div>
     </section>
