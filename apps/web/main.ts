@@ -113,7 +113,12 @@ function poserGardes(): void {
     const enHaut = rects.filter(r => r.top + r.bottom < 2 * milieu), enBas = rects.filter(r => r.top + r.bottom >= 2 * milieu);
     const haut = Math.max(0, ...enHaut.map(r => r.bottom - zone.top));
     const bas = Math.max(0, ...enBas.map(r => zone.bottom - r.top));
-    gardes.replaceChildren(...rects.map(r => {
+    // Bornées à la zone de jeu : une garde qui déborderait agrandirait la page (défilement, bande vide).
+    for (const r of rects) {
+        r.left = Math.max(r.left, zone.left); r.right = Math.min(r.right, zone.right);
+        r.top = Math.max(r.top, zone.top); r.bottom = Math.min(r.bottom, zone.bottom);
+    }
+    gardes.replaceChildren(...rects.filter(r => r.right > r.left && r.bottom > r.top).map(r => {
         const garde = document.createElement('div');
         Object.assign(garde.style, {
             left: `${r.left - zone.left}px`, top: `${r.top - zone.top}px`, width: `${r.right - r.left}px`, height: `${r.bottom - r.top}px`
