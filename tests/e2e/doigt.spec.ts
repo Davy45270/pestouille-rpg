@@ -211,13 +211,13 @@ test.describe('plein écran et lisibilité, 7 formats', () => {
 // jouable la plus proche de chaque bouton répond au doigt, visée en son centre exact, sur les 6 formats et le plein écran.
 const MARGE_SOUS_BOUTON = 32;
 for (const [largeur, hauteur] of FORMATS) {
-    for (const id of ['village', 'foret'] as const) {
+    for (const id of ['village', 'foret', 'temple'] as const) {
         test(`[D3][E4] ${id} en ${largeur}×${hauteur} : bandeaux du HUD pleins, la case la plus proche de chaque bouton répond au doigt`, async ({ page, isMobile }) => {
             test.skip(!isMobile, 'gestes tactiles : projet tactile seulement');
             await page.setViewportSize({ width: largeur, height: hauteur });
             await ouvrir(page, ecran(id));
             const body = page.locator('body');
-            await expect(body).toHaveAttribute('data-mode', 'exploration');
+            await expect(body).toHaveAttribute('data-mode', /^(exploration|enigme)$/);
             await attendreArret(page);
             await page.evaluate(() => new Promise<void>(r => { requestAnimationFrame(() => requestAnimationFrame(() => r())); }));
             const bandeaux = await page.evaluate(() => {
@@ -251,6 +251,8 @@ for (const [largeur, hauteur] of FORMATS) {
                 }).filter(v => !v.ok).map(v => `${v.c} sous ${v.sous} en ${Math.round(v.p!.y)}`);
             });
             expect(voisines, 'cases voisines de Pestouille cachées sous un bandeau').toEqual([]);
+            // En énigme, toucher une case pousse un bloc : la visée près des boutons se mesure en exploration.
+            if (await body.getAttribute('data-mode') !== 'exploration') return;
             // Les boutons relevés une fois : un pas peut changer les commandes (« Se reposer », « Parler »…).
             const libelles = await page.locator('#entete button:visible, #hud button:visible, #actions button:visible')
                 .evaluateAll(es => es.map(e => e.textContent.trim() || (e.getAttribute('aria-label') ?? '')));
