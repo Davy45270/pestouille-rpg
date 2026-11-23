@@ -241,12 +241,15 @@ for (const [largeur, hauteur] of FORMATS) {
                 return { trous: trous.length, exemples: trous.slice(0, 4) };
             });
             expect(bandeaux.exemples, `interstices des bandeaux où une case reste touchable (${bandeaux.trous})`).toEqual([]);
-            const boutons = await page.locator('#entete button:visible, #actions button:visible').count();
-            expect(boutons, 'boutons du HUD en exploration').toBeGreaterThan(0);
-            for (let i = 0; i < boutons; i++) {
-                const visee = await page.evaluate(i => {
-                    const bouton = Array.from(document.querySelectorAll('#entete button, #actions button'))
-                        .filter(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0)[i]!;
+            // Les boutons relevés une fois : un pas peut changer les commandes (« Se reposer », « Parler »…).
+            const libelles = await page.locator('#entete button:visible, #hud button:visible, #actions button:visible')
+                .evaluateAll(es => es.map(e => e.textContent.trim() || (e.getAttribute('aria-label') ?? '')));
+            expect(libelles.length, 'boutons du HUD en exploration').toBeGreaterThan(0);
+            for (const libelle of libelles) {
+                const visee = await page.evaluate(libelle => {
+                    const bouton = Array.from(document.querySelectorAll('#entete button, #hud button, #actions button'))
+                        .find(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0 && (e.textContent.trim() || (e.getAttribute('aria-label') ?? '')) === libelle);
+                    if (!bouton) return null;
                     const r = bouton.getBoundingClientRect();
                     const crochet = window.__PESTOUILLE_RPG_TEST__!;
                     const ici = `${document.body.dataset.x},${document.body.dataset.y}`;
@@ -259,8 +262,9 @@ for (const [largeur, hauteur] of FORMATS) {
                         const d = Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom));
                         if (!meilleure || d < meilleure.d) meilleure = { ...p, cx, cy, d };
                     }
-                    return { bouton: bouton.textContent.trim().slice(0, 20), case: meilleure };
-                }, i);
+                    return { bouton: libelle.slice(0, 20), case: meilleure };
+                }, libelle);
+                if (!visee) continue;
                 expect(visee.case, `une case jouable visible près du bouton « ${visee.bouton} »`).not.toBeNull();
                 expect(visee.case!.d, `la case (${visee.case!.cx},${visee.case!.cy}) garde ${MARGE_SOUS_BOUTON} px du bouton « ${visee.bouton} »`)
                     .toBeGreaterThanOrEqual(MARGE_SOUS_BOUTON);
