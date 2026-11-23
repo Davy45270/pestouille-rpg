@@ -241,6 +241,16 @@ for (const [largeur, hauteur] of FORMATS) {
                 return { trous: trous.length, exemples: trous.slice(0, 4) };
             });
             expect(bandeaux.exemples, `interstices des bandeaux où une case reste touchable (${bandeaux.trous})`).toEqual([]);
+            // La caméra dégage les abords de Pestouille : chaque case voisine qui existe se touche, hors des gardes.
+            const voisines = await page.evaluate(() => {
+                const x = Number(document.body.dataset.x), y = Number(document.body.dataset.y);
+                return [[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => {
+                    const p = window.__PESTOUILLE_RPG_TEST__!.caseEcran(x + dx!, y + dy!);
+                    const sous = p && document.elementFromPoint(p.x, p.y);
+                    return { c: `${x + dx!},${y + dy!}`, p, ok: !p || Boolean(sous?.closest('#scene')), sous: sous ? `${sous.tagName}#${sous.id}` : '-' };
+                }).filter(v => !v.ok).map(v => `${v.c} sous ${v.sous} en ${Math.round(v.p!.y)}`);
+            });
+            expect(voisines, 'cases voisines de Pestouille cachées sous un bandeau').toEqual([]);
             // Les boutons relevés une fois : un pas peut changer les commandes (« Se reposer », « Parler »…).
             const libelles = await page.locator('#entete button:visible, #hud button:visible, #actions button:visible')
                 .evaluateAll(es => es.map(e => e.textContent.trim() || (e.getAttribute('aria-label') ?? '')));
