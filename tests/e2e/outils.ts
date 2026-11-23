@@ -144,8 +144,9 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
             return null;
         }, troncon);
         expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
+        await page.evaluate(() => { delete document.body.dataset.cible; });
         await toucher(page, cible!);
-        const apres = await page.evaluate(() => [document.body.dataset.cible, document.body.dataset.x, document.body.dataset.y].join(','));
+        const apres = await page.evaluate(() => { const b = document.body.dataset; return [b.cible, b.x, b.y, b.geste ?? '-', b.marche ?? '-', document.querySelector('#fiche:not([hidden])')?.getAttribute('data-ecran') ?? '-'].join(','); });
         journal.push(`(${troncon.length} étapes, case ${cible!.i} = ${JSON.stringify(troncon[cible!.i])} -> ${apres})`);
     }
     const etat = await page.evaluate(() => Object.fromEntries(Object.entries(document.body.dataset)));
