@@ -40,7 +40,8 @@ test.describe('bandeau de lieu en 390×844', () => {
             const m = await bandeau.evaluate(el => {
                 const h = el as HTMLElement;
                 const r = h.getBoundingClientRect();
-                const echelle = h.offsetWidth > 0 ? r.width / h.offsetWidth : 1;
+                // offsetWidth est arrondi à l'entier : une largeur fractionnaire (fit-content) n'est pas une transformation.
+                const echelle = h.offsetWidth > 0 && Math.abs(r.width - h.offsetWidth) >= 1 ? r.width / h.offsetWidth : 1;
                 const range = document.createRange();
                 range.selectNodeContents(h);
                 const t = range.getBoundingClientRect();
