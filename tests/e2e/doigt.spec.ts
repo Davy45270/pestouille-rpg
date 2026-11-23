@@ -319,3 +319,16 @@ for (const [largeur, hauteur] of FORMATS) {
         });
     }
 }
+
+// La scène ne bouge pas toute seule : les lignes du journal arrivent une à une après le démarrage, la caméra garde
+// ses marges (sinon la case visée glisse d'une rangée entre le regard et le doigt).
+test('[D3] au démarrage, l’arrivée des lignes du journal ne déplace pas la caméra', async ({ page, isMobile }, info) => {
+    test.skip(!isMobile, 'gestes tactiles : projet tactile seulement');
+    await page.setViewportSize(TELEPHONE);
+    await demarrer(page, info, '/?graine=slice');
+    const avant = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.etatCamera());
+    await page.waitForTimeout(2500);
+    const apres = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.etatCamera());
+    expect(apres.marges, 'marges de la caméra').toEqual(avant.marges);
+    expect(Math.abs(apres.scrollY - avant.scrollY), 'déplacement vertical de la caméra (px)').toBeLessThan(1);
+});
