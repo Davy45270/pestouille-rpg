@@ -101,7 +101,7 @@ function poserGardes(): void {
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
         if (bas) rects.push({ ...bas, bottom: zone.bottom });
-        for (const b of boites('#entete button, #actions button')) {
+        for (const b of boites('#entete button, #hud button, #actions button')) {
             rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
         }
     }
