@@ -165,6 +165,70 @@ function versCanevas(point: TilePoint): TilePoint {
     };
 }
 
+function repere(lieu: string) {
+    const l = data.mapLocations?.[lieu];
+    return l ? { mapId: l.mapId, ...l.at } : null;
+}
+
+function caseEcran(x: number, y: number): TilePoint | null {
+    if (!ready || !state || state.battle) return null;
+    const position = gridPosition(state, data);
+    const map = position && data.maps?.[position.mapId];
+    if (!map || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= map.width || y >= map.height) return null;
+    const point = view.ecranDeCase({ x, y });
+    if (!point) return null;
+    const client = versClient({ ...point, width: 0, height: 0 });
+    return { x: client.x, y: client.y };
+}
+
+function versClient(box: { x: number; y: number; width: number; height: number }) {
+    const rect = view.game.canvas.getBoundingClientRect();
+    const camera = view.cameras.main;
+    const sx = rect.width / camera.width, sy = rect.height / camera.height;
+    return { x: rect.left + box.x * sx, y: rect.top + box.y * sy, width: box.width * sx, height: box.height * sy };
+}
+
+function meneurEcran(): TilePoint | null {
+    if (!ready) return null;
+    const leader = view.spriteBoxes().units.find(unit => unit.id === data.presentation?.leader);
+    if (!leader) return null;
+    const box = versClient(leader);
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}
+
+function terrain(): string[] | null {
+    if (!state || state.battle) return null;
+    const position = gridPosition(state, data);
+    const map = position && data.maps?.[position.mapId];
+    return map ? [...map.terrain] : null;
+}
+
+function trajet(lieu: string) {
+    if (!state || state.battle) return null;
+    const route = gridRoute(state, data, lieu);
+    const position = gridPosition(state, data);
+    if (!route || !position) return null;
+    let mapId = position.mapId;
+    const etapes: { type: 'walk' | 'use_exit'; x: number; y: number }[] = [];
+    for (const action of route) {
+        if (action.type === 'walk') etapes.push({ type: 'walk', ...action.to });
+        else {
+            const exit = data.maps?.[mapId]?.exits.find(exit => exit.id === action.id);
+            if (!exit) return null;
+            etapes.push({ type: 'use_exit', ...exit.at });
+            mapId = exit.targetMapId;
+        }
+    }
+    return etapes;
+}
+
+function ennemisEcran() {
+    if (!ready || !state?.battle) return [];
+    const vivants = new Set(state.battle.units.filter(unit => unit.team === 'enemy' && unit.hp > 0).map(unit => unit.id));
+    return view.spriteBoxes().units.filter(unit => unit.team === 'enemy' && vivants.has(unit.id))
+        .map(unit => ({ id: unit.id, ...versClient(unit.affiche) }));
+}
+
 function toucher(point: TilePoint): void {
     if (!state || state.battle) return;
     const plan = versCanevas(point);
@@ -420,7 +484,8 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null,
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
         carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
-    carteRefusee: () => carteRefusee ?? null
+    carteRefusee: () => carteRefusee ?? null,
+    caseEcran, meneurEcran, repere, terrain, trajet, ennemisEcran
 }) });
 
 function moveDirection(dir: Dir): boolean {
