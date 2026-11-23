@@ -321,7 +321,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     grid-auto-rows: minmax(48px, auto);
 }
 #actions .commandes-principales { grid-template-rows: repeat(2, minmax(48px, auto)); }
-.commandes-combat button { min-height: 48px; gap: 3px; padding-block: 2px; }
+/* Un mot ne se coupe jamais (« Compétenc / e ») : le rembourrage latéral cède avant le mot. */
+.commandes-combat button { min-height: 48px; gap: 3px; padding: 2px 4px; overflow-wrap: normal; }
 .commandes-combat button:focus, .commandes-combat [data-cmd="attack"] {
     color: white;
     background: var(--selection-combat);
@@ -603,7 +604,6 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     z-index: 4;
     inset: auto auto var(--bas) var(--gauche);
     max-width: min(21rem, 70vw);
-    font-size: .875rem;
     border: 1px solid var(--bord);
     border-radius: 10px;
     background: var(--panneau);
