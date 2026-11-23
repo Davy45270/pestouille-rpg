@@ -82,6 +82,59 @@ const view = new GameView(data, playableTiledMaps, () => {
         minEnemySize: Math.ceil(cadre.height * .25) + 1
     };
 });
+// Bandeaux du HUD : en exploration, l'en-tête, les cartes du groupe (jusqu'à l'en-tête) et le bas de l'écran sont des
+// gardes pleines, chaque bouton y ajoute une marge de 32 px ; la vue en tire de combien dépasser la carte.
+const MARGE_BOUTON = 32;
+const gardes = document.querySelector<HTMLElement>('#gardes')!;
+function poserGardes(): void {
+    const boites = (sel: string) => Array.from(document.querySelectorAll(sel))
+        .filter(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0)
+        .map(e => e.getBoundingClientRect());
+    const union = (r: DOMRect[]) => r.length ? {
+        left: Math.min(...r.map(b => b.left)), right: Math.max(...r.map(b => b.right)),
+        top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
+    } : undefined;
+    const zone = gardes.getBoundingClientRect();
+    const rects: { left: number; right: number; top: number; bottom: number }[] = [];
+    if (document.body.dataset.mode === 'exploration' && zone.height > 0) {
+        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal'));
+        if (entete) rects.push({ ...entete, top: zone.top });
+        if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
+        if (bas) rects.push({ ...bas, bottom: zone.bottom });
+        for (const b of boites('#entete button, #actions button')) {
+            rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
+        }
+    }
+    const milieu = zone.top + zone.height / 2;
+    const enHaut = rects.filter(r => r.top + r.bottom < 2 * milieu), enBas = rects.filter(r => r.top + r.bottom >= 2 * milieu);
+    const haut = Math.max(0, ...enHaut.map(r => r.bottom - zone.top));
+    const bas = Math.max(0, ...enBas.map(r => zone.bottom - r.top));
+    gardes.replaceChildren(...rects.map(r => {
+        const garde = document.createElement('div');
+        Object.assign(garde.style, {
+            left: `${r.left - zone.left}px`, top: `${r.top - zone.top}px`, width: `${r.right - r.left}px`, height: `${r.bottom - r.top}px`
+        });
+        return garde;
+    }));
+    const camera = view.cameras.main, canevas = view.game.canvas.getBoundingClientRect();
+    const k = canevas.height > 0 && camera ? camera.height / canevas.height : 1;
+    // Quelques pixels de plus : la case du bord sort franchement de la garde.
+    view.poserMarges(haut ? (haut + 8) * k : 0, bas ? (bas + 8) * k : 0);
+}
+let gardesPrevues = false;
+function prevoirGardes(): void {
+    if (gardesPrevues) return;
+    gardesPrevues = true;
+    requestAnimationFrame(() => { gardesPrevues = false; poserGardes(); });
+}
+const observateurGardes = new ResizeObserver(prevoirGardes);
+for (const sel of ['#gardes', '#entete', '#hud', '#bas-interface', '#actions', '#journal']) {
+    const e = document.querySelector(sel);
+    if (e) observateurGardes.observe(e);
+}
+new MutationObserver(prevoirGardes).observe(document.body, { attributeFilter: ['data-mode'] });
+new MutationObserver(r => { if (r.some(m => !gardes.contains(m.target))) prevoirGardes(); }).observe(document.querySelector('#panneau')!, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+
 // Repère de la case touchée : un rond posé sur la scène (vert = on y va, rouge barré = refusé).
 const viseur = document.createElement('div');
 viseur.className = 'viseur';

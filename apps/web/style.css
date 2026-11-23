@@ -31,6 +31,10 @@ h1, h2, p { margin: 0; }
 p + p { margin-top: .4em; }
 h2 { font-size: 1.125rem; }
 #scene { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+/* Gardes : les bandeaux du HUD et une marge autour de leurs boutons absorbent le toucher (aucune case touchable
+   dans un interstice, aucun toucher dévié vers un bouton). Posées par l'habillage, transparentes. */
+#gardes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#gardes > div { position: absolute; pointer-events: auto; touch-action: none; }
 #scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 #scene canvas, .illustration { image-rendering: pixelated; }
 .viseur {

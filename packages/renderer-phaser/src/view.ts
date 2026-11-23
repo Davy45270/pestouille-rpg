@@ -11,7 +11,6 @@ import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
 /** Hauteurs en px écran de l'habillage posé sur la scène en exploration (bandeau du lieu et groupe ; commandes). */
-const EXPLORATION_BANDEAU_HAUT = 140, EXPLORATION_BANDEAU_BAS = 0;
 
 export class GameView extends Phaser.Scene {
     private previousNode: string | undefined;
@@ -31,6 +30,14 @@ export class GameView extends Phaser.Scene {
     surViseur: ((viseur: { x: number; y: number; rayon: number; ok: boolean } | undefined) => void) | undefined;
     private expiration: Phaser.Time.TimerEvent | undefined;
     reduced = false;
+    /** Hauteurs (px du canevas) des bandeaux du HUD, haut et bas, marge sous les boutons comprise : mesurées par l'habillage. */
+    private margesHud = { haut: 0, bas: 0 };
+
+    poserMarges(haut: number, bas: number): void {
+        if (Math.abs(haut - this.margesHud.haut) < 1 && Math.abs(bas - this.margesHud.bas) < 1) return;
+        this.margesHud = { haut, bas };
+        this.cameraFrame?.();
+    }
 
     ennemiSous(x: number, y: number): string | undefined {
         const point = this.cameras.main.getWorldPoint(x, y);
@@ -288,6 +295,12 @@ export class GameView extends Phaser.Scene {
         this.projection = projection;
         image.setScale(projection.scale);
         const { point, cellWidth, cellHeight, bounds } = projection;
+        // Au-delà des bords nord et sud, la caméra peut dépasser la carte (voir cameraFrame) : le fond s'y prolonge en
+        // miroir, sans bande vide.
+        for (const sens of [-1, 1]) {
+            this.add.sprite(image.x, image.y + sens * bounds.height, key, frame).setOrigin(0.5).setDepth(-1)
+                .setScale(projection.scale).setFlipY(true);
+        }
 
         const markers = tiled.getObjectLayer('reperes')?.objects ?? [];
         for (const marker of markers) {
@@ -416,14 +429,17 @@ export class GameView extends Phaser.Scene {
             // même quand la rangée du groupe demanderait de reculer davantage ; la caméra reste dans le fond.
             const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
             camera.setZoom(Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
-            // Au bord nord, la caméra peut dépasser la carte de la hauteur du bandeau (lieu, groupe), qui recouvre ce
-            // dépassement : une case du bord reste touchable au lieu de passer sous l'habillage. Au sud, les commandes
-            // sont de simples boutons dans un coin : la carte va jusqu'au bord de l'écran.
-            const haut = EXPLORATION_BANDEAU_HAUT / camera.zoom, bas = EXPLORATION_BANDEAU_BAS / camera.zoom;
+            // Les bandeaux du HUD recouvrent le haut et le bas de l'écran et n'acceptent pas le toucher. La caméra dépasse
+            // la carte juste assez pour que la case du bord sorte sous le bandeau, et place Pestouille au milieu de la
+            // zone libre : on n'a jamais besoin de toucher une case cachée, la caméra la dégage en suivant le groupe.
+            const marges = this.margesHud;
+            const haut = Math.max(0, marges.haut / camera.zoom - 0.85 * cellHeight);
+            const bas = Math.max(0, marges.bas / camera.zoom - 0.15 * cellHeight);
             camera.setBounds(bounds.left, bounds.top - haut, bounds.width, bounds.height + haut + bas);
+            const decal = (marges.haut - marges.bas) / 2 / camera.zoom;
             const lookBelow = -Math.min(24, heroSize * .35);
-            if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow);
-            else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow);
+            if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow - decal);
+            else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow + decal);
         };
     }
 
