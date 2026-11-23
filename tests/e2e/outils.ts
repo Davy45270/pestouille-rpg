@@ -146,21 +146,13 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
         const cible = await page.evaluate(etapes => {
             const crochet = window.__PESTOUILLE_RPG_TEST__;
             // Comme un joueur : la case la plus lointaine qu'on voit vraiment, pas une case cachée par le journal ou le groupe.
-            // Ni tout près d'un bouton si on peut l'éviter : le navigateur ajuste un toucher vers la cible cliquable voisine.
-            let repli: { x: number; y: number; i: number } | null = null;
             for (let i = etapes.length - 1; i >= 0; i--) {
                 const p = crochet?.caseEcran(etapes[i]!.x, etapes[i]!.y);
-                // …pas collée au bord de l'écran, où un doigt ne la vise pas (24 px de marge).
+                // …et pas collée au bord de l'écran, où un doigt ne la vise pas (24 px de marge).
                 const dedans = p && p.x >= 24 && p.y >= 24 && p.x <= innerWidth - 24 && p.y <= innerHeight - 24;
-                const presDUnBouton = p && [...document.querySelectorAll('button, [role="button"], a[href]')].some(b => {
-                    const r = b.getBoundingClientRect();
-                    return r.width > 0 && p.x > r.left - 32 && p.x < r.right + 32 && p.y > r.top - 32 && p.y < r.bottom + 32;
-                });
-                if (!dedans || !document.elementFromPoint(p.x, p.y)?.closest('#scene')) continue;
-                if (!presDUnBouton) return { ...p, i };
-                repli ??= { ...p, i };
+                if (dedans && document.elementFromPoint(p.x, p.y)?.closest('#scene')) return { ...p, i };
             }
-            return repli;
+            return null;
         }, troncon);
         expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
         dernier = cible;

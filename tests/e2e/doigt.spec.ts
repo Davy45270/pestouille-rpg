@@ -206,3 +206,71 @@ test.describe('plein écran et lisibilité, 7 formats', () => {
         }
     }
 });
+
+// Le HUD ne fait jamais écran au pouce : ses bandeaux sont pleins (aucune case touchable dans un interstice) et la case
+// jouable la plus proche de chaque bouton répond au doigt, visée en son centre exact, sur les 6 formats et le plein écran.
+const MARGE_SOUS_BOUTON = 32;
+for (const [largeur, hauteur] of FORMATS) {
+    for (const id of ['village', 'foret'] as const) {
+        test(`[D3][E4] ${id} en ${largeur}×${hauteur} : bandeaux du HUD pleins, la case la plus proche de chaque bouton répond au doigt`, async ({ page, isMobile }) => {
+            test.skip(!isMobile, 'gestes tactiles : projet tactile seulement');
+            await page.setViewportSize({ width: largeur, height: hauteur });
+            await ouvrir(page, ecran(id));
+            const body = page.locator('body');
+            await expect(body).toHaveAttribute('data-mode', 'exploration');
+            await attendreArret(page);
+            await page.evaluate(() => new Promise<void>(r => { requestAnimationFrame(() => requestAnimationFrame(() => r())); }));
+            const bandeaux = await page.evaluate(() => {
+                const boites = (sel: string) => Array.from(document.querySelectorAll(sel))
+                    .filter(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0)
+                    .map(e => e.getBoundingClientRect());
+                const union = (r: DOMRect[]) => r.length ? {
+                    left: Math.min(...r.map(b => b.left)), right: Math.max(...r.map(b => b.right)),
+                    top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
+                } : null;
+                // Bandes à boucher : l'en-tête, les cartes du groupe prolongées jusqu'à l'en-tête, le bandeau du bas.
+                const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal'));
+                const bandes = [entete, hud && { ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) }, bas && { ...bas, bottom: innerHeight }];
+                const trous: string[] = [];
+                for (const b of bandes) {
+                    if (!b) continue;
+                    for (let x = Math.ceil(b.left); x < b.right; x += 3)
+                        for (let y = Math.ceil(b.top); y < b.bottom; y += 3)
+                            if (document.elementFromPoint(x, y)?.closest('#scene')) trous.push(`${x},${y}`);
+                }
+                return { trous: trous.length, exemples: trous.slice(0, 4) };
+            });
+            expect(bandeaux.exemples, `interstices des bandeaux où une case reste touchable (${bandeaux.trous})`).toEqual([]);
+            const boutons = await page.locator('#entete button:visible, #actions button:visible').count();
+            expect(boutons, 'boutons du HUD en exploration').toBeGreaterThan(0);
+            for (let i = 0; i < boutons; i++) {
+                const visee = await page.evaluate(i => {
+                    const bouton = Array.from(document.querySelectorAll('#entete button, #actions button'))
+                        .filter(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0)[i]!;
+                    const r = bouton.getBoundingClientRect();
+                    const crochet = window.__PESTOUILLE_RPG_TEST__!;
+                    const ici = `${document.body.dataset.x},${document.body.dataset.y}`;
+                    let meilleure: { x: number; y: number; cx: number; cy: number; d: number } | null = null;
+                    for (let cx = 0; cx < 80; cx++) for (let cy = 0; cy < 80; cy++) {
+                        if (`${cx},${cy}` === ici) continue;
+                        const p = crochet.caseEcran(cx, cy);
+                        if (!p || p.x < 24 || p.y < 24 || p.x > innerWidth - 24 || p.y > innerHeight - 24) continue;
+                        if (!document.elementFromPoint(p.x, p.y)?.closest('#scene')) continue;
+                        const d = Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom));
+                        if (!meilleure || d < meilleure.d) meilleure = { ...p, cx, cy, d };
+                    }
+                    return { bouton: bouton.textContent.trim().slice(0, 20), case: meilleure };
+                }, i);
+                expect(visee.case, `une case jouable visible près du bouton « ${visee.bouton} »`).not.toBeNull();
+                expect(visee.case!.d, `la case (${visee.case!.cx},${visee.case!.cy}) garde ${MARGE_SOUS_BOUTON} px du bouton « ${visee.bouton} »`)
+                    .toBeGreaterThanOrEqual(MARGE_SOUS_BOUTON);
+                await page.evaluate(() => { delete document.body.dataset.cible; });
+                await toucher(page, visee.case!);
+                await expect(body, `le toucher de la case (${visee.case!.cx},${visee.case!.cy}) près de « ${visee.bouton} » est reçu`)
+                    .toHaveAttribute('data-cible', /^(ok|bloquee)$/);
+                await attendreArret(page);
+                if (await body.getAttribute('data-mode') !== 'exploration') break;
+            }
+        });
+    }
+}
