@@ -404,9 +404,11 @@ export class GameView extends Phaser.Scene {
             const camera = this.cameras.main;
             const zoom = explorationZoom(camera.width, camera.height, bounds);
             const minZoom = 1.04;
-            camera.setZoom(Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width));
-            // Plein écran : la caméra reste dans la carte, aucune bande vide au nord ni au sud.
-            camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
+            // Plein écran : le fond couvre toujours tout l'écran (aucune bande vide), même quand la rangée du groupe
+            // demanderait de reculer davantage ; la caméra reste dans le fond.
+            const couvrir = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
+            camera.setZoom(Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
+            camera.setBounds(0, 0, WIDTH, HEIGHT);
             const lookBelow = -Math.min(24, heroSize * .35);
             if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow);
             else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow);
