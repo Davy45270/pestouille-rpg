@@ -64,6 +64,8 @@ const view = new GameView(data, playableTiledMaps, () => {
     } else if (montrerRejeu) montrerRejeu();
     else view.render(state);
     placerRejeu();
+    // Les gardes mesurées avant le démarrage de la scène n'ont pas encore atteint la caméra.
+    prevoirGardes();
     if (params.get('animations') === '1') animationChecks = verifierAnimations(view);
     diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
