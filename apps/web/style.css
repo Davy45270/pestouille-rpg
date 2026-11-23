@@ -72,7 +72,8 @@ body[data-mode="combat"] :is([data-bandeau-lieu], #ouvrir-menus > .illustration)
     border-radius: 1em;
     background: var(--or);
     color: var(--sur-or);
-    font-size: 1rem;
+    /* Le nom du lieu se lit d'un coup d'œil : 20 px au moins (exigence du bandeau de lieu). */
+    font: bold max(20px, 1.25rem)/1.25 system-ui, sans-serif;
     overflow-wrap: anywhere;
 }
 #ouvrir-menus { min-width: 48px; min-height: 48px; font-size: 1rem; }
