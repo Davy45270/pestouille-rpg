@@ -148,7 +148,9 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
             // Comme un joueur : la case la plus lointaine qu'on voit vraiment, pas une case cachée par le journal ou le groupe.
             for (let i = etapes.length - 1; i >= 0; i--) {
                 const p = crochet?.caseEcran(etapes[i]!.x, etapes[i]!.y);
-                if (p && document.elementFromPoint(p.x, p.y)?.closest('#scene')) return { ...p, i };
+                // …et pas collée au bord de l'écran, où un doigt ne la vise pas (24 px de marge).
+                const dedans = p && p.x >= 24 && p.y >= 24 && p.x <= innerWidth - 24 && p.y <= innerHeight - 24;
+                if (dedans && document.elementFromPoint(p.x, p.y)?.closest('#scene')) return { ...p, i };
             }
             return null;
         }, troncon);
