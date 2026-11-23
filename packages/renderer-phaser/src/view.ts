@@ -28,6 +28,12 @@ export class GameView extends Phaser.Scene {
     private expiration: Phaser.Time.TimerEvent | undefined;
     reduced = false;
 
+    ennemiSous(x: number, y: number): string | undefined {
+        const point = this.cameras.main.getWorldPoint(x, y);
+        return this.battleSprites.find(({ team, sprite }) =>
+            team === 'enemy' && sprite.getBounds().contains(point.x, point.y))?.id;
+    }
+
     caseSous(x: number, y: number): TilePoint | null {
         const point = this.cameras.main.getWorldPoint(x, y);
         return this.projection?.cell(point.x, point.y) ?? null;

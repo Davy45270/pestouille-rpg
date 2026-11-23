@@ -849,6 +849,14 @@ export class Panel {
         this.renderActions(s, d);
     }
 
+    viserEnnemi(id: string, s: GameState, d: GameData): void {
+        if (!s.battle?.units.some(unit => unit.id === id && unit.team === 'enemy' && unit.hp > 0)) return;
+        if (!this.draft.pick) this.changerCommande(s, d, { kind: 'attack' });
+        const target = Array.from(this.root.querySelectorAll<HTMLButtonElement>('#actions [data-target]'))
+            .find(button => button.dataset.target === id);
+        target?.click();
+    }
+
     private battle(a: Element, s: GameState, d: GameData): void {
         const b = s.battle;
         if (!b) return;
@@ -915,6 +923,7 @@ export class Panel {
             const def = d.rules.skills[pick.skillId];
             targets(def?.target === 'ally' ? 'player' : 'enemy', t => ({ type: 'skill', actorId: hero.id, skillId: pick.skillId, targetId: t.id }));
         }
+        if (row.querySelector('[data-target]')) row.classList.add('cibles-combat');
         if (pick) row.append(button('Retour', () => { this.changerCommande(s, d, null); }, { 'data-cmd': 'back' }));
         a.append(row);
     }

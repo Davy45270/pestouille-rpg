@@ -230,8 +230,13 @@ function ennemisEcran() {
 }
 
 function toucher(point: TilePoint): void {
-    if (!state || state.battle) return;
+    if (!state) return;
     const plan = versCanevas(point);
+    if (state.battle) {
+        const ennemi = view.ennemiSous(plan.x, plan.y);
+        if (ennemi) panel.viserEnnemi(ennemi, state, data);
+        return;
+    }
     const at = view.caseSous(plan.x, plan.y);
     const leader = view.spriteBoxes().units.find(unit => unit.id === data.presentation?.leader);
     const surMeneur = leader && plan.x >= leader.x && plan.x <= leader.x + leader.width
