@@ -105,6 +105,7 @@ export async function pas(page: Page, info: TestInfo, dir: Dir): Promise<void> {
  */
 export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<void> {
     const body = page.locator('body');
+    const journal: string[] = [];
     for (let essai = 0; essai < 40; essai++) {
         await attendreArret(page);
         if (await body.getAttribute('data-mode') === 'combat') return;
@@ -138,15 +139,17 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
             // Comme un joueur : la case la plus lointaine qu'on voit vraiment, pas une case cachée par le journal ou le groupe.
             for (let i = etapes.length - 1; i >= 0; i--) {
                 const p = crochet?.caseEcran(etapes[i]!.x, etapes[i]!.y);
-                if (p && document.elementFromPoint(p.x, p.y)?.closest('#scene')) return p;
+                if (p && document.elementFromPoint(p.x, p.y)?.closest('#scene')) return { ...p, i };
             }
             return null;
         }, troncon);
         expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
         await toucher(page, cible!);
+        const apres = await page.evaluate(() => [document.body.dataset.cible, document.body.dataset.x, document.body.dataset.y].join(','));
+        journal.push(`(${troncon.length} étapes, case ${cible!.i} = ${JSON.stringify(troncon[cible!.i])} -> ${apres})`);
     }
     const etat = await page.evaluate(() => Object.fromEntries(Object.entries(document.body.dataset)));
-    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)}`);
+    throw new Error(`${lieu} non atteint au bout de 40 touchers ; état : ${JSON.stringify(etat)} ; derniers touchers : ${journal.slice(-3).join(' ')}`);
 }
 
 /** Choisit une cible de combat : au doigt, on touche l'ennemi sur la scène ; sinon, son bouton `[data-target]`. */
