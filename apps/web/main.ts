@@ -581,7 +581,7 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
         carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
     carteRefusee: () => carteRefusee ?? null,
-    caseEcran, meneurEcran, repere, terrain, trajet, ennemisEcran,
+    caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
     /** Ce qui empêche un toucher d'agir (lecture seule, pour les diagnostics des tests). */
     bloqueurs: () => Object.entries({ partie: !state, pret: !ready, cinematique: intro.open, fiche: panel.ficheOuverte, menu: panel.menuOuvert, souffle: Boolean(souffleFige) }).filter(([, v]) => v).map(([k]) => k)
 }) });

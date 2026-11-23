@@ -107,6 +107,7 @@ export interface CrochetTest {
     // Coordonnées « client » : px CSS de la fenêtre, celles que reçoit `page.touchscreen.tap(x, y)`.
     /** Centre d'une case de la carte courante à l'écran ; null hors exploration ou si la case n'est pas visible dans #scene. */
     caseEcran(x: number, y: number): { x: number; y: number } | null;
+    etatCamera(): { scrollY: number; zoom: number; hauteur: number; bornes: [number, number]; marges: { haut: number; bas: number }; suivi: [number, number] | null; decalage: number };
     /** Centre de Pestouille à l'écran (exploration et combat) ; null avant le premier rendu. */
     meneurEcran(): { x: number; y: number } | null;
     /** Case d'un repère (lieu) du monde ; null s'il n'est pas sur une grille. */

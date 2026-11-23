@@ -33,6 +33,13 @@ export class GameView extends Phaser.Scene {
     /** Hauteurs (px du canevas) des bandeaux du HUD, haut et bas, marge sous les boutons comprise : mesurées par l'habillage. */
     private margesHud = { haut: 0, bas: 0 };
 
+    /** Diagnostic de test : où regarde la caméra, ses bornes, les marges reçues et le meneur suivi. */
+    etatCamera(): { scrollY: number; zoom: number; hauteur: number; bornes: [number, number]; marges: { haut: number; bas: number }; suivi: [number, number] | null; decalage: number } {
+        const c = this.cameras.main, suivi = (c as unknown as { _follow: { x: number; y: number } | null })._follow;
+        return { scrollY: c.scrollY, zoom: c.zoom, hauteur: c.height, bornes: [c.getBounds().top, c.getBounds().bottom],
+            marges: this.margesHud, suivi: suivi ? [suivi.x, suivi.y] : null, decalage: c.followOffset.y };
+    }
+
     poserMarges(haut: number, bas: number): void {
         if (Math.abs(haut - this.margesHud.haut) < 1 && Math.abs(bas - this.margesHud.bas) < 1) return;
         this.margesHud = { haut, bas };
