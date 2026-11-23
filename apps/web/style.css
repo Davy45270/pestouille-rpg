@@ -187,7 +187,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .membre > .illustration:not(.cadre) { width: 18px; height: 18px; object-fit: contain; }
 .membre > .cadre { opacity: .2; }
 .membre > div { min-width: 0; overflow-wrap: anywhere; }
-.membre strong { display: block; }
+.membre strong { display: block; font-size: min(1em, 3.6vw); overflow-wrap: normal; }
 .membre .niveau { display: none; }
 .membre .jauge { gap: 1px 3px; }
 .membre .jauge-max { display: none; }

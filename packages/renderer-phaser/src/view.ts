@@ -405,9 +405,8 @@ export class GameView extends Phaser.Scene {
             const zoom = explorationZoom(camera.width, camera.height, bounds);
             const minZoom = 1.04;
             camera.setZoom(Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width));
-            // Aux bords nord et sud, garder la rangée dans la zone dégagée des commandes.
-            const marge = camera.height / camera.zoom;
-            camera.setBounds(bounds.left, bounds.top - marge * .34, bounds.width, bounds.height + marge * .60);
+            // Plein écran : la caméra reste dans la carte, aucune bande vide au nord ni au sud.
+            camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
             const lookBelow = -Math.min(24, heroSize * .35);
             if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow);
             else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow);
