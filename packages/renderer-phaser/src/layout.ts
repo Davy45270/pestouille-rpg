@@ -11,6 +11,9 @@ export function mapProjection(map: { width: number; height: number }, frame: { w
     const cellWidth = width / map.width, cellHeight = height / map.height;
     return {
         scale, cellWidth, cellHeight, bounds: { left, top, width, height },
+        cell: (x: number, y: number): TilePoint => ({
+            x: Math.floor((x - left) / cellWidth), y: Math.floor((y - top) / cellHeight)
+        }),
         point: ({ x, y }: TilePoint): [number, number] =>
             [left + (x + 0.5) * cellWidth, top + (y + 0.85) * cellHeight]
     };

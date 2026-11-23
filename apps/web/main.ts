@@ -1,4 +1,4 @@
-import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture } from '@pestouille/engine';
+import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
@@ -15,6 +15,9 @@ import { heroArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
 import { clearSave, loadSave, writeSave } from './store';
+import { directionDominante } from './gestes';
+import { cibleCase } from './pilotage';
+import { brancherGestes } from './scene-gestes';
 import { Panel } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
 import './style.css';
@@ -41,10 +44,13 @@ if (!etape) {
 let pending = Promise.resolve();
 let saveVersion = 0;
 let walking = false;
+let travel = 0;
+let joystick: Dir | undefined;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let montrerRejeu: (() => void) | undefined;
 let travelStart: number | undefined;
 const panneau = document.querySelector<HTMLElement>('#panneau')!;
+const scene = document.querySelector<HTMLElement>('#scene')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 
@@ -101,32 +107,89 @@ function apply(action: GameAction): void {
     if (!state || walking || souffleFige) return;
     if (action.type === 'move') {
         const route = gridRoute(state, data, action.to);
-        if (route?.length) { void follow(route); }
+        if (route?.length) { void follow(index => route[index]); }
         else if (!route) panel.log(['Passage fermé.']);
         return;
     }
     dispatch(action);
 }
 
-async function follow(route: readonly GameAction[]): Promise<void> {
+function arreterTrajet(): void {
+    travel++;
+    walking = false;
+    view.etapeTrajet = 0;
+    delete document.body.dataset.marche;
+    travelStart = undefined;
+}
+
+async function follow(next: (index: number) => GameAction | undefined, continu = false): Promise<void> {
+    const trajet = ++travel;
     walking = true;
     document.body.dataset.marche = 'oui';
     travelStart = performance.now();
     try {
-        for (const [index, action] of route.entries()) {
+        for (let index = 0; travel === trajet && peutToucher(); index++) {
+            const action = next(index);
+            if (!action) break;
             const debutPas = performance.now();
             view.etapeTrajet = index + 1;
-            if (!dispatch(action) || state?.battle) break;
-            if (index < route.length - 1 && !options.mouvementReduit) {
+            const avance = dispatch(action);
+            if (state?.battle || (!avance && !continu)) break;
+            if (continu || !options.mouvementReduit) {
                 const reste = Math.max(0, STEP_MS - (performance.now() - debutPas));
                 await new Promise<void>(resolve => { window.setTimeout(resolve, reste); });
             }
         }
     } finally {
-        walking = false;
-        view.etapeTrajet = 0;
-        delete document.body.dataset.marche;
-        travelStart = undefined;
+        if (trajet === travel) arreterTrajet();
+    }
+}
+
+function peutToucher(): boolean {
+    return Boolean(state && ready && !intro.open && !panel.ficheOuverte && !panel.menuOuvert && !souffleFige);
+}
+
+function glisser(direction?: Dir): void {
+    joystick = direction;
+    if (!direction || walking || !peutToucher() || state?.battle) return;
+    view.marquerCase();
+    void follow(() => state && joystick && commandeDirection(state, data, joystick), true);
+}
+
+function versCanevas(point: TilePoint): TilePoint {
+    const rect = view.game.canvas.getBoundingClientRect();
+    const camera = view.cameras.main;
+    return {
+        x: (point.x - rect.left) * camera.width / rect.width,
+        y: (point.y - rect.top) * camera.height / rect.height
+    };
+}
+
+function toucher(point: TilePoint): void {
+    if (!state || state.battle) return;
+    const plan = versCanevas(point);
+    const at = view.caseSous(plan.x, plan.y);
+    const leader = view.spriteBoxes().units.find(unit => unit.id === data.presentation?.leader);
+    const surMeneur = leader && plan.x >= leader.x && plan.x <= leader.x + leader.width
+        && plan.y >= leader.y && plan.y < leader.y + leader.height - 4;
+    if (state.puzzle?.kind === 'blocks' && !solved(state.puzzle)) {
+        if (!walking && leader) {
+            const dir = directionDominante(plan.x - leader.x - leader.width / 2, plan.y - leader.y - leader.height / 2);
+            if (dir) moveDirection(dir);
+        }
+        return;
+    }
+    const position = gridPosition(state, data);
+    const ancre = at && view.ecranDeCase(at);
+    const viseCase = ancre && Math.hypot(ancre.x - plan.x, ancre.y - plan.y) <= 4;
+    const cible = viseCase ? at : surMeneur ? position?.at : view.repereSous(plan.x, plan.y) ?? at;
+    const ordre = cible && cibleCase(state, data, cible);
+    arreterTrajet();
+    view.marquerCase(cible ?? undefined, Boolean(ordre));
+    document.body.dataset.cible = ordre ? 'ok' : 'bloquee';
+    if (ordre?.type === 'trajet') void follow(index => ordre.actions[index]);
+    if (ordre?.type === 'contexte') {
+        actions.querySelector<HTMLButtonElement>('[data-interagir], [data-rest]')?.click();
     }
 }
 
@@ -361,7 +424,7 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
 }) });
 
 function moveDirection(dir: Dir): boolean {
-    if (!state || intro.open || panel.ficheOuverte || souffleFige) return false;
+    if (!state || !peutToucher() || walking) return false;
     const action = commandeDirection(state, data, dir);
     if (!action) return false;
     apply(action);
@@ -375,4 +438,5 @@ document.addEventListener('keydown', event => {
     if (dir && moveDirection(dir)) event.preventDefault();
 });
 brancherManette(moveDirection);
+brancherGestes(scene, peutToucher, toucher, glisser);
 void boot();

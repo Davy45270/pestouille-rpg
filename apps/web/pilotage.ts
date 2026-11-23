@@ -1,0 +1,34 @@
+import { gridExits, gridNode, gridPosition, gridRoute, samePoint, type GameData, type GameState, type GridAction, type TilePoint } from '@pestouille/engine';
+import { solveMap, type TileMap } from '@pestouille/world';
+
+type Cible = { type: 'contexte' } | { type: 'trajet'; actions: GridAction[] };
+
+function marche(data: GameData, map: TileMap, from: TilePoint, to: TilePoint): GridAction[] | undefined {
+    const occupied = new Set([
+        ...Object.values(data.mapLocations ?? {}).filter(l => l.mapId === map.id).map(l => l.at),
+        ...map.exits.map(exit => exit.at)
+    ].filter(at => !samePoint(at, from) && !samePoint(at, to)).map(at => `${at.x},${at.y}`));
+    const terrain = map.terrain.map((row, y) => Array.from(row, (cell, x) =>
+        occupied.has(`${x},${y}`) ? '#' : cell).join(''));
+    const route = solveMap({ ...map, terrain }, from, to);
+    return route.status === 'solved' ? route.moves.map(at => ({ type: 'walk', to: at })) : undefined;
+}
+
+export function cibleCase(state: GameState, data: GameData, to: TilePoint): Cible | undefined {
+    const from = gridPosition(state, data);
+    const map = from && data.maps?.[from.mapId];
+    if (state.battle || !from || !map || map.terrain[to.y]?.[to.x] !== '.') return undefined;
+    const ici = samePoint(from.at, to);
+    const lieu = gridNode(data, map.id, to);
+    const exit = map.exits.find(exit => samePoint(exit.at, to));
+    // Une porte qui est aussi un lieu se visite d’abord. Un second toucher la franchit.
+    if (exit && (ici || !lieu)) {
+        const atExit = { ...state, grid: { mapId: map.id, at: to } };
+        if (!gridExits(atExit, data).some(passage => passage.id === exit.id && passage.open)) return undefined;
+        const actions = marche(data, map, from.at, to);
+        return actions && { type: 'trajet', actions: [...actions, { type: 'use_exit', id: exit.id }] };
+    }
+    if (ici) return { type: 'contexte' };
+    const actions = lieu ? gridRoute(state, data, lieu) : marche(data, map, from.at, to);
+    return actions && { type: 'trajet', actions };
+}

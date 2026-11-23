@@ -18,10 +18,60 @@ export class GameView extends Phaser.Scene {
     private battleSprites: { id: string; sprite: Phaser.GameObjects.Sprite; team: 'hero' | 'enemy' }[] = [];
     private readonly profils = new Map<string, ReturnType<typeof profilsPestouille>>();
     private readonly taillesPestouille = new WeakMap<Phaser.GameObjects.Sprite, number>();
+    private ciblesTerrain: { sprite: Phaser.GameObjects.Sprite; at: TilePoint }[] = [];
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
+    private projection: ReturnType<typeof mapProjection> | undefined;
+    private cible: { at: TilePoint; ok: boolean } | undefined;
+    private viseur: Phaser.GameObjects.Graphics | undefined;
+    private expiration: Phaser.Time.TimerEvent | undefined;
     reduced = false;
+
+    caseSous(x: number, y: number): TilePoint | null {
+        const point = this.cameras.main.getWorldPoint(x, y);
+        return this.projection?.cell(point.x, point.y) ?? null;
+    }
+
+    repereSous(x: number, y: number): TilePoint | undefined {
+        const point = this.cameras.main.getWorldPoint(x, y);
+        for (let i = this.ciblesTerrain.length - 1; i >= 0; i--) {
+            const cible = this.ciblesTerrain[i]!;
+            if (cible.sprite.getBounds().contains(point.x, point.y)) return { ...cible.at };
+        }
+        return undefined;
+    }
+
+    ecranDeCase(at: TilePoint): TilePoint | null {
+        const point = this.projection?.point(at);
+        if (!point) return null;
+        const camera = this.cameras.main;
+        const { x, y } = camera.matrixCombined.transformPoint(...point);
+        if (x < 0 || y < 0 || x >= camera.width || y >= camera.height) return null;
+        return { x, y };
+    }
+
+    marquerCase(at?: TilePoint, ok = false): void {
+        this.expiration?.remove();
+        this.cible = at && { at, ok };
+        this.dessinerCible();
+        if (at) this.expiration = this.time.delayedCall(1200, () => { this.marquerCase(); });
+    }
+
+    private dessinerCible(): void {
+        this.viseur?.destroy();
+        this.viseur = undefined;
+        if (!this.projection || !this.cible) return;
+        const { at, ok } = this.cible;
+        const [x, y] = this.projection.point(at);
+        const radius = Math.min(this.projection.cellWidth, this.projection.cellHeight) * .35;
+        const color = ok ? 0x9fffd5 : 0xff796e;
+        const mark = this.add.graphics().setDepth(10000);
+        mark.fillStyle(0x131f33, .75).fillCircle(x, y, radius);
+        mark.lineStyle(2, color).strokeCircle(x, y, radius);
+        if (!ok) mark.lineBetween(x - radius / 2, y - radius / 2, x + radius / 2, y + radius / 2);
+        this.viseur = mark;
+    }
     private boucleRejeu = false;
 
     rejouer(direction: Facing, afficher: () => void): void {
@@ -174,10 +224,14 @@ export class GameView extends Phaser.Scene {
     render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void }): void {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
+        this.projection = undefined;
+        this.viseur?.destroy();
+        this.viseur = undefined;
         this.battleSprites = [];
         this.projectiles = [];
         this.tirs = [];
         this.landmarkSprites = [];
+        this.ciblesTerrain = [];
         if (this.scale.getParentBounds()) this.scale.refresh();
         const current = s && gridPosition(s, this.gameData);
         if (action?.type === 'walk' || action?.type === 'push') {
@@ -208,6 +262,8 @@ export class GameView extends Phaser.Scene {
         else if (s.battle) this.battle(s, action, events, vol);
         else if (position) this.world(s, position, action);
         this.cameraFrame?.();
+        if (!sameMap) this.marquerCase();
+        else this.dessinerCible();
         this.previousPosition = position;
         this.previousNode = s?.node;
     }
@@ -222,6 +278,7 @@ export class GameView extends Phaser.Scene {
         const tiled = this.tilemaps.get(position.mapId);
         if (!map || !tiled) return;
         const projection = mapProjection(tiled, image);
+        this.projection = projection;
         image.setScale(projection.scale);
         const { point, cellWidth, cellHeight, bounds } = projection;
 
@@ -234,7 +291,8 @@ export class GameView extends Phaser.Scene {
             if (marker.type === 'sortie') {
                 const exit = map.exits.find(candidate => candidate.id === marker.name);
                 if (exit && !gridNode(this.gameData, map.id, at) && exitDestination(this.gameData, map.id, exit)) {
-                    this.sprite('teleporteur', x, y, 38).setDepth(y);
+                    const sprite = this.sprite('teleporteur', x, y, 38).setDepth(y);
+                    this.ciblesTerrain.push({ sprite, at });
                 }
                 continue;
             }
@@ -251,6 +309,7 @@ export class GameView extends Phaser.Scene {
             const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
             art.forEach((name, i) => {
                 const sprite = this.sprite(name, x + (i - (art.length - 1) / 2) * 18, y, foe ? 54 : 42).setDepth(y);
+                this.ciblesTerrain.push({ sprite, at });
                 if (name.startsWith('pnj-') || name.startsWith('cristal-')) this.landmarkSprites.push(sprite);
             });
             if (art.length && !canEnter(this.gameData.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);

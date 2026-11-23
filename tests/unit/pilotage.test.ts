@@ -1,0 +1,59 @@
+import { gridRoute, newGame, type TilePoint } from '@pestouille/engine';
+import { expect, it } from 'vitest';
+import { cibleCase } from '../../apps/web/pilotage';
+import { data } from './slice-bot';
+
+const initial = newGame(data, 'pilotage', 'slice-1.1');
+const mapId = data.mapLocations![data.world.start]!.mapId;
+const map = data.maps![mapId]!;
+const state = { ...initial, grid: { mapId, at: map.spawn } };
+
+const cle = (p: TilePoint) => `${p.x},${p.y}`;
+const interdits = new Set([
+    ...Object.values(data.mapLocations!).filter(l => l.mapId === mapId).map(l => l.at),
+    ...map.exits.map(e => e.at)
+].map(cle));
+
+function distance(goal: TilePoint): number | undefined {
+    let front = [map.spawn];
+    const vus = new Set([cle(map.spawn)]);
+    for (let longueur = 0; front.length; longueur++) {
+        if (front.some(p => cle(p) === cle(goal))) return longueur;
+        const suivant: TilePoint[] = [];
+        for (const { x, y } of front) {
+            for (const p of [{ x: x + 1, y }, { x: x - 1, y }, { x, y: y + 1 }, { x, y: y - 1 }]) {
+                const id = cle(p);
+                if (vus.has(id) || interdits.has(id) || map.terrain[p.y]?.[p.x] !== '.') continue;
+                vus.add(id);
+                suivant.push(p);
+            }
+        }
+        front = suivant;
+    }
+    return undefined;
+}
+
+it('emprunte un plus court chemin libre, sans passer par les repères ni les sorties', () => {
+    for (const to of [{ x: 19, y: 13 }, { x: 16, y: 10 }, { x: 14, y: 12 }]) {
+        const result = cibleCase(state, data, to);
+        expect(result?.type).toBe('trajet');
+        if (result?.type !== 'trajet') continue;
+        expect(result.actions).toHaveLength(distance(to)!);
+        let at = map.spawn;
+        for (const action of result.actions) {
+            expect(action.type).toBe('walk');
+            if (action.type !== 'walk') continue;
+            expect(Math.abs(action.to.x - at.x) + Math.abs(action.to.y - at.y)).toBe(1);
+            expect(interdits.has(cle(action.to))).toBe(false);
+            at = action.to;
+        }
+        expect(at).toEqual(to);
+    }
+});
+
+it('reprend le trajet du moteur pour un lieu et refuse les cases hors carte', () => {
+    const lieu = 'village.place';
+    expect(cibleCase(state, data, data.mapLocations![lieu]!.at)).toEqual({ type: 'trajet', actions: gridRoute(state, data, lieu) });
+    expect(cibleCase(state, data, { x: -1, y: 0 })).toBeUndefined();
+    expect(cibleCase(state, data, map.spawn)).toEqual({ type: 'contexte' });
+});

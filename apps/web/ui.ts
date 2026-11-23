@@ -1,4 +1,4 @@
-import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, exits, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -10,8 +10,8 @@ interface Draft { chosen: Command[]; pick: Pick | null }
 export type PageMenu = keyof typeof menuArt | 'camp' | 'diagnostic';
 type Fiche = PageMenu | 'dialogue' | 'recrutement' | 'victoire';
 
-const labels: Record<PageMenu, string> = {
-    inventaire: 'Objets', equipement: 'Équipement', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options', camp: 'Camp', diagnostic: 'Diagnostic'
+const labels: Record<PageMenu | 'reset', string> = {
+    inventaire: 'Objets', equipement: 'Équipement', competences: 'Compétences', metiers: 'Métiers', quetes: 'Quêtes', carte: 'Carte', options: 'Options', camp: 'Camp', diagnostic: 'Diagnostic', reset: 'Nouvelle partie'
 };
 const regionDom = (region: string, data: GameData): string => data.presentation?.regionAttributes[region] ?? region;
 const elements: Record<string, string> = { fire: 'Feu', water: 'Eau', earth: 'Terre', wind: 'Vent', ice: 'Glace', light: 'Lumière', shadow: 'Ombre', neutral: 'Neutre' };
@@ -117,7 +117,7 @@ export class Panel {
     private readonly menuButton: HTMLButtonElement;
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
-        private readonly move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
+        _move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
         private readonly diagnostic = new Diagnostic(), private readonly geste?: (gesture: TutorialGesture) => void) {
         const menu = document.querySelector<HTMLElement>('#menus');
         const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
@@ -183,6 +183,8 @@ export class Panel {
         this.root.querySelector<HTMLElement>('#fiche button, #fiche select')?.focus({ preventScroll: true });
     }
 
+    get menuOuvert(): boolean { return !this.menu.hidden; }
+
     get ficheOuverte(): boolean { return this.fiche !== undefined; }
 
     fermerMenu(): boolean {
@@ -204,6 +206,7 @@ export class Panel {
         const region = regionOf(s.node);
         document.body.dataset.mode = s.battle ? 'combat' : s.puzzle ? 'enigme' : s.finished ? 'fin' : 'exploration';
         document.body.dataset.node = s.node;
+        document.body.toggleAttribute('data-poussee', s.puzzle?.kind === 'blocks' && !solved(s.puzzle));
         const position = gridPosition(s, d);
         if (position) {
             document.body.dataset.map = position.mapId;
@@ -223,6 +226,10 @@ export class Panel {
         if (banner) banner.textContent = d.presentation?.regions[region] ?? s.node;
         if (s.battle) this.toggleMenu(false);
         this.menu.replaceChildren(...Object.entries(labels).filter(([page]) => page !== 'camp' || canManageCamp(s, d)).map(([page, label]) => {
+            if (page === 'reset') return button(label, () => {
+                this.toggleMenu(false);
+                if (confirm('Recommencer depuis le début ?')) this.reset();
+            }, { 'data-cmd': 'reset' });
             const key = page as PageMenu;
             const b = button(label, () => {
                 this.opener = this.menuButton;
@@ -250,20 +257,13 @@ export class Panel {
         a.hidden = false;
         a.classList.toggle('panneau-bois', Boolean(s.battle));
         const previous = document.activeElement instanceof HTMLElement && a.contains(document.activeElement) ? document.activeElement : undefined;
-        // Rôle de la commande focalisée : ses attributs data-* (data-go, data-dir, data-cmd, data-target…), puis son libellé.
+        // Rôle de la commande focalisée : ses attributs data-* (data-cmd, data-target…), puis son libellé.
         const role = previous ? Object.entries(previous.dataset).filter(([k]) => k !== 'sprite' && !k.startsWith('e2e')) : [];
         const libelle = previous?.textContent.trim();
         a.replaceChildren();
         if (s.battle) this.battle(a, s, d);
         else {
             if (s.puzzle) this.puzzle(a, s);
-            if (gridPosition(s, d) && (s.puzzle?.kind !== 'blocks' || solved(s.puzzle))) {
-                const movement = node('div', undefined, 'rangee directions');
-                for (const dir of directions) {
-                    movement.append(button(directionsFr[dir], () => { this.move(dir); }, { 'data-dir': dir }));
-                }
-                a.append(movement);
-            }
             this.renderTutoriel(a, s, d);
             const passages = gridExits(s, d);
             if (passages.length) {
@@ -277,11 +277,6 @@ export class Panel {
                 }
                 a.append(links);
             }
-            const row = node('div', undefined, 'rangee destinations');
-            row.setAttribute('role', 'group');
-            row.setAttribute('aria-label', 'Aller vers');
-            for (const n of exits(d.world, s.node, s.flags)) row.append(button(d.nodes[n]?.name ?? n, () => { this.act({ type: 'move', to: n }); }, { 'data-go': n }));
-            if (row.childElementCount) a.append(row);
             const other = node('div', undefined, 'rangee discret');
             const event = d.nodes[s.node]?.event;
             const pending = nextQuestEvent(s, d)?.event;
@@ -303,7 +298,7 @@ export class Panel {
                     other.append(dialogue);
                 }
                 if (event?.kind === 'rest') {
-                    other.append(button('Se reposer', () => { this.act({ type: 'rest' }); }));
+                    other.append(button('Se reposer', () => { this.act({ type: 'rest' }); }, { 'data-rest': '' }));
                 }
             }
             for (const itemId of collectibleQuestItems(s, d)) {
@@ -321,8 +316,7 @@ export class Panel {
                     }
                 }
             }
-            other.append(button('Nouvelle partie', () => { if (confirm('Recommencer depuis le début ?')) this.reset(); }, { 'data-cmd': 'reset' }));
-            a.append(other);
+            if (other.childElementCount) a.append(other);
         }
         if (previous && !this.fiche) {
             const candidats = Array.from(a.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
@@ -815,12 +809,8 @@ export class Panel {
         if (!p) return;
         const row = document.createElement('div');
         row.className = 'rangee';
-        if (p.kind === 'blocks') {
-            if (solved(p)) return;
-            for (const [dir, t] of [['up', '↑ Haut'], ['left', '← Gauche'], ['down', '↓ Bas'], ['right', '→ Droite']] as const) {
-                row.append(button(t, () => { this.act({ type: 'push', dir }); }, { 'data-dir': dir }));
-            }
-        } else {
+        if (solved(p)) return;
+        if (p.kind === 'switches') {
             if (p.target) {
                 const indice = node('p', 'Motif à reproduire : ' + p.target.map(on => on ? '●' : '○').join(' '));
                 indice.dataset.indice = '';
