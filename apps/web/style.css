@@ -169,8 +169,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     z-index: 3;
     inset: calc(var(--haut) + 52px) auto auto var(--gauche);
     display: grid;
-    /* Un nom n'est jamais coupé : sa colonne s'élargit d'abord, les autres se partagent le reste. */
-    grid-template-columns: repeat(var(--membres, 4), minmax(min-content, 1fr));
+    grid-template-columns: repeat(var(--membres, 4), minmax(0, 1fr));
     width: min(calc(var(--membres, 4) * 9rem), 100% - var(--gauche) - var(--droite));
     gap: 3px;
 }
@@ -189,6 +188,11 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .membre > .cadre { opacity: .2; }
 .membre > div { min-width: 0; overflow-wrap: anywhere; }
 .membre strong { display: block; overflow-wrap: normal; }
+/* Écran étroit : le nom le plus long (« Pestouille ») tient entier à 16 px, en graisse normale et approche serrée. */
+@media (max-width: 399px) {
+    .membre { padding-inline: 1px; }
+    .membre strong { font-weight: normal; letter-spacing: -.02em; }
+}
 .membre .niveau { display: none; }
 .membre .jauge { gap: 1px 3px; }
 .membre .jauge-max { display: none; }

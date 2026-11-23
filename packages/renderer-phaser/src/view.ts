@@ -11,7 +11,7 @@ import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
 /** Hauteurs en px écran de l'habillage posé sur la scène en exploration (bandeau du lieu et groupe ; commandes). */
-const EXPLORATION_BANDEAU_HAUT = 140, EXPLORATION_BANDEAU_BAS = 72;
+const EXPLORATION_BANDEAU_HAUT = 140, EXPLORATION_BANDEAU_BAS = 0;
 
 export class GameView extends Phaser.Scene {
     private previousNode: string | undefined;
@@ -416,9 +416,9 @@ export class GameView extends Phaser.Scene {
             // même quand la rangée du groupe demanderait de reculer davantage ; la caméra reste dans le fond.
             const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
             camera.setZoom(Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
-            // Aux bords nord et sud, la caméra peut dépasser la carte de la hauteur du bandeau (lieu, groupe) et des
-            // commandes : une case du bord reste touchable au lieu de passer sous l'habillage. Au milieu de la carte,
-            // rien ne dépasse.
+            // Au bord nord, la caméra peut dépasser la carte de la hauteur du bandeau (lieu, groupe), qui recouvre ce
+            // dépassement : une case du bord reste touchable au lieu de passer sous l'habillage. Au sud, les commandes
+            // sont de simples boutons dans un coin : la carte va jusqu'au bord de l'écran.
             const haut = EXPLORATION_BANDEAU_HAUT / camera.zoom, bas = EXPLORATION_BANDEAU_BAS / camera.zoom;
             camera.setBounds(bounds.left, bounds.top - haut, bounds.width, bounds.height + haut + bas);
             const lookBelow = -Math.min(24, heroSize * .35);
