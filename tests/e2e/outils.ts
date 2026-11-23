@@ -146,7 +146,7 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
         expect(cible, `une case du trajet vers ${lieu} est visible à l'écran`).not.toBeNull();
         await page.evaluate(() => { delete document.body.dataset.cible; });
         await toucher(page, cible!);
-        const apres = await page.evaluate(() => { const b = document.body.dataset; return [b.cible, b.x, b.y, b.geste ?? '-', b.marche ?? '-', document.querySelector('#fiche:not([hidden])')?.getAttribute('data-ecran') ?? '-'].join(','); });
+        const apres = await page.evaluate(() => { const b = document.body.dataset; return [b.cible, b.x, b.y, b.geste ?? '-', b.marche ?? '-', document.querySelector('#fiche:not([hidden])')?.getAttribute('data-ecran') ?? '-', ...(window.__PESTOUILLE_RPG_TEST__?.bloqueurs() ?? [])].join(','); });
         journal.push(`(${troncon.length} étapes, case ${cible!.i} = ${JSON.stringify(troncon[cible!.i])} -> ${apres})`);
     }
     const etat = await page.evaluate(() => Object.fromEntries(Object.entries(document.body.dataset)));

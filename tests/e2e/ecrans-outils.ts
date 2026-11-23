@@ -120,6 +120,7 @@ export interface CrochetTest {
     trajet(lieu: string): { type: 'walk' | 'use_exit'; x: number; y: number }[] | null;
     /** Boîtes à l'écran des ennemis vivants du combat (px CSS client) ; [] hors combat. */
     ennemisEcran(): { id: string; x: number; y: number; width: number; height: number }[];
+    bloqueurs(): string[];
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 
