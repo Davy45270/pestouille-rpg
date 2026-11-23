@@ -129,6 +129,18 @@ export class Panel {
         this.menuButton = menuButton;
         this.menuButton.prepend(spriteImage(menuArt.inventaire));
         this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
+        // Le journal reste calé sur sa dernière ligne quand sa taille change (affiché après coup, polices, bandeaux),
+        // sauf si le joueur l'a remonté pour relire.
+        const journal = this.root.querySelector<HTMLElement>('#journal');
+        if (journal) {
+            let cale = true;
+            journal.addEventListener('scroll', () => { cale = journal.scrollTop + journal.clientHeight >= journal.scrollHeight - 2; });
+            const recaler = (): void => { if (cale) journal.scrollTop = journal.scrollHeight; };
+            const observateur = new ResizeObserver(recaler);
+            observateur.observe(journal);
+            new MutationObserver(() => { for (const p of journal.children) observateur.observe(p); recaler(); })
+                .observe(journal, { childList: true });
+        }
     }
 
     private toggleMenu(open: boolean): void {
