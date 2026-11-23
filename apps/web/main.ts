@@ -97,11 +97,17 @@ function poserGardes(): void {
         left: Math.min(...r.map(b => b.left)), right: Math.max(...r.map(b => b.right)),
         top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
     } : undefined;
+    // Le journal réserve sa hauteur maximale : ses lignes arrivent une à une, et la caméra ne doit pas bouger à chacune.
+    const journalReserve = (): DOMRect[] => boites('#journal').map(r => {
+        const max = Number.parseFloat(getComputedStyle(document.querySelector('#journal')!).maxHeight);
+        const haut = Number.isFinite(max) ? Math.max(r.height, max) : r.height;
+        return new DOMRect(r.left, r.bottom - haut, r.width, haut);
+    });
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
-        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), #journal'));
+        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union([...boites('#actions:not(:empty)'), ...journalReserve()]);
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
         if (bas) rects.push({ ...bas, bottom: zone.bottom });
