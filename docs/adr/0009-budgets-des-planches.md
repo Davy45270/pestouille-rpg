@@ -105,3 +105,9 @@ Les neuf poses de profil réemployées portent l’atlas de Pestouille à 28 cad
 pour tenir le seuil cadre par cadre. Le contrôle sur le PNG de référence donne une RMSE
 maximale de 0,00804 (seuil 0,00829) et un SSIM minimal de 0,9825 (seuil 0,98).
 Les plafonds images et total du build gagnent les 42 498 octets de l’atlas.
+
+Le jeu au doigt (gestes, gardes du HUD, caméra qui dégage le HUD, journal calé) ajoute du code et aucune image.
+Mesure au build, `main` puis la branche : `dist/` passe de 3 998 893 à 4 010 996 octets (+12 103). Les scripts
+passent de 2 114 542 à 2 123 937 (+9 395), le CSS de 16 698 à 19 204 (+2 506), le HTML et le manifeste prennent
++202. Le plafond total gagne ces 12 103 octets et passe à 4 014 601 ; les plafonds des images et des scripts sont
+inchangés, car tous deux restent en dessous.
