@@ -61,6 +61,7 @@ const INTERACTIONS: Record<string, RegExp> = {
     'data-exit': /data-exit/,
     'data-go': /data-go|type: 'move'/,
     'data-collect': /data-collect/,
+    'data-rest': /data-rest|'Se reposer'/,
     'data-starting-job': /data-starting-job/,
     'data-claim': /data-claim/,
     'data-lanterne': /data-lanterne/,

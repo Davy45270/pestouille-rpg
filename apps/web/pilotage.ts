@@ -1,4 +1,4 @@
-import { gridExits, gridNode, gridPosition, gridRoute, samePoint, type GameData, type GameState, type GridAction, type TilePoint } from '@pestouille/engine';
+import { canInteract, gridExits, gridNode, gridPosition, gridRoute, samePoint, type GameData, type GameState, type GridAction, type TilePoint } from '@pestouille/engine';
 import { solveMap, type TileMap } from '@pestouille/world';
 
 type Cible = { type: 'contexte' } | { type: 'trajet'; actions: GridAction[] };
@@ -29,6 +29,8 @@ export function cibleCase(state: GameState, data: GameData, to: TilePoint, sorti
         return actions && { type: 'trajet', actions: [...actions, { type: 'use_exit', id: exit.id }] };
     }
     if (ici) return { type: 'contexte' };
-    const actions = lieu ? gridRoute(state, data, lieu) : marche(data, map, from.at, to);
+    // Le lieu où le groupe se trouve déjà (au sens du monde) : à portée, on agit ; sinon on marche jusqu'à sa case.
+    if (lieu === state.node && canInteract(state, data)) return { type: 'contexte' };
+    const actions = lieu && lieu !== state.node ? gridRoute(state, data, lieu) : marche(data, map, from.at, to);
     return actions && { type: 'trajet', actions };
 }

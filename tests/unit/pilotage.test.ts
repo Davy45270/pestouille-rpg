@@ -52,7 +52,9 @@ it('emprunte un plus court chemin libre, sans passer par les repères ni les sor
 });
 
 it('reprend le trajet du moteur pour un lieu et refuse les cases hors carte', () => {
-    const lieu = 'village.place';
+    // Toucher le lieu où le groupe se tient déjà (la place, à une case) : on agit, on ne cherche pas de trajet.
+    expect(cibleCase(state, data, data.mapLocations!['village.place']!.at)).toEqual({ type: 'contexte' });
+    const lieu = 'village.inn';
     expect(cibleCase(state, data, data.mapLocations![lieu]!.at)).toEqual({ type: 'trajet', actions: gridRoute(state, data, lieu) });
     expect(cibleCase(state, data, { x: -1, y: 0 })).toBeUndefined();
     expect(cibleCase(state, data, map.spawn)).toEqual({ type: 'contexte' });
