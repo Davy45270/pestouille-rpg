@@ -68,13 +68,18 @@ const view = new GameView(data, playableTiledMaps, () => {
     diagnostic.measure(bootStart);
     document.body.dataset.pret = 'oui';
 }, () => {
-    const scene = document.querySelector('#scene')!.getBoundingClientRect();
-    const ennemis = document.querySelector('#combattants')!.getBoundingClientRect();
-    const hud = document.querySelector('#hud')!.getBoundingClientRect();
-    const bourse = document.querySelector('#hud .bourse')?.getBoundingClientRect();
+    const cadre = scene.getBoundingClientRect();
+    const ennemi = document.querySelector('#combattants')!.getBoundingClientRect();
+    const groupe = document.querySelector('#hud')!.getBoundingClientRect();
+    const journal = document.querySelector('#journal')!.getBoundingClientRect();
+    const actions = document.querySelector('#actions')!.getBoundingClientRect();
+    const portrait = cadre.height > cadre.width;
     return {
-        top: ennemis.bottom - scene.top + 4,
-        bottom: scene.bottom - Math.min(hud.top, bourse?.top ?? hud.top) + 4
+        top: Math.max(Math.max(ennemi.bottom, groupe.bottom) - cadre.top + 5, cadre.height * .16),
+        bottom: portrait ? Math.max(cadre.height * .4, cadre.bottom - actions.top + 4)
+            : Math.max(12, journal.height ? cadre.bottom - journal.top + 4 : 0),
+        right: portrait ? 0 : cadre.width * .46,
+        minEnemySize: cadre.height * .25
     };
 });
 const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
@@ -141,7 +146,10 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
             }
         }
     } finally {
-        if (trajet === travel) arreterTrajet();
+        if (trajet === travel) {
+            arreterTrajet();
+            view.laisserCible();
+        }
     }
 }
 
@@ -153,6 +161,7 @@ function glisser(direction?: Dir): void {
     joystick = direction;
     if (!direction || walking || !peutToucher() || state?.battle) return;
     view.marquerCase();
+    delete document.body.dataset.cible;
     void follow(() => state && joystick && commandeDirection(state, data, joystick), true);
 }
 
@@ -251,10 +260,11 @@ function toucher(point: TilePoint): void {
     const position = gridPosition(state, data);
     const ancre = at && view.ecranDeCase(at);
     const viseCase = ancre && Math.hypot(ancre.x - plan.x, ancre.y - plan.y) <= 4;
-    const cible = viseCase ? at : surMeneur ? position?.at : view.repereSous(plan.x, plan.y) ?? at;
-    const ordre = cible && cibleCase(state, data, cible);
+    const repereTouche = !viseCase && !surMeneur ? view.repereSous(plan.x, plan.y) : undefined;
+    const cible = surMeneur && !viseCase ? position?.at : repereTouche?.at ?? at;
+    const ordre = cible && cibleCase(state, data, cible, repereTouche?.sortie);
     arreterTrajet();
-    view.marquerCase(cible ?? undefined, Boolean(ordre));
+    view.marquerCase(cible ?? undefined, Boolean(ordre), ordre?.type === 'trajet');
     document.body.dataset.cible = ordre ? 'ok' : 'bloquee';
     if (ordre?.type === 'trajet') void follow(index => ordre.actions[index]);
     if (ordre?.type === 'contexte') {
@@ -272,7 +282,10 @@ function dispatch(action: GameAction): boolean {
     const journal = [...narrate(r.events, data), ...r.lines];
     if (state === previous) { panel.log(journal); return false; }
     if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
-        noterGeste('move');
+        if (noterGeste('move')) {
+            const tutoriel = document.querySelector<HTMLDetailsElement>('[data-tutoriel]');
+            if (tutoriel) tutoriel.open = false;
+        }
     }
     const suivant = state;
     const p = data.presentation;
@@ -355,6 +368,8 @@ function restart(): void {
         pending = pending.then(clearSave);
     }
     panel.resetDraft();
+    delete document.body.dataset.cible;
+    if (ready) view.marquerCase();
     state = startGame();
     const initial = gridPosition(state, data);
     const map = initial && data.maps?.[initial.mapId];

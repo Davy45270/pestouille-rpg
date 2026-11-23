@@ -57,3 +57,14 @@ it('reprend le trajet du moteur pour un lieu et refuse les cases hors carte', ()
     expect(cibleCase(state, data, { x: -1, y: 0 })).toBeUndefined();
     expect(cibleCase(state, data, map.spawn)).toEqual({ type: 'contexte' });
 });
+
+it('distingue la visite d’une porte et le franchissement de son téléporteur', () => {
+    const porte = data.mapLocations!['village.forest_gate']!.at;
+    const sortie = map.exits.find(e => cle(e.at) === cle(porte))!;
+    const visite = cibleCase(state, data, porte);
+    expect(visite?.type).toBe('trajet');
+    if (visite?.type !== 'trajet') return;
+    const passer = { type: 'use_exit', id: sortie.id };
+    expect(cibleCase(state, data, porte, sortie.id)).toEqual({ type: 'trajet', actions: [...visite.actions, passer] });
+    expect(cibleCase({ ...state, grid: { mapId, at: porte } }, data, porte)).toEqual({ type: 'trajet', actions: [passer] });
+});

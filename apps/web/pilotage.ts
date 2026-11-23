@@ -14,15 +14,15 @@ function marche(data: GameData, map: TileMap, from: TilePoint, to: TilePoint): G
     return route.status === 'solved' ? route.moves.map(at => ({ type: 'walk', to: at })) : undefined;
 }
 
-export function cibleCase(state: GameState, data: GameData, to: TilePoint): Cible | undefined {
+export function cibleCase(state: GameState, data: GameData, to: TilePoint, sortie?: string): Cible | undefined {
     const from = gridPosition(state, data);
     const map = from && data.maps?.[from.mapId];
     if (state.battle || !from || !map || map.terrain[to.y]?.[to.x] !== '.') return undefined;
     const ici = samePoint(from.at, to);
     const lieu = gridNode(data, map.id, to);
-    const exit = map.exits.find(exit => samePoint(exit.at, to));
+    const exit = map.exits.find(exit => samePoint(exit.at, to) && (sortie === undefined || exit.id === sortie));
     // Une porte qui est aussi un lieu se visite d’abord. Un second toucher la franchit.
-    if (exit && (ici || !lieu)) {
+    if (exit && (ici || !lieu || sortie !== undefined)) {
         const atExit = { ...state, grid: { mapId: map.id, at: to } };
         if (!gridExits(atExit, data).some(passage => passage.id === exit.id && passage.open)) return undefined;
         const actions = marche(data, map, from.at, to);

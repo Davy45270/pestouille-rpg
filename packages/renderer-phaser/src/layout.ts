@@ -49,28 +49,33 @@ export function explorationFormation(x: number, count: number, bounds: { left: n
 }
 
 /** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case. */
-export function battleFormation(width: number, height: number, insets: { top: number; bottom: number }, heroCount = 4) {
+export function battleFormation(width: number, height: number, insets: { top: number; bottom: number; right?: number; minEnemySize?: number }, heroCount = 4) {
     const zoom = coverZoom(width, height, WIDTH, HEIGHT);
     const gap = 8;
+    const arenaWidth = width - (insets.right ?? 0);
+    const minEnemySize = insets.minEnemySize ?? 0;
     const arenaBottom = height - insets.bottom - gap;
     const space = arenaBottom - insets.top;
     const slots = Math.max(4, heroCount);
     const previousSlot = width / (width >= DESKTOP_WIDTH ? 8 : 4);
     const target = 1.2 * (previousSlot - gap);
-    const heroSize = Math.max(1, Math.min(target, (width - (slots - 1) * gap) / slots, space - gap - 40));
+    const heroSize = Math.max(1, Math.min(target, (arenaWidth - (slots - 1) * gap) / slots,
+        space - gap - Math.max(40, minEnemySize)));
     const step = heroSize + gap;
     const enemySpace = space - heroSize - gap;
     return {
         hero: (index: number) => ({
-            x: width / 2 + (index - (heroCount - 1) / 2) * step,
+            x: arenaWidth / 2 + (index - (heroCount - 1) / 2) * step,
             bottom: arenaBottom,
             size: heroSize
         }),
         enemy: (index: number, boss: boolean, count: number) => {
-            const slot = width / count;
-            const size = Math.min((boss ? 680 : 230) * zoom, slot - gap, Math.max(1, enemySpace));
+            const first = Math.min(arenaWidth - (count - 1) * (32 + gap), Math.max(arenaWidth / count, minEnemySize + gap));
+            const rest = count > 1 ? (arenaWidth - first) / (count - 1) : 0;
+            const slot = index === 0 ? first : rest;
+            const size = Math.min(Math.max((boss ? 680 : 230) * zoom, minEnemySize), slot - gap, Math.max(1, enemySpace));
             return {
-                x: (index + 0.5) * slot,
+                x: index === 0 ? first / 2 : first + (index - 0.5) * rest,
                 bottom: insets.top + size,
                 size
             };

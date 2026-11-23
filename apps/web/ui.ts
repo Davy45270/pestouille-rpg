@@ -111,6 +111,8 @@ export class Panel {
     private target: Unit | undefined;
     private onRecruit: (() => void) | undefined;
     private messages: string[] = [];
+    private groupeReplie = false;
+    private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
     private opener: HTMLElement | undefined;
     private readonly menu: HTMLElement;
@@ -144,7 +146,9 @@ export class Panel {
         window.clearTimeout(this.timer);
         this.timer = undefined;
         this.messages.length = 0;
+        this.tutorielOuvert = undefined;
         this.root.querySelector('#journal')?.replaceChildren();
+        this.root.querySelector('#aide')?.replaceChildren();
     }
 
     log(lines: readonly string[]): void {
@@ -221,7 +225,7 @@ export class Panel {
         if (s.battle) this.root.dataset.ecran = 'combat';
         else delete this.root.dataset.ecran;
         const header = document.querySelector<HTMLElement>('#entete');
-        if (header) header.hidden = !!s.battle;
+        if (header) header.hidden = false;
         const banner = document.querySelector<HTMLElement>('[data-bandeau-lieu]');
         if (banner) banner.textContent = d.presentation?.regions[region] ?? s.node;
         if (s.battle) this.toggleMenu(false);
@@ -246,6 +250,7 @@ export class Panel {
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (journal) journal.hidden = false;
         this.renderActions(s, d);
+        this.renderTutoriel(s, d);
         const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
         this.renderFiche(s, d);
         if (focusedFiche && this.fiche) this.root.querySelector<HTMLElement>('#fiche button')?.focus({ preventScroll: true });
@@ -264,7 +269,6 @@ export class Panel {
         if (s.battle) this.battle(a, s, d);
         else {
             if (s.puzzle) this.puzzle(a, s);
-            this.renderTutoriel(a, s, d);
             const passages = gridExits(s, d);
             if (passages.length) {
                 const links = node('div', undefined, 'rangee');
@@ -327,29 +331,48 @@ export class Panel {
         }
     }
 
-    private renderTutoriel(container: HTMLElement, state: GameState, data: GameData): void {
-        if (!this.geste || !data.onboarding || regionOf(state.node) !== regionOf(data.world.start)) return;
+    private renderTutoriel(state: GameState, data: GameData): void {
+        const container = this.root.querySelector<HTMLElement>('#aide');
+        if (!container) return;
+        if (!this.geste || !data.onboarding || state.battle || regionOf(state.node) !== regionOf(data.world.start)) {
+            container.replaceChildren();
+            return;
+        }
+        const existing = container.querySelector<HTMLDetailsElement>('details');
+        if (existing) {
+            for (const checkbox of existing.querySelectorAll<HTMLInputElement>('input')) {
+                checkbox.checked = state.tutorial?.includes(checkbox.dataset.geste as TutorialGesture) ?? false;
+            }
+            return;
+        }
+        const tutoriel = node('details');
+        tutoriel.dataset.tutoriel = '';
+        tutoriel.open = this.tutorielOuvert ?? !state.tutorial?.includes('move');
+        tutoriel.addEventListener('toggle', () => { this.tutorielOuvert = tutoriel.open; });
         const list = node('ul');
-        list.dataset.tutoriel = '';
         for (const [gesture, text] of Object.entries(data.onboarding.tutorial)) {
             const row = node('li');
             row.dataset.geste = gesture;
             const checkbox = node('input');
+            checkbox.dataset.geste = gesture;
             checkbox.type = 'checkbox';
             checkbox.disabled = true;
             checkbox.checked = state.tutorial?.includes(gesture as TutorialGesture) ?? false;
             const label = node('label');
-            label.append(checkbox, text);
+            const consigne = gesture === 'move' ? 'Déplace-toi au doigt ou avec les flèches.' : text;
+            label.append(checkbox, consigne);
             row.append(label);
             list.append(row);
         }
-        container.append(list);
+        tutoriel.append(node('summary', 'Premiers pas'), list);
+        container.append(tutoriel);
     }
 
     private hud(s: GameState, d: GameData, humeur?: DialogueTone): void {
         const h = this.root.querySelector<HTMLElement>('#hud');
         if (!h) return;
         h.hidden = false;
+        h.style.setProperty('--membres', String(s.party.length));
         h.replaceChildren();
         const active = s.battle?.units.filter(u => u.team === 'player' && u.hp > 0)[this.draft.chosen.length];
         for (const m of s.party) {
@@ -385,7 +408,18 @@ export class Panel {
         if (trophy && s.inventory[trophy]) purse.append(spriteImage(itemArt(trophy), (d.names[trophy] ?? trophy).toLowerCase()));
         if (s.reserve.length) purse.append(node('span', `Réserve : ${s.reserve.map(r => r.name).join(', ')}`));
         if (!s.battle) purse.append(spriteImage('minicarte', 'Mini-carte'));
-        h.append(purse);
+        const toggle = button('', () => {
+            this.groupeReplie = !this.groupeReplie;
+            etatGroupe();
+        });
+        toggle.className = 'replier-groupe';
+        toggle.setAttribute('aria-label', 'Détails du groupe');
+        const etatGroupe = (): void => {
+            h.toggleAttribute('data-replie', this.groupeReplie);
+            toggle.setAttribute('aria-expanded', String(!this.groupeReplie));
+        };
+        etatGroupe();
+        h.append(purse, toggle);
     }
 
     private renderFiche(s: GameState, d: GameData): void {
