@@ -145,7 +145,7 @@ function arreterTrajet(): void {
     travelStart = undefined;
 }
 
-async function follow(next: (index: number) => GameAction | undefined, continu = false): Promise<void> {
+async function follow(next: (index: number) => GameAction | undefined, continu = false, unPas = false): Promise<void> {
     const trajet = ++travel;
     walking = true;
     document.body.dataset.marche = 'oui';
@@ -155,7 +155,8 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
             const action = next(index);
             if (!action) break;
             const debutPas = performance.now();
-            view.etapeTrajet = index + 1;
+            // Un seul pas se marche ; la pose de trajet est réservée aux déplacements plus longs.
+            view.etapeTrajet = unPas ? 0 : index + 1;
             const avance = dispatch(action);
             if (state?.battle || (!avance && !continu)) break;
             if (continu || !options.mouvementReduit) {
@@ -284,7 +285,7 @@ function toucher(point: TilePoint): void {
     arreterTrajet();
     view.marquerCase(cible ?? undefined, Boolean(ordre), ordre?.type === 'trajet');
     document.body.dataset.cible = ordre ? 'ok' : 'bloquee';
-    if (ordre?.type === 'trajet') void follow(index => ordre.actions[index]);
+    if (ordre?.type === 'trajet') void follow(index => ordre.actions[index], false, ordre.actions.length === 1);
     if (ordre?.type === 'contexte') {
         actions.querySelector<HTMLButtonElement>('[data-interagir], [data-rest]')?.click();
     }

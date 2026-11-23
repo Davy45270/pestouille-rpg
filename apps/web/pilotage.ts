@@ -1,4 +1,4 @@
-import { canInteract, encounterAt, gridExits, gridNode, gridPosition, gridRoute, samePoint, type GameData, type GameState, type GridAction, type TilePoint } from '@pestouille/engine';
+import { gridExits, gridNode, gridPosition, gridRoute, samePoint, type GameData, type GameState, type GridAction, type TilePoint } from '@pestouille/engine';
 import { solveMap, type TileMap } from '@pestouille/world';
 
 type Cible = { type: 'contexte' } | { type: 'trajet'; actions: GridAction[] };
@@ -29,9 +29,8 @@ export function cibleCase(state: GameState, data: GameData, to: TilePoint, sorti
         return actions && { type: 'trajet', actions: [...actions, { type: 'use_exit', id: exit.id }] };
     }
     if (ici) return { type: 'contexte' };
-    // Le lieu où le groupe se trouve déjà (au sens du monde) : un combat attend au contact, on marche jusqu'à sa case ;
-    // sinon, à portée, on agit.
-    if (lieu === state.node && !encounterAt(state, data, lieu) && canInteract(state, data)) return { type: 'contexte' };
+    // Toucher une case = y aller, y compris celle du lieu où le groupe se trouve déjà au sens du monde
+    // (c'est en y posant le pied qu'un combat au contact s'engage). Agir = toucher la case où l'on se tient.
     const actions = lieu ? routeVers(state, data, lieu) : marche(data, map, from.at, to);
     return actions && { type: 'trajet', actions };
 }
