@@ -311,6 +311,11 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 @media (max-width: 389px) {
     #combattants { top: calc(var(--haut) + 5.75rem); }
 }
+/* Téléphone sous 440 px : le menu partage la rangée du groupe ; « Pestouille », le nom le plus long, tient entier dans sa
+   carte à 16 px, en graisse normale et approche serrée (mesuré avec DejaVu, la police de la CI). */
+@media (max-width: 439px) {
+    [data-ecran="combat"] .membre strong { font-weight: normal; letter-spacing: -.03em; }
+}
 [data-ecran="combat"] .membre[aria-current="true"] { outline: 2px solid var(--or); }
 [data-ecran="combat"] .bourse { left: auto; right: 0; z-index: 1; }
 /* En combat, la bourse recouvrirait les étiquettes des combattants, juste sous le groupe : elle revient à la victoire. */

@@ -211,8 +211,9 @@ for (const [width, height, projet] of formats) {
             expect(Math.max(...bases) - Math.min(...bases)).toBeLessThanOrEqual(4);
             expect(Math.abs(bas(pestouille) - bases[0]!)).toBeLessThanOrEqual(4);
             expect(pestouille.y).toBeGreaterThanOrEqual(Math.max(...ennemis.map(bas)) + 4);
-            // E4 : un ennemi ordinaire fait au moins le quart de la hauteur de la scène.
-            expect(Math.max(...ennemis.map(e => e.height))).toBeGreaterThanOrEqual(.25 * scene.height);
+            // E4 (amendé par David le 24/11) : un ennemi ordinaire fait au moins 22 % de la hauteur de la scène, pour
+            // laisser grandir l'équipe (equipe-combat.spec.ts).
+            expect(Math.max(...ennemis.map(e => e.height))).toBeGreaterThanOrEqual(.22 * scene.height);
             const commandes = page.locator('.commandes-principales button');
             await expect(commandes).toHaveCount(6);
             const cases = await Promise.all((await commandes.all()).map(boite));

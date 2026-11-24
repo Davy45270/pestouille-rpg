@@ -92,7 +92,7 @@ for (const { width, height, projet, bouleAvant } of formats) {
             await info.attach('mesures du souffle', {
                 body: JSON.stringify({ bouleAvant, ...mesures }, null, 2), contentType: 'application/json'
             });
-            // L'ennemi visé fait au moins le quart de la hauteur de la scène (lot 1, au doigt) : sur tous les formats, bureau
+            // L'ennemi visé fait au moins 22 % de la hauteur de la scène (E4, amendé le 24/11) : sur tous les formats, bureau
             // compris, il se tient au-dessus du groupe ; la pose suit la cible, ce que verifierPose contrôle.
             expect.soft(verifierPose(mesures!)).toBe('north');
             expect.soft(Math.min(boule.width, boule.height)).toBeGreaterThanOrEqual(bouleAvant * 2);
