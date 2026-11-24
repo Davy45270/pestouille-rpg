@@ -11,14 +11,16 @@ interface DecorVillage {
     ancre: TilePoint;
     taille: number;
     porte?: { id: string; at: TilePoint };
+    /** Mobilier : posé à plat (dalle, tapis, fleurs au ras du sol), donc franchissable. Absent : il dépasse du sol. */
+    plat?: boolean;
 }
 
 function facade(id: string, x: number, y: number, porte?: DecorVillage['porte'], taille = 160): DecorVillage {
     return { id, atlas: `v2-${id}`, ancre: { x, y }, taille, ...(porte ? { porte } : {}) };
 }
 
-function mobilier(id: string, x: number, y: number, taille: number): DecorVillage {
-    return { id, atlas: 'v2-place', ancre: { x, y }, taille };
+function mobilier(id: string, x: number, y: number, taille: number, plat = false): DecorVillage {
+    return { id, atlas: 'v2-place', ancre: { x, y }, taille, ...(plat ? { plat } : {}) };
 }
 
 function lisiere(id: string, x: number, y: number, taille: number): DecorVillage {
@@ -64,7 +66,7 @@ export const decorsVillage: readonly DecorVillage[] = [
     mobilier('fontaine', 16.7, 10.9, 68),
     mobilier('banc', 13.4, 14.8, 53),
     mobilier('lanterne', 15.4, 15.8, 47),
-    mobilier('banniere-bleue', 10.8, 13.5, 54),
+    mobilier('banniere-bleue', 11.2, 13.5, 54),
     mobilier('etal', 14.5, 18.5, 69),
     mobilier('caisses', 16.6, 18.5, 42),
     mobilier('pot-fleurs-rose', 17.9, 14.95, 42),
@@ -108,3 +110,20 @@ export function boiteDecorVillage(decor: DecorVillage, cadre: { w: number; h: nu
     const baseX = decor.ancre.x * TAILLE_CASE_VILLAGE, baseY = decor.ancre.y * TAILLE_CASE_VILLAGE;
     return { baseX, baseY, scale, x: baseX - width / 2, y: baseY - height, width, height };
 }
+
+/**
+ * Règle C0 étendue (arbitrage du 24/11) : tout mobilier qui dépasse du sol est un obstacle (banc, caisses, lanternes,
+ * panneaux, tonneaux, pots, souche, barrières). Son pied est la rangée de cases où il repose (celle de son ancre), sur
+ * toute sa largeur dessinée : une case en est si le décor en couvre au moins le quart.
+ */
+export function piedDecor(decor: DecorVillage, cadre: { w: number; h: number }): TilePoint[] {
+    if (!estMobilier(decor) || decor.plat) return [];
+    const boite = boiteDecorVillage(decor, cadre);
+    const y = Math.floor(decor.ancre.y - .05);
+    const gauche = Math.floor(boite.x / TAILLE_CASE_VILLAGE + .25), droite = Math.floor((boite.x + boite.width) / TAILLE_CASE_VILLAGE - .25);
+    return Array.from({ length: Math.max(0, droite - gauche + 1) }, (_, i) => ({ x: gauche + i, y }));
+}
+
+/** Mobilier et éléments de lisière posés sur la grille : ceux que la règle du pied concerne. */
+const estMobilier = (d: DecorVillage) => d.atlas === 'v2-place' || (d.atlas === 'v2-arbre-village' && d.id !== 'arbre');
+export const mobilierVillage = (): readonly DecorVillage[] => decorsVillage.filter(estMobilier);

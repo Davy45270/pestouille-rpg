@@ -6,7 +6,7 @@ import { solveMap } from '@pestouille/world';
 import { expect, it } from 'vitest';
 import { cibleCase, recalerSauvegardeVillage } from '../../apps/web/pilotage';
 import carte from '../../content/tiled/village.json';
-import { boiteDecorVillage, decorsVillage, habitantsVillage, TAILLE_CASE_VILLAGE } from '../../packages/renderer-phaser/src/village';
+import { boiteDecorVillage, decorsVillage, habitantsVillage, mobilierVillage, piedDecor, TAILLE_CASE_VILLAGE } from '../../packages/renderer-phaser/src/village';
 import { data } from './slice-bot';
 
 const { width, height } = carte;
@@ -46,6 +46,8 @@ it('le calque du village recouvre l’alpha des cadres livrés, avec les seules 
             for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
                 if (couvre(x, y)) couvertes.add(cle(x, y));
             }
+            // C0 étendue : le pied d'un mobilier qui dépasse du sol est un mur, même là où son alpha est mince.
+            for (const { x, y } of piedDecor(decor, cadre)) couvertes.add(cle(x, y));
             if (decor.porte) {
                 const { id, at: { x, y } } = decor.porte;
                 const repere = reperes.find(r => r.name === id && (r.type === 'lieu' || r.type === 'sortie'));
@@ -61,8 +63,46 @@ it('le calque du village recouvre l’alpha des cadres livrés, avec les seules 
             const bord = x === 0 || y === 0 || x === width - 1 || y === height - 1;
             return Number(bord || couvertes.has(i) && !portes.has(i));
         });
-        expect(collisions).toEqual(attendu);
+        // Une poche libre coupée du départ (entre des arbres de la lisière) est murée : personne ne peut y entrer.
+        const relies = new Set([cle(16, 12)]), file = [cle(16, 12)];
+        while (file.length) {
+            const i = file.shift()!, x = i % width, y = Math.floor(i / width);
+            for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as const) {
+                const n = cle(nx, ny);
+                if (nx >= 0 && ny >= 0 && nx < width && ny < height && attendu[n] === 0 && !relies.has(n)) { relies.add(n); file.push(n); }
+            }
+        }
+        expect(collisions).toEqual(attendu.map((v, i) => v === 0 && !relies.has(i) ? 1 : v));
     }
+});
+
+it('C0 étendue : tout mobilier qui dépasse du sol (banc, caisses, lanterne, panneaux, pots, souche, barrières) est un obstacle', () => {
+    const frames = (atlas: string) => (JSON.parse(readFileSync(`public/assets/${atlas}.json`, 'utf8')) as {
+        frames: Record<string, { frame: { w: number; h: number } }> }).frames;
+    const mobilier = mobilierVillage();
+    expect(mobilier.map(d => d.id)).toEqual(expect.arrayContaining(['banc', 'caisses', 'lanterne', 'panneau-indicateur', 'pot-fleurs-rose', 'souche', 'barriere']));
+    const libres: string[] = [];
+    for (const decor of mobilier.filter(d => !d.plat)) {
+        const pied = piedDecor(decor, frames(decor.atlas)[`sprite-${decor.id}`]!.frame);
+        expect(pied.length, `${decor.id} a un pied sur la grille`).toBeGreaterThan(0);
+        for (const { x, y } of pied) if (collisions[cle(x, y)] !== 1) libres.push(`${decor.id} (${x},${y})`);
+    }
+    expect(libres, 'cases de pied de mobilier encore franchissables').toEqual([]);
+});
+
+it('toutes les cases libres du village restent reliées au départ', () => {
+    const libre = (i: number) => collisions[i] === 0;
+    const depart = cle(16, 12), vues = new Set([depart]), file = [depart];
+    while (file.length) {
+        const i = file.shift()!, x = i % width, y = Math.floor(i / width);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+            const nx = x + dx, ny = y + dy, n = cle(nx, ny);
+            if (nx >= 0 && ny >= 0 && nx < width && ny < height && libre(n) && !vues.has(n)) { vues.add(n); file.push(n); }
+        }
+    }
+    const isolees = collisions.flatMap((v, i) => v === 0 && !vues.has(i) ? [`${i % width},${Math.floor(i / width)}`] : []);
+    expect(isolees, 'cases libres coupées du départ').toEqual([]);
+    expect(vues.size).toBeGreaterThan(280);
 });
 
 it('le départ, les pas au doigt, l’allée de la forêt et les habitants restent sur des cases libres', () => {
