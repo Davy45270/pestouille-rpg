@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { ecran, ouvrir, spritesScene } from './ecrans-outils';
 import { attendreArret, caseEcran, demarrer, toucher } from './outils';
+import { habitantsVillage } from '../../packages/renderer-phaser/src/village';
 
 const FORMATS: readonly (readonly [number, number])[] = [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]];
 const BATIMENTS = ['auberge', 'temple-soigneur', 'forgeron', 'armurier', 'herboriste', 'puits', 'maison-paysan'];
@@ -354,4 +355,69 @@ test('[A3 lisière] le village est bordé d’arbres des planches, qui sont des 
     await ouvrir(page, ecran('village'));
     const arbres = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.decorsPleins().filter(d => d.cadre === 'sprite-arbre').length);
     expect(arbres, 'arbres de la planche « arbre du village » en décor plein').toBeGreaterThanOrEqual(12);
+});
+
+test.describe('au doigt, en 412×488 : toute case libre du village est atteignable', () => {
+    test.skip(({ isMobile }) => !isMobile, 'toucher : projet tactile seulement');
+    test.use({ viewport: { width: 412, height: 488 } });
+
+    // Arbitrage du 24/11 : une case libre que le doigt ne peut jamais atteindre (cachée sous une garde du HUD à chaque
+    // approche) est un défaut du jeu (marge de caméra), pas du test. Comme un joueur : on touche la case visible non
+    // atteinte la plus proche ; si aucune n'est visible, la case atteinte visible la plus proche d'une case manquante.
+    // Une case est « visible » si un toucher en son centre (arrondi au pixel, comme le doigt) arrive à la scène.
+    test('[collisions] balayage au doigt : chaque case libre reliée au départ est atteinte', async ({ page }, info) => {
+        test.setTimeout(900_000);
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        const { portes, terrain } = await casesDessinees(page);
+        const cle = (x: number, y: number) => `${x},${y}`;
+        // Les habitants se parlent au toucher et les portes se visitent : ni cibles, ni passages.
+        const pnj = new Set(habitantsVillage.map(h => cle(h.at.x, h.at.y)));
+        const libre = (x: number, y: number) => terrain[y]?.[x] === '.' && !pnj.has(cle(x, y)) && !portes.includes(cle(x, y));
+        const depart = { x: Number(await body.getAttribute('data-x')), y: Number(await body.getAttribute('data-y')) };
+        const relies = new Set([cle(depart.x, depart.y)]), file = [depart];
+        while (file.length) {
+            const c = file.shift()!;
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+                const n = { x: c.x + dx, y: c.y + dy };
+                if (libre(n.x, n.y) && !relies.has(cle(n.x, n.y))) { relies.add(cle(n.x, n.y)); file.push(n); }
+            }
+        }
+        expect(relies.size, 'cases libres reliées au départ').toBeGreaterThan(150);
+        const atteintes = new Set([cle(depart.x, depart.y)]);
+        await page.exposeFunction('__atteinte', (k: string) => { atteintes.add(k); });
+        await page.evaluate(() => {
+            new MutationObserver(() => {
+                void (window as unknown as { __atteinte(k: string): Promise<void> }).__atteinte(`${document.body.dataset.x},${document.body.dataset.y}`);
+            }).observe(document.body, { attributeFilter: ['data-x', 'data-y'] });
+        });
+        const visibles = (cases: string[]) => page.evaluate(cases => cases.flatMap(k => {
+            const [x, y] = k.split(',').map(Number);
+            const p = window.__PESTOUILLE_RPG_TEST__!.caseEcran(x!, y!);
+            if (!p || !document.elementFromPoint(Math.round(p.x), Math.round(p.y))?.closest('#scene')) return [];
+            return [{ k, x: p.x, y: p.y }];
+        }), cases);
+        let sansProgres = 0;
+        for (let touche = 0; touche < 400 && sansProgres < 8; touche++) {
+            const manquantes = [...relies].filter(k => !atteintes.has(k));
+            if (!manquantes.length) break;
+            const ici = { x: Number(await body.getAttribute('data-x')), y: Number(await body.getAttribute('data-y')) };
+            const distance = (k: string, c: { x: number; y: number }) => { const [x, y] = k.split(',').map(Number); return Math.abs(x! - c.x) + Math.abs(y! - c.y); };
+            let cibles = (await visibles(manquantes)).sort((a, b) => distance(a.k, ici) - distance(b.k, ici));
+            if (!cibles.length) {
+                // Se rapprocher : la case atteinte visible la plus proche d'une case manquante.
+                const pres = (k: string) => Math.min(...manquantes.map(m => { const [x, y] = m.split(',').map(Number); return distance(k, { x: x!, y: y! }); }));
+                cibles = (await visibles([...atteintes].filter(k => relies.has(k) && k !== cle(ici.x, ici.y)))).sort((a, b) => pres(a.k) - pres(b.k));
+            }
+            const avant = atteintes.size;
+            const cible = cibles[0];
+            if (!cible) break;
+            await toucher(page, cible);
+            await attendreArret(page);
+            expect(await body.getAttribute('data-mode'), `toujours en exploration après le toucher de ${cible.k}`).toBe('exploration');
+            sansProgres = atteintes.size > avant ? 0 : sansProgres + 1;
+        }
+        const jamais = [...relies].filter(k => !atteintes.has(k)).sort();
+        expect(jamais, `cases libres jamais atteintes au doigt (${atteintes.size}/${relies.size} atteintes)`).toEqual([]);
+    });
 });
