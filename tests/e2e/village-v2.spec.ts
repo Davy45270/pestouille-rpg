@@ -212,12 +212,25 @@ test.describe('au doigt, en 412×488 : on ne traverse jamais un obstacle', () =>
         }
         expect(jalons.length, 'jalons libres autour de la place').toBe(4);
         let atteints = 0;
+        // Comme un joueur : un jalon caché sous le HUD (ses gardes absorbent le toucher) ne se touche pas ; on touche
+        // d'abord la case libre visible la plus proche de lui, la caméra le dégage, puis on le touche.
+        const visible = (x: number, y: number) => page.evaluate(([x, y]) => {
+            const p = window.__PESTOUILLE_RPG_TEST__!.caseEcran(x, y);
+            return p && document.elementFromPoint(Math.round(p.x), Math.round(p.y))?.closest('#scene') ? p : null;
+        }, [x, y] as const);
         for (const j of [...jalons, jalons[0]!]) {
-            let p = await caseEcran(page, j.x, j.y);
-            for (let essai = 0; !p && essai < 3; essai++) { await page.waitForTimeout(300); p = await caseEcran(page, j.x, j.y); }
-            if (!p) continue;
-            await toucher(page, p);
-            await attendreArret(page);
+            for (let essai = 0; essai < 3; essai++) {
+                if (await body.getAttribute('data-x') === String(j.x) && await body.getAttribute('data-y') === String(j.y)) break;
+                let p = await visible(j.x, j.y);
+                if (!p) {
+                    const proches = terrain.flatMap((ligne, y) => Array.from({ length: ligne.length }, (_, x) => ({ x, y })))
+                        .filter(c => !bloque(c.x, c.y)).sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y));
+                    for (const c of proches.slice(0, 40)) if ((p = await visible(c.x, c.y))) break;
+                }
+                if (!p) break;
+                await toucher(page, p);
+                await attendreArret(page);
+            }
             if (await body.getAttribute('data-x') === String(j.x) && await body.getAttribute('data-y') === String(j.y)) atteints++;
         }
         expect(atteints, 'jalons atteints au doigt').toBeGreaterThanOrEqual(4);
