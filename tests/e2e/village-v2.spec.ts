@@ -5,6 +5,7 @@
 // - collisions (exigence de David du 24/11) : toute case dont le centre ou un quart tombe sur un pixel opaque d'un décor
 //   plein est un mur, sauf ses portes ; tout mur intérieur est dessiné ; toucher ou glisser ne fait rien traverser ;
 //   le tour de la place au doigt ne passe par aucun obstacle.
+import { readFileSync } from 'node:fs';
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { ecran, ouvrir, spritesScene } from './ecrans-outils';
 import { attendreArret, caseEcran, demarrer, toucher } from './outils';
@@ -16,6 +17,11 @@ const PROPS_PLACE = ['fontaine', 'banc', 'lanterne', 'banniere-bleue', 'banniere
     'panneau-indicateur', 'pot-fleurs-rose', 'pot-fleurs-blanc'];
 
 type Case = { x: number; y: number };
+// Calque `sol` du village : 1 = allée pavée.
+const village = JSON.parse(readFileSync('content/tiled/village.json', 'utf8')) as { width: number; layers: { name: string; data: number[] }[] };
+const SOL_VILLAGE = village.layers.find(l => l.name === 'sol')!.data;
+const LARGEUR_VILLAGE = village.width;
+const SOL_ALLEE = 1;
 
 /**
  * Cases que le dessin des décors pleins occupe : centre ou l'un des quatre quarts de la case sur un pixel d'alpha ≥ 128
@@ -257,7 +263,7 @@ test.describe('au clavier (même chemin que la manette), en 412×488 : on ne tra
  * Sol du village relevé sur la capture, hors des décors pleins et des personnages : énergie de gradient moyenne (|Δ| de
  * luminance entre pixels voisins) des cases libres (« . ») ; cases, libres ou murs, couvertes à moitié de « brique orange ».
  */
-async function solCapture(page: Page): Promise<{ energies: number[]; orange: string[] }> {
+async function solCapture(page: Page): Promise<{ energies: number[]; orange: string[]; vert: Record<string, number> }> {
     const png = (await page.screenshot()).toString('base64');
     return page.evaluate(async png => {
         const t = window.__PESTOUILLE_RPG_TEST__!;
@@ -275,7 +281,7 @@ async function solCapture(page: Page): Promise<{ energies: number[]; orange: str
         const ctx = c.getContext('2d', { willReadFrequently: true })!;
         ctx.drawImage(image, 0, 0);
         const k = image.width / innerWidth;
-        const energies: number[] = [], orange: string[] = [];
+        const energies: number[] = [], orange: string[] = [], vert: Record<string, number> = {};
         for (let y = 0; y < terrain.length; y++) for (let x = 0; x < terrain[0]!.length; x++) {
             const bx = g.gauche + x * g.largeurCase, by = g.haut + y * g.hauteurCase;
             if (bx < dom.x || by < dom.y + 140 || bx + g.largeurCase > dom.right || by + g.hauteurCase > dom.bottom - 60) continue;
@@ -283,17 +289,19 @@ async function solCapture(page: Page): Promise<{ energies: number[]; orange: str
             const w = Math.floor(g.largeurCase * k), h = Math.floor(g.hauteurCase * k);
             const d = ctx.getImageData(Math.round(bx * k), Math.round(by * k), w, h).data;
             const lum = (i: number) => .299 * d[i]! + .587 * d[i + 1]! + .114 * d[i + 2]!;
-            let somme = 0, n = 0, briques = 0;
+            let somme = 0, n = 0, briques = 0, herbe = 0;
             for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
                 const p = (j * w + i) * 4;
                 if (d[p]! > 190 && d[p + 1]! < 130 && d[p + 2]! < 90) briques++;
+                if (d[p + 1]! >= d[p]! && d[p + 1]! > d[p + 2]! + 25) herbe++;
                 if (i + 1 < w) { somme += Math.abs(lum(p + 4) - lum(p)); n++; }
                 if (j + 1 < h) { somme += Math.abs(lum(p + 4 * w) - lum(p)); n++; }
             }
             if (terrain[y]![x] === '.') energies.push(somme / n);
             if (briques > w * h / 2) orange.push(`${x},${y}`);
+            vert[`${x},${y}`] = herbe / (w * h);
         }
-        return { energies, orange };
+        return { energies, orange, vert };
     }, png);
 }
 
@@ -310,6 +318,20 @@ for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const)
         // Herbe de tuiles v1 à 199caf7+lot 2 passe 1 : 25 ; sol peint de la forêt : 6 à 8.
         expect(mediane, 'énergie de gradient médiane du sol (herbe sans damier criard)').toBeLessThanOrEqual(12);
         expect(orange, 'cases de sol couvertes de briques orange').toEqual([]);
+    });
+
+    test(`[A3 allées] village en ${largeur}×${hauteur} : les allées pavées sont continues, sans herbe entre les pavés`, async ({ page }) => {
+        await page.setViewportSize({ width: largeur, height: hauteur });
+        await ouvrir(page, ecran('village'));
+        const { vert } = await solCapture(page);
+        const allees = Object.entries(vert).filter(([k]) => {
+            const [x, y] = k.split(',').map(Number) as [number, number];
+            return SOL_VILLAGE[y * LARGEUR_VILLAGE + x] === SOL_ALLEE;
+        });
+        expect(allees.length, 'cases d’allée visibles et dégagées').toBeGreaterThan(5);
+        // Passe 2 : pavés isolés en losange, l'herbe paraît entre eux.
+        const trouees = allees.filter(([, f]) => f > .15).map(([k, f]) => `${k} ${(f * 100).toFixed(0)} %`);
+        expect(trouees, 'cases d’allée où l’herbe dépasse 15 % des pixels').toEqual([]);
     });
 }
 
