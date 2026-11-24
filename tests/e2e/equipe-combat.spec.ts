@@ -3,7 +3,7 @@
 //   sur les 6 formats de P18, y compris 412×488 (téléphone de David, Chrome ouvert) ;
 // - un ennemi ordinaire garde au moins 22 % de la hauteur de la scène, sans dépasser 25 % en 412×488 ;
 // - le nom le plus long du groupe (« Pestouille ») tient entier dans sa carte du HUD, à distance du bord.
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { ecran, feuilleE2e, ouvrir } from './ecrans-outils';
 import { mesurerOpacite, releverSprites } from './opacite-sprites';
 
@@ -14,11 +14,24 @@ const ENNEMI_MAX_TELEPHONE = 0.25;
 // Police de la CI (runbook jeux-depannage : débordement avec DejaVu) : la plus large des polices de repli.
 const POLICE_CI = '*{font-family:"DejaVu Sans",Verdana,sans-serif !important}';
 
+/** La police de la CI dès le premier rendu : la mise en page du combat (commandes, bandeaux) se mesure avec elle. */
+async function policeCiDesLeDebut(page: Page): Promise<void> {
+    await page.addInitScript(css => {
+        const poser = () => {
+            const f = new CSSStyleSheet();
+            f.replaceSync(css);
+            document.adoptedStyleSheets = [...document.adoptedStyleSheets, f];
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser, { once: true });
+        else poser();
+    }, POLICE_CI);
+}
+
 for (const [largeur, hauteur] of FORMATS) {
     test(`[E4] combat en ${largeur}×${hauteur} : héros ≥ ${DESSIN_HEROS_MIN} px de dessin, ennemi ≥ 22 % de la scène`, async ({ page }) => {
         await page.setViewportSize({ width: largeur, height: hauteur });
+        await policeCiDesLeDebut(page);
         await ouvrir(page, ecran('combat'));
-        await feuilleE2e(page, POLICE_CI);
         const hauteurScene = (await page.locator('#scene').boundingBox())!.height;
         await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()?.units
             .filter(u => u.team === 'enemy').length ?? 0)).toBeGreaterThan(0);
