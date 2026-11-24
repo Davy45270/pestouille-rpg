@@ -7,10 +7,15 @@ export const regionOf = (node: string): string => node.split('.')[0] ?? node;
 export function mapProjection(map: { width: number; height: number }, frame: { width: number; height: number }) {
     const scale = Math.min(WIDTH / frame.width, HEIGHT / frame.height);
     const width = frame.width * scale, height = frame.height * scale;
-    const left = (WIDTH - width) / 2, top = (HEIGHT - height) / 2;
+    return gridProjection(map, { left: (WIDTH - width) / 2, top: (HEIGHT - height) / 2, width, height }, scale);
+}
+
+export function gridProjection(map: { width: number; height: number },
+    bounds: { left: number; top: number; width: number; height: number }, scale = 1) {
+    const { left, top, width, height } = bounds;
     const cellWidth = width / map.width, cellHeight = height / map.height;
     return {
-        scale, cellWidth, cellHeight, bounds: { left, top, width, height },
+        scale, cellWidth, cellHeight, bounds,
         cell: (x: number, y: number): TilePoint => ({
             x: Math.floor((x - left) / cellWidth), y: Math.floor((y - top) / cellHeight)
         }),

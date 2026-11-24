@@ -277,7 +277,7 @@ function caseEcran(x: number, y: number): TilePoint | null {
     const point = view.ecranDeCase({ x, y });
     if (!point) return null;
     const client = versClient({ ...point, width: 0, height: 0 });
-    return { x: client.x, y: client.y };
+    return document.elementFromPoint(client.x, client.y)?.closest('#scene') ? { x: client.x, y: client.y } : null;
 }
 
 function versClient(box: { x: number; y: number; width: number; height: number }) {
@@ -350,8 +350,10 @@ function toucher(point: TilePoint): void {
     const position = gridPosition(state, data);
     const ancre = at && view.ecranDeCase(at);
     const viseCase = ancre && Math.hypot(ancre.x - plan.x, ancre.y - plan.y) <= 4;
-    const repereTouche = !viseCase && !surMeneur ? view.repereSous(plan.x, plan.y) : undefined;
-    const cible = surMeneur && !viseCase ? position?.at : repereTouche?.at ?? at;
+    const map = position && data.maps?.[position.mapId];
+    const murVillage = at && map?.id === repere('village.place')?.mapId && map?.terrain[at.y]?.[at.x] === '#';
+    const repereTouche = !viseCase && !surMeneur && !murVillage ? view.repereSous(plan.x, plan.y) : undefined;
+    const cible = surMeneur && !viseCase && !murVillage ? position?.at : repereTouche?.at ?? at;
     const ordre = cible && cibleCase(state, data, cible, repereTouche?.sortie);
     arreterTrajet();
     view.marquerCase(cible ?? undefined, Boolean(ordre), ordre?.type === 'trajet');

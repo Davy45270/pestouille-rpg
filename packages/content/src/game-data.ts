@@ -5,7 +5,7 @@ import { mapDecor as validateDecor, mapLocations as validateLocations } from './
 import { compileSourceQuest } from './source-content.ts';
 import decor from '../../../content/world/mvp-decor.json' with { type: 'json' };
 import { parseSourceMap } from './map-validation.ts';
-import { readTiledMap, tiledPoint, withTiledGeometry, type TiledMap } from './tiled-map.ts';
+import { readTiledMap, tiledPoint, tiledTerrain, withTiledGeometry, type TiledMap } from './tiled-map.ts';
 import villageTiled from '../../../content/tiled/village.json' with { type: 'json' };
 import forestTiled from '../../../content/tiled/foret.json' with { type: 'json' };
 import templeTiled from '../../../content/tiled/temple.json' with { type: 'json' };
@@ -84,9 +84,12 @@ const maps = Object.fromEntries(mapsAndTiles.map(([raw]) => {
     if (!footprints || footprints.some(({ x, y, width, height }) => x + width >= raw.width || y + height >= raw.height)) {
         throw new Error(`Décor absent ou hors carte : ${raw.id}`);
     }
-    const terrain = raw.terrain.map((row, y) => Array.from(row, (cell, x) =>
+    const tiled = playableTiledMaps[raw.id]!;
+    // Pour le village des planches, l’alpha des sprites est reporté dans Tiled. Les fonds des autres cartes
+    // conservent leurs emprises rectangulaires.
+    const terrain = raw.id === villageMap.id ? tiledTerrain(tiled) : raw.terrain.map((row, y) => Array.from(row, (cell, x) =>
         footprints.some(f => x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height) ? '#' : cell).join(''));
-    return [raw.id, withTiledGeometry(parseSourceMap({ ...raw, terrain }), playableTiledMaps[raw.id]!)];
+    return [raw.id, withTiledGeometry(parseSourceMap({ ...raw, terrain }), tiled)];
 }));
 if (Object.keys(decor).some(id => !Object.hasOwn(maps, id))) throw new Error('Décor associé à une carte inconnue');
 for (const [node, location] of Object.entries(mapLocations)) {
