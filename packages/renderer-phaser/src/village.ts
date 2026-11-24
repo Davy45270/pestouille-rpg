@@ -67,7 +67,7 @@ export const decorsVillage: readonly DecorVillage[] = [
     mobilier('banniere-bleue', 10.8, 13.5, 54),
     mobilier('etal', 14.5, 18.5, 69),
     mobilier('caisses', 16.6, 18.5, 42),
-    mobilier('pot-fleurs-rose', 17.5, 14.6, 42),
+    mobilier('pot-fleurs-rose', 17.9, 14.95, 42),
     mobilier('panneau-indicateur', 28.5, 14.9, 44),
     ...arbresBordure.map(([x, y, taille]) => lisiere('arbre', x, y, taille)),
     lisiere('barriere', 30.65, 11.95, 53),

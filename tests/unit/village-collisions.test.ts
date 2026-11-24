@@ -69,6 +69,8 @@ it('le départ, les pas au doigt, l’allée de la forêt et les habitants reste
     const map = data.maps!.village_lucioles_overworld!;
     const depart = { x: 16, y: 12 };
     expect(map.arrival ?? map.spawn).toEqual(depart);
+    // On part dans les quatre directions dès le départ (E290 ; arbitrage du 24/11 : le village se corrige, pas le test).
+    expect([[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => map.terrain[depart.y + dy!]?.[depart.x + dx!])).toEqual(['.', '.', '.', '.']);
     expect(solveMap(map, depart, { x: 19, y: 13 })).toMatchObject({
         status: 'solved', moves: [expect.anything(), expect.anything(), expect.anything(), { x: 19, y: 13 }]
     });
