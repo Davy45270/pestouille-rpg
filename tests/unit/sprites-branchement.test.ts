@@ -30,8 +30,9 @@ it('chaque habitant v2 a sa propre figure dans sa table et paraît à son seul l
     expect(Object.fromEntries(habitantsVillage.flatMap(({ id, lieu }) => lieu ? [[id, lieu]] : []))).toEqual(lieux);
     const figures = new Set<string>();
     const cases = new Set<string>();
-    for (const { id, at } of habitantsVillage) {
-        const { atlas, pose } = cadreHabitant(id);
+    for (const habitant of habitantsVillage) {
+        const { id, at } = habitant;
+        const { atlas, pose } = cadreHabitant(habitant);
         const { key, frame } = texture(pose, atlas);
         expect(key).toBe(`v2-pnj-${id}`);
         expect(frame).toBe(`sprite-${id}-bas-repos-a`);

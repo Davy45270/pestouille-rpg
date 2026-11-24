@@ -29,6 +29,7 @@ test('[E1502] la réplique surprise de Pestouille change son portrait à gauche'
 const formats = [
     { width: 390, height: 844, projet: 'tactile', bouleAvant: 40.69 },
     { width: 360, height: 740, projet: 'tactile', bouleAvant: 34.53 },
+    { width: 412, height: 488, projet: 'tactile', bouleAvant: 0 },
     { width: 1280, height: 800, projet: 'clavier', bouleAvant: 42.13 }
 ];
 
@@ -58,15 +59,11 @@ function mesurerSouffle(impact: boolean) {
 function verifierPose({ pestouille, ennemi }: NonNullable<ReturnType<typeof mesurerSouffle>>) {
     const dx = ennemi.x + ennemi.width / 2 - pestouille.x - pestouille.width / 2;
     const dy = ennemi.y + ennemi.height / 2 - pestouille.y - pestouille.height / 2;
-    const direction = Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'north' : 'south') : (dx < 0 ? 'west' : 'east');
-    if (direction === 'north' || direction === 'south') {
-        expect.soft(pestouille.atlas).toBe(`pestouille-${direction}`);
-        expect.soft(pestouille.cadre).toMatch(new RegExp(`^sprite-pestouille-${direction}-attack-`));
-        expect.soft(pestouille.miroir).toBe(false);
-    } else {
-        expect.soft(pestouille.cadre).toBe('sprite-pestouille-souffle');
-        expect.soft(pestouille.miroir).toBe(direction === 'west');
-    }
+    // Arbitrage du 24/11 (E1492) : de profil vers la cible, pose breath de la planche, quelle que soit sa hauteur.
+    void dy;
+    const direction = dx < 0 ? 'west' : 'east';
+    expect.soft(pestouille.cadre).toBe('sprite-pestouille-souffle');
+    expect.soft(pestouille.miroir).toBe(direction === 'west');
     return direction;
 }
 
@@ -92,9 +89,9 @@ for (const { width, height, projet, bouleAvant } of formats) {
             await info.attach('mesures du souffle', {
                 body: JSON.stringify({ bouleAvant, ...mesures }, null, 2), contentType: 'application/json'
             });
-            // L'ennemi visé fait au moins 22 % de la hauteur de la scène (E4, amendé le 24/11) : sur tous les formats, bureau
-            // compris, il se tient au-dessus du groupe ; la pose suit la cible, ce que verifierPose contrôle.
-            expect.soft(verifierPose(mesures!)).toBe('north');
+            // L'ennemi visé se tient au-dessus du groupe (E4, amendé le 24/11) ; Pestouille se tourne quand même de profil
+            // vers lui et montre la pose breath (arbitrage du 24/11, E1492), ce que verifierPose contrôle.
+            expect.soft(verifierPose(mesures!)).toMatch(/^(east|west)$/);
             expect.soft(Math.min(boule.width, boule.height)).toBeGreaterThanOrEqual(bouleAvant * 2);
             expect.soft(trainee?.width).toBeGreaterThan(0);
             expect.soft(angle ?? Number.NaN).toBeCloseTo(Math.atan2(vol.arrivee.y - vol.depart.y, vol.arrivee.x - vol.depart.x), 4);
@@ -127,7 +124,7 @@ for (const { width, height, projet, bouleAvant } of formats) {
             const bas = (s: BoiteSprite) => s.y + s.height;
             const dragonAuRepos = auRepos.find(s => s.id === 'pestouille')!;
             const dragonDeDos = enAttaque.find(s => s.id === 'pestouille')!;
-            expect.soft(dragonDeDos.cadre).toMatch(/^sprite-pestouille-north-attack-/);
+            expect.soft(dragonDeDos.cadre).toBe('sprite-pestouille-souffle');
             expect.soft(Math.abs(dragonDeDos.height / dragonAuRepos.height - 1)).toBeLessThanOrEqual(.10);
             // Le panneau de commandes se replie au lancement. Reprojeter aussi le
             // repos dans l’emplacement au départ du souffle pour comparer à échelle commune.

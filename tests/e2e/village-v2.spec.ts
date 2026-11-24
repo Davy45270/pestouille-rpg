@@ -102,6 +102,15 @@ for (const [largeur, hauteur] of FORMATS) {
     });
 }
 
+test('[P16] village en 1280×800 : repères des bâtiments (e03) et éléments v2 placés le 24/11 sont à l’écran', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ouvrir(page, ecran('village'));
+    const attendus = ['e03-objets/sprite-tonneau', 'e03-objets/sprite-chaudron', 'e03-objets/sprite-pot',
+        'v2-place/sprite-banniere-rouge', 'v2-place/sprite-panneau-affichage', 'v2-place/sprite-pot-fleurs-blanc',
+        'v2-place-sol/sprite-dalle-carree', 'v2-arbre-village/sprite-dalle-grise'];
+    await expect.poll(() => page.evaluate(() => window.__cadresVisibles())).toEqual(expect.arrayContaining(attendus));
+});
+
 test('[collisions] chaque case dessinée sous un décor plein est un mur, sauf ses portes ; chaque mur intérieur est dessiné', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await ouvrir(page, ecran('village'));

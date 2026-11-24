@@ -36,7 +36,7 @@ it('le calque du village recouvre l’alpha des cadres livrés, avec les seules 
             const gauche = boite.x + origine.x, haut = boite.y + origine.y;
             const largeur = boite.x + boite.width + origine.x - gauche;
             const hauteur = boite.y + boite.height + origine.y - haut;
-            const couvre = (x: number, y: number): boolean => points.some(([dx, dy]) => {
+            const couvre = (x: number, y: number): boolean => !decor.plat && points.some(([dx, dy]) => {
                 const u = (origine.x + (x + dx) * TAILLE_CASE_VILLAGE - gauche) / largeur;
                 const v = (origine.y + (y + dy) * TAILLE_CASE_VILLAGE - haut) / hauteur;
                 if (u < 0 || v < 0 || u >= 1 || v >= 1) return false;
@@ -80,7 +80,9 @@ it('C0 étendue : tout mobilier qui dépasse du sol (banc, caisses, lanterne, pa
     const frames = (atlas: string) => (JSON.parse(readFileSync(`public/assets/${atlas}.json`, 'utf8')) as {
         frames: Record<string, { frame: { w: number; h: number } }> }).frames;
     const mobilier = mobilierVillage();
-    expect(mobilier.map(d => d.id)).toEqual(expect.arrayContaining(['banc', 'caisses', 'lanterne', 'panneau-indicateur', 'pot-fleurs-rose', 'souche', 'barriere']));
+    expect(mobilier.map(d => d.id)).toEqual(expect.arrayContaining(['banc', 'caisses', 'lanterne', 'panneau-indicateur', 'pot-fleurs-rose', 'souche', 'barriere',
+        // Arbitrage du 24/11 : les objets e03 reviennent comme repères des bâtiments, et les éléments v2 jamais placés entrent.
+        'tonneau', 'chaudron', 'pot', 'banniere-rouge', 'panneau-affichage', 'pot-fleurs-blanc']));
     const libres: string[] = [];
     for (const decor of mobilier.filter(d => !d.plat)) {
         const pied = piedDecor(decor, frames(decor.atlas)[`sprite-${decor.id}`]!.frame);
@@ -128,4 +130,26 @@ it('un mur refuse le toucher et le pas, et une ancienne sauvegarde sur ce mur re
     const ancienne = { ...state, grid: { mapId, at: mur } };
     expect(recalerSauvegardeVillage(ancienne, data).grid).toEqual({ mapId, at: { x: 15, y: 12 } });
     expect(ancienne.grid.at).toEqual(mur);
+});
+
+it('les dalles posées à plat sont franchissables, les repères des bâtiments sont à leur porte', () => {
+    const frames = (atlas: string) => (JSON.parse(readFileSync(`public/assets/${atlas}.json`, 'utf8')) as {
+        frames: Record<string, { frame: { w: number; h: number } }> }).frames;
+    const plats = decorsVillage.filter(d => d.plat);
+    expect(plats.map(d => d.id).sort()).toEqual(['dalle-carree', 'dalle-grise']);
+    for (const dalle of plats) {
+        const b = boiteDecorVillage(dalle, frames(dalle.atlas)[`sprite-${dalle.id}`]!.frame);
+        const x = Math.floor(b.baseX / TAILLE_CASE_VILLAGE), y = Math.floor((b.baseY - b.height / 2) / TAILLE_CASE_VILLAGE);
+        expect(collisions[cle(x, y)], `${dalle.id} (${x},${y}) franchissable`).toBe(0);
+    }
+    // Un objet par bâtiment, comme repère d'identité : à deux cases et demie au plus du pied de la façade qu'il signale.
+    const pres = (objet: string, batiment: string) => {
+        const o = decorsVillage.find(d => d.id === objet)!, f = decorsVillage.find(d => d.id === batiment)!;
+        const b = boiteDecorVillage(f, frames(f.atlas)[`sprite-${f.id}`]!.frame);
+        const dx = Math.max(0, b.x / TAILLE_CASE_VILLAGE - o.ancre.x, o.ancre.x - (b.x + b.width) / TAILLE_CASE_VILLAGE);
+        return Math.hypot(dx, o.ancre.y - f.ancre.y);
+    };
+    expect(pres('tonneau', 'auberge')).toBeLessThanOrEqual(2.5);
+    expect(pres('chaudron', 'herboriste')).toBeLessThanOrEqual(2.5);
+    expect(pres('pot', 'maison-paysan')).toBeLessThanOrEqual(2.5);
 });

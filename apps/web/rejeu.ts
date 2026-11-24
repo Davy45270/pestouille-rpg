@@ -4,7 +4,7 @@ import { newCampaign } from './campaign';
 import campagne from '../../web/journal-campagne.json';
 import journal from '../../web/journal-slice.json';
 
-export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire', 'lisiere', 'pont', 'blocs', 'aubepin', 'village-inventaire', 'camp-inventaire', 'roncier-rejetons', 'boss-menace', 'clinique'] as const;
+export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire', 'lisiere', 'pont', 'blocs', 'aubepin', 'village-inventaire', 'camp-inventaire', 'roncier-rejetons', 'boss-menace', 'clinique', 'source'] as const;
 export type Etape = typeof etapes[number];
 export const graineSlice = journal.seed;
 export const journalSlice = journal.log as ReplayLog;
@@ -54,6 +54,7 @@ function correspond(etape: Etape, s: GameState, next: GameAction | undefined, da
         case 'carte': return s.node === 'village.place' && s.party.length === 4;
         case 'inventaire': return s.node === 'temple.key' && !!s.inventory.root_key;
         case 'foret': return s.node === 'forest.camp' && !s.battle;
+        case 'source': return s.node === 'forest.spring' && !s.battle;
         case 'temple': return s.node === 'temple.hall' && s.flags.includes('fresque_solved');
         case 'combat': return !!s.battle && !s.battle.units.some(u => u.boss);
         case 'boss': return !!s.battle?.units.some(u => u.boss);
