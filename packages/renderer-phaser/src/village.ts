@@ -24,7 +24,8 @@ function mobilier(id: string, x: number, y: number, taille: number): DecorVillag
 export const decorsVillage: readonly DecorVillage[] = [
     facade('maison-paysan', 8.5, 8.95, { id: 'village.home', at: { x: 10, y: 8 } }),
     facade('temple-soigneur', 13.7, 10.95, { id: 'village.clinic', at: { x: 13, y: 10 } }, 144),
-    facade('forgeron', 22.5, 8.95, { id: 'village.forge', at: { x: 22, y: 8 } }),
+    // Décaler la façade d’un quart de pixel pour éviter d’échantillonner un bord de pixel après projection.
+    facade('forgeron', 22.49, 8.95, { id: 'village.forge', at: { x: 22, y: 8 } }),
     facade('auberge', 24.5, 18.35, { id: 'village.inn', at: { x: 22, y: 16 } }, 136),
     facade('armurier', 10.8, 22.6, undefined),
     facade('herboriste', 5.8, 16.5, undefined),

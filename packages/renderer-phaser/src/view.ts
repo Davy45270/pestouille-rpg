@@ -33,6 +33,7 @@ export class GameView extends Phaser.Scene {
     surViseur: ((viseur: { x: number; y: number; rayon: number; ok: boolean } | undefined) => void) | undefined;
     private expiration: Phaser.Time.TimerEvent | undefined;
     reduced = false;
+    afficherCollisions = false;
     /** Hauteurs (px du canevas) des bandeaux du HUD, haut et bas, marge sous les boutons comprise : mesurées par l'habillage. */
     private margesHud = { haut: 0, bas: 0 };
 
@@ -133,6 +134,9 @@ export class GameView extends Phaser.Scene {
             this.tilemaps.set(id, map);
         }
         const tuile = this.textures.get('planches-tuiles');
+        const planche = tuile.get('__BASE');
+        // Le premier cadre nommé reste la planche entière pour les tilesets Phaser.
+        tuile.add('planches', 0, 0, 0, planche.width, planche.height);
         const taille = 16;
         tuile.add('foret-sol', 0, (TUILE_HERBE - 1) * taille, 0, taille, taille);
         for (const atlas of atlases) {
@@ -385,6 +389,11 @@ export class GameView extends Phaser.Scene {
             const [mx, my] = point({ x: (mur.x ?? 0) / tiled.tileWidth, y: (mur.y ?? 0) / tiled.tileHeight });
             this.sprite('bloc-pierre', mx, my + cellHeight * 0.15, Math.min(cellWidth, cellHeight) * 1.05).setDepth(my);
         }
+        if (this.afficherCollisions) {
+            const portes = this.village?.pleins.flatMap(({ decor }) => decor.porte ? [decor.porte.at] : [])
+                ?? map.exits.map(exit => exit.at);
+            this.dessinerCollisions(map.terrain, portes, projection);
+        }
         if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));
         const [x, y] = point(position.at);
         const plaza = gridNode(this.gameData, map.id, position.at) === 'village.place';
@@ -502,6 +511,20 @@ export class GameView extends Phaser.Scene {
             if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow - decal);
             else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow + decal);
         };
+    }
+
+    private dessinerCollisions(terrain: readonly string[], portes: readonly TilePoint[], projection: ReturnType<typeof mapProjection>): void {
+        const { bounds, cellWidth, cellHeight } = projection;
+        const calque = this.add.graphics().setDepth(Number.MAX_SAFE_INTEGER);
+        const casePleine = (x: number, y: number): void => {
+            calque.fillRect(bounds.left + x * cellWidth, bounds.top + y * cellHeight, cellWidth, cellHeight);
+        };
+        calque.fillStyle(0xff0000, .35);
+        for (const [y, ligne] of terrain.entries()) {
+            for (let x = 0; x < ligne.length; x++) if (ligne[x] === '#') casePleine(x, y);
+        }
+        calque.fillStyle(0x00ff00, .50);
+        for (const { x, y } of portes) casePleine(x, y);
     }
 
     private dessinerFond(region: string, tiled: Phaser.Tilemaps.Tilemap) {

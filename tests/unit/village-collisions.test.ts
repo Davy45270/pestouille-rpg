@@ -26,37 +26,43 @@ it('le calque du village recouvre l’alpha des cadres livrés, avec les seules 
         };
         return [atlas, { image, frames }] as const;
     })));
-    const couvertes = new Set<number>(), portes = new Set<number>();
-    for (const decor of decorsVillage) {
-        const { image, frames } = atlases.get(decor.atlas)!;
-        const cadre = frames[`sprite-${decor.id}`]!.frame;
-        const boite = boiteDecorVillage(decor, cadre);
-        const couvre = (x: number, y: number): boolean => points.some(([dx, dy]) => {
-            const u = ((x + dx) * TAILLE_CASE_VILLAGE - boite.x) / boite.width;
-            const v = ((y + dy) * TAILLE_CASE_VILLAGE - boite.y) / boite.height;
-            if (u < 0 || v < 0 || u >= 1 || v >= 1) return false;
-            const px = cadre.x + Math.floor(u * cadre.w), py = cadre.y + Math.floor(v * cadre.h);
-            return image.data[(py * image.width + px) * 4 + 3]! >= 128;
+    // Une translation fractionnaire de caméra doit conserver les mêmes échantillons d’alpha.
+    for (const origine of [{ x: 0, y: 0 }, { x: -211.6, y: 115.15 }]) {
+        const couvertes = new Set<number>(), portes = new Set<number>();
+        for (const decor of decorsVillage) {
+            const { image, frames } = atlases.get(decor.atlas)!;
+            const cadre = frames[`sprite-${decor.id}`]!.frame;
+            const boite = boiteDecorVillage(decor, cadre);
+            const gauche = boite.x + origine.x, haut = boite.y + origine.y;
+            const largeur = boite.x + boite.width + origine.x - gauche;
+            const hauteur = boite.y + boite.height + origine.y - haut;
+            const couvre = (x: number, y: number): boolean => points.some(([dx, dy]) => {
+                const u = (origine.x + (x + dx) * TAILLE_CASE_VILLAGE - gauche) / largeur;
+                const v = (origine.y + (y + dy) * TAILLE_CASE_VILLAGE - haut) / hauteur;
+                if (u < 0 || v < 0 || u >= 1 || v >= 1) return false;
+                const px = cadre.x + Math.floor(u * cadre.w), py = cadre.y + Math.floor(v * cadre.h);
+                return image.data[(py * image.width + px) * 4 + 3]! >= 128;
+            });
+            for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+                if (couvre(x, y)) couvertes.add(cle(x, y));
+            }
+            if (decor.porte) {
+                const { id, at: { x, y } } = decor.porte;
+                const repere = reperes.find(r => r.name === id && (r.type === 'lieu' || r.type === 'sortie'));
+                expect(repere, id).toMatchObject({ x: x * carte.tilewidth, y: y * carte.tileheight });
+                expect(couvre(x, y), id).toBe(true);
+                portes.add(cle(x, y));
+            }
+        }
+        expect(portes.size).toBe(5);
+        expect(couvertes.size).toBeGreaterThan(20);
+        const attendu = collisions.map((_, i) => {
+            const x = i % width, y = Math.floor(i / width);
+            const bord = x === 0 || y === 0 || x === width - 1 || y === height - 1;
+            return Number(bord || couvertes.has(i) && !portes.has(i));
         });
-        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-            if (couvre(x, y)) couvertes.add(cle(x, y));
-        }
-        if (decor.porte) {
-            const { id, at: { x, y } } = decor.porte;
-            const repere = reperes.find(r => r.name === id && (r.type === 'lieu' || r.type === 'sortie'));
-            expect(repere, id).toMatchObject({ x: x * carte.tilewidth, y: y * carte.tileheight });
-            expect(couvre(x, y), id).toBe(true);
-            portes.add(cle(x, y));
-        }
+        expect(collisions).toEqual(attendu);
     }
-    expect(portes.size).toBe(5);
-    expect(couvertes.size).toBeGreaterThan(20);
-    const attendu = collisions.map((_, i) => {
-        const x = i % width, y = Math.floor(i / width);
-        const bord = x === 0 || y === 0 || x === width - 1 || y === height - 1;
-        return Number(bord || couvertes.has(i) && !portes.has(i));
-    });
-    expect(collisions).toEqual(attendu);
 });
 
 it('le départ, les pas au doigt, l’allée de la forêt et les habitants restent sur des cases libres', () => {

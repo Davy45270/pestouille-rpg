@@ -111,3 +111,18 @@ Mesure au build, `main` puis la branche : `dist/` passe de 3 998 893 à 4 010 99
 passent de 2 114 542 à 2 123 937 (+9 395), le CSS de 16 698 à 19 204 (+2 506), le HTML et le manifeste prennent
 +202. Le plafond total gagne ces 12 103 octets et passe à 4 014 601 ; les plafonds des images et des scripts sont
 inchangés, car tous deux restent en dessous.
+
+## Village des planches du 21 novembre 2026
+
+Les vingt atlas du premier cercle ajoutent 860 362 octets de WebP. Le build
+précache leurs images et leurs métadonnées. Les références PNG restent dans
+`assets/export/`. Mesure avec `npm run build`, en octets.
+
+| Plafond | Avant | Mesuré | Nouveau plafond |
+| --- | ---: | ---: | ---: |
+| Total WebP | 1 746 050 | 2 585 866 | 2 585 866 |
+| Ensemble de `dist/` | 4 014 601 | 4 929 215 | 4 955 000 |
+| Images de `dist/` | 1 832 498 | 2 650 904 | 2 660 000 |
+| Scripts de `dist/` | 2 180 000 | 2 159 894 | 2 180 000 |
+
+Les plafonds de WebP par fichier reprennent le poids exact des fichiers livrés.

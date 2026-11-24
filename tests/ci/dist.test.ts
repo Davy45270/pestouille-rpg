@@ -43,7 +43,8 @@ export function cspProblems(index: string): string[] {
 // Il reste 3 951 983 o au total et 2 176 486 o de scripts, avec des marges de 0,20 % et 0,16 %.
 // Les neuf poses livrées et la fidélité des portraits ajoutent 42_498 octets au WebP.
 // Le jeu au doigt (gestes, gardes du HUD, caméra, journal) ajoute 12_103 octets de code : scripts +9_395, CSS +2_506.
-export const BUDGET = { totalBytes: 4_014_601, scriptBytes: 2_180_000, imageBytes: 1_832_498 };
+// Le village des planches ajoute 860 362 octets de WebP. Mesure du build et marges dans l’ADR.
+export const BUDGET = { totalBytes: 4_955_000, scriptBytes: 2_180_000, imageBytes: 2_660_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 

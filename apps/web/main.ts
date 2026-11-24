@@ -85,6 +85,7 @@ const view = new GameView(data, playableTiledMaps, () => {
         minEnemySize: Math.ceil(cadre.height * .22) + 1
     };
 });
+view.afficherCollisions = params.get('collisions') === '1';
 // Bandeaux du HUD : en exploration, l'en-tête, les cartes du groupe (jusqu'à l'en-tête) et le bas de l'écran sont des
 // gardes pleines, chaque bouton y ajoute une marge de 32 px ; la vue en tire de combien dépasser la carte.
 const MARGE_BOUTON = 32;
