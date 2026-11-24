@@ -187,6 +187,9 @@ export const landmarks: Readonly<Record<string, readonly string[]>> = {
     'temple.switches': ['levier', 'interrupteur-mural'], 'temple.key': ['coffre-dore'],
     'temple.antechamber': ['cristal-socle', 'parchemin'], 'temple.boss': ['grille']
 };
+/** Repères dessinés à côté de leur case (24/11) : le cristal de la source est un décor plein, posé sur une case murée
+ * deux cases à l'est du repère où le groupe s'arrête ; la case entre les deux reste dégagée. */
+export const decalageRepere: Readonly<Record<string, { x: number; y: number }>> = { 'forest.spring': { x: 2, y: 0 } };
 
 export const commands: Readonly<Record<string, readonly string[]>> = {
     attack: ['bouton-attaque', 'commande-attaque'], skills: ['bouton-competence', 'commande-competence'],

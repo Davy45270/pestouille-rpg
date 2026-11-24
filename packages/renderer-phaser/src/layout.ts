@@ -53,6 +53,44 @@ export function explorationFormation(x: number, count: number, bounds: { left: n
     };
 }
 
+type Regard = 'north' | 'south' | 'east' | 'west';
+const PAS_REGARD: Record<Regard, readonly [number, number]> = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+const DOS: Record<Regard, Regard> = { north: 'south', south: 'north', east: 'west', west: 'east' };
+
+/** Cases du groupe hors du village (arbitrage du 24/11) : Pestouille sur sa case, les suiveurs sur ses traces, puis
+ * derrière lui, une case libre tous les `pasCases`. Aucun suiveur ne s'arrête sur une case murée (« # »). */
+export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, regard: Regard, traces: readonly TilePoint[],
+    membres: number, pasCases: number): TilePoint[] {
+    const libre = ({ x, y }: TilePoint) => terrain[y]?.[x] !== undefined && terrain[y][x] !== '#';
+    const cle = ({ x, y }: TilePoint) => `${x},${y}`;
+    const voulu = 1 + Math.max(0, membres - 1) * pasCases;
+    const chemin: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
+    const vus = new Set([cle(meneur)]);
+    for (const trace of traces) {
+        const dernier = chemin[chemin.length - 1]!;
+        if (chemin.length >= voulu || Math.abs(trace.x - dernier.x) + Math.abs(trace.y - dernier.y) !== 1
+            || !libre(trace) || vus.has(cle(trace))) break;
+        chemin.push({ x: trace.x, y: trace.y });
+        vus.add(cle(trace));
+    }
+    let sens: Regard = DOS[regard];
+    if (chemin.length > 1) {
+        const [a, b] = [chemin[chemin.length - 2]!, chemin[chemin.length - 1]!];
+        sens = b.x > a.x ? 'east' : b.x < a.x ? 'west' : b.y > a.y ? 'south' : 'north';
+    }
+    while (chemin.length < voulu) {
+        const dernier = chemin[chemin.length - 1]!;
+        const suivant = ([sens, DOS[regard], 'west', 'east', 'north', 'south'] as const)
+            .map(vers => ({ vers, at: { x: dernier.x + PAS_REGARD[vers][0], y: dernier.y + PAS_REGARD[vers][1] } }))
+            .find(({ at }) => libre(at) && !vus.has(cle(at)));
+        if (!suivant) break;
+        chemin.push(suivant.at);
+        vus.add(cle(suivant.at));
+        sens = suivant.vers;
+    }
+    return Array.from({ length: membres }, (_, i) => chemin[Math.min(i * pasCases, chemin.length - 1)]!);
+}
+
 /** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case. */
 export function battleFormation(width: number, height: number, insets: { top: number; bottom: number; right?: number; minEnemySize?: number }, heroCount = 4) {
     const zoom = coverZoom(width, height, WIDTH, HEIGHT);
