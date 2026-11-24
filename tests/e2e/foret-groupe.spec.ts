@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test';
+import { ouvrir, type BoiteSprite } from './ecrans-outils';
+
+// Arbitrage du 24/11 : le cristal de la source est un décor plein (obstacle C0) ; la file du groupe ne le traverse
+// plus et aucun suiveur ne s'arrête sur une case murée.
+const recouvrement = (a: BoiteSprite, b: BoiteSprite) =>
+    Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x))
+    * Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+
+for (const [largeur, hauteur] of [[412, 488], [1280, 800]] as const) {
+    test(`[E1312] source en ${largeur}×${hauteur} : le cristal est visible, sans recouvrement par le groupe`, async ({ page }, info) => {
+        await page.setViewportSize({ width: largeur, height: hauteur });
+        await ouvrir(page, { id: 'source', chemin: '/?rejeu=source', attendre: '[data-lieu="foret"]' });
+        await expect.poll(() => page.evaluate(() => window.__cadresVisibles())).toContain('e03-objets/sprite-cristal');
+        const boites = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()))!;
+        expect(boites.landmarks.length, 'le cristal est relevé').toBeGreaterThan(0);
+        const cristal = boites.landmarks[0]!;
+        const heros = boites.units.filter(u => u.team === 'hero').map(u => ({ id: u.id, aire: recouvrement(cristal, u.affiche ?? u) }));
+        await info.attach(`source-${largeur}x${hauteur}`, { body: await page.screenshot(), contentType: 'image/png' });
+        expect(heros.filter(h => h.aire > 0), 'membres du groupe qui recouvrent le cristal').toEqual([]);
+        expect(boites.groupe?.filter(g => g.muree) ?? [], 'membres sur une case murée').toEqual([]);
+    });
+}
+
+test('[C0] marche dans la forêt : aucun membre du groupe ne s’arrête sur une case murée', async ({ page }, info) => {
+    test.skip(info.project.name !== 'clavier', 'marche au clavier');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ouvrir(page, { id: 'foret', chemin: '/?rejeu=foret', attendre: '[data-lieu="foret"]' });
+    const releve: string[] = [];
+    let pas = 0;
+    for (const touche of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowLeft',
+        'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowRight', 'ArrowRight'] as const) {
+        if (await page.locator('[data-lieu="foret"]').count() === 0 || await page.locator('[data-ecran=combat], [data-ecran=dialogue]').count()) break;
+        const avant = `${await page.locator('body').getAttribute('data-x')},${await page.locator('body').getAttribute('data-y')}`;
+        await page.keyboard.press(touche);
+        await expect.poll(async () => `${await page.locator('body').getAttribute('data-x')},${await page.locator('body').getAttribute('data-y')}`,
+            { timeout: 1_500 }).not.toBe(avant).catch(() => undefined);
+        const groupe = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()?.groupe)) ?? [];
+        expect(groupe.length, 'cases du groupe relevées').toBeGreaterThan(1);
+        releve.push(...groupe.filter(g => g.muree).map(g => `${touche} ${g.id} ${g.at.x},${g.at.y}`));
+        pas++;
+    }
+    expect(pas, 'pas joués dans la forêt').toBeGreaterThanOrEqual(6);
+    expect(releve, 'membres arrêtés sur une case murée').toEqual([]);
+});
