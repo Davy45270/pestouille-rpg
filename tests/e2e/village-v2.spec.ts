@@ -17,11 +17,11 @@ const PROPS_PLACE = ['fontaine', 'banc', 'lanterne', 'banniere-bleue', 'banniere
     'panneau-indicateur', 'pot-fleurs-rose', 'pot-fleurs-blanc'];
 
 type Case = { x: number; y: number };
-// Calque `sol` du village : 1 = allée pavée.
+// Calque `sol` du village : 1 = herbe, 2 = allée pavée, 3 = sous un mur (contrat de l'éditeur et de Sturgeon).
 const village = JSON.parse(readFileSync('content/tiled/village.json', 'utf8')) as { width: number; layers: { name: string; data: number[] }[] };
 const SOL_VILLAGE = village.layers.find(l => l.name === 'sol')!.data;
 const LARGEUR_VILLAGE = village.width;
-const SOL_ALLEE = 1;
+const SOL_ALLEE = 2;
 
 /**
  * Cases que le dessin des décors pleins occupe : centre ou l'un des quatre quarts de la case sur un pixel d'alpha ≥ 128

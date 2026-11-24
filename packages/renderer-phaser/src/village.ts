@@ -3,7 +3,7 @@ import { gridProjection } from './layout';
 
 export const TAILLE_CASE_VILLAGE = 24;
 export const TAILLE_HEROS_VILLAGE = 54;
-export const TUILE_PAVE = 1;
+export const TUILE_PAVE = 2;
 
 interface DecorVillage {
     id: string;
