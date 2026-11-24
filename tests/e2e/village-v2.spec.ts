@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { ecran, ouvrir, spritesScene } from './ecrans-outils';
 import { attendreArret, caseEcran, demarrer, toucher } from './outils';
-import { habitantsVillage } from '../../packages/renderer-phaser/src/village';
+import { habitantsVillage, mobilierVillage, piedDecor } from '../../packages/renderer-phaser/src/village';
 
 const FORMATS: readonly (readonly [number, number])[] = [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]];
 const BATIMENTS = ['auberge', 'temple-soigneur', 'forgeron', 'armurier', 'herboriste', 'puits', 'maison-paysan'];
@@ -111,9 +111,18 @@ test('[collisions] chaque case dessinée sous un décor plein est un mur, sauf s
     const traversables = occupees.filter(k => !mur(k) && !portes.includes(k));
     expect(traversables, 'cases « sol » dont l’image contient une façade, un toit ou un décor plein').toEqual([]);
     const W = terrain[0]!.length, H = terrain.length;
+    // C0 étendue : le pied d'un mobilier qui dépasse du sol est dessiné (le mobilier en couvre au moins le quart), même
+    // là où l'alpha échantillonné est mince ; une poche coupée du départ est murée sans être dessinée : aucun de ses murs ne borde une case libre.
+    const pieds = new Set(mobilierVillage().flatMap(d => {
+        const frames = (JSON.parse(readFileSync(`public/assets/${d.atlas}.json`, 'utf8')) as { frames: Record<string, { frame: { w: number; h: number } }> }).frames;
+        return piedDecor(d, frames[`sprite-${d.id}`]!.frame).map(c => `${c.x},${c.y}`);
+    }));
     const invisibles: string[] = [];
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-        if (terrain[y]![x] === '#' && !occupees.includes(`${x},${y}`)) invisibles.push(`${x},${y}`);
+        const k = `${x},${y}`;
+        // Un mur que le joueur peut heurter (voisin d'une case libre) doit se voir ; une poche murée n'en a aucun voisin libre.
+        const heurtable = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => terrain[y + dy!]?.[x + dx!] === '.');
+        if (terrain[y]![x] === '#' && !occupees.includes(k) && !pieds.has(k) && heurtable) invisibles.push(k);
     }
     expect(invisibles, 'murs intérieurs sans dessin (mur invisible)').toEqual([]);
 });
