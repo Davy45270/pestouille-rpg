@@ -252,3 +252,70 @@ test.describe('au clavier (même chemin que la manette), en 412×488 : on ne tra
         expect(obstacles, 'au moins une direction bute sur un obstacle').toBeGreaterThan(0);
     });
 });
+
+/**
+ * Sol du village relevé sur la capture, hors des décors pleins et des personnages : énergie de gradient moyenne (|Δ| de
+ * luminance entre pixels voisins) des cases libres (« . ») ; cases, libres ou murs, couvertes à moitié de « brique orange ».
+ */
+async function solCapture(page: Page): Promise<{ energies: number[]; orange: string[] }> {
+    const png = (await page.screenshot()).toString('base64');
+    return page.evaluate(async png => {
+        const t = window.__PESTOUILLE_RPG_TEST__!;
+        const g = t.grilleEcran()!, terrain = t.terrain()!;
+        const r = t.boites()!, dom = document.querySelector('#scene canvas')!.getBoundingClientRect();
+        const couverts = [...t.decorsPleins(), ...r.units.map(u => ({
+            x: dom.x + u.x * dom.width / r.width, y: dom.y + u.y * dom.height / r.height,
+            width: u.width * dom.width / r.width, height: u.height * dom.height / r.height
+        }))];
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const c = document.createElement('canvas');
+        c.width = image.width; c.height = image.height;
+        const ctx = c.getContext('2d', { willReadFrequently: true })!;
+        ctx.drawImage(image, 0, 0);
+        const k = image.width / innerWidth;
+        const energies: number[] = [], orange: string[] = [];
+        for (let y = 0; y < terrain.length; y++) for (let x = 0; x < terrain[0]!.length; x++) {
+            const bx = g.gauche + x * g.largeurCase, by = g.haut + y * g.hauteurCase;
+            if (bx < dom.x || by < dom.y + 140 || bx + g.largeurCase > dom.right || by + g.hauteurCase > dom.bottom - 60) continue;
+            if (couverts.some(b => bx < b.x + b.width && b.x < bx + g.largeurCase && by < b.y + b.height && b.y < by + g.hauteurCase)) continue;
+            const w = Math.floor(g.largeurCase * k), h = Math.floor(g.hauteurCase * k);
+            const d = ctx.getImageData(Math.round(bx * k), Math.round(by * k), w, h).data;
+            const lum = (i: number) => .299 * d[i]! + .587 * d[i + 1]! + .114 * d[i + 2]!;
+            let somme = 0, n = 0, briques = 0;
+            for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+                const p = (j * w + i) * 4;
+                if (d[p]! > 190 && d[p + 1]! < 130 && d[p + 2]! < 90) briques++;
+                if (i + 1 < w) { somme += Math.abs(lum(p + 4) - lum(p)); n++; }
+                if (j + 1 < h) { somme += Math.abs(lum(p + 4 * w) - lum(p)); n++; }
+            }
+            if (terrain[y]![x] === '.') energies.push(somme / n);
+            if (briques > w * h / 2) orange.push(`${x},${y}`);
+        }
+        return { energies, orange };
+    }, png);
+}
+
+for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const) {
+    test(`[A3 sol] village en ${largeur}×${hauteur} : herbe douce, place pavée de la planche, aucune bande de briques`, async ({ page }) => {
+        await page.setViewportSize({ width: largeur, height: hauteur });
+        await ouvrir(page, ecran('village'));
+        const cles = await spritesScene(page);
+        expect(cles, 'dallage rond de la planche sous la place').toContain('dalle-ronde');
+        const { energies, orange } = await solCapture(page);
+        expect(energies.length, 'cases de sol libres relevées').toBeGreaterThan(8);
+        const triees = [...energies].sort((a, b) => a - b);
+        const mediane = triees[Math.floor(triees.length / 2)]!;
+        // Herbe de tuiles v1 à 199caf7+lot 2 passe 1 : 25 ; sol peint de la forêt : 6 à 8.
+        expect(mediane, 'énergie de gradient médiane du sol (herbe sans damier criard)').toBeLessThanOrEqual(12);
+        expect(orange, 'cases de sol couvertes de briques orange').toEqual([]);
+    });
+}
+
+test('[A3 lisière] le village est bordé d’arbres des planches, qui sont des décors pleins', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ouvrir(page, ecran('village'));
+    const arbres = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.decorsPleins().filter(d => d.cadre === 'sprite-arbre').length);
+    expect(arbres, 'arbres de la planche « arbre du village » en décor plein').toBeGreaterThanOrEqual(12);
+});
