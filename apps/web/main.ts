@@ -287,6 +287,21 @@ function versClient(box: { x: number; y: number; width: number; height: number }
     return { x: rect.left + box.x * sx, y: rect.top + box.y * sy, width: box.width * sx, height: box.height * sy };
 }
 
+function grilleEcran() {
+    const grille = ready ? view.grilleCanevas() : null;
+    if (!grille) return null;
+    const { x: gauche, y: haut, width: largeurCase, height: hauteurCase } = versClient(grille);
+    return { gauche, haut, largeurCase, hauteurCase };
+}
+
+function echelles() {
+    if (!ready) return [];
+    const rect = view.game.canvas.getBoundingClientRect(), camera = view.cameras.main;
+    return view.echellesCanevas().map(({ cle, atlas, x, y }) => ({
+        cle, atlas, echelle: Math.max(x * rect.width / camera.width, y * rect.height / camera.height)
+    }));
+}
+
 function meneurEcran(): TilePoint | null {
     if (!ready) return null;
     const leader = view.spriteBoxes().units.find(unit => unit.id === data.presentation?.leader);
@@ -597,6 +612,8 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
         carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
     carteRefusee: () => carteRefusee ?? null,
+    grilleEcran, echelles,
+    decorsPleins: () => ready ? view.decorsPleinsCanevas().map(decor => ({ ...decor, ...versClient(decor) })) : [],
     caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
     /** Ce qui empêche un toucher d'agir (lecture seule, pour les diagnostics des tests). */
     bloqueurs: () => Object.entries({ partie: !state, pret: !ready, cinematique: intro.open, fiche: panel.ficheOuverte, menu: panel.menuOuvert, souffle: Boolean(souffleFige) }).filter(([, v]) => v).map(([k]) => k)

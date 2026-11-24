@@ -184,15 +184,42 @@ export class GameView extends Phaser.Scene {
         return { x: scrollX, y: scrollY, zoom };
     }
 
+    private boiteCanevas(box: { x: number; y: number; width: number; height: number }) {
+        const matrice = this.cameras.main.matrixCombined;
+        const hautGauche = matrice.transformPoint(box.x, box.y);
+        const basDroite = matrice.transformPoint(box.x + box.width, box.y + box.height);
+        return { x: hautGauche.x, y: hautGauche.y, width: basDroite.x - hautGauche.x, height: basDroite.y - hautGauche.y };
+    }
+
+    grilleCanevas() {
+        const projection = this.projection;
+        if (!projection) return null;
+        return this.boiteCanevas({ x: projection.bounds.left, y: projection.bounds.top,
+            width: projection.cellWidth, height: projection.cellHeight });
+    }
+
+    decorsPleinsCanevas() {
+        return (this.village?.pleins ?? []).map(({ decor, sprite }) => ({
+            id: decor.id, atlas: sprite.texture.key, cadre: sprite.frame.name, miroir: sprite.flipX,
+            ...this.boiteCanevas(sprite.getBounds()), portes: decor.porte ? [{ ...decor.porte.at }] : []
+        }));
+    }
+
+    echellesCanevas() {
+        if (!this.projection) return [];
+        return this.children.list.flatMap(sprite => {
+            if (!(sprite instanceof Phaser.GameObjects.Sprite) || !sprite.visible || !sprite.texture.key.startsWith('v2-')) return [];
+            const { width, height } = this.boiteCanevas(sprite.getBounds());
+            return [{ cle: sprite.frame.name, atlas: sprite.texture.key,
+                x: width / sprite.frame.realWidth, y: height / sprite.frame.realHeight }];
+        });
+    }
+
     spriteBoxes() {
         const camera = this.cameras.main;
         const units = this.battleSprites.length ? this.battleSprites
             : Array.from(this.partySprites, ([id, sprite]) => ({ id, sprite, team: 'hero' as const }));
-        const bounds = (box: Phaser.Geom.Rectangle) => {
-            const topLeft = camera.matrixCombined.transformPoint(box.left, box.top);
-            const bottomRight = camera.matrixCombined.transformPoint(box.right, box.bottom);
-            return { x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
-        };
+        const bounds = (box: Phaser.Geom.Rectangle) => this.boiteCanevas(box);
         const unitSprites = new Set(units.map(({ sprite }) => sprite));
         return {
             width: camera.width, height: camera.height,
