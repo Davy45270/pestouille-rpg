@@ -126,3 +126,15 @@ précache leurs images et leurs métadonnées. Les références PNG restent dans
 | Scripts de `dist/` | 2 180 000 | 2 159 894 | 2 180 000 |
 
 Les plafonds de WebP par fichier reprennent le poids exact des fichiers livrés.
+
+La finition ajoute les atlas du dallage et de la lisière et ramène trois atlas à
+des cadres natifs. Le sol d’herbe est généré à la création de la scène. La
+livraison gagne 31 632 octets de WebP. Les plafonds d’images et de taille totale
+gagnent ces mêmes 31 632 octets.
+
+| Plafond | Mesuré (octets) | Nouveau plafond (octets) |
+| --- | ---: | ---: |
+| Total WebP | 2 617 498 | 2 617 498 |
+| Ensemble de `dist/` | 4 967 121 | 4 986 632 |
+| Images de `dist/` | 2 682 536 | 2 691 632 |
+| Scripts de `dist/` | 2 164 247 | 2 180 000 |

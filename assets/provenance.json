@@ -8025,6 +8025,110 @@
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   },
   {
+   "id": "sprite-arbre",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    152,
+    174,
+    1139,
+    65
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-barriere",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    109,
+    87,
+    1385,
+    897
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-souche",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    75,
+    51,
+    1424,
+    454
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-dalle-grise",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    136,
+    84,
+    419,
+    905
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
    "id": "sprite-armurier",
    "origine": "planche",
    "planche": "maison_fabricant_armures.png",
@@ -8155,6 +8259,58 @@
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   },
   {
+   "id": "sprite-dalle-ronde",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    136,
+    92,
+    1241,
+    410
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place-sol.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-dalle-carree",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    134,
+    82,
+    754,
+    411
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place-sol.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
    "id": "sprite-fontaine",
    "origine": "planche",
    "planche": "place_village.png",
@@ -8178,7 +8334,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    117,
+    117
+   ]
   },
   {
    "id": "sprite-banc",
@@ -8204,7 +8364,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    101,
+    101
+   ]
   },
   {
    "id": "sprite-lanterne",
@@ -8230,7 +8394,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    120,
+    120
+   ]
   },
   {
    "id": "sprite-banniere-bleue",
@@ -8256,7 +8424,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    108,
+    108
+   ]
   },
   {
    "id": "sprite-banniere-rouge",
@@ -8282,7 +8454,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    108,
+    108
+   ]
   },
   {
    "id": "sprite-panneau-affichage",
@@ -8308,7 +8484,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    105,
+    105
+   ]
   },
   {
    "id": "sprite-etal",
@@ -8334,7 +8514,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    98,
+    98
+   ]
   },
   {
    "id": "sprite-caisses",
@@ -8360,7 +8544,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    128,
+    128
+   ]
   },
   {
    "id": "sprite-panneau-indicateur",
@@ -8386,7 +8574,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    113,
+    113
+   ]
   },
   {
    "id": "sprite-pot-fleurs-rose",
@@ -8412,7 +8604,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    73,
+    73
+   ]
   },
   {
    "id": "sprite-pot-fleurs-blanc",
@@ -8438,7 +8634,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    78,
+    78
+   ]
   },
   {
    "id": "sprite-cochon-moine-soigneur-bas-repos-a",
@@ -8464,7 +8664,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
   },
   {
    "id": "sprite-cochon-moine-soigneur-bas-repos-b",
@@ -8490,7 +8694,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
   },
   {
    "id": "sprite-cochon-moine-soigneur-bas-repos-c",
@@ -8516,7 +8724,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
   },
   {
    "id": "sprite-cochon-moine-soigneur-bas-repos-d",
@@ -8542,7 +8754,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
   },
   {
    "id": "sprite-corbeau-saltimbanque-bas-repos-a",
@@ -8568,7 +8784,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
   },
   {
    "id": "sprite-corbeau-saltimbanque-bas-repos-b",
@@ -8594,7 +8814,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
   },
   {
    "id": "sprite-corbeau-saltimbanque-bas-repos-c",
@@ -8620,7 +8844,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
   },
   {
    "id": "sprite-corbeau-saltimbanque-bas-repos-d",
@@ -8646,7 +8874,11 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
   },
   {
    "id": "sprite-enfant-renard-bas-repos-a",
@@ -9738,6 +9970,25 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-temple-soigneur.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "village-herbe",
+   "origine": "texture générée à partir de la palette de la planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    152,
+    174,
+    1139,
+    65
+   ],
+   "transformations": [
+    "moyenne des verts opaques du cadre sprite-arbre",
+    "mélange avec un gris neutre",
+    "quatre sinusoïdes périodiques, texture 128 × 128"
+   ],
+   "recette": "docs/content-provenance/illustrations.md",
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   }
  ],

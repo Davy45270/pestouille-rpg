@@ -3,7 +3,7 @@ import { gridProjection } from './layout';
 
 export const TAILLE_CASE_VILLAGE = 24;
 export const TAILLE_HEROS_VILLAGE = 54;
-export const TUILE_HERBE = 4;
+export const TUILE_PAVE = 1;
 
 interface DecorVillage {
     id: string;
@@ -19,6 +19,37 @@ function facade(id: string, x: number, y: number, porte?: DecorVillage['porte'],
 
 function mobilier(id: string, x: number, y: number, taille: number): DecorVillage {
     return { id, atlas: 'v2-place', ancre: { x, y }, taille };
+}
+
+function lisiere(id: string, x: number, y: number, taille: number): DecorVillage {
+    return { id, atlas: 'v2-arbre-village', ancre: { x, y }, taille };
+}
+
+const arbresBordure: readonly (readonly [number, number, number])[] = [
+    // Au nord, laisser le puits dégagé entre les deux groupes.
+    [1.8, 2.4, 116], [5.1, 1.05, 111], [8.6, 1.15, 122], [12.3, 1.05, 105],
+    [20.3, 2.2, 114], [24.1, 2.5, 124], [27.7, 2.7, 117], [31.1, 2.9, 125],
+    [0.15, 6.8, 122], [-.95, 10.65, 110], [-.85, 14.65, 121], [0.05, 18.7, 114], [0.6, 22.5, 125],
+    // La couronne du premier arbre au sud de la sortie commence après l’allée.
+    [31.85, 6.8, 120], [31.9, 10.75, 115], [31.75, 18.6, 120], [31.8, 22.7, 117],
+    [3.9, 26.7, 126], [7.6, 26.8, 118], [11.25, 27.1, 128], [15.2, 27.8, 124],
+    [19.1, 26.8, 117], [22.9, 26.9, 125], [26.65, 26.7, 118], [30, 26.8, 126]
+];
+
+/** Prolonge les bois dans les marges visibles de la caméra, hors de la grille jouable. */
+export function boisHorsCarte({ width, height }: { width: number; height: number }): DecorVillage[] {
+    const arbres: DecorVillage[] = [];
+    for (let y = -4; y <= height + 8; y += 4) {
+        for (let x = -12; x <= width + 12; x += 4) {
+            const rangPair = y % 8 === 0;
+            const ancreX = x + (rangPair ? .6 : -.6);
+            const ancreY = y - .35 * Number(rangPair);
+            if (ancreX <= -2.7 || ancreX >= width + 2.7 || ancreY <= 0 || ancreY >= height + 6) {
+                arbres.push(lisiere('arbre', ancreX, ancreY, rangPair ? 125 : 118));
+            }
+        }
+    }
+    return arbres;
 }
 
 export const decorsVillage: readonly DecorVillage[] = [
@@ -37,7 +68,11 @@ export const decorsVillage: readonly DecorVillage[] = [
     mobilier('etal', 14.5, 18.5, 69),
     mobilier('caisses', 16.6, 18.5, 42),
     mobilier('pot-fleurs-rose', 17.5, 14.6, 42),
-    mobilier('panneau-indicateur', 28.5, 14.9, 44)
+    mobilier('panneau-indicateur', 28.5, 14.9, 44),
+    ...arbresBordure.map(([x, y, taille]) => lisiere('arbre', x, y, taille)),
+    lisiere('barriere', 30.65, 11.95, 53),
+    lisiere('barriere', 30.6, 14.25, 53),
+    lisiere('souche', 2.4, 19.3, 40)
 ];
 
 interface HabitantVillage { id: string; at: TilePoint; lieu?: string }
@@ -57,6 +92,11 @@ export const habitantsVillage: readonly HabitantVillage[] = [
     { id: 'garde-renard', at: { x: 22, y: 9 }, lieu: 'village.forge' },
     { id: 'villageoise-lemurienne', at: { x: 18, y: 15 } }
 ];
+
+export function cadreHabitant(id: string) {
+    const atlas = `v2-pnj-${id}`;
+    return { atlas, pose: `${id}-bas-repos-a`, animation: `${atlas}/${id}/idle` };
+}
 
 export function projectionVillage(map: { width: number; height: number }) {
     return gridProjection(map, { left: 0, top: 0, width: map.width * TAILLE_CASE_VILLAGE, height: map.height * TAILLE_CASE_VILLAGE });

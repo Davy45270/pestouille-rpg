@@ -3035,6 +3035,96 @@
    ]
   },
   {
+   "fichier": "assets/export/v2-arbre-village.json",
+   "sha256": "279aaa8eb1a0900ec8a4bc6ae1a13056778a8ed19715c355c2111f53daf53a98",
+   "octets": 1219,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-arbre-village.manifest.json",
+   "sha256": "50477c4a67bbe0d3ca56e5133e6d2ac2cfd02e148061c6284d8c2273789215c0",
+   "octets": 547,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-arbre-village.png",
+   "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "octets": 105398,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-arbre-village.json",
+   "sha256": "279aaa8eb1a0900ec8a4bc6ae1a13056778a8ed19715c355c2111f53daf53a98",
+   "octets": 1219,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-arbre-village.webp",
+   "sha256": "5425583f8c05b0dec660e6c2e0001586110274fc3e3cdfed05d35715cd295d74",
+   "octets": 32432,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
    "fichier": "assets/export/v2-armurier.json",
    "sha256": "b5c27085f34ae7e0072330bc1991d45f457d99b1263b1356d18846a96ceee680",
    "octets": 455,
@@ -3485,9 +3575,99 @@
    "cadres": 1
   },
   {
+   "fichier": "assets/export/v2-place-sol.json",
+   "sha256": "11f4bee98c0497607fce689d962211d1d3ed85181a63d0d92cf12c2a73178e9c",
+   "octets": 718,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/v2-place-sol.manifest.json",
+   "sha256": "b1d18c39830b38ec492becff8392bc998815c9b6c9c82f8dfae7cc4ce326fd59",
+   "octets": 491,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/v2-place-sol.png",
+   "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd",
+   "octets": 51919,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "public/assets/v2-place-sol.json",
+   "sha256": "11f4bee98c0497607fce689d962211d1d3ed85181a63d0d92cf12c2a73178e9c",
+   "octets": 718,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "public/assets/v2-place-sol.webp",
+   "sha256": "a7c2ca9d96433df8c3d5c2cd5117087c727e53e0fe297f14c24f8f9f1181f28e",
+   "octets": 19580,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
    "fichier": "assets/export/v2-place.json",
-   "sha256": "12a618a7616fcc3c2b4cc264ec7f1213de85f4a869f57887326676d7420f83aa",
-   "octets": 3049,
+   "sha256": "b34560b9c39518a4c09ff942f0dbd5476a5b7350a8f22139a76663cfcae3ddd8",
+   "octets": 3033,
    "origine": [
     "planche"
    ],
@@ -3522,8 +3702,8 @@
   },
   {
    "fichier": "assets/export/v2-place.png",
-   "sha256": "d4a3a60f6041bcafd21116f08748f07dedf492e0b808d28800e6b30b735fe0ac",
-   "octets": 267480,
+   "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "octets": 194400,
    "origine": [
     "planche"
    ],
@@ -3540,8 +3720,8 @@
   },
   {
    "fichier": "public/assets/v2-place.json",
-   "sha256": "12a618a7616fcc3c2b4cc264ec7f1213de85f4a869f57887326676d7420f83aa",
-   "octets": 3049,
+   "sha256": "b34560b9c39518a4c09ff942f0dbd5476a5b7350a8f22139a76663cfcae3ddd8",
+   "octets": 3033,
    "origine": [
     "planche"
    ],
@@ -3558,8 +3738,8 @@
   },
   {
    "fichier": "public/assets/v2-place.webp",
-   "sha256": "a1f1e47b8936d5c63e9f81bd7de0c87462c299d27678978a328aafd21bb0a7d6",
-   "octets": 85812,
+   "sha256": "54f8997d83cd7973c3ca36fb680ccc1090fcf7cbabd31ab227f9b51ec7f4a6b4",
+   "octets": 66930,
    "origine": [
     "planche"
    ],
@@ -3576,7 +3756,7 @@
   },
   {
    "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.json",
-   "sha256": "d0e5379725e2292224769737b247433a9244f021e533688c11c398f1903f06e7",
+   "sha256": "3f2c1373363c24f197914c64371eccae80e765414215a66ad7528f2f0bf6acfd",
    "octets": 1311,
    "origine": [
     "planche"
@@ -3612,8 +3792,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.png",
-   "sha256": "e16b3c6932a9401e0f1dc045222a9cae2b27f600e78b8ed718a2793f4d343e92",
-   "octets": 62474,
+   "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
+   "octets": 55811,
    "origine": [
     "planche"
    ],
@@ -3630,7 +3810,7 @@
   },
   {
    "fichier": "public/assets/v2-pnj-cochon-moine-soigneur.json",
-   "sha256": "d0e5379725e2292224769737b247433a9244f021e533688c11c398f1903f06e7",
+   "sha256": "3f2c1373363c24f197914c64371eccae80e765414215a66ad7528f2f0bf6acfd",
    "octets": 1311,
    "origine": [
     "planche"
@@ -3648,8 +3828,8 @@
   },
   {
    "fichier": "public/assets/v2-pnj-cochon-moine-soigneur.webp",
-   "sha256": "7280f9b9b2dbd48d79f8d327efed9178e6c114abaa45d1c50a2a262d08f24ba9",
-   "octets": 22704,
+   "sha256": "15669701aa9f6319d36e2f3e87ef2cd1d20ac271fe20404485b99a3c2b24f37b",
+   "octets": 21570,
    "origine": [
     "planche"
    ],
@@ -3666,7 +3846,7 @@
   },
   {
    "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.json",
-   "sha256": "6974cbd1693146279fb4c41ab01d901e3c6c6090a79457ea46f875f42f33c55f",
+   "sha256": "c4cf4b3abb18a7a5eb4c19df2ba2269de4fb8e52ce0508c324b210458bca83ac",
    "octets": 1306,
    "origine": [
     "planche"
@@ -3702,8 +3882,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.png",
-   "sha256": "6e2bc8f1a66967beceb66ae458d2239c8f00d73fa7e14b742cdbab8090770982",
-   "octets": 55262,
+   "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
+   "octets": 54325,
    "origine": [
     "planche"
    ],
@@ -3720,7 +3900,7 @@
   },
   {
    "fichier": "public/assets/v2-pnj-corbeau-saltimbanque.json",
-   "sha256": "6974cbd1693146279fb4c41ab01d901e3c6c6090a79457ea46f875f42f33c55f",
+   "sha256": "c4cf4b3abb18a7a5eb4c19df2ba2269de4fb8e52ce0508c324b210458bca83ac",
    "octets": 1306,
    "origine": [
     "planche"
@@ -3738,8 +3918,8 @@
   },
   {
    "fichier": "public/assets/v2-pnj-corbeau-saltimbanque.webp",
-   "sha256": "0e39e816113ef7b8de907801c244e1e1622a98d24672ac76377a4d0f8a9dadbf",
-   "octets": 17704,
+   "sha256": "35f3e981c2883646475ecd654e7bf0f05f6f2ca061ffb176bdd83cf96ffe5ad2",
+   "octets": 17340,
    "origine": [
     "planche"
    ],

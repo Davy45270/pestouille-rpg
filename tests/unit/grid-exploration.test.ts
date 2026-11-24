@@ -10,7 +10,7 @@ const walk = (state: GameState, to: TilePoint) => step(state, data, { type: 'wal
 
 it('le moteur oriente Pestouille à chaque pas cardinal et conserve sa pose sans déplacement', () => {
     const map = data.maps!.village_lucioles_overworld!;
-    const start = { ...newGame(data, 'orientation'), grid: { mapId: map.id, at: map.spawn } };
+    const start = { ...newGame(data, 'orientation'), grid: { mapId: map.id, at: { x: 20, y: 12 } } };
     const origin = gridPosition(start, data)!;
     const cases: [number, number, Facing][] = [[0, -1, 'north'], [0, 1, 'south'], [-1, 0, 'west'], [1, 0, 'east']];
     for (const [dx, dy, facing] of cases) {
@@ -132,14 +132,14 @@ it('dans le sanctuaire, pousser déplace le groupe sur le plan et la clé verrou
 it('une recrue visible se joint au groupe seulement sur sa case', () => {
     const start = newGame(data, 'rencontre');
     const inn = data.mapLocations!['village.inn']!;
-    const approach = { ...start, grid: { mapId: inn.mapId, at: { x: inn.at.x, y: inn.at.y + 2 } } };
-    const nearby = walk(approach, { x: inn.at.x, y: inn.at.y + 1 });
+    const approach = { ...start, grid: { mapId: inn.mapId, at: { x: inn.at.x - 2, y: inn.at.y } } };
+    const nearby = walk(approach, { x: inn.at.x - 1, y: inn.at.y });
     expect(nearby.node).toBe('village.place');
     expect(nearby.party.map(member => member.id)).not.toContain('lila');
     const arrived = walk(nearby, inn.at);
     expect(arrived.node).toBe('village.inn');
     expect(arrived.party.map(member => member.id)).toContain('lila');
-    expect(step(arrived, data, { type: 'walk', to: { x: inn.at.x, y: inn.at.y + 1 } }).state.party).toEqual(arrived.party);
+    expect(step(arrived, data, { type: 'walk', to: { x: inn.at.x - 1, y: inn.at.y } }).state.party).toEqual(arrived.party);
 });
 
 it('[E307] les trois trajets depuis la place recrutent les héros avec leur réplique et avancent la quête', () => {

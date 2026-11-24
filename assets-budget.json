@@ -1,5 +1,5 @@
 {
-  "totalWebpOctets": 2585866,
+  "totalWebpOctets": 2617498,
   "maxWebpOctets": {
     "e03-interface.webp": 22136,
     "e03-menu.webp": 4656,
@@ -30,9 +30,9 @@
     "v2-forgeron.webp": 71342,
     "v2-herboriste.webp": 91424,
     "v2-maison-paysan.webp": 78174,
-    "v2-place.webp": 85812,
-    "v2-pnj-cochon-moine-soigneur.webp": 22704,
-    "v2-pnj-corbeau-saltimbanque.webp": 17704,
+    "v2-place.webp": 66930,
+    "v2-pnj-cochon-moine-soigneur.webp": 21570,
+    "v2-pnj-corbeau-saltimbanque.webp": 17340,
     "v2-pnj-enfant-renard.webp": 20338,
     "v2-pnj-garde-renard.webp": 17898,
     "v2-pnj-garde-zebre.webp": 18172,
@@ -44,10 +44,12 @@
     "v2-pnj-villageoise-lemurienne.webp": 17486,
     "v2-pnj-zebre-cuisinier.webp": 16082,
     "v2-puits.webp": 71626,
-    "v2-temple-soigneur.webp": 72558
+    "v2-temple-soigneur.webp": 72558,
+    "v2-arbre-village.webp": 32432,
+    "v2-place-sol.webp": 19580
   },
   "raisons": {
-    "totalWebpOctets": "Somme des WebP livrés, dont 860362 octets pour les vingt atlas du village.",
+    "totalWebpOctets": "Somme des WebP livrés, dont 891994 octets pour les vingt-deux atlas du village.",
     "m02-fonds.webp": "Le niveau 40 est le premier réglage uniforme conforme. Le poids passe de 101 580 à 120 636 o. SSIM min. sur blanc et noir de 0,98416 à 0,99400, et de 0,97954 à 0,99239 avec la méthode de la barrière.",
     "pestouille-east.webp": "Détourage et projection depuis le PNG original, WebP quasi sans perte au niveau 80. Poids livré de 54378 à 54990 octets.",
     "p02-pestouille.webp": "Ajout du jet de flamme découpé sur la planche 02. Poids livré de 78308 à 80116 octets.",

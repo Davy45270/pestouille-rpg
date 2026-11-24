@@ -6,8 +6,8 @@ import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, fac
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, attaques, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
-import { boiteDecorVillage, decorsVillage, habitantsVillage, projectionVillage, TAILLE_CASE_VILLAGE,
-    TAILLE_HEROS_VILLAGE, TUILE_HERBE } from './village';
+import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
+    TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
@@ -137,8 +137,7 @@ export class GameView extends Phaser.Scene {
         const planche = tuile.get('__BASE');
         // Le premier cadre nommé reste la planche entière pour les tilesets Phaser.
         tuile.add('planches', 0, 0, 0, planche.width, planche.height);
-        const taille = 16;
-        tuile.add('foret-sol', 0, (TUILE_HERBE - 1) * taille, 0, taille, taille);
+        this.preparerTexturesTerrain();
         for (const atlas of atlases) {
             this.profils.set(atlas.key, profilsPestouille(this.textures, atlas));
             if (this.textures.exists(atlas.key)) {
@@ -165,6 +164,32 @@ export class GameView extends Phaser.Scene {
             this.scale.off(Phaser.Scale.Events.RESIZE, resize);
         });
         this.ready();
+    }
+
+    private preparerTexturesTerrain(): void {
+        const herbe = this.textures.createCanvas('village-herbe', 128, 128)!;
+        const pixels = herbe.context.createImageData(herbe.width, herbe.height);
+        for (let y = 0; y < herbe.height; y++) {
+            for (let x = 0; x < herbe.width; x++) {
+                const u = 2 * Math.PI * x / herbe.width, v = 2 * Math.PI * y / herbe.height;
+                const grain = 5 * Math.sin(u + 2 * v) + 3 * Math.sin(3 * u - v)
+                    + 2 * Math.sin(11 * u + 7 * v) + 2 * Math.sin(19 * u - 13 * v);
+                const i = (y * herbe.width + x) * 4;
+                pixels.data[i] = 98 + grain;
+                pixels.data[i + 1] = 121 + grain;
+                pixels.data[i + 2] = 58 + grain;
+                pixels.data[i + 3] = 255;
+            }
+        }
+        herbe.putData(pixels, 0, 0).update();
+        if (!this.afficherCollisions) return;
+        // Le moteur Canvas dessine directement les pixels de la texture.
+        if (this.game.renderer.type === Phaser.CANVAS) {
+            this.textures.createCanvas('collision-mur', 1, 1)!.setPixel(0, 0, 255, 0, 0);
+            this.textures.createCanvas('collision-porte', 1, 1)!.setPixel(0, 0, 0, 255, 0);
+        } else {
+            this.textures.get('__WHITE').add('collision-pixel', 0, 0, 0, 1, 1);
+        }
     }
 
     visibleSprites(): { cle: string; miroir: boolean }[] {
@@ -503,7 +528,8 @@ export class GameView extends Phaser.Scene {
             const largeur = bounds.width + 2 * margeX, hauteur = bounds.height + haut + bas + 2 * margeY;
             camera.setBounds(gauche, sommet, largeur, hauteur);
             // Le champ d’herbe recouvre aussi les marges de la caméra sur les grands écrans.
-            this.village?.herbe.setPosition(gauche - 16, sommet - 16).setSize(Math.ceil(largeur) + 32, Math.ceil(hauteur) + 32);
+            this.village?.herbe.setPosition(gauche - 16, sommet - 16)
+                .setTilePosition(gauche - 16, sommet - 16).setSize(Math.ceil(largeur) + 32, Math.ceil(hauteur) + 32);
             // La caméra vise la case de Pestouille, pas sa silhouette : sur la place, le groupe est dessiné plus bas
             // (premier plan) et la case au-dessus de lui passerait sous le bandeau.
             const decal = (marges.haut - marges.bas) / 2 / camera.zoom + (rowY - (y + 3));
@@ -515,16 +541,19 @@ export class GameView extends Phaser.Scene {
 
     private dessinerCollisions(terrain: readonly string[], portes: readonly TilePoint[], projection: ReturnType<typeof mapProjection>): void {
         const { bounds, cellWidth, cellHeight } = projection;
-        const calque = this.add.graphics().setDepth(Number.MAX_SAFE_INTEGER);
-        const casePleine = (x: number, y: number): void => {
-            calque.fillRect(bounds.left + x * cellWidth, bounds.top + y * cellHeight, cellWidth, cellHeight);
+        const canvas = this.game.renderer.type === Phaser.CANVAS;
+        const casePleine = (x: number, y: number, porte: boolean): void => {
+            const cle = canvas ? (porte ? 'collision-porte' : 'collision-mur') : '__WHITE';
+            const sprite = this.add.sprite(bounds.left + x * cellWidth, bounds.top + y * cellHeight, cle,
+                canvas ? undefined : 'collision-pixel')
+                .setOrigin(0).setDisplaySize(cellWidth, cellHeight).setAlpha(porte ? .50 : .35)
+                .setDepth(Number.MAX_SAFE_INTEGER);
+            if (!canvas) sprite.setTint(porte ? 0x00ff00 : 0xff0000);
         };
-        calque.fillStyle(0xff0000, .35);
         for (const [y, ligne] of terrain.entries()) {
-            for (let x = 0; x < ligne.length; x++) if (ligne[x] === '#') casePleine(x, y);
+            for (let x = 0; x < ligne.length; x++) if (ligne[x] === '#') casePleine(x, y, false);
         }
-        calque.fillStyle(0x00ff00, .50);
-        for (const { x, y } of portes) casePleine(x, y);
+        for (const { x, y } of portes) casePleine(x, y, true);
     }
 
     private dessinerFond(region: string, tiled: Phaser.Tilemaps.Tilemap) {
@@ -543,35 +572,36 @@ export class GameView extends Phaser.Scene {
     private dessinerVillage(tiled: Phaser.Tilemaps.Tilemap, terrain: readonly string[]) {
         const editee = tiled.getObjectLayer('obstacles') !== null;
         const sol = tiled.getLayer('sol')!;
-        // Quatre tuiles de la planche par case, à 12 px chacune. Les indices de l’atlas commencent à zéro.
-        const data = sol.data.flatMap(row => {
-            const tiles = row.flatMap(tile => {
-                const index = tile.index > 0 ? tile.index - 1 : TUILE_HERBE - 1;
-                return [index, index];
-            });
-            return [tiles, tiles];
-        });
-        const tuiles = this.make.tilemap({ data, tileWidth: 16, tileHeight: 16 });
-        const planches = tuiles.addTilesetImage('planches', 'planches-tuiles', 16, 16, 0, 0, 0)!;
-        const couche = tuiles.createLayer(0, planches).setScale(TAILLE_CASE_VILLAGE / 32).setDepth(-2);
-        const herbe = this.add.tileSprite(0, 0, 16, 16, 'planches-tuiles', 'foret-sol')
-            .setOrigin(0).setDepth(-3).setTileScale(TAILLE_CASE_VILLAGE / 32);
-        const pleins = editee ? [] : decorsVillage.map(decor => {
+        const herbe = this.add.tileSprite(0, 0, 128, 128, 'village-herbe').setOrigin(0).setDepth(-4);
+        const { point } = projectionVillage(tiled);
+        const solPave = sol.data.flatMap(ligne => ligne.filter(tuile => tuile.index === TUILE_PAVE).map(({ x, y }) => {
+            const [px, py] = point({ x, y });
+            return this.sprite('dalle-carree', px, py - 5, 36, 'v2-place-sol').setOrigin(.5).setDepth(-2);
+        }));
+        const fontaine = decorsVillage.find(decor => decor.id === 'fontaine')!;
+        const { x, y } = fontaine.ancre;
+        if (!editee) solPave.push(this.sprite('dalle-ronde', x * TAILLE_CASE_VILLAGE, y * TAILLE_CASE_VILLAGE - 20,
+            136, 'v2-place-sol').setOrigin(.5).setDepth(-1));
+        const poserDecor = (decor: (typeof decorsVillage)[number]) => {
             const { key, frame, atlas } = texture(decor.id, decor.atlas);
             const boite = boiteDecorVillage(decor, atlas!.frames[frame!]!.frame);
             const sprite = this.add.sprite(boite.baseX, boite.baseY, key, frame).setOrigin(.5, 1)
                 .setScale(boite.scale).setDepth(boite.baseY);
             return { decor, sprite };
-        });
-        const { point } = projectionVillage(tiled);
+        };
+        const pleins = editee ? [] : decorsVillage.map(poserDecor);
+        const bois = editee ? [] : boisHorsCarte(tiled).map(decor => poserDecor(decor).sprite.setDepth(-3));
         const habitants = habitantsVillage.filter(({ at }) => terrain[at.y]?.[at.x] === '.').map(({ id, at, lieu }) => {
             const [x, y] = point(at);
-            const atlas = `v2-pnj-${id}`;
-            const sprite = this.sprite(`${id}-bas-repos-a`, x, y, 54, atlas).setDepth(y);
-            if (!this.reduced) sprite.play(`${atlas}/${id}/idle`);
+            const { atlas, pose, animation } = cadreHabitant(id);
+            const sprite = this.sprite(pose, x, y, TAILLE_HEROS_VILLAGE, atlas).setDepth(y);
+            if (!this.reduced) {
+                this.suivreAnimation(sprite, () => { this.tailleHeros(sprite, TAILLE_HEROS_VILLAGE, false, 1); });
+                sprite.play(animation);
+            }
             return { sprite, lieu };
         });
-        return { objets: [couche, herbe, ...pleins.map(p => p.sprite), ...habitants.map(h => h.sprite)],
+        return { objets: [herbe, ...solPave, ...bois, ...pleins.map(p => p.sprite), ...habitants.map(h => h.sprite)],
             herbe, pleins, habitants, reduced: this.reduced };
     }
 
