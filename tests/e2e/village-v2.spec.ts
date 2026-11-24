@@ -221,7 +221,7 @@ test.describe('au doigt, en 412×488 : on ne traverse jamais un obstacle', () =>
 });
 
 test.describe('au clavier (même chemin que la manette), en 412×488 : on ne traverse jamais un obstacle', () => {
-    test.skip(({ isMobile }) => Boolean(isMobile), 'flèches : projet clavier seulement');
+    test.skip(({ isMobile }) => isMobile, 'flèches : projet clavier seulement');
     test.use({ viewport: { width: 412, height: 488 } });
 
     test('[collisions] foncer dans chaque direction depuis le départ : arrêt sur la case libre avant l’obstacle', async ({ page }, info) => {
