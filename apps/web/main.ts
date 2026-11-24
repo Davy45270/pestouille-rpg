@@ -16,7 +16,7 @@ import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
 import { clearSave, loadSave, writeSave } from './store';
 import { directionDominante } from './gestes';
-import { cibleCase, routeVers } from './pilotage';
+import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
@@ -574,7 +574,7 @@ async function boot(): Promise<void> {
         start.addEventListener('click', () => { title.hidden = true; lancerIntroduction(); });
         resume.addEventListener('click', () => {
             if (!saved) return;
-            try { state = deserialize(saved); panel.log(['Partie reprise.']); }
+            try { state = recalerSauvegardeVillage(deserialize(saved), data); panel.log(['Partie reprise.']); }
             catch (error) {
                 state = startGame();
                 panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);

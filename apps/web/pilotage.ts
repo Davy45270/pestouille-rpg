@@ -44,3 +44,14 @@ export function routeVers(state: GameState, data: GameData, lieu: string): GridA
     if (state.battle || !from || !goal || !map || goal.mapId !== map.id) return undefined;
     return samePoint(from.at, goal.at) ? [] : marche(data, map, from.at, goal.at);
 }
+
+/** Une sauvegarde du village peut précéder les nouvelles façades. Reprendre à son dernier repère libre. */
+export function recalerSauvegardeVillage(state: GameState, data: GameData): GameState {
+    const position = state.grid;
+    if (!position || position.mapId !== data.mapLocations?.['village.place']?.mapId) return state;
+    const map = data.maps?.[position.mapId];
+    if (!map || map.terrain[position.at.y]?.[position.at.x] === '.') return state;
+    const repere = data.mapLocations[state.node];
+    const at = repere?.mapId === map.id && map.terrain[repere.at.y]?.[repere.at.x] === '.' ? repere.at : map.spawn;
+    return { ...state, grid: { mapId: map.id, at: { ...at } } };
+}
