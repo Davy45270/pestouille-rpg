@@ -113,7 +113,9 @@ function poserGardes(): void {
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
         if (bas) rects.push({ ...bas, bottom: zone.bottom });
         // Le résumé du volet « Premiers pas » est un bouton : Chromium y attire un toucher voisin, comme vers les autres.
-        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary')) {
+        // Le journal aussi (mesuré le 24/11 en 412×488, polices de la CI : un toucher 4 px au-dessus de son bord partait
+        // au journal, et la case visée ne répondait pas).
+        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary, #journal')) {
             rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
         }
     }

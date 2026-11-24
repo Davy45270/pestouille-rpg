@@ -2,7 +2,7 @@
 // `test.fail()` tant que l'exigence n'est pas codée ; le jour où elle l'est, le test passe, test.fail le fait rougir :
 // retirer alors `test.fail()` et remplacer « [Exxx à coder] » par « [Exxx] ».
 // Le marqueur « [Exxx à coder] » n'est volontairement pas « [Exxx] » : un oracle ne doit pas compter comme preuve.
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { DELAI_REJEU } from './ecrans-outils';
 import { activer, demarrer, ouvrirMenu, pas } from './outils';
 
@@ -46,17 +46,46 @@ test('[E505][E507] la caméra d’exploration suit le héros', async ({ page }, 
     const camera = () => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.camera() ?? null);
     const depart = await camera();
     expect(depart, 'crochet de test camera() exposé par la scène').not.toBeNull();
-    const boite = await page.locator('#scene').boundingBox();
-    expect(boite).not.toBeNull();
-    if (boite && depart) {
-        const pleinCadre = Math.max(boite.width / 960, boite.height / 540);
-        expect(depart.zoom, 'cadrage plus serré que le fond entier').toBeGreaterThan(pleinCadre);
-    }
+    // Village v2 (lot 2) : plus de fond de 960×540 à cadrer, la scène est à l'échelle native (zoom 1, aucune image
+    // agrandie, A2). L'intention demeure : la caméra suit le héros, et le monde dessiné (village et bois) remplit toute la
+    // scène, au départ comme après les pas (P18) : aucune bande du fond vide de Phaser (#131f33) n'apparaît.
+    expect(depart?.zoom, 'échelle native du village').toBe(1);
+    expect(await fondVide(page), 'scène remplie au départ').toBe(0);
     for (let i = 0; i < 4; i++) {
         await pas(page, info, 'right');
     }
-    await expect.poll(async () => (await camera())?.x).not.toBe(depart?.x);
+    // La caméra est bornée au village : si le village entier tient en largeur dans la scène (grand écran), il reste
+    // entièrement visible et la caméra n'a pas à bouger ; sinon, elle suit le héros vers la droite.
+    const tient = await page.evaluate(() => {
+        const g = window.__PESTOUILLE_RPG_TEST__!.grilleEcran()!, terrain = window.__PESTOUILLE_RPG_TEST__!.terrain()!;
+        const scene = document.querySelector('#scene')!.getBoundingClientRect();
+        return g.gauche >= scene.left - 1 && g.gauche + terrain[0]!.length * g.largeurCase <= scene.right + 1;
+    });
+    if (tient) expect((await camera())?.x, 'village entier visible : caméra immobile').toBe(depart?.x);
+    else await expect.poll(async () => (await camera())?.x, { message: 'la caméra suit le héros' }).not.toBe(depart?.x);
+    expect(await fondVide(page), 'scène remplie après les pas').toBe(0);
 });
+
+/** Lignes et colonnes de la scène peintes à 95 % ou plus de la couleur de fond de Phaser (#131f33) : des bandes vides,
+ * hors du monde dessiné. Un pixel sombre isolé d'un décor ne compte pas. */
+async function fondVide(page: Page): Promise<number> {
+    const png = (await page.locator('#scene canvas').screenshot({ animations: 'disabled' })).toString('base64');
+    return page.evaluate(async png => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const c = document.createElement('canvas');
+        c.width = image.width; c.height = image.height;
+        const ctx = c.getContext('2d', { willReadFrequently: true })!;
+        ctx.drawImage(image, 0, 0);
+        const { width: l, height: h } = c, d = ctx.getImageData(0, 0, l, h).data;
+        const fond = (x: number, y: number) => { const i = 4 * (y * l + x); return Math.abs(d[i]! - 0x13) + Math.abs(d[i + 1]! - 0x1f) + Math.abs(d[i + 2]! - 0x33) <= 6; };
+        let bandes = 0;
+        for (let y = 0; y < h; y++) { let n = 0; for (let x = 0; x < l; x++) if (fond(x, y)) n++; if (n >= .95 * l) bandes++; }
+        for (let x = 0; x < l; x++) { let n = 0; for (let y = 0; y < h; y++) if (fond(x, y)) n++; if (n >= .95 * h) bandes++; }
+        return bandes;
+    }, png);
+}
 
 test('[E306][E386] les cinq gestes du village sont cochés après leur réalisation', async ({ page }, info) => {
     await demarrer(page, info);
