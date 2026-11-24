@@ -479,10 +479,10 @@ export class GameView extends Phaser.Scene {
         const pas = heroSize + 6;
         const longueurRangee = (membres - 1) * pas;
         const sensRangee = x + longueurRangee + heroSize / 2 <= bounds.left + bounds.width ? 1 : -1;
-        // Hors du village (24/11) : Pestouille sur sa case, les suiveurs sur ses traces, jamais sur une case murée.
+        // Dans la forêt (24/11) : Pestouille sur sa case, les suiveurs sur ses traces, jamais sur une case murée.
         const meneurId = this.gameData.presentation?.leader ?? s.party[0]?.id;
         const ordre = [...s.party].sort((a, b) => Number(b.id === meneurId) - Number(a.id === meneurId));
-        const file = auVillage || plaza ? undefined : fileDuGroupe(map.terrain, position.at, this.facing, this.tracesMeneur,
+        const file = auVillage || plaza || region !== 'forest' ? undefined : fileDuGroupe(map.terrain, position.at, this.facing, this.tracesMeneur,
             s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight });
         const caseDe = (index: number) => file?.[ordre.indexOf(s.party[index]!)];
         const xs = file?.map(at => point(at)[0]) ?? [];

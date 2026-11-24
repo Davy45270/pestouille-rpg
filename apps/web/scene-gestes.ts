@@ -33,6 +33,10 @@ export function brancherGestes(scene: HTMLElement, peutToucher: () => boolean,
         fin();
         glisser();
     };
+    // Un toucher qui fait marcher le groupe peut engager un combat avant que le navigateur ne synthétise son « click » :
+    // ce clic tomberait alors sur la commande de combat apparue sous le doigt (clic fantôme, 24/11). La scène se pilote
+    // aux événements pointer : le clic synthétisé après un toucher sur la scène est supprimé.
+    scene.addEventListener('touchend', event => { if (event.cancelable) event.preventDefault(); }, { passive: false });
     scene.addEventListener('pointercancel', annuler);
     scene.addEventListener('lostpointercapture', annuler);
 }
