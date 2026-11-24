@@ -27,7 +27,8 @@
     166,
     616
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 88
   },
   {
    "id": "cochon-moine-soigneur-bas-repos-b",
@@ -37,7 +38,8 @@
     229,
     616
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 88
   },
   {
    "id": "cochon-moine-soigneur-bas-repos-c",
@@ -47,7 +49,8 @@
     298,
     616
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 88
   },
   {
    "id": "cochon-moine-soigneur-bas-repos-d",
@@ -57,7 +60,8 @@
     367,
     616
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 88
   }
  ]
 }

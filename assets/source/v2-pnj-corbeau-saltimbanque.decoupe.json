@@ -27,7 +27,8 @@
     160,
     615
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 95
   },
   {
    "id": "corbeau-saltimbanque-bas-repos-b",
@@ -37,7 +38,8 @@
     230,
     615
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 95
   },
   {
    "id": "corbeau-saltimbanque-bas-repos-c",
@@ -47,7 +49,8 @@
     298,
     615
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 95
   },
   {
    "id": "corbeau-saltimbanque-bas-repos-d",
@@ -57,7 +60,8 @@
     367,
     615
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 95
   }
  ]
 }

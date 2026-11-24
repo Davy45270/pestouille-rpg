@@ -16,7 +16,8 @@
     896,
     488
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 117
   },
   {
    "id": "banc",
@@ -26,7 +27,8 @@
     757,
     603
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 101
   },
   {
    "id": "lanterne",
@@ -36,7 +38,8 @@
     867,
     588
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 120
   },
   {
    "id": "banniere-bleue",
@@ -46,7 +49,8 @@
     975,
     597
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 108
   },
   {
    "id": "banniere-rouge",
@@ -56,7 +60,8 @@
     1050,
     597
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 108
   },
   {
    "id": "panneau-affichage",
@@ -67,7 +72,8 @@
     596
    ],
    "ancre": "bas",
-   "modele": "u2netp"
+   "modele": "u2netp",
+   "taille": 105
   },
   {
    "id": "etal",
@@ -78,7 +84,8 @@
     606
    ],
    "ancre": "bas",
-   "modele": "u2netp"
+   "modele": "u2netp",
+   "taille": 98
   },
   {
    "id": "caisses",
@@ -98,7 +105,8 @@
     1463,
     588
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 113
   },
   {
    "id": "pot-fleurs-rose",
@@ -108,7 +116,8 @@
     1283,
     505
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 73
   },
   {
    "id": "pot-fleurs-blanc",
@@ -118,7 +127,8 @@
     1363,
     503
    ],
-   "ancre": "bas"
+   "ancre": "bas",
+   "taille": 78
   }
  ]
 }
