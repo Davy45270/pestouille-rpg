@@ -11,6 +11,8 @@ interface DecorVillage {
     ancre: TilePoint;
     taille: number;
     porte?: { id: string; at: TilePoint };
+    /** Case devant la porte dessinée du bâtiment, où arrive l'allée pavée qui le relie à la place (24/11). */
+    entree?: TilePoint;
     /** Mobilier : posé à plat (dalle, tapis, fleurs au ras du sol), donc franchissable. Absent : il dépasse du sol. */
     plat?: boolean;
 }
@@ -68,9 +70,9 @@ export const decorsVillage: readonly DecorVillage[] = [
     facade('temple-soigneur', 13.7, 10.95, { id: 'village.clinic', at: { x: 13, y: 10 } }, 144),
     // Décaler la façade d’un quart de pixel pour éviter d’échantillonner un bord de pixel après projection.
     facade('forgeron', 22.49, 8.95, { id: 'village.forge', at: { x: 22, y: 8 } }),
-    facade('auberge', 24.5, 18.35, { id: 'village.inn', at: { x: 22, y: 16 } }, 136),
-    facade('armurier', 10.8, 22.6, undefined),
-    facade('herboriste', 5.8, 16.5, undefined),
+    { ...facade('auberge', 24.5, 18.35, { id: 'village.inn', at: { x: 22, y: 16 } }, 136), entree: { x: 24, y: 18 } },
+    { ...facade('armurier', 10.8, 22.6, undefined), entree: { x: 14, y: 21 } },
+    { ...facade('herboriste', 5.8, 16.5, undefined), entree: { x: 7, y: 17 } },
     facade('puits', 16.5, 2.95, { id: 'enter_dungeon', at: { x: 16, y: 2 } }, 114),
     mobilier('fontaine', 16.7, 10.9, 68),
     mobilier('banc', 13.4, 14.8, 53),
@@ -85,7 +87,7 @@ export const decorsVillage: readonly DecorVillage[] = [
     mobilier('pot-fleurs-blanc', 28.5, 20.95, 38),
     // Un objet par bâtiment, repère de son identité : tonneau de l'auberge, chaudron de l'herboriste, pot du paysan.
     objet('tonneau', 26.5, 18.95, 34),
-    objet('chaudron', 4.5, 17.95, 36),
+    objet('chaudron', 3.5, 18.95, 36),
     objet('pot', 3.5, 8.95, 30),
     // Dalles posées à plat : franchissables.
     sol('dalle-carree', 24.5, 20.2, 40),
@@ -108,7 +110,7 @@ export const habitantsVillage: readonly HabitantVillage[] = [
     { id: 'girafe-barde', atlas: 'v2-pnj-girafe-barde', pose: 'girafe-barde-bas-repos-a', animation: 'girafe-barde/idle', at: { x: 21, y: 16 }, lieu: 'village.inn' },
     { id: 'zebre-cuisinier', atlas: 'v2-pnj-zebre-cuisinier', pose: 'zebre-cuisinier-bas-repos-a', animation: 'zebre-cuisinier/idle', at: { x: 21, y: 17 } },
     { id: 'garde-zebre', atlas: 'v2-pnj-garde-zebre', pose: 'garde-zebre-bas-repos-a', animation: 'garde-zebre/idle', at: { x: 30, y: 12 }, lieu: 'village.forest_gate' },
-    { id: 'paysanne-renard', atlas: 'v2-pnj-paysanne-renard', pose: 'paysanne-renard-bas-repos-a', animation: 'paysanne-renard/idle', at: { x: 6, y: 17 } },
+    { id: 'paysanne-renard', atlas: 'v2-pnj-paysanne-renard', pose: 'paysanne-renard-bas-repos-a', animation: 'paysanne-renard/idle', at: { x: 6, y: 18 } },
     { id: 'paysan-zebre', atlas: 'v2-pnj-paysan-zebre', pose: 'paysan-zebre-bas-repos-a', animation: 'paysan-zebre/idle', at: { x: 14, y: 22 } },
     { id: 'enfant-renard', atlas: 'v2-pnj-enfant-renard', pose: 'enfant-renard-bas-repos-a', animation: 'enfant-renard/idle', at: { x: 11, y: 15 } },
     { id: 'garde-renard', atlas: 'v2-pnj-garde-renard', pose: 'garde-renard-bas-repos-a', animation: 'garde-renard/idle', at: { x: 22, y: 9 }, lieu: 'village.forge' },

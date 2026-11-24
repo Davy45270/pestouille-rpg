@@ -153,3 +153,29 @@ it('les dalles posées à plat sont franchissables, les repères des bâtiments 
     expect(pres('chaudron', 'herboriste')).toBeLessThanOrEqual(2.5);
     expect(pres('pot', 'maison-paysan')).toBeLessThanOrEqual(2.5);
 });
+
+it('une allée pavée continue relie la porte de chaque bâtiment à la place', () => {
+    // Arbitrage du 24/11 : aucun bâtiment ne flotte sur l'herbe. BFS sur les cases « allée » (sol = 2, case libre) depuis
+    // la case devant la porte dessinée (`entree`), sinon depuis la porte déclarée ; la place est la case de départ (16,12).
+    const sol = carte.layers.find(layer => layer.name === 'sol')!.data!;
+    const allee = (x: number, y: number) => sol[cle(x, y)] === 2 && collisions[cle(x, y)] === 0;
+    const place = cle(16, 12);
+    expect(allee(16, 12)).toBe(true);
+    const relies = new Set([place]), file = [place];
+    while (file.length) {
+        const i = file.shift()!, x = i % width, y = Math.floor(i / width);
+        for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as const) {
+            if (nx >= 0 && ny >= 0 && nx < width && ny < height && allee(nx, ny) && !relies.has(cle(nx, ny))) {
+                relies.add(cle(nx, ny)); file.push(cle(nx, ny));
+            }
+        }
+    }
+    const batiments = decorsVillage.filter(d => d.atlas.startsWith('v2-') && (d.porte || d.entree));
+    expect(batiments.map(d => d.id).sort()).toEqual(['armurier', 'auberge', 'forgeron', 'herboriste', 'maison-paysan', 'puits', 'temple-soigneur']);
+    const flottants = batiments.filter(d => {
+        const { x, y } = d.entree ?? d.porte!.at;
+        return ![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => relies.has(cle(x + dx!, y + dy!)));
+    }).map(d => d.id);
+    expect(flottants, 'bâtiments sans allée jusqu’à la place').toEqual([]);
+});
+
