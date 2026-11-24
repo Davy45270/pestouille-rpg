@@ -1,0 +1,124 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "place_village.png",
+ "marge": 3,
+ "taille": 128,
+ "detoure": true,
+ "modele": "fond:30",
+ "unique": true,
+ "elements": [
+  {
+   "id": "fontaine",
+   "boite": [
+    117,
+    100,
+    896,
+    488
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "banc",
+   "boite": [
+    101,
+    75,
+    757,
+    603
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "lanterne",
+   "boite": [
+    91,
+    120,
+    867,
+    588
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "banniere-bleue",
+   "boite": [
+    69,
+    108,
+    975,
+    597
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "banniere-rouge",
+   "boite": [
+    59,
+    108,
+    1050,
+    597
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "panneau-affichage",
+   "boite": [
+    89,
+    105,
+    1118,
+    596
+   ],
+   "ancre": "bas",
+   "modele": "u2netp"
+  },
+  {
+   "id": "etal",
+   "boite": [
+    94,
+    98,
+    1215,
+    606
+   ],
+   "ancre": "bas",
+   "modele": "u2netp"
+  },
+  {
+   "id": "caisses",
+   "boite": [
+    142,
+    86,
+    1312,
+    608
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "panneau-indicateur",
+   "boite": [
+    57,
+    113,
+    1463,
+    588
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "pot-fleurs-rose",
+   "boite": [
+    73,
+    71,
+    1283,
+    505
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "pot-fleurs-blanc",
+   "boite": [
+    78,
+    73,
+    1363,
+    503
+   ],
+   "ancre": "bas"
+  }
+ ]
+}

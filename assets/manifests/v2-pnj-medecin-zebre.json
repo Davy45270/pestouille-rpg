@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-medecin-zebre",
+ "source": "assets/source/v2-pnj-medecin-zebre.decoupe.json",
+ "atlas": "public/assets/v2-pnj-medecin-zebre.png",
+ "frames": "public/assets/v2-pnj-medecin-zebre.json",
+ "pixelScale": 1,
+ "palette": "medecin_zebre.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "medecin-zebre/idle"
+ ],
+ "tags": {
+  "medecin-zebre/idle": {
+   "frames": [
+    "sprite-medecin-zebre-bas-repos-a",
+    "sprite-medecin-zebre-bas-repos-b",
+    "sprite-medecin-zebre-bas-repos-c",
+    "sprite-medecin-zebre-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-medecin-zebre-bas-repos-a",
+  "sprite-medecin-zebre-bas-repos-b",
+  "sprite-medecin-zebre-bas-repos-c",
+  "sprite-medecin-zebre-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-maison-paysan",
+ "source": "assets/source/v2-maison-paysan.decoupe.json",
+ "atlas": "public/assets/v2-maison-paysan.png",
+ "frames": "public/assets/v2-maison-paysan.json",
+ "pixelScale": 1,
+ "palette": "maison_paysan.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-maison-paysan"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

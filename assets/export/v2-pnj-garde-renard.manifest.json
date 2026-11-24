@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-garde-renard",
+ "source": "assets/source/v2-pnj-garde-renard.decoupe.json",
+ "atlas": "public/assets/v2-pnj-garde-renard.png",
+ "frames": "public/assets/v2-pnj-garde-renard.json",
+ "pixelScale": 1,
+ "palette": "garde_renard.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "garde-renard/idle"
+ ],
+ "tags": {
+  "garde-renard/idle": {
+   "frames": [
+    "sprite-garde-renard-bas-repos-a",
+    "sprite-garde-renard-bas-repos-b",
+    "sprite-garde-renard-bas-repos-c",
+    "sprite-garde-renard-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-garde-renard-bas-repos-a",
+  "sprite-garde-renard-bas-repos-b",
+  "sprite-garde-renard-bas-repos-c",
+  "sprite-garde-renard-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

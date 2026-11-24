@@ -1,0 +1,22 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "maison_fabricant_armes.png",
+ "marge": 0,
+ "taille": 320,
+ "detoure": true,
+ "modele": "u2netp",
+ "unique": true,
+ "elements": [
+  {
+   "id": "forgeron",
+   "boite": [
+    380,
+    440,
+    20,
+    0
+   ],
+   "ancre": "bas"
+  }
+ ]
+}

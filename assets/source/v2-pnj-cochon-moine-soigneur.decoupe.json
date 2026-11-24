@@ -1,0 +1,63 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "cochon_moine_soigneur.png",
+ "marge": 2,
+ "taille": 96,
+ "detoure": true,
+ "modele": "fond:40",
+ "unique": true,
+ "animations": {
+  "cochon-moine-soigneur/idle": {
+   "frames": [
+    "cochon-moine-soigneur-bas-repos-a",
+    "cochon-moine-soigneur-bas-repos-b",
+    "cochon-moine-soigneur-bas-repos-c",
+    "cochon-moine-soigneur-bas-repos-d"
+   ],
+   "fps": 4
+  }
+ },
+ "elements": [
+  {
+   "id": "cochon-moine-soigneur-bas-repos-a",
+   "boite": [
+    63,
+    88,
+    166,
+    616
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-repos-b",
+   "boite": [
+    69,
+    88,
+    229,
+    616
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-repos-c",
+   "boite": [
+    67,
+    88,
+    298,
+    616
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-repos-d",
+   "boite": [
+    64,
+    88,
+    367,
+    616
+   ],
+   "ancre": "bas"
+  }
+ ]
+}

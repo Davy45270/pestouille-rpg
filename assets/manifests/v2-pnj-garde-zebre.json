@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-garde-zebre",
+ "source": "assets/source/v2-pnj-garde-zebre.decoupe.json",
+ "atlas": "public/assets/v2-pnj-garde-zebre.png",
+ "frames": "public/assets/v2-pnj-garde-zebre.json",
+ "pixelScale": 1,
+ "palette": "garde_zebre.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "garde-zebre/idle"
+ ],
+ "tags": {
+  "garde-zebre/idle": {
+   "frames": [
+    "sprite-garde-zebre-bas-repos-a",
+    "sprite-garde-zebre-bas-repos-b",
+    "sprite-garde-zebre-bas-repos-c",
+    "sprite-garde-zebre-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-garde-zebre-bas-repos-a",
+  "sprite-garde-zebre-bas-repos-b",
+  "sprite-garde-zebre-bas-repos-c",
+  "sprite-garde-zebre-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

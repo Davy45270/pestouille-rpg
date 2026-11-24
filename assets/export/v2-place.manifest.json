@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-place",
+ "source": "assets/source/v2-place.decoupe.json",
+ "atlas": "public/assets/v2-place.png",
+ "frames": "public/assets/v2-place.json",
+ "pixelScale": 1,
+ "palette": "place_village.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-banc",
+  "sprite-banniere-bleue",
+  "sprite-banniere-rouge",
+  "sprite-caisses",
+  "sprite-etal",
+  "sprite-fontaine",
+  "sprite-lanterne",
+  "sprite-panneau-affichage",
+  "sprite-panneau-indicateur",
+  "sprite-pot-fleurs-blanc",
+  "sprite-pot-fleurs-rose"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

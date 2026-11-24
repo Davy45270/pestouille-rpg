@@ -1,0 +1,63 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "garde_renard.png",
+ "marge": 2,
+ "taille": 96,
+ "detoure": true,
+ "modele": "fond:40",
+ "unique": true,
+ "animations": {
+  "garde-renard/idle": {
+   "frames": [
+    "garde-renard-bas-repos-a",
+    "garde-renard-bas-repos-b",
+    "garde-renard-bas-repos-c",
+    "garde-renard-bas-repos-d"
+   ],
+   "fps": 4
+  }
+ },
+ "elements": [
+  {
+   "id": "garde-renard-bas-repos-a",
+   "boite": [
+    64,
+    131,
+    165,
+    596
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "garde-renard-bas-repos-b",
+   "boite": [
+    60,
+    129,
+    236,
+    596
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "garde-renard-bas-repos-c",
+   "boite": [
+    59,
+    129,
+    306,
+    595
+   ],
+   "ancre": "bas"
+  },
+  {
+   "id": "garde-renard-bas-repos-d",
+   "boite": [
+    59,
+    128,
+    373,
+    595
+   ],
+   "ancre": "bas"
+  }
+ ]
+}

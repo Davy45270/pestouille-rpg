@@ -1,0 +1,22 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "temple_soigneur.png",
+ "marge": 0,
+ "taille": 320,
+ "detoure": true,
+ "modele": "u2netp",
+ "unique": true,
+ "elements": [
+  {
+   "id": "temple-soigneur",
+   "boite": [
+    390,
+    435,
+    6,
+    2
+   ],
+   "ancre": "bas"
+  }
+ ]
+}
