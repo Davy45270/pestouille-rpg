@@ -329,7 +329,7 @@ export class GameView extends Phaser.Scene {
         return image.setScale(coverZoom(WIDTH, HEIGHT, image.width, image.height));
     }
 
-    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void }): void {
+    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
         this.projection = undefined;
@@ -627,7 +627,7 @@ export class GameView extends Phaser.Scene {
             herbe, pleins, habitants, reduced: this.reduced };
     }
 
-    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void }): void {
+    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         const battle = s.battle;
         if (!battle) return;
         this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
@@ -716,9 +716,13 @@ export class GameView extends Phaser.Scene {
                 sprite.setPosition(WIDTH / 2 + (pivotX - camera.width / 2) / zoom, HEIGHT / 2 + (pivotY - camera.height / 2) / zoom);
                 this.tailleHeros(sprite, size / zoom, pestouille);
             };
-            const enemySlots = enemies.map(({ boss }, i) => formation.enemy(i, boss, enemies.length));
+            // Pendant le vol du souffle, les survivants tiennent déjà leur place d'après l'impact : un ennemi touché au doigt
+            // pendant le vol ne saute pas ailleurs quand la formation se recentre. Les vaincus restent à leur place d'avant.
+            const survivants = vol?.survivants ? enemies.filter(e => vol.survivants!.includes(e.id)) : enemies;
+            const finales = new Map(survivants.map((e, i) => [e, formation.enemy(i, e.boss, survivants.length)]));
+            const enemySlots = enemies.map((e, i) => finales.get(e) ?? formation.enemy(i, e.boss, enemies.length));
             enemies.forEach(({ sprite }, i) => { place(sprite, enemySlots[i]!)(); });
-            const rapprochement = avanceRangee(formation.hero(0), enemySlots);
+            const rapprochement = avanceRangee(formation.hero(0), finales.size ? [...finales.values()] : enemySlots);
             heroes.forEach((sprite, i) => {
                 const slot = formation.hero(i);
                 placements.set(sprite, place(sprite, { ...slot, bottom: slot.bottom - rapprochement }, sprite === leader));

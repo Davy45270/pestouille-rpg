@@ -402,7 +402,8 @@ function dispatch(action: GameAction): boolean {
         // Le vol part de la scène précédente. Le prochain rendu peut le remplacer sans bloquer une commande.
         const numero = String(++numeroSouffle);
         panneau.dataset.souffle = numero;
-        view.render(previous, action, r.events, { fige: false, impact: () => {
+        const survivants = state.battle?.units.filter(u => u.team === 'enemy' && u.hp > 0).map(u => u.id) ?? [];
+        view.render(previous, action, r.events, { fige: false, survivants, impact: () => {
             if (panneau.dataset.souffle !== numero) return;
             delete panneau.dataset.souffle;
             view.render(state, undefined, r.events);
