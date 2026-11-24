@@ -251,7 +251,8 @@ export class GameView extends Phaser.Scene {
     }
 
     decorsPleinsCanevas() {
-        return (this.village?.pleins ?? []).map(({ decor, sprite }) => ({
+        // Une dalle posée à plat n'est pas un décor plein : on marche dessus.
+        return (this.village?.pleins ?? []).filter(({ decor }) => !decor.plat).map(({ decor, sprite }) => ({
             id: decor.id, atlas: sprite.texture.key, cadre: sprite.frame.name, miroir: sprite.flipX,
             ...this.boiteCanevas(sprite.getBounds()), portes: decor.porte ? [{ ...decor.porte.at }] : []
         }));
@@ -607,15 +608,17 @@ export class GameView extends Phaser.Scene {
         const poserDecor = (decor: (typeof decorsVillage)[number]) => {
             const { key, frame, atlas } = texture(decor.id, decor.atlas);
             const boite = boiteDecorVillage(decor, atlas!.frames[frame!]!.frame);
+            // Un décor posé à plat (dalle) reste sous les personnages, avec le sol.
             const sprite = this.add.sprite(boite.baseX, boite.baseY, key, frame).setOrigin(.5, 1)
-                .setScale(boite.scale).setDepth(boite.baseY);
+                .setScale(boite.scale).setDepth(decor.plat ? -1 : boite.baseY);
             return { decor, sprite };
         };
         const pleins = editee ? [] : decorsVillage.map(poserDecor);
         const bois = editee ? [] : boisHorsCarte(tiled).map(decor => poserDecor(decor).sprite.setDepth(-3));
-        const habitants = habitantsVillage.filter(({ at }) => terrain[at.y]?.[at.x] === '.').map(({ id, at, lieu }) => {
+        const habitants = habitantsVillage.filter(({ at }) => terrain[at.y]?.[at.x] === '.').map(habitant => {
+            const { at, lieu } = habitant;
             const [x, y] = point(at);
-            const { atlas, pose, animation } = cadreHabitant(id);
+            const { atlas, pose, animation } = cadreHabitant(habitant);
             const sprite = this.sprite(pose, x, y, TAILLE_HEROS_VILLAGE, atlas).setDepth(y);
             if (!this.reduced) {
                 this.suivreAnimation(sprite, () => { this.tailleHeros(sprite, TAILLE_HEROS_VILLAGE, false, 1); });

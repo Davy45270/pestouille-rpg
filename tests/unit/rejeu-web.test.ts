@@ -53,7 +53,9 @@ describe('écrans de contrôle', () => {
             'camp-inventaire': state.node === 'forest.camp' && !state.battle,
             'roncier-rejetons': !!state.battle?.units.some(u => u.id.startsWith('rejeton') && u.hp > 0),
             'boss-menace': !!state.battle?.telegraph,
-            clinique: state.node === 'village.clinic'
+            clinique: state.node === 'village.clinic',
+            // Écran de capture à la source (E1312, 24/11) : le cristal de la source y est à l'écran.
+            source: state.node === 'forest.spring' && !state.battle
         };
         expect(reached[etape]).toBe(true);
     });

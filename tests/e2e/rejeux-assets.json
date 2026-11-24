@@ -581,5 +581,13 @@
     "elements": [
       "m01-heros/sprite-pestouille-cote-f"
     ]
+  },
+  {
+    "id": "source",
+    "chemin": "/?rejeu=source",
+    "attendre": "[data-lieu=foret]",
+    "elements": [
+      "e03-objets/sprite-cristal"
+    ]
   }
 ]

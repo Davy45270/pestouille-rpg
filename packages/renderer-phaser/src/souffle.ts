@@ -13,8 +13,8 @@ export function trajetSouffle(depart: { x: number; y: number }, arrivee: { x: nu
 }
 
 
+/** Quand Pestouille souffle, il se tourne de profil vers sa cible, même au-dessus ou au-dessous de lui : seule la pose
+ * de profil montre le souffle de la planche (arbitrage du 24/11, E1492). */
 export function directionSouffle(depart: { x: number; y: number }, cible: { x: number; y: number }): Facing {
-    const dx = cible.x - depart.x, dy = cible.y - depart.y;
-    if (Math.abs(dy) > Math.abs(dx)) return dy < 0 ? 'north' : 'south';
-    return dx < 0 ? 'west' : 'east';
+    return cible.x < depart.x ? 'west' : 'east';
 }

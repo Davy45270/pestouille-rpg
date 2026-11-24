@@ -104,11 +104,15 @@ it('Borin marche avec les trois poses de marche de son atlas', () => {
     expect(atlas?.tags['borin/walk']?.frames).toEqual(['sprite-borin-cote-b', 'sprite-borin-cote-c', 'sprite-borin-cote-d']);
 });
 
+// Arbitrage du 24/11 (E1492) : quand Pestouille souffle, il se tourne de profil vers sa cible, même au-dessus ou
+// au-dessous de lui, pour afficher la pose breath de la planche.
 it.each([
-    [{ x: 8, y: -20 }, 'north'],
-    [{ x: 8, y: 20 }, 'south'],
+    [{ x: 8, y: -20 }, 'east'],
+    [{ x: 8, y: 20 }, 'east'],
+    [{ x: 0, y: -20 }, 'east'],
+    [{ x: -8, y: -20 }, 'west'],
     [{ x: 20, y: -8 }, 'east'],
     [{ x: -20, y: -8 }, 'west']
-] as const)('le vecteur %o dirige la pose vers %s', (cible, orientation) => {
+] as const)('le vecteur %o tourne Pestouille de profil vers %s', (cible, orientation) => {
     expect(directionSouffle({ x: 0, y: 0 }, cible)).toBe(orientation);
 });
