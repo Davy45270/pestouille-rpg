@@ -219,3 +219,36 @@ test.describe('au doigt, en 412×488 : on ne traverse jamais un obstacle', () =>
         expect(traversees, 'cases de bâtiment ou de décor plein traversées').toEqual([]);
     });
 });
+
+test.describe('au clavier (même chemin que la manette), en 412×488 : on ne traverse jamais un obstacle', () => {
+    test.skip(({ isMobile }) => Boolean(isMobile), 'flèches : projet clavier seulement');
+    test.use({ viewport: { width: 412, height: 488 } });
+
+    test('[collisions] foncer dans chaque direction depuis le départ : arrêt sur la case libre avant l’obstacle', async ({ page }, info) => {
+        await demarrer(page, info, '/?graine=slice');
+        const body = page.locator('body');
+        const terrain = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.terrain()))!;
+        const libre = (x: number, y: number) => terrain[y]?.[x] === '.';
+        const DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] } as const;
+        const lire = async () => ({ x: Number(await body.getAttribute('data-x')), y: Number(await body.getAttribute('data-y')) });
+        const depart = await lire();
+        let obstacles = 0;
+        for (const [touche, [dx, dy]] of Object.entries(DIRS)) {
+            await demarrer(page, info, '/?graine=slice');
+            expect(await lire()).toEqual(depart);
+            // Bord attendu : dernière case libre en ligne droite (au plus 6 pas, pour rester dans le premier cercle).
+            let bord = { ...depart }, n = 0;
+            while (n < 6 && libre(bord.x + dx, bord.y + dy)) { bord = { x: bord.x + dx, y: bord.y + dy }; n++; }
+            const bute = !libre(bord.x + dx, bord.y + dy);
+            if (bute) obstacles++;
+            for (let i = 0; i < n + (bute ? 3 : 0); i++) {
+                await page.keyboard.press(touche);
+                await attendreArret(page);
+                const ici = await lire();
+                expect(libre(ici.x, ici.y), `${touche} : case ${ici.x},${ici.y} jamais un obstacle`).toBe(true);
+            }
+            expect(await lire(), `${touche} : arrêt au bord`).toEqual(bord);
+        }
+        expect(obstacles, 'au moins une direction bute sur un obstacle').toBeGreaterThan(0);
+    });
+});
