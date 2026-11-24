@@ -483,7 +483,7 @@ export class GameView extends Phaser.Scene {
         const meneurId = this.gameData.presentation?.leader ?? s.party[0]?.id;
         const ordre = [...s.party].sort((a, b) => Number(b.id === meneurId) - Number(a.id === meneurId));
         const file = auVillage || plaza ? undefined : fileDuGroupe(map.terrain, position.at, this.facing, this.tracesMeneur,
-            s.party.length, Math.max(1, Math.round(pas / cellWidth)));
+            s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight });
         const caseDe = (index: number) => file?.[ordre.indexOf(s.party[index]!)];
         const xs = file?.map(at => point(at)[0]) ?? [];
         const formation = auVillage ? { width: heroSize + longueurRangee, x: (index: number) => x + sensRangee * index * pas }
