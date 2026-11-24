@@ -79,7 +79,7 @@ const view = new GameView(data, playableTiledMaps, () => {
     const portrait = cadre.height > cadre.width;
     return {
         top: Math.max(Math.max(ennemi.bottom, groupe.bottom) - cadre.top + 5, cadre.height * .16),
-        bottom: portrait ? Math.max(cadre.height * .36, cadre.bottom - actions.top + 4)
+        bottom: portrait ? Math.max(cadre.height * .32, cadre.bottom - actions.top + 4)
             : Math.max(12, journal.height ? cadre.bottom - journal.top + 4 : 0),
         right: portrait ? 0 : cadre.width * .46,
         minEnemySize: Math.ceil(cadre.height * .22) + 1
