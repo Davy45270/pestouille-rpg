@@ -179,6 +179,10 @@ export async function allerA(page: Page, info: TestInfo, lieu: string): Promise<
 /** Choisit une cible de combat : au doigt, on touche l'ennemi sur la scène ; sinon, son bouton `[data-target]`. */
 export async function viser(page: Page, info: TestInfo, cible: string): Promise<void> {
     if (info.project.use.hasTouch) {
+        // Pendant le vol du souffle (`#panneau[data-souffle]`), la scène montre encore la formation d'avant le tour ; à
+        // l'impact, la formation se recentre (un ennemi vaincu en moins) et l'ennemi visé change de place. Comme un joueur,
+        // on vise l'ennemi là où il se tient une fois la scène à jour (sous charge, 1 passage sur 10 touchait le vide).
+        await expect(page.locator('#panneau[data-souffle]')).toHaveCount(0, { timeout: 15_000 });
         const boite = await page.evaluate(id => window.__PESTOUILLE_RPG_TEST__?.ennemisEcran().find(e => e.id === id) ?? null, cible);
         if (boite) { await toucher(page, { x: boite.x + boite.width / 2, y: boite.y + boite.height / 2 }); return; }
     }

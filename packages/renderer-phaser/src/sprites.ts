@@ -10,6 +10,7 @@ interface Manifest {
     tags: Record<string, { frames: string[]; durations: number[] }>;
 }
 
+// Les noms des tables, dont les vingt tables v2 du village, sont les clés des atlas.
 const manifests = import.meta.glob<Manifest>('../../../assets/manifests/*.json', { eager: true, import: 'default' });
 const sheets = import.meta.glob<Atlas>('../../../public/assets/*.json', { eager: true, import: 'default' });
 export const atlases = Object.entries(manifests).map(([path, manifest]) => {
@@ -179,12 +180,6 @@ export const explorationBackground = (region: string): string =>
     region === 'forest' ? backgrounds.forest : region === 'temple' ? backgrounds.temple : backgrounds.village;
 
 export const landmarks: Readonly<Record<string, readonly string[]>> = {
-    'village.place': ['pnj-sage', 'pnj-fillette', 'panneau'],
-    'village.home': ['pnj-renard', 'pot'],
-    'village.clinic': ['pnj-villageoise', 'fleur-bleue'],
-    'village.inn': ['pnj-boulanger', 'tonneau'],
-    'village.forge': ['pnj-villageois', 'chaudron'],
-    'village.forest_gate': ['pnj-garde', 'panneau'],
     'forest.entry': ['coffre'], 'forest.glade': ['fleur-bleue'],
     'forest.spring': ['cristal'], 'forest.camp': ['panneau', 'lanterne'],
     'forest.temple_gate': ['pnj-encapuchonne', 'pont-bois'],

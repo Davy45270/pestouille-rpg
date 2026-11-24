@@ -34,7 +34,7 @@ function distance(goal: TilePoint): number | undefined {
 }
 
 it('emprunte un plus court chemin libre, sans passer par les repères ni les sorties', () => {
-    for (const to of [{ x: 19, y: 13 }, { x: 16, y: 10 }, { x: 14, y: 12 }]) {
+    for (const to of [{ x: 19, y: 13 }, { x: 17, y: 11 }, { x: 14, y: 11 }]) {
         const result = cibleCase(state, data, to);
         expect(result?.type).toBe('trajet');
         if (result?.type !== 'trajet') continue;

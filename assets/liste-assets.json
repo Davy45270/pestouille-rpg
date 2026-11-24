@@ -3033,6 +3033,1986 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     }
    ]
+  },
+  {
+   "fichier": "assets/export/v2-arbre-village.json",
+   "sha256": "279aaa8eb1a0900ec8a4bc6ae1a13056778a8ed19715c355c2111f53daf53a98",
+   "octets": 1219,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-arbre-village.manifest.json",
+   "sha256": "50477c4a67bbe0d3ca56e5133e6d2ac2cfd02e148061c6284d8c2273789215c0",
+   "octets": 547,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-arbre-village.png",
+   "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "octets": 105398,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-arbre-village.json",
+   "sha256": "279aaa8eb1a0900ec8a4bc6ae1a13056778a8ed19715c355c2111f53daf53a98",
+   "octets": 1219,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-arbre-village.webp",
+   "sha256": "5425583f8c05b0dec660e6c2e0001586110274fc3e3cdfed05d35715cd295d74",
+   "octets": 32432,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "arbre_village_social.png",
+     "sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-armurier.json",
+   "sha256": "b5c27085f34ae7e0072330bc1991d45f457d99b1263b1356d18846a96ceee680",
+   "octets": 455,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armures.png",
+     "sha256": "8cef40e2b4e7d991657c19805688dd4108a8006c2f154bc8543f363fc9e82fe7"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-armurier.manifest.json",
+   "sha256": "83588e847bbfb44dbc6400975f1325ee5ab510a6008457abf89c447f250c090d",
+   "octets": 470,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armures.png",
+     "sha256": "8cef40e2b4e7d991657c19805688dd4108a8006c2f154bc8543f363fc9e82fe7"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-armurier.png",
+   "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb",
+   "octets": 221475,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armures.png",
+     "sha256": "8cef40e2b4e7d991657c19805688dd4108a8006c2f154bc8543f363fc9e82fe7"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-armurier.json",
+   "sha256": "b5c27085f34ae7e0072330bc1991d45f457d99b1263b1356d18846a96ceee680",
+   "octets": 455,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armures.png",
+     "sha256": "8cef40e2b4e7d991657c19805688dd4108a8006c2f154bc8543f363fc9e82fe7"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-armurier.webp",
+   "sha256": "25d02ba96a86cd7e534042ef612000420adba30b98118531170a8df3726b4103",
+   "octets": 85990,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armures.png",
+     "sha256": "8cef40e2b4e7d991657c19805688dd4108a8006c2f154bc8543f363fc9e82fe7"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-auberge.json",
+   "sha256": "f419c28f82b5ea0d25a38db8594ee3161a63a1a989a362484a732bfccf8c62fd",
+   "octets": 453,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "auberge.png",
+     "sha256": "56bc56453cdd24545807c7a2fd77168fb9483333ba5b38d6eb8ab79d7b276b3d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-auberge.manifest.json",
+   "sha256": "c9703356b17e7d65b67aaf66919f919a266b82bd118ec9e6ee1a42a50d896b85",
+   "octets": 448,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "auberge.png",
+     "sha256": "56bc56453cdd24545807c7a2fd77168fb9483333ba5b38d6eb8ab79d7b276b3d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-auberge.png",
+   "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243",
+   "octets": 230694,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "auberge.png",
+     "sha256": "56bc56453cdd24545807c7a2fd77168fb9483333ba5b38d6eb8ab79d7b276b3d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-auberge.json",
+   "sha256": "f419c28f82b5ea0d25a38db8594ee3161a63a1a989a362484a732bfccf8c62fd",
+   "octets": 453,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "auberge.png",
+     "sha256": "56bc56453cdd24545807c7a2fd77168fb9483333ba5b38d6eb8ab79d7b276b3d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-auberge.webp",
+   "sha256": "723d5f7dab3ecc2ea496e2b0545e13a1625eb2844d4f26ab595e8a15db236b8d",
+   "octets": 83212,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "auberge.png",
+     "sha256": "56bc56453cdd24545807c7a2fd77168fb9483333ba5b38d6eb8ab79d7b276b3d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-forgeron.json",
+   "sha256": "5aab109608b1c2cfb1c12ad1ff196a06e6eb3d7758e4086bfa565584128b3a24",
+   "octets": 455,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armes.png",
+     "sha256": "4b207c4766846c68db8087b3501fd396c3a077ddbcef6bed114188299ea24a75"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-forgeron.manifest.json",
+   "sha256": "e9477678b8c005203c6e6012998b92235b13c55f67e087318ec6527c87676a00",
+   "octets": 468,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armes.png",
+     "sha256": "4b207c4766846c68db8087b3501fd396c3a077ddbcef6bed114188299ea24a75"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-forgeron.png",
+   "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def",
+   "octets": 198516,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armes.png",
+     "sha256": "4b207c4766846c68db8087b3501fd396c3a077ddbcef6bed114188299ea24a75"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-forgeron.json",
+   "sha256": "5aab109608b1c2cfb1c12ad1ff196a06e6eb3d7758e4086bfa565584128b3a24",
+   "octets": 455,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armes.png",
+     "sha256": "4b207c4766846c68db8087b3501fd396c3a077ddbcef6bed114188299ea24a75"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-forgeron.webp",
+   "sha256": "978591113d0489ce03df7b35ca004e9436c6de79975ce63ff90afaa1573f6249",
+   "octets": 71342,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_fabricant_armes.png",
+     "sha256": "4b207c4766846c68db8087b3501fd396c3a077ddbcef6bed114188299ea24a75"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-herboriste.json",
+   "sha256": "171c28fdee3022bec8984d2dc5dfc3525d50462b1f543a43bf6ba5059b13d6cb",
+   "octets": 459,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_herboriste.png",
+     "sha256": "0be8e61f72e3e6e0b4dadbf58227ce3d3897125e3bd5babd77ad5a0404367a9d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-herboriste.manifest.json",
+   "sha256": "e7f71b0ebcd44781a0a2acf272dfe646eff04c7e61b0e5930f5f49abe43febce",
+   "octets": 473,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_herboriste.png",
+     "sha256": "0be8e61f72e3e6e0b4dadbf58227ce3d3897125e3bd5babd77ad5a0404367a9d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-herboriste.png",
+   "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a",
+   "octets": 233097,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_herboriste.png",
+     "sha256": "0be8e61f72e3e6e0b4dadbf58227ce3d3897125e3bd5babd77ad5a0404367a9d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-herboriste.json",
+   "sha256": "171c28fdee3022bec8984d2dc5dfc3525d50462b1f543a43bf6ba5059b13d6cb",
+   "octets": 459,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_herboriste.png",
+     "sha256": "0be8e61f72e3e6e0b4dadbf58227ce3d3897125e3bd5babd77ad5a0404367a9d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-herboriste.webp",
+   "sha256": "1418aa70974c41a458c64c374a109fd356f474173e31438c7fb12003f2e7b5ea",
+   "octets": 91424,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_herboriste.png",
+     "sha256": "0be8e61f72e3e6e0b4dadbf58227ce3d3897125e3bd5babd77ad5a0404367a9d"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-maison-paysan.json",
+   "sha256": "5c44308f109ad12d5b644ea53b89d17c86c24333fa405531f57541413952c386",
+   "octets": 465,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-maison-paysan.manifest.json",
+   "sha256": "61451b5f9fe509e11a5efee4c8dca59cebb6c6cda595e9b96f5d6f3ac5adf927",
+   "octets": 484,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-maison-paysan.png",
+   "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c",
+   "octets": 211747,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-maison-paysan.json",
+   "sha256": "5c44308f109ad12d5b644ea53b89d17c86c24333fa405531f57541413952c386",
+   "octets": 465,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-maison-paysan.webp",
+   "sha256": "c55dd1eaa1e8d23f7fa7b3655c9b8e2687d8b9a3f307a2066f75503015a2533f",
+   "octets": 78174,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-place-sol.json",
+   "sha256": "11f4bee98c0497607fce689d962211d1d3ed85181a63d0d92cf12c2a73178e9c",
+   "octets": 718,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/v2-place-sol.manifest.json",
+   "sha256": "b1d18c39830b38ec492becff8392bc998815c9b6c9c82f8dfae7cc4ce326fd59",
+   "octets": 491,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/v2-place-sol.png",
+   "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd",
+   "octets": 51919,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "public/assets/v2-place-sol.json",
+   "sha256": "11f4bee98c0497607fce689d962211d1d3ed85181a63d0d92cf12c2a73178e9c",
+   "octets": 718,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "public/assets/v2-place-sol.webp",
+   "sha256": "a7c2ca9d96433df8c3d5c2cd5117087c727e53e0fe297f14c24f8f9f1181f28e",
+   "octets": 19580,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 2
+  },
+  {
+   "fichier": "assets/export/v2-place.json",
+   "sha256": "b34560b9c39518a4c09ff942f0dbd5476a5b7350a8f22139a76663cfcae3ddd8",
+   "octets": 3033,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 11
+  },
+  {
+   "fichier": "assets/export/v2-place.manifest.json",
+   "sha256": "3fef842dd9165b9909794dbd72e5dead77c3f4147a7dc9c76951da89d09606e8",
+   "octets": 694,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 11
+  },
+  {
+   "fichier": "assets/export/v2-place.png",
+   "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "octets": 194400,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 11
+  },
+  {
+   "fichier": "public/assets/v2-place.json",
+   "sha256": "b34560b9c39518a4c09ff942f0dbd5476a5b7350a8f22139a76663cfcae3ddd8",
+   "octets": 3033,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 11
+  },
+  {
+   "fichier": "public/assets/v2-place.webp",
+   "sha256": "54f8997d83cd7973c3ca36fb680ccc1090fcf7cbabd31ab227f9b51ec7f4a6b4",
+   "octets": 66930,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "place_village.png",
+     "sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef"
+    }
+   ],
+   "cadres": 11
+  },
+  {
+   "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.json",
+   "sha256": "3f2c1373363c24f197914c64371eccae80e765414215a66ad7528f2f0bf6acfd",
+   "octets": 1311,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "cochon_moine_soigneur.png",
+     "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.manifest.json",
+   "sha256": "e3d6224bbc5d89bdfb88ed66f432158dfc30be134e610f2532ffbadd8afc1990",
+   "octets": 1049,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "cochon_moine_soigneur.png",
+     "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.png",
+   "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
+   "octets": 55811,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "cochon_moine_soigneur.png",
+     "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-cochon-moine-soigneur.json",
+   "sha256": "3f2c1373363c24f197914c64371eccae80e765414215a66ad7528f2f0bf6acfd",
+   "octets": 1311,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "cochon_moine_soigneur.png",
+     "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-cochon-moine-soigneur.webp",
+   "sha256": "15669701aa9f6319d36e2f3e87ef2cd1d20ac271fe20404485b99a3c2b24f37b",
+   "octets": 21570,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "cochon_moine_soigneur.png",
+     "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.json",
+   "sha256": "c4cf4b3abb18a7a5eb4c19df2ba2269de4fb8e52ce0508c324b210458bca83ac",
+   "octets": 1306,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "corbeau_saltimbanque.png",
+     "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.manifest.json",
+   "sha256": "633b9ff620d6c4033a34f0bb36d280aac4102253aad4109cc957ff8c2193f2b5",
+   "octets": 1034,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "corbeau_saltimbanque.png",
+     "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.png",
+   "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
+   "octets": 54325,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "corbeau_saltimbanque.png",
+     "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-corbeau-saltimbanque.json",
+   "sha256": "c4cf4b3abb18a7a5eb4c19df2ba2269de4fb8e52ce0508c324b210458bca83ac",
+   "octets": 1306,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "corbeau_saltimbanque.png",
+     "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-corbeau-saltimbanque.webp",
+   "sha256": "35f3e981c2883646475ecd654e7bf0f05f6f2ca061ffb176bdd83cf96ffe5ad2",
+   "octets": 17340,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "corbeau_saltimbanque.png",
+     "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-enfant-renard.json",
+   "sha256": "747cf2716bd006f0dd55729b70ba13b6011c78c53a62a236e634fc530debb855",
+   "octets": 1271,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "enfant_renard.png",
+     "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-enfant-renard.manifest.json",
+   "sha256": "412328827d55205dc93127cf6870573be37470ed1fca791b1ca803986faeb115",
+   "octets": 929,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "enfant_renard.png",
+     "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-enfant-renard.png",
+   "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
+   "octets": 49590,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "enfant_renard.png",
+     "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-enfant-renard.json",
+   "sha256": "747cf2716bd006f0dd55729b70ba13b6011c78c53a62a236e634fc530debb855",
+   "octets": 1271,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "enfant_renard.png",
+     "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-enfant-renard.webp",
+   "sha256": "f1b06336af1f4ed4e2a8eeb213ca795dfa9e65d205123689887dc33be7c3bf18",
+   "octets": 20338,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "enfant_renard.png",
+     "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-garde-renard.json",
+   "sha256": "766af4176502af1d3551b72ba532129afd46c4364f19b147c6a59b36f098e3bb",
+   "octets": 1266,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_renard.png",
+     "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-garde-renard.manifest.json",
+   "sha256": "75eaae358700fd4a06e93e22cbfa1295665045b1c6c2d13bf4d60774c3126165",
+   "octets": 914,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_renard.png",
+     "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-garde-renard.png",
+   "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
+   "octets": 43318,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_renard.png",
+     "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-garde-renard.json",
+   "sha256": "766af4176502af1d3551b72ba532129afd46c4364f19b147c6a59b36f098e3bb",
+   "octets": 1266,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_renard.png",
+     "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-garde-renard.webp",
+   "sha256": "6d11bc31baf70d6ba82f18f4e57c0ca764c7c9e3da1736d3d0af2a292dcb9fee",
+   "octets": 17898,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_renard.png",
+     "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-garde-zebre.json",
+   "sha256": "908eb110bda5742b7e1f55b86adbafd0067c48d05d27c0b4587a53111e483a38",
+   "octets": 1261,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_zebre.png",
+     "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-garde-zebre.manifest.json",
+   "sha256": "3e3bf17fd5b1b53bcb4e59efad20af5658e09002290c683cc78ab6ff58d56f16",
+   "octets": 899,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_zebre.png",
+     "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-garde-zebre.png",
+   "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
+   "octets": 46006,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_zebre.png",
+     "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-garde-zebre.json",
+   "sha256": "908eb110bda5742b7e1f55b86adbafd0067c48d05d27c0b4587a53111e483a38",
+   "octets": 1261,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_zebre.png",
+     "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-garde-zebre.webp",
+   "sha256": "f877f0f3225ae28b3e9625b9d035b5fa26f78070c7cad7f586e724dcb9f12480",
+   "octets": 18172,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "garde_zebre.png",
+     "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-girafe-barde.json",
+   "sha256": "821caf4b2f6ec201e2c8b3993fc360875a769c3989d50f27e9c7cd6ef5f66cbc",
+   "octets": 1266,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "girafe_barde.png",
+     "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-girafe-barde.manifest.json",
+   "sha256": "d715da82fadb9432d238a4da401ca709085f5d208ab33114a009b0706328bc23",
+   "octets": 914,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "girafe_barde.png",
+     "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-girafe-barde.png",
+   "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
+   "octets": 44130,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "girafe_barde.png",
+     "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-girafe-barde.json",
+   "sha256": "821caf4b2f6ec201e2c8b3993fc360875a769c3989d50f27e9c7cd6ef5f66cbc",
+   "octets": 1266,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "girafe_barde.png",
+     "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-girafe-barde.webp",
+   "sha256": "cf2a460c7c58fd796fa74f40f15856b7de2f5f76ef01d2ed3c82967d5cd02f0f",
+   "octets": 17090,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "girafe_barde.png",
+     "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-medecin-zebre.json",
+   "sha256": "e371eb3772006e39dbd8c137f15a710318b4cb10e19359c4657b0f9e1cdc90df",
+   "octets": 1271,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "medecin_zebre.png",
+     "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-medecin-zebre.manifest.json",
+   "sha256": "584570e01964b02e7496c48e9cc5b822c3b3681d03331e3d268495c08868e0e4",
+   "octets": 929,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "medecin_zebre.png",
+     "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-medecin-zebre.png",
+   "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
+   "octets": 48084,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "medecin_zebre.png",
+     "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-medecin-zebre.json",
+   "sha256": "e371eb3772006e39dbd8c137f15a710318b4cb10e19359c4657b0f9e1cdc90df",
+   "octets": 1271,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "medecin_zebre.png",
+     "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-medecin-zebre.webp",
+   "sha256": "151195acc07acc4333db785942c3f5356e81562cc19f71385a4372df99a1e1e1",
+   "octets": 17124,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "medecin_zebre.png",
+     "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysan-renard.json",
+   "sha256": "6a159ad8286160f5f60b059e49e2049b3de322b407ab643279b3b471bf24231a",
+   "octets": 1271,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_renard.png",
+     "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysan-renard.manifest.json",
+   "sha256": "30061deee9e8b4bc5f0401d1f99788bcdfd4e9b727d8bae44d8bc1619631cdca",
+   "octets": 929,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_renard.png",
+     "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysan-renard.png",
+   "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
+   "octets": 46322,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_renard.png",
+     "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-paysan-renard.json",
+   "sha256": "6a159ad8286160f5f60b059e49e2049b3de322b407ab643279b3b471bf24231a",
+   "octets": 1271,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_renard.png",
+     "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-paysan-renard.webp",
+   "sha256": "63493a5c68301858fbcde1491d7f4295feeffc82e4bd083f68aea6591fc523d9",
+   "octets": 19012,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_renard.png",
+     "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysan-zebre.json",
+   "sha256": "4e186e6667cdeeaf682171804704854cc5b04e3c3f2d8f4f1320c39e40bfc71f",
+   "octets": 1266,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_zebre.png",
+     "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysan-zebre.manifest.json",
+   "sha256": "97562d189c830748e9557bb2ded46f599591bb7201f08f41af8e2f4d2868ee2f",
+   "octets": 914,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_zebre.png",
+     "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysan-zebre.png",
+   "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
+   "octets": 48619,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_zebre.png",
+     "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-paysan-zebre.json",
+   "sha256": "4e186e6667cdeeaf682171804704854cc5b04e3c3f2d8f4f1320c39e40bfc71f",
+   "octets": 1266,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_zebre.png",
+     "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-paysan-zebre.webp",
+   "sha256": "196d0da47bbefb9228622a2d451c4eb225034988be7c2667322b861934cba3ed",
+   "octets": 17806,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysan_zebre.png",
+     "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysanne-renard.json",
+   "sha256": "e279102c0a83f206657219a2db640c8c0b80961892552a0ad118c056ab6833ba",
+   "octets": 1281,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysanne_renard.png",
+     "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysanne-renard.manifest.json",
+   "sha256": "b66009dca2d4c1ca54869188d343507cdd85ce0c824141785d7a601a20967c81",
+   "octets": 959,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysanne_renard.png",
+     "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-paysanne-renard.png",
+   "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
+   "octets": 46234,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysanne_renard.png",
+     "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-paysanne-renard.json",
+   "sha256": "e279102c0a83f206657219a2db640c8c0b80961892552a0ad118c056ab6833ba",
+   "octets": 1281,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysanne_renard.png",
+     "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-paysanne-renard.webp",
+   "sha256": "7e71995499dfa878a9372e6b33803bd4e6c2964a48254db0ff57775a1540d6b0",
+   "octets": 18808,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "paysanne_renard.png",
+     "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-villageoise-lemurienne.json",
+   "sha256": "75747497bb3ee76c013fe5ff5f7b4ecb5c331c5d2f5a9ecb9cbf2b316f7ffb03",
+   "octets": 1316,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "villageoise_lemurienne.png",
+     "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-villageoise-lemurienne.manifest.json",
+   "sha256": "3314b929d47774ec1f24bc72fbe33eb299db1443b8af71c70a9b67e065bca18a",
+   "octets": 1064,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "villageoise_lemurienne.png",
+     "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-villageoise-lemurienne.png",
+   "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
+   "octets": 44328,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "villageoise_lemurienne.png",
+     "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-villageoise-lemurienne.json",
+   "sha256": "75747497bb3ee76c013fe5ff5f7b4ecb5c331c5d2f5a9ecb9cbf2b316f7ffb03",
+   "octets": 1316,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "villageoise_lemurienne.png",
+     "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-villageoise-lemurienne.webp",
+   "sha256": "7233bfc59fa444233edbda0c8f93a9d3773fda1f21c584cc372760caa5ad9d66",
+   "octets": 17486,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "villageoise_lemurienne.png",
+     "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-zebre-cuisinier.json",
+   "sha256": "99c3bc7ba5953c96453778d22fddd12c340f0b590f9c22aa6f4b4ccf5d6d29a4",
+   "octets": 1281,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "zebre_cuisinier.png",
+     "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-zebre-cuisinier.manifest.json",
+   "sha256": "b78ac10a9e792195756112ed1e74f20acf5bc57199bab91389f06228c39ba3dc",
+   "octets": 959,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "zebre_cuisinier.png",
+     "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-pnj-zebre-cuisinier.png",
+   "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
+   "octets": 44843,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "zebre_cuisinier.png",
+     "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-zebre-cuisinier.json",
+   "sha256": "99c3bc7ba5953c96453778d22fddd12c340f0b590f9c22aa6f4b4ccf5d6d29a4",
+   "octets": 1281,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "zebre_cuisinier.png",
+     "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "public/assets/v2-pnj-zebre-cuisinier.webp",
+   "sha256": "d900de7a8ade74d7583ecbce5e147b85649eedfd94b144d65efc056b888b2f84",
+   "octets": 16082,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "zebre_cuisinier.png",
+     "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
+    }
+   ],
+   "cadres": 4
+  },
+  {
+   "fichier": "assets/export/v2-puits.json",
+   "sha256": "60025832927de264fa89758bd193126c7dc043123103af6f532341b3b1286e2e",
+   "octets": 449,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "puits_village.png",
+     "sha256": "df393476e6203a99ba7673f40d3d463545ca7d30e017ef5cead10205588c9564"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-puits.manifest.json",
+   "sha256": "2b1a4b2810ede8491a755894e4616f3afbbb7eeb7407ec45756a89ac51e66b2a",
+   "octets": 444,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "puits_village.png",
+     "sha256": "df393476e6203a99ba7673f40d3d463545ca7d30e017ef5cead10205588c9564"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-puits.png",
+   "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934",
+   "octets": 201085,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "puits_village.png",
+     "sha256": "df393476e6203a99ba7673f40d3d463545ca7d30e017ef5cead10205588c9564"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-puits.json",
+   "sha256": "60025832927de264fa89758bd193126c7dc043123103af6f532341b3b1286e2e",
+   "octets": 449,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "puits_village.png",
+     "sha256": "df393476e6203a99ba7673f40d3d463545ca7d30e017ef5cead10205588c9564"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-puits.webp",
+   "sha256": "58531894ffc69c1634dcb297715079d1d17788f3985c4d423b5590f4d43d2bb9",
+   "octets": 71626,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "puits_village.png",
+     "sha256": "df393476e6203a99ba7673f40d3d463545ca7d30e017ef5cead10205588c9564"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-temple-soigneur.json",
+   "sha256": "0d8b6adf3c52a57474c41e97bc0f84ca294300fa14d25b158608fbf1ad2ca489",
+   "octets": 469,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "temple_soigneur.png",
+     "sha256": "9371e73b7190207bc78132fb3e806ac180ce379d1ffac34aa9130e91ea59de97"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-temple-soigneur.manifest.json",
+   "sha256": "9eaf6753c4aaa4756f54755120bf10bb6c4b33433a488da5b5a8919315520729",
+   "octets": 496,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "temple_soigneur.png",
+     "sha256": "9371e73b7190207bc78132fb3e806ac180ce379d1ffac34aa9130e91ea59de97"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/v2-temple-soigneur.png",
+   "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8",
+   "octets": 210194,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "temple_soigneur.png",
+     "sha256": "9371e73b7190207bc78132fb3e806ac180ce379d1ffac34aa9130e91ea59de97"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-temple-soigneur.json",
+   "sha256": "0d8b6adf3c52a57474c41e97bc0f84ca294300fa14d25b158608fbf1ad2ca489",
+   "octets": 469,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "temple_soigneur.png",
+     "sha256": "9371e73b7190207bc78132fb3e806ac180ce379d1ffac34aa9130e91ea59de97"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/v2-temple-soigneur.webp",
+   "sha256": "494cb506dd143a05056d38818b9e8ed9144dad2a93923c12c8adfcfc93736556",
+   "octets": 72558,
+   "origine": [
+    "planche"
+   ],
+   "licence": [
+    "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   ],
+   "planches": [
+    {
+     "planche": "temple_soigneur.png",
+     "sha256": "9371e73b7190207bc78132fb3e806ac180ce379d1ffac34aa9130e91ea59de97"
+    }
+   ],
+   "cadres": 1
   }
  ]
 }

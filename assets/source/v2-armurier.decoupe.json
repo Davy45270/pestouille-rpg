@@ -1,0 +1,22 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "maison_fabricant_armures.png",
+ "marge": 0,
+ "taille": 320,
+ "detoure": true,
+ "modele": "u2netp",
+ "unique": true,
+ "elements": [
+  {
+   "id": "armurier",
+   "boite": [
+    395,
+    432,
+    2,
+    4
+   ],
+   "ancre": "bas"
+  }
+ ]
+}

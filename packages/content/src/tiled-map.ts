@@ -51,6 +51,12 @@ export function readTiledMap(raw: unknown): TiledMap {
 export const tiledPoint = (map: TiledMap, { x, y }: TilePoint): TilePoint =>
     ({ x: x / map.tilewidth, y: y / map.tileheight });
 
+export function tiledTerrain(map: TiledMap): string[] {
+    const collision = map.layers[1].data;
+    return Array.from({ length: map.height }, (_, y) =>
+        collision.slice(y * map.width, (y + 1) * map.width).map(gid => gid ? '#' : '.').join(''));
+}
+
 export function withTiledGeometry(source: TileMap, map: TiledMap): TileMap {
     const spawns = map.layers[2].objects.filter(object => object.type === 'spawn' && object.name === 'main');
     const spawn = spawns[0];
@@ -58,9 +64,7 @@ export function withTiledGeometry(source: TileMap, map: TiledMap): TileMap {
         || map.tilewidth !== source.tileSize || map.tileheight !== source.tileSize) {
         throw new Error(`Géométrie Tiled incompatible : ${source.id}`);
     }
-    const collision = map.layers[1].data;
-    const terrain = Array.from({ length: map.height }, (_, y) =>
-        collision.slice(y * map.width, (y + 1) * map.width).map(gid => gid ? '#' : '.').join(''));
+    const terrain = tiledTerrain(map);
     if (terrain.some((row, y) => row !== source.terrain[y])) throw new Error(`Collisions Tiled divergentes : ${source.id}`);
     const arrival = tiledPoint(map, spawn);
     const compiled = parseSourceMap({ ...source, terrain, spawn: arrival });

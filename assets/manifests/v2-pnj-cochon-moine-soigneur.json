@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-cochon-moine-soigneur",
+ "source": "assets/source/v2-pnj-cochon-moine-soigneur.decoupe.json",
+ "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
+ "frames": "public/assets/v2-pnj-cochon-moine-soigneur.json",
+ "pixelScale": 1,
+ "palette": "cochon_moine_soigneur.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "cochon-moine-soigneur/idle"
+ ],
+ "tags": {
+  "cochon-moine-soigneur/idle": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-bas-repos-a",
+    "sprite-cochon-moine-soigneur-bas-repos-b",
+    "sprite-cochon-moine-soigneur-bas-repos-c",
+    "sprite-cochon-moine-soigneur-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-cochon-moine-soigneur-bas-repos-a",
+  "sprite-cochon-moine-soigneur-bas-repos-b",
+  "sprite-cochon-moine-soigneur-bas-repos-c",
+  "sprite-cochon-moine-soigneur-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

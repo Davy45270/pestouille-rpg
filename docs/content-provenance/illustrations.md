@@ -1,6 +1,6 @@
 # Provenance des illustrations
 
-Les planches de référence sont les neuf PNG attribués à David Sevin dans
+Les planches de référence sont les PNG attribués à David Sevin dans
 `assets/provenance.json`. L’empreinte de chaque planche, la boîte de découpe, l’ancrage
 et les transformations accompagnent les cadres. Les illustrations sources restent
 dans le dossier des planches et ne sont pas incorporées au dépôt. Le dossier
@@ -92,3 +92,46 @@ La palette déclarée par un manifeste est celle de sa planche, conservée en co
 du manifeste est issu de sa table. Les atlas livrés sont marqués `provisoire` en l’absence de validation
 finale de leurs sources. Un manifeste `final` exige une source déclarée `final`.
 Les PNG redessinés suivent la même règle dans la liste de livraison et dans leur provenance.
+
+Le premier cercle du village utilise vingt et une planches PNG de David Sevin
+datées du 21 novembre 2026. Les vingt-deux atlas fournissent sept bâtiments et
+accès, onze cadres de mobilier, douze animations de quatre cadres, deux dalles
+et quatre éléments de lisière. Les cadres de `v2-place`, du cochon moine soigneur
+et du corbeau saltimbanque ont été recalés à la taille native des découpes.
+Les animations de ces deux habitants conservent respectivement leurs cadres de
+88 et 95 px, affichés sur 54 unités au village.
+
+L’inventaire `assets/provenance.json` donne les planches, leurs empreintes et les
+recettes. Les 110 fichiers publics et de référence des atlas du village figurent
+dans `assets/liste-assets.json`. Les 72 cadres sont couverts par les relevés de
+couleur de `tests/assets/empreintes-planches.json`.
+
+La texture d’herbe `village-herbe` dérive du feuillage du cadre `sprite-arbre`
+de `v2-arbre-village`. Dans le PNG de référence, la zone x = 45 à 114,
+y = 20 à 74 fournit les pixels opaques où 85 < G < 185, G > R + 10 et
+R > B + 10. Leur moyenne arrondie vaut (88, 134, 7). Le mélange à parts
+égales avec un gris (108, 108, 108) donne le vert de base (98, 121, 58).
+La scène génère une texture de 128 × 128. À chaque canal, elle ajoute
+`5 sin(u + 2v) + 3 sin(3u − v) + 2 sin(11u + 7v) + 2 sin(19u − 13v)`,
+où `u = 2πx/128` et `v = 2πy/128`. La texture opaque se répète à la taille
+native et reste calée sur le monde lors du redimensionnement de la caméra.
+Le dessin dérivé conserve la licence de la planche.
+
+La texture `village-pave` reprend les couleurs de `sprite-dalle-carree`
+de `v2-place-sol`, tiré de `place_village.png`. Dans le cadre du PNG de
+référence (`assets/export/v2-place-sol.png`), les pixels opaques de x et y
+compris entre 43 et 90 (coordonnées relatives au cadre) donnent en moyenne
+(219, 182, 154). Le dixième le plus sombre, trié par somme des canaux, donne
+(66, 29, 13). Un mélange de 80 % de la moyenne et 20 % de ce dixième donne
+la couleur arrondie des joints (188, 151, 126).
+La scène interpole ces tons selon la distance aux joints sur deux rangs
+de pavés décalés d’un demi-pavé, avec une légère ondulation des joints
+horizontaux. Elle ajoute à chaque canal `3 sin(u + 2v) + 2 sin(3u − v)`,
+où `u = 2π(x + 0,5)/24` et `v = 2π(y + 0,5)/24`. La texture opaque et
+périodique de 24 × 24 est posée à sa taille native sur chaque case d’allée.
+Le dessin dérivé conserve la licence de la planche.
+
+La vue de diagnostic des collisions utilise des sprites unis. WebGL teinte
+la texture blanche intégrée à Phaser (MIT). Pour Canvas, la scène génère les
+deux équivalents opaques de 1 × 1 pixel, en rouge (255, 0, 0) et en vert
+(0, 255, 0). Les sprites appliquent respectivement 35 % et 50 % d’opacité.

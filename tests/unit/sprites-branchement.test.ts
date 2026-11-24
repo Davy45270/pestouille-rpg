@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { commands, habitants, landmarks, menuArt, texture } from '@pestouille/renderer-phaser/sprites';
+import { commands, landmarks, menuArt, texture } from '@pestouille/renderer-phaser/sprites';
+import { cadreHabitant, habitantsVillage } from '../../packages/renderer-phaser/src/village';
 
 // Les icônes découpées de la planche des menus et de celle des commandes de combat sont celles que l'interface affiche :
 // `menuArt` alimente les boutons de `#menus`, `commands` les commandes de combat (ui.ts, `button`).
@@ -18,35 +18,29 @@ describe('icônes des menus et des commandes branchées sur les atlas fusionnés
     });
 });
 
-type Habitants = Record<string, { nom: string; lieu: string }>;
-const personnages = JSON.parse(readFileSync('content/dialogues/personnages.json', 'utf8')) as Habitants;
-// Chaque habitant a une figure à lui, d'un atlas découpé, qui paraît à son lieu et nulle part ailleurs.
-function erreursHabitants(gens: Habitants, figures: Record<string, string>, decor: Record<string, readonly string[]>): string[] {
-    const erreurs: string[] = [];
-    const vues = new Map<string, string>();
-    for (const [id, p] of Object.entries(gens)) {
-        const figure = figures[id];
-        if (figure === undefined) { erreurs.push(`${p.nom} sans figure`); continue; }
-        if (vues.has(figure)) erreurs.push(`${p.nom} et ${vues.get(figure)} partagent ${figure}`);
-        vues.set(figure, p.nom);
-        if (texture(figure).key !== 'e03-personnages') erreurs.push(`${figure} hors de l'atlas e03-personnages`);
-        if (!decor[p.lieu]?.includes(figure)) erreurs.push(`${p.nom} absent de ${p.lieu}`);
-        for (const [lieu, l] of Object.entries(decor)) if (lieu !== p.lieu && l.includes(figure)) erreurs.push(`${p.nom} aussi à ${lieu}`);
+it('chaque habitant v2 a sa propre figure dans sa table et paraît à son seul lieu', () => {
+    const lieux = {
+        'corbeau-saltimbanque': 'village.place',
+        'paysan-renard': 'village.home',
+        'cochon-moine-soigneur': 'village.clinic',
+        'girafe-barde': 'village.inn',
+        'garde-zebre': 'village.forest_gate',
+        'garde-renard': 'village.forge'
+    };
+    expect(Object.fromEntries(habitantsVillage.flatMap(({ id, lieu }) => lieu ? [[id, lieu]] : []))).toEqual(lieux);
+    const figures = new Set<string>();
+    const cases = new Set<string>();
+    for (const { id, at } of habitantsVillage) {
+        const { atlas, pose } = cadreHabitant(id);
+        const { key, frame } = texture(pose, atlas);
+        expect(key).toBe(`v2-pnj-${id}`);
+        expect(frame).toBe(`sprite-${id}-bas-repos-a`);
+        figures.add(`${key}/${frame}`);
+        cases.add(`${at.x},${at.y}`);
     }
-    return erreurs;
-}
-
-describe('les habitants du village ont chacun leur figure, à leur lieu', () => {
-    it('chaque habitant a une figure distincte, découpée de la planche Éléments 03, et paraît à son seul lieu', () => {
-        expect(Object.keys(personnages).length).toBeGreaterThanOrEqual(4);
-        expect(erreursHabitants(personnages, habitants, landmarks)).toEqual([]);
-    });
-    it('contre-épreuve : une figure partagée, absente ou déplacée est trouvée', () => {
-        expect(erreursHabitants(personnages, { ...habitants, sauge: 'pnj-sage' }, landmarks)).toContain('Sauge et Aubépin partagent pnj-sage');
-        const { mirabelle: _, ...sansMirabelle } = habitants;
-        expect(erreursHabitants(personnages, sansMirabelle, landmarks)).toContain('Mirabelle sans figure');
-        expect(erreursHabitants(personnages, habitants, { ...landmarks, 'forest.glade': ['pnj-villageoise'] })).toContain('Sauge aussi à forest.glade');
-    });
+    expect(figures.size).toBe(habitantsVillage.length);
+    expect(cases.size).toBe(habitantsVillage.length);
+    expect(habitantsVillage.length).toBeGreaterThanOrEqual(10);
 });
 
 // La narration fait foi pour la logique du monde : Églantine est « retenue loin du village » et ne parle que par les

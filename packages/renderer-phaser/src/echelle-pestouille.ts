@@ -46,8 +46,8 @@ export function profilsPestouille(textures: Phaser.Textures.TextureManager, atla
     return profils;
 }
 
-export function ajusterPestouille(sprite: Phaser.GameObjects.Sprite, taille: number, profil: ProfilCadre): void {
-    const verticale = taille * partVisible / profil.hauteur;
+export function ajusterPestouille(sprite: Phaser.GameObjects.Sprite, taille: number, profil: ProfilCadre, maximum = Infinity): void {
+    const verticale = Math.min(maximum, taille * partVisible / profil.hauteur);
     // Conserver les proportions tant que le dessin, franges comprises, tient entre les voisins.
     const horizontale = Math.min(verticale, taille / profil.largeurCentree);
     sprite.setOrigin(.5, profil.bas / sprite.frame.realHeight).setScale(horizontale, verticale);

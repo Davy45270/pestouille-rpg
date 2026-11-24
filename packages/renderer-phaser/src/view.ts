@@ -6,6 +6,8 @@ import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, fac
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, attaques, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
+import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
+    TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
@@ -21,6 +23,7 @@ export class GameView extends Phaser.Scene {
     private readonly profils = new Map<string, ReturnType<typeof profilsPestouille>>();
     private readonly taillesPestouille = new WeakMap<Phaser.GameObjects.Sprite, number>();
     private ciblesTerrain: { sprite: Phaser.GameObjects.Sprite; at: TilePoint; sortie?: string }[] = [];
+    private village: ReturnType<GameView['dessinerVillage']> | undefined;
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
@@ -30,6 +33,7 @@ export class GameView extends Phaser.Scene {
     surViseur: ((viseur: { x: number; y: number; rayon: number; ok: boolean } | undefined) => void) | undefined;
     private expiration: Phaser.Time.TimerEvent | undefined;
     reduced = false;
+    afficherCollisions = false;
     /** Hauteurs (px du canevas) des bandeaux du HUD, haut et bas, marge sous les boutons comprise : mesurées par l'habillage. */
     private margesHud = { haut: 0, bas: 0 };
 
@@ -66,8 +70,10 @@ export class GameView extends Phaser.Scene {
     }
 
     ecranDeCase(at: TilePoint): TilePoint | null {
-        const point = this.projection?.point(at);
-        if (!point) return null;
+        const projection = this.projection;
+        if (!projection) return null;
+        const point = projection.point(at);
+        if (this.village) point[1] -= .35 * projection.cellHeight;
         const camera = this.cameras.main;
         const { x, y } = camera.matrixCombined.transformPoint(...point);
         if (x < 0 || y < 0 || x >= camera.width || y >= camera.height) return null;
@@ -127,6 +133,11 @@ export class GameView extends Phaser.Scene {
             map.setCollision(1, true, false, 'collisions');
             this.tilemaps.set(id, map);
         }
+        const tuile = this.textures.get('planches-tuiles');
+        const planche = tuile.get('__BASE');
+        // Le premier cadre nommé reste la planche entière pour les tilesets Phaser.
+        tuile.add('planches', 0, 0, 0, planche.width, planche.height);
+        this.preparerTexturesTerrain();
         for (const atlas of atlases) {
             this.profils.set(atlas.key, profilsPestouille(this.textures, atlas));
             if (this.textures.exists(atlas.key)) {
@@ -155,6 +166,55 @@ export class GameView extends Phaser.Scene {
         this.ready();
     }
 
+    private preparerTexturesTerrain(): void {
+        const herbe = this.textures.createCanvas('village-herbe', 128, 128)!;
+        const pixels = herbe.context.createImageData(herbe.width, herbe.height);
+        for (let y = 0; y < herbe.height; y++) {
+            for (let x = 0; x < herbe.width; x++) {
+                const u = 2 * Math.PI * x / herbe.width, v = 2 * Math.PI * y / herbe.height;
+                const grain = 5 * Math.sin(u + 2 * v) + 3 * Math.sin(3 * u - v)
+                    + 2 * Math.sin(11 * u + 7 * v) + 2 * Math.sin(19 * u - 13 * v);
+                const i = (y * herbe.width + x) * 4;
+                pixels.data[i] = 98 + grain;
+                pixels.data[i + 1] = 121 + grain;
+                pixels.data[i + 2] = 58 + grain;
+                pixels.data[i + 3] = 255;
+            }
+        }
+        herbe.putData(pixels, 0, 0).update();
+        this.preparerTexturePave();
+        if (!this.afficherCollisions) return;
+        // Le moteur Canvas dessine directement les pixels de la texture.
+        if (this.game.renderer.type === Phaser.CANVAS) {
+            this.textures.createCanvas('collision-mur', 1, 1)!.setPixel(0, 0, 255, 0, 0);
+            this.textures.createCanvas('collision-porte', 1, 1)!.setPixel(0, 0, 0, 255, 0);
+        } else {
+            this.textures.get('__WHITE').add('collision-pixel', 0, 0, 0, 1, 1);
+        }
+    }
+
+    private preparerTexturePave(): void {
+        const taille = TAILLE_CASE_VILLAGE;
+        const pave = this.textures.createCanvas('village-pave', taille, taille)!;
+        const pixels = pave.context.createImageData(taille, taille);
+        for (let y = 0; y < taille; y++) {
+            for (let x = 0; x < taille; x++) {
+                const u = 2 * Math.PI * (x + .5) / taille, v = 2 * Math.PI * (y + .5) / taille;
+                const rang = (y + .5 + .55 * Math.sin(u)) / (taille / 2);
+                const colonne = (x + .5) / taille + Math.floor(rang) / 2;
+                const joint = Math.min(1, Math.abs(rang - Math.round(rang)) * 8,
+                    Math.abs(colonne - Math.round(colonne)) * 16);
+                const grain = 3 * Math.sin(u + 2 * v) + 2 * Math.sin(3 * u - v);
+                const i = (y * taille + x) * 4;
+                pixels.data[i] = 188 + 31 * joint + grain;
+                pixels.data[i + 1] = 151 + 31 * joint + grain;
+                pixels.data[i + 2] = 126 + 28 * joint + grain;
+                pixels.data[i + 3] = 255;
+            }
+        }
+        pave.putData(pixels, 0, 0).update();
+    }
+
     visibleSprites(): { cle: string; miroir: boolean }[] {
         return this.children.list.flatMap(child => {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || child.alpha === 0) return [];
@@ -176,15 +236,42 @@ export class GameView extends Phaser.Scene {
         return { x: scrollX, y: scrollY, zoom };
     }
 
+    private boiteCanevas(box: { x: number; y: number; width: number; height: number }) {
+        const matrice = this.cameras.main.matrixCombined;
+        const hautGauche = matrice.transformPoint(box.x, box.y);
+        const basDroite = matrice.transformPoint(box.x + box.width, box.y + box.height);
+        return { x: hautGauche.x, y: hautGauche.y, width: basDroite.x - hautGauche.x, height: basDroite.y - hautGauche.y };
+    }
+
+    grilleCanevas() {
+        const projection = this.projection;
+        if (!projection) return null;
+        return this.boiteCanevas({ x: projection.bounds.left, y: projection.bounds.top,
+            width: projection.cellWidth, height: projection.cellHeight });
+    }
+
+    decorsPleinsCanevas() {
+        return (this.village?.pleins ?? []).map(({ decor, sprite }) => ({
+            id: decor.id, atlas: sprite.texture.key, cadre: sprite.frame.name, miroir: sprite.flipX,
+            ...this.boiteCanevas(sprite.getBounds()), portes: decor.porte ? [{ ...decor.porte.at }] : []
+        }));
+    }
+
+    echellesCanevas() {
+        if (!this.projection) return [];
+        return this.children.list.flatMap(sprite => {
+            if (!(sprite instanceof Phaser.GameObjects.Sprite) || !sprite.visible || !sprite.texture.key.startsWith('v2-')) return [];
+            const { width, height } = this.boiteCanevas(sprite.getBounds());
+            return [{ cle: sprite.frame.name, atlas: sprite.texture.key,
+                x: width / sprite.frame.realWidth, y: height / sprite.frame.realHeight }];
+        });
+    }
+
     spriteBoxes() {
         const camera = this.cameras.main;
         const units = this.battleSprites.length ? this.battleSprites
             : Array.from(this.partySprites, ([id, sprite]) => ({ id, sprite, team: 'hero' as const }));
-        const bounds = (box: Phaser.Geom.Rectangle) => {
-            const topLeft = camera.matrixCombined.transformPoint(box.left, box.top);
-            const bottomRight = camera.matrixCombined.transformPoint(box.right, box.bottom);
-            return { x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
-        };
+        const bounds = (box: Phaser.Geom.Rectangle) => this.boiteCanevas(box);
         const unitSprites = new Set(units.map(({ sprite }) => sprite));
         return {
             width: camera.width, height: camera.height,
@@ -214,13 +301,13 @@ export class GameView extends Phaser.Scene {
         return new Phaser.Geom.Rectangle(sprite.x - width / 2, sprite.y - height, width, height);
     }
 
-    private tailleHeros(sprite: Phaser.GameObjects.Sprite, taille: number, pestouille: boolean): void {
+    private tailleHeros(sprite: Phaser.GameObjects.Sprite, taille: number, pestouille: boolean, maximum = Infinity): void {
         const profil = pestouille ? this.profils.get(sprite.texture.key)?.get(sprite.frame.name) : undefined;
         if (profil) {
             this.taillesPestouille.set(sprite, taille);
-            ajusterPestouille(sprite, taille, profil);
+            ajusterPestouille(sprite, taille, profil, maximum);
         } else {
-            sprite.setScale(taille / Math.max(sprite.frame.realWidth, sprite.frame.realHeight));
+            sprite.setScale(Math.min(maximum, taille / Math.max(sprite.frame.realWidth, sprite.frame.realHeight)));
         }
     }
 
@@ -233,7 +320,7 @@ export class GameView extends Phaser.Scene {
         const { key, frame, atlas } = texture(name, sheet);
         const sprite = this.add.sprite(x, y, key, frame);
         const pivot = atlas?.pivot ?? { x: 0.5, y: 1 };
-        return sprite.setOrigin(pivot.x, pivot.y).setScale(size / Math.max(sprite.width, sprite.height));
+        return sprite.setOrigin(pivot.x, pivot.y).setScale(Math.min(this.village ? 1 : Infinity, size / Math.max(sprite.width, sprite.height)));
     }
 
     private backdrop(name: string): Phaser.GameObjects.Sprite {
@@ -242,7 +329,7 @@ export class GameView extends Phaser.Scene {
         return image.setScale(coverZoom(WIDTH, HEIGHT, image.width, image.height));
     }
 
-    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void }): void {
+    render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
         this.projection = undefined;
@@ -263,15 +350,16 @@ export class GameView extends Phaser.Scene {
         for (const id of this.partySprites.keys()) {
             if (!party.has(id)) this.partySprites.delete(id);
         }
-        const retained = new Set(this.partySprites.values());
+        if (!sameMap || this.village?.reduced !== this.reduced) this.village = undefined;
+        if (this.reduced) this.partySprites.clear();
+        const retained = new Set<Phaser.GameObjects.GameObject>([...this.partySprites.values(), ...this.village?.objets ?? []]);
         this.cameras.main.stopFollow().removeBounds();
         this.tweens.killAll();
         for (const child of [...this.children.list]) {
-            if (!(child instanceof Phaser.GameObjects.Sprite) || !retained.has(child) || this.reduced) {
+            if (!retained.has(child)) {
                 child.destroy();
             }
         }
-        if (this.reduced) this.partySprites.clear();
         if (!s) {
             this.backdrop(backgrounds.village);
             this.cameraFrame = () => {
@@ -291,22 +379,21 @@ export class GameView extends Phaser.Scene {
 
     private world(s: GameState, position: GridPosition, action?: GameAction): void {
         const region = regionOf(s.node);
-        const background = explorationBackground(region);
         const poses = region === 'temple' ? posesSecondaires.temple : region === 'forest' ? posesSecondaires.forest : posesSecondaires.village;
-        const { key, frame } = texture(background);
-        const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
         const map = this.gameData.maps?.[position.mapId];
         const tiled = this.tilemaps.get(position.mapId);
         if (!map || !tiled) return;
-        const projection = mapProjection(tiled, image);
+        const auVillage = position.mapId === this.gameData.mapLocations?.['village.place']?.mapId;
+        if (auVillage) this.village ??= this.dessinerVillage(tiled, map.terrain);
+        const projection = auVillage ? projectionVillage(tiled) : this.dessinerFond(region, tiled);
         this.projection = projection;
-        image.setScale(projection.scale);
         const { point, cellWidth, cellHeight, bounds } = projection;
-        // Au-delà des bords nord et sud, la caméra peut dépasser la carte (voir cameraFrame) : le fond s'y prolonge en
-        // miroir, sans bande vide.
-        for (const sens of [-1, 1]) {
-            this.add.sprite(image.x, image.y + sens * bounds.height, key, frame).setOrigin(0.5).setDepth(-1)
-                .setScale(projection.scale).setFlipY(true);
+        for (const { sprite, lieu } of this.village?.habitants ?? []) {
+            if (!lieu) continue;
+            const repere = this.gameData.mapLocations?.[lieu];
+            if (!repere) continue;
+            this.ciblesTerrain.push({ sprite, at: repere.at });
+            this.landmarkSprites.push(sprite);
         }
 
         const markers = tiled.getObjectLayer('reperes')?.objects ?? [];
@@ -316,6 +403,7 @@ export class GameView extends Phaser.Scene {
             if (tiled.getTileAt(at.x, at.y, false, 'collisions')?.collides) continue;
             const [x, y] = point(at);
             if (marker.type === 'sortie') {
+                if (this.village?.pleins.some(({ decor }) => decor.porte?.id === marker.name)) continue;
                 const exit = map.exits.find(candidate => candidate.id === marker.name);
                 if (exit && exitDestination(this.gameData, map.id, exit)) {
                     const partagee = gridNode(this.gameData, map.id, at) !== undefined;
@@ -349,6 +437,11 @@ export class GameView extends Phaser.Scene {
             const [mx, my] = point({ x: (mur.x ?? 0) / tiled.tileWidth, y: (mur.y ?? 0) / tiled.tileHeight });
             this.sprite('bloc-pierre', mx, my + cellHeight * 0.15, Math.min(cellWidth, cellHeight) * 1.05).setDepth(my);
         }
+        if (this.afficherCollisions) {
+            const portes = this.village?.pleins.flatMap(({ decor }) => decor.porte ? [decor.porte.at] : [])
+                ?? map.exits.map(exit => exit.at);
+            this.dessinerCollisions(map.terrain, portes, projection);
+        }
         if (s.puzzle) this.puzzle(s, point, Math.min(cellWidth, cellHeight));
         const [x, y] = point(position.at);
         const plaza = gridNode(this.gameData, map.id, position.at) === 'village.place';
@@ -357,9 +450,10 @@ export class GameView extends Phaser.Scene {
         const camera = this.cameras.main;
         const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
         const membres = Math.max(1, s.party.length);
-        const heroSize = Math.min(WORLD_HERO_SIZE, ((camera.width - 16) / couvrir - 6 * (membres - 1)) / membres);
-        // Les silhouettes de la place restent au premier plan, sous les habitants.
-        const rowY = plaza ? y + heroSize + 10 : y + 3;
+        const heroSize = auVillage ? TAILLE_HEROS_VILLAGE
+            : Math.min(WORLD_HERO_SIZE, ((camera.width - 16) / couvrir - 6 * (membres - 1)) / membres);
+        // Le village v2 trie la rangée et les décors sur la ligne de leurs pieds.
+        const rowY = !auVillage && plaza ? y + heroSize + 10 : y + 3;
         if (s.party.length === 1 && s.node === this.gameData.world.start) {
             const guide = currentDialogue(s, this.gameData).event;
             const opening = this.gameData.nodes[this.gameData.world.start]?.event;
@@ -369,9 +463,14 @@ export class GameView extends Phaser.Scene {
         }
         const previous = this.previousPosition;
         const moving = previous?.mapId === map.id && !samePoint(previous.at, position.at);
-        const formation = explorationFormation(x, s.party.length, bounds, heroSize);
+        const pas = heroSize + 6;
+        const longueurRangee = (membres - 1) * pas;
+        const sensRangee = x + longueurRangee + heroSize / 2 <= bounds.left + bounds.width ? 1 : -1;
+        const formation = auVillage ? { width: heroSize + longueurRangee, x: (index: number) => x + sensRangee * index * pas }
+            : explorationFormation(x, s.party.length, bounds, heroSize);
         const dimensionner = (sprite: Phaser.GameObjects.Sprite, meneur: boolean): void => {
-            this.tailleHeros(sprite, heroSize, meneur);
+            this.tailleHeros(sprite, heroSize, meneur, auVillage ? 1 : Infinity);
+            if (auVillage && meneur) this.taillesPestouille.set(sprite, heroSize);
             // Les cadres directionnels peuvent déborder de la case réservée de la rangée.
             if (sprite.displayWidth > heroSize) sprite.displayWidth = heroSize;
         };
@@ -406,7 +505,8 @@ export class GameView extends Phaser.Scene {
                     onUpdate: tween => {
                         const progress = tween.getValue() ?? 1;
                         const lift = Math.sin(Math.PI * progress) * 3;
-                        sprite.setPosition(Phaser.Math.Linear(startX, targetX, progress), Phaser.Math.Linear(startY, targetY, progress) - lift);
+                        const base = Phaser.Math.Linear(startY, targetY, progress);
+                        sprite.setPosition(Phaser.Math.Linear(startX, targetX, progress), base - lift).setDepth(base);
                     },
                     onComplete: () => { if (idle && !boucleRejeu) sprite.play(idle, true); }
                 });
@@ -435,24 +535,99 @@ export class GameView extends Phaser.Scene {
             // Plein écran : le fond de la carte (dessiné dans `bounds`) couvre toujours tout l'écran, aucune bande vide,
             // même quand la rangée du groupe demanderait de reculer davantage ; la caméra reste dans le fond.
             const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
-            camera.setZoom(Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
+            const canevas = this.game.canvas.getBoundingClientRect();
+            const cssParPixel = Math.max(canevas.width / camera.width, canevas.height / camera.height) || 1;
+            camera.setZoom(auVillage ? 1 / cssParPixel
+                : Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
             // Les bandeaux du HUD recouvrent le haut et le bas de l'écran et n'acceptent pas le toucher. La caméra dépasse
             // la carte juste assez pour que la case du bord sorte sous le bandeau, et place Pestouille au milieu de la
             // zone libre : on n'a jamais besoin de toucher une case cachée, la caméra la dégage en suivant le groupe.
             const marges = this.margesHud;
             const haut = Math.max(0, marges.haut / camera.zoom - 0.85 * cellHeight);
             const bas = Math.max(0, marges.bas / camera.zoom - 0.15 * cellHeight);
-            camera.setBounds(bounds.left, bounds.top - haut, bounds.width, bounds.height + haut + bas);
+            const margeX = auVillage ? Math.max(0, (camera.width / camera.zoom - bounds.width) / 2) : 0;
+            const margeY = auVillage ? Math.max(0, (camera.height / camera.zoom - bounds.height - haut - bas) / 2) : 0;
+            const gauche = bounds.left - margeX, sommet = bounds.top - haut - margeY;
+            const largeur = bounds.width + 2 * margeX, hauteur = bounds.height + haut + bas + 2 * margeY;
+            camera.setBounds(gauche, sommet, largeur, hauteur);
+            // Le champ d’herbe recouvre aussi les marges de la caméra sur les grands écrans.
+            this.village?.herbe.setPosition(gauche - 16, sommet - 16)
+                .setTilePosition(gauche - 16, sommet - 16).setSize(Math.ceil(largeur) + 32, Math.ceil(hauteur) + 32);
             // La caméra vise la case de Pestouille, pas sa silhouette : sur la place, le groupe est dessiné plus bas
             // (premier plan) et la case au-dessus de lui passerait sous le bandeau.
             const decal = (marges.haut - marges.bas) / 2 / camera.zoom + (rowY - (y + 3));
-            const lookBelow = -Math.min(24, heroSize * .35);
+            const lookBelow = auVillage ? 0 : -Math.min(24, heroSize * .35);
             if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow - decal);
             else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow + decal);
         };
     }
 
-    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void }): void {
+    private dessinerCollisions(terrain: readonly string[], portes: readonly TilePoint[], projection: ReturnType<typeof mapProjection>): void {
+        const { bounds, cellWidth, cellHeight } = projection;
+        const canvas = this.game.renderer.type === Phaser.CANVAS;
+        const casePleine = (x: number, y: number, porte: boolean): void => {
+            const cle = canvas ? (porte ? 'collision-porte' : 'collision-mur') : '__WHITE';
+            const sprite = this.add.sprite(bounds.left + x * cellWidth, bounds.top + y * cellHeight, cle,
+                canvas ? undefined : 'collision-pixel')
+                .setOrigin(0).setDisplaySize(cellWidth, cellHeight).setAlpha(porte ? .50 : .35)
+                .setDepth(Number.MAX_SAFE_INTEGER);
+            if (!canvas) sprite.setTint(porte ? 0x00ff00 : 0xff0000);
+        };
+        for (const [y, ligne] of terrain.entries()) {
+            for (let x = 0; x < ligne.length; x++) if (ligne[x] === '#') casePleine(x, y, false);
+        }
+        for (const { x, y } of portes) casePleine(x, y, true);
+    }
+
+    private dessinerFond(region: string, tiled: Phaser.Tilemaps.Tilemap) {
+        const { key, frame } = texture(explorationBackground(region));
+        const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
+        const projection = mapProjection(tiled, image);
+        image.setScale(projection.scale);
+        // Le fond se prolonge en miroir là où les gardes du HUD font dépasser la caméra.
+        for (const sens of [-1, 1]) {
+            this.add.sprite(image.x, image.y + sens * projection.bounds.height, key, frame).setOrigin(0.5).setDepth(-1)
+                .setScale(projection.scale).setFlipY(true);
+        }
+        return projection;
+    }
+
+    private dessinerVillage(tiled: Phaser.Tilemaps.Tilemap, terrain: readonly string[]) {
+        const editee = tiled.getObjectLayer('obstacles') !== null;
+        const sol = tiled.getLayer('sol')!;
+        const herbe = this.add.tileSprite(0, 0, 128, 128, 'village-herbe').setOrigin(0).setDepth(-4);
+        const { point, bounds, cellWidth, cellHeight } = projectionVillage(tiled);
+        const solPave = sol.data.flatMap(ligne => ligne.filter(tuile => tuile.index === TUILE_PAVE).map(({ x, y }) =>
+            this.add.sprite(bounds.left + x * cellWidth, bounds.top + y * cellHeight, 'village-pave')
+                .setOrigin(0).setDepth(-2)));
+        const fontaine = decorsVillage.find(decor => decor.id === 'fontaine')!;
+        const { x, y } = fontaine.ancre;
+        if (!editee) solPave.push(this.sprite('dalle-ronde', x * TAILLE_CASE_VILLAGE, y * TAILLE_CASE_VILLAGE - 20,
+            136, 'v2-place-sol').setOrigin(.5).setDepth(-1));
+        const poserDecor = (decor: (typeof decorsVillage)[number]) => {
+            const { key, frame, atlas } = texture(decor.id, decor.atlas);
+            const boite = boiteDecorVillage(decor, atlas!.frames[frame!]!.frame);
+            const sprite = this.add.sprite(boite.baseX, boite.baseY, key, frame).setOrigin(.5, 1)
+                .setScale(boite.scale).setDepth(boite.baseY);
+            return { decor, sprite };
+        };
+        const pleins = editee ? [] : decorsVillage.map(poserDecor);
+        const bois = editee ? [] : boisHorsCarte(tiled).map(decor => poserDecor(decor).sprite.setDepth(-3));
+        const habitants = habitantsVillage.filter(({ at }) => terrain[at.y]?.[at.x] === '.').map(({ id, at, lieu }) => {
+            const [x, y] = point(at);
+            const { atlas, pose, animation } = cadreHabitant(id);
+            const sprite = this.sprite(pose, x, y, TAILLE_HEROS_VILLAGE, atlas).setDepth(y);
+            if (!this.reduced) {
+                this.suivreAnimation(sprite, () => { this.tailleHeros(sprite, TAILLE_HEROS_VILLAGE, false, 1); });
+                sprite.play(animation);
+            }
+            return { sprite, lieu };
+        });
+        return { objets: [herbe, ...solPave, ...bois, ...pleins.map(p => p.sprite), ...habitants.map(h => h.sprite)],
+            herbe, pleins, habitants, reduced: this.reduced };
+    }
+
+    private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         const battle = s.battle;
         if (!battle) return;
         this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
@@ -541,9 +716,13 @@ export class GameView extends Phaser.Scene {
                 sprite.setPosition(WIDTH / 2 + (pivotX - camera.width / 2) / zoom, HEIGHT / 2 + (pivotY - camera.height / 2) / zoom);
                 this.tailleHeros(sprite, size / zoom, pestouille);
             };
-            const enemySlots = enemies.map(({ boss }, i) => formation.enemy(i, boss, enemies.length));
+            // Pendant le vol du souffle, les survivants tiennent déjà leur place d'après l'impact : un ennemi touché au doigt
+            // pendant le vol ne saute pas ailleurs quand la formation se recentre. Les vaincus restent à leur place d'avant.
+            const survivants = vol?.survivants ? enemies.filter(e => vol.survivants!.includes(e.id)) : enemies;
+            const finales = new Map(survivants.map((e, i) => [e, formation.enemy(i, e.boss, survivants.length)]));
+            const enemySlots = enemies.map((e, i) => finales.get(e) ?? formation.enemy(i, e.boss, enemies.length));
             enemies.forEach(({ sprite }, i) => { place(sprite, enemySlots[i]!)(); });
-            const rapprochement = avanceRangee(formation.hero(0), enemySlots);
+            const rapprochement = avanceRangee(formation.hero(0), finales.size ? [...finales.values()] : enemySlots);
             heroes.forEach((sprite, i) => {
                 const slot = formation.hero(i);
                 placements.set(sprite, place(sprite, { ...slot, bottom: slot.bottom - rapprochement }, sprite === leader));

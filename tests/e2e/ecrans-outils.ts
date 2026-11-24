@@ -122,6 +122,16 @@ export interface CrochetTest {
     /** Boîtes à l'écran des ennemis vivants du combat (px CSS client) ; [] hors combat. */
     ennemisEcran(): { id: string; x: number; y: number; width: number; height: number }[];
     bloqueurs(): string[];
+    // Village v2 (lot 2) : décor tiré des planches. Coordonnées client (px CSS), même hors de l'écran.
+    /** Rectangle de la grille de la carte courante : case (x, y) = [gauche + x·largeurCase, haut + y·hauteurCase[. */
+    grilleEcran(): { gauche: number; haut: number; largeurCase: number; hauteurCase: number } | null;
+    /**
+     * Décors pleins de la carte courante (bâtiments, puits, fontaine, étal, caisses, arbres…) : boîte du cadre d'atlas
+     * affiché et cases franchissables qu'il recouvre volontairement (portes et entrées qui ont une fonction).
+     */
+    decorsPleins(): { id: string; atlas: string; cadre: string; miroir: boolean; x: number; y: number; width: number; height: number; portes: { x: number; y: number }[] }[];
+    /** Échelle d'affichage de chaque image de la carte courante tirée d'un atlas v2 : px CSS affichés par px de l'atlas. */
+    echelles(): { cle: string; atlas: string; echelle: number }[];
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 

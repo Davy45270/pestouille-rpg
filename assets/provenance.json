@@ -8023,6 +8023,1954 @@
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-arbre",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    152,
+    174,
+    1139,
+    65
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-barriere",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    109,
+    87,
+    1385,
+    897
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-souche",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    75,
+    51,
+    1424,
+    454
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-dalle-grise",
+   "origine": "planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    136,
+    84,
+    419,
+    905
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-arbre-village.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-armurier",
+   "origine": "planche",
+   "planche": "maison_fabricant_armures.png",
+   "planche_sha256": "8cef40e2b4e7d991657c19805688dd4108a8006c2f154bc8543f363fc9e82fe7",
+   "boite": [
+    395,
+    432,
+    2,
+    4
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-armurier.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-auberge",
+   "origine": "planche",
+   "planche": "auberge.png",
+   "planche_sha256": "56bc56453cdd24545807c7a2fd77168fb9483333ba5b38d6eb8ab79d7b276b3d",
+   "boite": [
+    420,
+    440,
+    6,
+    0
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-auberge.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-forgeron",
+   "origine": "planche",
+   "planche": "maison_fabricant_armes.png",
+   "planche_sha256": "4b207c4766846c68db8087b3501fd396c3a077ddbcef6bed114188299ea24a75",
+   "boite": [
+    380,
+    440,
+    20,
+    0
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-forgeron.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-herboriste",
+   "origine": "planche",
+   "planche": "maison_herboriste.png",
+   "planche_sha256": "0be8e61f72e3e6e0b4dadbf58227ce3d3897125e3bd5babd77ad5a0404367a9d",
+   "boite": [
+    400,
+    432,
+    16,
+    4
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-herboriste.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-maison-paysan",
+   "origine": "planche",
+   "planche": "maison_paysan.png",
+   "planche_sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0",
+   "boite": [
+    412,
+    452,
+    4,
+    5
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-maison-paysan.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-dalle-ronde",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    136,
+    92,
+    1241,
+    410
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place-sol.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-dalle-carree",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    134,
+    82,
+    754,
+    411
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place-sol.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-fontaine",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    117,
+    100,
+    896,
+    488
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    117,
+    117
+   ]
+  },
+  {
+   "id": "sprite-banc",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    101,
+    75,
+    757,
+    603
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    101,
+    101
+   ]
+  },
+  {
+   "id": "sprite-lanterne",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    91,
+    120,
+    867,
+    588
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    120,
+    120
+   ]
+  },
+  {
+   "id": "sprite-banniere-bleue",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    69,
+    108,
+    975,
+    597
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    108,
+    108
+   ]
+  },
+  {
+   "id": "sprite-banniere-rouge",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    59,
+    108,
+    1050,
+    597
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    108,
+    108
+   ]
+  },
+  {
+   "id": "sprite-panneau-affichage",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    89,
+    105,
+    1118,
+    596
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    105,
+    105
+   ]
+  },
+  {
+   "id": "sprite-etal",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    94,
+    98,
+    1215,
+    606
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    98,
+    98
+   ]
+  },
+  {
+   "id": "sprite-caisses",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    142,
+    86,
+    1312,
+    608
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    128,
+    128
+   ]
+  },
+  {
+   "id": "sprite-panneau-indicateur",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    57,
+    113,
+    1463,
+    588
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    113,
+    113
+   ]
+  },
+  {
+   "id": "sprite-pot-fleurs-rose",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    73,
+    71,
+    1283,
+    505
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    73,
+    73
+   ]
+  },
+  {
+   "id": "sprite-pot-fleurs-blanc",
+   "origine": "planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    78,
+    73,
+    1363,
+    503
+   ],
+   "marge": 3,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:30",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-place.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    78,
+    78
+   ]
+  },
+  {
+   "id": "sprite-cochon-moine-soigneur-bas-repos-a",
+   "origine": "planche",
+   "planche": "cochon_moine_soigneur.png",
+   "planche_sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e",
+   "boite": [
+    63,
+    88,
+    166,
+    616
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
+  },
+  {
+   "id": "sprite-cochon-moine-soigneur-bas-repos-b",
+   "origine": "planche",
+   "planche": "cochon_moine_soigneur.png",
+   "planche_sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e",
+   "boite": [
+    69,
+    88,
+    229,
+    616
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
+  },
+  {
+   "id": "sprite-cochon-moine-soigneur-bas-repos-c",
+   "origine": "planche",
+   "planche": "cochon_moine_soigneur.png",
+   "planche_sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e",
+   "boite": [
+    67,
+    88,
+    298,
+    616
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
+  },
+  {
+   "id": "sprite-cochon-moine-soigneur-bas-repos-d",
+   "origine": "planche",
+   "planche": "cochon_moine_soigneur.png",
+   "planche_sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e",
+   "boite": [
+    64,
+    88,
+    367,
+    616
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    88,
+    88
+   ]
+  },
+  {
+   "id": "sprite-corbeau-saltimbanque-bas-repos-a",
+   "origine": "planche",
+   "planche": "corbeau_saltimbanque.png",
+   "planche_sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a",
+   "boite": [
+    67,
+    95,
+    160,
+    615
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
+  },
+  {
+   "id": "sprite-corbeau-saltimbanque-bas-repos-b",
+   "origine": "planche",
+   "planche": "corbeau_saltimbanque.png",
+   "planche_sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a",
+   "boite": [
+    64,
+    95,
+    230,
+    615
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
+  },
+  {
+   "id": "sprite-corbeau-saltimbanque-bas-repos-c",
+   "origine": "planche",
+   "planche": "corbeau_saltimbanque.png",
+   "planche_sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a",
+   "boite": [
+    69,
+    95,
+    298,
+    615
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
+  },
+  {
+   "id": "sprite-corbeau-saltimbanque-bas-repos-d",
+   "origine": "planche",
+   "planche": "corbeau_saltimbanque.png",
+   "planche_sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a",
+   "boite": [
+    66,
+    95,
+    367,
+    615
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "dimensions_cadre": [
+    95,
+    95
+   ]
+  },
+  {
+   "id": "sprite-enfant-renard-bas-repos-a",
+   "origine": "planche",
+   "planche": "enfant_renard.png",
+   "planche_sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496",
+   "boite": [
+    63,
+    119,
+    165,
+    605
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-enfant-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-enfant-renard-bas-repos-b",
+   "origine": "planche",
+   "planche": "enfant_renard.png",
+   "planche_sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496",
+   "boite": [
+    67,
+    120,
+    228,
+    604
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-enfant-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-enfant-renard-bas-repos-c",
+   "origine": "planche",
+   "planche": "enfant_renard.png",
+   "planche_sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496",
+   "boite": [
+    62,
+    119,
+    300,
+    605
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-enfant-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-enfant-renard-bas-repos-d",
+   "origine": "planche",
+   "planche": "enfant_renard.png",
+   "planche_sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496",
+   "boite": [
+    62,
+    120,
+    366,
+    604
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-enfant-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-renard-bas-repos-a",
+   "origine": "planche",
+   "planche": "garde_renard.png",
+   "planche_sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7",
+   "boite": [
+    64,
+    131,
+    165,
+    596
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-renard-bas-repos-b",
+   "origine": "planche",
+   "planche": "garde_renard.png",
+   "planche_sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7",
+   "boite": [
+    60,
+    129,
+    236,
+    596
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-renard-bas-repos-c",
+   "origine": "planche",
+   "planche": "garde_renard.png",
+   "planche_sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7",
+   "boite": [
+    59,
+    129,
+    306,
+    595
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-renard-bas-repos-d",
+   "origine": "planche",
+   "planche": "garde_renard.png",
+   "planche_sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7",
+   "boite": [
+    59,
+    128,
+    373,
+    595
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-zebre-bas-repos-a",
+   "origine": "planche",
+   "planche": "garde_zebre.png",
+   "planche_sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c",
+   "boite": [
+    59,
+    113,
+    164,
+    604
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-zebre-bas-repos-b",
+   "origine": "planche",
+   "planche": "garde_zebre.png",
+   "planche_sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c",
+   "boite": [
+    59,
+    113,
+    233,
+    604
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-zebre-bas-repos-c",
+   "origine": "planche",
+   "planche": "garde_zebre.png",
+   "planche_sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c",
+   "boite": [
+    57,
+    114,
+    301,
+    603
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-garde-zebre-bas-repos-d",
+   "origine": "planche",
+   "planche": "garde_zebre.png",
+   "planche_sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c",
+   "boite": [
+    58,
+    114,
+    368,
+    603
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-garde-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-girafe-barde-bas-repos-a",
+   "origine": "planche",
+   "planche": "girafe_barde.png",
+   "planche_sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4",
+   "boite": [
+    62,
+    119,
+    165,
+    598
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-girafe-barde.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-girafe-barde-bas-repos-b",
+   "origine": "planche",
+   "planche": "girafe_barde.png",
+   "planche_sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4",
+   "boite": [
+    62,
+    119,
+    232,
+    598
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-girafe-barde.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-girafe-barde-bas-repos-c",
+   "origine": "planche",
+   "planche": "girafe_barde.png",
+   "planche_sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4",
+   "boite": [
+    61,
+    118,
+    301,
+    599
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-girafe-barde.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-girafe-barde-bas-repos-d",
+   "origine": "planche",
+   "planche": "girafe_barde.png",
+   "planche_sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4",
+   "boite": [
+    61,
+    118,
+    369,
+    599
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-girafe-barde.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-medecin-zebre-bas-repos-a",
+   "origine": "planche",
+   "planche": "medecin_zebre.png",
+   "planche_sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34",
+   "boite": [
+    62,
+    123,
+    163,
+    606
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-medecin-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-medecin-zebre-bas-repos-b",
+   "origine": "planche",
+   "planche": "medecin_zebre.png",
+   "planche_sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34",
+   "boite": [
+    61,
+    123,
+    231,
+    605
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-medecin-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-medecin-zebre-bas-repos-c",
+   "origine": "planche",
+   "planche": "medecin_zebre.png",
+   "planche_sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34",
+   "boite": [
+    61,
+    122,
+    298,
+    606
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-medecin-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-medecin-zebre-bas-repos-d",
+   "origine": "planche",
+   "planche": "medecin_zebre.png",
+   "planche_sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34",
+   "boite": [
+    61,
+    123,
+    366,
+    605
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-medecin-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-renard-bas-repos-a",
+   "origine": "planche",
+   "planche": "paysan_renard.png",
+   "planche_sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767",
+   "boite": [
+    69,
+    129,
+    159,
+    597
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-renard-bas-repos-b",
+   "origine": "planche",
+   "planche": "paysan_renard.png",
+   "planche_sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767",
+   "boite": [
+    69,
+    128,
+    228,
+    597
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-renard-bas-repos-c",
+   "origine": "planche",
+   "planche": "paysan_renard.png",
+   "planche_sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767",
+   "boite": [
+    69,
+    128,
+    297,
+    597
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-renard-bas-repos-d",
+   "origine": "planche",
+   "planche": "paysan_renard.png",
+   "planche_sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767",
+   "boite": [
+    67,
+    128,
+    366,
+    597
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-zebre-bas-repos-a",
+   "origine": "planche",
+   "planche": "paysan_zebre.png",
+   "planche_sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845",
+   "boite": [
+    65,
+    119,
+    164,
+    602
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-zebre-bas-repos-b",
+   "origine": "planche",
+   "planche": "paysan_zebre.png",
+   "planche_sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845",
+   "boite": [
+    64,
+    119,
+    234,
+    602
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-zebre-bas-repos-c",
+   "origine": "planche",
+   "planche": "paysan_zebre.png",
+   "planche_sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845",
+   "boite": [
+    69,
+    118,
+    298,
+    603
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysan-zebre-bas-repos-d",
+   "origine": "planche",
+   "planche": "paysan_zebre.png",
+   "planche_sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845",
+   "boite": [
+    70,
+    119,
+    367,
+    602
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysan-zebre.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysanne-renard-bas-repos-a",
+   "origine": "planche",
+   "planche": "paysanne_renard.png",
+   "planche_sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0",
+   "boite": [
+    63,
+    127,
+    163,
+    602
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysanne-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysanne-renard-bas-repos-b",
+   "origine": "planche",
+   "planche": "paysanne_renard.png",
+   "planche_sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0",
+   "boite": [
+    62,
+    126,
+    231,
+    602
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysanne-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysanne-renard-bas-repos-c",
+   "origine": "planche",
+   "planche": "paysanne_renard.png",
+   "planche_sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0",
+   "boite": [
+    61,
+    127,
+    298,
+    601
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysanne-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-paysanne-renard-bas-repos-d",
+   "origine": "planche",
+   "planche": "paysanne_renard.png",
+   "planche_sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0",
+   "boite": [
+    60,
+    126,
+    366,
+    602
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-paysanne-renard.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-villageoise-lemurienne-bas-repos-a",
+   "origine": "planche",
+   "planche": "villageoise_lemurienne.png",
+   "planche_sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9",
+   "boite": [
+    68,
+    150,
+    161,
+    590
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-villageoise-lemurienne-bas-repos-b",
+   "origine": "planche",
+   "planche": "villageoise_lemurienne.png",
+   "planche_sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9",
+   "boite": [
+    69,
+    150,
+    229,
+    590
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-villageoise-lemurienne-bas-repos-c",
+   "origine": "planche",
+   "planche": "villageoise_lemurienne.png",
+   "planche_sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9",
+   "boite": [
+    69,
+    150,
+    298,
+    590
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-villageoise-lemurienne-bas-repos-d",
+   "origine": "planche",
+   "planche": "villageoise_lemurienne.png",
+   "planche_sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9",
+   "boite": [
+    66,
+    150,
+    367,
+    590
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-zebre-cuisinier-bas-repos-a",
+   "origine": "planche",
+   "planche": "zebre_cuisinier.png",
+   "planche_sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c",
+   "boite": [
+    59,
+    125,
+    165,
+    607
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-zebre-cuisinier-bas-repos-b",
+   "origine": "planche",
+   "planche": "zebre_cuisinier.png",
+   "planche_sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c",
+   "boite": [
+    59,
+    125,
+    233,
+    607
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-zebre-cuisinier-bas-repos-c",
+   "origine": "planche",
+   "planche": "zebre_cuisinier.png",
+   "planche_sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c",
+   "boite": [
+    59,
+    125,
+    300,
+    607
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-zebre-cuisinier-bas-repos-d",
+   "origine": "planche",
+   "planche": "zebre_cuisinier.png",
+   "planche_sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c",
+   "boite": [
+    60,
+    125,
+    366,
+    607
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:40",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-puits",
+   "origine": "planche",
+   "planche": "puits_village.png",
+   "planche_sha256": "df393476e6203a99ba7673f40d3d463545ca7d30e017ef5cead10205588c9564",
+   "boite": [
+    375,
+    415,
+    22,
+    8
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage fond:18",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-puits.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-temple-soigneur",
+   "origine": "planche",
+   "planche": "temple_soigneur.png",
+   "planche_sha256": "9371e73b7190207bc78132fb3e806ac180ce379d1ffac34aa9130e91ea59de97",
+   "boite": [
+    390,
+    435,
+    6,
+    2
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "détourage u2netp",
+    "masque principal",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/v2-temple-soigneur.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   }
  ],
  "hors_atlas": [
@@ -8062,6 +10010,46 @@
    "ajoute_par": "c826bd8",
    "sha256": "d7dd616db3c1c5e565fa67d288a5537efa442d6ff4b3b35f327f60140e4d00aa",
    "taille": "512x512",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  }
+ ],
+ "textures_generees": [
+  {
+   "id": "village-herbe",
+   "origine": "texture générée à partir de la palette de la planche",
+   "planche": "arbre_village_social.png",
+   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "boite": [
+    152,
+    174,
+    1139,
+    65
+   ],
+   "transformations": [
+    "moyenne des verts opaques du cadre sprite-arbre",
+    "mélange avec un gris neutre",
+    "quatre sinusoïdes périodiques, texture 128 × 128"
+   ],
+   "recette": "docs/content-provenance/illustrations.md",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "village-pave",
+   "origine": "texture générée à partir de la palette de la planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    134,
+    82,
+    754,
+    411
+   ],
+   "transformations": [
+    "moyenne des pixels opaques du centre du cadre sprite-dalle-carree",
+    "mélange avec la moyenne du dixième le plus sombre pour les joints",
+    "rangs décalés et grain périodique, texture 24 × 24"
+   ],
+   "recette": "docs/content-provenance/illustrations.md",
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   }
  ]

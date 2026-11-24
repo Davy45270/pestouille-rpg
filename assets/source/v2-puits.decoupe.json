@@ -1,0 +1,22 @@
+{
+ "status": "provisoire",
+ "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "planche": "puits_village.png",
+ "marge": 0,
+ "taille": 320,
+ "detoure": true,
+ "modele": "fond:18",
+ "unique": true,
+ "elements": [
+  {
+   "id": "puits",
+   "boite": [
+    375,
+    415,
+    22,
+    8
+   ],
+   "ancre": "bas"
+  }
+ ]
+}

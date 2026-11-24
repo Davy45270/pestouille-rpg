@@ -178,7 +178,7 @@
     "chemin": "/?rejeu=lisiere",
     "attendre": "body[data-node=\"village.forest_gate\"] #scene canvas",
     "elements": [
-      "e03-personnages/sprite-pnj-garde"
+      "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-a"
     ]
   },
   {

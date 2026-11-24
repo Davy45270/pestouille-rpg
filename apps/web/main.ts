@@ -16,7 +16,7 @@ import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
 import { clearSave, loadSave, writeSave } from './store';
 import { directionDominante } from './gestes';
-import { cibleCase, routeVers } from './pilotage';
+import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
@@ -85,6 +85,7 @@ const view = new GameView(data, playableTiledMaps, () => {
         minEnemySize: Math.ceil(cadre.height * .22) + 1
     };
 });
+view.afficherCollisions = params.get('collisions') === '1';
 // Bandeaux du HUD : en exploration, l'en-tête, les cartes du groupe (jusqu'à l'en-tête) et le bas de l'écran sont des
 // gardes pleines, chaque bouton y ajoute une marge de 32 px ; la vue en tire de combien dépasser la carte.
 const MARGE_BOUTON = 32;
@@ -112,7 +113,9 @@ function poserGardes(): void {
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
         if (bas) rects.push({ ...bas, bottom: zone.bottom });
         // Le résumé du volet « Premiers pas » est un bouton : Chromium y attire un toucher voisin, comme vers les autres.
-        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary')) {
+        // Le journal aussi (mesuré le 24/11 en 412×488, polices de la CI : un toucher 4 px au-dessus de son bord partait
+        // au journal, et la case visée ne répondait pas).
+        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary, #journal')) {
             rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
         }
     }
@@ -277,7 +280,7 @@ function caseEcran(x: number, y: number): TilePoint | null {
     const point = view.ecranDeCase({ x, y });
     if (!point) return null;
     const client = versClient({ ...point, width: 0, height: 0 });
-    return { x: client.x, y: client.y };
+    return document.elementFromPoint(client.x, client.y)?.closest('#scene') ? { x: client.x, y: client.y } : null;
 }
 
 function versClient(box: { x: number; y: number; width: number; height: number }) {
@@ -285,6 +288,21 @@ function versClient(box: { x: number; y: number; width: number; height: number }
     const camera = view.cameras.main;
     const sx = rect.width / camera.width, sy = rect.height / camera.height;
     return { x: rect.left + box.x * sx, y: rect.top + box.y * sy, width: box.width * sx, height: box.height * sy };
+}
+
+function grilleEcran() {
+    const grille = ready ? view.grilleCanevas() : null;
+    if (!grille) return null;
+    const { x: gauche, y: haut, width: largeurCase, height: hauteurCase } = versClient(grille);
+    return { gauche, haut, largeurCase, hauteurCase };
+}
+
+function echelles() {
+    if (!ready) return [];
+    const rect = view.game.canvas.getBoundingClientRect(), camera = view.cameras.main;
+    return view.echellesCanevas().map(({ cle, atlas, x, y }) => ({
+        cle, atlas, echelle: Math.max(x * rect.width / camera.width, y * rect.height / camera.height)
+    }));
 }
 
 function meneurEcran(): TilePoint | null {
@@ -350,8 +368,10 @@ function toucher(point: TilePoint): void {
     const position = gridPosition(state, data);
     const ancre = at && view.ecranDeCase(at);
     const viseCase = ancre && Math.hypot(ancre.x - plan.x, ancre.y - plan.y) <= 4;
-    const repereTouche = !viseCase && !surMeneur ? view.repereSous(plan.x, plan.y) : undefined;
-    const cible = surMeneur && !viseCase ? position?.at : repereTouche?.at ?? at;
+    const map = position && data.maps?.[position.mapId];
+    const murVillage = at && map?.id === repere('village.place')?.mapId && map?.terrain[at.y]?.[at.x] === '#';
+    const repereTouche = !viseCase && !surMeneur && !murVillage ? view.repereSous(plan.x, plan.y) : undefined;
+    const cible = surMeneur && !viseCase && !murVillage ? position?.at : repereTouche?.at ?? at;
     const ordre = cible && cibleCase(state, data, cible, repereTouche?.sortie);
     arreterTrajet();
     view.marquerCase(cible ?? undefined, Boolean(ordre), ordre?.type === 'trajet');
@@ -384,7 +404,8 @@ function dispatch(action: GameAction): boolean {
         // Le vol part de la scène précédente. Le prochain rendu peut le remplacer sans bloquer une commande.
         const numero = String(++numeroSouffle);
         panneau.dataset.souffle = numero;
-        view.render(previous, action, r.events, { fige: false, impact: () => {
+        const survivants = state.battle?.units.filter(u => u.team === 'enemy' && u.hp > 0).map(u => u.id) ?? [];
+        view.render(previous, action, r.events, { fige: false, survivants, impact: () => {
             if (panneau.dataset.souffle !== numero) return;
             delete panneau.dataset.souffle;
             view.render(state, undefined, r.events);
@@ -572,7 +593,7 @@ async function boot(): Promise<void> {
         start.addEventListener('click', () => { title.hidden = true; lancerIntroduction(); });
         resume.addEventListener('click', () => {
             if (!saved) return;
-            try { state = deserialize(saved); panel.log(['Partie reprise.']); }
+            try { state = recalerSauvegardeVillage(deserialize(saved), data); panel.log(['Partie reprise.']); }
             catch (error) {
                 state = startGame();
                 panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);
@@ -595,6 +616,8 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
         carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
     carteRefusee: () => carteRefusee ?? null,
+    grilleEcran, echelles,
+    decorsPleins: () => ready ? view.decorsPleinsCanevas().map(decor => ({ ...decor, ...versClient(decor) })) : [],
     caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
     /** Ce qui empêche un toucher d'agir (lecture seule, pour les diagnostics des tests). */
     bloqueurs: () => Object.entries({ partie: !state, pret: !ready, cinematique: intro.open, fiche: panel.ficheOuverte, menu: panel.menuOuvert, souffle: Boolean(souffleFige) }).filter(([, v]) => v).map(([k]) => k)

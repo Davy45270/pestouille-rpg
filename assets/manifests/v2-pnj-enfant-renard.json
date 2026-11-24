@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-enfant-renard",
+ "source": "assets/source/v2-pnj-enfant-renard.decoupe.json",
+ "atlas": "public/assets/v2-pnj-enfant-renard.png",
+ "frames": "public/assets/v2-pnj-enfant-renard.json",
+ "pixelScale": 1,
+ "palette": "enfant_renard.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "enfant-renard/idle"
+ ],
+ "tags": {
+  "enfant-renard/idle": {
+   "frames": [
+    "sprite-enfant-renard-bas-repos-a",
+    "sprite-enfant-renard-bas-repos-b",
+    "sprite-enfant-renard-bas-repos-c",
+    "sprite-enfant-renard-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-enfant-renard-bas-repos-a",
+  "sprite-enfant-renard-bas-repos-b",
+  "sprite-enfant-renard-bas-repos-c",
+  "sprite-enfant-renard-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

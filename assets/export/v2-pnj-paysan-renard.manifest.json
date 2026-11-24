@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-paysan-renard",
+ "source": "assets/source/v2-pnj-paysan-renard.decoupe.json",
+ "atlas": "public/assets/v2-pnj-paysan-renard.png",
+ "frames": "public/assets/v2-pnj-paysan-renard.json",
+ "pixelScale": 1,
+ "palette": "paysan_renard.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "paysan-renard/idle"
+ ],
+ "tags": {
+  "paysan-renard/idle": {
+   "frames": [
+    "sprite-paysan-renard-bas-repos-a",
+    "sprite-paysan-renard-bas-repos-b",
+    "sprite-paysan-renard-bas-repos-c",
+    "sprite-paysan-renard-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-paysan-renard-bas-repos-a",
+  "sprite-paysan-renard-bas-repos-b",
+  "sprite-paysan-renard-bas-repos-c",
+  "sprite-paysan-renard-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

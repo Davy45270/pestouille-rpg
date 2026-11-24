@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-pnj-paysan-zebre",
+ "source": "assets/source/v2-pnj-paysan-zebre.decoupe.json",
+ "atlas": "public/assets/v2-pnj-paysan-zebre.png",
+ "frames": "public/assets/v2-pnj-paysan-zebre.json",
+ "pixelScale": 1,
+ "palette": "paysan_zebre.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [
+  "paysan-zebre/idle"
+ ],
+ "tags": {
+  "paysan-zebre/idle": {
+   "frames": [
+    "sprite-paysan-zebre-bas-repos-a",
+    "sprite-paysan-zebre-bas-repos-b",
+    "sprite-paysan-zebre-bas-repos-c",
+    "sprite-paysan-zebre-bas-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  }
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-paysan-zebre-bas-repos-a",
+  "sprite-paysan-zebre-bas-repos-b",
+  "sprite-paysan-zebre-bas-repos-c",
+  "sprite-paysan-zebre-bas-repos-d"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

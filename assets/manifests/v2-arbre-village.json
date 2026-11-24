@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.v2-arbre-village",
+ "source": "assets/source/v2-arbre-village.decoupe.json",
+ "atlas": "public/assets/v2-arbre-village.png",
+ "frames": "public/assets/v2-arbre-village.json",
+ "pixelScale": 1,
+ "palette": "arbre_village_social.png",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-arbre",
+  "sprite-barriere",
+  "sprite-dalle-grise",
+  "sprite-souche"
+ ],
+ "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+}

@@ -1,0 +1,91 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import decode, { init } from '@jsquash/webp/decode.js';
+import { newGame, step } from '@pestouille/engine';
+import { solveMap } from '@pestouille/world';
+import { expect, it } from 'vitest';
+import { cibleCase, recalerSauvegardeVillage } from '../../apps/web/pilotage';
+import carte from '../../content/tiled/village.json';
+import { boiteDecorVillage, decorsVillage, habitantsVillage, TAILLE_CASE_VILLAGE } from '../../packages/renderer-phaser/src/village';
+import { data } from './slice-bot';
+
+const { width, height } = carte;
+const collisions = carte.layers.find(layer => layer.name === 'collisions')!.data!;
+const reperes = carte.layers.find(layer => layer.name === 'reperes')!.objects!;
+const points = [[.5, .5], [.25, .25], [.75, .25], [.25, .75], [.75, .75]] as const;
+const cle = (x: number, y: number) => y * width + x;
+
+it('le calque du village recouvre l’alpha des cadres livrés, avec les seules portes déclarées', async () => {
+    const wasm = createRequire(import.meta.url).resolve('@jsquash/webp/codec/dec/webp_dec.wasm');
+    await init(await WebAssembly.compile(readFileSync(wasm)));
+    const atlases = new Map(await Promise.all([...new Set(decorsVillage.map(d => d.atlas))].map(async atlas => {
+        const fichier = readFileSync(`public/assets/${atlas}.webp`);
+        const image = await decode(Uint8Array.from(fichier).buffer);
+        const { frames } = JSON.parse(readFileSync(`public/assets/${atlas}.json`, 'utf8')) as {
+            frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }>;
+        };
+        return [atlas, { image, frames }] as const;
+    })));
+    // Une translation fractionnaire de caméra doit conserver les mêmes échantillons d’alpha.
+    for (const origine of [{ x: 0, y: 0 }, { x: -211.6, y: 115.15 }]) {
+        const couvertes = new Set<number>(), portes = new Set<number>();
+        for (const decor of decorsVillage) {
+            const { image, frames } = atlases.get(decor.atlas)!;
+            const cadre = frames[`sprite-${decor.id}`]!.frame;
+            const boite = boiteDecorVillage(decor, cadre);
+            const gauche = boite.x + origine.x, haut = boite.y + origine.y;
+            const largeur = boite.x + boite.width + origine.x - gauche;
+            const hauteur = boite.y + boite.height + origine.y - haut;
+            const couvre = (x: number, y: number): boolean => points.some(([dx, dy]) => {
+                const u = (origine.x + (x + dx) * TAILLE_CASE_VILLAGE - gauche) / largeur;
+                const v = (origine.y + (y + dy) * TAILLE_CASE_VILLAGE - haut) / hauteur;
+                if (u < 0 || v < 0 || u >= 1 || v >= 1) return false;
+                const px = cadre.x + Math.floor(u * cadre.w), py = cadre.y + Math.floor(v * cadre.h);
+                return image.data[(py * image.width + px) * 4 + 3]! >= 128;
+            });
+            for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+                if (couvre(x, y)) couvertes.add(cle(x, y));
+            }
+            if (decor.porte) {
+                const { id, at: { x, y } } = decor.porte;
+                const repere = reperes.find(r => r.name === id && (r.type === 'lieu' || r.type === 'sortie'));
+                expect(repere, id).toMatchObject({ x: x * carte.tilewidth, y: y * carte.tileheight });
+                expect(couvre(x, y), id).toBe(true);
+                portes.add(cle(x, y));
+            }
+        }
+        expect(portes.size).toBe(5);
+        expect(couvertes.size).toBeGreaterThan(20);
+        const attendu = collisions.map((_, i) => {
+            const x = i % width, y = Math.floor(i / width);
+            const bord = x === 0 || y === 0 || x === width - 1 || y === height - 1;
+            return Number(bord || couvertes.has(i) && !portes.has(i));
+        });
+        expect(collisions).toEqual(attendu);
+    }
+});
+
+it('le départ, les pas au doigt, l’allée de la forêt et les habitants restent sur des cases libres', () => {
+    const map = data.maps!.village_lucioles_overworld!;
+    const depart = { x: 16, y: 12 };
+    expect(map.arrival ?? map.spawn).toEqual(depart);
+    // On part dans les quatre directions dès le départ (E290 ; arbitrage du 24/11 : le village se corrige, pas le test).
+    expect([[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => map.terrain[depart.y + dy!]?.[depart.x + dx!])).toEqual(['.', '.', '.', '.']);
+    expect(solveMap(map, depart, { x: 19, y: 13 })).toMatchObject({
+        status: 'solved', moves: [expect.anything(), expect.anything(), expect.anything(), { x: 19, y: 13 }]
+    });
+    expect(map.terrain[12]?.slice(16, 31)).toBe('.'.repeat(15));
+    for (const { id, at } of habitantsVillage) expect(collisions[cle(at.x, at.y)], id).toBe(0);
+});
+
+it('un mur refuse le toucher et le pas, et une ancienne sauvegarde sur ce mur reprend au repère', () => {
+    const mapId = 'village_lucioles_overworld';
+    const state = { ...newGame(data, 'village'), grid: { mapId, at: { x: 16, y: 11 } } };
+    const mur = { x: 16, y: 10 };
+    expect(cibleCase(state, data, mur)).toBeUndefined();
+    expect(step(state, data, { type: 'walk', to: mur }).state).toBe(state);
+    expect(recalerSauvegardeVillage(state, data)).toBe(state);
+    const ancienne = { ...state, grid: { mapId, at: mur } };
+    expect(recalerSauvegardeVillage(ancienne, data).grid).toEqual({ mapId, at: { x: 15, y: 12 } });
+    expect(ancienne.grid.at).toEqual(mur);
+});
