@@ -16,3 +16,12 @@ Le village utilise la seconde solution et reprend le déplacement du moteur et l
 - `tests/unit/village-collisions.test.ts` compare le calque de collision aux cadres livrés.
 - `tests/unit/web-assets.test.ts` vérifie la provenance des atlas et le rendu par sprites.
 - `tests/e2e/village-v2.spec.ts` vérifie le sol, la lisière et les échelles du village.
+
+## Pavage des allées
+
+| Candidat | Licence | Évaluation |
+| --- | --- | --- |
+| Superposer les cadres `dalle-carree` de l’atlas existant | Licence privée de David Sevin | Le détourage en losange demande des recouvrements pour couvrir la grille carrée. |
+| Reprendre la génération de texture du champ d’herbe avec la palette de `dalle-carree` | MIT pour le code, licence privée de David Sevin pour le dessin dérivé | Un sprite opaque par case couvre la grille, avec des joints périodiques qui se raccordent. |
+
+Le pavage reprend la génération en scène et utilise des sprites à la taille native de la case.

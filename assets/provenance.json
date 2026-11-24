@@ -9990,6 +9990,25 @@
    ],
    "recette": "docs/content-provenance/illustrations.md",
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "village-pave",
+   "origine": "texture générée à partir de la palette de la planche",
+   "planche": "place_village.png",
+   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
+   "boite": [
+    134,
+    82,
+    754,
+    411
+   ],
+   "transformations": [
+    "moyenne des pixels opaques du centre du cadre sprite-dalle-carree",
+    "mélange avec la moyenne du dixième le plus sombre pour les joints",
+    "rangs décalés et grain périodique, texture 24 × 24"
+   ],
+   "recette": "docs/content-provenance/illustrations.md",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   }
  ],
  "hors_atlas": [

@@ -182,6 +182,7 @@ export class GameView extends Phaser.Scene {
             }
         }
         herbe.putData(pixels, 0, 0).update();
+        this.preparerTexturePave();
         if (!this.afficherCollisions) return;
         // Le moteur Canvas dessine directement les pixels de la texture.
         if (this.game.renderer.type === Phaser.CANVAS) {
@@ -190,6 +191,28 @@ export class GameView extends Phaser.Scene {
         } else {
             this.textures.get('__WHITE').add('collision-pixel', 0, 0, 0, 1, 1);
         }
+    }
+
+    private preparerTexturePave(): void {
+        const taille = TAILLE_CASE_VILLAGE;
+        const pave = this.textures.createCanvas('village-pave', taille, taille)!;
+        const pixels = pave.context.createImageData(taille, taille);
+        for (let y = 0; y < taille; y++) {
+            for (let x = 0; x < taille; x++) {
+                const u = 2 * Math.PI * (x + .5) / taille, v = 2 * Math.PI * (y + .5) / taille;
+                const rang = (y + .5 + .55 * Math.sin(u)) / (taille / 2);
+                const colonne = (x + .5) / taille + Math.floor(rang) / 2;
+                const joint = Math.min(1, Math.abs(rang - Math.round(rang)) * 8,
+                    Math.abs(colonne - Math.round(colonne)) * 16);
+                const grain = 3 * Math.sin(u + 2 * v) + 2 * Math.sin(3 * u - v);
+                const i = (y * taille + x) * 4;
+                pixels.data[i] = 188 + 31 * joint + grain;
+                pixels.data[i + 1] = 151 + 31 * joint + grain;
+                pixels.data[i + 2] = 126 + 28 * joint + grain;
+                pixels.data[i + 3] = 255;
+            }
+        }
+        pave.putData(pixels, 0, 0).update();
     }
 
     visibleSprites(): { cle: string; miroir: boolean }[] {
@@ -573,11 +596,10 @@ export class GameView extends Phaser.Scene {
         const editee = tiled.getObjectLayer('obstacles') !== null;
         const sol = tiled.getLayer('sol')!;
         const herbe = this.add.tileSprite(0, 0, 128, 128, 'village-herbe').setOrigin(0).setDepth(-4);
-        const { point } = projectionVillage(tiled);
-        const solPave = sol.data.flatMap(ligne => ligne.filter(tuile => tuile.index === TUILE_PAVE).map(({ x, y }) => {
-            const [px, py] = point({ x, y });
-            return this.sprite('dalle-carree', px, py - 5, 36, 'v2-place-sol').setOrigin(.5).setDepth(-2);
-        }));
+        const { point, bounds, cellWidth, cellHeight } = projectionVillage(tiled);
+        const solPave = sol.data.flatMap(ligne => ligne.filter(tuile => tuile.index === TUILE_PAVE).map(({ x, y }) =>
+            this.add.sprite(bounds.left + x * cellWidth, bounds.top + y * cellHeight, 'village-pave')
+                .setOrigin(0).setDepth(-2)));
         const fontaine = decorsVillage.find(decor => decor.id === 'fontaine')!;
         const { x, y } = fontaine.ancre;
         if (!editee) solPave.push(this.sprite('dalle-ronde', x * TAILLE_CASE_VILLAGE, y * TAILLE_CASE_VILLAGE - 20,
