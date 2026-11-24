@@ -1,6 +1,6 @@
 # Provenance des illustrations
 
-Les planches de référence sont les neuf PNG attribués à David Sevin dans
+Les planches de référence sont les PNG attribués à David Sevin dans
 `assets/provenance.json`. L’empreinte de chaque planche, la boîte de découpe, l’ancrage
 et les transformations accompagnent les cadres. Les illustrations sources restent
 dans le dossier des planches et ne sont pas incorporées au dépôt. Le dossier
@@ -92,3 +92,12 @@ La palette déclarée par un manifeste est celle de sa planche, conservée en co
 du manifeste est issu de sa table. Les atlas livrés sont marqués `provisoire` en l’absence de validation
 finale de leurs sources. Un manifeste `final` exige une source déclarée `final`.
 Les PNG redessinés suivent la même règle dans la liste de livraison et dans leur provenance.
+
+Le premier cercle du village utilise vingt planches PNG de David Sevin datées du
+21 novembre 2026. Elles fournissent sept bâtiments et accès, onze cadres de
+mobilier de la place et douze animations de quatre cadres. L’inventaire
+`assets/provenance.json` donne la planche, son empreinte et la recette de chaque
+cadre. Les 100 fichiers publics et de référence figurent dans
+`assets/liste-assets.json`. Les 66 cadres sont couverts par les relevés de couleur
+de `tests/assets/empreintes-planches.json`. Le sol reprend les tuiles existantes
+de la planche 02.

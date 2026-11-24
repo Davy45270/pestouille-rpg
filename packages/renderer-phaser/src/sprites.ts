@@ -10,6 +10,7 @@ interface Manifest {
     tags: Record<string, { frames: string[]; durations: number[] }>;
 }
 
+// Les noms des tables, dont les vingt tables v2 du village, sont les clés des atlas.
 const manifests = import.meta.glob<Manifest>('../../../assets/manifests/*.json', { eager: true, import: 'default' });
 const sheets = import.meta.glob<Atlas>('../../../public/assets/*.json', { eager: true, import: 'default' });
 export const atlases = Object.entries(manifests).map(([path, manifest]) => {
