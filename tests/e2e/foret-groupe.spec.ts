@@ -14,7 +14,13 @@ for (const [largeur, hauteur] of [[412, 488], [1280, 800]] as const) {
         await expect.poll(() => page.evaluate(() => window.__cadresVisibles())).toContain('e03-objets/sprite-cristal');
         const boites = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()))!;
         expect(boites.landmarks.length, 'le cristal est relevé').toBeGreaterThan(0);
-        const cristal = boites.landmarks[0]!;
+        // Le repère le plus proche de Pestouille est le cristal de la source ; il est entièrement à l'écran.
+        const pestouille = boites.units.find(u => u.id === 'pestouille')!;
+        const centre = (b: BoiteSprite) => [b.x + b.width / 2, b.y + b.height / 2] as const;
+        const distance = (b: BoiteSprite) => Math.hypot(centre(b)[0] - centre(pestouille)[0], centre(b)[1] - centre(pestouille)[1]);
+        const cristal = [...boites.landmarks].sort((a, b) => distance(a) - distance(b))[0]!;
+        expect(cristal.x >= 0 && cristal.y >= 0 && cristal.x + cristal.width <= boites.width && cristal.y + cristal.height <= boites.height,
+            `cristal à l'écran : ${JSON.stringify(cristal)}`).toBe(true);
         const heros = boites.units.filter(u => u.team === 'hero').map(u => ({ id: u.id, aire: recouvrement(cristal, u.affiche ?? u) }));
         await info.attach(`source-${largeur}x${hauteur}`, { body: await page.screenshot(), contentType: 'image/png' });
         expect(heros.filter(h => h.aire > 0), 'membres du groupe qui recouvrent le cristal').toEqual([]);

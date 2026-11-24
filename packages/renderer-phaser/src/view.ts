@@ -554,7 +554,8 @@ export class GameView extends Phaser.Scene {
         });
         const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
         if (!leader) return;
-        const groupCenter = (formation.x(0) + formation.x(s.party.length - 1)) / 2;
+        // En file (hors du village), la caméra vise Pestouille : ce qui est devant lui reste à l'écran, les suiveurs derrière.
+        const groupCenter = file ? formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) : (formation.x(0) + formation.x(s.party.length - 1)) / 2;
         const followingOffset = formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) - groupCenter;
         this.cameraFrame = () => {
             const camera = this.cameras.main;
