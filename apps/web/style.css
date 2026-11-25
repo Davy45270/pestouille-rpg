@@ -435,6 +435,11 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
        et le portrait d'Aubépin tombait à 0×0 en 412×488 (25/11). */
     #panneau #fiche[data-ecran="dialogue"] > .choix-dialogue { grid-column: 1 / -1; grid-row: 2; }
     #panneau #fiche[data-ecran="dialogue"] > button { grid-column: 2; grid-row: 1; }
+    /* Avec des choix, « Fermer » les rejoint sur leur rangée : les paroles reprennent toute la largeur et la question
+       tient en moins de lignes, le panneau reste sous la moitié (25/11). */
+    #panneau #fiche[data-ecran="dialogue"]:has(> .choix-dialogue) > .dialogue { grid-column: 1 / -1; }
+    #panneau #fiche[data-ecran="dialogue"]:has(> .choix-dialogue) > .choix-dialogue { grid-column: 1; }
+    #panneau #fiche[data-ecran="dialogue"]:has(> .choix-dialogue) > button { grid-row: 2; align-self: stretch; }
 }
 .dialogue {
     display: grid;
@@ -496,7 +501,15 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     color: white;
     background: #453260;
 }
-.choix-dialogue { justify-content: end; }
+/* Choix en pleine largeur, à largeur égale (25/11) : deux boutons inégaux calés à droite se lisaient mal. */
+.choix-dialogue {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+.choix-dialogue > button { width: 100%; min-height: 44px; white-space: normal; }
 .inventaire, .recompenses {
     width: 100%;
     margin: 0;
@@ -703,7 +716,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     #titre { gap: 8px; }
     #portraits { width: min(100%, 120dvh); }
     /* 30 % de la hauteur : le panneau reste sous la moitié (47 % au pire, mesuré le 25/11 en 844×390). */
-    .dialogue { --hauteur-portrait: 30dvh; }
+    /* La colonne du portrait suit le dessin (portraits presque carrés) au lieu de 38 % de la largeur : les paroles
+       gagnent la place, une question longue tient en deux lignes (25/11). */
+    .dialogue { --hauteur-portrait: 30dvh; grid-template-columns: calc(var(--hauteur-portrait) * 1.25) minmax(0, 1fr); }
 }
 /* Écran bas en portrait (412×488, le téléphone de David) : la colonne de 38 % bornait le portrait à 24 % de la hauteur ;
    à 41 %, il atteint 25 % sans que le panneau dépasse la moitié de l'écran (25/11). */

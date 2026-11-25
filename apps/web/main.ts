@@ -546,6 +546,12 @@ async function boot(): Promise<void> {
                 if (!pose && !variante.fiche) panel.ouvrir(etape, state, data);
                 break;
             case 'aubepin': {
+                // Rejeu de mesure (25/11) : toute page à choix tirée des données s'ouvre par son identifiant.
+                const pages = Object.entries(data.nodes).flatMap(([lieu, n]) => (n.questEvents ?? [])
+                    .filter(e => e.event.kind === 'talk' && e.event.choices?.length).map(e => [e.id, lieu] as const));
+                document.querySelector('#jeu')?.setAttribute('data-pages-choix', pages.map(([id]) => id).join(' '));
+                const page = pages.find(([id]) => id === params.get('evenement'));
+                if (page) state = { ...state, node: page[1], activeQuestEvent: page[0] };
                 panel.ouvrir('dialogue', state, data);
                 // Rejeu de mesure (25/11) : tout portrait de dialogue tiré des données peut prendre la place d'Aubépin.
                 const portraits = portraitsDialogue(data), force = params.get('portrait');

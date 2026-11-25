@@ -31,7 +31,7 @@ export interface MvpEncounter {
 export type DialogueTone = 'joie' | 'mefiance' | 'surprise' | 'colere' | 'bouderie' | 'sommeil';
 export interface DialogueChoice { id: string; dialogueId?: string; label?: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
 export type NodeEvent =
-    | { kind: 'talk'; speaker?: string; lines: string[]; choices?: readonly DialogueChoice[] }
+    | { kind: 'talk'; speaker?: string; lines: string[]; choices?: readonly DialogueChoice[]; question?: string }
     | { kind: 'join'; hero: string; step: string; lines: string[]; jobDialogues?: Record<string, string>; jobLines?: Record<string, string[]> }
     | { kind: 'rest'; lines: string[] }
     | { kind: 'battle'; encounter: string; tutorialRecruit?: boolean; recruitment?: { flag: string; minMastery: number }; lines?: string[] }
