@@ -150,11 +150,14 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
     for (const exit of map.exits) {
         if (solveMap(map, map.spawn, exit.at).status !== 'solved') throw new Error(`Sortie inaccessible : ${exit.id}`);
     }
-    // Les murs ajoutés n'existent pas dans l'illustration du lieu : un calque « obstacles » dit au rendu où les dessiner.
+    // Un calque « obstacles » liste CHAQUE mur de la carte éditée, avec `ajoute` pour ceux absents du relief d'origine :
+    // un rendu qui garde l'illustration du lieu ne redessine que les ajoutés, un rendu qui retire le décor d'origine
+    // (le village édité) les dessine tous. Sinon, un mur d'origine resterait invisible (relecture adverse du 25/11).
     const murOrigine = origine.layers[1].data;
-    const obstacles = Array.from(cases).flatMap((c, i) => c === '#' && !murOrigine[i] ? [{
+    const obstacles = Array.from(cases).flatMap((c, i) => c === '#' ? [{
         id: 100000 + i, name: 'mur', type: 'obstacle', x: (i % map.width) * tiled.tilewidth, y: Math.floor(i / map.width) * tiled.tileheight,
-        width: 0, height: 0, rotation: 0, visible: true, point: true
+        width: 0, height: 0, rotation: 0, visible: true, point: true,
+        properties: [{ name: 'ajoute', type: 'bool', value: !murOrigine[i] }]
     }] : []);
     const avecObstacles = { ...tiled, layers: [...tiled.layers, { id: 99, name: 'obstacles', type: 'objectgroup', visible: true,
         opacity: 1, x: 0, y: 0, objects: obstacles }] } as unknown as TiledMap;
