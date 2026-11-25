@@ -227,6 +227,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     line-height: 1.06;
 }
 .membre > .illustration:not(.cadre) { width: 18px; height: 18px; object-fit: contain; }
+/* Un pixel d'air sous le portrait : avec Nunito, la boîte du nom touchait le bas du portrait et le contraste mesuré
+   de « Nox » en combat tombait à 4,04 (CI du 25/11, pipeline 80). */
+.membre > .illustration:not(.cadre):not(:last-child) { margin-bottom: 2px; }
 .membre > .cadre { opacity: .2; }
 .membre > div { min-width: 0; overflow-wrap: anywhere; }
 .membre strong { display: block; overflow-wrap: normal; }
