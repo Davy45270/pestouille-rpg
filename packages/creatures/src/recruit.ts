@@ -1,5 +1,5 @@
 import { rollPercent } from '@pestouille/core';
-import type { Battle, BattleEvent, Rules, Unit } from '@pestouille/core';
+import type { Battle, BattleEvent, Rules, RulesetVersion, Unit } from '@pestouille/core';
 
 export type SootheCheck = { ok: true } | { ok: false; reason: 'boss' | 'not_recruitable' | 'too_healthy' | 'ko' };
 
@@ -18,6 +18,11 @@ export function recruitChance(actor: Unit, target: Unit, itemBonus: number): num
     const chance = (target.baseChance ?? 35) + missingHealthBonus + target.affinity + itemBonus
         - Math.max(0, target.level - actor.level);
     return Math.min(85, Math.max(5, chance));
+}
+
+/** Chance de la tentative telle que le moteur l'appliquera : Apaiser en tranche slice-1.1, recrutement en campagne. */
+export function chanceRecrutement(version: RulesetVersion, actor: Unit, target: Unit, itemBonus = 0): number {
+    return version === 'slice-1.1' ? sootheChance(target) : recruitChance(actor, target, itemBonus);
 }
 
 export function resolveRecruit(
@@ -49,7 +54,7 @@ export function resolveRecruit(
     battle.rng = rng;
     if (!slice && itemId !== undefined) battle.inventory[itemId] = (battle.inventory[itemId] ?? 0) - 1;
     const tutorial = slice && rules.tutorialRecruit === true && !input.tutorialRecruitDone;
-    const chance = slice ? sootheChance(target) : recruitChance(actor, target, item?.recruitBonus ?? 0);
+    const chance = chanceRecrutement(input.rulesetVersion, actor, target, item?.recruitBonus ?? 0);
     if (!tutorial && roll >= chance) return { battle, event: event('soothe_failed') };
     if (tutorial) battle.tutorialRecruitDone = true;
     const reserved = new Set([...input.units.map(u => u.id), ...input.recruited.map(u => u.id), ...(rules.reserveIds ?? [])]);

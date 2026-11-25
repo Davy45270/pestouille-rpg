@@ -1,4 +1,4 @@
-import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, sootheChance, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { canManageCamp, canInteract, chanceRecrutement, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -497,7 +497,7 @@ export class Panel {
             contenu.append(titleElement);
             p.append(contenu);
             if (this.fiche === 'recrutement') {
-                this.recrutement(contenu, d, p);
+                this.recrutement(contenu, s, d, p);
                 return;
             }
             if (this.fiche === 'inventaire') this.inventaire(contenu, s, d);
@@ -744,7 +744,7 @@ export class Panel {
         p.append(grid, planche('Types d’objets', iconesObjets));
     }
 
-    private recrutement(contenu: HTMLElement, d: GameData, p: HTMLElement): void {
+    private recrutement(contenu: HTMLElement, s: GameState, d: GameData, p: HTMLElement): void {
         const target = this.target;
         if (!target) return;
         const name = d.names[target.definitionId] ?? target.definitionId;
@@ -761,12 +761,19 @@ export class Panel {
         coeurs.setAttribute('role', 'img');
         coeurs.setAttribute('aria-label', `PV : ${target.hp} / ${target.stats.hp}`);
         for (let i = 0; i < 3; i++) { const c = art('coeur'); c.classList.toggle('vide', i >= pleins); coeurs.append(c); }
+        // La jauge se remplit à la chance que le moteur appliquera : même recruteur (le héros qui choisit), même formule.
         const jauge = node('p', undefined, 'jauge-affinite');
-        const chance = sootheChance(target);
+        const recruteur = s.battle?.units.filter(u => u.team === 'player' && u.hp > 0)[this.draft.chosen.length];
+        const chance = recruteur ? chanceRecrutement(s.battle!.rulesetVersion, recruteur, target) : 0;
         jauge.style.setProperty('--niveau', `${chance}%`);
-        jauge.setAttribute('role', 'img');
-        jauge.setAttribute('aria-label', `Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`);
-        jauge.append(art('jauge'));
+        jauge.setAttribute('role', 'meter');
+        jauge.setAttribute('aria-valuemin', '0');
+        jauge.setAttribute('aria-valuemax', '100');
+        jauge.setAttribute('aria-valuenow', String(chance));
+        jauge.setAttribute('aria-label', `Chance de recruter : ${chance} % · Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`);
+        const piste = node('span', undefined, 'piste');
+        piste.append(node('span', undefined, 'remplissage'));
+        jauge.append(art('jauge'), piste);
         etat.append(coeurs, jauge);
         portrait.append(etat);
         const question = node('p', `Recruter ${name} dans l’équipe ?`, 'question-recrutement');
