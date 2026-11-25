@@ -88,3 +88,23 @@ for (const id of ['foret', 'source'] as const) {
         });
     }
 }
+
+// File en serpent (25/11) : en marchant d'est en ouest à froid, à la source, la file s'étire en largeur. Les 4 membres
+// et la case vers laquelle Pestouille marche restent dans le champ, sur les 6 formats ; au besoin, la caméra dézoome.
+for (const id of ['source', 'source-est', 'source-ouest'] as const) {
+    for (const [largeur, hauteur] of [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]] as const) {
+        test(`[serpent] ${id} en ${largeur}×${hauteur} : la file et la case devant Pestouille sont dans le champ`, async ({ page }, info) => {
+            await page.setViewportSize({ width: largeur, height: hauteur });
+            await ouvrir(page, { id, chemin: `/?rejeu=${id}`, attendre: '[data-lieu="foret"]' });
+            const boites = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()))!;
+            await info.attach(`serpent-${id}-${largeur}x${hauteur}`, { body: await page.screenshot(), contentType: 'image/png' });
+            const heros = boites.units.filter(u => u.team === 'hero').map(u => ({ id: u.id, ...(u.affiche ?? u) }));
+            expect(heros.length, 'membres du groupe').toBe(4);
+            expect(boites.devant, 'case devant Pestouille relevée').toBeTruthy();
+            const hors = [...heros, { id: 'case devant', ...boites.devant! }]
+                .filter(h => h.x < -0.5 || h.y < -0.5 || h.x + h.width > boites.width + 0.5 || h.y + h.height > boites.height + 0.5)
+                .map(h => `${h.id} ${Math.round(h.x)},${Math.round(h.y)} ${Math.round(h.width)}×${Math.round(h.height)}`);
+            expect(hors, `hors champ (écran ${boites.width}×${boites.height})`).toEqual([]);
+        });
+    }
+}

@@ -100,6 +100,8 @@ export interface CrochetTest {
         reperes?: (BoiteSprite & { nom: string; lieu: string })[];
         // Hors du village (24/11) : case de chaque membre du groupe, et si elle est murée.
         groupe?: { id: string; at: { x: number; y: number }; muree: boolean }[];
+        // Case vers laquelle Pestouille marche (25/11).
+        devant?: BoiteSprite;
         decor: BoiteSprite[];
         // Le build témoin précède ce relevé et sa sonde ne trouve aucune traînée.
         projectiles?: { cible: string; boule: BoiteSprite; trainee: BoiteSprite | null; angle: number | null }[];
