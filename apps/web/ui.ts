@@ -26,12 +26,21 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, clas
     if (className) el.className = className;
     return el;
 }
-function button(text: string, onClick: () => void, attrs: Record<string, string> = {}): HTMLButtonElement {
+/** Icône d'une commande (25/11) : une seule par bouton. `commands` donne l'icône de la maquette (m01-boutons) puis celle
+ * de la planche d'éléments (e04-icones) ; le combat ordinaire prend la seconde, le combat contre le boss la première. */
+function iconeCommande(cmd: string, contreBoss: boolean): string[] {
+    const art = commands[cmd];
+    if (!art) return [];
+    return [art.length > 1 ? art[contreBoss ? 0 : 1]! : art[0]!];
+}
+
+function button(text: string, onClick: () => void, attrs: Record<string, string> = {}, contreBoss = false): HTMLButtonElement {
     const b = node('button', text);
     b.type = 'button';
     for (const [key, value] of Object.entries(attrs)) b.setAttribute(key, value);
     b.addEventListener('click', onClick);
-    const art = commands[attrs['data-cmd'] ?? ''] ?? (attrs['data-skill'] ? [skillArt[attrs['data-skill']] ?? 'competence-etincelle'] : []);
+    const art = attrs['data-cmd'] && commands[attrs['data-cmd']] ? iconeCommande(attrs['data-cmd'], contreBoss)
+        : attrs['data-skill'] ? [skillArt[attrs['data-skill']] ?? 'competence-etincelle'] : [];
     if (art.length) {
         const icones = node('span', undefined, 'icones-commande');
         icones.append(...art.map(name => spriteImage(name)));
@@ -933,15 +942,16 @@ export class Panel {
         const items = Object.values(d.rules.items).filter(item => (b.inventory[item.id] ?? 0) > 0);
         if (!pick) {
             const skills = (hero.skills ?? []).filter(k => k !== d.presentation?.basicAttack);
-            row.append(button('Attaque', () => { this.changerCommande(s, d, { kind: 'attack' }); }, { 'data-cmd': 'attack' }));
-            if (skills.length > 0) row.append(button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' }));
-            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' }));
-            row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }));
+            const contreBoss = b.units.some(u => u.boss);
+            row.append(button('Attaque', () => { this.changerCommande(s, d, { kind: 'attack' }); }, { 'data-cmd': 'attack' }, contreBoss));
+            if (skills.length > 0) row.append(button('Compétence', () => { this.changerCommande(s, d, { kind: 'menu', menu: 'skill' }); }, { 'data-cmd': 'skills' }, contreBoss));
+            if (items.length) row.append(button(`Objet (${items.reduce((count, item) => count + (b.inventory[item.id] ?? 0), 0)})`, () => { this.changerCommande(s, d, { kind: 'menu', menu: 'item' }); }, { 'data-cmd': 'items' }, contreBoss));
+            row.append(button('Défense', () => { choose({ type: 'defend', actorId: hero.id }); }, { 'data-cmd': 'defend' }, contreBoss));
             if (hero.id === d.presentation?.leader && b.units.some(u => u.team === 'enemy' && u.recruitable && u.hp > 0)) {
-                row.append(button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' }));
+                row.append(button('Apaiser', () => { this.changerCommande(s, d, { kind: 'soothe' }); }, { 'data-cmd': 'soothe' }, contreBoss));
             }
             // Contre un boss vivant, la fuite est refusée sans tirage (docs/game-rules/combat.md) : pas de bouton.
-            if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }));
+            if (!b.units.some(u => u.boss)) row.append(button('Fuite', () => { choose({ type: 'flee', actorId: hero.id }); }, { 'data-cmd': 'flee' }, contreBoss));
         } else if (pick.kind === 'menu' && pick.menu === 'skill') {
             for (const k of (hero.skills ?? []).filter(x => x !== d.presentation?.basicAttack)) {
                 const def = d.rules.skills[k];
