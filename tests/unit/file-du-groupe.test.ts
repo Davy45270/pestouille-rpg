@@ -58,3 +58,22 @@ it('le cristal de la source est sur une case murée, à deux cases du repère o�
     const file = fileDuGroupe(foret.terrain, source.at, 'east', [], 4, { x: 2, y: 2 });
     expect(file.some(c => c.x > source.at.x)).toBe(false);
 });
+
+it('dans la forêt, la file tient dans le cadre de la caméra autour de Pestouille quand la place le permet (25/11)', () => {
+    // Demi-champ d'un téléphone 390×844 : environ 2,4 colonnes et 5,5 lignes autour de Pestouille.
+    const cadre = { x: 2.4, y: 5.5 };
+    const fautes: string[] = [];
+    let hors = 0, total = 0;
+    for (const [y, ligne] of foret.terrain.entries()) for (let x = 0; x < ligne.length; x++) {
+        if (ligne[x] === '#') continue;
+        for (const regard of ['north', 'south', 'east', 'west'] as const) {
+            const file = fileDuGroupe(foret.terrain, { x, y }, regard, [], 4, { x: 1.4, y: 2.4 }, cadre);
+            total++;
+            if (!file.every(c => libre(foret.terrain, c))) fautes.push(`${x},${y} ${regard} : case murée`);
+            if (file.some(c => Math.abs(c.x - x) > cadre.x || Math.abs(c.y - y) > cadre.y)) hors++;
+        }
+    }
+    expect(fautes).toEqual([]);
+    // Sortir du cadre reste le dernier recours (cases cernées d'eau ou de murs) : moins de 2 % des positions.
+    expect(hors / total, `${hors} positions sur ${total} avec un suiveur hors cadre`).toBeLessThan(0.02);
+});
