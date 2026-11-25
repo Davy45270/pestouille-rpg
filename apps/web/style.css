@@ -797,3 +797,26 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     padding: 2px;
 }
 .flammes li[data-flamme="trouvee"] { border-style: solid; }
+
+/* Inventaire comme Elements 03 (25/11) : panneau bleu nuit, ruban de titre au sac aligné à gauche ; les cases de la
+   planche, découpées sur ce bleu nuit, s'y fondent sans coin visible. */
+#panneau #fiche[data-ecran="inventaire"] {
+    border: 3px solid #8b98ad;
+    background: var(--fond);
+    color: white;
+    box-shadow: inset 0 0 0 2px #2b3c58, 0 0 0 100vmax rgb(0 0 0 / 40%);
+}
+#fiche[data-ecran="inventaire"] .contenu-modale > h2 {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: .2em 1.2em .2em .4em;
+    border: 2px solid #b8763a;
+    border-radius: 10px;
+    color: #2a1608;
+    background: linear-gradient(#ffe9b8, #f1c983);
+}
+#fiche[data-ecran="inventaire"] h2 > .illustration { width: 1.8em; }
+#fiche[data-modale][data-ecran="inventaire"] .inventaire li:not(.case) > span:last-child { color: white; background: transparent; }
+#fiche[data-ecran="inventaire"] summary, #fiche[data-ecran="inventaire"] .contenu-modale > p { color: white; }
