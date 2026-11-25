@@ -219,8 +219,8 @@
   },
   {
    "fichier": "public/assets/e03-portraits.json",
-   "sha256": "f12b1ac21487b000d88554064203f97719d5af2a95fb4112fe2b2e94e48541d5",
-   "octets": 1765,
+   "sha256": "590a1495649e7738b2e649eaee389493cf1f56f2517ed88a809fe3d3ae4de828",
+   "octets": 3065,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -234,12 +234,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 8
+   "cadres": 11
   },
   {
    "fichier": "public/assets/e03-portraits.png",
-   "sha256": "42e804220e8bdb77afaf21e862e8906bc33e2e829d1aa0934ba191fb43b26956",
-   "octets": 648708,
+   "sha256": "573d4b89ffa0ce9e8ef1ce73714e74e7bf9e928210383896be24293c8973d3af",
+   "octets": 1089114,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -253,12 +253,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 8
+   "cadres": 11
   },
   {
    "fichier": "public/assets/e03-portraits.webp",
-   "sha256": "cbf7e99bc6c8a5e3157c84742948b7ec5aafe94986adede65db140e3b9db5d7c",
-   "octets": 223902,
+   "sha256": "0d2ca61a0da0f07fe2f1353becb1230152d7c0bd7739fc828e602f8d8d83b4e3",
+   "octets": 368430,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -272,7 +272,7 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 8
+   "cadres": 11
   },
   {
    "fichier": "public/assets/e04-boss.json",
@@ -1386,8 +1386,8 @@
   },
   {
    "fichier": "assets/export/e03-portraits.json",
-   "sha256": "f12b1ac21487b000d88554064203f97719d5af2a95fb4112fe2b2e94e48541d5",
-   "octets": 1765,
+   "sha256": "590a1495649e7738b2e649eaee389493cf1f56f2517ed88a809fe3d3ae4de828",
+   "octets": 3065,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1401,12 +1401,12 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 8
+   "cadres": 11
   },
   {
    "fichier": "assets/export/e03-portraits.manifest.json",
-   "sha256": "7e6f73c501afc32b1b43e83ea1444b42f60fa39614112e533f37b406bdb0753a",
-   "octets": 630,
+   "sha256": "feb98840ed2564e6f9d553fd41706400e9d9ff972f7139cfeea49f53a4653a8d",
+   "octets": 759,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1420,7 +1420,7 @@
      "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     }
    ],
-   "cadres": 8
+   "cadres": 11
   },
   {
    "fichier": "assets/export/e04-boss.json",

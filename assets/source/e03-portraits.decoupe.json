@@ -68,6 +68,79 @@
    ],
    "ancre": "bas",
    "modele": "fond:30"
+  },
+  {
+   "id": "pestouille-carte",
+   "boite": [
+    228,
+    270,
+    383,
+    2
+   ],
+   "ancre": "bas",
+   "taille": [
+    256,
+    280
+   ],
+   "unique": true,
+   "modele": "isnet-anime"
+  },
+  {
+   "id": "lila-carte",
+   "boite": [
+    146,
+    270,
+    616,
+    2
+   ],
+   "ancre": "bas",
+   "taille": [
+    256,
+    280
+   ]
+  },
+  {
+   "id": "borin-carte",
+   "boite": [
+    148,
+    270,
+    760,
+    2
+   ],
+   "ancre": "bas",
+   "taille": [
+    256,
+    280
+   ]
+  },
+  {
+   "id": "nox-carte",
+   "boite": [
+    148,
+    270,
+    904,
+    2
+   ],
+   "ancre": "bas",
+   "taille": [
+    256,
+    280
+   ]
+  },
+  {
+   "id": "pestouille-embleme",
+   "boite": [
+    34,
+    30,
+    523,
+    244
+   ],
+   "ancre": "centre",
+   "modele": "lueur:40:120",
+   "taille": [
+    48,
+    48
+   ]
   }
  ],
  "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"

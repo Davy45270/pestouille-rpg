@@ -579,13 +579,23 @@ async function boot(): Promise<void> {
         document.querySelector<HTMLElement>('#actions button')?.focus();
     } else {
         if (carteRefusee) panel.log([`Carte refusée : ${carteRefusee}.`]);
+        // Écran titre de la planche (Elements 03, 25/11) : forêt en fond, logo, les quatre héros avec ruban et emblème.
+        const fond = spriteImage('fond-foret');
+        fond.classList.add('fond-titre');
+        title.prepend(fond);
         document.querySelector('#embleme')?.append(spriteImage('logo', document.title));
         const frame = spriteImage('case-inventaire');
         frame.classList.add('cadre');
         title.querySelector('.rangee')?.prepend(frame);
         document.querySelector('#portraits')?.append(...Object.entries(data.heroes).flatMap(([id, hero]) => {
-            const art = heroArt(id);
-            return art ? [spriteImage(art.portrait, hero.name)] : [];
+            if (!heroArt(id)) return [];
+            const carte = document.createElement('figure');
+            carte.className = 'carte-heros';
+            carte.append(spriteImage(`${id}-carte`, hero.name));
+            // La flamme de Pestouille, sur son disque sombre, ne survit pas au détourage de la carte : découpée à part,
+            // elle reprend sa place sous le ruban (même échelle que la planche).
+            if (id === 'pestouille') carte.append(spriteImage('pestouille-embleme'));
+            return [carte];
         }));
         const saved = await loadSave();
         title.hidden = false;

@@ -15,10 +15,15 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-borin-carte",
   "sprite-borin-portrait",
+  "sprite-lila-carte",
   "sprite-lila-portrait",
   "sprite-logo",
+  "sprite-nox-carte",
   "sprite-nox-portrait",
+  "sprite-pestouille-carte",
+  "sprite-pestouille-embleme",
   "sprite-pestouille-portrait",
   "sprite-pestouille-pose"
  ],
