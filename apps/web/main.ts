@@ -607,7 +607,7 @@ async function boot(): Promise<void> {
             carte.append(spriteImage(`${id}-carte`, hero.name));
             // La flamme de Pestouille, sur son disque sombre, ne survit pas au détourage de la carte : découpée à part,
             // elle reprend sa place sous le ruban (même échelle que la planche).
-            if (id === 'pestouille') carte.append(spriteImage('pestouille-embleme'));
+            if (id === data.presentation?.leader) carte.append(spriteImage(`${id}-embleme`));
             return [carte];
         }));
         const saved = await loadSave();
