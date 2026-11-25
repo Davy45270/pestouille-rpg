@@ -428,6 +428,10 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     justify-items: stretch;
 }
 #fiche[data-ecran="dialogue"] > button { justify-self: end; }
+/* En paysage et sur un écran bas, « Fermer » prend place à droite des paroles au lieu d'ajouter une rangée sous le panneau (25/11). */
+@media (min-aspect-ratio: 1/1), (max-height: 560px) {
+    #panneau #fiche[data-ecran="dialogue"] { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
 .dialogue {
     display: grid;
     grid-template-columns: 38% minmax(0, 1fr);
@@ -439,7 +443,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .dialogue > .portrait-dialogue {
     width: 100%;
     opacity: 1;
-    max-height: var(--hauteur-portrait, 32dvh);
+    max-height: var(--hauteur-portrait, 28dvh);
     align-self: end;
     object-fit: contain;
     object-position: bottom;
@@ -453,7 +457,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     display: block;
     overflow: hidden;
     margin-inline: auto;
-    width: min(100%, calc(var(--hauteur-portrait, 32dvh) * var(--ratio-portrait)));
+    width: min(100%, calc(var(--hauteur-portrait, 28dvh) * var(--ratio-portrait)));
 }
 .decoupe-portrait img { position: absolute; height: auto; max-width: none; }
 .parchemin-dialogue {
@@ -680,7 +684,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     #actions .commandes-principales { grid-template-rows: repeat(3, minmax(48px, auto)); }
 }
 @media (min-width: 800px) {
-    .dialogue { --hauteur-portrait: 46dvh; }
+    /* Panneau sous la moitié de la hauteur (second regard du 25/11 : 430 px sur 800 en 1280×800). */
+    .dialogue { --hauteur-portrait: 34dvh; }
     .paroles { padding: 12px; font-size: 1.125rem; letter-spacing: normal; }
     #hud .jauge-max { display: inline; }
 }
@@ -693,7 +698,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     #fiche[data-ecran="recrutement"] .portrait-creature > .illustration { width: min(100%, 80px); }
     #titre { gap: 8px; }
     #portraits { width: min(100%, 120dvh); }
-    .dialogue { --hauteur-portrait: 38dvh; }
+    .dialogue { --hauteur-portrait: 26dvh; }
 }
 [data-cinematique] {
     width: min(30rem, 100% - var(--gauche) - var(--droite));
