@@ -11,14 +11,14 @@ import { defaults, directionPour, lireOptions, sauverOptions, type Options } fro
 import { graineSlice, repliqueExpressive } from './rejeu';
 import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
-import { heroArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
+import { heroArt, portraitImage, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
 import { clearSave, loadSave, writeSave } from './store';
 import { directionDominante } from './gestes';
 import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
-import { Panel } from './ui';
+import { Panel, portraitsDialogue } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
 import './style.css';
 
@@ -545,9 +545,16 @@ async function boot(): Promise<void> {
             case 'victoire':
                 if (!pose && !variante.fiche) panel.ouvrir(etape, state, data);
                 break;
-            case 'aubepin':
+            case 'aubepin': {
                 panel.ouvrir('dialogue', state, data);
+                // Rejeu de mesure (25/11) : tout portrait de dialogue tiré des données peut prendre la place d'Aubépin.
+                const portraits = portraitsDialogue(data), force = params.get('portrait');
+                document.querySelector('#jeu')?.setAttribute('data-portraits-dialogue', portraits.join(' '));
+                if (force && portraits.includes(force)) {
+                    document.querySelector('.dialogue > .portrait-dialogue')?.replaceChildren(portraitImage(force, force));
+                }
                 break;
+            }
             case 'dialogue-pestouille': {
                 const expressive = repliqueExpressive(state, data);
                 const { event } = currentDialogue(state, data);
