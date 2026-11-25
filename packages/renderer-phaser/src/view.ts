@@ -513,7 +513,6 @@ export class GameView extends Phaser.Scene {
         };
         const places = trace ? placesA(1) : undefined;
         const placeDe = (index: number) => places?.[ordre.indexOf(s.party[index]!)];
-        const xs = places?.map(p => p.x) ?? [];
         // Boîte qui contient toute la file et la case devant Pestouille : la caméra la cadre (25/11).
         const devant: Record<Facing, readonly [number, number]> = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
         const [fdx, fdy] = devant[this.facing];
