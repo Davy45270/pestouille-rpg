@@ -720,6 +720,8 @@ export class Panel {
     }
 
     private inventaire(p: HTMLElement, s: GameState, d: GameData): void {
+        // Ruban de la planche (Elements 03, 25/11) : le sac devant « Inventaire ».
+        p.querySelector('h2')?.prepend(spriteImage('menu-objets'));
         const grid = node('ul', undefined, 'inventaire');
         for (const [id, count] of Object.entries(s.inventory).filter(([, n]) => n > 0)) {
             const item = node('li');
