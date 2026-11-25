@@ -266,9 +266,10 @@ export class GameView extends Phaser.Scene {
     }
 
     echellesCanevas() {
-        if (!this.projection) return [];
         return this.children.list.flatMap(sprite => {
-            if (!(sprite instanceof Phaser.GameObjects.Sprite) || !sprite.visible || !sprite.texture.key.startsWith('v2-')) return [];
+            // Images v2 et fonds (A2 : un fond s'affiche à un facteur entier).
+            if (!(sprite instanceof Phaser.GameObjects.Sprite) || !sprite.visible
+                || !(sprite.texture.key.startsWith('v2-') || sprite.texture.key.endsWith('-fonds'))) return [];
             const { width, height } = this.boiteCanevas(sprite.getBounds());
             return [{ cle: sprite.frame.name, atlas: sprite.texture.key,
                 x: width / sprite.frame.realWidth, y: height / sprite.frame.realHeight }];

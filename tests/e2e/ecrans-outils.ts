@@ -137,7 +137,7 @@ export interface CrochetTest {
      */
     decorsPleins(): { id: string; atlas: string; cadre: string; miroir: boolean; x: number; y: number; width: number; height: number; portes: { x: number; y: number }[] }[];
     /** Échelle d'affichage de chaque image de la carte courante tirée d'un atlas v2 : px CSS affichés par px de l'atlas. */
-    echelles(): { cle: string; atlas: string; echelle: number }[];
+    echelles(): { cle: string; atlas: string; echelle: number; fractionnaire: boolean; largeur: number }[];
 }
 declare global { interface Window { __PESTOUILLE_RPG_TEST__?: CrochetTest } }
 
