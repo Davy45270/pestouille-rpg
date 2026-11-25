@@ -445,13 +445,19 @@ export class GameView extends Phaser.Scene {
             const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
             const decalage = foe ? undefined : decalageRepere[node];
             const [ax, ay] = decalage ? point({ x: at.x + decalage.x, y: at.y + decalage.y }) : [x, y];
+            // Lieu fermé (25/11) : la grille seule, à la place de ses repères ; posée par-dessus, elle les empilait.
+            if (art.length && !canEnter(this.gameData.world, node, s.flags)) {
+                const sprite = this.sprite('grille', ax, ay + 2, 42).setDepth(ay + 2);
+                this.ciblesTerrain.push({ sprite, at });
+                this.repereSprites.push({ nom: 'grille', lieu: node, sprite });
+                continue;
+            }
             art.forEach((name, i) => {
                 const sprite = this.sprite(name, ax + (i - (art.length - 1) / 2) * 18, ay, foe ? 54 : 42).setDepth(ay);
                 this.ciblesTerrain.push({ sprite, at });
                 if (name.startsWith('pnj-') || name.startsWith('cristal')) this.landmarkSprites.push(sprite);
                 if (!foe) this.repereSprites.push({ nom: name, lieu: node, sprite });
             });
-            if (art.length && !canEnter(this.gameData.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);
         }
 
         // Carte éditée : les murs ajoutés, absents de l'illustration, sont dessinés (bloc de pierre des planches).

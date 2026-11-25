@@ -108,3 +108,26 @@ for (const id of ['source', 'source-est', 'source-ouest'] as const) {
         });
     }
 }
+
+// Relecture du 25/11 (côte à côte 062395a) : au temple, le coffre doré et les leviers étaient empilés sous leurs grilles,
+// et la dalle du hall sous le parchemin de l'antichambre voisine. Aucun repère n'en recouvre un autre de plus d'un quart
+// (une grille compte, même sur son propre lieu), et aucun membre du groupe ne se tient sur un repère, sur les 6 formats.
+for (const [largeur, hauteur] of [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]] as const) {
+    test(`[C0] temple en ${largeur}×${hauteur} : repères ni empilés ni sous le groupe`, async ({ page }, info) => {
+        await page.setViewportSize({ width: largeur, height: hauteur });
+        await ouvrir(page, { id: 'temple', chemin: '/?rejeu=temple', attendre: '[data-lieu="temple"]' });
+        const boites = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()))!;
+        const reperes = boites.reperes ?? [];
+        expect(reperes.length, 'repères relevés').toBeGreaterThan(0);
+        await info.attach(`temple-${largeur}x${hauteur}`, { body: await page.screenshot(), contentType: 'image/png' });
+        const empiles = reperes.flatMap((a, i) => reperes.slice(i + 1).filter(b => (a.lieu !== b.lieu || a.nom === 'grille' || b.nom === 'grille')
+            && recouvrement(a, b) > 0.25 * Math.min(a.width * a.height, b.width * b.height)).map(b => `${a.nom} (${a.lieu}) / ${b.nom} (${b.lieu})`));
+        expect(empiles, 'repères empilés').toEqual([]);
+        // Les dalles et plaques sont au sol : le groupe marche dessus, ce ne sont pas des décors pleins.
+        const sousLeGroupe = boites.units.filter(u => u.team === 'hero').flatMap(u => reperes
+            .filter(r => !/^(dalle|plaque)-/u.test(r.nom) && recouvrement(r, u.affiche ?? u) > 0.25 * r.width * r.height
+                && (u.affiche ?? u).y + (u.affiche ?? u).height < r.y + r.height + 0.25 * r.height)
+            .map(r => `${u.id} sur ${r.nom} (${r.lieu})`));
+        expect(sousLeGroupe, 'repères sous le groupe').toEqual([]);
+    });
+}
