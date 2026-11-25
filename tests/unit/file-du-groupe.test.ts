@@ -77,3 +77,33 @@ it('dans la forêt, la file tient dans le cadre de la caméra autour de Pestouil
     // Sortir du cadre reste le dernier recours (cases cernées d'eau ou de murs) : moins de 2 % des positions.
     expect(hors / total, `${hors} positions sur ${total} avec un suiveur hors cadre`).toBeLessThan(0.02);
 });
+
+it('invariant : pour toute passe, la resserrée comprise, deux héros restent écartés d’au moins une largeur de héros (25/11)', () => {
+    // CI de #11 (pipeline 54) : la passe resserrée à 0,5 × l'écart posait deux héros l'un sur l'autre près du camp,
+    // une fois le coffre et le panneau devenus des murs ; seul un rejeu e2e l'avait vu. Rendu 1280×800 : héros de 52 px,
+    // pas de 58 px, cases d'environ 51,8 × 30,2 px ; l'écart de confort vaut 1,25 pas. Toutes les cases libres de la
+    // forêt (camp compris, avec ses murs), les 4 regards, avec et sans traces, et des cadres de plus en plus serrés pour
+    // forcer la passe resserrée.
+    const heros = 52, pas = heros + 6, cellule = { x: 51.8, y: 30.2 };
+    const ecart = { x: 1.25 * pas / cellule.x, y: 1.25 * pas / cellule.y };
+    const largeur = { x: heros / cellule.x, y: heros / cellule.y };
+    const fautes: string[] = [];
+    let serres = 0;
+    for (const cadre of [{ x: Infinity, y: Infinity }, { x: 2.4, y: 5.5 }, { x: 1.6, y: 3 }, { x: 1.2, y: 2 }]) {
+        for (const [y, ligne] of foret.terrain.entries()) for (let x = 0; x < ligne.length; x++) {
+            if (ligne[x] === '#') continue;
+            for (const regard of ['north', 'south', 'east', 'west'] as const) {
+                for (const traces of [[], [{ x, y: y + 1 }, { x, y: y + 2 }, { x, y: y + 3 }]]) {
+                    const file = fileDuGroupe(foret.terrain, { x, y }, regard, traces, 4, ecart, cadre);
+                    file.forEach((a, i) => file.slice(i + 1).forEach(b => {
+                        const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
+                        if (dx < largeur.x && dy < largeur.y) fautes.push(`cadre ${cadre.x}×${cadre.y} ${x},${y} ${regard} ${JSON.stringify(file)}`);
+                        else if (dx < ecart.x && dy < ecart.y) serres++;
+                    }));
+                }
+            }
+        }
+    }
+    expect(fautes.slice(0, 5), `${fautes.length} chevauchements`).toEqual([]);
+    expect(serres, 'la passe resserrée a bien servi').toBeGreaterThan(0);
+});
