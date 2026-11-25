@@ -9971,6 +9971,126 @@
    ],
    "atlas": "public/assets/v2-temple-soigneur.png",
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-pestouille-carte",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    228,
+    270,
+    383,
+    2
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-portraits.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-lila-carte",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    146,
+    270,
+    616,
+    2
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-portraits.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-borin-carte",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    148,
+    270,
+    760,
+    2
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-portraits.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-nox-carte",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    148,
+    270,
+    904,
+    2
+   ],
+   "marge": 2,
+   "ancre": "bas",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-portraits.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-pestouille-embleme",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    34,
+    30,
+    523,
+    244
+   ],
+   "marge": 2,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e03-portraits.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   }
  ],
  "hors_atlas": [

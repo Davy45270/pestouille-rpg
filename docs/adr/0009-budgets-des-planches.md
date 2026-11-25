@@ -138,3 +138,14 @@ gagnent ces mêmes 31 632 octets.
 | Ensemble de `dist/` | 4 967 121 | 4 986 632 |
 | Images de `dist/` | 2 682 536 | 2 691 632 |
 | Scripts de `dist/` | 2 164 247 | 2 180 000 |
+
+L’écran titre suit la planche Elements 03 : quatre cartes de héros (ruban,
+emblème) et la flamme du meneur, découpées à part, dans l’atlas `e03-portraits`.
+La livraison gagne 144 528 octets de WebP. Les plafonds d’images et de taille
+totale gagnent ces mêmes 144 528 octets.
+
+| Plafond | Mesuré (octets) | Nouveau plafond (octets) |
+| --- | ---: | ---: |
+| Ensemble de `dist/` | 5 122 826 | 5 131 160 |
+| Images de `dist/` | 2 827 064 | 2 836 160 |
+| Scripts de `dist/` | 2 173 612 | 2 180 000 |

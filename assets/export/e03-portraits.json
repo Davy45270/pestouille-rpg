@@ -1,14 +1,30 @@
 { "frames": {
+   "sprite-borin-carte": {
+    "frame": { "x": 0, "y": 0, "w": 256, "h": 280 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 280 },
+    "sourceSize": { "w": 256, "h": 280 },
+    "duration": 100
+   },
    "sprite-borin-portrait": {
-    "frame": { "x": 0, "y": 0, "w": 256, "h": 256 },
+    "frame": { "x": 0, "y": 280, "w": 256, "h": 256 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
     "sourceSize": { "w": 256, "h": 256 },
     "duration": 100
    },
+   "sprite-lila-carte": {
+    "frame": { "x": 256, "y": 0, "w": 256, "h": 280 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 280 },
+    "sourceSize": { "w": 256, "h": 280 },
+    "duration": 100
+   },
    "sprite-lila-portrait": {
-    "frame": { "x": 256, "y": 0, "w": 256, "h": 256 },
+    "frame": { "x": 256, "y": 280, "w": 256, "h": 256 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
@@ -16,23 +32,47 @@
     "duration": 100
    },
    "sprite-logo": {
-    "frame": { "x": 512, "y": 0, "w": 256, "h": 256 },
+    "frame": { "x": 512, "y": 280, "w": 256, "h": 256 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
     "sourceSize": { "w": 256, "h": 256 },
+    "duration": 100
+   },
+   "sprite-nox-carte": {
+    "frame": { "x": 512, "y": 0, "w": 256, "h": 280 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 280 },
+    "sourceSize": { "w": 256, "h": 280 },
     "duration": 100
    },
    "sprite-nox-portrait": {
-    "frame": { "x": 0, "y": 256, "w": 256, "h": 256 },
+    "frame": { "x": 768, "y": 280, "w": 256, "h": 256 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
     "sourceSize": { "w": 256, "h": 256 },
     "duration": 100
    },
+   "sprite-pestouille-carte": {
+    "frame": { "x": 768, "y": 0, "w": 256, "h": 280 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 280 },
+    "sourceSize": { "w": 256, "h": 280 },
+    "duration": 100
+   },
+   "sprite-pestouille-embleme": {
+    "frame": { "x": 512, "y": 536, "w": 48, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 },
+    "sourceSize": { "w": 48, "h": 48 },
+    "duration": 100
+   },
    "sprite-pestouille-portrait": {
-    "frame": { "x": 256, "y": 256, "w": 256, "h": 256 },
+    "frame": { "x": 0, "y": 536, "w": 256, "h": 256 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
@@ -40,7 +80,7 @@
     "duration": 100
    },
    "sprite-pestouille-pose": {
-    "frame": { "x": 512, "y": 256, "w": 256, "h": 256 },
+    "frame": { "x": 256, "y": 536, "w": 256, "h": 256 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
@@ -53,7 +93,7 @@
   "version": "1.3.18.6-dev",
   "image": "e03-portraits.png",
   "format": "RGBA8888",
-  "size": { "w": 768, "h": 512 },
+  "size": { "w": 1024, "h": 792 },
   "scale": "1"
  }
 }
