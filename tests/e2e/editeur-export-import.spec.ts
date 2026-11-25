@@ -28,7 +28,8 @@ test('éditeur : retouche, export téléchargé, annulation restaurée, réimpor
     expect(telechargement.suggestedFilename()).toMatch(/\.tmj$/u);
     const fichier = info.outputPath('carte.tmj');
     await telechargement.saveAs(fichier);
-    expect(JSON.parse(await readFile(fichier, 'utf8')).layers.length, 'calques de la carte exportée').toBeGreaterThan(0);
+    const exportee = JSON.parse(await readFile(fichier, 'utf8')) as { layers?: unknown[] };
+    expect(exportee.layers?.length, 'calques de la carte exportée').toBeGreaterThan(0);
 
     await page.locator('#annuler').click();
     await expect.poll(() => lire(page, 'lignes'), { message: 'annuler restaure le relief d’avant' }).toEqual(avant);
