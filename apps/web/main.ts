@@ -300,8 +300,10 @@ function grilleEcran() {
 function echelles() {
     if (!ready) return [];
     const rect = view.game.canvas.getBoundingClientRect(), camera = view.cameras.main;
-    return view.echellesCanevas().map(({ cle, atlas, x, y }) => ({
-        cle, atlas, echelle: Math.max(x * rect.width / camera.width, y * rect.height / camera.height)
+    return view.echellesCanevas().map(({ cle, atlas, largeur, x, y }) => ({
+        largeur: largeur * rect.width / camera.width,
+        cle, atlas, echelle: Math.max(x * rect.width / camera.width, y * rect.height / camera.height),
+        fractionnaire: view.zoomFractionnaire
     }));
 }
 

@@ -30,6 +30,8 @@ export class GameView extends Phaser.Scene {
     private readonly taillesPestouille = new WeakMap<Phaser.GameObjects.Sprite, number>();
     private ciblesTerrain: { sprite: Phaser.GameObjects.Sprite; at: TilePoint; sortie?: string }[] = [];
     private village: ReturnType<GameView['dessinerVillage']> | undefined;
+    /** A2 : vrai quand la caméra a dû dézoomer à un facteur non entier (exemption nommée dans le test). */
+    zoomFractionnaire = false;
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
     private repereSprites: { nom: string; lieu: string; sprite: Phaser.GameObjects.Sprite }[] = [];
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
@@ -266,11 +268,12 @@ export class GameView extends Phaser.Scene {
     }
 
     echellesCanevas() {
-        if (!this.projection) return [];
         return this.children.list.flatMap(sprite => {
-            if (!(sprite instanceof Phaser.GameObjects.Sprite) || !sprite.visible || !sprite.texture.key.startsWith('v2-')) return [];
+            // Images v2 et fonds (A2 : un fond s'affiche à un facteur entier).
+            if (!(sprite instanceof Phaser.GameObjects.Sprite) || !sprite.visible
+                || !(sprite.texture.key.startsWith('v2-') || sprite.texture.key.endsWith('-fonds'))) return [];
             const { width, height } = this.boiteCanevas(sprite.getBounds());
-            return [{ cle: sprite.frame.name, atlas: sprite.texture.key,
+            return [{ cle: sprite.frame.name, atlas: sprite.texture.key, largeur: width,
                 x: width / sprite.frame.realWidth, y: height / sprite.frame.realHeight }];
         });
     }
@@ -335,6 +338,21 @@ export class GameView extends Phaser.Scene {
         return sprite.setOrigin(pivot.x, pivot.y).setScale(Math.min(this.village ? 1 : Infinity, size / Math.max(sprite.width, sprite.height)));
     }
 
+    /** Pixels CSS par pixel de la caméra (canevas affiché / caméra) ; 1 sans canevas affiché (vue hors navigateur). */
+    private cssParPixel(): number {
+        const camera = this.cameras.main, canevas = (this.game as Partial<Phaser.Game> | undefined)?.canvas?.getBoundingClientRect();
+        if (!canevas) return 1;
+        return Math.max(canevas.width / camera.width, canevas.height / camera.height) || 1;
+    }
+
+    /** A2 : un fond qui couvre l'écran s'affiche à un facteur entier (px CSS par px de l'atlas), arrondi au-dessus. */
+    private fondEntier(fond: Phaser.GameObjects.Sprite, zoom: number): void {
+        const base = coverZoom(WIDTH, HEIGHT, fond.frame.realWidth, fond.frame.realHeight);
+        const css = this.cssParPixel();
+        this.zoomFractionnaire = false;
+        fond.setScale(Math.max(1, Math.ceil(base * zoom * css - 1e-3)) / (zoom * css));
+    }
+
     private backdrop(name: string): Phaser.GameObjects.Sprite {
         const { key, frame } = texture(name);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5);
@@ -380,10 +398,11 @@ export class GameView extends Phaser.Scene {
             }
         }
         if (!s) {
-            this.backdrop(backgrounds.village);
+            const fond = this.backdrop(backgrounds.village);
             this.cameraFrame = () => {
                 const camera = this.cameras.main;
                 camera.setZoom(coverZoom(camera.width, camera.height, WIDTH, HEIGHT)).centerOn(WIDTH / 2, HEIGHT / 2);
+                this.fondEntier(fond, camera.zoom);
             };
         }
         else if (s.battle) this.battle(s, action, events, vol);
@@ -633,9 +652,26 @@ export class GameView extends Phaser.Scene {
             // Quand la file et la case devant Pestouille ne tiennent pas au zoom de couverture (marche est-ouest en
             // portrait), toute la scène dézoome juste assez (25/11), sans laisser de bande sur les côtés ; en haut et en
             // bas, le fond se prolonge en miroir.
-            const dezoome = Boolean(cadreFile) && voulu < couvrir;
-            camera.setZoom(auVillage ? 1 / cssParPixel
-                : dezoome ? Math.max(voulu, camera.width / bounds.width) : Math.max(couvrir, voulu));
+            // A2 : le fond peint s'affiche à un facteur entier (px CSS par px de l'atlas). On prend l'entier sous le zoom
+            // voulu ; s'il ne couvre plus l'écran, l'entier au-dessus, sauf si la file et la case devant n'y tiennent pas :
+            // alors la scène dézoome à l'entier inférieur. Fractionnaire seulement si cet entier laisserait une bande sur
+            // les côtés (exemption nommée dans fonds-facteur-entier.spec.ts).
+            const parZoom = projection.scale * cssParPixel;
+            const plancher = camera.width / bounds.width;
+            const sous = (z: number) => Math.floor(z * parZoom + 1e-3) / parZoom;
+            let dezoome = false, zoomFinal = auVillage ? 1 / cssParPixel : sous(Math.max(couvrir, voulu));
+            this.zoomFractionnaire = false;
+            if (!auVillage && zoomFinal < couvrir - 1e-6) {
+                const dessus = Math.ceil(couvrir * parZoom - 1e-3) / parZoom;
+                if (!cadreFile || dessus <= voulu + 1e-6) zoomFinal = dessus;
+                else {
+                    dezoome = true;
+                    const entier = sous(voulu);
+                    zoomFinal = entier >= plancher - 1e-6 && entier > 0 ? entier : Math.max(voulu, plancher);
+                    this.zoomFractionnaire = zoomFinal !== entier;
+                }
+            }
+            camera.setZoom(zoomFinal);
             const haut = Math.max(0, marges.haut / camera.zoom - 0.85 * cellHeight);
             const bas = Math.max(0, marges.bas / camera.zoom - 0.15 * cellHeight);
             const margeX = auVillage ? Math.max(0, (camera.width / camera.zoom - bounds.width) / 2) : 0;
@@ -734,7 +770,7 @@ export class GameView extends Phaser.Scene {
     private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         const battle = s.battle;
         if (!battle) return;
-        this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
+        const fond = this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
         const players = battle.units.filter(u => u.team === 'player');
         const heroes = players.map(u => {
             const art = heroArt(u.id);
@@ -812,6 +848,7 @@ export class GameView extends Phaser.Scene {
             const zoom = coverZoom(camera.width, camera.height, WIDTH, HEIGHT);
             const formation = battleFormation(camera.width, camera.height, this.battleInsets(), heroes.length);
             camera.setZoom(zoom).centerOn(WIDTH / 2, HEIGHT / 2);
+            this.fondEntier(fond, zoom);
             const place = (sprite: Phaser.GameObjects.Sprite, { x, bottom, size }: ReturnType<typeof formation.hero>, pestouille = false) => (): void => {
                 const frame = sprite.frame;
                 const scale = size / (zoom * Math.max(frame.realWidth, frame.realHeight));
