@@ -149,3 +149,29 @@ totale gagnent ces mêmes 144 528 octets.
 | Ensemble de `dist/` | 5 122 826 | 5 131 160 |
 | Images de `dist/` | 2 827 064 | 2 836 160 |
 | Scripts de `dist/` | 2 173 612 | 2 180 000 |
+
+Les modales de recrutement et de victoire suivent la planche Elements 04 :
+l’atlas `e04-recrutement` passe de 4 828 à 9 236 octets de WebP (treize
+cadres), et l’interface gagne du CSS et du code. Avant tout relèvement, la
+compression est retentée :
+
+| Essai sur `e04-recrutement` | WebP (octets) | RMSE max | Cadres conformes |
+| --- | ---: | ---: | ---: |
+| `-near_lossless 40` (défaut) | 10 668 | 0,0121 hors tiret | 12/13 |
+| `-near_lossless 20` (retenu) | 9 236 | 0,0169 | 13/13 |
+| `-near_lossless 0` | 8 010 | 0,0500 | 3/13 |
+| Fidélité par cadre (40 sur trois cadres, 20 ailleurs) | 9 922 | 0,0173 | 12/13 |
+
+Le gain retenu est de 1 432 octets (−13 %). Le tiret échouait même sur le PNG de
+référence (RMSE 0,0325) : ImageMagick écrivait un PNG à palette, dont Aseprite
+lit l’index 0 comme transparent. `decouper.py` impose désormais PNG32. Le JSON
+des cadres garde le format commun des atlas (3 450 octets).
+
+Ajouts mesurés au build, main puis la branche : +13 011 octets au total, dont
++4 408 d’images. Les plafonds gagnent ces mêmes octets.
+
+| Plafond | Mesuré (octets) | Nouveau plafond (octets) |
+| --- | ---: | ---: |
+| Ensemble de `dist/` | 5 135 837 | 5 144 171 |
+| Images de `dist/` | 2 831 472 | 2 840 568 |
+| Scripts de `dist/` | 2 176 455 | 2 180 000 |
