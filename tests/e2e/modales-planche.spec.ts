@@ -21,7 +21,7 @@ async function releve(page: Page) {
             fond: lum(fond.startsWith('rgba(0, 0, 0, 0)') ? fondFiche : fond),
             titreCentre: getComputedStyle(titre).textAlign === 'center',
             cadres: [...fiche.querySelectorAll<HTMLElement>('[data-cadre]')].map(e => e.dataset.cadre ?? ''),
-            texte: fiche.textContent ?? '',
+            texte: fiche.textContent,
             dedans: boite.top >= -1 && boite.left >= -1 && boite.bottom <= innerHeight + 1 && boite.right <= innerWidth + 1,
             defile: fiche.scrollHeight - fiche.clientHeight
         };
@@ -39,6 +39,7 @@ for (const [largeur, hauteur] of FORMATS) {
         expect(r.cadres.filter(c => c === 'e04-recrutement/sprite-coeur').length, 'trois cœurs').toBe(3);
         expect(r.cadres, 'jauge').toContain('e04-recrutement/sprite-jauge');
         expect(r.cadres.some(c => /e04-recrutement\/sprite-fleche-|e04-recrutement\/sprite-tiret/.test(c)), 'affinités en icônes').toBe(true);
+        expect(r.cadres.filter(c => c.startsWith('e04-recrutement/sprite-affinite-')).length, 'éléments eau, feu, terre').toBe(3);
         expect(r.texte).toMatch(/Recruter .+ dans l’équipe ?/);
         expect(r.dedans, 'modale entière dans l\'écran').toBe(true);
         expect(r.defile, 'sans défilement').toBeLessThanOrEqual(0);

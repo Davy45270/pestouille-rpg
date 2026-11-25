@@ -15,8 +15,19 @@
   "y": 0.5
  },
  "cadres": [
+  "sprite-affinite-eau",
+  "sprite-affinite-feu",
+  "sprite-affinite-terre",
   "sprite-bouton-non",
-  "sprite-bouton-oui"
+  "sprite-bouton-oui",
+  "sprite-coche",
+  "sprite-coeur",
+  "sprite-embleme-quete",
+  "sprite-exp",
+  "sprite-fleche-bas",
+  "sprite-fleche-haut",
+  "sprite-jauge",
+  "sprite-tiret"
  ],
  "license": "LicenseRef-David-Prive-Tous-Droits-Reserves"
 }

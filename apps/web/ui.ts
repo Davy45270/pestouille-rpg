@@ -1,4 +1,4 @@
-import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, sootheChance, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -727,19 +727,39 @@ export class Panel {
         if (!target) return;
         const name = d.names[target.definitionId] ?? target.definitionId;
         const reactions = { immune: 'Immunisé', resistant: 'Résiste', neutral: 'Neutre', weak: 'Vulnérable' };
+        const art = (nom: string, label = ''): HTMLElement => spriteImage(nom, label, 'e04-recrutement');
+        // Fenêtre de la planche (Elements 04, 25/11) : la créature et son nom, ses cœurs (PV restants en tiers) et la
+        // jauge d'affinité (chance d'apaiser), la question, et la colonne des affinités eau, feu, terre en icônes.
         const fiche = node('div', undefined, 'creature');
         const portrait = node('div', undefined, 'portrait-creature');
-        const frame = spriteImage('case-inventaire');
-        frame.classList.add('cadre');
-        portrait.append(frame, spriteImage(foeArt(target.definitionId), name));
-        const infos = node('div');
-        infos.append(node('p', `Apaiser ${name} ?`),
-            node('p', `Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`));
-        if (target.elements) {
-            const affinities = Object.entries(target.elements).map(([element, response]) => `${elements[element] ?? element} : ${reactions[response]}`);
-            if (affinities.length) infos.append(node('p', affinities.join(' · ')));
+        portrait.append(spriteImage(foeArt(target.definitionId), name), node('p', name, 'nom-creature'));
+        const etat = node('div', undefined, 'etat-creature');
+        const coeurs = node('p', undefined, 'coeurs');
+        const pleins = Math.max(1, Math.ceil(3 * target.hp / target.stats.hp));
+        coeurs.setAttribute('role', 'img');
+        coeurs.setAttribute('aria-label', `PV : ${target.hp} / ${target.stats.hp}`);
+        for (let i = 0; i < 3; i++) { const c = art('coeur'); c.classList.toggle('vide', i >= pleins); coeurs.append(c); }
+        const jauge = node('p', undefined, 'jauge-affinite');
+        const chance = sootheChance(target);
+        jauge.style.setProperty('--niveau', `${chance}%`);
+        jauge.setAttribute('role', 'img');
+        jauge.setAttribute('aria-label', `Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`);
+        jauge.append(art('jauge'));
+        etat.append(coeurs, jauge);
+        portrait.append(etat);
+        const question = node('p', `Recruter ${name} dans l’équipe ?`, 'question-recrutement');
+        const affinites = node('div', undefined, 'affinites');
+        const liste = node('ul');
+        const reponse = { immune: 'fleche-haut', resistant: 'fleche-haut', neutral: 'tiret', weak: 'fleche-bas' } as const;
+        for (const [element, icone] of [['water', 'affinite-eau'], ['fire', 'affinite-feu'], ['earth', 'affinite-terre']] as const) {
+            const r = target.elements?.[element] ?? 'neutral';
+            const li = node('li');
+            li.setAttribute('aria-label', `${elements[element]} : ${reactions[r]}`);
+            li.append(art(icone), art(reponse[r]));
+            liste.append(li);
         }
-        fiche.append(portrait, infos);
+        affinites.append(node('h3', 'Affinités'), liste);
+        fiche.append(portrait, affinites, question);
         contenu.append(fiche);
         const row = node('div', undefined, 'rangee');
         const oui = button('', () => { const accept = this.onRecruit; this.fermer(p); accept?.(); },
@@ -793,21 +813,28 @@ export class Panel {
     private victoire(p: HTMLElement, s: GameState, d: GameData): void {
         const quest = this.quetePrincipale(s, d);
         const rewards = quest.rewards;
-        p.append(node('p', d.names[quest.id] ?? quest.id, 'nom-quete'));
+        const art = (nom: string, label = ''): HTMLElement => spriteImage(nom, label, 'e04-recrutement');
+        // Parchemin de la planche (Elements 04, 25/11) : la quête entre son emblème et la coche, « Récompenses »,
+        // le gain d'expérience, puis chaque objet dans sa case.
+        const nom = node('p', undefined, 'nom-quete');
+        nom.append(art('embleme-quete'), node('span', d.names[quest.id] ?? quest.id), art('coche', 'Terminée'));
+        const gains = node('p', undefined, 'gains');
+        gains.append(art('exp', 'Expérience'), ` ${rewards.xp}`);
+        const gold = rewards.gold ?? 0;
+        if (gold > 0) gains.append(' · ', spriteImage('cristal-luciole'), ` ${gold}`);
         const list = node('ul', undefined, 'recompenses');
-        const reward = (art: string, label: string): void => {
+        const reward = (sprite: string, label: string): void => {
             const entry = node('li');
-            entry.append(spriteImage(art), node('span', label));
+            const boite = node('span', undefined, 'case-recompense');
+            boite.append(spriteImage(sprite));
+            entry.append(boite, node('span', label));
             list.append(entry);
         };
-        reward('parchemin-quete', `${rewards.xp} XP`);
-        const gold = rewards.gold ?? 0;
-        if (gold > 0) reward('cristal-luciole', `${gold} cristaux`);
         for (const item of rewards.items) reward(itemArt(item), d.names[item] ?? item);
         for (const { itemId, quantity } of rewards.itemStacks ?? []) {
             reward(itemArt(itemId), `${d.names[itemId] ?? itemId} × ${quantity}`);
         }
-        p.append(list);
+        p.append(nom, node('h3', 'Récompenses', 'titre-recompenses'), gains, list);
     }
 
     private reglages(p: HTMLElement): void {

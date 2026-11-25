@@ -111,7 +111,8 @@ for (const [width, height] of [[390, 844], [360, 740], [1280, 800]] as const) {
             expect(Math.abs(modale!.y + modale!.height / 2 - height / 2), id).toBeLessThan(1);
             const cadre = page.getByRole('dialog').and(page.locator('.panneau-bois'));
             await expect(cadre).toBeVisible();
-            await expect(cadre).toHaveCSS('border-top', '4px solid rgb(154, 89, 37)');
+            // Le recrutement suit la planche (Elements 04, 25/11) : panneau bleu nuit bordé d'or ; les autres, bois.
+            await expect(cadre).toHaveCSS('border-top', id === 'recrutement' ? '3px solid rgb(235, 168, 76)' : '4px solid rgb(154, 89, 37)');
         }
     });
 }

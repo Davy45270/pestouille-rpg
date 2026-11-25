@@ -229,7 +229,7 @@ export const menuArt = {
     carte: 'menu-carte', options: 'menu-options'
 } as const;
 export const interfaceArt = ['logo', 'portrait-hud', 'barre-pv', 'barre-pm', 'minicarte', 'cristal-luciole',
-    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'bouton-oui', 'bouton-non', 'aubepin-portrait', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
+    'carte-monde', 'parchemin-quete', 'case-inventaire', 'panneau-dialogue', 'bouton-oui', 'bouton-non', 'coeur', 'jauge', 'affinite-eau', 'affinite-feu', 'affinite-terre', 'fleche-haut', 'tiret', 'fleche-bas', 'coche', 'exp', 'embleme-quete', 'aubepin-portrait', 'lanterne', 'bloc-pousser', 'plaque-pression', 'bloc-pierre', 'dalles',
     'metier-guerrier', 'metier-mage', 'metier-eclaireur', 'metier-sage'] as const;
 
 export const usedTextures: readonly string[] = [

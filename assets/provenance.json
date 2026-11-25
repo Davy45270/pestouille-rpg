@@ -10091,6 +10091,273 @@
    ],
    "atlas": "public/assets/e03-portraits.png",
    "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-coeur",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    19,
+    18,
+    1215,
+    217
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-jauge",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    60,
+    10,
+    1215,
+    245
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-affinite-eau",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    20,
+    20,
+    1293,
+    253
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-affinite-feu",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    24,
+    24,
+    1291,
+    275
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-affinite-terre",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    24,
+    21,
+    1291,
+    301
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-fleche-haut",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    18,
+    17,
+    1322,
+    253
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-tiret",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    17,
+    8,
+    1322,
+    283
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-fleche-bas",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    18,
+    19,
+    1322,
+    325
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-coche",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    24,
+    20,
+    689,
+    661
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash",
+    "rembg u2netp"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-exp",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    31,
+    16,
+    543,
+    713
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash",
+    "rembg fond:40"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+  },
+  {
+   "id": "sprite-embleme-quete",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    25,
+    24,
+    536,
+    659
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash",
+    "rembg u2netp"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
   }
  ],
  "hors_atlas": [
