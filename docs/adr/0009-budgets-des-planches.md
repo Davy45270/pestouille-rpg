@@ -175,3 +175,26 @@ Ajouts mesurés au build, main puis la branche : +13 011 octets au total, dont
 | Ensemble de `dist/` | 5 135 837 | 5 144 171 |
 | Images de `dist/` | 2 831 472 | 2 840 568 |
 | Scripts de `dist/` | 2 176 455 | 2 180 000 |
+
+La police embarquée (Nunito, SIL OFL 1.1) remplace les polices système. Avec
+elles, D8 n’était vrai que pour DejaVu Sans, la police de l’image CI. Deux
+fichiers woff2, sous-ensemble latin, poids 400 et 700. Compression tentée
+avant tout relèvement :
+
+| Option | woff2 (octets) |
+| --- | ---: |
+| Police variable (axe `wght`, sous-ensemble latin) | 39 128 |
+| Deux statiques, 400 et 700 (retenu) | 32 544 |
+
+Le gain retenu est de 6 584 octets (−17 %). Un sous-ensemble plus serré (aux
+seuls caractères du jeu) demandait fontTools, que l’environnement de l’agent
+n’a pas pu installer : piste laissée ouverte.
+
+Ajouts mesurés au build, main puis la branche : +34 178 octets au total (woff2
+32 544, CSS, chargeur et précache). Les plafonds gagnent ces mêmes octets.
+
+| Plafond | Mesuré (octets) | Nouveau plafond (octets) |
+| --- | ---: | ---: |
+| Ensemble de `dist/` | 5 170 015 | 5 178 349 |
+| Images de `dist/` | 2 831 472 | 2 840 568 |
+| Scripts de `dist/` | 2 177 644 | 2 180 000 |

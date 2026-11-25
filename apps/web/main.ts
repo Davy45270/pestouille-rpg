@@ -7,6 +7,7 @@ import { carteJouee, carteRefusee, data, playableTiledMaps } from './content';
 import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
 import { narrate } from './narrate';
+import { calerJournal, policesPretes } from './police';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
 import { graineSlice, repliqueExpressive } from './rejeu';
 import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
@@ -179,6 +180,7 @@ const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, optio
 function configure(next: Options): void {
     options = next;
     document.documentElement.style.setProperty('--taille-texte', `${next.taille}px`);
+    if (document.documentElement.dataset.policePrete) calerJournal();
     document.documentElement.dataset.contraste = String(next.contraste);
     document.documentElement.dataset.mouvementReduit = String(next.mouvementReduit);
     if (view.reduced !== next.mouvementReduit) {
@@ -506,6 +508,8 @@ function placerRejeu(): void {
 }
 
 async function boot(): Promise<void> {
+    // Rien n'est rendu ni mesuré avant la police embarquée (métriques identiques partout, 25/11).
+    await policesPretes();
     configure(options);
     const title = document.querySelector<HTMLElement>('#titre')!;
     const start = document.querySelector<HTMLButtonElement>('#jouer')!;
