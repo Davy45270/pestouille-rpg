@@ -49,3 +49,21 @@ test('[C0] marche dans la forêt : aucun membre du groupe ne s’arrête sur une
     expect(pas, 'pas joués dans la forêt').toBeGreaterThanOrEqual(6);
     expect(releve, 'membres arrêtés sur une case murée').toEqual([]);
 });
+
+// Relecture du 25/11 (côte à côte 062395a) : la caméra visait Pestouille seul et sortait la queue de la file du champ.
+// Elle cadre désormais la file entière, sur les 6 formats de la mosaïque.
+for (const id of ['foret', 'source'] as const) {
+    for (const [largeur, hauteur] of [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]] as const) {
+        test(`[cadrage] ${id} en ${largeur}×${hauteur} : les 4 membres du groupe sont dans le champ`, async ({ page }, info) => {
+            await page.setViewportSize({ width: largeur, height: hauteur });
+            await ouvrir(page, { id, chemin: `/?rejeu=${id}`, attendre: '[data-lieu="foret"]' });
+            const boites = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()))!;
+            const heros = boites.units.filter(u => u.team === 'hero').map(u => ({ id: u.id, ...(u.affiche ?? u) }));
+            await info.attach(`${id}-${largeur}x${hauteur}`, { body: await page.screenshot(), contentType: 'image/png' });
+            expect(heros.length, 'membres du groupe').toBe(4);
+            const hors = heros.filter(h => h.x < 0 || h.y < 0 || h.x + h.width > boites.width || h.y + h.height > boites.height)
+                .map(h => `${h.id} ${Math.round(h.x)},${Math.round(h.y)} ${Math.round(h.width)}×${Math.round(h.height)}`);
+            expect(hors, `membres hors champ (écran ${boites.width}×${boites.height})`).toEqual([]);
+        });
+    }
+}
