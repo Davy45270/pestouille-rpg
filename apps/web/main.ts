@@ -582,7 +582,20 @@ async function boot(): Promise<void> {
         // Écran titre de la planche (Elements 03, 25/11) : forêt en fond, logo, les quatre héros avec ruban et emblème.
         const fond = spriteImage('fond-foret');
         fond.classList.add('fond-titre');
-        title.prepend(fond);
+        // Le cadre a la taille de l'écran titre et rogne le fond agrandi : l'écran titre ne défile jamais.
+        const cadreFond = document.createElement('div');
+        cadreFond.className = 'cadre-fond-titre';
+        cadreFond.append(fond);
+        title.prepend(cadreFond);
+        // A2 : le fond couvre l'écran titre à un facteur entier (px CSS par px de l'atlas), arrondi au-dessus.
+        const [largeurFond, hauteurFond] = fond.style.aspectRatio.split('/').map(Number);
+        const caler = (): void => {
+            const r = title.getBoundingClientRect();
+            if (!largeurFond || !hauteurFond || !r.width) return;
+            fond.style.width = `${Math.ceil(Math.max(r.width / largeurFond, r.height / hauteurFond) - 1e-3) * largeurFond}px`;
+        };
+        new ResizeObserver(caler).observe(title);
+        caler();
         document.querySelector('#embleme')?.append(spriteImage('logo', document.title));
         const frame = spriteImage('case-inventaire');
         frame.classList.add('cadre');

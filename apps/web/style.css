@@ -111,9 +111,10 @@ body[data-mode="combat"] :is([data-bandeau-lieu], #ouvrir-menus > .illustration)
 #titre button { font-size: clamp(1.125rem, 3.2dvh, 1.75rem); padding: 0.5em 1.1em; }
 /* Fond de forêt de la planche, couvrant l'écran sous le voile du titre (25/11). */
 #titre { container-type: size; overflow: hidden; }
-#titre > .fond-titre {
-    position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -50%;
-    width: max(100cqw, calc(100cqh * 530 / 234)); max-width: none;
+#titre > .cadre-fond-titre { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+#titre .fond-titre {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    max-width: none;
 }
 #embleme { width: min(96%, 550px, 42dvh); }
 #portraits {
