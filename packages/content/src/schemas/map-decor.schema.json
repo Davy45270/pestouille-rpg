@@ -10,7 +10,7 @@
       "required": ["kind", "x", "y", "width", "height"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["arbre", "cristal", "maison", "rocher"] },
+        "kind": { "enum": ["arbre", "coffre", "cristal", "maison", "panneau", "rocher"] },
         "x": { "type": "integer", "minimum": 1 },
         "y": { "type": "integer", "minimum": 1 },
         "width": { "type": "integer", "minimum": 1 },

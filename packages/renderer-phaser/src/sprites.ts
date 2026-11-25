@@ -188,8 +188,12 @@ export const landmarks: Readonly<Record<string, readonly string[]>> = {
     'temple.antechamber': ['cristal-socle', 'parchemin'], 'temple.boss': ['grille']
 };
 /** Repères dessinés à côté de leur case (24/11) : le cristal de la source est un décor plein, posé sur une case murée
- * deux cases à l'est du repère où le groupe s'arrête ; la case entre les deux reste dégagée. */
-export const decalageRepere: Readonly<Record<string, { x: number; y: number }>> = { 'forest.spring': { x: 2, y: 0 } };
+ * deux cases à l'est du repère où le groupe s'arrête ; la case entre les deux reste dégagée. De même (25/11), le coffre
+ * de l'orée et le panneau et la lanterne du campement sont posés trois cases au sud de leur lieu, sur des cases murées :
+ * le groupe qui s'y tient ne les recouvre plus. */
+export const decalageRepere: Readonly<Record<string, { x: number; y: number }>> = {
+    'forest.spring': { x: 2, y: 0 }, 'forest.entry': { x: 0, y: 3 }, 'forest.camp': { x: 0, y: 3 }
+};
 
 export const commands: Readonly<Record<string, readonly string[]>> = {
     attack: ['bouton-attaque', 'commande-attaque'], skills: ['bouton-competence', 'commande-competence'],

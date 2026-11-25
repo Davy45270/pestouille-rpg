@@ -69,7 +69,9 @@ for (const id of ['foret', 'source'] as const) {
 }
 
 // Relecture du 25/11 (côte à côte 062395a) : Pestouille était dessiné par-dessus le coffre, le panneau et la lanterne de
-// l'orée. Ces repères sont des décors pleins : aucun membre du groupe ne les recouvre, sur les 6 formats.
+// l'orée. Ces repères sont des décors pleins : aucun membre du groupe ne se tient dessus, sur les 6 formats. Un membre
+// qui passe DEVANT un repère (ses pieds plus bas que la base du repère, d'au moins un quart de sa hauteur) le masque
+// normalement : ce n'est pas un défaut.
 for (const id of ['foret', 'source'] as const) {
     for (const [largeur, hauteur] of [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]] as const) {
         test(`[C0] ${id} en ${largeur}×${hauteur} : aucun membre du groupe ne recouvre un repère`, async ({ page }, info) => {
@@ -79,7 +81,8 @@ for (const id of ['foret', 'source'] as const) {
             expect(boites.reperes?.length ?? 0, 'repères relevés').toBeGreaterThan(0);
             await info.attach(`reperes-${id}-${largeur}x${hauteur}`, { body: await page.screenshot(), contentType: 'image/png' });
             const recouverts = boites.units.filter(u => u.team === 'hero').flatMap(u => (boites.reperes ?? [])
-                .filter(r => recouvrement(r, u.affiche ?? u) > 0.25 * r.width * r.height)
+                .filter(r => recouvrement(r, u.affiche ?? u) > 0.25 * r.width * r.height
+                    && (u.affiche ?? u).y + (u.affiche ?? u).height < r.y + r.height + 0.25 * r.height)
                 .map(r => `${u.id} sur ${r.nom} (${r.lieu}) : ${Math.round(100 * recouvrement(r, u.affiche ?? u) / (r.width * r.height))} %`));
             expect(recouverts, 'repères recouverts par le groupe').toEqual([]);
         });
