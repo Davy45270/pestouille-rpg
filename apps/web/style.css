@@ -1,3 +1,18 @@
+/* Police embarquée (25/11) : Nunito, SIL OFL 1.1 (LICENSES/OFL-1.1.txt), woff2 auto-hébergé, sous-ensemble latin.
+   Mêmes métriques en CI, sur Zalman et sur tous les téléphones ; `block` : jamais de texte mesuré dans une police de
+   repli, le démarrage attend document.fonts (police.ts) au plus 1,5 s. Métriques ramenées à 1,2 em (au lieu de
+   1,364 em) : la boîte des glyphes tient dans l'interligne de 1,25, sans débordement du journal (D8) ni chevauchement
+   des portraits du HUD (contraste mesuré). */
+@font-face {
+    font-family: Nunito; font-style: normal; font-weight: 400; font-display: block;
+    ascent-override: 95%; descent-override: 25%; line-gap-override: 0%;
+    src: url('./polices/nunito-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: Nunito; font-style: normal; font-weight: 700; font-display: block;
+    ascent-override: 95%; descent-override: 25%; line-gap-override: 0%;
+    src: url('./polices/nunito-latin-700-normal.woff2') format('woff2');
+}
 :root {
     --fond: #131f33;
     --panneau: #0e2135;
@@ -8,6 +23,7 @@
     --selection-combat: #1d5091;
     --parchemin: #fff0c8;
     --taille-texte: 16px;
+    --police: Nunito, system-ui, sans-serif;
     font-size: var(--taille-texte);
     color-scheme: dark;
 }
@@ -25,7 +41,7 @@ body {
     --journal-hauteur: calc(2.5rem + 8px);
     background: var(--fond);
     color: var(--encre);
-    font: 1rem/1.3 system-ui, sans-serif;
+    font: 1rem/1.3 var(--police);
 }
 main, #jeu, #panneau, .scene-habillee { position: relative; width: 100%; height: 100dvh; }
 h1, h2, p { margin: 0; }
@@ -75,7 +91,7 @@ body[data-mode="combat"] :is([data-bandeau-lieu], #ouvrir-menus > .illustration)
     background: var(--or);
     color: var(--sur-or);
     /* Le nom du lieu se lit d'un coup d'œil : 20 px au moins (exigence du bandeau de lieu). */
-    font: bold max(20px, 1.25rem)/1.25 system-ui, sans-serif;
+    font: bold max(20px, 1.25rem)/1.25 var(--police);
 }
 /* Téléphone étroit : le nom reste sur une ligne, au-dessus des cartes du groupe, à côté du menu. */
 @media (max-width: 439px) {
@@ -488,7 +504,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     padding: 4px 2px;
     color: var(--sur-or);
     background: var(--parchemin);
-    font: max(16px, 1rem)/1.4 Arial, sans-serif;
+    font: max(16px, 1rem)/1.4 var(--police);
     letter-spacing: -.025em;
     overflow-wrap: anywhere;
 }

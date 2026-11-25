@@ -31,6 +31,6 @@ export default defineConfig({
     preview: { headers: { 'Content-Security-Policy': CSP } },
     plugins: [phaserGlobal(), cspPlugin(), VitePWA({
         strategies: 'generateSW', registerType: 'autoUpdate', manifest,
-        workbox: { cacheId: 'pestouille-rpg', clientsClaim: true, cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, globPatterns: ['**/*.{html,js,css,png,webp,json,webmanifest}'] }
+        workbox: { cacheId: 'pestouille-rpg', clientsClaim: true, cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, globPatterns: ['**/*.{html,js,css,png,webp,woff2,json,webmanifest}'] }
     })]
 });
