@@ -45,7 +45,9 @@ it.each(formats)('en %i × %i les quatre héros du village sont sur une ligne da
     }
 });
 
-it.each(formats)('en %i × %i le dialogue remplit le bas de scène et réserve au portrait à gauche au moins 35 pour cent de l’écran', w => {
+// Arbitrage du 25/11 (option a') : la taille du portrait se mesure au rendu, pour chaque interlocuteur et sur les 6 formats
+// (tests/e2e/dialogue-hauteur.spec.ts). La colonne suit le dessin, plafonnée à 38 % : ici, le plafond et la place des paroles.
+it.each(formats)('en %i × %i le dialogue remplit le bas de scène, portrait à gauche dans une colonne plafonnée à 38 pour cent', w => {
     const fiche = regles('#panneau #fiche[data-ecran="dialogue"]')[0]!;
     expect(valeur(fiche, 'position')).toBe('absolute');
     expect(valeur(fiche, 'inset')).toBe('auto 0 0');
@@ -56,9 +58,10 @@ it.each(formats)('en %i × %i le dialogue remplit le bas de scène et réserve a
     const padding = parseFloat(valeur(fiche, 'padding'));
     const bord = parseFloat(valeur(regles('#fiche')[0]!, 'border'));
     const colonnes = regles('.dialogue')[0]!;
-    const portrait = (largeur - 2 * (padding + bord)) * parseFloat(valeur(colonnes, 'grid-template-columns')) / 100;
+    const plafond = /^min\((\d+(?:\.\d+)?)%,/u.exec(valeur(colonnes, 'grid-template-columns'))?.[1];
+    expect(plafond, 'colonne du portrait : min(<plafond>%, hauteur du portrait)').toBeDefined();
+    const portrait = (largeur - 2 * (padding + bord)) * parseFloat(plafond!) / 100;
     expect(largeur / w).toBeGreaterThanOrEqual(.95);
-    expect(portrait / w).toBeGreaterThanOrEqual(.35);
     expect(portrait / w).toBeLessThanOrEqual(.40);
     expect(largeur - portrait - 2 * (padding + bord) - parseFloat(valeur(colonnes, 'gap'))).toBeGreaterThan(200);
 });

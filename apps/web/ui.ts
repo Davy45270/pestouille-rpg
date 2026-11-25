@@ -618,7 +618,11 @@ export class Panel {
         const pageLines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
         const branch = this.branche;
         let brancheEnCours = !!branch?.lines.length && s.dialogueChoices[branch.key] === branch.id;
-        let lines = brancheEnCours && branch ? branch.lines : pageLines;
+        // Page à choix sans réplique : la question (dernière réplique entendue) reste lisible au-dessus des choix.
+        const choixOuverts = event?.kind === 'talk' && !brancheEnCours && !Object.hasOwn(s.dialogueChoices, key)
+            && !!event.choices?.some(choice => (choice.requires ?? []).every(flag => s.flags.includes(flag)));
+        const question = choixOuverts && !pageLines.length && event.question ? [event.question] : [];
+        let lines = brancheEnCours && branch ? branch.lines : pageLines.length ? pageLines : question;
         if (!narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
         if (this.replique.key !== key) this.replique = { key, index: 0 };
         const replique = node('p');
@@ -628,9 +632,11 @@ export class Panel {
             const separator = line.indexOf(':');
             const prefix = separator < 0 ? undefined : line.slice(0, separator).trim();
             const changeLocuteur = prefix === 'Pestouille' || (
-                (brancheEnCours || name === 'Pestouille') && prefix !== undefined && d.speakerIds?.[prefix] !== undefined
+                (brancheEnCours || name === 'Pestouille' || lines === question) && prefix !== undefined && d.speakerIds?.[prefix] !== undefined
             );
-            const locuteur = changeLocuteur ? prefix : narration ? undefined : name;
+            // Une question sans locuteur nommé est une narration : ni nom ni portrait (clairiere_ecoute, 25/11).
+            const questionNarree = lines === question && !changeLocuteur;
+            const locuteur = changeLocuteur ? prefix : narration || questionNarree && prefix !== name ? undefined : name;
             portraitSlot.hidden = nom.hidden = !locuteur;
             if (locuteur) {
                 const expression = locuteur === 'Pestouille' ? d.dialogueTones?.[line] ?? 'joie' : undefined;
@@ -647,6 +653,8 @@ export class Panel {
             replique.hidden = !line;
             replique.textContent = separator >= 0 && prefix === locuteur
                 ? line.slice(separator + 1).trimStart() : line;
+            // Avec des choix, c'est un choix qui fait avancer : ▼ fermerait le dialogue sans réponse.
+            avancer.hidden = choixOuverts && this.replique.index + 1 >= lines.length;
         };
         const avancer = button('▼', () => {
             if (this.replique.index + 1 < lines.length) this.replique.index++;

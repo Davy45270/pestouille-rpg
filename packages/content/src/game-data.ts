@@ -241,11 +241,23 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             return locale === 'fr' ? { ...choice, lines } : { ...choice, label: lines[0] ?? choice.id, lines };
         }) };
     }
+    /** Une page à choix sans réplique reprend, comme question, la dernière réplique entendue avant elle dans le même lieu
+     *  (même quête), ou celle de l'événement du lieu : le joueur sait à quoi il répond (25/11). */
+    function avecQuestions(entries: QuestSceneEvent[], avant: readonly string[]): QuestSceneEvent[] {
+        return entries.map((entry, index) => {
+            const { event } = entry;
+            if (event.kind !== 'talk' || !event.choices?.length || event.lines.length) return entry;
+            const precedent = entries.slice(0, index).reverse().find(e => e.questId === entry.questId && e.event.lines?.length);
+            const question = (precedent?.event.lines ?? avant).at(-1);
+            return question === undefined ? entry : { ...entry, event: { ...event, question } };
+        });
+    }
     const nodes = Object.fromEntries(Object.entries(scene.nodes).map(([id, node]) => [id, {
         name: node.name,
         ...(node.event === undefined ? {} : { event: localizedEvent(node.event, node.dialogueIds ?? (node.dialogueId === undefined ? [] : [node.dialogueId])) }),
-        ...(node.questEvents === undefined ? {} : { questEvents: node.questEvents.map(entry =>
-            ({ ...entry, event: localizedEvent(entry.event, entry.dialogueId === undefined ? [] : [entry.dialogueId]) })) })
+        ...(node.questEvents === undefined ? {} : { questEvents: avecQuestions(node.questEvents.map(entry =>
+            ({ ...entry, event: localizedEvent(entry.event, entry.dialogueId === undefined ? [] : [entry.dialogueId]) })),
+            node.event === undefined ? [] : localizedEvent(node.event, node.dialogueIds ?? (node.dialogueId === undefined ? [] : [node.dialogueId])).lines ?? []) })
     }]));
     const dialogueTones: Partial<Record<string, DialogueTone>> = {};
     for (const entry of Object.values(dictionary)) {
