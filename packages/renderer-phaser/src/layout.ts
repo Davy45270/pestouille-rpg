@@ -164,7 +164,7 @@ export function placerSurTrace(trace: readonly (readonly [number, number])[], bo
 }
 
 /** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case. */
-export function battleFormation(width: number, height: number, insets: { top: number; bottom: number; right?: number; minEnemySize?: number }, heroCount = 4) {
+export function battleFormation(width: number, height: number, insets: { top: number; bottom: number; right?: number; minEnemySize?: number; actionsTop?: number }, heroCount = 4) {
     const zoom = coverZoom(width, height, WIDTH, HEIGHT);
     const gap = 8;
     const arenaWidth = width - (insets.right ?? 0);
@@ -185,15 +185,19 @@ export function battleFormation(width: number, height: number, insets: { top: nu
             size: heroSize
         }),
         enemy: (index: number, boss: boolean, count: number) => {
-            const first = Math.min(arenaWidth - (count - 1) * (32 + gap), Math.max(arenaWidth / count, minEnemySize + gap));
-            const rest = count > 1 ? (arenaWidth - first) / (count - 1) : 0;
-            const slot = index === 0 ? first : rest;
-            const size = Math.min(Math.max((boss ? 680 : 230) * zoom, minEnemySize), slot - gap, Math.max(1, enemySpace));
-            return {
-                x: index === 0 ? first / 2 : first + (index - 0.5) * rest,
-                bottom: insets.top + size,
-                size
+            const rangee = (largeur: number) => {
+                const first = Math.min(largeur - (count - 1) * (32 + gap), Math.max(largeur / count, minEnemySize + gap));
+                const rest = count > 1 ? (largeur - first) / (count - 1) : 0;
+                const slot = index === 0 ? first : rest;
+                const size = Math.min(Math.max((boss ? 680 : 230) * zoom, minEnemySize), slot - gap, Math.max(1, enemySpace));
+                return { x: index === 0 ? first / 2 : first + (index - 0.5) * rest, bottom: insets.top + size, size };
             };
+            // La colonne du menu d'action n'est retirée qu'à sa hauteur : si toute la rangée ennemie tient au-dessus du
+            // menu, elle se centre sur la largeur entière de la scène (25/11, 1280×800 : moitié droite vide sinon).
+            const etroite = rangee(arenaWidth);
+            if (insets.actionsTop === undefined || arenaWidth >= width) return etroite;
+            const large = rangee(width);
+            return large.bottom + gap <= insets.actionsTop ? large : etroite;
         }
     };
 }

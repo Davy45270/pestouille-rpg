@@ -124,7 +124,7 @@ export class GameView extends Phaser.Scene {
 
     constructor(private readonly gameData: GameData, private readonly tiled: Readonly<Record<string, object>>,
         private readonly ready: () => void,
-        private readonly battleInsets: () => { top: number; bottom: number; right?: number; minEnemySize?: number } = () => ({ top: 0, bottom: 0 })) { super('vue'); }
+        private readonly battleInsets: () => { top: number; bottom: number; right?: number; minEnemySize?: number; actionsTop?: number } = () => ({ top: 0, bottom: 0 })) { super('vue'); }
 
     preload(): void {
         this.load.image('planches-tuiles', assetUrl('cartes/tuiles.png'));
