@@ -190,6 +190,8 @@ def effacer(planche, effacements, dst):
 
 
 def normaliser(planche, e, d, dst):
+    # PNG32 imposé : un PNG à palette (peu de couleurs) est lu par Aseprite avec l'index 0 transparent, ce qui
+    # effaçait un pixel visible du cadre (tiret de e04-recrutement, RMSE 0,0325, 25/11).
     if d.get("modele") == "noir-jpeg":
         projeter_noir_jpeg(planche, e, d).save(dst)
         return
@@ -200,7 +202,7 @@ def normaliser(planche, e, d, dst):
     w, h, x, y = e["boite"]; g = "south" if e["ancre"] == "bas" else "center"
     subprocess.run(["magick", planche, "-crop", f"{w+2*m}x{h+2*m}+{x-m}+{y-m}", "+repage", "-channel", "A", "-fx", "u<0.04?0:u",
                     "+channel", "-trim", "+repage", "-resize", f"{W}x{H}", "-background", "none", "-gravity", g,
-                    "-extent", f"{W}x{H}", dst], check=True)
+                    "-extent", f"{W}x{H}", f"PNG32:{dst}"], check=True)
 
 
 def verifier_quadrillage(e, d):
@@ -445,7 +447,7 @@ def livrer(nom, table):
                 continue
             f = cadre["frame"]
             dst = os.path.join(tmp, id + ".png")
-            subprocess.run(["magick", png, "-crop", "{w}x{h}+{x}+{y}".format(**f), "+repage", dst], check=True)
+            subprocess.run(["magick", png, "-crop", "{w}x{h}+{x}+{y}".format(**f), "+repage", f"PNG32:{dst}"], check=True)
             sprites.append(dst)
         emballer(nom, sprites, tmp)
         encoder_webp(os.path.join(tmp, f"{nom}.png"), webp, table)

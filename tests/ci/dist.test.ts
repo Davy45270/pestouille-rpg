@@ -45,7 +45,8 @@ export function cspProblems(index: string): string[] {
 // Le jeu au doigt (gestes, gardes du HUD, caméra, journal) ajoute 12_103 octets de code : scripts +9_395, CSS +2_506.
 // Les atlas du village pèsent 891 994 octets de WebP. Mesure du build et marges dans l’ADR.
 // Les cartes de héros de l’écran titre (planche Elements 03) ajoutent 144_528 octets de WebP.
-export const BUDGET = { totalBytes: 5_131_160, scriptBytes: 2_180_000, imageBytes: 2_836_160 };
+// Les modales de la planche Elements 04 ajoutent 13_011 octets, dont 4_408 d’images, après compression (ADR 0009).
+export const BUDGET = { totalBytes: 5_144_171, scriptBytes: 2_180_000, imageBytes: 2_840_568 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 

@@ -171,7 +171,11 @@ it('les trois fiches sont des modales à cadre bois avec leurs commandes et cont
             expect(contenu.some(el => el.tag === 'button' && el.textContent === 'Fermer')).toBe(true);
             const liste = contenu.find(el => el.tag === 'ul');
             if (id === 'inventaire') expect(liste?.childElementCount).toBeGreaterThan(7);
-            else expect(liste?.children.map(el => el.textContent)).toEqual(['180 XP', 'Première flamme']);
+            else {
+                // Planche Elements 04 (25/11) : l'expérience sur sa ligne « EXP », les objets en cases.
+                expect(liste?.children.map(el => el.textContent)).toEqual(['Première flamme']);
+                expect(contenu.find(el => el.className === 'gains')?.textContent).toContain('180');
+            }
         }
     }
 });
@@ -184,7 +188,8 @@ it('la victoire affiche les cristaux lorsque la récompense en contient', () => 
         ? { ...data, mvpQuest: { ...mvp, rewards: { ...mvp.rewards, gold: 3 } } }
         : { ...data, quest: { ...data.quest, rewards: { ...data.quest.rewards, gold: 3 } } });
     expect(fiche.descendants().find(el => el.className === 'recompenses')?.children.map(el => el.textContent))
-        .toEqual(['180 XP', '3 cristaux', 'Première flamme']);
+        .toEqual(['Première flamme']);
+    expect(fiche.descendants().find(el => el.className === 'gains')?.textContent.replace(/\s+/gu, ' ').trim()).toBe('180 · 3');
 });
 
 

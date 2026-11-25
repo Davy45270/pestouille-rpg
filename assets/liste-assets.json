@@ -2895,8 +2895,8 @@
   },
   {
    "fichier": "public/assets/e04-recrutement.json",
-   "sha256": "ac336dc183fa4334f55d62b6540aff9d2570d7d29ea8f73502346eb560bc23b7",
-   "octets": 704,
+   "sha256": "b5fc33166bab27a71caca5002c969e67263925871998b5c1465eb6865e7f16bd",
+   "octets": 3450,
    "origine": [
     "planche"
    ],
@@ -2909,12 +2909,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 2
+   "cadres": 13
   },
   {
    "fichier": "public/assets/e04-recrutement.png",
-   "sha256": "72f052c688193a433ab513ea3ca6b2d10c1c6cb1ef9a2c13d4e569c6eacd5c3d",
-   "octets": 8859,
+   "sha256": "669617dcfeb1ee3444ce7ae38b0520e95aad68ef7336327abf7edb29addd8e64",
+   "octets": 22842,
    "origine": [
     "planche"
    ],
@@ -2927,12 +2927,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 2
+   "cadres": 13
   },
   {
    "fichier": "public/assets/e04-recrutement.webp",
-   "sha256": "6ebaae0ca444da368d5fbfbbe91e1874a799fa146d47a33dd18bac8058a11523",
-   "octets": 4828,
+   "sha256": "24bcaa7b68f3dc68dc2ca4183252cec1482a456a0ba9f0e4055e4ae3b5bcc3f1",
+   "octets": 9236,
    "origine": [
     "planche"
    ],
@@ -2945,12 +2945,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 2
+   "cadres": 13
   },
   {
    "fichier": "assets/export/e04-recrutement.json",
-   "sha256": "ac336dc183fa4334f55d62b6540aff9d2570d7d29ea8f73502346eb560bc23b7",
-   "octets": 704,
+   "sha256": "b5fc33166bab27a71caca5002c969e67263925871998b5c1465eb6865e7f16bd",
+   "octets": 3450,
    "origine": [
     "planche"
    ],
@@ -2963,12 +2963,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 2
+   "cadres": 13
   },
   {
    "fichier": "assets/export/e04-recrutement.manifest.json",
-   "sha256": "1f53ae196ee4c770e042ff02414db527bcb51d707dfb3418bcc7e63b95152fcd",
-   "octets": 532,
+   "sha256": "2216201be6f520a44b3d6d0e814c9fd144eccce69ea7939488e0b114fa4deb35",
+   "octets": 770,
    "origine": [
     "planche"
    ],
@@ -2981,7 +2981,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 2
+   "cadres": 13
   },
   {
    "fichier": "assets/cartes/decoupe.json",

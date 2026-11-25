@@ -557,9 +557,93 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 .creature { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(0, 2fr); gap: 10px; align-items: center; width: 100%; }
 .creature > div:last-child { padding: 6px; overflow-wrap: anywhere; }
 .portrait-creature { position: relative; isolation: isolate; display: grid; place-items: center; padding: 8px; }
-.portrait-creature .illustration:not(.cadre) { width: min(100%, 160px); }
+.portrait-creature > .illustration:not(.cadre) { width: min(100%, 160px); }
 #panneau #fiche[data-ecran="recrutement"], #fiche[data-ecran="recrutement"] .contenu-modale { min-height: 0; }
-#fiche[data-ecran="recrutement"] .portrait-creature { align-self: start; }
+/* Recrutement comme Elements 04 (25/11) : panneau bleu nuit bordé d'or, ruban de titre crème centré, la créature et
+   ses cœurs à gauche, la colonne des affinités à droite, la question dans un cartouche lilas. Les boutons de la
+   planche, découpés sur ce même bleu nuit, s'y fondent sans coin visible. */
+#panneau #fiche[data-ecran="recrutement"] {
+    border: 3px solid var(--bord);
+    background: var(--fond);
+    color: white;
+    box-shadow: inset 0 0 0 2px #7a4a1c, 0 0 0 100vmax rgb(0 0 0 / 55%);
+    width: min(92vw, 680px, 100vw - 2 * max(var(--gauche), var(--droite)));
+}
+#fiche[data-ecran="recrutement"] .contenu-modale { justify-items: stretch; gap: 8px; }
+#fiche[data-modale] .contenu-modale > h2 {
+    justify-self: center;
+    text-align: center;
+    padding: .3em 1.4em;
+    border: 2px solid #b8763a;
+    border-radius: 10px;
+    color: #2a1608;
+    background: linear-gradient(#ffe9b8, #f1c983);
+    box-shadow: inset 0 0 0 2px #fff4d6;
+}
+#fiche[data-ecran="recrutement"] .creature {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas: "portrait affinites" "question affinites";
+    gap: 8px;
+}
+#fiche[data-ecran="recrutement"] .portrait-creature {
+    grid-area: portrait;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "creature etat" "nom etat";
+    align-items: center;
+    border: 2px solid #5b6c8c;
+    border-radius: 12px;
+    background: #0f1b2f;
+}
+#fiche[data-ecran="recrutement"] .portrait-creature > .illustration { grid-area: creature; width: min(100%, 120px); }
+.nom-creature { grid-area: nom; margin: 0; font-weight: bold; font-size: 1.125rem; text-align: center; }
+.etat-creature { grid-area: etat; display: grid; gap: 6px; justify-items: center; }
+.coeurs { display: flex; gap: 2px; margin: 0; }
+#fiche .coeurs .illustration { width: clamp(18px, 5vw, 28px); }
+#fiche .coeurs .vide { opacity: .3; }
+.jauge-affinite { position: relative; margin: 0; width: 100%; max-width: 110px; }
+#fiche .jauge-affinite .illustration { width: 100%; }
+.affinites {
+    grid-area: affinites;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 12px;
+    background: #0d1b2f;
+}
+.affinites h3 { margin: 0; text-align: center; font-size: 1.125rem; }
+.affinites ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.affinites li { display: grid; grid-template-columns: 1fr 1fr; place-items: center; }
+#fiche .affinites li .illustration { width: clamp(20px, 5vw, 28px); }
+.question-recrutement {
+    grid-area: question;
+    margin: 0;
+    padding: 8px;
+    border: 2px solid #6d72a8;
+    border-radius: 12px;
+    background: #3b3f73;
+    text-align: center;
+    font-weight: bold;
+}
+/* Victoire comme Elements 04 : parchemin bordé de bois, titre centré, la quête entre son emblème et la coche,
+   « Récompenses » entre deux filets, l'expérience, puis chaque objet dans une case bleu nuit. */
+#fiche[data-ecran="victoire"] .contenu-modale { text-align: center; }
+.nom-quete { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-size: 1.25rem; }
+.nom-quete .illustration { width: clamp(24px, 7vw, 40px); }
+.titre-recompenses { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; }
+.titre-recompenses::before, .titre-recompenses::after { content: ""; flex: 1; border-top: 2px solid #e0a060; }
+.gains { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1.25rem; font-weight: bold; }
+.gains .illustration { width: clamp(40px, 10vw, 60px); }
+.recompenses { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.recompenses li { display: grid; justify-items: center; gap: 4px; }
+.case-recompense {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border: 3px solid #8b98ad;
+    border-radius: 10px;
+    background: var(--fond);
+}
 #fiche[data-ecran="recrutement"] .rangee { justify-self: stretch; justify-content: center; }
 #fiche button[data-recruter] {
     flex: 1;
@@ -571,8 +655,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #fiche button[data-recruter]:focus-visible { outline-color: var(--sur-or); }
 [data-recruter] .illustration { width: 100%; min-height: 40px; }
 #fiche[data-ecran="victoire"] .contenu-modale { justify-items: center; align-content: center; }
-.nom-quete, .recompenses span:not(.illustration) { padding: 2px 4px; font-weight: bold; }
-.recompenses .illustration { width: clamp(64px, 9vw, 112px); }
+.recompenses span:not(.illustration, .case-recompense) { padding: 2px 4px; font-weight: bold; }
+.recompenses .illustration { width: clamp(48px, 8vw, 84px); }
 #fiche label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 #fiche summary { min-height: 44px; min-width: 44px; padding-block: max(0px, calc((44px - 1.3em) / 2)); cursor: pointer; touch-action: manipulation; }
 #fiche fieldset { display: grid; gap: 6px; max-width: 100%; min-width: 0; }
@@ -601,10 +685,15 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     #hud .jauge-max { display: inline; }
 }
 @media (max-height: 430px) {
+    #fiche[data-ecran="victoire"] .contenu-modale { gap: 4px; padding-block: 6px; }
+    .recompenses .illustration { width: 36px; }
+    .case-recompense { padding: 4px; }
+    .gains .illustration { width: 36px; }
+    #fiche[data-ecran="recrutement"] .contenu-modale { gap: 4px; padding-block: 6px; }
+    #fiche[data-ecran="recrutement"] .portrait-creature > .illustration { width: min(100%, 80px); }
     #titre { gap: 8px; }
     #portraits { width: min(100%, 120dvh); }
     .dialogue { --hauteur-portrait: 38dvh; }
-    #fiche[data-ecran="recrutement"] .portrait-creature .illustration:not(.cadre) { width: 100px; }
 }
 [data-cinematique] {
     width: min(30rem, 100% - var(--gauche) - var(--droite));
