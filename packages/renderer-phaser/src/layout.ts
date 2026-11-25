@@ -53,6 +53,61 @@ export function explorationFormation(x: number, count: number, bounds: { left: n
     };
 }
 
+type Regard = 'north' | 'south' | 'east' | 'west';
+const PAS_REGARD: Record<Regard, readonly [number, number]> = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+const DOS: Record<Regard, Regard> = { north: 'south', south: 'north', east: 'west', west: 'east' };
+
+/** Cases du groupe hors du village (arbitrage du 24/11) : Pestouille sur sa case, les suiveurs sur ses traces, puis
+ * derrière lui, sur des cases libres ; jamais sur une case murée (« # »). Deux membres sont toujours séparés d'au moins
+ * `ecart.x` cases en colonnes ou `ecart.y` cases en lignes : leurs silhouettes ne se chevauchent pas. */
+export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, regard: Regard, traces: readonly TilePoint[],
+    membres: number, ecart: { x: number; y: number }): TilePoint[] {
+    const libre = ({ x, y }: TilePoint) => terrain[y]?.[x] !== undefined && terrain[y][x] !== '#';
+    const cle = ({ x, y }: TilePoint) => `${x},${y}`;
+    const file: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
+    const vus = new Set([cle(meneur)]);
+    const separee = (at: TilePoint) => file.every(autre => Math.abs(at.x - autre.x) >= ecart.x || Math.abs(at.y - autre.y) >= ecart.y);
+    let dernier: TilePoint = file[0]!;
+    const avancer = (at: TilePoint): void => {
+        vus.add(cle(at));
+        dernier = at;
+        if (file.length < membres && separee(at)) file.push(at);
+    };
+    for (const trace of traces) {
+        if (file.length >= membres || Math.abs(trace.x - dernier.x) + Math.abs(trace.y - dernier.y) !== 1
+            || !libre(trace) || vus.has(cle(trace))) break;
+        avancer({ x: trace.x, y: trace.y });
+    }
+    // Puis les cases libres atteignables depuis Pestouille (parcours en largeur), classées pour former une file derrière
+    // lui : distance de marche, plus trois fois l'écart latéral à sa ligne. D'abord sans dépasser sa ligne dans le sens
+    // de son regard (ce qui est devant lui reste dégagé), ensuite partout s'il manque de la place.
+    const [fx, fy] = PAS_REGARD[regard];
+    const derriere = (at: TilePoint) => (at.x - meneur.x) * fx + (at.y - meneur.y) * fy <= 0;
+    const lateral = (at: TilePoint) => Math.abs((at.x - meneur.x) * fy - (at.y - meneur.y) * fx);
+    const ordre = [DOS[regard], 'west', 'east', 'north', 'south'] as const;
+    for (const permis of [derriere, () => true]) {
+        const distance = new Map([[cle(meneur), 0]]);
+        const atteintes: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
+        for (let tete = 0; tete < atteintes.length; tete++) {
+            const depuis = atteintes[tete]!;
+            for (const vers of ordre) {
+                const at = { x: depuis.x + PAS_REGARD[vers][0], y: depuis.y + PAS_REGARD[vers][1] };
+                if (distance.get(cle(depuis))! >= 12 || !libre(at) || !permis(at) || distance.has(cle(at))) continue;
+                distance.set(cle(at), distance.get(cle(depuis))! + 1);
+                atteintes.push(at);
+            }
+        }
+        const classees = atteintes.slice(1).map(at => ({ at, score: distance.get(cle(at))! + 3 * lateral(at) }))
+            .sort((a, b) => a.score - b.score);
+        for (const { at } of classees) {
+            if (file.length >= membres) break;
+            if (!vus.has(cle(at))) avancer(at);
+        }
+    }
+    while (file.length < membres) file.push(file[file.length - 1]!);
+    return file;
+}
+
 /** Cases de combat en pixels affichés. Un cadre entier tient dans chaque case. */
 export function battleFormation(width: number, height: number, insets: { top: number; bottom: number; right?: number; minEnemySize?: number }, heroCount = 4) {
     const zoom = coverZoom(width, height, WIDTH, HEIGHT);

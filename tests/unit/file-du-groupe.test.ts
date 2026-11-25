@@ -1,0 +1,60 @@
+import { expect, it } from 'vitest';
+import { fileDuGroupe } from '@pestouille/renderer-phaser/layout';
+import { decalageRepere } from '@pestouille/renderer-phaser/sprites';
+import { data } from './slice-bot';
+
+// Arbitrage du 24/11 : hors du village, les suiveurs marchent sur les cases libres derrière Pestouille ; aucun
+// ne s'arrête sur une case murée. Le cristal de la source est un décor plein : un obstacle (C0), à l'écart du groupe.
+const foret = data.maps!['foret_murmures_overworld']!;
+const libre = (terrain: readonly string[], { x, y }: { x: number; y: number }) => terrain[y]?.[x] !== undefined && terrain[y][x] !== '#';
+
+it('la file suit les traces du meneur et ne pose jamais un suiveur sur une case murée', () => {
+    const terrain = ['#######', '#.....#', '#.###.#', '#.....#', '#######'];
+    const file = fileDuGroupe(terrain, { x: 5, y: 3 }, 'east', [{ x: 4, y: 3 }, { x: 3, y: 3 }, { x: 2, y: 3 }], 4, { x: 2, y: 2 });
+    expect(file[0]).toEqual({ x: 5, y: 3 });
+    expect(file[1]).toEqual({ x: 3, y: 3 });
+    expect(file.every(c => libre(terrain, c)), JSON.stringify(file)).toBe(true);
+    // Une trace qui saute une case est ignorée : la file repart derrière le meneur, sur des cases libres.
+    const sansTrace = fileDuGroupe(terrain, { x: 1, y: 1 }, 'west', [{ x: 5, y: 3 }], 4, { x: 2, y: 2 });
+    expect(sansTrace.every(c => libre(terrain, c)), JSON.stringify(sansTrace)).toBe(true);
+});
+
+it('dans la forêt, depuis chaque case libre et chaque regard, toute la file est sur des cases libres', () => {
+    const fautes: string[] = [];
+    for (const [y, ligne] of foret.terrain.entries()) for (let x = 0; x < ligne.length; x++) {
+        if (ligne[x] === '#') continue;
+        for (const regard of ['north', 'south', 'east', 'west'] as const) {
+            const file = fileDuGroupe(foret.terrain, { x, y }, regard, [], 4, { x: 2, y: 2 });
+            if (!file.every(c => libre(foret.terrain, c))) fautes.push(`${x},${y} ${regard}`);
+        }
+    }
+    expect(fautes).toEqual([]);
+});
+
+it('dans la forêt, deux membres de la file ne se chevauchent jamais, même dans un virage', () => {
+    // Écart du rendu 1280×800 : environ 1,4 case en colonnes et 2,4 en lignes pour un héros de 52 px.
+    const ecart = { x: 1.4, y: 2.4 };
+    const fautes: string[] = [];
+    for (const [y, ligne] of foret.terrain.entries()) for (let x = 0; x < ligne.length; x++) {
+        if (ligne[x] === '#') continue;
+        for (const regard of ['north', 'south', 'east', 'west'] as const) {
+            const file = fileDuGroupe(foret.terrain, { x, y }, regard, [{ x: x - 1, y }, { x: x - 1, y: y + 1 }, { x: x - 1, y: y + 2 }], 4, ecart);
+            file.forEach((a, i) => file.slice(i + 1).forEach(b => {
+                if (Math.abs(a.x - b.x) < ecart.x && Math.abs(a.y - b.y) < ecart.y) fautes.push(`${x},${y} ${regard} ${JSON.stringify(file)}`);
+            }));
+        }
+    }
+    expect(fautes.slice(0, 5)).toEqual([]);
+});
+
+it('le cristal de la source est sur une case murée, à deux cases du repère où le groupe s’arrête', () => {
+    const source = data.mapLocations!['forest.spring']!;
+    const decalage = decalageRepere['forest.spring'];
+    expect(decalage).toEqual({ x: 2, y: 0 });
+    const cristal = { x: source.at.x + decalage!.x, y: source.at.y + decalage!.y };
+    expect(libre(foret.terrain, source.at), 'le repère de la source reste accessible').toBe(true);
+    expect(libre(foret.terrain, cristal), 'le cristal est un obstacle').toBe(false);
+    // Le groupe se range derrière Pestouille, à l'opposé du cristal : la case entre les deux reste dégagée.
+    const file = fileDuGroupe(foret.terrain, source.at, 'east', [], 4, { x: 2, y: 2 });
+    expect(file.some(c => c.x > source.at.x)).toBe(false);
+});

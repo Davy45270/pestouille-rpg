@@ -3,8 +3,8 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
-import { assetUrl, atlases, attaques, backgrounds, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
+import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, fileDuGroupe, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
+import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
@@ -17,6 +17,10 @@ import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './so
 export class GameView extends Phaser.Scene {
     private previousNode: string | undefined;
     private previousPosition: GridPosition | undefined;
+    /** Cases quittées par Pestouille sur la carte courante, la plus récente d'abord : les suiveurs marchent dessus. */
+    private tracesMeneur: TilePoint[] = [];
+    /** Case de chaque membre du groupe hors du village, et si elle est murée (crochet de test). */
+    private casesGroupe: { id: string; at: TilePoint; muree: boolean }[] = [];
     private facing: Facing = 'east';
     private readonly partySprites = new Map<string, Phaser.GameObjects.Sprite>();
     private battleSprites: { id: string; sprite: Phaser.GameObjects.Sprite; team: 'hero' | 'enemy' }[] = [];
@@ -284,6 +288,7 @@ export class GameView extends Phaser.Scene {
                 cible, boule: bounds(boule.getBounds()), trainee: bounds(trainee.getBounds()), angle: trainee.rotation
             })),
             landmarks: this.landmarkSprites.map(sprite => bounds(sprite.getBounds())),
+            groupe: this.casesGroupe,
             decor: this.children.list.flatMap(child => {
                 if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || !child.willRender(camera)
                     || child.depth < 0 || unitSprites.has(child)) return [];
@@ -347,6 +352,11 @@ export class GameView extends Phaser.Scene {
         }
         const position = s?.battle ? undefined : current;
         const sameMap = position && position.mapId === this.previousPosition?.mapId;
+        if (!position || !sameMap) this.tracesMeneur = [];
+        else if (this.previousPosition && !samePoint(this.previousPosition.at, position.at)) {
+            this.tracesMeneur = [this.previousPosition.at, ...this.tracesMeneur].slice(0, 32);
+        }
+        this.casesGroupe = [];
         const party = new Set(sameMap ? s?.party.map(member => member.id) : []);
         for (const id of this.partySprites.keys()) {
             if (!party.has(id)) this.partySprites.delete(id);
@@ -425,10 +435,12 @@ export class GameView extends Phaser.Scene {
             if (!foe && ((event?.kind === 'chest' && !active) ||
                 (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle)))) continue;
             const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
+            const decalage = foe ? undefined : decalageRepere[node];
+            const [ax, ay] = decalage ? point({ x: at.x + decalage.x, y: at.y + decalage.y }) : [x, y];
             art.forEach((name, i) => {
-                const sprite = this.sprite(name, x + (i - (art.length - 1) / 2) * 18, y, foe ? 54 : 42).setDepth(y);
+                const sprite = this.sprite(name, ax + (i - (art.length - 1) / 2) * 18, ay, foe ? 54 : 42).setDepth(ay);
                 this.ciblesTerrain.push({ sprite, at });
-                if (name.startsWith('pnj-') || name.startsWith('cristal-')) this.landmarkSprites.push(sprite);
+                if (name.startsWith('pnj-') || name.startsWith('cristal')) this.landmarkSprites.push(sprite);
             });
             if (art.length && !canEnter(this.gameData.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);
         }
@@ -467,8 +479,22 @@ export class GameView extends Phaser.Scene {
         const pas = heroSize + 6;
         const longueurRangee = (membres - 1) * pas;
         const sensRangee = x + longueurRangee + heroSize / 2 <= bounds.left + bounds.width ? 1 : -1;
+        // Dans la forêt (24/11) : Pestouille sur sa case, les suiveurs sur ses traces, jamais sur une case murée.
+        const meneurId = this.gameData.presentation?.leader ?? s.party[0]?.id;
+        const ordre = [...s.party].sort((a, b) => Number(b.id === meneurId) - Number(a.id === meneurId));
+        const file = auVillage || plaza || region !== 'forest' ? undefined : fileDuGroupe(map.terrain, position.at, this.facing, this.tracesMeneur,
+            s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight });
+        const caseDe = (index: number) => file?.[ordre.indexOf(s.party[index]!)];
+        const xs = file?.map(at => point(at)[0]) ?? [];
         const formation = auVillage ? { width: heroSize + longueurRangee, x: (index: number) => x + sensRangee * index * pas }
+            : file ? { width: Math.max(...xs) - Math.min(...xs) + heroSize, x: (index: number) => point(caseDe(index)!)[0] }
             : explorationFormation(x, s.party.length, bounds, heroSize);
+        if (file) {
+            this.casesGroupe = s.party.map((member, index) => {
+                const at = caseDe(index)!;
+                return { id: member.id, at, muree: map.terrain[at.y]?.[at.x] === '#' };
+            });
+        }
         const dimensionner = (sprite: Phaser.GameObjects.Sprite, meneur: boolean): void => {
             this.tailleHeros(sprite, heroSize, meneur, auVillage ? 1 : Infinity);
             if (auVillage && meneur) this.taillesPestouille.set(sprite, heroSize);
@@ -476,7 +502,8 @@ export class GameView extends Phaser.Scene {
             if (sprite.displayWidth > heroSize) sprite.displayWidth = heroSize;
         };
         s.party.forEach((member, index) => {
-            const targetX = formation.x(index), targetY = rowY;
+            const suivie = caseDe(index);
+            const targetX = formation.x(index), targetY = suivie ? point(suivie)[1] + 3 : rowY;
             const art = heroArt(member.id);
             const pose = member.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             let hero = this.partySprites.get(member.id);
@@ -527,7 +554,8 @@ export class GameView extends Phaser.Scene {
         });
         const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
         if (!leader) return;
-        const groupCenter = (formation.x(0) + formation.x(s.party.length - 1)) / 2;
+        // En file (hors du village), la caméra vise Pestouille : ce qui est devant lui reste à l'écran, les suiveurs derrière.
+        const groupCenter = file ? formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) : (formation.x(0) + formation.x(s.party.length - 1)) / 2;
         const followingOffset = formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) - groupCenter;
         this.cameraFrame = () => {
             const camera = this.cameras.main;
