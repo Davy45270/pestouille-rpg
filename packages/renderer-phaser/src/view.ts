@@ -29,6 +29,7 @@ export class GameView extends Phaser.Scene {
     private ciblesTerrain: { sprite: Phaser.GameObjects.Sprite; at: TilePoint; sortie?: string }[] = [];
     private village: ReturnType<GameView['dessinerVillage']> | undefined;
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
+    private repereSprites: { nom: string; lieu: string; sprite: Phaser.GameObjects.Sprite }[] = [];
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
     private projection: ReturnType<typeof mapProjection> | undefined;
@@ -288,6 +289,8 @@ export class GameView extends Phaser.Scene {
                 cible, boule: bounds(boule.getBounds()), trainee: bounds(trainee.getBounds()), angle: trainee.rotation
             })),
             landmarks: this.landmarkSprites.map(sprite => bounds(sprite.getBounds())),
+            reperes: this.repereSprites.filter(({ sprite }) => sprite.active && sprite.visible)
+                .map(({ nom, lieu, sprite }) => ({ nom, lieu, ...bounds(sprite.getBounds()) })),
             groupe: this.casesGroupe,
             decor: this.children.list.flatMap(child => {
                 if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || !child.willRender(camera)
@@ -344,6 +347,7 @@ export class GameView extends Phaser.Scene {
         this.projectiles = [];
         this.tirs = [];
         this.landmarkSprites = [];
+        this.repereSprites = [];
         this.ciblesTerrain = [];
         if (this.scale.getParentBounds()) this.scale.refresh();
         const current = s && gridPosition(s, this.gameData);
@@ -441,6 +445,7 @@ export class GameView extends Phaser.Scene {
                 const sprite = this.sprite(name, ax + (i - (art.length - 1) / 2) * 18, ay, foe ? 54 : 42).setDepth(ay);
                 this.ciblesTerrain.push({ sprite, at });
                 if (name.startsWith('pnj-') || name.startsWith('cristal')) this.landmarkSprites.push(sprite);
+                if (!foe) this.repereSprites.push({ nom: name, lieu: node, sprite });
             });
             if (art.length && !canEnter(this.gameData.world, node, s.flags)) this.sprite('grille', x, y + 2, 42).setDepth(y + 2);
         }
