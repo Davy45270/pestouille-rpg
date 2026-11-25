@@ -5,6 +5,21 @@ import { directions, remapper, type Options } from './options';
 import { commands, croquisBestiaire, flammes, foeArt, foes, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
     pestouilleExpressions, portraitImage, portraitsMetiers, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
+/** Portrait de dialogue d'un interlocuteur autre que Pestouille, dont le portrait suit l'expression de la réplique. */
+export function artInterlocuteur(d: GameData, locuteur: string, guide: string | undefined): string {
+    const id = d.speakerIds?.[locuteur] ?? locuteur.toLowerCase();
+    return locuteur === guide ? 'eglantine-portrait' : id === 'aubepin' ? 'aubepin-portrait'
+        : heroArt(id)?.portrait ?? habitants[id] ?? 'pnj-sage';
+}
+
+/** Tous les portraits qu'un dialogue peut montrer, tirés des locuteurs déclarés par les données. */
+export function portraitsDialogue(d: GameData): string[] {
+    const intro = d.nodes[d.world.start]?.event;
+    const guide = intro?.kind === 'talk' ? intro.speaker : undefined;
+    const locuteurs = [...Object.keys(d.speakerIds ?? {}), ...(guide ? [guide] : [])].filter(nom => nom !== 'Pestouille');
+    return [...new Set([...Object.values(pestouilleExpressions), ...locuteurs.map(nom => artInterlocuteur(d, nom, guide))])];
+}
+
 type Pick = { kind: 'attack' } | { kind: 'soothe' } | { kind: 'skill'; skillId: string } | { kind: 'item'; itemId: string } | { kind: 'menu'; menu: 'skill' | 'item' };
 interface Draft { chosen: Command[]; pick: Pick | null }
 export type PageMenu = keyof typeof menuArt | 'camp' | 'diagnostic';
@@ -618,11 +633,8 @@ export class Panel {
             const locuteur = changeLocuteur ? prefix : narration ? undefined : name;
             portraitSlot.hidden = nom.hidden = !locuteur;
             if (locuteur) {
-                const id = d.speakerIds?.[locuteur] ?? locuteur.toLowerCase();
                 const expression = locuteur === 'Pestouille' ? d.dialogueTones?.[line] ?? 'joie' : undefined;
-                const art = expression ? pestouilleExpressions[expression]
-                    : locuteur === guide ? 'eglantine-portrait' : id === 'aubepin' ? 'aubepin-portrait'
-                    : heroArt(id)?.portrait ?? habitants[id] ?? 'pnj-sage';
+                const art = expression ? pestouilleExpressions[expression] : artInterlocuteur(d, locuteur, guide);
                 p.dataset.interlocuteur = locuteur === guide ? 'eglantine' : locuteur.toLowerCase();
                 nom.textContent = d.speakerTitles?.[locuteur] ?? locuteur;
                 const portrait = portraitImage(art, locuteur);

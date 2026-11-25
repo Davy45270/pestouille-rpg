@@ -118,7 +118,9 @@ async function mesurerPortrait(page: Page, scene: Boite, largeur: number) {
     expect(await portrait.evaluate(img => getComputedStyle(img).opacity)).toBe('1');
     const panneau = await boite(dialogue), image = await boite(portrait), parchemin = await boite(papier);
     expect(panneau.width).toBeGreaterThanOrEqual(largeur * .95);
-    expect(image.width).toBeGreaterThanOrEqual(largeur * .35);
+    // La taille du portrait (30 % de la hauteur ou 35 % de la largeur, panneau sous la moitié) est vérifiée pour chaque
+    // interlocuteur et sur les 6 formats par dialogue-hauteur.spec.ts (arbitrage du 25/11) ; ici, seulement qu'il est dessiné.
+    expect(Math.min(image.width, image.height)).toBeGreaterThan(40);
     expect(droite(image)).toBeLessThan(parchemin.x);
     expect(Math.abs(panneau.x - scene.x)).toBeLessThanOrEqual(1);
     expect(Math.abs(bas(panneau) - bas(scene))).toBeLessThanOrEqual(1);
