@@ -1,0 +1,33 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { decoderCarte, encoderCarte } from '../../apps/web/carte-url';
+import { brancherGestes } from '../../apps/web/scene-gestes';
+
+// P8 (barrière du 25/11) : deux mutations survivaient faute de test qui les distingue.
+describe('adresse d’une carte éditée', () => {
+    it('refuse une graine décimale, accepte une graine entière', () => {
+        const carte = { nom: 'Village', base: 'village_lucioles_overworld', lignes: ['#.-'] };
+        expect(decoderCarte(encoderCarte({ ...carte, graine: 7 }))).toEqual({ ...carte, graine: 7 });
+        expect(decoderCarte(encoderCarte({ ...carte, graine: 1.5 }))).toBeUndefined();
+    });
+});
+
+describe('gestes sur la scène', () => {
+    afterEach(() => { vi.unstubAllGlobals(); });
+    const pointeur = (type: string, x: number, y: number, pointerId = 1): Event =>
+        Object.assign(new Event(type), { pointerId, clientX: x, clientY: y, button: 0 });
+
+    it('une capture perdue en plein glissé arrête la marche et libère le geste', () => {
+        const body = { dataset: {} as Record<string, string> };
+        vi.stubGlobal('document', { body });
+        const scene = Object.assign(new EventTarget(), { setPointerCapture: vi.fn() }) as unknown as HTMLElement;
+        const glisser = vi.fn();
+        brancherGestes(scene, () => true, vi.fn(), glisser);
+        scene.dispatchEvent(pointeur('pointerdown', 100, 100));
+        scene.dispatchEvent(pointeur('pointermove', 180, 100));
+        expect(glisser).toHaveBeenLastCalledWith('right');
+        expect(body.dataset.geste).toBe('oui');
+        scene.dispatchEvent(pointeur('lostpointercapture', 180, 100));
+        expect(glisser).toHaveBeenLastCalledWith();
+        expect(body.dataset.geste).toBeUndefined();
+    });
+});
