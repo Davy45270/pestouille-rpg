@@ -38,6 +38,9 @@ const variantes: Readonly<Record<string, Variant>> = {
     'trajet-village': { etape: 'village', pose: 'trajet', direction: 'east' },
     'trajet-temple': { etape: 'temple', pose: 'trajet', direction: 'east' },
     'course-foret': { etape: 'foret', pose: 'course', direction: 'east' },
+    // Marches est-ouest à froid à la source (25/11) : la file s'étire en largeur, le cas le plus serré en portrait.
+    'source-est': { etape: 'source', pose: 'marche', direction: 'east' },
+    'source-ouest': { etape: 'source', pose: 'marche', direction: 'west' },
     'course-temple': { etape: 'temple', pose: 'course', direction: 'east' },
     'envol-village': { etape: 'lisiere', pose: 'envol', destination: 'forest.entry' },
     'envol-foret': { etape: 'pont', pose: 'envol', destination: 'temple.hall' },

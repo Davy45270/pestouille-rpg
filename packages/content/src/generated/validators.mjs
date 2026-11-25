@@ -4106,7 +4106,7 @@ return errors === 0;
 validate26.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 export const mapDecor = validate27;
-const schema40 = {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","propertyNames":{"pattern":"^[a-z][a-z0-9_]+$"},"additionalProperties":{"type":"array","minItems":1,"items":{"type":"object","required":["kind","x","y","width","height"],"additionalProperties":false,"properties":{"kind":{"enum":["arbre","cristal","maison","rocher"]},"x":{"type":"integer","minimum":1},"y":{"type":"integer","minimum":1},"width":{"type":"integer","minimum":1},"height":{"type":"integer","minimum":1}}}}};
+const schema40 = {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","propertyNames":{"pattern":"^[a-z][a-z0-9_]+$"},"additionalProperties":{"type":"array","minItems":1,"items":{"type":"object","required":["kind","x","y","width","height"],"additionalProperties":false,"properties":{"kind":{"enum":["arbre","coffre","cristal","maison","panneau","rocher"]},"x":{"type":"integer","minimum":1},"y":{"type":"integer","minimum":1},"width":{"type":"integer","minimum":1},"height":{"type":"integer","minimum":1}}}}};
 const pattern26 = new RegExp("^[a-z][a-z0-9_]+$", "u");
 
 function validate27(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
@@ -4227,7 +4227,7 @@ errors++;
 }
 if(data1.kind !== undefined){
 let data2 = data1.kind;
-if(!((((data2 === "arbre") || (data2 === "cristal")) || (data2 === "maison")) || (data2 === "rocher"))){
+if(!((((((data2 === "arbre") || (data2 === "coffre")) || (data2 === "cristal")) || (data2 === "maison")) || (data2 === "panneau")) || (data2 === "rocher"))){
 const err9 = {instancePath:instancePath+"/" + key1.replace(/~/g, "~0").replace(/\//g, "~1")+"/" + i0+"/kind",schemaPath:"#/additionalProperties/items/properties/kind/enum",keyword:"enum",params:{allowedValues: schema40.additionalProperties.items.properties.kind.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err9];

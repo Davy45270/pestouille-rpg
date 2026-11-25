@@ -96,8 +96,12 @@ export interface CrochetTest {
         // L’emplacement réservé et, si distinct, le cadre d’atlas transformé.
         units: (BoiteSprite & { id: string; team: 'hero' | 'enemy'; cadre: string; atlas: string; miroir: boolean; affiche?: BoiteSprite })[];
         landmarks: BoiteSprite[];
+        // Tous les repères dessinés sur la carte (25/11), avec leur nom et le lieu qu'ils marquent.
+        reperes?: (BoiteSprite & { nom: string; lieu: string })[];
         // Hors du village (24/11) : case de chaque membre du groupe, et si elle est murée.
         groupe?: { id: string; at: { x: number; y: number }; muree: boolean }[];
+        // Case vers laquelle Pestouille marche (25/11).
+        devant?: BoiteSprite;
         decor: BoiteSprite[];
         // Le build témoin précède ce relevé et sa sonde ne trouve aucune traînée.
         projectiles?: { cible: string; boule: BoiteSprite; trainee: BoiteSprite | null; angle: number | null }[];
