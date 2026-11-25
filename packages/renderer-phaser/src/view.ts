@@ -483,11 +483,17 @@ export class GameView extends Phaser.Scene {
         const meneurId = this.gameData.presentation?.leader ?? s.party[0]?.id;
         const ordre = [...s.party].sort((a, b) => Number(b.id === meneurId) - Number(a.id === meneurId));
         const file = auVillage || plaza || region !== 'forest' ? undefined : fileDuGroupe(map.terrain, position.at, this.facing, this.tracesMeneur,
-            s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight });
+            s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight },
+            // Demi-champ de la caméra au zoom de couverture, moins la silhouette d'un héros (25/11).
+            { x: ((camera.width - 16) / couvrir / 2 - heroSize / 2) / cellWidth,
+                y: ((camera.height - this.margesHud.haut - this.margesHud.bas - 16) / couvrir / 2 - heroSize) / cellHeight });
         const caseDe = (index: number) => file?.[ordre.indexOf(s.party[index]!)];
         const xs = file?.map(at => point(at)[0]) ?? [];
+        // Hauteur à tenir autour de Pestouille : deux fois l'écart vertical du suiveur le plus éloigné, plus deux silhouettes.
+        const hauteurFile = file ? 2 * Math.max(...file.map(at => Math.abs(point(at)[1] - y))) + 2 * heroSize : 0;
         const formation = auVillage ? { width: heroSize + longueurRangee, x: (index: number) => x + sensRangee * index * pas }
-            : file ? { width: Math.max(...xs) - Math.min(...xs) + heroSize, x: (index: number) => point(caseDe(index)!)[0] }
+            // En file, la caméra vise Pestouille : la largeur à tenir est symétrique autour de lui.
+            : file ? { width: 2 * Math.max(...xs.map(cx => Math.abs(cx - x))) + heroSize, x: (index: number) => point(caseDe(index)!)[0] }
             : explorationFormation(x, s.party.length, bounds, heroSize);
         if (file) {
             this.casesGroupe = s.party.map((member, index) => {
@@ -566,12 +572,13 @@ export class GameView extends Phaser.Scene {
             const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
             const canevas = this.game.canvas.getBoundingClientRect();
             const cssParPixel = Math.max(canevas.width / camera.width, canevas.height / camera.height) || 1;
-            camera.setZoom(auVillage ? 1 / cssParPixel
-                : Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
             // Les bandeaux du HUD recouvrent le haut et le bas de l'écran et n'acceptent pas le toucher. La caméra dépasse
             // la carte juste assez pour que la case du bord sorte sous le bandeau, et place Pestouille au milieu de la
             // zone libre : on n'a jamais besoin de toucher une case cachée, la caméra la dégage en suivant le groupe.
             const marges = this.margesHud;
+            const tenirFile = hauteurFile ? (camera.height - marges.haut - marges.bas - 16) / hauteurFile : Infinity;
+            camera.setZoom(auVillage ? 1 / cssParPixel
+                : Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width, tenirFile)));
             const haut = Math.max(0, marges.haut / camera.zoom - 0.85 * cellHeight);
             const bas = Math.max(0, marges.bas / camera.zoom - 0.15 * cellHeight);
             const margeX = auVillage ? Math.max(0, (camera.width / camera.zoom - bounds.width) / 2) : 0;

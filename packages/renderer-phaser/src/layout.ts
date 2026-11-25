@@ -61,17 +61,22 @@ const DOS: Record<Regard, Regard> = { north: 'south', south: 'north', east: 'wes
  * derrière lui, sur des cases libres ; jamais sur une case murée (« # »). Deux membres sont toujours séparés d'au moins
  * `ecart.x` cases en colonnes ou `ecart.y` cases en lignes : leurs silhouettes ne se chevauchent pas. */
 export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, regard: Regard, traces: readonly TilePoint[],
-    membres: number, ecart: { x: number; y: number }): TilePoint[] {
+    membres: number, ecart: { x: number; y: number }, cadre: { x: number; y: number } = { x: Infinity, y: Infinity }): TilePoint[] {
     const libre = ({ x, y }: TilePoint) => terrain[y]?.[x] !== undefined && terrain[y][x] !== '#';
     const cle = ({ x, y }: TilePoint) => `${x},${y}`;
     const file: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
     const vus = new Set([cle(meneur)]);
-    const separee = (at: TilePoint) => file.every(autre => Math.abs(at.x - autre.x) >= ecart.x || Math.abs(at.y - autre.y) >= ecart.y);
+    let serre = 1;
+    const separee = (at: TilePoint) => file.every(autre => Math.abs(at.x - autre.x) >= serre * ecart.x || Math.abs(at.y - autre.y) >= serre * ecart.y);
+    // La file tient dans le champ de la caméra, qui vise Pestouille (25/11) : chaque suiveur reste à `cadre.x` colonnes et
+    // `cadre.y` lignes de lui au plus. Faute de place sur sa ligne, il se range sur une autre plutôt que hors champ.
+    let borne = true;
+    const tient = (at: TilePoint) => !borne || (Math.abs(at.x - meneur.x) <= cadre.x && Math.abs(at.y - meneur.y) <= cadre.y);
     let dernier: TilePoint = file[0]!;
     const avancer = (at: TilePoint): void => {
         vus.add(cle(at));
         dernier = at;
-        if (file.length < membres && separee(at)) file.push(at);
+        if (file.length < membres && separee(at) && tient(at)) file.push(at);
     };
     for (const trace of traces) {
         if (file.length >= membres || Math.abs(trace.x - dernier.x) + Math.abs(trace.y - dernier.y) !== 1
@@ -80,28 +85,42 @@ export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, rega
     }
     // Puis les cases libres atteignables depuis Pestouille (parcours en largeur), classées pour former une file derrière
     // lui : distance de marche, plus trois fois l'écart latéral à sa ligne. D'abord sans dépasser sa ligne dans le sens
-    // de son regard (ce qui est devant lui reste dégagé), ensuite partout s'il manque de la place.
+    // de son regard (ce qui est devant lui reste dégagé), ensuite partout s'il manque de la place, enfin hors du cadre.
     const [fx, fy] = PAS_REGARD[regard];
     const derriere = (at: TilePoint) => (at.x - meneur.x) * fx + (at.y - meneur.y) * fy <= 0;
     const lateral = (at: TilePoint) => Math.abs((at.x - meneur.x) * fy - (at.y - meneur.y) * fx);
     const ordre = [DOS[regard], 'west', 'east', 'north', 'south'] as const;
-    for (const permis of [derriere, () => true]) {
+    // Passes : derrière lui dans le cadre ; partout dans le cadre ; dans le cadre en se serrant (écart moitié) plutôt que
+    // sortir du champ ; enfin hors du cadre s'il le faut.
+    const cadreFini = Number.isFinite(cadre.x) || Number.isFinite(cadre.y);
+    const passes = [[derriere, true, 1], [null, true, 1], ...(cadreFini ? [[null, true, .5], [null, false, 1]] as const : [])] as const;
+    const classement = new Map<unknown, TilePoint[]>();
+    const classer = (permis: ((at: TilePoint) => boolean) | null): TilePoint[] => {
+        const deja = classement.get(permis);
+        if (deja) return deja;
         const distance = new Map([[cle(meneur), 0]]);
         const atteintes: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
         for (let tete = 0; tete < atteintes.length; tete++) {
             const depuis = atteintes[tete]!;
             for (const vers of ordre) {
                 const at = { x: depuis.x + PAS_REGARD[vers][0], y: depuis.y + PAS_REGARD[vers][1] };
-                if (distance.get(cle(depuis))! >= 12 || !libre(at) || !permis(at) || distance.has(cle(at))) continue;
+                if (distance.get(cle(depuis))! >= 12 || !libre(at) || (permis && !permis(at)) || distance.has(cle(at))) continue;
                 distance.set(cle(at), distance.get(cle(depuis))! + 1);
                 atteintes.push(at);
             }
         }
         const classees = atteintes.slice(1).map(at => ({ at, score: distance.get(cle(at))! + 3 * lateral(at) }))
-            .sort((a, b) => a.score - b.score);
-        for (const { at } of classees) {
+            .sort((a, b) => a.score - b.score).map(({ at }) => at);
+        classement.set(permis, classees);
+        return classees;
+    };
+    for (const [permis, dansCadre, resserrement] of passes) {
+        if (file.length >= membres) break;
+        borne = dansCadre;
+        serre = resserrement;
+        for (const at of classer(permis)) {
             if (file.length >= membres) break;
-            if (!vus.has(cle(at))) avancer(at);
+            if (!vus.has(cle(at)) || !dansCadre || serre < 1) avancer(at);
         }
     }
     while (file.length < membres) file.push(file[file.length - 1]!);
