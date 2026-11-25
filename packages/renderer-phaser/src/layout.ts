@@ -60,18 +60,33 @@ const DOS: Record<Regard, Regard> = { north: 'south', south: 'north', east: 'wes
 /** Cases du groupe hors du village (arbitrage du 24/11) : Pestouille sur sa case, les suiveurs sur ses traces, puis
  * derrière lui, sur des cases libres ; jamais sur une case murée (« # »). Deux membres sont toujours séparés d'au moins
  * `ecart.x` cases en colonnes ou `ecart.y` cases en lignes : leurs silhouettes ne se chevauchent pas. */
+/** Ce que la caméra garde devant Pestouille : deux cases dans le sens de son regard (le cristal de la source est à
+ * deux cases du repère où le groupe s'arrête). */
+export const devantDe = (meneur: TilePoint, regard: Regard): TilePoint =>
+    ({ x: meneur.x + 2 * PAS_REGARD[regard][0], y: meneur.y + 2 * PAS_REGARD[regard][1] });
+
 export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, regard: Regard, traces: readonly TilePoint[],
-    membres: number, ecart: { x: number; y: number }): TilePoint[] {
+    membres: number, ecart: { x: number; y: number }, cadre: { x: number; y: number } = { x: Infinity, y: Infinity }): TilePoint[] {
     const libre = ({ x, y }: TilePoint) => terrain[y]?.[x] !== undefined && terrain[y][x] !== '#';
     const cle = ({ x, y }: TilePoint) => `${x},${y}`;
     const file: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
     const vus = new Set([cle(meneur)]);
     const separee = (at: TilePoint) => file.every(autre => Math.abs(at.x - autre.x) >= ecart.x || Math.abs(at.y - autre.y) >= ecart.y);
+    // La file tient dans le cadre de l'écran (25/11) : l'étendue de ses cases, avec ce que Pestouille a devant lui
+    // (`devantDe`), ne dépasse pas `cadre` (en cases).
+    let borne = true;
+    const devant = devantDe(meneur, regard);
+    const tient = (at: TilePoint) => {
+        if (!borne) return true;
+        const cases = [at, devant, ...file];
+        return Math.max(...cases.map(c => c.x)) - Math.min(...cases.map(c => c.x)) <= cadre.x
+            && Math.max(...cases.map(c => c.y)) - Math.min(...cases.map(c => c.y)) <= cadre.y;
+    };
     let dernier: TilePoint = file[0]!;
     const avancer = (at: TilePoint): void => {
         vus.add(cle(at));
         dernier = at;
-        if (file.length < membres && separee(at)) file.push(at);
+        if (file.length < membres && separee(at) && tient(at)) file.push(at);
     };
     for (const trace of traces) {
         if (file.length >= membres || Math.abs(trace.x - dernier.x) + Math.abs(trace.y - dernier.y) !== 1
@@ -80,12 +95,13 @@ export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, rega
     }
     // Puis les cases libres atteignables depuis Pestouille (parcours en largeur), classées pour former une file derrière
     // lui : distance de marche, plus trois fois l'écart latéral à sa ligne. D'abord sans dépasser sa ligne dans le sens
-    // de son regard (ce qui est devant lui reste dégagé), ensuite partout s'il manque de la place.
+    // de son regard (ce qui est devant lui reste dégagé), ensuite partout s'il manque de la place, enfin hors du cadre.
     const [fx, fy] = PAS_REGARD[regard];
     const derriere = (at: TilePoint) => (at.x - meneur.x) * fx + (at.y - meneur.y) * fy <= 0;
     const lateral = (at: TilePoint) => Math.abs((at.x - meneur.x) * fy - (at.y - meneur.y) * fx);
     const ordre = [DOS[regard], 'west', 'east', 'north', 'south'] as const;
-    for (const permis of [derriere, () => true]) {
+    for (const [permis, dansCadre] of [[derriere, true], [() => true, true], [() => true, false]] as const) {
+        borne = dansCadre;
         const distance = new Map([[cle(meneur), 0]]);
         const atteintes: TilePoint[] = [{ x: meneur.x, y: meneur.y }];
         for (let tete = 0; tete < atteintes.length; tete++) {
@@ -101,7 +117,7 @@ export function fileDuGroupe(terrain: readonly string[], meneur: TilePoint, rega
             .sort((a, b) => a.score - b.score);
         for (const { at } of classees) {
             if (file.length >= membres) break;
-            if (!vus.has(cle(at))) avancer(at);
+            if (!vus.has(cle(at)) || !dansCadre) avancer(at);
         }
     }
     while (file.length < membres) file.push(file[file.length - 1]!);

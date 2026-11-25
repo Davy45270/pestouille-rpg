@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, fileDuGroupe, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
+import { avanceRangee, battleFeedback, battleFormation, coverZoom, devantDe, explorationFormation, explorationZoom, fileDuGroupe, HEIGHT, mapProjection, regionOf, STEP_MS, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
@@ -483,11 +483,14 @@ export class GameView extends Phaser.Scene {
         const meneurId = this.gameData.presentation?.leader ?? s.party[0]?.id;
         const ordre = [...s.party].sort((a, b) => Number(b.id === meneurId) - Number(a.id === meneurId));
         const file = auVillage || plaza || region !== 'forest' ? undefined : fileDuGroupe(map.terrain, position.at, this.facing, this.tracesMeneur,
-            s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight });
+            s.party.length, { x: 1.25 * pas / cellWidth, y: 1.25 * pas / cellHeight },
+            { x: ((camera.width - 16) / couvrir - heroSize) / cellWidth,
+                y: ((camera.height - this.margesHud.haut - this.margesHud.bas - 16) / couvrir - heroSize) / cellHeight });
         const caseDe = (index: number) => file?.[ordre.indexOf(s.party[index]!)];
-        const xs = file?.map(at => point(at)[0]) ?? [];
+        // La caméra cadre la file et ce que Pestouille a devant lui ; `formation.width` reste l'étendue de la file.
+        const cadrees = file ? [...file, devantDe(position.at, this.facing)].map(at => point(at)) : [];
         const formation = auVillage ? { width: heroSize + longueurRangee, x: (index: number) => x + sensRangee * index * pas }
-            : file ? { width: Math.max(...xs) - Math.min(...xs) + heroSize, x: (index: number) => point(caseDe(index)!)[0] }
+            : file ? { width: Math.max(...cadrees.map(c => c[0])) - Math.min(...cadrees.map(c => c[0])) + heroSize, x: (index: number) => point(caseDe(index)!)[0] }
             : explorationFormation(x, s.party.length, bounds, heroSize);
         if (file) {
             this.casesGroupe = s.party.map((member, index) => {
@@ -554,9 +557,14 @@ export class GameView extends Phaser.Scene {
         });
         const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
         if (!leader) return;
-        // En file (hors du village), la caméra vise Pestouille : ce qui est devant lui reste à l'écran, les suiveurs derrière.
-        const groupCenter = file ? formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) : (formation.x(0) + formation.x(s.party.length - 1)) / 2;
-        const followingOffset = formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) - groupCenter;
+        // En file (forêt), la caméra cadre la file entière : le centre de sa boîte, pas Pestouille seul (relecture du 25/11 :
+        // viser Pestouille sortait la queue de la file du champ).
+        const cx = cadrees.map(c => c[0]), ys = cadrees.map(c => c[1]);
+        const groupCenter = file ? (Math.min(...cx) + Math.max(...cx)) / 2 : (formation.x(0) + formation.x(s.party.length - 1)) / 2;
+        const indexMeneur = s.party.findIndex(member => this.partySprites.get(member.id) === leader);
+        const followingOffset = formation.x(indexMeneur) - groupCenter;
+        const ecartFileY = file ? (Math.min(...ys) + Math.max(...ys)) / 2 - point(caseDe(indexMeneur)!)[1] : 0;
+        const hauteurFile = file ? Math.max(...ys) - Math.min(...ys) + heroSize : 0;
         this.cameraFrame = () => {
             const camera = this.cameras.main;
             const zoom = explorationZoom(camera.width, camera.height, bounds);
@@ -566,12 +574,13 @@ export class GameView extends Phaser.Scene {
             const couvrir = coverZoom(camera.width, camera.height, bounds.width, bounds.height);
             const canevas = this.game.canvas.getBoundingClientRect();
             const cssParPixel = Math.max(canevas.width / camera.width, canevas.height / camera.height) || 1;
-            camera.setZoom(auVillage ? 1 / cssParPixel
-                : Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width)));
             // Les bandeaux du HUD recouvrent le haut et le bas de l'écran et n'acceptent pas le toucher. La caméra dépasse
             // la carte juste assez pour que la case du bord sorte sous le bandeau, et place Pestouille au milieu de la
             // zone libre : on n'a jamais besoin de toucher une case cachée, la caméra la dégage en suivant le groupe.
             const marges = this.margesHud;
+            const tenirFile = hauteurFile ? (camera.height - marges.haut - marges.bas - 16) / hauteurFile : Infinity;
+            camera.setZoom(auVillage ? 1 / cssParPixel
+                : Math.max(couvrir, Math.min(Math.max(minZoom, zoom), (camera.width - 16) / formation.width, tenirFile)));
             const haut = Math.max(0, marges.haut / camera.zoom - 0.85 * cellHeight);
             const bas = Math.max(0, marges.bas / camera.zoom - 0.15 * cellHeight);
             const margeX = auVillage ? Math.max(0, (camera.width / camera.zoom - bounds.width) / 2) : 0;
@@ -586,8 +595,8 @@ export class GameView extends Phaser.Scene {
             // (premier plan) et la case au-dessus de lui passerait sous le bandeau.
             const decal = (marges.haut - marges.bas) / 2 / camera.zoom + (rowY - (y + 3));
             const lookBelow = auVillage ? 0 : -Math.min(24, heroSize * .35);
-            if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow - decal);
-            else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow + decal);
+            if (this.reduced) camera.centerOn(groupCenter, leader.y + lookBelow - decal + ecartFileY);
+            else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset, -lookBelow + decal - ecartFileY);
         };
     }
 
