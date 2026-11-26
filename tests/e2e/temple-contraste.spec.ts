@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test';
+import { ecran, ouvrir } from './ecrans-outils';
+
+// Verdict P12 du 26/11 (sha b6b7ae4) : à l'intérieur du temple, murs et sol se confondaient (damier gris uniforme) ; la
+// grille respectait C0, l'œil non. Mesure : sur la capture, la luminance relative médiane du centre de chaque case
+// visible, moyennée sur les murs puis sur le sol. Seuil 3:1, celui de WCAG 2.1 (critère 1.4.11, contraste des
+// éléments graphiques nécessaires pour comprendre l'interface) : savoir où l'on peut marcher en est un.
+// Au sha b6b7ae4 (dalles et blocs de pierre gris) : sous 3:1.
+const SEUIL = 3;
+const FORMATS = [[390, 844], [1280, 800]] as const;
+
+const ECRANS = {
+    temple: ecran('temple'),
+    leviers: { id: 'leviers', chemin: '/?rejeu=leviers', attendre: 'body[data-node="temple.switches"] #scene canvas' },
+    'ouverture-coffre': { id: 'ouverture-coffre', chemin: '/?rejeu=ouverture-coffre', attendre: 'body[data-node="temple.key"] #scene canvas' }
+} as const;
+
+for (const id of ['temple', 'leviers', 'ouverture-coffre'] as const) {
+    for (const [largeur, hauteur] of FORMATS) {
+        test(`[C0] ${id} ${largeur}×${hauteur} : murs et sol contrastés d'au moins ${SEUIL}:1`, async ({ page }) => {
+            await page.setViewportSize({ width: largeur, height: hauteur });
+            // Mouvements réduits : relevé du 26/11, en 1280×800 dans la salle de la clé, la caméra oscille de 30 à 45 px
+            // en continu sans cela (déjà sur main b6b7ae4, signalé à part) ; la mesure porte sur le rendu des cases.
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await ouvrir(page, ECRANS[id]);
+            await expect(page.locator('body')).toHaveAttribute('data-cases-hors-sol', '0');
+            // Marche finie (le rejeu du coffre fait marcher le groupe), sortie de la clé terminée (1,2 s), puis caméra posée.
+            await expect(page.locator('body[data-marche]')).toHaveCount(0, { timeout: 30_000 });
+            await page.waitForTimeout(1_500);
+            // Caméra posée (le coffre s'ouvre et la caméra glisse) : la case du meneur ne bouge plus pendant 300 ms.
+            const meneur = () => page.evaluate(() => JSON.stringify(window.__PESTOUILLE_RPG_TEST__?.caseEcran(Number(document.body.dataset.x), Number(document.body.dataset.y)) ?? null));
+            await expect.poll(async () => {
+                const avant = await meneur();
+                await page.waitForTimeout(300);
+                return avant !== 'null' && avant === await meneur();
+            }, { timeout: 15_000 }).toBe(true);
+            const lireCases = () => page.evaluate(() => {
+                const t = window.__PESTOUILLE_RPG_TEST__!;
+                const terrain = t.terrain() ?? [];
+                const px = Number(document.body.dataset.x), py = Number(document.body.dataset.y);
+                const out: { x: number; y: number; mur: boolean }[] = [];
+                terrain.forEach((ligne, y) => {
+                    for (let x = 0; x < ligne.length; x++) {
+                        // Le groupe et ses voisins couvrent le sol de personnages : hors mesure.
+                        if (Math.abs(y - py) <= 1 && Math.abs(x - px) <= 4) continue;
+                        const p = t.caseEcran(x, y);
+                        if (p) out.push({ x: p.x, y: p.y, mur: ligne[x] === '#' });
+                    }
+                });
+                const a = t.caseEcran(px, py), b = t.caseEcran(px + 1, py) ?? t.caseEcran(px - 1, py);
+                return { out, cote: a && b ? Math.abs(b.x - a.x) : 32 };
+            });
+            // La caméra peut encore glisser d'une fraction de case : les centres des cases sont relevés avant ET après la
+            // capture, qui n'est gardée que s'ils n'ont pas bougé.
+            let cases = await lireCases(), png = '';
+            for (let essai = 0; essai < 10; essai++) {
+                png = (await page.screenshot()).toString('base64');
+                const apres = await lireCases();
+                if (JSON.stringify(apres) === JSON.stringify(cases)) break;
+                cases = apres;
+                expect(essai, 'caméra immobile le temps d\'une capture').toBeLessThan(9);
+            }
+            const r = await page.evaluate(async ({ b64, cases: cs, cote }) => {
+                const img = new Image();
+                img.src = `data:image/png;base64,${b64}`;
+                await img.decode();
+                const cv = document.createElement('canvas');
+                cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+                const ctx = cv.getContext('2d', { willReadFrequently: true })!;
+                ctx.drawImage(img, 0, 0);
+                const lin = (c: number) => { const s = c / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+                const k = cv.width / innerWidth, demi = Math.max(1, Math.floor(cote * k / 4));
+                const somme = { mur: 0, sol: 0 }, n = { mur: 0, sol: 0 };
+                for (const c of cs) {
+                    // caseEcran vise les pieds d'un personnage (0,85 de la case) : le centre est 0,35 case plus haut.
+                    const d = ctx.getImageData(Math.round(c.x * k) - demi, Math.round((c.y - .35 * cote) * k) - demi, 2 * demi, 2 * demi).data;
+                    const l: number[] = [];
+                    for (let i = 0; i < d.length; i += 4) l.push(0.2126 * lin(d[i]!) + 0.7152 * lin(d[i + 1]!) + 0.0722 * lin(d[i + 2]!));
+                    l.sort((a, b) => a - b);
+                    const cle = c.mur ? 'mur' : 'sol';
+                    somme[cle] += l[Math.floor(l.length / 2)]!; n[cle]++;
+                }
+                return { mur: somme.mur / n.mur, sol: somme.sol / n.sol, murs: n.mur, sols: n.sol };
+            }, { b64: png, cases: cases.out, cote: cases.cote });
+            const ratio = (Math.max(r.mur, r.sol) + 0.05) / (Math.min(r.mur, r.sol) + 0.05);
+            const contexte = `${r.murs} cases de mur (L ${r.mur.toFixed(3)}), ${r.sols} de sol (L ${r.sol.toFixed(3)}), ratio ${ratio.toFixed(2)}`;
+            test.info().annotations.push({ type: 'contraste', description: contexte });
+            console.log(`${id} ${largeur}×${hauteur} : ${contexte}`);
+            expect(r.murs, contexte).toBeGreaterThan(2);
+            expect(r.sols, contexte).toBeGreaterThan(2);
+            expect(ratio, contexte).toBeGreaterThanOrEqual(SEUIL);
+        });
+    }
+}
