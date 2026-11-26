@@ -211,3 +211,24 @@ totale autant. Le plafond des images est inchangé.
 | Ensemble de `dist/` | 5 174 159 | 5 188 349 |
 | Images de `dist/` | 2 831 472 | 2 840 568 |
 | Scripts de `dist/` | 2 180 035 | 2 190 000 |
+
+Le 26/11, la barrière (P16) a refusé `e04-recrutement` en `-near_lossless 20`.
+Le livré s’écartait de sa référence PNG (RMSE 0,0156) au-delà du seuil du
+manifeste qualité (0,00747, mesuré le 21/11 sur un atlas plus petit). Le choix du
+coordinateur était de revenir à la fidélité par défaut et de remesurer le seuil
+sur l’atlas actuel (mesure + 10 %). La fidélité par défaut fait cependant échouer
+le contraste d’une lettre de « Oui » (4,42:1 au lieu de 4,5:1, alors que la
+référence PNG donne 4,76:1). Le premier niveau qui tient les deux est 60.
+
+| `e04-recrutement` | WebP (octets) | RMSE max | SSIM min | Contraste des boutons |
+| --- | ---: | ---: | ---: | --- |
+| `-near_lossless 20` (abandonné) | 9 236 | 0,0156 | — | tenu |
+| `-near_lossless 40` (défaut) | 10 742 | 0,00913 | 0,9895 | 4,42:1, refusé |
+| `-near_lossless 60` (retenu) | 12 802 | 0,00571 | 0,9936 | tenu |
+| `-near_lossless 80` | 14 718 | 0,00337 | 0,9969 | tenu |
+| `-near_lossless 100` (sans perte) | 18 022 | 0 | 1 | tenu |
+
+Le seuil du manifeste passe à 0,00628 (mesure + 10 %). L’atlas gagne 3 566
+octets. Le plafond de ce fichier et celui de la somme des WebP
+(`assets-budget.json`) gagnent autant. Les plafonds de `dist/` restent inchangés :
+les images y tiennent.
