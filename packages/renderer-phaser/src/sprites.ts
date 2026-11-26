@@ -195,7 +195,9 @@ export const decalageRepere: Readonly<Record<string, { x: number; y: number }>> 
     'forest.spring': { x: 2, y: 0 }, 'forest.entry': { x: 0, y: 3 }, 'forest.camp': { x: 0, y: 3 },
     // Le socle de cristal et le parchemin de l'antichambre (15,12) recouvraient la dalle du hall voisin (16,12) et
     // passaient sous le groupe : posés trois cases au nord, contre le fond de la salle, sur des cases murées.
-    'temple.antechamber': { x: 0, y: -3 }
+    'temple.antechamber': { x: 0, y: -3 },
+    // Le coffre doré (26/11) était caché derrière le groupe arrêté sur sa case : posé trois cases au nord.
+    'temple.key': { x: 0, y: -3 }
 };
 
 export const commands: Readonly<Record<string, readonly string[]>> = {

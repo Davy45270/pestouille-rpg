@@ -7,7 +7,7 @@ const orientations: Readonly<Record<string, Facing>> = { nord: 'north', sud: 'so
 const directions = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] } as const;
 type Mouvement = 'repos' | 'marche' | 'trajet' | 'course' | 'envol' | 'sommeil' | 'victoire' | 'attaque' | 'degats';
 type Variant = { etape: Etape; pose?: Mouvement; direction?: Facing; fiche?: PageMenu; deplier?: boolean;
-    campagne?: boolean; destination?: string; ennemi?: string; griffe?: boolean; emotion?: 'joie' | 'colere' | 'bouderie' };
+    campagne?: boolean; destination?: string; arrivee?: string; ennemi?: string; griffe?: boolean; emotion?: 'joie' | 'colere' | 'bouderie' };
 
 const variantes: Readonly<Record<string, Variant>> = {
     menu: { etape: 'village' },
@@ -47,6 +47,8 @@ const variantes: Readonly<Record<string, Variant>> = {
     'sommeil-village': { etape: 'clinique', pose: 'sommeil' },
     'sommeil-camp': { etape: 'foret', pose: 'sommeil' },
     'fin-du-combat': { etape: 'victoire', pose: 'victoire' },
+    // Arrivée dans la salle de la clé (26/11) : le coffre doré s'ouvre et la clé en sort.
+    'ouverture-coffre': { etape: 'coffre', pose: 'marche', arrivee: 'temple.key' },
 };
 
 export function lireRejeuVisuel(id: string | null): Variant | undefined {
@@ -101,6 +103,8 @@ function pasVisuel(state: GameState, data: GameData, direction: Facing) {
 type CritereRejeu = (s: GameState, action?: GameAction) => boolean;
 
 function critereVisuel(variante: Variant, data: GameData): CritereRejeu | undefined {
+    const { arrivee } = variante;
+    if (arrivee) return (s, action) => !!action && s.node !== arrivee && !s.battle && step(s, data, action).state.node === arrivee;
     if (variante.pose === 'attaque' || variante.pose === 'degats') return (s, action) => !!tourVisuel(variante, s, action, data);
     if (variante.pose === 'victoire') return (s, action) => action?.type === 'battle' && !s.finished && step(s, data, action).state.finished;
     if (variante.fiche === 'camp' && variante.campagne) {
@@ -147,6 +151,10 @@ export function preparerRejeuVisuel(variante: Variant, data: GameData) {
     const animation: AnimationRejeu = { pose, direction, etapeTrajet: pose === 'course' ? 3 : pose === 'trajet' ? 1 : 0 };
     const { state, action } = replay;
     const erreur = () => new Error(`Transition de rejeu absente : ${pose}/${direction}.`);
+    if (variante.arrivee && action) {
+        const moment = step(state, data, action);
+        return { ...replay, state: moment.state, animation: { ...animation, depart: state, action, events: moment.events } };
+    }
     if (pose === 'repos') return { ...replay, animation };
     if (pose === 'attaque' || pose === 'degats') {
         const tour = tourVisuel(variante, state, action, data);

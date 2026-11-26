@@ -4,7 +4,7 @@ import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, fac
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
-import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
+import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, itemArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
@@ -34,6 +34,8 @@ export class GameView extends Phaser.Scene {
     zoomFractionnaire = false;
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
     private repereSprites: { nom: string; lieu: string; sprite: Phaser.GameObjects.Sprite }[] = [];
+    /** Coffres dont l'ouverture a déjà été montrée dans cette session (l'objet n'en sort qu'une fois). */
+    private coffresOuverts = new Set<string>();
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
     private projection: ReturnType<typeof mapProjection> | undefined;
@@ -459,8 +461,12 @@ export class GameView extends Phaser.Scene {
                 candidate.type === 'rencontre' && candidate.name === encounter && candidate.x === marker.x && candidate.y === marker.y);
             const foe = !placement || encounter === undefined ? undefined : encounter === this.gameData.boss.unit.definitionId
                 ? encounter : this.gameData.encounters[encounter]?.foes[0]?.definitionId;
-            if (!foe && ((event?.kind === 'chest' && !active) ||
-                (event?.kind === 'puzzle' && (!active || node === s.node && s.puzzle)))) continue;
+            // Coffre (26/11) : il reste à sa place une fois ouvert, et l'objet en sort sous les yeux du joueur. Énigme : ses
+            // repères (leviers, interrupteur, bloc, plaque) restent dans la salle ; seule l'énigme en cours les redessine.
+            if (!foe && event?.kind === 'puzzle' && node === s.node && s.puzzle) continue;
+            const ouverture = !foe && event?.kind === 'chest' && !active && node === s.node && action !== undefined
+                && !this.coffresOuverts.has(node) ? itemArt(event.item) : undefined;
+            if (!foe && event?.kind === 'chest' && !active) this.coffresOuverts.add(node);
             const art = foe ? [foeArt(foe)] : landmarks[node] ?? [];
             const decalage = foe ? undefined : decalageRepere[node];
             const [ax, ay] = decalage ? point({ x: at.x + decalage.x, y: at.y + decalage.y }) : [x, y];
@@ -477,6 +483,8 @@ export class GameView extends Phaser.Scene {
                 if (name.startsWith('pnj-') || name.startsWith('cristal')) this.landmarkSprites.push(sprite);
                 if (!foe) this.repereSprites.push({ nom: name, lieu: node, sprite });
             });
+            const coffre = this.repereSprites.at(-1);
+            if (ouverture && coffre?.lieu === node) this.ouvrirCoffre(ouverture, coffre.sprite);
         }
 
         // Carte éditée : les murs ajoutés, absents de l'illustration, sont dessinés (bloc de pierre des planches).
@@ -900,15 +908,36 @@ export class GameView extends Phaser.Scene {
         });
     }
 
+    /** Le coffre s'ouvre (il sursaute) et l'objet en sort, s'élève puis s'efface. Sans animation : rien de plus. */
+    private ouvrirCoffre(objet: string, coffre: Phaser.GameObjects.Sprite): void {
+        if (this.reduced) return;
+        const { x, y, scaleX, scaleY } = coffre;
+        this.tweens.add({ targets: coffre, scaleX: scaleX * 1.12, scaleY: scaleY * 0.9, duration: 120, yoyo: true, repeat: 1 });
+        const sprite = this.sprite(objet, x, y - 6, 26).setDepth(y + 2).setAlpha(0);
+        this.tweens.addCounter({
+            from: 0, to: 1, duration: 1200, ease: 'Sine.Out',
+            onUpdate: tween => {
+                const t = tween.getValue() ?? 1;
+                sprite.setPosition(x, y - 6 - t * 34).setAlpha(t < 0.8 ? Math.min(1, t * 4) : (1 - t) * 5);
+            },
+            onComplete: () => { sprite.destroy(); }
+        });
+    }
+
     private puzzle(s: GameState, point: (at: TilePoint) => [number, number], tile: number): void {
         const puzzle = s.puzzle;
         const anchor = this.gameData.mapLocations?.[s.node]?.at;
         if (!puzzle || !anchor) return;
         if (puzzle.kind === 'switches') {
             puzzle.on.forEach((on, i) => {
-                const [x, y] = point({ x: anchor.x - 1 + i, y: anchor.y - 1 });
+                const [x, y] = point({ x: anchor.x - 1 + i, y: anchor.y - RANGEE_LANTERNES });
                 this.sprite('lanterne', x, y, tile * 1.5).setAlpha(on ? 1 : 0.45).setDepth(y);
+                // Chaque lanterne a son levier (26/11) : basculé quand elle est allumée.
+                this.sprite('levier', x, y + tile * 0.9, tile * 0.9).setFlipX(on).setDepth(y + 1);
             });
+            // L'interrupteur mural de la salle, au bout de la rangée : il éclaire quand toutes les lanternes brûlent.
+            const [ix, iy] = point({ x: anchor.x - 1 + puzzle.on.length, y: anchor.y - RANGEE_LANTERNES });
+            this.sprite('interrupteur-mural', ix, iy, tile * 1.1).setAlpha(puzzle.on.every(Boolean) ? 1 : 0.7).setDepth(iy);
             return;
         }
         const cell = (column: number, row: number): [number, number] => point(blockTile(anchor, column, row));
@@ -923,6 +952,9 @@ export class GameView extends Phaser.Scene {
         this.sprite('bloc-pousser', x, y, tile * 1.35).setDepth(y + 1);
     }
 }
+
+/** Rangée des lanternes et de leurs leviers, au-dessus du groupe (26/11) : à une case, le groupe les cachait. */
+const RANGEE_LANTERNES = 3;
 
 export function startRenderer(view: GameView): void {
     // Un contexte WebGL émulé peut saturer le navigateur, y compris la file des entrées.
