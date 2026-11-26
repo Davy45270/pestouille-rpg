@@ -201,6 +201,23 @@
     ]
   },
   {
+    "id": "leviers",
+    "chemin": "/?rejeu=leviers",
+    "attendre": "body[data-node=\"temple.switches\"] #scene canvas",
+    "elements": [
+      "e03-objets/sprite-levier",
+      "e03-objets/sprite-interrupteur-mural"
+    ]
+  },
+  {
+    "id": "ouverture-coffre",
+    "chemin": "/?rejeu=ouverture-coffre",
+    "attendre": "body[data-node=\"temple.key\"] #scene canvas",
+    "elements": [
+      "e03-objets/sprite-coffre-dore"
+    ]
+  },
+  {
     "id": "combat",
     "chemin": "/?rejeu=combat",
     "attendre": "#panneau[data-ecran=\"combat\"]",

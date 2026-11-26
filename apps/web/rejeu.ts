@@ -4,7 +4,8 @@ import { newCampaign } from './campaign';
 import campagne from '../../web/journal-campagne.json';
 import journal from '../../web/journal-slice.json';
 
-export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire', 'lisiere', 'pont', 'blocs', 'aubepin', 'village-inventaire', 'camp-inventaire', 'roncier-rejetons', 'boss-menace', 'clinique', 'source'] as const;
+export const etapes = ['village', 'foret', 'temple', 'combat', 'boss', 'recrutement', 'dialogue', 'dialogue-pestouille', 'souffle', 'inventaire', 'carte', 'victoire', 'lisiere', 'pont', 'blocs', 'aubepin', 'village-inventaire', 'camp-inventaire', 'roncier-rejetons', 'boss-menace', 'clinique', 'source',
+    'leviers', 'coffre'] as const;
 export type Etape = typeof etapes[number];
 export const graineSlice = journal.seed;
 export const journalSlice = journal.log as ReplayLog;
@@ -34,6 +35,9 @@ function correspond(etape: Etape, s: GameState, next: GameAction | undefined, da
             const { event } = currentDialogue(s, data);
             return !s.battle && event?.kind === 'talk' && event.speaker === 'Aubépin';
         }
+        // P16 (26/11) : la salle des leviers (leviers et interrupteur) et la salle de la clé (coffre doré, ouvert).
+        case 'leviers': return s.node === 'temple.switches' && !s.battle;
+        case 'coffre': return s.node === 'temple.key' && !s.battle && !!s.inventory.root_key;
         case 'village-inventaire': return s.node === 'village.place' && s.party.length === 1;
         case 'camp-inventaire': return s.node === 'forest.camp' && !s.battle;
         case 'roncier-rejetons': return !!s.battle?.units.some(u => u.id.startsWith('rejeton') && u.hp > 0);
