@@ -55,7 +55,10 @@ describe('écrans de contrôle', () => {
             'boss-menace': !!state.battle?.telegraph,
             clinique: state.node === 'village.clinic',
             // Écran de capture à la source (E1312, 24/11) : le cristal de la source y est à l'écran.
-            source: state.node === 'forest.spring' && !state.battle
+            source: state.node === 'forest.spring' && !state.battle,
+            // P16 (26/11) : salle des leviers, salle de la clé.
+            leviers: state.node === 'temple.switches' && !state.battle,
+            coffre: state.node === 'temple.key' && state.inventory.root_key === 1
         };
         expect(reached[etape]).toBe(true);
     });
