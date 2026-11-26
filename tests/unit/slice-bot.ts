@@ -8,7 +8,7 @@ import { loadContent } from '../../scripts/load-content.ts';
 export const data: GameData = buildGameData(loadContent('content'), scene as unknown as Scene, world);
 
 const ROUTE = ['village.inn', 'village.place', 'village.forge', 'village.place', 'village.home', 'village.place', 'village.forest_gate',
-    'forest.entry', 'forest.glade', 'forest.spring', 'forest.camp', 'forest.temple_gate', 'temple.hall', 'temple.blocks',
+    'forest.entry', 'forest.glade', 'forest.spring', 'forest.camp', 'forest.temple_gate', 'temple.parvis', 'temple.hall', 'temple.blocks',
     'temple.switches', 'temple.key', 'temple.antechamber', 'temple.boss'];
 const BLOCKS: Dir[] = ['down', 'right', 'up', 'right', 'down'];
 

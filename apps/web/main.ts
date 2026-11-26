@@ -91,6 +91,11 @@ const view = new GameView(data, playableTiledMaps, () => {
     };
 });
 view.afficherCollisions = params.get('collisions') === '1';
+// Règle C0 (P18) : nombre de cases praticables posées sur un mur dessiné ; absent si la carte n'a pas de masque de sol.
+view.apresRendu = vue => {
+    if (vue.casesHorsSol === undefined) delete document.body.dataset.casesHorsSol;
+    else document.body.dataset.casesHorsSol = String(vue.casesHorsSol);
+};
 // Bandeaux du HUD : en exploration, l'en-tête, les cartes du groupe (jusqu'à l'en-tête) et le bas de l'écran sont des
 // gardes pleines, chaque bouton y ajoute une marge de 32 px ; la vue en tire de combien dépasser la carte.
 const MARGE_BOUTON = 32;

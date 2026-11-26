@@ -22,5 +22,9 @@
     { "kind": "rocher", "x": 24, "y": 12, "width": 2, "height": 8 },
     { "kind": "rocher", "x": 28, "y": 15, "width": 3, "height": 6 },
     { "kind": "cristal", "x": 14, "y": 9, "width": 3, "height": 1 }
+  ],
+  "foret_murmures_parvis": [
+    { "kind": "rocher", "x": 9, "y": 8, "width": 3, "height": 5 },
+    { "kind": "rocher", "x": 22, "y": 8, "width": 3, "height": 5 }
   ]
 }

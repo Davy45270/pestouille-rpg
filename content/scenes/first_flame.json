@@ -106,6 +106,7 @@
     ]},
     "forest.pond": {"name": "Mare aux spores", "event": {"kind": "battle", "encounter": "veille_des_spores"}},
     "forest.temple_gate": {"name": "Porte du temple", "dialogueId": "porte_sanctuaire", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}},
+    "temple.parvis": { "name": "Parvis du temple" },
     "temple.hall": {"name": "Grand hall", "questEvents": [
       {"id": "hall_racines", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "hall_racines"},
       {"id": "sanctuaire_gravure", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "sanctuaire_gravure"},

@@ -63,7 +63,7 @@
         "x": 16,
         "y": 22
       },
-      "targetMapId": "foret_murmures_overworld",
+      "targetMapId": "foret_murmures_parvis",
       "targetSpawn": "main",
       "requiredFlags": []
     }

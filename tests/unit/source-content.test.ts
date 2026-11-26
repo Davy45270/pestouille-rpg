@@ -446,10 +446,10 @@ it('les variantes du MVP vérifient les renforts et leurs références', () => {
     ]);
 });
 
-it('[E042] le parcours en largeur relie les 18 lieux et signale la suppression d’un passage', () => {
+it('[E042] le parcours en largeur relie les 19 lieux (parvis du temple compris) et signale la suppression d’un passage', () => {
     const graph = data.world;
     const reaches = solve(graph, graph.start);
-    expect(reaches.reached).toHaveLength(18);
+    expect(reaches.reached).toHaveLength(19);
     expect(reaches.reached).toContain('temple.boss');
     const withoutForest = { ...graph, transitions: graph.transitions.filter(link => !link.includes('forest.entry')) };
     expect(validateWorld(withoutForest)).toContain('nœud non atteint : temple.boss');

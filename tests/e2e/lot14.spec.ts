@@ -91,10 +91,11 @@ test('[E097] le voyage de la forêt au temple affiche la région en moins de tro
     await expect(body(page)).toHaveAttribute('data-pret', 'oui');
     await voyage(page, info, 'forest.temple_gate');
     const start = performance.now();
-    const versLeHall = allerA(page, info, 'temple.hall');
+    // Le temple commence au parvis, sa façade peinte (décision David 26/11, bouton).
+    const versLeTemple = allerA(page, info, 'temple.parvis');
     await expect(page.locator('[data-lieu="temple"]')).toBeVisible();
     const ms = performance.now() - start;
-    await versLeHall;
+    await versLeTemple;
     await info.attach('voyage-temple-ms', { body: String(ms), contentType: 'text/plain' });
     expect(ms).toBeLessThan(3_000);
 });

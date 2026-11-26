@@ -472,6 +472,10 @@
   },
   {
    "type": "move",
+   "to": "temple.parvis"
+  },
+  {
+   "type": "move",
    "to": "temple.hall"
   },
   {
@@ -816,9 +820,9 @@
   }
  ],
  "expected": {
-  "hash": "91910920faf4576c",
+  "hash": "fec454669ad0eaf6",
   "node": "temple.boss",
   "quest": "completed",
-  "steps": 64
+  "steps": 65
  }
 }

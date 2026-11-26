@@ -9,10 +9,12 @@ import { readTiledMap, tiledPoint, tiledTerrain, withTiledGeometry, type TiledMa
 import villageTiled from '../../../content/tiled/village.json' with { type: 'json' };
 import forestTiled from '../../../content/tiled/foret.json' with { type: 'json' };
 import templeTiled from '../../../content/tiled/temple.json' with { type: 'json' };
+import parvisTiled from '../../../content/tiled/parvis.json' with { type: 'json' };
 import locations from '../../../content/world/mvp-locations.json' with { type: 'json' };
 import villageMap from '../../../content/maps/village_lucioles/overworld.json' with { type: 'json' };
 import forestMap from '../../../content/maps/foret_murmures/overworld.json' with { type: 'json' };
 import templeMap from '../../../content/maps/foret_murmures/dungeon.json' with { type: 'json' };
+import parvisMap from '../../../content/maps/foret_murmures/parvis.json' with { type: 'json' };
 import quest_blocs from '../../../content/v1.0/quests/quest_blocs.json' with { type: 'json' };
 import quest_camp from '../../../content/v1.0/quests/quest_camp.json' with { type: 'json' };
 import quest_clairiere from '../../../content/v1.0/quests/quest_clairiere.json' with { type: 'json' };
@@ -77,7 +79,7 @@ if (!checkLocations(locations)) throw new Error('Lieux du MVP invalides');
 const mapLocations: Record<string, MapLocation> = locations;
 if (!validateDecor(decor)) throw new Error('Décor du MVP invalide');
 const footprintsByMap: Record<string, { x: number; y: number; width: number; height: number }[]> = decor;
-const mapsAndTiles = [[villageMap, villageTiled], [forestMap, forestTiled], [templeMap, templeTiled]] as const;
+const mapsAndTiles = [[villageMap, villageTiled], [forestMap, forestTiled], [templeMap, templeTiled], [parvisMap, parvisTiled]] as const;
 export const playableTiledMaps = Object.fromEntries(mapsAndTiles.map(([map, tiled]) => [map.id, readTiledMap(tiled)]));
 const maps = Object.fromEntries(mapsAndTiles.map(([raw]) => {
     const footprints = footprintsByMap[raw.id];

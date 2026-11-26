@@ -57,7 +57,9 @@ describe('écrans de contrôle', () => {
             source: state.node === 'forest.spring' && !state.battle,
             // P16 (26/11) : salle des leviers, salle de la clé.
             leviers: state.node === 'temple.switches' && !state.battle,
-            coffre: state.node === 'temple.key' && state.inventory.root_key === 1
+            coffre: state.node === 'temple.key' && state.inventory.root_key === 1,
+            // Parvis du temple (façade peinte, décision David 26/11, bouton).
+            parvis: state.node === 'temple.parvis' && !state.battle
         };
         expect(reached[etape]).toBe(true);
     });

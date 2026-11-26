@@ -56,7 +56,8 @@ const MVP = new Set(sourceCreatures.map(c => c.id));
 const RECRUTABLES = new Set(sourceCreatures.filter(c => c.recruitable).map(c => c.id));
 const BOSS = 'roncier';
 const ZONES = ['village', 'forest', 'temple'];
-const CARTES = ['village_lucioles_overworld', 'foret_murmures_overworld', 'foret_murmures_dungeon'];
+// Le parvis du temple (façade peinte) est une carte de la zone du temple (décision David 26/11, bouton).
+const CARTES = ['village_lucioles_overworld', 'foret_murmures_overworld', 'foret_murmures_dungeon', 'foret_murmures_parvis'];
 const REGIONS_DE_RENCONTRE = ['village_lucioles', 'foret_murmures'];
 const QUETES_SECONDAIRES = quetes.map(q => q.id).filter(id => id !== 'quest_first_flame');
 
