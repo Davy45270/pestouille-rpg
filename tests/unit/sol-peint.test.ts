@@ -3,7 +3,7 @@ import { playableTiledMaps } from '@pestouille/content';
 import { describe, expect, it } from 'vitest';
 import { data } from '../../apps/web/content';
 import { regionOf } from '../../packages/renderer-phaser/src/layout';
-import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, solPeint, TUILE_TEMPLE_MUR, tuilesInterieur } from '../../packages/renderer-phaser/src/sol';
+import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, solPeint, TUILE_TEMPLE_MUR, tuilesInterieur } from '../../packages/renderer-phaser/src/sol';
 import { explorationBackground } from '../../packages/renderer-phaser/src/sprites';
 
 // Règle C0 (relecture P12 du 26/11 ; décision David 26/11, bouton : « Façade = entrée ») : on ne marche jamais sur un
@@ -50,5 +50,18 @@ describe('C0 : le sol praticable est du sol dessiné', () => {
         expect(casesHorsSolPeint(donjon, 'fond-temple', cadre('fond-temple'))).toBeGreaterThan(100);
         const mursEnSol = tuilesInterieur(donjon.terrain.map(l => l.replaceAll('#', '.')), sol(donjon.id));
         expect(casesHorsSolTuiles(donjon.terrain, mursEnSol)).toBeGreaterThan(0);
+    });
+
+    it('décor du temple (verdict P12 du 26/11) : chaque élément sur une face de mur, les quatre éléments présents', () => {
+        const donjon = data.maps!.foret_murmures_dungeon!;
+        const poses = decorTemple(donjon.terrain);
+        expect(poses.length).toBeGreaterThanOrEqual(DECOR_TEMPLE.length * 3);
+        for (const { x, y } of poses) {
+            expect(donjon.terrain[y]![x], `${x},${y}`).toBe('#');
+            expect(donjon.terrain[y + 1]![x], `${x},${y + 1}`).toBe('.');
+        }
+        expect(new Set(poses.map(p => p.nom))).toEqual(new Set(DECOR_TEMPLE.map(d => d.nom)));
+        const { width, height } = cadre('fond-temple');
+        for (const d of DECOR_TEMPLE) expect(d.x + d.w <= width && d.y + d.h <= height, d.nom).toBe(true);
     });
 });

@@ -57,3 +57,30 @@ export function casesHorsSolPeint(map: { width: number; height: number; terrain:
     });
     return n;
 }
+
+/**
+ * Décor de l'intérieur du temple (verdict P12 du 26/11, sha b6b7ae4 : « salle vide, sans rapport avec la planche »).
+ * Les éléments sont découpés dans `fond-temple` (planche E03, déjà livrée), en px du cadre 510×234 : braseros, lierre,
+ * colonnes, filets d'eau. Aucun dessin nouveau. Ils se posent UNIQUEMENT sur des cases de mur dont la case du dessous
+ * est praticable (la face visible du mur) : le sol praticable reste libre (C0).
+ */
+export const DECOR_TEMPLE = [
+    { nom: 'brasero', x: 145, y: 107, w: 45, h: 103 },
+    { nom: 'lierre', x: 452, y: 18, w: 56, h: 56 },
+    { nom: 'colonne', x: 113, y: 18, w: 42, h: 116 },
+    { nom: 'eau', x: 44, y: 0, w: 40, h: 176 }
+] as const;
+export type NomDecorTemple = typeof DECOR_TEMPLE[number]['nom'];
+
+/** Cases de mur décorées : une face de mur visible (case praticable dessous) sur trois, les éléments en alternance. */
+export function decorTemple(terrain: readonly string[]): { x: number; y: number; nom: NomDecorTemple }[] {
+    const poses: { x: number; y: number; nom: NomDecorTemple }[] = [];
+    let n = 0;
+    terrain.forEach((ligne, y) => {
+        for (let x = 0; x < ligne.length; x++) {
+            if (ligne[x] !== '#' || terrain[y + 1]?.[x] !== '.') continue;
+            if (n++ % 3 === 0) poses.push({ x, y, nom: DECOR_TEMPLE[poses.length % DECOR_TEMPLE.length]!.nom });
+        }
+    });
+    return poses;
+}

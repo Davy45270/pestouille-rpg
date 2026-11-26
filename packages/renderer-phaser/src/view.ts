@@ -9,7 +9,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
-import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, TUILE_TEMPLE_SOL_VARIANTE, tuilesInterieur } from './sol';
+import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, TUILE_TEMPLE_MUR, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
@@ -18,7 +18,7 @@ import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './so
 /** Facteur entier des tuiles de 16 px de l'intérieur du temple (A2 : pixels nets). */
 const ECHELLE_TUILES = 2;
 /** Teinte des blocs de mur de l'intérieur du temple : plus sombres que les dalles du sol. */
-const TEINTE_MUR = 0x2e2621;
+const TEINTE_MUR = 0x10240f;
 
 export class GameView extends Phaser.Scene {
     private previousNode: string | undefined;
@@ -749,23 +749,41 @@ export class GameView extends Phaser.Scene {
     private dessinerTuiles(map: { width: number; height: number; terrain: readonly string[] }, tiled: Phaser.Tilemaps.Tilemap) {
         const cote = tiled.tileWidth * ECHELLE_TUILES;
         const tuiles = tuilesInterieur(map.terrain, tiled.getLayer('sol')!.data.flat().map(tuile => tuile.index));
-        const carreau: Readonly<Record<number, string>> = { [TUILE_TEMPLE_MUR]: 'bloc-pierre', [TUILE_TEMPLE_SOL]: 'dalle-mousse', [TUILE_TEMPLE_SOL_VARIANTE]: 'dalle-mousse' };
         const largeur = map.width * cote, hauteur = map.height * cote;
+        // Le plan « Temple des Racines » de la planche 02 (16 px, jeu de tuiles du jeu) : murs vert clair en relief, sol en
+        // dalles-feuilles vert sombre. Verdict P12 du 26/11 (sha b6b7ae4) : avec dalles et blocs de pierre gris, murs et sol
+        // se confondaient. Contraste mesuré par tests/e2e/temple-contraste.spec.ts (≥ 3:1, WCAG 1.4.11).
+        const planche = this.textures.get('planches-tuiles');
+        for (const [nom, gid] of [['temple-sol', 7], ['temple-mur', 9]] as const) {
+            if (!planche.has(nom)) planche.add(nom, 0, (gid - 1) * 16, 0, 16, 16);
+        }
         // Hors de la carte (marges des bandeaux du HUD), le mur continue : jamais de bande vide.
         this.add.rectangle(-largeur, -hauteur, largeur * 3, hauteur * 3, TEINTE_MUR).setOrigin(0).setDepth(-3);
         tuiles.forEach((ligne, y) => ligne.forEach((gid, x) => {
-            const { key, frame } = texture(carreau[gid]!);
-            // Les carreaux des planches ont un liseré transparent : ils débordent un peu pour former un sol continu. Le mur,
-            // assombri, se lit d'un coup d'œil comme une case qu'on ne foule pas.
-            const carre = this.add.sprite((x + .5) * cote, (y + .5) * cote, key, frame).setDisplaySize(cote * 1.14, cote * 1.14)
-                .setDepth(gid === TUILE_TEMPLE_MUR ? -1.5 : -2);
-            // Le mur : un bloc de pierre assombri (aplat sombre dessous, bloc à demi transparent ; la teinte WebGL n'existe
-            // pas en Canvas).
-            if (gid === TUILE_TEMPLE_MUR) {
-                this.add.rectangle(x * cote, y * cote, cote, cote, TEINTE_MUR).setOrigin(0).setDepth(-1.6);
-                carre.setAlpha(.5);
-            }
+            const mur = gid === TUILE_TEMPLE_MUR;
+            this.add.image(x * cote, y * cote, 'planches-tuiles', mur ? 'temple-mur' : 'temple-sol').setOrigin(0)
+                .setDisplaySize(cote, cote).setDepth(mur ? -1.5 : -2);
+            if (mur) return;
+            // Dalle en contrebas : un voile sombre, et l'ombre portée du mur du dessus (le relief se lit sans couleur).
+            this.add.rectangle(x * cote, y * cote, cote, cote, 0x000000, .25).setOrigin(0).setDepth(-1.9);
+            if (tuiles[y - 1]?.[x] === TUILE_TEMPLE_MUR) this.add.rectangle(x * cote, y * cote, cote, cote * .28, 0x000000, .45).setOrigin(0).setDepth(-1.8);
+            if (tuiles[y]?.[x - 1] === TUILE_TEMPLE_MUR) this.add.rectangle(x * cote, y * cote, cote * .16, cote, 0x000000, .3).setOrigin(0).setDepth(-1.8);
         }));
+        // Décor de la façade (braseros, lierre, colonnes, eau), découpé dans fond-temple, posé sur des faces de mur.
+        const fond = texture('fond-temple');
+        const source = this.textures.getFrame(fond.key, fond.frame);
+        const atlas = this.textures.get(fond.key);
+        for (const d of DECOR_TEMPLE) {
+            const nom = `decor-temple-${d.nom}`;
+            if (!atlas.has(nom)) atlas.add(nom, source.sourceIndex, source.cutX + d.x, source.cutY + d.y, d.w, d.h);
+        }
+        for (const { x, y, nom } of decorTemple(map.terrain)) {
+            const d = DECOR_TEMPLE.find(e => e.nom === nom)!;
+            // Sur un mur épais (mur aussi au-dessus), l'élément monte sur la case du dessus : il reste sur du mur.
+            const k = Math.min(cote * 1.1 / d.w, (map.terrain[y - 1]?.[x] === '#' ? 1.9 : 1) * cote / d.h);
+            this.add.image((x + .5) * cote, (y + 1) * cote, fond.key, `decor-temple-${nom}`).setOrigin(.5, 1)
+                .setDisplaySize(d.w * k, d.h * k).setDepth(-1.4);
+        }
         this.casesHorsSol = casesHorsSolTuiles(map.terrain, tuiles);
         return gridProjection(map, { left: 0, top: 0, width: largeur, height: hauteur }, ECHELLE_TUILES);
     }
