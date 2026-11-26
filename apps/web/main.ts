@@ -15,13 +15,16 @@ import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, portraitImage, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
 import { saveAfter } from './sauvegarde';
-import { clearSave, loadSave, writeSave } from './store';
+import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, clearSave, loadSave, writeSave } from './store';
 import { directionDominante } from './gestes';
 import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel, portraitsDialogue } from './ui';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
 import './style.css';
+
+// Une carte jouée depuis l'éditeur a sa propre entrée de sauvegarde : la campagne n'est jamais touchée (E348).
+const cleSauvegarde = carteJouee ? CLE_ESSAI_CARTE : CLE_CAMPAGNE;
 
 const diagnostic = new Diagnostic();
 const bootStart = performance.now();
@@ -443,7 +446,7 @@ function terminerGeste(gesture: TutorialGesture): void {
 function queueSave(snapshot: string): Promise<boolean> {
     const version = ++saveVersion;
     document.body.dataset.sauvegarde = 'en-cours';
-    const write = pending.then(() => writeSave(snapshot));
+    const write = pending.then(() => writeSave(snapshot, cleSauvegarde));
     pending = write.then(ok => {
         if (version !== saveVersion) return;
         document.body.dataset.sauvegarde = ok ? 'ok' : 'indisponible';
@@ -481,7 +484,7 @@ function restart(): void {
         saveVersion++;
         delete document.body.dataset.sauvegarde;
         panel.saveStatus(true);
-        pending = pending.then(clearSave);
+        pending = pending.then(() => clearSave(cleSauvegarde));
     }
     panel.resetDraft();
     delete document.body.dataset.cible;

@@ -1,6 +1,9 @@
-// Sauvegarde automatique dans IndexedDB (une entrée « auto »). Toute erreur du navigateur (mode privé, quota)
-// est rendue à l'appelant comme un message, jamais levée : le jeu reste jouable sans sauvegarde.
-const DB = 'pestouille-rpg', STORE = 'saves', KEY = 'auto';
+// Sauvegarde automatique dans IndexedDB. Toute erreur du navigateur (mode privé, quota) est rendue à l'appelant comme
+// un message, jamais levée : le jeu reste jouable sans sauvegarde.
+// La campagne vit dans l'entrée « auto ». Une carte jouée depuis l'éditeur écrit et efface une entrée à part : elle ne
+// peut ni écraser ni effacer la campagne (E348, relecture adverse du 25/11).
+const DB = 'pestouille-rpg', STORE = 'saves';
+export const CLE_CAMPAGNE = 'auto', CLE_ESSAI_CARTE = 'essai-carte';
 
 function open(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
@@ -25,12 +28,12 @@ function run<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T
         }
     }));
 }
-export async function loadSave(): Promise<string | null> {
-    try { const v = await run<unknown>('readonly', s => s.get(KEY)); return typeof v === 'string' ? v : null; } catch { return null; }
+export async function loadSave(cle = CLE_CAMPAGNE): Promise<string | null> {
+    try { const v = await run<unknown>('readonly', s => s.get(cle)); return typeof v === 'string' ? v : null; } catch { return null; }
 }
-export async function writeSave(text: string): Promise<boolean> {
-    try { await run('readwrite', s => s.put(text, KEY)); return true; } catch { return false; }
+export async function writeSave(text: string, cle = CLE_CAMPAGNE): Promise<boolean> {
+    try { await run('readwrite', s => s.put(text, cle)); return true; } catch { return false; }
 }
-export async function clearSave(): Promise<void> {
-    try { await run('readwrite', s => s.delete(KEY)); } catch { /* rien à effacer */ }
+export async function clearSave(cle = CLE_CAMPAGNE): Promise<void> {
+    try { await run('readwrite', s => s.delete(cle)); } catch { /* rien à effacer */ }
 }
