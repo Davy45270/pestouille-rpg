@@ -44,7 +44,7 @@ const variantes: Readonly<Record<string, Variant>> = {
     'source-ouest': { etape: 'source', pose: 'marche', direction: 'west' },
     'course-temple': { etape: 'temple', pose: 'course', direction: 'east' },
     'envol-village': { etape: 'lisiere', pose: 'envol', destination: 'forest.entry' },
-    'envol-foret': { etape: 'pont', pose: 'envol', destination: 'temple.hall' },
+    'envol-foret': { etape: 'pont', pose: 'envol', destination: 'temple.parvis' },   // le temple commence au parvis (décision David 26/11, bouton)
     'sommeil-village': { etape: 'clinique', pose: 'sommeil' },
     'sommeil-camp': { etape: 'foret', pose: 'sommeil' },
     'fin-du-combat': { etape: 'victoire', pose: 'victoire' },

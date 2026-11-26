@@ -63,7 +63,7 @@
         "x": 16,
         "y": 2
       },
-      "targetMapId": "foret_murmures_dungeon",
+      "targetMapId": "foret_murmures_parvis",
       "targetSpawn": "main",
       "requiredFlags": []
     }

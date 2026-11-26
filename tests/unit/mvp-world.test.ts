@@ -10,9 +10,11 @@ it('[E220][E340][E341][E342][E407][E408][E409] les lieux du graphe se trouvent s
     expect(Object.keys(locations).sort()).toEqual(Object.entries(regions).flatMap(([region, names]) =>
         names.map(name => `${region}.${name}`)).sort());
     const expectedMaps = { village: 'village_lucioles_overworld', forest: 'foret_murmures_overworld', temple: 'foret_murmures_dungeon' };
+    // Le parvis est l'écran d'entrée du temple, sur la façade peinte (décision David 26/11, bouton).
+    const carteDe = (node: string) => node === 'temple.parvis' ? 'foret_murmures_parvis' : expectedMaps[node.split('.')[0] as keyof typeof expectedMaps];
     const positions = new Set<string>();
     for (const [node, { mapId, at }] of Object.entries(locations)) {
-        expect(mapId).toBe(expectedMaps[node.split('.')[0] as keyof typeof expectedMaps]);
+        expect(mapId).toBe(carteDe(node));
         const map = data.maps?.[mapId];
         expect(map).toBeDefined();
         expect(solveMap(map!, map!.spawn, at).status).toBe('solved');
@@ -58,7 +60,7 @@ it('[E209] la première flamme est obtenue, les six suivantes sont annoncées', 
     expect(state.flags.filter(flag => flag.startsWith('flame_'))).toEqual(['flame_1']);
     expect(playSlice('graine-1', data, 'v1.0').state.flags).toContain('flame_1');
     expect(log).toContain('La première flamme est revenue. Il en reste six à rallumer.');
-    expect(Object.keys(data.maps ?? {})).toHaveLength(3);
+    expect(Object.keys(data.maps ?? {})).toHaveLength(4);
 });
 
 const questGoals = [
@@ -227,7 +229,10 @@ it('[E340][E341][E342][E343][E410][E411][E416] les lieux repères utilisent les 
     expect(locations['village.forest_gate']?.at).toEqual(village.exits.find(e => e.targetMapId === forest.id)?.at);
     expect(locations['forest.entry']?.at).toEqual(forest.spawn);
     expect(locations['forest.camp']?.at).toEqual(forest.entities.find(e => e.kind === 'checkpoint')?.at);
-    expect(locations['forest.temple_gate']?.at).toEqual(forest.exits.find(e => e.targetMapId === temple.id)?.at);
+    const parvis = maps['foret_murmures_parvis']!;
+    expect(locations['forest.temple_gate']?.at).toEqual(forest.exits.find(e => e.targetMapId === parvis.id)?.at);
+    expect(locations['temple.parvis']?.at).toEqual(parvis.spawn);
+    expect(temple.exits.find(e => e.id === 'leave_dungeon')?.targetMapId).toBe(parvis.id);
     expect(locations['temple.hall']?.at).toEqual(temple.spawn);
     expect(locations['temple.antechamber']?.at).toEqual(temple.entities.find(e => e.kind === 'checkpoint')?.at);
     expect(locations['temple.boss']?.at).toEqual(temple.entities.find(e => e.kind === 'boss')?.at);

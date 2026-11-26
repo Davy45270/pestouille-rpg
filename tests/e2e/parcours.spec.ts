@@ -78,7 +78,7 @@ test('[D1][E094][E871][E374][E010][E305][E311][E392][E524][E086][E525][E351][E52
     await info.attach('fin-premiere-flamme', { path: await capture(page, info.outputPath('fin-premiere-flamme.png')), contentType: 'image/png' });
     await activer(page, info, page.getByRole('button', { name: 'Fermer', exact: true }));
     for (const to of ['temple.antechamber', 'temple.key', 'temple.switches', 'temple.blocks', 'temple.hall',
-        'forest.temple_gate', 'forest.entry', 'village.forest_gate', 'village.place']) {
+        'temple.parvis', 'forest.temple_gate', 'forest.entry', 'village.forest_gate', 'village.place']) {
         await aller(page, info, to);
         await expect(body).toHaveAttribute('data-node', to);
     }
@@ -166,6 +166,7 @@ test('[E047] le butin de la forêt améliore l’équipement avant l’entrée a
     await expect(premier.locator('p')).toContainText(`Défense ${defense + 3} ·`);
     await activer(page, info, fiche.getByRole('button', { name: 'Fermer' }));
     await aller(page, info, 'forest.temple_gate');
+    await aller(page, info, 'temple.parvis');      // la façade, écran d'entrée (décision David 26/11, bouton)
     await aller(page, info, 'temple.hall');
     await expect(page.locator('body')).toHaveAttribute('data-node', 'temple.hall');
 });

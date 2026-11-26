@@ -118,6 +118,8 @@ export function checkProgression(data: GameData) {
     act({ type: 'use_exit', id: exit.id });
     verify(state.battle === null, 'Arrivée de la forêt sur un ennemi');
     travel('forest.temple_gate');
+    // Parvis : la façade peinte, écran d'entrée du temple (décision David 26/11, bouton) ; la porte-arbre mène au hall.
+    travel('temple.parvis');
     closed('temple.hall', { ...state, flags: state.flags.filter(flag => flag !== 'party_four') });
     travel('temple.hall');
     switches();

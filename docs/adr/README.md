@@ -14,3 +14,4 @@ arbitrage. Format : contexte, décision, conséquences. Une décision remplacée
 | [0007](0007-ordre-des-portes.md) | Ordre des portes G0–G6 dans le pipeline | acceptée |
 | [0008](0008-csp-injectee-au-build.md) | CSP injectée au build | acceptée |
 | [0009](0009-budgets-des-planches.md) | Budgets du build avec les atlas des planches | appliquée |
+| [0010](0010-facade-entree-du-temple.md) | La façade est l’entrée du temple, l’intérieur un plan en carreaux | acceptée |

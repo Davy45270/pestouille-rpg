@@ -13,10 +13,12 @@ const EXEMPTES: readonly string[] = ['foret 844×390'];
 const MARCHES = ['source-est', 'source-ouest'] as const;
 
 for (const [largeur, hauteur] of [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]] as const) {
-    for (const id of ['foret', 'source', ...MARCHES, 'temple', 'combat', 'boss'] as const) {
+    // Le temple : son fond peint est la façade du parvis ; l'intérieur est en carreaux (décision David 26/11, bouton).
+    for (const id of ['foret', 'source', ...MARCHES, 'parvis', 'combat', 'boss'] as const) {
         test(`[A2] ${id} en ${largeur}×${hauteur} : fond affiché à un facteur entier`, async ({ page }) => {
             await page.setViewportSize({ width: largeur, height: hauteur });
-            await ouvrir(page, id.startsWith('source') ? { id, chemin: `/?rejeu=${id}`, attendre: '[data-lieu="foret"]' } : ecran(id));
+            await ouvrir(page, id.startsWith('source') ? { id, chemin: `/?rejeu=${id}`, attendre: '[data-lieu="foret"]' }
+                : id === 'parvis' ? { id, chemin: '/?rejeu=parvis', attendre: 'body[data-cases-hors-sol="0"] #scene canvas' } : ecran(id));
             const fonds = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.echelles()))
                 .filter(e => e.atlas.endsWith('-fonds'));
             expect(fonds.length, 'fond relevé').toBeGreaterThan(0);

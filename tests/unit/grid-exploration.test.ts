@@ -25,7 +25,8 @@ it('le moteur oriente Pestouille à chaque pas cardinal et conserve sa pose sans
 
 it('[E384][E498] les trois décors livrés bloquent des cases intérieures et laissent tous les repères accessibles', () => {
     for (const map of Object.values(data.maps!)) {
-        expect([map.width, map.height]).toEqual([32, 24]);
+        // Le parvis du temple (décision David 26/11, bouton) suit la façade peinte : 30×14 ; les plans d'origine, 32×24.
+        expect([map.width, map.height]).toEqual(map.id === 'foret_murmures_parvis' ? [30, 14] : [32, 24]);
         expect(map.terrain.slice(1, -1).some(row => row.slice(1, -1).includes('#')), map.id).toBe(true);
         const goals = [...map.exits, ...map.entities, ...Object.values(data.mapLocations!).filter(l => l.mapId === map.id)];
         for (const { at } of goals) expect(solveMap(map, map.spawn, at).status, `${map.id} ${at.x},${at.y}`).toBe('solved');
@@ -91,7 +92,7 @@ it.each([false, true])('le journal marche jusqu’au sanctuaire et revient au vi
     const { id, spawn } = data.maps!.village_lucioles_overworld!;
     state = { ...state, grid: { mapId: id, at: { ...spawn } } };
     const returnNodes = ['temple.antechamber', 'temple.key', 'temple.switches', 'temple.blocks', 'temple.hall',
-        'forest.temple_gate', 'forest.entry', 'village.forest_gate', 'village.place'];
+        'temple.parvis', 'forest.temple_gate', 'forest.entry', 'village.forest_gate', 'village.place'];
     const actions = sideQuests ? run.actions : [...run.actions, ...returnNodes.map(to => ({ type: 'move', to } as const))];
     for (const action of actions) {
         if (action.type !== 'move') { state = step(state, data, action).state; continue; }

@@ -11,6 +11,7 @@
   "forest.camp": { "mapId": "foret_murmures_overworld", "at": { "x": 15, "y": 12 }, "objectives": [{ "kind": "explore", "targetId": "forest_camp" }, { "kind": "collect", "targetId": "healing_herb", "questId": "quest_potager", "afterEvent": "potager_recolte" }, { "kind": "kill", "targetId": "camp_braises", "questId": "quest_camp" }, { "kind": "kill", "targetId": "potager_gouttes", "questId": "quest_potager" }] },
   "forest.pond": { "mapId": "foret_murmures_overworld", "at": { "x": 25, "y": 10 }, "objectives": [] },
   "forest.temple_gate": { "mapId": "foret_murmures_overworld", "at": { "x": 16, "y": 2 }, "objectives": [] },
+  "temple.parvis": { "mapId": "foret_murmures_parvis", "at": { "x": 17, "y": 12 }, "objectives": [] },
   "temple.hall": { "mapId": "foret_murmures_dungeon", "at": { "x": 16, "y": 12 }, "objectives": [{ "kind": "explore", "targetId": "sanctuaire_racines" }, { "kind": "solve", "targetId": "fresque", "questId": "quest_sanctuaire" }] },
   "temple.blocks": { "mapId": "foret_murmures_dungeon", "at": { "x": 11, "y": 10 }, "objectives": [{ "kind": "solve", "targetId": "blocks" }, { "kind": "kill", "targetId": "blocs_racines", "questId": "quest_blocs" }] },
   "temple.switches": { "mapId": "foret_murmures_dungeon", "at": { "x": 12, "y": 8 }, "objectives": [{ "kind": "solve", "targetId": "switches" }, { "kind": "kill", "targetId": "lanternes_ombres", "questId": "quest_lanternes" }] },

@@ -10,10 +10,11 @@ it('livre une copie exacte de la planche de tuiles de Tiled', () => {
     expect(readFileSync('public/assets/cartes/tuiles.png')).toEqual(readFileSync('assets/cartes/tuiles.png'));
 });
 
-it('[E141][E344][E345] les trois cartes Tiled passent le schéma, les références et les parcours portes et clés', () => {
+it('[E141][E344][E345] les quatre cartes Tiled (parvis du temple compris) passent le schéma, les références et les parcours portes et clés', () => {
     const maps = checkMaps(data);
-    expect(maps).toHaveLength(3);
-    expect(maps.every(map => map.walls > 100 && map.objects >= 10)).toBe(true);
+    expect(maps).toHaveLength(4);
+    // Le parvis (façade peinte, décision David 26/11, bouton) ne porte que son lieu, son départ et ses deux sorties.
+    expect(maps.every(map => map.id === 'foret_murmures_parvis' ? map.walls > 300 && map.objects === 4 : map.walls > 100 && map.objects >= 10)).toBe(true);
     const missingEncounter = structuredClone(playableTiledMaps);
     const forest = missingEncounter['foret_murmures_overworld']!;
     forest.layers[2].objects = forest.layers[2].objects.filter(object => object.name !== 'veille_des_spores');

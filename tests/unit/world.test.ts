@@ -48,15 +48,15 @@ it('énigmes du temple : interrupteurs fermés avant les blocs, clé fermée ava
 });
 
 it('[E212][E502][E115][E152][E337] transition publique applique les portes et retourne les événements', () => {
-    const before = { node: 'forest.temple_gate', flags: [] };
+    const before = { node: 'temple.parvis', flags: [] };
     expect(transitionWorld(before, g, 'temple.hall')).toMatchObject({ ok: false, error: { code: 'blocked_exit' } });
     expect(reduceWorld(before, g, { type: 'move', to: 'temple.hall' })).toMatchObject({ state: before, events: [] });
     const prepared = { ...before, flags: ['party_four'] };
     expect(reduceWorld(prepared, g, { type: 'move', to: 'temple.hall' })).toMatchObject({
         state: { node: 'temple.hall', flags: ['party_four'] },
-        events: [{ type: 'world_transition', payload: { from: 'forest.temple_gate', to: 'temple.hall' } }]
+        events: [{ type: 'world_transition', payload: { from: 'temple.parvis', to: 'temple.hall' } }]
     });
-    expect(prepared).toEqual({ node: 'forest.temple_gate', flags: ['party_four'] });
+    expect(prepared).toEqual({ node: 'temple.parvis', flags: ['party_four'] });
     expect(evaluateQuest(startQuest({ id: 'opening', steps: ['enter'], rewards: { xp: 1, items: [] } }),
         { id: 'opening', steps: ['enter'], rewards: { xp: 1, items: [] } }, { eventId: 'move', stepId: 'enter' }))
         .toMatchObject({ quest: { status: 'completed' }, rewards: { xp: 1 } });
@@ -67,7 +67,8 @@ it('[E410][E411][E412][E413][E416][E503][E504] le graphe utilisé conserve les l
     const { default: source } = await import('../../content/world/world_graph.json');
     expect(g.regions).toEqual(source.regions);
     expect(g.transitions).toEqual([
-        ['village.forest_gate', 'forest.entry'], ['forest.temple_gate', 'temple.hall'],
+        // Parvis du temple entre la forêt et le hall (décision David 26/11, bouton).
+        ['village.forest_gate', 'forest.entry'], ['forest.temple_gate', 'temple.parvis'], ['temple.parvis', 'temple.hall'],
         ['temple.hall', 'temple.blocks'], ['temple.blocks', 'temple.switches'], ['temple.switches', 'temple.key'],
         ['temple.key', 'temple.antechamber'], ['temple.antechamber', 'temple.boss']
     ]);

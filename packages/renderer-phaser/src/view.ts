@@ -3,16 +3,22 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
+import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, gridProjection, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, itemArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
+import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, TUILE_TEMPLE_SOL_VARIANTE, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
 /** Hauteurs en px écran de l'habillage posé sur la scène en exploration (bandeau du lieu et groupe ; commandes). */
+
+/** Facteur entier des tuiles de 16 px de l'intérieur du temple (A2 : pixels nets). */
+const ECHELLE_TUILES = 2;
+/** Teinte des blocs de mur de l'intérieur du temple : plus sombres que les dalles du sol. */
+const TEINTE_MUR = 0x2e2621;
 
 export class GameView extends Phaser.Scene {
     private previousNode: string | undefined;
@@ -32,6 +38,10 @@ export class GameView extends Phaser.Scene {
     private village: ReturnType<GameView['dessinerVillage']> | undefined;
     /** A2 : vrai quand la caméra a dû dézoomer à un facteur non entier (exemption nommée dans le test). */
     zoomFractionnaire = false;
+    /** Règle C0 : cases praticables posées sur un mur dessiné (0 attendu) ; `undefined` si la carte n'a pas de masque de sol. */
+    casesHorsSol: number | undefined;
+    /** Appelé à la fin de chaque rendu (la page y publie ses mesures). */
+    apresRendu?: (vue: GameView) => void;
     private landmarkSprites: Phaser.GameObjects.Sprite[] = [];
     private repereSprites: { nom: string; lieu: string; sprite: Phaser.GameObjects.Sprite }[] = [];
     /** Coffres dont l'ouverture a déjà été montrée dans cette session (l'objet n'en sort qu'une fois). */
@@ -415,6 +425,8 @@ export class GameView extends Phaser.Scene {
         else this.dessinerCible();
         this.previousPosition = position;
         this.previousNode = s?.node;
+        if (!position || s?.battle) this.casesHorsSol = undefined;
+        this.apresRendu?.(this);
     }
 
     private world(s: GameState, position: GridPosition, action?: GameAction): void {
@@ -425,7 +437,10 @@ export class GameView extends Phaser.Scene {
         if (!map || !tiled) return;
         const auVillage = position.mapId === this.gameData.mapLocations?.['village.place']?.mapId;
         if (auVillage) this.village ??= this.dessinerVillage(tiled, map.terrain);
-        const projection = auVillage ? projectionVillage(tiled) : this.dessinerFond(region, tiled);
+        // Intérieur du temple : plan vu de dessus en tuiles (décision David 26/11, bouton) ; la façade peinte est le parvis.
+        this.casesHorsSol = undefined;
+        const projection = auVillage ? projectionVillage(tiled)
+            : CARTES_EN_TUILES.has(position.mapId) ? this.dessinerTuiles(map, tiled) : this.dessinerFond(region, tiled, map);
         this.projection = projection;
         const { point, cellWidth, cellHeight, bounds } = projection;
         for (const { sprite, lieu } of this.village?.habitants ?? []) {
@@ -729,9 +744,37 @@ export class GameView extends Phaser.Scene {
         for (const { x, y } of portes) casePleine(x, y, true);
     }
 
-    private dessinerFond(region: string, tiled: Phaser.Tilemaps.Tilemap) {
-        const { key, frame } = texture(explorationBackground(region));
+    /** Intérieur vu de dessus, en carreaux des planches (e03-objets) : chaque case bloquée porte un bloc de pierre (mur),
+     *  chaque case praticable une dalle (sol). Plus de façade peinte sous un plan vu de dessus (règle C0). */
+    private dessinerTuiles(map: { width: number; height: number; terrain: readonly string[] }, tiled: Phaser.Tilemaps.Tilemap) {
+        const cote = tiled.tileWidth * ECHELLE_TUILES;
+        const tuiles = tuilesInterieur(map.terrain, tiled.getLayer('sol')!.data.flat().map(tuile => tuile.index));
+        const carreau: Readonly<Record<number, string>> = { [TUILE_TEMPLE_MUR]: 'bloc-pierre', [TUILE_TEMPLE_SOL]: 'dalle-mousse', [TUILE_TEMPLE_SOL_VARIANTE]: 'dalle-mousse' };
+        const largeur = map.width * cote, hauteur = map.height * cote;
+        // Hors de la carte (marges des bandeaux du HUD), le mur continue : jamais de bande vide.
+        this.add.rectangle(-largeur, -hauteur, largeur * 3, hauteur * 3, TEINTE_MUR).setOrigin(0).setDepth(-3);
+        tuiles.forEach((ligne, y) => ligne.forEach((gid, x) => {
+            const { key, frame } = texture(carreau[gid]!);
+            // Les carreaux des planches ont un liseré transparent : ils débordent un peu pour former un sol continu. Le mur,
+            // assombri, se lit d'un coup d'œil comme une case qu'on ne foule pas.
+            const carre = this.add.sprite((x + .5) * cote, (y + .5) * cote, key, frame).setDisplaySize(cote * 1.14, cote * 1.14)
+                .setDepth(gid === TUILE_TEMPLE_MUR ? -1.5 : -2);
+            // Le mur : un bloc de pierre assombri (aplat sombre dessous, bloc à demi transparent ; la teinte WebGL n'existe
+            // pas en Canvas).
+            if (gid === TUILE_TEMPLE_MUR) {
+                this.add.rectangle(x * cote, y * cote, cote, cote, TEINTE_MUR).setOrigin(0).setDepth(-1.6);
+                carre.setAlpha(.5);
+            }
+        }));
+        this.casesHorsSol = casesHorsSolTuiles(map.terrain, tuiles);
+        return gridProjection(map, { left: 0, top: 0, width: largeur, height: hauteur }, ECHELLE_TUILES);
+    }
+
+    private dessinerFond(region: string, tiled: Phaser.Tilemaps.Tilemap, map?: { width: number; height: number; terrain: readonly string[] }) {
+        const fond = explorationBackground(region);
+        const { key, frame } = texture(fond);
         const image = this.add.sprite(WIDTH / 2, HEIGHT / 2, key, frame).setOrigin(0.5).setDepth(-1);
+        if (map) this.casesHorsSol = casesHorsSolPeint(map, fond, { width: image.frame.realWidth, height: image.frame.realHeight });
         const projection = mapProjection(tiled, image);
         image.setScale(projection.scale);
         // Le fond se prolonge en miroir là où les gardes du HUD font dépasser la caméra.

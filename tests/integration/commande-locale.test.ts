@@ -93,10 +93,15 @@ it('[E081] rejoindre le lieu d’une alliée déclenche son dialogue et son recr
 });
 
 it('[E212] le raccourci vers le sanctuaire s’ouvre après avoir réuni le groupe', () => {
+    // La porte de la forêt mène au parvis (façade peinte, décision David 26/11, bouton) ; la porte-arbre du parvis mène
+    // au hall, fermée tant que le groupe n'est pas réuni.
     const atGate = { ...newGame(data, 'raccourci-sanctuaire'), node: 'forest.temple_gate' };
-    expect(gridRoute(atGate, data, 'temple.hall')).toBeUndefined();
-    const prepared = { ...atGate, flags: [...atGate.flags, 'party_four'] };
+    expect(gridRoute(atGate, data, 'temple.parvis')).toContainEqual({ type: 'use_exit', id: 'enter_dungeon' });
+    const atParvis = follow(atGate, 'temple.parvis');
+    expect(atParvis.node).toBe('temple.parvis');
+    expect(gridRoute(atParvis, data, 'temple.hall')).toBeUndefined();
+    const prepared = { ...atParvis, flags: [...atParvis.flags, 'party_four'] };
     const route = gridRoute(prepared, data, 'temple.hall');
-    expect(route).toContainEqual({ type: 'use_exit', id: 'enter_dungeon' });
+    expect(route).toContainEqual({ type: 'use_exit', id: 'porte_arbre' });
     expect(follow(prepared, 'temple.hall').node).toBe('temple.hall');
 });

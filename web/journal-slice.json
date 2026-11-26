@@ -658,6 +658,10 @@
       },
       {
         "type": "move",
+        "to": "temple.parvis"
+      },
+      {
+        "type": "move",
         "to": "temple.hall"
       },
       {
