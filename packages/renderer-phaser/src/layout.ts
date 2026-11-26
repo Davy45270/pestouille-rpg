@@ -197,7 +197,15 @@ export function battleFormation(width: number, height: number, insets: { top: nu
             const etroite = rangee(arenaWidth);
             if (insets.actionsTop === undefined || arenaWidth >= width) return etroite;
             const large = rangee(width);
-            return large.bottom + gap <= insets.actionsTop ? large : etroite;
+            // Sur la largeur entière, la rangée est plafonnée à la hauteur libre au-dessus du menu. Elle ne revient à la
+            // colonne étroite que si ce plafond descend sous la taille minimale d'un ennemi. Le choix ne dépend que de
+            // la scène, il est donc le même pour chaque ennemi. Le 26/11 en 1280×800, le menu agrandi (×1,5) dépassait
+            // la rangée large non plafonnée de quelques pixels : les trois ennemis du Roncier se serraient dans les
+            // 54 % de gauche, au-dessus d'une moitié droite vide.
+            const plafond = insets.actionsTop - gap - insets.top;
+            if (plafond < minEnemySize) return etroite;
+            const size = Math.min(large.size, plafond);
+            return { ...large, size, bottom: insets.top + size };
         }
     };
 }
