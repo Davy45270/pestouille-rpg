@@ -9,7 +9,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
-import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, TUILE_TEMPLE_MUR, tuilesInterieur } from './sol';
+import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
@@ -18,7 +18,7 @@ import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './so
 /** Facteur entier des tuiles de 16 px de l'intérieur du temple (A2 : pixels nets). */
 const ECHELLE_TUILES = 2;
 /** Teinte des blocs de mur de l'intérieur du temple : plus sombres que les dalles du sol. */
-const TEINTE_MUR = 0x10240f;
+const TEINTE_MUR = 0x2c3646;   // ombre de la rampe « pierre » (PALETTE_TEMPLE)
 
 export class GameView extends Phaser.Scene {
     private previousNode: string | undefined;
@@ -761,22 +761,40 @@ export class GameView extends Phaser.Scene {
         const cote = tiled.tileWidth * ECHELLE_TUILES;
         const tuiles = tuilesInterieur(map.terrain, tiled.getLayer('sol')!.data.flat().map(tuile => tuile.index));
         const largeur = map.width * cote, hauteur = map.height * cote;
-        // Le plan « Temple des Racines » de la planche 02 (16 px, jeu de tuiles du jeu) : murs vert clair en relief, sol en
-        // dalles-feuilles vert sombre. Verdict P12 du 26/11 (sha b6b7ae4) : avec dalles et blocs de pierre gris, murs et sol
-        // se confondaient. Contraste mesuré par tests/e2e/temple-contraste.spec.ts (≥ 3:1, WCAG 1.4.11).
+        // Formes du plan « Temple des Racines » de la planche 02 (16 px) : bloc en relief pour les murs, dalle pour le sol.
+        // Recolorées en pierre gris-bleu de fond-temple (PALETTE_TEMPLE, revue P12 de #36 : vert citron sur vert foncé,
+        // « une haie sur de l'herbe ») ; la mousse verte d'origine ne reste qu'en liseré au pied des murs.
+        // Mesures : tests/e2e/temple-contraste.spec.ts (contraste ≥ 3:1, WCAG 1.4.11 ; teinte gris-bleu).
         const planche = this.textures.get('planches-tuiles');
-        for (const [nom, gid] of [['temple-sol', 7], ['temple-mur', 9]] as const) {
+        for (const [nom, gid] of [['temple-sol-variante', 8], ['temple-mur', 9]] as const) {
             if (!planche.has(nom)) planche.add(nom, 0, (gid - 1) * 16, 0, 16, 16);
+        }
+        for (const [cle, cadre, rampe] of [['temple-pierre', 'temple-mur', PALETTE_TEMPLE.pierre], ['temple-dalle', 'temple-sol-variante', PALETTE_TEMPLE.dalle]] as const) {
+            if (this.textures.exists(cle)) continue;
+            const f = planche.get(cadre);
+            const toile = this.textures.createCanvas(cle, f.cutWidth, f.cutHeight)!;
+            const ctx = toile.getContext();
+            ctx.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight);
+            const image = ctx.getImageData(0, 0, f.cutWidth, f.cutHeight);
+            recolorer(image.data, rampe);
+            ctx.putImageData(image, 0, 0);
+            toile.refresh();
         }
         // Hors de la carte (marges des bandeaux du HUD), le mur continue : jamais de bande vide.
         this.add.rectangle(-largeur, -hauteur, largeur * 3, hauteur * 3, TEINTE_MUR).setOrigin(0).setDepth(-3);
         tuiles.forEach((ligne, y) => ligne.forEach((gid, x) => {
             const mur = gid === TUILE_TEMPLE_MUR;
-            this.add.image(x * cote, y * cote, 'planches-tuiles', mur ? 'temple-mur' : 'temple-sol').setOrigin(0)
+            this.add.image(x * cote, y * cote, mur ? 'temple-pierre' : 'temple-dalle').setOrigin(0)
                 .setDisplaySize(cote, cote).setDepth(mur ? -1.5 : -2);
-            if (mur) return;
-            // Dalle en contrebas : un voile sombre, et l'ombre portée du mur du dessus (le relief se lit sans couleur).
-            this.add.rectangle(x * cote, y * cote, cote, cote, 0x000000, .25).setOrigin(0).setDepth(-1.9);
+            if (mur) {
+                // Liseré de mousse au pied du mur, là où il donne sur le sol : les 3 rangées du haut de la tuile d'origine.
+                if (tuiles[y + 1]?.[x] !== undefined && tuiles[y + 1]![x] !== TUILE_TEMPLE_MUR) {
+                    this.add.image(x * cote, (y + 1) * cote - cote * 3 / 16, 'planches-tuiles', 'temple-mur').setOrigin(0)
+                        .setDisplaySize(cote, cote).setCrop(0, 0, 16, 3).setDepth(-1.45);
+                }
+                return;
+            }
+            // Dalle en contrebas : l'ombre portée du mur du dessus et de gauche (le relief se lit sans couleur).
             if (tuiles[y - 1]?.[x] === TUILE_TEMPLE_MUR) this.add.rectangle(x * cote, y * cote, cote, cote * .28, 0x000000, .45).setOrigin(0).setDepth(-1.8);
             if (tuiles[y]?.[x - 1] === TUILE_TEMPLE_MUR) this.add.rectangle(x * cote, y * cote, cote * .16, cote, 0x000000, .3).setOrigin(0).setDepth(-1.8);
         }));
