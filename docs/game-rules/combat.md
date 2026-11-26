@@ -22,7 +22,7 @@ Au début de son tour, l'unité passe son action si sommeil, étourdissement ou 
 
 Pour une tentative valide, les vitesses moyennes des vivants donnent `clamp(20, 95, 50 + (moyenne groupe − moyenne ennemie) × 2)`. Avec 17 contre 10, la chance est de 64 % et un tirage de 60 réussit. Contre un boss vivant, la demande est refusée sans tirage.
 
-Roncier a 420 PV en Histoire. Au-dessus de 273 PV, il utilise la frappe de ronces. Entre 127 et 273 PV, il invoque un rejeton si aucun n'est présent et reçoit la moitié des dégâts physiques. À 126 PV ou moins, il télégraphie sa tempête de zone un round avant de la lancer et reçoit 150 % des dégâts de feu. La phase ne redescend pas.
+Roncier a 420 PV de référence, ajustés selon la taille du groupe : en Histoire avec le groupe complet, il a 885 PV (420 + 465, `balance.health` de `content/scenes/first_flame.json`) et passe par ses trois phases (décision de David du 26/11, HL-537, amendement de E329 et E398). Les phases suivent les PV restants. Au-dessus de 65 % (576 PV ou plus sur 885), il utilise la frappe de ronces. Entre 30 % et 65 % (266 à 575 PV), il invoque un rejeton si aucun n'est présent et reçoit la moitié des dégâts physiques. À 30 % ou moins (265 PV ou moins), il télégraphie sa tempête de zone un round avant de la lancer et reçoit 150 % des dégâts de feu. La phase ne redescend pas.
 
 Voir [les tests des versions](../../tests/unit/rulesets.test.ts), [les tests des phases](../../tests/unit/boss.test.ts) et [les tests de l'IA](../../tests/unit/ai.test.ts).
 
