@@ -40,7 +40,7 @@ it.each(['graine-1', 'graine-3', 'alpha', 'beta-7'])(
     }
     expect(seen.get('roncier')).toBeGreaterThanOrEqual(6);
     expect(seen.get('roncier')).toBeLessThanOrEqual(8);
-    // E329/E398 amendées (HL-537, décision de David du 26/11, option B) : 420 PV de référence, ajustés selon la taille
+    // E329/E398 amendées (décision de David du 26/11, option B) : 420 PV de référence, ajustés selon la taille
     // du groupe ; en Histoire avec le groupe complet, le Roncier a 885 PV et passe par ses trois phases.
     expect(state.difficulty).toBe('story');
     expect(debutRoncier, 'Roncier affronté avec le groupe complet, à 885 PV').toEqual({ pv: 885, groupe: 4 });
