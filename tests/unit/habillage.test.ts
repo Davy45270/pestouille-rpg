@@ -169,3 +169,18 @@ it('les textes actifs assurent au moins 4,5:1 dans les deux modes de contraste',
         }
     }
 });
+
+it('[combat] au bureau, la rangée ennemie occupe toute la largeur, plafonnée au-dessus du menu agrandi (26/11)', () => {
+    // Relevé du 26/11, 1280×800 (main dce1594) : le menu à ×1,5 commence à 493 px, les cartes ennemies finissent vers
+    // 200 px, et le Roncier a deux renforts. La rangée large non plafonnée dépassait le menu de quelques pixels : elle
+    // retombait dans la colonne de gauche (centre à 346 px sur 1280).
+    const insets = { top: 200, bottom: 12, right: 1280 * .46, actionsTop: 493, minEnemySize: Math.ceil(800 * .22) + 1 };
+    const f = battleFormation(1280, 800, insets);
+    const rangee = [0, 1, 2].map(i => f.enemy(i, i === 0, 3));
+    const gauche = Math.min(...rangee.map(e => e.x - e.size / 2)), droite = Math.max(...rangee.map(e => e.x + e.size / 2));
+    expect(Math.abs((gauche + droite) / 2 - 640) / 1280).toBeLessThanOrEqual(.15);
+    for (const e of rangee) expect(e.bottom + 8).toBeLessThanOrEqual(insets.actionsTop);
+    // Contre-épreuve : un plafond sous la taille minimale d'un ennemi garde la colonne étroite.
+    const bas = battleFormation(1280, 800, { ...insets, actionsTop: insets.top + insets.minEnemySize });
+    expect(Math.max(...[0, 1, 2].map(i => bas.enemy(i, i === 0, 3).x))).toBeLessThan(1280 * .54);
+});
