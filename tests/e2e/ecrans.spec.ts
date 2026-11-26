@@ -114,7 +114,15 @@ for (const [width, height] of [[390, 844], [360, 740], [1280, 800]] as const) {
             // Le recrutement (Elements 04) et l'inventaire (Elements 03) suivent la planche (25/11) : panneau bleu nuit, bordé
             // d'or pour l'un, d'argent pour l'autre ; les autres, bois.
             const bordure = { recrutement: '3px solid rgb(235, 168, 76)', inventaire: '3px solid rgb(139, 152, 173)' } as Partial<Record<string, string>>;
-            await expect(cadre).toHaveCSS('border-top', bordure[id] ?? '4px solid rgb(154, 89, 37)');
+            // Sur grand écran, l'interface est agrandie par un zoom CSS (1,5) : le navigateur aligne la bordure sur le pixel
+            // de l'écran (3 px × 1,5 → 4 px affichés) et la rend à l'échelle du zoom. On compare la bordure AFFICHÉE.
+            const [largeur, style] = (bordure[id] ?? '4px solid rgb(154, 89, 37)').split(/ (.*)/u) as [string, string];
+            const mesure = await cadre.evaluate(el => {
+                const s = getComputedStyle(el);
+                return { zoom: (el as HTMLElement).currentCSSZoom, largeur: parseFloat(s.borderTopWidth), style: `${s.borderTopStyle} ${s.borderTopColor}` };
+            });
+            expect(mesure.style, id).toBe(style);
+            expect(Math.abs(mesure.largeur * mesure.zoom - parseFloat(largeur) * mesure.zoom), id).toBeLessThanOrEqual(1);
         }
     });
 }

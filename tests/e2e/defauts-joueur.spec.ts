@@ -64,10 +64,13 @@ test('[D2] les commandes permises face au Roncier sont toutes visibles et atteig
             for (let parent = bouton.parentElement; parent; parent = parent.parentElement) {
                 const style = getComputedStyle(parent);
                 const cadre = parent.getBoundingClientRect();
-                const x = cadre.left + parent.clientLeft;
-                const y = cadre.top + parent.clientTop;
-                if ((style.overflowX !== 'visible' && (left < x || right > x + parent.clientWidth))
-                    || (style.overflowY !== 'visible' && (top < y || bottom > y + parent.clientHeight))) {
+                // clientLeft/clientWidth sont en px CSS de l'élément, getBoundingClientRect en px affichés : sous `zoom`
+                // (--echelle-ui au bureau), on ramène tout en px affichés.
+                const z = parent.currentCSSZoom;
+                const x = cadre.left + parent.clientLeft * z;
+                const y = cadre.top + parent.clientTop * z;
+                if ((style.overflowX !== 'visible' && (left < x - .5 || right > x + parent.clientWidth * z + .5))
+                    || (style.overflowY !== 'visible' && (top < y - .5 || bottom > y + parent.clientHeight * z + .5))) {
                     rognages.push(parent.id || parent.tagName);
                 }
             }
@@ -187,11 +190,12 @@ test('[D7] Fermer reste à la taille de son contenu sur la fin de quête', async
         await page.setViewportSize(format);
         await ouvrir(page, ecran('victoire'));
         const bouton = page.getByRole('dialog').getByRole('button', { name: 'Fermer', exact: true });
-        const { width, height } = await boite(bouton);
-        const contenu = await bouton.evaluate(el => {
+        // Mesures ramenées en px CSS du bouton : au bureau, l'interface est agrandie par `zoom` (--echelle-ui).
+        const { width, height, contenu } = await bouton.evaluate(el => {
             const texte = document.createRange();
             texte.selectNodeContents(el);
-            return texte.getBoundingClientRect().width;
+            const z = el.currentCSSZoom, b = el.getBoundingClientRect();
+            return { width: b.width / z, height: b.height / z, contenu: texte.getBoundingClientRect().width / z };
         });
         const contexte = `${format.width}×${format.height}`;
         expect.soft(height, contexte).toBeGreaterThanOrEqual(44);
@@ -208,10 +212,11 @@ test('[D8] seules des lignes entières sont visibles dans le journal d’explora
         await expect(journal).toBeVisible();
         const lignes = await journal.evaluate(el => {
             const cadre = el.getBoundingClientRect();
-            const gauche = Math.max(0, cadre.left + el.clientLeft);
-            const haut = Math.max(0, cadre.top + el.clientTop);
-            const droite = Math.min(innerWidth, cadre.right - parseFloat(getComputedStyle(el).borderRightWidth));
-            const bas = Math.min(innerHeight, cadre.bottom - parseFloat(getComputedStyle(el).borderBottomWidth));
+            const z = el.currentCSSZoom;      // bordures en px CSS, cadres en px affichés (zoom --echelle-ui au bureau)
+            const gauche = Math.max(0, cadre.left + el.clientLeft * z);
+            const haut = Math.max(0, cadre.top + el.clientTop * z);
+            const droite = Math.min(innerWidth, cadre.right - parseFloat(getComputedStyle(el).borderRightWidth) * z);
+            const bas = Math.min(innerHeight, cadre.bottom - parseFloat(getComputedStyle(el).borderBottomWidth) * z);
             return [...el.querySelectorAll('p')].map(ligne => {
                 const { left, top, right, bottom, height } = ligne.getBoundingClientRect();
                 return {
