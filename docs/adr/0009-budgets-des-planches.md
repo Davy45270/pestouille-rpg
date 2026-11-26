@@ -232,3 +232,15 @@ Le seuil du manifeste passe à 0,00628 (mesure + 10 %). L’atlas gagne 3 566
 octets. Le plafond de ce fichier et celui de la somme des WebP
 (`assets-budget.json`) gagnent autant. Les plafonds de `dist/` restent inchangés :
 les images y tiennent.
+
+Le 2026-11-26, le parvis du temple (ADR 0010, décision David 26/11, bouton) ajoute une carte, son masque de sol et
+les mouvements correspondants dans les journaux de rejeu. Cela représente du code et des données, sans aucune image.
+Main (4d7c7b1) mesurait 2 187 123 octets de scripts, à 2 877 octets du plafond. Le parvis en ajoute 6 040.
+Comme pour le lot 3, les plafonds des scripts et de la taille totale gagnent 10 000 octets ; celui des images ne change pas.
+
+| Plafond | Main 4d7c7b1 (octets) | Avec le parvis (octets) | Nouveau plafond (octets) |
+| --- | ---: | ---: | ---: |
+| Ensemble de `dist/` | 5 185 066 | 5 191 106 | 5 198 349 |
+| Images de `dist/` | 2 835 038 | 2 835 038 | 2 840 568 |
+| Scripts de `dist/` | 2 187 123 | 2 193 163 | 2 200 000 |
+
