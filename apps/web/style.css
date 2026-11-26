@@ -843,3 +843,15 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #fiche[data-ecran="inventaire"] h2 > .illustration { width: 1.8em; }
 #fiche[data-modale][data-ecran="inventaire"] .inventaire li:not(.case) > span:last-child { color: white; background: transparent; }
 #fiche[data-ecran="inventaire"] summary, #fiche[data-ecran="inventaire"] .contenu-modale > p { color: white; }
+/* Grand écran (relecture P12 du 26/11, 1280×800) : les panneaux et le texte grandissent avec la fenêtre. Le HUD est
+   pensé pour un téléphone de 390 px ; sur un bureau il occupait un coin, texte à l'échelle d'un téléphone. Le zoom
+   CSS agrandit d'un bloc chaque calque d'interface (texte, cadres, cibles tactiles), sans toucher au canevas. */
+@media (min-width: 1000px) and (min-height: 680px) {
+    :root { --echelle-ui: 1.5; }
+}
+@media (min-width: 1500px) and (min-height: 950px) {
+    :root { --echelle-ui: 2; }
+}
+#entete, #hud, #combattants, #bas-interface, #fiche:not([data-ecran="dialogue"], [data-ecran="carte"]) { zoom: var(--echelle-ui, 1); }
+/* Le dialogue et la carte gardent leurs mesures de bureau (dialogue : paroles en 1,25 rem, panneau sous la moitié de
+   l'écran, portrait borné ; carte : image à la hauteur de l'écran) : la relecture du 26/11 les a jugés lisibles en 1280×800. */
