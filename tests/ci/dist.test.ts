@@ -47,7 +47,8 @@ export function cspProblems(index: string): string[] {
 // Les cartes de héros de l’écran titre (planche Elements 03) ajoutent 144_528 octets de WebP.
 // Les modales de la planche Elements 04 ajoutent 13_011 octets, dont 4_408 d’images, après compression (ADR 0009).
 // La police embarquée (Nunito, deux woff2 latins) ajoute 34_178 octets, après compression (ADR 0009).
-export const BUDGET = { totalBytes: 5_178_349, scriptBytes: 2_180_000, imageBytes: 2_840_568 };
+// Le lot 3 (corrections de la relecture adverse, du code sans image) relève scripts et total de 10_000 octets (ADR 0009).
+export const BUDGET = { totalBytes: 5_188_349, scriptBytes: 2_190_000, imageBytes: 2_840_568 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 

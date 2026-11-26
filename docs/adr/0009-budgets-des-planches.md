@@ -198,3 +198,16 @@ Ajouts mesurés au build, main puis la branche : +34 178 octets au total (woff2
 | Ensemble de `dist/` | 5 170 015 | 5 178 349 |
 | Images de `dist/` | 2 831 472 | 2 840 568 |
 | Scripts de `dist/` | 2 177 644 | 2 180 000 |
+
+Le lot 3 corrige les défauts bloquants de la relecture adverse (sauvegarde des
+cartes éditées, murs, Roncier, jauge de recrutement). Ces corrections sont du code,
+sans image. Main (b14cb04) mesurait 2 179 986 octets de scripts, à 14 octets du
+plafond. La clé de sauvegarde séparée des cartes éditées en ajoute 49. Le plafond
+des scripts gagne 10 000 octets pour couvrir le lot entier, et celui de la taille
+totale autant. Le plafond des images est inchangé.
+
+| Plafond | Mesuré (octets) | Nouveau plafond (octets) |
+| --- | ---: | ---: |
+| Ensemble de `dist/` | 5 174 159 | 5 188 349 |
+| Images de `dist/` | 2 831 472 | 2 840 568 |
+| Scripts de `dist/` | 2 180 035 | 2 190 000 |
