@@ -33,7 +33,8 @@ const variantes: Readonly<Record<string, Variant>> = {
     'repos-sud': { etape: 'village', pose: 'repos', direction: 'south' },
     'temple-dos': { etape: 'temple', pose: 'repos', direction: 'north' },
     'temple-face': { etape: 'temple', pose: 'repos', direction: 'south' },
-    'attaque-temple': { etape: 'boss', pose: 'attaque', direction: 'east' },
+    // La pose d'attaque au temple garde le journal de la tranche : seul l'écran de contrôle « boss » passe sur la campagne.
+    'attaque-temple': { etape: 'boss', pose: 'attaque', direction: 'east', campagne: false },
     'attaque-griffe': { etape: 'combat', pose: 'attaque', direction: 'east', griffe: true },
     'trajet-village': { etape: 'village', pose: 'trajet', direction: 'east' },
     'trajet-temple': { etape: 'temple', pose: 'trajet', direction: 'east' },
