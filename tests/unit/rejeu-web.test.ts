@@ -10,10 +10,9 @@ describe('écrans de contrôle', () => {
     it('les commandes embarquées proviennent du bot du slice', () => {
         expect(journalSlice.actions).toEqual(playSlice(graineSlice).actions);
     });
-    it('le journal de campagne reprend les commandes du bot jusqu’au départ du camp vers le temple', () => {
+    it('le journal de campagne reprend toutes les commandes du bot, jusqu’à la fin de la partie (Roncier compris)', () => {
         const { actions } = playSlice(campagne.seed, data, campaignRuleset, true);
-        expect(campagne.log.actions).toEqual(actions.slice(0, campagne.log.actions.length));
-        expect(campagne.log.actions.at(-1)).toEqual({ type: 'move', to: 'forest.temple_gate' });
+        expect(campagne.log.actions).toEqual(actions);
     });
     it('[E347] le journal franchit les défaites puis rejoint la fin du slice', () => {
         const victory = rejeu('victoire', data);

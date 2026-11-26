@@ -67,8 +67,12 @@ function correspond(etape: Etape, s: GameState, next: GameAction | undefined, da
     }
 }
 
+// Étapes rejouées sur le journal de la CAMPAGNE (la partie d'un joueur) et non sur la tranche : le Roncier
+// y a ses PV ajustés au groupe (885 avec le groupe complet en Histoire), comme pour le joueur.
+export const etapesDeCampagne: ReadonlySet<Etape> = new Set(['clinique', 'boss']);
+
 export function rejeu(etape: Etape, data: GameData,
-    critere = (s: GameState, action: GameAction | undefined) => correspond(etape, s, action, data), partie = etape === 'clinique') {
+    critere = (s: GameState, action: GameAction | undefined) => correspond(etape, s, action, data), partie = etapesDeCampagne.has(etape)) {
     const initial = partie ? newCampaign(data, campagne.seed) : newGame(data, graineSlice);
     const log = partie ? campagne.log as ReplayLog : journalSlice;
     if (log.initialHash !== stateHash(initial)) throw new RangeError('État de départ incompatible avec le journal');
