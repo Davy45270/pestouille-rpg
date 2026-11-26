@@ -72,15 +72,48 @@ export const DECOR_TEMPLE = [
 ] as const;
 export type NomDecorTemple = typeof DECOR_TEMPLE[number]['nom'];
 
-/** Cases de mur décorées : une face de mur visible (case praticable dessous) sur trois, les éléments en alternance. */
+/** Cases de mur décorées : une face de mur adossée (mur au-dessus, case praticable dessous) sur deux, les éléments en alternance. */
 export function decorTemple(terrain: readonly string[]): { x: number; y: number; nom: NomDecorTemple }[] {
     const poses: { x: number; y: number; nom: NomDecorTemple }[] = [];
     let n = 0;
     terrain.forEach((ligne, y) => {
         for (let x = 0; x < ligne.length; x++) {
-            if (ligne[x] !== '#' || terrain[y + 1]?.[x] !== '.') continue;
-            if (n++ % 3 === 0) poses.push({ x, y, nom: DECOR_TEMPLE[poses.length % DECOR_TEMPLE.length]!.nom });
+            // Face d'un mur qui donne sur le sol, et adossée : du mur au-dessus. Un bloc isolé d'une case de haut au milieu
+            // du sol (temple, rangée 9, x 14 à 16) n'en porte pas : l'élément y semblait flotter (revue P12 de #36).
+            if (ligne[x] !== '#' || terrain[y + 1]?.[x] !== '.' || terrain[y - 1]?.[x] !== '#') continue;
+            if (n++ % 2 === 0) poses.push({ x, y, nom: DECOR_TEMPLE[poses.length % DECOR_TEMPLE.length]!.nom });
         }
     });
     return poses;
+}
+
+/**
+ * Palette du temple de pierre (revue P12 de #36, 26/11) : les tuiles du plan « Temple des Racines » de la planche 02 sont
+ * vertes (mousse), le temple peint (fond-temple) est en pierre gris-bleu. Les formes des tuiles sont gardées et
+ * recolorées par carte de dégradé : la luminance de chaque pixel choisit sa couleur sur une rampe.
+ * - pierre (murs) : blocs de pierre de la planche 02 (moyenne rgb 141,154,167, teinte 210°) et pierre claire de
+ *   fond-temple, de l'ombre au reflet ;
+ * - dalle (sol) : briques du mur du fond de fond-temple (moyenne rgb 52,75,72, teinte 162-176°), assombries pour que
+ *   les murs ressortent (≥ 3:1).
+ */
+export const PALETTE_TEMPLE = {
+    pierre: [[44, 54, 70], [112, 126, 146], [160, 172, 188], [214, 222, 232]],
+    dalle: [[12, 16, 21], [26, 34, 41], [41, 53, 61], [60, 74, 82]]
+} as const satisfies Record<string, readonly (readonly [number, number, number])[]>;
+
+/** Carte de dégradé en place (RGBA) : luminance normalisée sur les pixels opaques, puis interpolation sur la rampe. */
+export function recolorer(pixels: Uint8ClampedArray, rampe: readonly (readonly [number, number, number])[]): void {
+    const lum = (i: number) => 0.2126 * pixels[i]! + 0.7152 * pixels[i + 1]! + 0.0722 * pixels[i + 2]!;
+    let min = Infinity, max = -Infinity;
+    for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3]! === 0) continue;
+        min = Math.min(min, lum(i)); max = Math.max(max, lum(i));
+    }
+    const etendue = max - min || 1;
+    for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3]! === 0) continue;
+        const v = (lum(i) - min) / etendue * (rampe.length - 1);
+        const k = Math.min(rampe.length - 2, Math.floor(v)), f = v - k;
+        for (let c = 0; c < 3; c++) pixels[i + c] = Math.round(rampe[k]![c]! * (1 - f) + rampe[k + 1]![c]! * f);
+    }
 }
