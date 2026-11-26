@@ -41,13 +41,13 @@ Autres commandes : `npm run lint` (oxlint + ESLint), `npm run typecheck`, `npm r
 
 ## Licence
 
-Code sous licence MIT ([LICENSE](LICENSE)). Les dessins de David Sevin sont réservés à ses jeux
-sous [`LicenseRef-David-Prive-Tous-Droits-Reserves`](LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt).
+Code sous licence MIT ([LICENSE](LICENSE)). Les dessins de Davy45270 et les images qui en dérivent sont sous
+licence [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt) : crédit « Davy45270 », partage dans les mêmes conditions.
 La provenance et les droits sont décrits dans [LICENSE-ASSETS.md](LICENSE-ASSETS.md) et [NOTICE.md](NOTICE.md).
 
 ## Images et atlas
 
-Les illustrations du jeu viennent des planches de David Sevin. Les tables de découpe et les manifestes
+Les illustrations du jeu viennent des planches de Davy45270. Les tables de découpe et les manifestes
 sont dans `assets/` et les PNG de référence dans `assets/export/`. Le jeu charge les WebP quasi sans perte
 et leurs métadonnées dans `public/assets/`. Pour régénérer les exports, fournir le dossier des planches
 via `PLANCHES=/chemin/vers/les/planches python3 tools/assets/decouper.py` dans un espace de travail de

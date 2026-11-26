@@ -1,6 +1,6 @@
 # Lot 25 — Droits sur les dessins et fidélité des fonds
 
-Le lot part du commit `2a7ed97`, qui charge les tuiles Tiled depuis les ressources publiques. Les 26 tables de découpe, les 50 manifestes, la provenance et la liste des ressources attribuent les droits sur les dessins à David Sevin sous `LicenseRef-David-Prive-Tous-Droits-Reserves`. La publication est réservée à ses jeux. Le code reste sous MIT.
+Le lot part du commit `2a7ed97`, qui charge les tuiles Tiled depuis les ressources publiques. Les 26 tables de découpe, les 50 manifestes, la provenance et la liste des ressources attribuent les droits sur les dessins à Davy45270 sous `CC-BY-SA-4.0`. La publication est réservée à ses jeux. Le code reste sous MIT.
 
 ## Fichiers modifiés
 
@@ -104,10 +104,10 @@ Mutation temporaire du champ `licence` de `assets/source/m01-fonds.decoupe.json`
 $ npx vitest run tests/unit/licence-dessins.test.ts -t 'toutes les déclarations'
 Test Files  1 failed (1)
      Tests  1 failed | 6 skipped (7)
-assets/source/m01-fonds.decoupe.json : licence LicenseRef-David-Prive-Tous-Droits-Reserves requise
+assets/source/m01-fonds.decoupe.json : licence CC-BY-SA-4.0 requise
 
 $ npm run check:licenses
-assets/source/m01-fonds.decoupe.json : licence LicenseRef-David-Prive-Tous-Droits-Reserves requise
+assets/source/m01-fonds.decoupe.json : licence CC-BY-SA-4.0 requise
 ```
 
 Les deux commandes ont rendu le code 1 sur la mutation et le code 0 après restauration. Une première passe a aussi repéré l’empreinte périmée de la table Tiled dans l’inventaire. Le recalcul a rétabli les trois tests d’intégrité concernés.

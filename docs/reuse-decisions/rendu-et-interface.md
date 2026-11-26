@@ -34,8 +34,8 @@ testée en unitaire.
 
 | Candidat | Licence | Constat |
 |---|---|---|
-| Caméra et redimensionnement Phaser, panneaux HTML/CSS avec les atlas livrés | MIT pour Phaser, `LicenseRef-David-Prive-Tous-Droits-Reserves` pour les découpes | Le fond et les sprites partagent la même projection. Les commandes conservent leurs libellés et le focus natif. |
-| Interface peinte dans Phaser | MIT pour Phaser, `LicenseRef-David-Prive-Tous-Droits-Reserves` pour les découpes | Le focus, les cibles tactiles et les libellés nécessiteraient une interface HTML parallèle. |
+| Caméra et redimensionnement Phaser, panneaux HTML/CSS avec les atlas livrés | MIT pour Phaser, `CC-BY-SA-4.0` pour les découpes | Le fond et les sprites partagent la même projection. Les commandes conservent leurs libellés et le focus natif. |
+| Interface peinte dans Phaser | MIT pour Phaser, `CC-BY-SA-4.0` pour les découpes | Le focus, les cibles tactiles et les libellés nécessiteraient une interface HTML parallèle. |
 
 La caméra Phaser suit le sprite du héros dans les limites du fond projeté. Le combat recadre ses deux camps
 selon le format de la fenêtre. L'interface HTML réemploie les sprites découpés des atlas via `spriteImage`.

@@ -1,6 +1,6 @@
 # Provenance des illustrations
 
-Les planches de référence sont les PNG attribués à David Sevin dans
+Les planches de référence sont les PNG attribués à Davy45270 dans
 `assets/provenance.json`. L’empreinte de chaque planche, la boîte de découpe, l’ancrage
 et les transformations accompagnent les cadres. Les illustrations sources restent
 dans le dossier des planches et ne sont pas incorporées au dépôt. Le dossier
@@ -28,7 +28,7 @@ Aseprite avec `-b --script-param manifeste=...` (JSON dans
 `--script-param sortie=...` (chemin du projet) et
 `--script tools/assets/projet-animation.lua`.
 
-Les trois planches dédiées de David Sevin mesurent 1774 × 887. Chaque table
+Les trois planches dédiées de Davy45270 mesurent 1774 × 887. Chaque table
 décrit 19 découpes et garde la licence de la planche 02.
 
 | Table | Planche | SHA-256 |
@@ -80,12 +80,12 @@ d’exécution du jeu.
 
 | Fichiers | Provenance et licence |
 | --- | --- |
-| `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de David Sevin (MIT pour les instructions de découpe, illustrations sous `LicenseRef-David-Prive-Tous-Droits-Reserves`) |
-| `assets/manifests/*.json` | Manifestes produits par `tools/assets/decouper.py` à partir des tables (`LicenseRef-David-Prive-Tous-Droits-Reserves`) |
-| `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`LicenseRef-David-Prive-Tous-Droits-Reserves`) |
-| `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`LicenseRef-David-Prive-Tous-Droits-Reserves`) |
-| `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `LicenseRef-David-Prive-Tous-Droits-Reserves`. |
-| `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`LicenseRef-David-Prive-Tous-Droits-Reserves`). |
+| `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de Davy45270 (MIT pour les instructions de découpe, illustrations sous `CC-BY-SA-4.0`) |
+| `assets/manifests/*.json` | Manifestes produits par `tools/assets/decouper.py` à partir des tables (`CC-BY-SA-4.0`) |
+| `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`CC-BY-SA-4.0`) |
+| `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
+| `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `CC-BY-SA-4.0`. |
+| `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`CC-BY-SA-4.0`). |
 | `assets/liste-assets.json`, `assets/provenance.json` | Inventaires du projet (MIT pour les métadonnées) |
 
 La palette déclarée par un manifeste est celle de sa planche, conservée en couleurs directes. Le statut
@@ -93,7 +93,7 @@ du manifeste est issu de sa table. Les atlas livrés sont marqués `provisoire` 
 finale de leurs sources. Un manifeste `final` exige une source déclarée `final`.
 Les PNG redessinés suivent la même règle dans la liste de livraison et dans leur provenance.
 
-Le premier cercle du village utilise vingt et une planches PNG de David Sevin
+Le premier cercle du village utilise vingt et une planches PNG de Davy45270
 datées du 21 novembre 2026. Les vingt-deux atlas fournissent sept bâtiments et
 accès, onze cadres de mobilier, douze animations de quatre cadres, deux dalles
 et quatre éléments de lisière. Les cadres de `v2-place`, du cochon moine soigneur

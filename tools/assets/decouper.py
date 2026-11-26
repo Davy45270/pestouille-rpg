@@ -294,7 +294,7 @@ def nettoyer_contour_opaque(rendu):
     rendu.putalpha(ImageChops.multiply(opaque, opaque.filter(ImageFilter.RankFilter(3, 7))))
 
 
-LICENCE_DESSINS = "LicenseRef-David-Prive-Tous-Droits-Reserves"
+LICENCE_DESSINS = "CC-BY-SA-4.0"
 
 
 def verifier_licence(table):

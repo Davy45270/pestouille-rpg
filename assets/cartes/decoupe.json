@@ -1,6 +1,6 @@
 {
   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
-  "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+  "licence": "CC-BY-SA-4.0",
   "taille": 16,
   "tuiles": [
     { "nom": "village-sol", "x": 795, "y": 573 },

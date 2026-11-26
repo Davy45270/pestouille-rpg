@@ -29,7 +29,7 @@ describe('ressources de l’interface', () => {
             expect(nextY - y).toBeCloseTo(cellHeight);
         }
     });
-    it('[E927][E013] les images des planches sont attribuées sous licence LicenseRef-David-Prive-Tous-Droits-Reserves', () => { expect(checks.licences).toEqual([]); });
+    it('[E927][E013] les images des planches sont attribuées sous licence CC-BY-SA-4.0', () => { expect(checks.licences).toEqual([]); });
     it('[E1046] les fichiers livrés ont des empreintes exactes dans les deux sens', () => { expect(checks.empreintes).toEqual([]); });
     it('[E927][E941][E264] chaque cadre a une provenance dans son atlas', () => { expect(checks.provenance).toEqual([]); });
     it('[E932][E289] tous les manifestes respectent le contrat minimal', () => { expect(checks.manifestes).toEqual([]); });

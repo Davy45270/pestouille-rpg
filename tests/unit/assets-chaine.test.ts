@@ -123,7 +123,7 @@ describe('contrat minimal des manifestes', () => {
         for (const key of keys) {
             const m = manifest(key);
             expect([m.schemaVersion, m.id], key).toEqual([1, `pestouille.${key}`]);
-            expect(m.license, key).toBe('LicenseRef-David-Prive-Tous-Droits-Reserves');
+            expect(m.license, key).toBe('CC-BY-SA-4.0');
             expect(m.source, key).toBe(`assets/source/${key}.decoupe.json`);
         }
     });
@@ -160,11 +160,11 @@ describe('contrat minimal des manifestes', () => {
             expect(p, `${key}/${id}`).toBeDefined();
             expect(['planche', 'dérivé'], `${key}/${id}`).toContain(p!.origine);
             expect(p!.transformations, `${key}/${id}`).toContain('atlas json-hash');
-            expect([p!.licence, planches.has(p!.planche_sha256)], `${key}/${id}`).toEqual(['LicenseRef-David-Prive-Tous-Droits-Reserves', true]);
+            expect([p!.licence, planches.has(p!.planche_sha256)], `${key}/${id}`).toEqual(['CC-BY-SA-4.0', true]);
         }
-        for (const p of provenance.assets.filter(e => e.origine.startsWith('redessiné'))) expect(p.licence).toBe('LicenseRef-David-Prive-Tous-Droits-Reserves');
-        expect(readFileSync('LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt', 'utf8')).toMatch(/Tous droits réservés/);
-        expect(readFileSync('NOTICE.md', 'utf8')).toMatch(/LicenseRef-David-Prive-Tous-Droits-Reserves/);
+        for (const p of provenance.assets.filter(e => e.origine.startsWith('redessiné'))) expect(p.licence).toBe('CC-BY-SA-4.0');
+        expect(readFileSync('LICENSES/CC-BY-SA-4.0.txt', 'utf8')).toMatch(/^Attribution-ShareAlike 4\.0 International\n/);
+        expect(readFileSync('NOTICE.md', 'utf8')).toMatch(/CC-BY-SA-4.0/);
         const documentation = readFileSync('docs/content-provenance/illustrations.md', 'utf8');
         for (const [outil, licence] of [
             ['Aseprite', 'EULA Aseprite'], ['ImageMagick', 'ImageMagick'], ['rembg', 'MIT'], ['oxipng', 'MIT'],
@@ -348,7 +348,7 @@ describe('export Aseprite et intégration Phaser', () => {
                     atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
                     palette: t.planche, status: t.status,
                     directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
-                    pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'LicenseRef-David-Prive-Tous-Droits-Reserves',
+                    pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-SA-4.0',
                     ...(t.variantes && { variantes: t.variantes }),
                     ...(transformations && { transformations })
                 });
