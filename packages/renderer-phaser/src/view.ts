@@ -479,8 +479,12 @@ export class GameView extends Phaser.Scene {
             });
         }
 
-        // Carte éditée : les murs ajoutés, absents de l'illustration, sont dessinés (bloc de pierre des planches).
+        // Carte éditée : les murs absents de l'illustration sont dessinés (bloc de pierre des planches). Hors du village,
+        // l'illustration montre déjà les murs d'origine : seuls les ajoutés. Au village édité, le décor d'origine est
+        // retiré (dessinerVillage) : tous les murs, sinon le joueur bute sur des cases qui ressemblent à du sol.
         for (const mur of tiled.getObjectLayer('obstacles')?.objects ?? []) {
+            const ajoute = (mur.properties as { name: string; value: unknown }[] | undefined)?.find(p => p.name === 'ajoute')?.value !== false;
+            if (!auVillage && !ajoute) continue;
             const [mx, my] = point({ x: (mur.x ?? 0) / tiled.tileWidth, y: (mur.y ?? 0) / tiled.tileHeight });
             this.sprite('bloc-pierre', mx, my + cellHeight * 0.15, Math.min(cellWidth, cellHeight) * 1.05).setDepth(my);
         }
