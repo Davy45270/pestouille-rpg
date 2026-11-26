@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
 // Les dessins sont crédités « Davy45270 », jamais sous le nom complet de leur auteur, et la licence privée
@@ -13,7 +13,20 @@ const ANCIENNE_LICENCE = ['LicenseRef', 'David', 'Prive'].join('-');
 export const estNomComplet = (texte: string): boolean =>
     createHash('sha256').update(texte.split(/\s+/u).filter(Boolean).join(' ').toLowerCase()).digest('hex') === EMPREINTE_NOM_COMPLET;
 
-const fichiers = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+// Les fichiers suivis par git ; hors dépôt git (copie au commit de la barrière qualité, `git archive`), tout
+// l'arbre sauf les dossiers produits ou installés.
+const PRODUITS = /^(?:node_modules|\.git|dist|test-results|playwright-report|coverage|\.qualite|blob-report)(?:\/|$)|\/node_modules\//u;
+const suivis = (): string[] | undefined => {
+    try {
+        return execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\0').filter(Boolean);
+    } catch {
+        return undefined;
+    }
+};
+const fichiers = suivis() ?? readdirSync('.', { recursive: true, withFileTypes: true })
+    .filter(e => e.isFile())
+    .map(e => `${e.parentPath}/${e.name}`.replace(/^\.\//u, ''))
+    .filter(f => !PRODUITS.test(f));
 const textes = fichiers.flatMap(f => {
     const octets = readFileSync(f);
     return octets.includes(0) ? [] : [[f, octets.toString('utf8')] as const];
