@@ -109,3 +109,20 @@ test('[dialogue] contre-épreuve : un portrait d’Aubépin de 200 px en 1280×8
     expect(m.portraitPx, 'portrait réduit à 200 px').toBeLessThanOrEqual(201);
     expect(() => { verifier(m, '1280×800', 'contre-épreuve'); }).toThrow(/part du portrait/u);
 });
+
+// Verdict P12 du 26/11 (sha b6b7ae4) : en 1280×800, le texte du panneau de dialogue était minuscule ; l'exclusion du zoom
+// décidée dans #32 est refusée. Les paroles suivent --echelle-ui (×1,5 dès 1000×680, ×2 dès 1500×950) ; les téléphones
+// ne bougent pas. Taille affichée = taille calculée × zoom effectif. Au sha b6b7ae4 : 20 px en 1280×800 (rouge).
+for (const [largeur, hauteur, attendu] of [[1280, 800, 1.5], [1600, 1000, 2], [412, 488, 1], [390, 844, 1], [360, 740, 1]] as const) {
+    test(`[dialogue] ${largeur}×${hauteur} : paroles à l'échelle ×${attendu} de l'interface`, async ({ page }) => {
+        await page.setViewportSize({ width: largeur, height: hauteur });
+        await ouvrir(page, ecran('dialogue'));
+        const { taille, base } = await page.locator('#fiche[data-ecran="dialogue"] .dialogue .paroles').first().evaluate(el => ({
+            taille: parseFloat(getComputedStyle(el).fontSize) * el.currentCSSZoom,
+            base: parseFloat(getComputedStyle(document.documentElement).fontSize)
+        }));
+        // 1,25 rem au bureau, 1 rem et plus au téléphone : on compare au rem pour rester indépendant du réglage de texte.
+        expect(taille / base, `paroles affichées à ${taille.toFixed(1)} px`).toBeGreaterThanOrEqual(attendu === 1 ? 1 : 1.25 * attendu - .01);
+        if (attendu === 1) expect(await page.locator('#fiche[data-ecran="dialogue"] .parchemin-dialogue').evaluate(el => el.currentCSSZoom)).toBe(1);
+    });
+}
