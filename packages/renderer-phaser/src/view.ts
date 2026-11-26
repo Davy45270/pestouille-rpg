@@ -48,6 +48,8 @@ export class GameView extends Phaser.Scene {
     private coffresOuverts = new Set<string>();
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
     private cameraFrame: (() => void) | undefined;
+    /** Point fixe suivi par la caméra pendant un rejeu en boucle : la case d'arrivée du meneur. */
+    private ancreRejeu: Phaser.GameObjects.Zone | undefined;
     private projection: ReturnType<typeof mapProjection> | undefined;
     private cible: { at: TilePoint; ok: boolean } | undefined;
     /** Repère de la case visée, dessiné par l'habillage (la vue ne dessine que des sprites). Coordonnées caméra. */
@@ -603,6 +605,7 @@ export class GameView extends Phaser.Scene {
             // Les cadres directionnels peuvent déborder de la case réservée de la rangée.
             if (sprite.displayWidth > heroSize) sprite.displayWidth = heroSize;
         };
+        const arrivees = new Map<Phaser.GameObjects.Sprite, { x: number; y: number }>();
         s.party.forEach((member, index) => {
             const place = placeDe(index);
             const targetX = formation.x(index), targetY = place ? place.y : rowY;
@@ -617,6 +620,7 @@ export class GameView extends Phaser.Scene {
                 this.partySprites.set(member.id, hero);
             }
             const sprite = hero.setDepth(targetY);
+            arrivees.set(sprite, { x: targetX, y: targetY });
             dimensionner(sprite, Boolean(pose));
             if (pose) sprite.setFlipX(pose.flip);
             const idle = region === 'temple'
@@ -658,6 +662,13 @@ export class GameView extends Phaser.Scene {
         });
         const leader = this.partySprites.get(this.gameData.presentation?.leader ?? s.party[0]?.id ?? '') ?? this.partySprites.values().next().value;
         if (!leader) return;
+        // Rejeu en boucle (marche, trajet, course : le pas se rejoue sans fin pour la revue) : la caméra suit la case
+        // d'arrivée du meneur, pas sa silhouette, sinon tout le décor oscille avec le pas (30 à 45 px en 1280×800 sur
+        // ouverture-coffre, 26/11). En jeu, le pas ne se joue qu'une fois et la caméra suit le meneur comme avant.
+        const arrivee = this.boucleRejeu ? arrivees.get(leader) : undefined;
+        const suivi: Phaser.GameObjects.Components.Transform = arrivee
+            ? (this.ancreRejeu = (this.ancreRejeu?.active ? this.ancreRejeu : this.add.zone(0, 0, 1, 1)).setPosition(arrivee.x, arrivee.y))
+            : leader;
         // En file (hors du village), la caméra vise Pestouille : ce qui est devant lui reste à l'écran, les suiveurs derrière.
         const groupCenter = places ? formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) : (formation.x(0) + formation.x(s.party.length - 1)) / 2;
         const followingOffset = formation.x(s.party.findIndex(member => this.partySprites.get(member.id) === leader)) - groupCenter;
@@ -722,8 +733,8 @@ export class GameView extends Phaser.Scene {
                 viseX = borne((cadreFile.gauche + cadreFile.droite) / 2, zoneDevant.droite - demiL, zoneDevant.gauche + demiL) - x;
                 viseY = borne((cadreFile.haut + cadreFile.bas) / 2, zoneDevant.bas - demiH, zoneDevant.haut + demiH) - piedY;
             }
-            if (this.reduced) camera.centerOn(groupCenter + viseX, leader.y + viseY - decal);
-            else camera.startFollow(leader, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset - viseX, -viseY + decal);
+            if (this.reduced) camera.centerOn(groupCenter + viseX, suivi.y + viseY - decal);
+            else camera.startFollow(suivi, this.game.renderer.type === Phaser.WEBGL, 1, 1, followingOffset - viseX, -viseY + decal);
         };
     }
 
