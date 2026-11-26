@@ -4,7 +4,7 @@ Point de départ `f241a67` sur `main`. Le souffle choisit la pose sur l’axe do
 
 ## Découpe et budget
 
-La traînée `trainee-souffle` vient de la rangée du souffle de `Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png`. La boîte `53 × 31 + 801 + 130` est en largeur, hauteur, x, y. La marge de 2 px et l’ancre centrale de la table donnent un cadre de 57 × 35 px. La chaîne `tools/assets/decouper.py p02-pestouille` conserve l’alpha de la planche. La provenance porte la licence `LicenseRef-David-Prive-Tous-Droits-Reserves`.
+La traînée `trainee-souffle` vient de la rangée du souffle de `Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png`. La boîte `53 × 31 + 801 + 130` est en largeur, hauteur, x, y. La marge de 2 px et l’ancre centrale de la table donnent un cadre de 57 × 35 px. La chaîne `tools/assets/decouper.py p02-pestouille` conserve l’alpha de la planche. La provenance porte la licence `CC-BY-SA-4.0`.
 
 Sortie de `verifier-decoupe.py` au seuil de 0,02 sur l’atlas PNG de référence.
 

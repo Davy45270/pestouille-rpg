@@ -159,7 +159,7 @@
   "sprite-pestouille-vol-c",
   "sprite-trainee-souffle"
  ],
- "license": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+ "license": "CC-BY-SA-4.0",
  "variantes": {
   "south": {
    "atlas": "pestouille-south"

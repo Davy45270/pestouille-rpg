@@ -1,6 +1,6 @@
 # Lot 12 — Pestouille de face et de dos
 
-Pestouille se tourne vers le bas, le haut, la droite ou la gauche lorsqu’il marche. Le combat conserve la dernière orientation d’exploration. La face et le dos ajoutent 38 dessins de David Sevin, dont les flammes et les effets de blessure intégrés aux cadres. Les 19 cadres de chaque vue suivent les cadences ci-dessous.
+Pestouille se tourne vers le bas, le haut, la droite ou la gauche lorsqu’il marche. Le combat conserve la dernière orientation d’exploration. La face et le dos ajoutent 38 dessins de Davy45270, dont les flammes et les effets de blessure intégrés aux cadres. Les 19 cadres de chaque vue suivent les cadences ci-dessous.
 
 | Animation | Face et dos | Cadres par direction de profil |
 |---|---:|---:|
@@ -15,12 +15,12 @@ Pestouille se tourne vers le bas, le haut, la droite ou la gauche lorsqu’il ma
 
 ## Sources et découpe
 
-| Table | Source de David Sevin, 1280×640 | Empreinte SHA-256 vérifiée |
+| Table | Source de Davy45270, 1280×640 | Empreinte SHA-256 vérifiée |
 |---|---|---|
 | `assets/source/pestouille-south.decoupe.json` | `Pestouille_RPG_Animations_Face_HL541.jpg` | `299fdcf49919bfc03e89fd0b00a42025fe01d3375f45cc752782ca6ea0f5cf4f` |
 | `assets/source/pestouille-north.decoupe.json` | `Pestouille_RPG_Animations_Dos_HL541.jpg` | `d7681794f138a12c7e7f889c6fa10d0e5d8128c1e464cc662b040a903aaf21fa` |
 
-Les bornes ont été relevées image par image sur les deux JPEG. Pour chaque figure, la boîte est le plus petit rectangle des pixels à `max(R,G,B) ≥ 32` autour du dessin et de ses effets. Les tables précisent le sommet et le centre du corps quand un effet fausse les bornes. Les 38 dessins sont des découpes attribuées à David Sevin sous `LicenseRef-David-Prive-Tous-Droits-Reserves`.
+Les bornes ont été relevées image par image sur les deux JPEG. Pour chaque figure, la boîte est le plus petit rectangle des pixels à `max(R,G,B) ≥ 32` autour du dessin et de ses effets. Les tables précisent le sommet et le centre du corps quand un effet fausse les bornes. Les 38 dessins sont des découpes attribuées à Davy45270 sous `CC-BY-SA-4.0`.
 
 La méthode `noir-jpeg` forme un masque au seuil 36 sur le JPEG. Un remplissage depuis l’extérieur distingue le fond noir de l’encre enfermée, notamment les pupilles. La réduction BOX tient compte de l’alpha. Le masque final retient les pixels couverts à moitié ou plus et retire du bord exposé ceux de luminosité maximale inférieure à 40. L’encodage WebP sans perte préserve les pixels du contour. La comparaison côte à côte avec les JPEG sur fond de contrôle a montré les pupilles pleines, le contour brun, les flammes, l’étoile, la spirale et les petits traits.
 

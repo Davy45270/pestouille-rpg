@@ -4,7 +4,7 @@
 
 | Candidat | Licence | Application |
 |---|---|---|
-| Panneau DOM de Pestouille et fonction `spriteImage` | MIT, illustrations de David sous `LicenseRef-David-Prive-Tous-Droits-Reserves` | Conserve les commandes, leurs noms accessibles et la restauration du focus. CSS Grid place les portraits, les jauges et les panneaux. |
+| Panneau DOM de Pestouille et fonction `spriteImage` | MIT, illustrations de David sous `CC-BY-SA-4.0` | Conserve les commandes, leurs noms accessibles et la restauration du focus. CSS Grid place les portraits, les jauges et les panneaux. |
 | Rendu des contrôles dans Phaser | MIT | Le canevas sait placer les combattants. Les contrôles et les textes nécessiteraient un second arbre accessible et une gestion de focus supplémentaire. |
 
 ## Choix

@@ -26,11 +26,11 @@ export function reuseProblems(markdown: string, exists: (path: string) => boolea
 
 describe('documentation du dépôt', () => {
     it('[E1005][E1004][E1029][E012] fichiers OSS présents : README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, NOTICE, LICENSE, LICENSES/', () => {
-        for (const f of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'NOTICE.md', 'LICENSE', 'LICENSES/MIT.txt', 'LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt']) {
+        for (const f of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'NOTICE.md', 'LICENSE', 'LICENSES/MIT.txt', 'LICENSES/CC-BY-SA-4.0.txt']) {
             expect(existsSync(f), f).toBe(true);
         }
         expect(read('LICENSES/MIT.txt')).toBe(read('LICENSE'));
-        expect(read('LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt')).toMatch(/^LicenseRef-David-Prive-Tous-Droits-Reserves\n/);
+        expect(read('LICENSES/CC-BY-SA-4.0.txt')).toMatch(/^Attribution-ShareAlike 4\.0 International\n/);
         expect(read('NOTICE.md')).toContain('sbom/pestouille-rpg.cdx.json');
     });
     it('[E001] le titre complet identifie la page d’accueil et la PWA', () => {

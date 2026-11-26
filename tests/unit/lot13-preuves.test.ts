@@ -155,8 +155,8 @@ it('[E972] chaque fichier sous assets est attribué, licencié et couvert par la
         const valid = file === 'assets/provenance.json' || file === 'assets/liste-assets.json'
             ? docLine?.includes('MIT')
             : file === `assets/source/${key}.decoupe.json` || file === `assets/manifests/${key}.json` ? plan.length > 0
-                : dir === 'redessine' ? origins.some(entry => entry.source === file && entry.licence === 'LicenseRef-David-Prive-Tous-Droits-Reserves')
-                    : lock?.licence.length === 1 && lock.licence[0] === 'LicenseRef-David-Prive-Tous-Droits-Reserves' && lock.origine.length > 0 && lock.planches?.length
+                : dir === 'redessine' ? origins.some(entry => entry.source === file && entry.licence === 'CC-BY-SA-4.0')
+                    : lock?.licence.length === 1 && lock.licence[0] === 'CC-BY-SA-4.0' && lock.origine.length > 0 && lock.planches?.length
                         && lock.planches.every(planche => /^[a-f0-9]{64}$/.test(planche.sha256));
         if (!path.isFile() || !docLine || !valid) invalid.push(file);
     }
@@ -164,7 +164,7 @@ it('[E972] chaque fichier sous assets est attribué, licencié et couvert par la
     expect(checks.licences).toEqual([]);
     expect(checks.provenance).toEqual([]);
     expect(checks.empreintes).toEqual([]);
-    expect(origins.every(entry => entry.planche && /^[a-f0-9]{64}$/.test(entry.planche_sha256) && entry.licence === 'LicenseRef-David-Prive-Tous-Droits-Reserves')).toBe(true);
+    expect(origins.every(entry => entry.planche && /^[a-f0-9]{64}$/.test(entry.planche_sha256) && entry.licence === 'CC-BY-SA-4.0')).toBe(true);
     expect(lire('.woodpecker/checks.yml')).toMatch(/gitleaks git \. --no-banner --redact --exit-code 1/);
     expect(lire('.githooks/pre-commit')).toMatch(/git --pre-commit --staged --redact --no-banner --exit-code 1/);
 });

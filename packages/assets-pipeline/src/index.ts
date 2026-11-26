@@ -25,7 +25,7 @@ type Checks = Record<'empreintes' | 'licences' | 'manifestes' | 'tags' | 'cadres
 
 const publicPath = 'public/assets';
 const exportPath = 'assets/export';
-const drawingLicense = 'LicenseRef-David-Prive-Tous-Droits-Reserves';
+const drawingLicense = 'CC-BY-SA-4.0';
 const stableName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const validStatus = (status: string | undefined): boolean => status === 'provisoire' || status === 'final';
 // La planche Tiled est livrée en PNG, tandis que les atlas de sprites sont livrés en WebP.

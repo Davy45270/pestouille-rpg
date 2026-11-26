@@ -1,12 +1,12 @@
 # Avis
 
 Pestouille RPG — Les Chroniques des Sept Flammes
-Copyright (c) 2026 David Sevin
+Copyright (c) 2026 Davy45270
 
 - **Code** (tout fichier source, script, test et configuration) : licence MIT, voir [LICENSE](LICENSE) et
   [LICENSES/MIT.txt](LICENSES/MIT.txt).
-- **Images** (planches, sprites, atlas, icônes, tuiles et redessins) sous
-  [`LicenseRef-David-Prive-Tous-Droits-Reserves`](LICENSES/LicenseRef-David-Prive-Tous-Droits-Reserves.txt).
+- **Images** (planches, sprites, atlas, icônes, tuiles, textures et redessins) : dessins de Davy45270 sous licence
+  [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt), crédit « Davy45270 ».
   La provenance et le périmètre sont décrits dans [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 - **Textes et données de jeu** (`content/`) : originaux, sous licence MIT avec le code.
 

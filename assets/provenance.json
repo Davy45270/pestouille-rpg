@@ -33,7 +33,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-interface.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-barre-pm",
@@ -57,7 +57,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-interface.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-portrait-hud",
@@ -81,7 +81,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-interface.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-minicarte",
@@ -105,7 +105,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-interface.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-case-inventaire",
@@ -129,7 +129,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-interface.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-menu-competences",
@@ -153,7 +153,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-menu.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-menu-metiers",
@@ -177,7 +177,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-menu.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-menu-quetes",
@@ -201,7 +201,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-menu.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-menu-carte",
@@ -225,7 +225,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-menu.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-menu-options",
@@ -249,7 +249,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-menu.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-coffre",
@@ -273,7 +273,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-coffre-dore",
@@ -297,7 +297,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-cristal",
@@ -321,7 +321,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-panneau",
@@ -345,7 +345,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-levier",
@@ -369,7 +369,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-tonneau",
@@ -393,7 +393,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-interrupteur-mural",
@@ -417,7 +417,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-dalles",
@@ -441,7 +441,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-chaudron",
@@ -465,7 +465,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pot",
@@ -489,7 +489,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fleur-bleue",
@@ -513,7 +513,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-parchemin",
@@ -537,7 +537,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bloc-pierre",
@@ -561,7 +561,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-dalle-mousse",
@@ -585,7 +585,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bloc-pousser",
@@ -609,7 +609,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pont-bois",
@@ -633,7 +633,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-teleporteur",
@@ -657,7 +657,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-plaque-pression",
@@ -681,7 +681,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-cristal-socle",
@@ -705,7 +705,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-grille",
@@ -729,7 +729,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-guerrier",
@@ -753,7 +753,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-mage",
@@ -777,7 +777,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-pretre",
@@ -801,7 +801,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-eclaireur",
@@ -825,7 +825,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-artisan",
@@ -849,7 +849,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-alchimiste",
@@ -873,7 +873,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-barde",
@@ -897,7 +897,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-metier-sage",
@@ -921,7 +921,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-florifeu",
@@ -945,7 +945,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-sanglieron",
@@ -969,7 +969,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-givreloup",
@@ -993,7 +993,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-plumir",
@@ -1017,7 +1017,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-golemice",
@@ -1041,7 +1041,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-sage",
@@ -1065,7 +1065,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-villageoise",
@@ -1089,7 +1089,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-villageois",
@@ -1113,7 +1113,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-boulanger",
@@ -1137,7 +1137,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-fillette",
@@ -1161,7 +1161,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-garde",
@@ -1185,7 +1185,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-renard",
@@ -1209,7 +1209,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pnj-encapuchonne",
@@ -1233,7 +1233,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-personnages.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-portrait",
@@ -1257,7 +1257,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-portrait",
@@ -1281,7 +1281,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-portrait",
@@ -1305,7 +1305,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-portrait",
@@ -1329,7 +1329,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-logo",
@@ -1353,7 +1353,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-pose",
@@ -1377,7 +1377,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-redessine-eglantine-portrait",
@@ -1390,8 +1390,8 @@
    "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
    "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-redessine-nenuphine",
@@ -1404,8 +1404,8 @@
    "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
    "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-roncier",
@@ -1429,7 +1429,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-boss.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-golem-glace",
@@ -1453,7 +1453,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-boss.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-dragon-violet",
@@ -1477,7 +1477,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-boss.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-redessine-nenuphine-lotus",
@@ -1490,8 +1490,8 @@
    "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
    "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
    "atlas": "public/assets/e04-boss.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-pestouille-face",
@@ -1515,7 +1515,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-face",
@@ -1539,7 +1539,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-face",
@@ -1563,7 +1563,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-face",
@@ -1587,7 +1587,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-dos",
@@ -1611,7 +1611,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-dos",
@@ -1635,7 +1635,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-dos",
@@ -1659,7 +1659,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-dos",
@@ -1683,7 +1683,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-a",
@@ -1707,7 +1707,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-b",
@@ -1731,7 +1731,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-c",
@@ -1755,7 +1755,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-d",
@@ -1779,7 +1779,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-e",
@@ -1803,7 +1803,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-a",
@@ -1827,7 +1827,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-b",
@@ -1851,7 +1851,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-c",
@@ -1875,7 +1875,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-d",
@@ -1899,7 +1899,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-e",
@@ -1923,7 +1923,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-attaque-a",
@@ -1947,7 +1947,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-attaque-b",
@@ -1971,7 +1971,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-attaque-c",
@@ -1995,7 +1995,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-boule-de-feu",
@@ -2019,7 +2019,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-vol-a",
@@ -2043,7 +2043,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-vol-b",
@@ -2067,7 +2067,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-pose-cote",
@@ -2091,7 +2091,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-sommeil",
@@ -2115,7 +2115,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-rouge",
@@ -2139,7 +2139,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-bleue",
@@ -2163,7 +2163,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-verte",
@@ -2187,7 +2187,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-orange",
@@ -2211,7 +2211,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-cyan",
@@ -2235,7 +2235,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-violette",
@@ -2259,7 +2259,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-flamme-rose",
@@ -2283,7 +2283,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-competence-souffle",
@@ -2307,7 +2307,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-competence-griffe",
@@ -2331,7 +2331,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-competence-protection",
@@ -2355,7 +2355,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-competence-etincelle",
@@ -2379,7 +2379,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-commande-attaque",
@@ -2403,7 +2403,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-commande-objet",
@@ -2427,7 +2427,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-commande-defense",
@@ -2451,7 +2451,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-commande-fuite",
@@ -2475,7 +2475,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-chauve-souris",
@@ -2499,7 +2499,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-champignon",
@@ -2523,7 +2523,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-sanglier-epineux",
@@ -2547,7 +2547,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-plante-buisson",
@@ -2571,7 +2571,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-coffre-mimic",
@@ -2595,7 +2595,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-golem-pierre",
@@ -2619,7 +2619,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mage-sombre",
@@ -2643,7 +2643,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bete-ecarlate",
@@ -2667,7 +2667,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-loup-givre",
@@ -2691,7 +2691,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-oiseau-dore",
@@ -2715,7 +2715,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-monstres.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mini-pestouille",
@@ -2739,7 +2739,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mini-lila",
@@ -2763,7 +2763,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mini-borin",
@@ -2787,7 +2787,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mini-nox",
@@ -2811,7 +2811,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-attaque",
@@ -2835,7 +2835,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-boutons.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-competence",
@@ -2859,7 +2859,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-boutons.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-defense",
@@ -2883,7 +2883,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-boutons.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-objet",
@@ -2907,7 +2907,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-boutons.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-fuite",
@@ -2931,7 +2931,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-boutons.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-souche",
@@ -2955,7 +2955,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-ennemis.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fond-village",
@@ -2985,7 +2985,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "derive": "les villageois peints sont effacés (le jeu dessine ses PNJ par-dessus) ; aucune autre planche ne montre ce village sans personnage",
    "effacements": [
     {
@@ -3106,7 +3106,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "derive": "le petit dragon peint est effacé (le jeu dessine Pestouille par-dessus)",
    "effacements": [
     {
@@ -3179,7 +3179,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fond-combat-foret",
@@ -3640,7 +3640,7 @@
     }
    ],
    "controle": "verifier-decoupe.py : RMSE hors zones effacées (masquées), seuil 0,02",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-carte-monde",
@@ -3664,7 +3664,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-panneau-dialogue",
@@ -3688,7 +3688,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-cote-a",
@@ -3712,7 +3712,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-cote-b",
@@ -3736,7 +3736,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-cote-c",
@@ -3760,7 +3760,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-cote-d",
@@ -3784,7 +3784,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-cote-e",
@@ -3808,7 +3808,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-cote-f",
@@ -3832,7 +3832,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-cote-a",
@@ -3856,7 +3856,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-cote-b",
@@ -3880,7 +3880,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-cote-c",
@@ -3904,7 +3904,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-cote-d",
@@ -3928,7 +3928,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-cote-e",
@@ -3952,7 +3952,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-cote-f",
@@ -3976,7 +3976,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-cote-a",
@@ -4000,7 +4000,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-cote-b",
@@ -4024,7 +4024,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-cote-c",
@@ -4048,7 +4048,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-cote-d",
@@ -4072,7 +4072,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-cote-e",
@@ -4096,7 +4096,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-cote-a",
@@ -4120,7 +4120,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-cote-b",
@@ -4144,7 +4144,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-cote-c",
@@ -4168,7 +4168,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-cote-d",
@@ -4192,7 +4192,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-cote-e",
@@ -4216,7 +4216,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-cote-f",
@@ -4240,7 +4240,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-heros.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-epee",
@@ -4264,7 +4264,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouclier",
@@ -4288,7 +4288,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-armure",
@@ -4312,7 +4312,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-anneau",
@@ -4336,7 +4336,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-potion-rouge",
@@ -4360,7 +4360,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-potion-bleue",
@@ -4384,7 +4384,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-feuille",
@@ -4408,7 +4408,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-eclat-givre",
@@ -4432,7 +4432,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-cle",
@@ -4456,7 +4456,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-livre",
@@ -4480,7 +4480,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-grimoire",
@@ -4504,7 +4504,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-feuille-doree",
@@ -4528,7 +4528,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bourse",
@@ -4552,7 +4552,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-parchemin-quete",
@@ -4576,7 +4576,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mossling",
@@ -4600,7 +4600,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-mossling-fleuri",
@@ -4624,7 +4624,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-champignon-mignon",
@@ -4648,7 +4648,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-champignon-mignon-evolue",
@@ -4672,7 +4672,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lapin",
@@ -4696,7 +4696,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lapin-aile",
@@ -4720,7 +4720,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-sanglier-brun",
@@ -4744,7 +4744,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-sanglier-brun-evolue",
@@ -4768,7 +4768,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-redessine-eglantine-terrain",
@@ -4781,8 +4781,8 @@
    "planche": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",
    "planche_sha256": "4170a3672ad5c3e802b51a4eddf6a7c9c0c194c275ba41799444a82bf9d3c477",
    "atlas": "public/assets/m02-creatures.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-fond-campement",
@@ -4806,7 +4806,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fond-combat-roncier",
@@ -4831,7 +4831,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m02-fonds.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "derive": "Roncier et quatre héros peints effacés par clonage sur la même planche, avec des sources du sol dans la clairière aux slimes",
    "effacements": [
     {
@@ -5563,7 +5563,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-plume",
@@ -5587,7 +5587,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bottes",
@@ -5611,7 +5611,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-anneau-argent",
@@ -5635,7 +5635,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-redessine-flammeche-pleine",
@@ -5648,8 +5648,8 @@
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-redessine-flammeche-vide",
@@ -5662,8 +5662,8 @@
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-redessine-cristal-luciole",
@@ -5676,8 +5676,8 @@
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-redessine-fronde-lianes",
@@ -5690,8 +5690,8 @@
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-redessine-graine-petard",
@@ -5704,8 +5704,8 @@
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "atlas": "public/assets/p02-objets.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
-   "auteur": "redessin dans le style des planches de David Sevin"
+   "licence": "CC-BY-SA-4.0",
+   "auteur": "redessin dans le style des planches de Davy45270"
   },
   {
    "id": "sprite-pestouille-marche-a",
@@ -5729,7 +5729,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-b",
@@ -5753,7 +5753,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-c",
@@ -5777,7 +5777,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-marche-d",
@@ -5801,7 +5801,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-a",
@@ -5825,7 +5825,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-b",
@@ -5849,7 +5849,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-c",
@@ -5873,7 +5873,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-course-d",
@@ -5897,7 +5897,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-vol-a",
@@ -5921,7 +5921,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-vol-b",
@@ -5945,7 +5945,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-vol-c",
@@ -5969,7 +5969,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-attaque-a",
@@ -5993,7 +5993,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-attaque-b",
@@ -6017,7 +6017,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-attaque-c",
@@ -6041,7 +6041,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-souffle",
@@ -6065,7 +6065,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-trainee-souffle",
@@ -6089,7 +6089,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-boule-de-feu",
@@ -6113,7 +6113,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-degats-a",
@@ -6137,7 +6137,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-degats-b",
@@ -6161,7 +6161,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-victoire-a",
@@ -6185,7 +6185,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-victoire-b",
@@ -6209,7 +6209,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-repos-a",
@@ -6233,7 +6233,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-repos-b",
@@ -6257,7 +6257,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-expression-joie",
@@ -6281,7 +6281,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-expression-mefiance",
@@ -6305,7 +6305,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-expression-surprise",
@@ -6329,7 +6329,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-expression-colere",
@@ -6353,7 +6353,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-expression-bouderie",
@@ -6377,7 +6377,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-expression-sommeil",
@@ -6401,7 +6401,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/p02-pestouille.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-menu-objets",
@@ -6425,7 +6425,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-menu.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-commande-competence",
@@ -6449,7 +6449,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-icones.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-idle-a",
@@ -6472,7 +6472,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-idle-b",
@@ -6495,7 +6495,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-idle-c",
@@ -6518,7 +6518,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-idle-d",
@@ -6541,7 +6541,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-walk-a",
@@ -6564,7 +6564,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-walk-b",
@@ -6587,7 +6587,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-walk-c",
@@ -6610,7 +6610,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-walk-d",
@@ -6633,7 +6633,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-walk-e",
@@ -6656,7 +6656,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-walk-f",
@@ -6679,7 +6679,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-attack-a",
@@ -6702,7 +6702,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-attack-b",
@@ -6725,7 +6725,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-attack-c",
@@ -6748,7 +6748,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-attack-d",
@@ -6771,7 +6771,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-attack-e",
@@ -6794,7 +6794,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-attack-f",
@@ -6817,7 +6817,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-hurt-a",
@@ -6840,7 +6840,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-hurt-b",
@@ -6863,7 +6863,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-north-hurt-c",
@@ -6886,7 +6886,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-north.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-idle-a",
@@ -6910,7 +6910,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-idle-b",
@@ -6934,7 +6934,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-idle-c",
@@ -6958,7 +6958,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-idle-d",
@@ -6982,7 +6982,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-walk-a",
@@ -7006,7 +7006,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-walk-b",
@@ -7030,7 +7030,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-walk-c",
@@ -7054,7 +7054,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-walk-d",
@@ -7078,7 +7078,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-walk-e",
@@ -7102,7 +7102,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-walk-f",
@@ -7126,7 +7126,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-attack-a",
@@ -7150,7 +7150,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-attack-b",
@@ -7174,7 +7174,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-attack-c",
@@ -7198,7 +7198,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-attack-d",
@@ -7222,7 +7222,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-attack-e",
@@ -7246,7 +7246,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-attack-f",
@@ -7270,7 +7270,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-hurt-a",
@@ -7294,7 +7294,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-hurt-b",
@@ -7318,7 +7318,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-south-hurt-c",
@@ -7342,7 +7342,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-south.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-idle-a",
@@ -7365,7 +7365,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-idle-b",
@@ -7388,7 +7388,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-idle-c",
@@ -7411,7 +7411,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-idle-d",
@@ -7434,7 +7434,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-walk-a",
@@ -7457,7 +7457,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-walk-b",
@@ -7480,7 +7480,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-walk-c",
@@ -7503,7 +7503,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-walk-d",
@@ -7526,7 +7526,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-walk-e",
@@ -7549,7 +7549,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-walk-f",
@@ -7572,7 +7572,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-attack-a",
@@ -7595,7 +7595,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-attack-b",
@@ -7618,7 +7618,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-attack-c",
@@ -7641,7 +7641,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-attack-d",
@@ -7664,7 +7664,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-attack-e",
@@ -7687,7 +7687,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-attack-f",
@@ -7710,7 +7710,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-hurt-a",
@@ -7733,7 +7733,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-hurt-b",
@@ -7756,7 +7756,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-east-hurt-c",
@@ -7779,7 +7779,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/pestouille-east.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-aubepin-portrait",
@@ -7803,7 +7803,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/m01-dialogue.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-oui",
@@ -7827,7 +7827,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-bouton-non",
@@ -7851,7 +7851,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "village-sol",
@@ -7870,7 +7870,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "village-sol-variante",
@@ -7889,7 +7889,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "village-mur",
@@ -7908,7 +7908,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "foret-sol",
@@ -7927,7 +7927,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "foret-sol-variante",
@@ -7946,7 +7946,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "foret-mur",
@@ -7965,7 +7965,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "temple-sol",
@@ -7984,7 +7984,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "temple-sol-variante",
@@ -8003,7 +8003,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "temple-mur",
@@ -8022,7 +8022,7 @@
    ],
    "source": "assets/cartes/decoupe.json",
    "atlas": "assets/cartes/tuiles.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-arbre",
@@ -8048,7 +8048,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-arbre-village.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-barriere",
@@ -8074,7 +8074,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-arbre-village.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-souche",
@@ -8100,7 +8100,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-arbre-village.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-dalle-grise",
@@ -8126,7 +8126,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-arbre-village.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-armurier",
@@ -8152,7 +8152,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-armurier.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-auberge",
@@ -8178,7 +8178,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-auberge.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-forgeron",
@@ -8204,7 +8204,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-forgeron.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-herboriste",
@@ -8230,7 +8230,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-herboriste.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-maison-paysan",
@@ -8256,7 +8256,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-maison-paysan.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-dalle-ronde",
@@ -8282,7 +8282,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place-sol.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-dalle-carree",
@@ -8308,7 +8308,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place-sol.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fontaine",
@@ -8334,7 +8334,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     117,
     117
@@ -8364,7 +8364,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     101,
     101
@@ -8394,7 +8394,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     120,
     120
@@ -8424,7 +8424,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     108,
     108
@@ -8454,7 +8454,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     108,
     108
@@ -8484,7 +8484,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     105,
     105
@@ -8514,7 +8514,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     98,
     98
@@ -8544,7 +8544,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     128,
     128
@@ -8574,7 +8574,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     113,
     113
@@ -8604,7 +8604,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     73,
     73
@@ -8634,7 +8634,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-place.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     78,
     78
@@ -8664,7 +8664,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     88,
     88
@@ -8694,7 +8694,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     88,
     88
@@ -8724,7 +8724,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     88,
     88
@@ -8754,7 +8754,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     88,
     88
@@ -8784,7 +8784,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     95,
     95
@@ -8814,7 +8814,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     95,
     95
@@ -8844,7 +8844,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     95,
     95
@@ -8874,7 +8874,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves",
+   "licence": "CC-BY-SA-4.0",
    "dimensions_cadre": [
     95,
     95
@@ -8904,7 +8904,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-enfant-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-enfant-renard-bas-repos-b",
@@ -8930,7 +8930,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-enfant-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-enfant-renard-bas-repos-c",
@@ -8956,7 +8956,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-enfant-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-enfant-renard-bas-repos-d",
@@ -8982,7 +8982,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-enfant-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-renard-bas-repos-a",
@@ -9008,7 +9008,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-renard-bas-repos-b",
@@ -9034,7 +9034,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-renard-bas-repos-c",
@@ -9060,7 +9060,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-renard-bas-repos-d",
@@ -9086,7 +9086,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-zebre-bas-repos-a",
@@ -9112,7 +9112,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-zebre-bas-repos-b",
@@ -9138,7 +9138,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-zebre-bas-repos-c",
@@ -9164,7 +9164,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-garde-zebre-bas-repos-d",
@@ -9190,7 +9190,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-garde-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-girafe-barde-bas-repos-a",
@@ -9216,7 +9216,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-girafe-barde.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-girafe-barde-bas-repos-b",
@@ -9242,7 +9242,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-girafe-barde.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-girafe-barde-bas-repos-c",
@@ -9268,7 +9268,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-girafe-barde.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-girafe-barde-bas-repos-d",
@@ -9294,7 +9294,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-girafe-barde.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-medecin-zebre-bas-repos-a",
@@ -9320,7 +9320,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-medecin-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-medecin-zebre-bas-repos-b",
@@ -9346,7 +9346,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-medecin-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-medecin-zebre-bas-repos-c",
@@ -9372,7 +9372,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-medecin-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-medecin-zebre-bas-repos-d",
@@ -9398,7 +9398,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-medecin-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-renard-bas-repos-a",
@@ -9424,7 +9424,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-renard-bas-repos-b",
@@ -9450,7 +9450,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-renard-bas-repos-c",
@@ -9476,7 +9476,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-renard-bas-repos-d",
@@ -9502,7 +9502,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-zebre-bas-repos-a",
@@ -9528,7 +9528,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-zebre-bas-repos-b",
@@ -9554,7 +9554,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-zebre-bas-repos-c",
@@ -9580,7 +9580,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysan-zebre-bas-repos-d",
@@ -9606,7 +9606,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysan-zebre.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysanne-renard-bas-repos-a",
@@ -9632,7 +9632,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysanne-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysanne-renard-bas-repos-b",
@@ -9658,7 +9658,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysanne-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysanne-renard-bas-repos-c",
@@ -9684,7 +9684,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysanne-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-paysanne-renard-bas-repos-d",
@@ -9710,7 +9710,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-paysanne-renard.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-villageoise-lemurienne-bas-repos-a",
@@ -9736,7 +9736,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-villageoise-lemurienne-bas-repos-b",
@@ -9762,7 +9762,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-villageoise-lemurienne-bas-repos-c",
@@ -9788,7 +9788,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-villageoise-lemurienne-bas-repos-d",
@@ -9814,7 +9814,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-villageoise-lemurienne.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-zebre-cuisinier-bas-repos-a",
@@ -9840,7 +9840,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-zebre-cuisinier-bas-repos-b",
@@ -9866,7 +9866,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-zebre-cuisinier-bas-repos-c",
@@ -9892,7 +9892,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-zebre-cuisinier-bas-repos-d",
@@ -9918,7 +9918,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-puits",
@@ -9944,7 +9944,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-puits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-temple-soigneur",
@@ -9970,7 +9970,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/v2-temple-soigneur.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-carte",
@@ -9994,7 +9994,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-lila-carte",
@@ -10018,7 +10018,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-borin-carte",
@@ -10042,7 +10042,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-nox-carte",
@@ -10066,7 +10066,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-pestouille-embleme",
@@ -10090,7 +10090,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e03-portraits.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-coeur",
@@ -10114,7 +10114,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-jauge",
@@ -10138,7 +10138,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-affinite-eau",
@@ -10162,7 +10162,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-affinite-feu",
@@ -10186,7 +10186,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-affinite-terre",
@@ -10210,7 +10210,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fleche-haut",
@@ -10234,7 +10234,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-tiret",
@@ -10258,7 +10258,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-fleche-bas",
@@ -10282,7 +10282,7 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-coche",
@@ -10307,7 +10307,7 @@
     "rembg u2netp"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-exp",
@@ -10332,7 +10332,7 @@
     "rembg fond:40"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "sprite-embleme-quete",
@@ -10357,7 +10357,7 @@
     "rembg u2netp"
    ],
    "atlas": "public/assets/e04-recrutement.png",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   }
  ],
  "hors_atlas": [
@@ -10369,7 +10369,7 @@
    "decoupe": "assets/cartes/decoupe.json",
    "outil": "tools/cartes/decouper.ts (magick -crop 16x16 par tuile, +append)",
    "sha256": "5c1e7de3012639fefdfe01af820191891910da000483eef34689f30f6f313718",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "fichier": "public/assets/cartes/tuiles.png",
@@ -10379,7 +10379,7 @@
    "decoupe": "assets/cartes/decoupe.json",
    "outil": "tools/cartes/decouper.ts (magick -crop 16x16 par tuile, +append)",
    "sha256": "5c1e7de3012639fefdfe01af820191891910da000483eef34689f30f6f313718",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "fichier": "public/icons/pestouille-192.png",
@@ -10388,7 +10388,7 @@
    "ajoute_par": "c826bd8",
    "sha256": "57184c6f524adada823a1ffd7a1751bdc05df26ffeb6b56189fb29d1be05121f",
    "taille": "192x192",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "fichier": "public/icons/pestouille-512.png",
@@ -10397,7 +10397,7 @@
    "ajoute_par": "c826bd8",
    "sha256": "d7dd616db3c1c5e565fa67d288a5537efa442d6ff4b3b35f327f60140e4d00aa",
    "taille": "512x512",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   }
  ],
  "textures_generees": [
@@ -10418,7 +10418,7 @@
     "quatre sinusoïdes périodiques, texture 128 × 128"
    ],
    "recette": "docs/content-provenance/illustrations.md",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   },
   {
    "id": "village-pave",
@@ -10437,7 +10437,7 @@
     "rangs décalés et grain périodique, texture 24 × 24"
    ],
    "recette": "docs/content-provenance/illustrations.md",
-   "licence": "LicenseRef-David-Prive-Tous-Droits-Reserves"
+   "licence": "CC-BY-SA-4.0"
   }
  ]
 }

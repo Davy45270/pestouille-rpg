@@ -4,7 +4,7 @@
   "private": true,
   "description": "Pestouille RPG — Les Chroniques des Sept Flammes : un RPG au tour par tour, moteur pur et déterministe.",
   "license": "MIT",
-  "author": "David Sevin",
+  "author": "Davy45270",
   "type": "module",
   "engines": {
     "node": ">=22.12"
