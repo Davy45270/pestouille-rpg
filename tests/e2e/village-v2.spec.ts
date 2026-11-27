@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { ecran, ouvrir, spritesScene } from './ecrans-outils';
 import { attendreArret, caseEcran, demarrer, toucher } from './outils';
+import { HERBE_VILLAGE } from '../../packages/renderer-phaser/src/sol';
 import { habitantsVillage, mobilierVillage, piedDecor } from '../../packages/renderer-phaser/src/village';
 
 const FORMATS: readonly (readonly [number, number])[] = [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]];
@@ -337,6 +338,41 @@ async function solCapture(page: Page): Promise<{ energies: number[]; orange: str
     }, png);
 }
 
+async function verifierSolVillage(page: Page): Promise<void> {
+    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.solVillage() ?? null)).not.toBeNull();
+    const { sol, paveExiste } = await page.evaluate(() => {
+        const t = window.__PESTOUILLE_RPG_TEST__!;
+        return { sol: t.solVillage()!, paveExiste: t.textureExiste('village-pave') };
+    });
+    expect(sol.herbe).toEqual(['village-herbe']);
+    const couleur = sol.couleurHerbe ?? -1;
+    expect(couleur).toBeGreaterThanOrEqual(0);
+    for (const [canal, decalage] of [16, 8, 0].entries()) {
+        const valeur = (couleur >> decalage) & 0xff;
+        expect(valeur).toBeGreaterThanOrEqual(HERBE_VILLAGE.ombre[canal]!);
+        expect(valeur).toBeLessThanOrEqual(HERBE_VILLAGE.lumiere[canal]!);
+    }
+    expect([...new Set(sol.allees)]).toEqual(['v2-place-sol/sprite-dalle-carree']);
+    expect(paveExiste).toBe(false);
+}
+
+test('[sol] herbe grainée aux couleurs de la planche, allées en dalles découpées', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ouvrir(page, ecran('village'));
+    await verifierSolVillage(page);
+});
+
+test('[sol] herbe grainée aux couleurs de la planche, allées en dalles découpées dans le village édité', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/pilote.html');
+    await expect(page.locator('#carte option')).not.toHaveCount(0);
+    await page.locator('#jouer-carte').click();
+    await page.waitForURL(/[?&]carte=/u);
+    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carte()?.pret ?? false), { timeout: 30_000 }).toBe(true);
+    expect((await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.carte()))?.base).toBe('village_lucioles_overworld');
+    await verifierSolVillage(page);
+});
+
 for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const) {
     test(`[A3 sol] village en ${largeur}×${hauteur} : herbe douce, place pavée de la planche, aucune bande de briques`, async ({ page }) => {
         await page.setViewportSize({ width: largeur, height: hauteur });
@@ -347,6 +383,7 @@ for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const)
         expect(energies.length, 'cases de sol libres relevées').toBeGreaterThan(8);
         const triees = [...energies].sort((a, b) => a - b);
         const mediane = triees[Math.floor(triees.length / 2)]!;
+        test.info().annotations.push({ type: 'energie-sol', description: String(mediane) });
         // Herbe de tuiles v1 à 199caf7+lot 2 passe 1 : 25 ; sol peint de la forêt : 6 à 8.
         expect(mediane, 'énergie de gradient médiane du sol (herbe sans damier criard)').toBeLessThanOrEqual(12);
         expect(orange, 'cases de sol couvertes de briques orange').toEqual([]);

@@ -106,6 +106,8 @@ export interface CrochetTest {
         // Le build témoin précède ce relevé et sa sonde ne trouve aucune traînée.
         projectiles?: { cible: string; boule: BoiteSprite; trainee: BoiteSprite | null; angle: number | null }[];
     } | null;
+    solVillage(): { herbe: string[]; couleurHerbe: number | null; allees: string[] } | null;
+    textureExiste(cle: string): boolean;
     // Carte éditée (« Jouer » de l'éditeur) : relief appliqué par le moteur, carte où se tient le groupe.
     carte(): { nom: string; base: string; terrain: string[]; carteCourante: string | null; pret: boolean } | null;
     carteRefusee(): string | null;

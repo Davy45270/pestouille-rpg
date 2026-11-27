@@ -10404,37 +10404,40 @@
   {
    "id": "village-herbe",
    "origine": "texture générée à partir de la palette de la planche",
-   "planche": "arbre_village_social.png",
-   "planche_sha256": "e5bb2a85569d8011cbc4366d988d920f38cff713020184b1a3edd32d107873f3",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "boite": [
-    152,
-    174,
-    1139,
-    65
+    795,
+    573,
+    16,
+    16
+   ],
+   "tuile": "village-sol",
+   "filtre": "G > R + 10, R > B + 10 et 85 < G < 220",
+   "pixels_retenus": 181,
+   "palette": {
+    "ombre": {
+     "couleur": "#346f20",
+     "centile": 10
+    },
+    "base": {
+     "couleur": "#538c28",
+     "centile": 30
+    },
+    "lumiere": {
+     "couleur": "#6ea32a",
+     "centile": 50
+    }
+   },
+   "graine": "0x6d2b79f5",
+   "taille": [
+    512,
+    512
    ],
    "transformations": [
-    "moyenne des verts opaques du cadre sprite-arbre",
-    "mélange avec un gris neutre",
-    "quatre sinusoïdes périodiques, texture 128 × 128"
-   ],
-   "recette": "docs/content-provenance/illustrations.md",
-   "licence": "CC-BY-SA-4.0"
-  },
-  {
-   "id": "village-pave",
-   "origine": "texture générée à partir de la palette de la planche",
-   "planche": "place_village.png",
-   "planche_sha256": "99e83735e99ac059ece53b7a5983542da467281aa8e61ee8efa971ba089c53ef",
-   "boite": [
-    134,
-    82,
-    754,
-    411
-   ],
-   "transformations": [
-    "moyenne des pixels opaques du centre du cadre sprite-dalle-carree",
-    "mélange avec la moyenne du dixième le plus sombre pour les joints",
-    "rangs décalés et grain périodique, texture 24 × 24"
+    "tri par luminance et moyenne RVB autour de chaque centile",
+    "bruit de valeur périodique à trois octaves, hachage entier à graine fixe et interpolation lissée",
+    "interpolation RVB autour de la base vers l’ombre ou la lumière, texture RGBA opaque"
    ],
    "recette": "docs/content-provenance/illustrations.md",
    "licence": "CC-BY-SA-4.0"

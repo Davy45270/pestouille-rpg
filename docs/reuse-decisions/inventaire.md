@@ -7,6 +7,7 @@
 | échelle de Pestouille | `packages/renderer-phaser/src/echelle-pestouille.ts` | Phaser, Canvas 2D | [echelle-visible-pestouille](echelle-visible-pestouille.md) |
 | hasard, empreinte | `packages/core/src/rng.ts`, `hash.ts`, `sha256.ts` | algorithmes publiés | [rng](rng.md), [empreinte-sauvegarde](empreinte-sauvegarde.md) |
 | combat, versions de règles | `packages/combat/src/combat*.ts` | — (règles propres au jeu) | [combat-versionne](combat-versionne.md) |
+| aperçu du recrutement | `apps/web/ui.ts`, `packages/combat/` | Contrôles de recrutement du moteur | [apercu-recrutement](apercu-recrutement.md) |
 | progression, quêtes | `packages/characters/src/progression.ts`, `quests.ts` | — | [progression-et-quetes](progression-et-quetes.md) |
 | rencontres | `packages/solver/src/simulation.ts` | — | [variantes-rencontres](variantes-rencontres.md), [simulation](simulation.md) |
 | dialogues | `content/dialogues/` | — | [dialogues](dialogues.md) |
@@ -22,6 +23,7 @@
 | pilotage au doigt | `apps/web/gestes.ts`, `scene-gestes.ts`, `pilotage.ts` | Pointer Events, Phaser, solveurs du dépôt | [pilotage-tactile](pilotage-tactile.md) |
 | cartes, parcours | `content/maps/`, `packages/world/src/tile-map.ts` | — | [cartes-et-parcours](cartes-et-parcours.md), [exploration](exploration.md) |
 | cartes générées, éditeur de cartes | `tools/cartes/sturgeon.py`, `content/cartes-generees/`, `apps/web/pilote.ts` | Sturgeon (hors build), format Tiled | [generateur-de-cartes](generateur-de-cartes.md) |
+| import de cartes | `apps/web/carte-import.ts`, `packages/content/src/game-data.ts` | Décodage Tiled et validation des cartes éditées | [import-de-cartes](import-de-cartes.md) |
 | village des planches | `packages/renderer-phaser/src/village.ts`, `content/tiled/village.json` | Phaser, Tiled | [village-planches](village-planches.md) |
 | atlas, planches | `assets/`, `public/assets/` | Aseprite, Phaser | [atlas-des-planches](atlas-des-planches.md), [encodage-fonds](encodage-fonds.md) |
 | projectile de combat | `packages/renderer-phaser/src/` | Phaser | [projectile-combat](projectile-combat.md) |

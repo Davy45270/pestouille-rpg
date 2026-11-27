@@ -106,30 +106,25 @@ recettes. Les 110 fichiers publics et de référence des atlas du village figure
 dans `assets/liste-assets.json`. Les 72 cadres sont couverts par les relevés de
 couleur de `tests/assets/empreintes-planches.json`.
 
-La texture d’herbe `village-herbe` dérive du feuillage du cadre `sprite-arbre`
-de `v2-arbre-village`. Dans le PNG de référence, la zone x = 45 à 114,
-y = 20 à 74 fournit les pixels opaques où 85 < G < 185, G > R + 10 et
-R > B + 10. Leur moyenne arrondie vaut (88, 134, 7). Le mélange à parts
-égales avec un gris (108, 108, 108) donne le vert de base (98, 121, 58).
-La scène génère une texture de 128 × 128. À chaque canal, elle ajoute
-`5 sin(u + 2v) + 3 sin(3u − v) + 2 sin(11u + 7v) + 2 sin(19u − 13v)`,
-où `u = 2πx/128` et `v = 2πy/128`. La texture opaque se répète à la taille
-native et reste calée sur le monde lors du redimensionnement de la caméra.
-Le dessin dérivé conserve la licence de la planche.
+L’herbe du village reprend trois verts de la tuile `village-sol` de
+`Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png` (x = 795, y = 573,
+16 × 16 px). Le filtre `G > R + 10`, `R > B + 10` et `85 < G < 220`
+retient 181 pixels, classés par luminance. Les moyennes RVB autour des
+10e, 30e et 50e centiles donnent l’ombre `#346f20`, la base `#538c28`
+et la lumière `#6ea32a`.
 
-La texture `village-pave` reprend les couleurs de `sprite-dalle-carree`
-de `v2-place-sol`, tiré de `place_village.png`. Dans le cadre du PNG de
-référence (`assets/export/v2-place-sol.png`), les pixels opaques de x et y
-compris entre 43 et 90 (coordonnées relatives au cadre) donnent en moyenne
-(219, 182, 154). Le dixième le plus sombre, trié par somme des canaux, donne
-(66, 29, 13). Un mélange de 80 % de la moyenne et 20 % de ce dixième donne
-la couleur arrondie des joints (188, 151, 126).
-La scène interpole ces tons selon la distance aux joints sur deux rangs
-de pavés décalés d’un demi-pavé, avec une légère ondulation des joints
-horizontaux. Elle ajoute à chaque canal `3 sin(u + 2v) + 2 sin(3u − v)`,
-où `u = 2π(x + 0,5)/24` et `v = 2π(y + 0,5)/24`. La texture opaque et
-périodique de 24 × 24 est posée à sa taille native sur chaque case d’allée.
-Le dessin dérivé conserve la licence de la planche.
+La texture opaque `village-herbe` mesure 512 × 512 px. Un bruit de valeur
+périodique à trois octaves, lissé et généré par hachage entier avec la graine
+fixe `0x6d2b79f5`, module l’interpolation entre la base et les deux autres
+verts. Le motif se raccorde sur les bords et couvre le village et les marges
+à raison d’un texel par unité du monde.
+
+Les cases d’allée reprennent le cadre `sprite-dalle-carree` de l’atlas
+`v2-place-sol`, issu de `place_village.png`. La boîte de découpe de la
+planche figure dans `assets/provenance.json` et le cadre dans
+`public/assets/v2-place-sol.json`. Le rendu affiche le carré central opaque
+du cadre (x = 44, y = 72, côté = 46 px), ramené à 24 × 24 par case pour que
+les dalles se rejoignent. Le même rendu s’applique au village édité.
 
 La vue de diagnostic des collisions utilise des sprites unis. WebGL teinte
 la texture blanche intégrée à Phaser (MIT). Pour Canvas, la scène génère les

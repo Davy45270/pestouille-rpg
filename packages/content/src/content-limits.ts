@@ -1,0 +1,1 @@
+export const MAX_CONTENT_FILE_BYTES = 256 * 1024;
