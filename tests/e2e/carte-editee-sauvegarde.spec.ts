@@ -20,6 +20,13 @@ function campagne(page: Page, ecrire?: string): Promise<string | null> {
     }), ecrire);
 }
 
+async function ouvrirCarteEtAttendreSauvegarde(page: Page): Promise<void> {
+    await page.locator('#ouvrir-menus').click();
+    await page.locator('#menus button', { hasText: 'Carte' }).click();
+    await expect(page.locator('#fiche[data-ecran="carte"]')).toBeVisible();
+    await expect.poll(() => page.locator('body').getAttribute('data-sauvegarde')).toBe('ok');
+}
+
 test('[E348] jouer une carte éditée laisse la sauvegarde de campagne intacte (Carte, puis Nouvelle partie)', async ({ page }) => {
     await page.goto('/pilote.html');
     await expect(page.locator('#carte option')).not.toHaveCount(0);
@@ -30,9 +37,7 @@ test('[E348] jouer une carte éditée laisse la sauvegarde de campagne intacte (
     await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carte()?.pret ?? false), { timeout: 30_000 }).toBe(true);
 
     // Premier chemin : ouvrir « Carte » coche un geste du tutoriel, ce qui écrivait l'état d'essai dans « auto ».
-    await page.locator('#ouvrir-menus').click();
-    await page.locator('#menus button', { hasText: 'Carte' }).click();
-    await page.waitForTimeout(500);
+    await ouvrirCarteEtAttendreSauvegarde(page);
     expect(await campagne(page), 'après « Carte »').toBe(TEMOIN);
 
     // Second chemin : « Nouvelle partie », confirmée, effaçait l'entrée « auto ».
@@ -40,6 +45,14 @@ test('[E348] jouer une carte éditée laisse la sauvegarde de campagne intacte (
     await page.keyboard.press('Escape');
     await page.locator('#ouvrir-menus').click();
     await page.locator('#menus [data-cmd="reset"]').click();
-    await page.waitForTimeout(500);
+    const introduction = page.locator('dialog[data-cinematique]');
+    await expect(introduction).toBeVisible();
+    await introduction.getByRole('button').click();
+    await expect(introduction).toBeHidden();
+    await expect(page.locator('#journal')).toContainText('Nouvelle partie.');
+    await expect(page.locator('body')).not.toHaveAttribute('data-sauvegarde', 'ok');
+
+    // Le nouveau geste « Carte » écrit après l’effacement dans la même file.
+    await ouvrirCarteEtAttendreSauvegarde(page);
     expect(await campagne(page), 'après « Nouvelle partie »').toBe(TEMOIN);
 });
