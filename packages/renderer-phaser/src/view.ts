@@ -238,6 +238,17 @@ export class GameView extends Phaser.Scene {
         pave.putData(pixels, 0, 0).update();
     }
 
+    solVillage(): { herbe: string[]; allees: string[] } | null {
+        if (!this.village) return null;
+        const cadre = ({ texture, frame }: Phaser.GameObjects.TileSprite | Phaser.GameObjects.Sprite) =>
+            `${texture.key}/${frame.name}`;
+        return { herbe: [cadre(this.village.herbe)], allees: this.village.allees.map(cadre) };
+    }
+
+    textureExiste(cle: string): boolean {
+        return this.textures.exists(cle);
+    }
+
     visibleSprites(): { cle: string; miroir: boolean }[] {
         return this.children.list.flatMap(child => {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || child.alpha === 0) return [];
@@ -840,6 +851,7 @@ export class GameView extends Phaser.Scene {
         const solPave = sol.data.flatMap(ligne => ligne.filter(tuile => tuile.index === TUILE_PAVE).map(({ x, y }) =>
             this.add.sprite(bounds.left + x * cellWidth, bounds.top + y * cellHeight, 'village-pave')
                 .setOrigin(0).setDepth(-2)));
+        const allees = solPave.slice();
         const fontaine = decorsVillage.find(decor => decor.id === 'fontaine')!;
         const { x, y } = fontaine.ancre;
         if (!editee) solPave.push(this.sprite('dalle-ronde', x * TAILLE_CASE_VILLAGE, y * TAILLE_CASE_VILLAGE - 20,
@@ -866,7 +878,7 @@ export class GameView extends Phaser.Scene {
             return { sprite, lieu };
         });
         return { objets: [herbe, ...solPave, ...bois, ...pleins.map(p => p.sprite), ...habitants.map(h => h.sprite)],
-            herbe, pleins, habitants, reduced: this.reduced };
+            herbe, allees, pleins, habitants, reduced: this.reduced };
     }
 
     private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {

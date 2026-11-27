@@ -337,6 +337,36 @@ async function solCapture(page: Page): Promise<{ energies: number[]; orange: str
     }, png);
 }
 
+async function verifierSolDecoupe(page: Page): Promise<void> {
+    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.solVillage() ?? null)).not.toBeNull();
+    const { sol, texturesGenerees } = await page.evaluate(() => {
+        const t = window.__PESTOUILLE_RPG_TEST__!;
+        return { sol: t.solVillage()!, texturesGenerees: ['village-herbe', 'village-pave'].filter(cle => t.textureExiste(cle)) };
+    });
+    expect(sol.herbe.length).toBeGreaterThan(0);
+    expect(sol.allees.length).toBeGreaterThan(0);
+    expect(sol.herbe.filter(cadre => !/^planches-tuiles\/village-sol(?:-variante)?$/u.test(cadre))).toEqual([]);
+    expect([...new Set(sol.allees)]).toEqual(['v2-place-sol/sprite-dalle-carree']);
+    expect(texturesGenerees).toEqual([]);
+}
+
+test('[sol découpé] le sol du village vient des tuiles découpées des planches', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ouvrir(page, ecran('village'));
+    await verifierSolDecoupe(page);
+});
+
+test('[sol découpé] le sol du village édité vient des tuiles découpées des planches', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/pilote.html');
+    await expect(page.locator('#carte option')).not.toHaveCount(0);
+    await page.locator('#jouer-carte').click();
+    await page.waitForURL(/[?&]carte=/u);
+    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carte()?.pret ?? false), { timeout: 30_000 }).toBe(true);
+    expect((await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.carte()))?.base).toBe('village_lucioles_overworld');
+    await verifierSolDecoupe(page);
+});
+
 for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const) {
     test(`[A3 sol] village en ${largeur}×${hauteur} : herbe douce, place pavée de la planche, aucune bande de briques`, async ({ page }) => {
         await page.setViewportSize({ width: largeur, height: hauteur });

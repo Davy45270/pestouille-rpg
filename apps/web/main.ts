@@ -667,6 +667,8 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
         carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
     carteRefusee: () => carteRefusee ?? null,
+    solVillage: () => ready ? view.solVillage() : null,
+    textureExiste: (cle: string) => ready && view.textureExiste(cle),
     grilleEcran, echelles,
     decorsPleins: () => ready ? view.decorsPleinsCanevas().map(decor => ({ ...decor, ...versClient(decor) })) : [],
     caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
