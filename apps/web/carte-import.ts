@@ -1,14 +1,14 @@
-import { carteEditable } from '@pestouille/content/game-data';
-
+import { MAX_CONTENT_FILE_BYTES } from '@pestouille/content';
+import { appliquerCarte, carteEditable } from '@pestouille/content/game-data';
 import type { GameData } from '@pestouille/engine';
 
 export async function lireCarteImportee(
-    fichier: { size: number; text(): Promise<string> }, base: string, _data: GameData
+    fichier: { size: number; text(): Promise<string> }, base: string, data: GameData
 ): Promise<string[]> {
-    const { lignes } = carteEditable(base, JSON.parse(await fichier.text()));
-    const { fixe } = carteEditable(base);
-    if (lignes.some((l, y) => Array.from(l).some((c, x) => fixe[y]![x] !== ',' && fixe[y]![x] !== c))) {
-        throw new Error('cases fixes différentes de la carte de base');
+    if (fichier.size > MAX_CONTENT_FILE_BYTES) {
+        throw new Error(`fichier de carte trop volumineux (limite ${MAX_CONTENT_FILE_BYTES / 1024} Kio)`);
     }
+    const { lignes } = carteEditable(base, JSON.parse(await fichier.text()));
+    appliquerCarte(data, { nom: 'Carte importée', base, lignes });
     return lignes;
 }
