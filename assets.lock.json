@@ -326,7 +326,7 @@
       "path": "assets/export/e04-recrutement.png",
       "role": "atlas",
       "scene": "assets/export/e04-recrutement.json",
-      "sha256": "72f052c688193a433ab513ea3ca6b2d10c1c6cb1ef9a2c13d4e569c6eacd5c3d"
+      "sha256": "669617dcfeb1ee3444ce7ae38b0520e95aad68ef7336327abf7edb29addd8e64"
     },
     {
       "assetId": "asset-image-m01-boutons-0001",
@@ -598,7 +598,7 @@
       "path": "public/assets/e04-recrutement.webp",
       "role": "atlas",
       "scene": "public/assets/e04-recrutement.json",
-      "sha256": "6ebaae0ca444da368d5fbfbbe91e1874a799fa146d47a33dd18bac8058a11523"
+      "sha256": "52bc36cb8a789f7f5a9d788afc8e66e5d0878f521b01027e266c13d5e04d1ba9"
     },
     {
       "assetId": "asset-image-m01-boutons-0002",

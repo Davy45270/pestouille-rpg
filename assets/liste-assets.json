@@ -2895,8 +2895,8 @@
   },
   {
    "fichier": "public/assets/e04-recrutement.json",
-   "sha256": "b5fc33166bab27a71caca5002c969e67263925871998b5c1465eb6865e7f16bd",
-   "octets": 3450,
+   "sha256": "170a7207890f0e2116b629c029b02b9ad6ec09271149f3abdeae22f77d9615fb",
+   "octets": 4578,
    "origine": [
     "planche"
    ],
@@ -2909,7 +2909,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "public/assets/e04-recrutement.png",
@@ -2927,7 +2927,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "public/assets/e04-recrutement.webp",
@@ -2945,12 +2945,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "assets/export/e04-recrutement.json",
-   "sha256": "b5fc33166bab27a71caca5002c969e67263925871998b5c1465eb6865e7f16bd",
-   "octets": 3450,
+   "sha256": "170a7207890f0e2116b629c029b02b9ad6ec09271149f3abdeae22f77d9615fb",
+   "octets": 4578,
    "origine": [
     "planche"
    ],
@@ -2963,12 +2963,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "assets/export/e04-recrutement.manifest.json",
-   "sha256": "17a8bbfcbda9c028cb1c62d78c6cf62924675f363d3adbf7d9d6f7ac33ae4f20",
-   "octets": 740,
+   "sha256": "25c686c4fd7f9c1bf5ed97c14e2324def95d63ee847adb0b947b3aa0ba0a2ba1",
+   "octets": 794,
    "origine": [
     "planche"
    ],
@@ -2981,7 +2981,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "assets/cartes/decoupe.json",

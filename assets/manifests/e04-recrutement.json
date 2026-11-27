@@ -27,6 +27,8 @@
   "sprite-fleche-bas",
   "sprite-fleche-haut",
   "sprite-jauge",
+  "sprite-jauge-piste",
+  "sprite-jauge-remplissage",
   "sprite-tiret"
  ],
  "license": "CC-BY-SA-4.0"

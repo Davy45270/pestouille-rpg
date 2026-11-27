@@ -653,11 +653,15 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #fiche .coeurs .vide { opacity: .3; }
 .libelle-recrutement { margin: 0; text-align: center; }
 .jauge-affinite { position: relative; margin: 0; width: 100%; max-width: 110px; }
-#fiche .jauge-affinite .illustration { width: 100%; }
-/* Le cadre de la jauge vient de la planche ; son intérieur (relevé sur la découpe 60×10) est redessiné à la chance du
-   moteur : la piste vide de la planche, puis le dégradé rose-bleu sur `--niveau` de sa largeur. */
-.jauge-affinite .piste { position: absolute; left: 4%; right: 5%; top: 22%; bottom: 22%; border-radius: 999px; background: rgb(57 45 101); overflow: hidden; }
-.jauge-affinite .remplissage { display: block; height: 100%; width: var(--niveau); background: linear-gradient(90deg, rgb(199 120 200), rgb(165 81 176) 35%, rgb(104 135 203)); }
+.jauge-affinite > [data-sprite="jauge"] { display: block; width: 100%; }
+.jauge-affinite .piste { position: absolute; inset: 20% auto auto 5%; width: 90%; height: 60%; }
+.jauge-affinite .remplissage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(0 calc(100% - var(--niveau)) 0 0);
+}
 .affinites {
     grid-area: affinites;
     display: grid;

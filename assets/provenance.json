@@ -10141,6 +10141,56 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
+   "id": "sprite-jauge-remplissage",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    31,
+    4,
+    1218,
+    248
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash",
+    "sous-cadre RGBA identique du cadre jauge"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "sprite-jauge-piste",
+   "origine": "planche",
+   "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",
+   "planche_sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a",
+   "boite": [
+    13,
+    4,
+    1259,
+    248
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "crop",
+    "alpha<4%=0",
+    "trim",
+    "resize",
+    "extent+ancre",
+    "atlas json-hash",
+    "sous-cadre RGBA identique du cadre jauge"
+   ],
+   "atlas": "public/assets/e04-recrutement.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
    "id": "sprite-affinite-eau",
    "origine": "planche",
    "planche": "Pestouille_RPG_Elements_04_Combat_Progression.png",

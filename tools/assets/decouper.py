@@ -37,6 +37,7 @@ Options de table (en plus de celles du vérificateur) :
                                         DÉRIVÉ DÉCLARÉ (par élément) : personnage peint effacé d'un fond par clonage
                                         d'une zone voisine de la même planche ; verifier-decoupe.py masque ces zones.
                                         "miroir": true retourne horizontalement la source avant le collage (optionnel).
+  "partage_cadre": "<id>" (par élément)   réutilise une zone d’un cadre de la même table si les pixels RGBA sont identiques.
   "livre": false (par élément)         cadre et tags exclus de la livraison, conservés dans la référence.
   "animations" / "directions"           recopiés dans le manifeste (tags d'animation des héros).
   "webp_near_lossless": n               fidélité WebP propre à la table (0 à 100).
@@ -429,6 +430,31 @@ def emballer(nom, sprites, dossier):
                     "--format", "json-hash", "--filename-format", "{title}"], cwd=dossier, check=True, capture_output=True)
 
 
+def ajouter_sous_cadres(nom, elements, sprites, sortie, donnees, cadres):
+    from PIL import Image
+
+    sources = {e["id"]: e for e in elements}
+    with Image.open(os.path.join(sortie, f"{nom}.png")) as image:
+        atlas = image.convert("RGBA")
+    for e in cadres:
+        parent = sources[e["partage_cadre"]]
+        f = donnees["frames"][f"sprite-{parent['id']}"]
+        w, h, x, y = e["boite"]
+        _, _, px, py = parent["boite"]
+        rect = f["frame"]
+        dx, dy = x - px, y - py
+        ax, ay = rect["x"] + dx, rect["y"] + dy
+        id = f"sprite-{e['id']}"
+        with Image.open(os.path.join(sprites, f"{id}.png")) as image:
+            if (dx < 0 or dy < 0 or dx + w > rect["w"] or dy + h > rect["h"]
+                    or image.size != (w, h)
+                    or image.convert("RGBA").tobytes() != atlas.crop((ax, ay, ax + w, ay + h)).tobytes()):
+                sys.exit(f"{nom}/{id} : la découpe doit être identique aux pixels du cadre partagé")
+        taille = {"w": w, "h": h}
+        donnees["frames"][id] = dict(f, frame={"x": ax, "y": ay, **taille},
+                                    spriteSourceSize={"x": 0, "y": 0, **taille}, sourceSize=taille)
+
+
 def livrer(nom, table):
     png = os.path.join(EXPORT, f"{nom}.png")
     cadres = os.path.join(EXPORT, f"{nom}.json")
@@ -516,12 +542,22 @@ def main(args):
         if travaux:
             py = py or rembg_py(); j = os.path.join(tmp, "travaux.json"); json.dump(travaux, open(j, "w"))
             subprocess.run(["nice", "-n", "10", py, os.path.abspath(__file__), "--rembg", j], check=True)
-        sprites = sorted(glob.glob(os.path.join(spr, "sprite-*.png")))
+        sous_cadres = [e for e in d["elements"] if "partage_cadre" in e]
+        sous_cadres_png = {f"sprite-{e['id']}.png" for e in sous_cadres}
+        sprites = sorted(s for s in glob.glob(os.path.join(spr, "sprite-*.png")) if os.path.basename(s) not in sous_cadres_png)
         emballer(nom, sprites, EXPORT)
+        chemin_cadres = os.path.join(EXPORT, f"{nom}.json")
+        with open(chemin_cadres) as fichier:
+            donnees = json.load(fichier)
+        if sous_cadres:
+            ajouter_sous_cadres(nom, d["elements"], spr, EXPORT, donnees, sous_cadres)
+            with open(chemin_cadres, "w") as fichier:
+                json.dump(donnees, fichier, ensure_ascii=False, indent=1)
+                fichier.write("\n")
         png = os.path.join(EXPORT, f"{nom}.png")
         if os.environ.get("OXIPNG", "1") != "0":
             subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", png], check=True)
-        frames = json.load(open(os.path.join(EXPORT, f"{nom}.json")))["frames"]
+        frames = donnees["frames"]
         if set(frames) != {"sprite-" + e["id"] for e in d["elements"]}:
             sys.exit(f"{nom}: les cadres de référence ne correspondent pas à la table")
         manifeste(nom, d, frames, os.path.join(EXPORT, f"{nom}.manifest.json"))

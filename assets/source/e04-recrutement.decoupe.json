@@ -50,6 +50,30 @@
    "ancre": "centre"
   },
   {
+   "id": "jauge-remplissage",
+   "boite": [
+    31,
+    4,
+    1218,
+    248
+   ],
+   "taille": "31x4",
+   "partage_cadre": "jauge",
+   "ancre": "centre"
+  },
+  {
+   "id": "jauge-piste",
+   "boite": [
+    13,
+    4,
+    1259,
+    248
+   ],
+   "taille": "13x4",
+   "partage_cadre": "jauge",
+   "ancre": "centre"
+  },
+  {
    "id": "affinite-eau",
    "boite": [
     20,
