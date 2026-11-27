@@ -64,6 +64,15 @@ describe('juge : le moteur refuse une carte injouable', () => {
         expect(() => appliquerCarte(data, { nom: 'témoin', base, lignes })).toThrow(/inaccessible/u);
     });
 
+    it('refuse les murs qui imposent de traverser la place pour atteindre les autres lieux', () => {
+        const { lignes } = carteEditable(base, lire('village-1.tmj'));
+        lignes[11] = lignes[11]!.slice(0, 16) + '#' + lignes[11]!.slice(17);
+        lignes[12] = lignes[12]!.slice(0, 17) + '#' + lignes[12]!.slice(18);
+        expect(lignes[13]![16]).toBe('#');
+        expect(() => appliquerCarte(data, { nom: 'Variante isolée', base, lignes }))
+            .toThrow(/Lieu inaccessible sur la carte éditée/u);
+    });
+
     it('une case fixe modifiée est refusée', () => {
         const lignes = origine.lignes.map((l, y) => y === lieu.y ? l.slice(0, lieu.x) + '#' + l.slice(lieu.x + 1) : l);
         expect(() => appliquerCarte(data, { nom: 'témoin', base, lignes })).toThrow(/case fixe/u);

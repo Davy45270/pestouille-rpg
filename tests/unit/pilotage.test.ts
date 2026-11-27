@@ -81,3 +81,12 @@ it('toucher la case du lieu où l’on se tient déjà, quand un combat y attend
     if (ordre?.type === 'trajet') expect(ordre.actions.at(-1)).toEqual({ type: 'walk', to: entree });
     expect(routeVers(arrivee, data, 'forest.entry')).toEqual(ordre?.type === 'trajet' ? ordre.actions : undefined);
 });
+
+it('trouve un trajet direct depuis l’arrivée vers chaque lieu du village d’origine', () => {
+    for (const [id, lieu] of Object.entries(data.mapLocations!)) {
+        if (lieu.mapId !== mapId) continue;
+        const cible = cibleCase({ ...state, grid: { mapId, at: map.arrival ?? map.spawn } }, data, lieu.at);
+        expect(cible?.type, id).toBe('trajet');
+        if (cible?.type === 'trajet') expect(cible.actions.at(-1), id).toEqual({ type: 'walk', to: lieu.at });
+    }
+});
