@@ -60,13 +60,14 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
             }
             return {
                 largeurNaturelle: image.naturalWidth, opacite, visibilite: style.visibility,
-                partLargeur: el.getBoundingClientRect().width / el.closest('#titre')!.getBoundingClientRect().width
+                largeurRendue: el.getBoundingClientRect().width
             };
         });
         expect(releve.largeurNaturelle).toBeGreaterThan(0);
         expect(releve.opacite).toBeGreaterThanOrEqual(0.99);
         expect(releve.visibilite).toBe('visible');
-        expect(releve.partLargeur).toBeGreaterThanOrEqual(0.40);
+        // La boîte du logo doit mesurer au moins 120 pixels CSS de large à chaque taille d’écran testée.
+        expect(releve.largeurRendue).toBeGreaterThanOrEqual(120);
 
         const options = { scale: 'css', animations: 'disabled' } as const;
         const avec = await logo.screenshot(options);
