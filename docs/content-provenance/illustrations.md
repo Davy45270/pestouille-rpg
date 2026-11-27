@@ -106,12 +106,13 @@ recettes. Les 110 fichiers publics et de référence des atlas du village figure
 dans `assets/liste-assets.json`. Les 72 cadres sont couverts par les relevés de
 couleur de `tests/assets/empreintes-planches.json`.
 
-L’herbe du village reprend le cadre `village-sol` (gid 1) de
-`public/assets/cartes/tuiles.png`. Cette tuile opaque de 16 × 16 px vient de
-`Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png`, selon la table
-`assets/cartes/decoupe.json`. Elle se répète au plus proche voisin à raison
-d’une tuile par case de 24 × 24, sur la même grille jusque dans les marges
-de la caméra.
+L’herbe du village est un aplat généré de couleur `#88b323`. La mesure porte
+sur l’encart « Tilesets — Village » de
+`Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png` (x = 785, y = 505,
+largeur = 173, hauteur = 85 px). Le filtre retient 3 896 pixels sur 14 705
+avec `G > R + 10`, `R > B + 10` et `85 < G < 220`. Leur moyenne RVB arrondie
+donne (136, 179, 35). La texture générée `village-herbe` contient un seul
+pixel opaque, étiré pour couvrir la carte et les marges de la caméra.
 
 Les cases d’allée reprennent le cadre `sprite-dalle-carree` de l’atlas
 `v2-place-sol`, issu de `place_village.png`. La boîte de découpe de la

@@ -5,6 +5,10 @@
  * - sur une carte en tuiles, la case praticable porte une tuile de sol et la case bloquée une tuile de mur.
  */
 
+// Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png, encart « Tilesets — Village », boîte [785, 505, 173, 85].
+// Filtre : G > R + 10, R > B + 10 et 85 < G < 220. Moyenne arrondie des 3 896 pixels retenus : (136, 179, 35).
+export const HERBE_VILLAGE = 0x88b323;
+
 /** Sol peint de chaque fond d'exploration, en pixels du cadre de l'atlas. Un fond absent d'ici n'est pas mesuré. */
 export const solPeint: Readonly<Record<string, readonly { x: number; y: number; w: number; h: number }[]>> = {
     // Façade du temple (510×234) : le palier devant la porte-arbre, puis l'escalier qui s'élargit vers le bas.

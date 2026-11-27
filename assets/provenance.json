@@ -10399,5 +10399,27 @@
    "taille": "512x512",
    "licence": "CC-BY-SA-4.0"
   }
+ ],
+ "textures_generees": [
+  {
+   "id": "village-herbe",
+   "origine": "texture générée à partir de la palette de la planche",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    785,
+    505,
+    173,
+    85
+   ],
+   "transformations": [
+    "filtre de l’encart Tilesets — Village : G > R + 10, R > B + 10 et 85 < G < 220",
+    "moyenne RVB arrondie des 3 896 pixels retenus sur 14 705 : (136, 179, 35)",
+    "aplat uni, texture 1 × 1"
+   ],
+   "couleur": "#88b323",
+   "recette": "docs/content-provenance/illustrations.md",
+   "licence": "CC-BY-SA-4.0"
+  }
  ]
 }

@@ -9,7 +9,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
-import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, tuilesInterieur } from './sol';
+import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, HERBE_VILLAGE, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
@@ -160,7 +160,8 @@ export class GameView extends Phaser.Scene {
         const planche = tuile.get('__BASE');
         // Le premier cadre nommé reste la planche entière pour les tilesets Phaser.
         tuile.add('planches', 0, 0, 0, planche.width, planche.height);
-        tuile.add('village-sol', 0, 0, 0, 16, 16);
+        this.textures.createCanvas('village-herbe', 1, 1)!
+            .setPixel(0, 0, HERBE_VILLAGE >> 16, (HERBE_VILLAGE >> 8) & 0xff, HERBE_VILLAGE & 0xff).refresh();
         this.preparerTexturesCollisions();
         for (const atlas of atlases) {
             this.profils.set(atlas.key, profilsPestouille(this.textures, atlas));
@@ -201,11 +202,14 @@ export class GameView extends Phaser.Scene {
         }
     }
 
-    solVillage(): { herbe: string[]; allees: string[] } | null {
+    solVillage(): { herbe: string[]; couleurHerbe: number | null; allees: string[] } | null {
         if (!this.village) return null;
-        const cadre = ({ texture, frame }: Phaser.GameObjects.TileSprite | Phaser.GameObjects.Sprite) =>
-            `${texture.key}/${frame.name}`;
-        return { herbe: [cadre(this.village.herbe)], allees: this.village.allees.map(cadre) };
+        const { herbe, allees } = this.village;
+        return {
+            herbe: [herbe.texture.key],
+            couleurHerbe: this.textures.getPixel(0, 0, herbe.texture.key)?.color ?? null,
+            allees: allees.map(({ texture, frame }) => `${texture.key}/${frame.name}`)
+        };
     }
 
     textureExiste(cle: string): boolean {
@@ -691,13 +695,13 @@ export class GameView extends Phaser.Scene {
             const gauche = bounds.left - margeX, sommet = bounds.top - haut - margeY;
             const largeur = bounds.width + 2 * margeX, hauteur = bounds.height + haut + bas + 2 * margeY;
             camera.setBounds(gauche, sommet, largeur, hauteur);
-            // Le motif commence sur une limite de case, même dans les marges de la caméra.
+            // L’aplat dépasse les limites de la caméra d’au moins une case.
             if (this.village) {
                 const x = bounds.left + Math.floor((gauche - bounds.left) / cellWidth - 1) * cellWidth;
                 const y = bounds.top + Math.floor((sommet - bounds.top) / cellHeight - 1) * cellHeight;
                 const colonnes = Math.ceil((gauche + largeur - x) / cellWidth) + 1;
                 const lignes = Math.ceil((sommet + hauteur - y) / cellHeight) + 1;
-                this.village.herbe.setPosition(x, y).setSize(colonnes * cellWidth, lignes * cellHeight);
+                this.village.herbe.setPosition(x, y).setDisplaySize(colonnes * cellWidth, lignes * cellHeight);
             }
             // La caméra vise la case de Pestouille, pas sa silhouette : sur la place, le groupe est dessiné plus bas
             // (premier plan) et la case au-dessus de lui passerait sous le bandeau.
@@ -815,8 +819,8 @@ export class GameView extends Phaser.Scene {
         const editee = tiled.getObjectLayer('obstacles') !== null;
         const sol = tiled.getLayer('sol')!;
         const { point, bounds, cellWidth, cellHeight } = projectionVillage(tiled);
-        const herbe = this.add.tileSprite(bounds.left, bounds.top, bounds.width, bounds.height, 'planches-tuiles', 'village-sol')
-            .setOrigin(0).setTileScale(cellWidth / 16, cellHeight / 16).setDepth(-4);
+        const herbe = this.add.image(bounds.left, bounds.top, 'village-herbe')
+            .setOrigin(0).setDisplaySize(bounds.width, bounds.height).setDepth(-4);
         // La silhouette de la dalle laisse des coins transparents. Son carré central opaque remplit la case.
         const face = { x: 44, y: 72, cote: 46 };
         const allees = sol.data.flatMap(ligne => ligne.filter(tuile => tuile.index === TUILE_PAVE).map(({ x, y }) =>
