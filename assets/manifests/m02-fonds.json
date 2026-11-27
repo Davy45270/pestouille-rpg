@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m02-fonds",
  "source": "assets/source/m02-fonds.decoupe.json",
- "atlas": "public/assets/m02-fonds.png",
+ "atlas": "public/assets/m02-fonds.webp",
  "frames": "public/assets/m02-fonds.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_02_Metiers_Recrutement.png",

@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-paysan-zebre",
  "source": "assets/source/v2-pnj-paysan-zebre.decoupe.json",
- "atlas": "public/assets/v2-pnj-paysan-zebre.png",
+ "atlas": "public/assets/v2-pnj-paysan-zebre.webp",
  "frames": "public/assets/v2-pnj-paysan-zebre.json",
  "pixelScale": 1,
  "palette": "paysan_zebre.png",

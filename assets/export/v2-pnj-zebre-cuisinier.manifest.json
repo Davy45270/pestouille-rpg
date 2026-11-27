@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-zebre-cuisinier",
  "source": "assets/source/v2-pnj-zebre-cuisinier.decoupe.json",
- "atlas": "public/assets/v2-pnj-zebre-cuisinier.png",
+ "atlas": "public/assets/v2-pnj-zebre-cuisinier.webp",
  "frames": "public/assets/v2-pnj-zebre-cuisinier.json",
  "pixelScale": 1,
  "palette": "zebre_cuisinier.png",

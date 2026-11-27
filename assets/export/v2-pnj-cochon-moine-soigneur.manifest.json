@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-cochon-moine-soigneur",
  "source": "assets/source/v2-pnj-cochon-moine-soigneur.decoupe.json",
- "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.png",
+ "atlas": "public/assets/v2-pnj-cochon-moine-soigneur.webp",
  "frames": "public/assets/v2-pnj-cochon-moine-soigneur.json",
  "pixelScale": 1,
  "palette": "cochon_moine_soigneur.png",

@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-paysanne-renard",
  "source": "assets/source/v2-pnj-paysanne-renard.decoupe.json",
- "atlas": "public/assets/v2-pnj-paysanne-renard.png",
+ "atlas": "public/assets/v2-pnj-paysanne-renard.webp",
  "frames": "public/assets/v2-pnj-paysanne-renard.json",
  "pixelScale": 1,
  "palette": "paysanne_renard.png",

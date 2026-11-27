@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.e04-monstres",
  "source": "assets/source/e04-monstres.decoupe.json",
- "atlas": "public/assets/e04-monstres.png",
+ "atlas": "public/assets/e04-monstres.webp",
  "frames": "public/assets/e04-monstres.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",

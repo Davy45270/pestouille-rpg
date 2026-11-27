@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.pestouille-east",
  "source": "assets/source/pestouille-east.decoupe.json",
- "atlas": "public/assets/pestouille-east.png",
+ "atlas": "public/assets/pestouille-east.webp",
  "frames": "public/assets/pestouille-east.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Animations_Profil_Drive.png",

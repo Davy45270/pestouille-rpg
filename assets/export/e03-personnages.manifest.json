@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.e03-personnages",
  "source": "assets/source/e03-personnages.decoupe.json",
- "atlas": "public/assets/e03-personnages.png",
+ "atlas": "public/assets/e03-personnages.webp",
  "frames": "public/assets/e03-personnages.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Elements_03_Monde_Interface.png",

@@ -81,7 +81,7 @@ d’exécution du jeu.
 | Fichiers | Provenance et licence |
 | --- | --- |
 | `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de Davy45270 (MIT pour les instructions de découpe, illustrations sous `CC-BY-SA-4.0`) |
-| `assets/manifests/*.json` | Manifestes produits par `tools/assets/decouper.py` à partir des tables (`CC-BY-SA-4.0`) |
+| `assets/manifests/*.json` | Le champ `atlas` désigne le WebP livré sous `public/assets/`. Manifestes produits par `tools/assets/decouper.py` à partir des tables (`CC-BY-SA-4.0`) |
 | `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`CC-BY-SA-4.0`) |
 | `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
 | `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `CC-BY-SA-4.0`. |

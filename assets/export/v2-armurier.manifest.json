@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-armurier",
  "source": "assets/source/v2-armurier.decoupe.json",
- "atlas": "public/assets/v2-armurier.png",
+ "atlas": "public/assets/v2-armurier.webp",
  "frames": "public/assets/v2-armurier.json",
  "pixelScale": 1,
  "palette": "maison_fabricant_armures.png",

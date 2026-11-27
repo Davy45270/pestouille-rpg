@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-maison-paysan",
  "source": "assets/source/v2-maison-paysan.decoupe.json",
- "atlas": "public/assets/v2-maison-paysan.png",
+ "atlas": "public/assets/v2-maison-paysan.webp",
  "frames": "public/assets/v2-maison-paysan.json",
  "pixelScale": 1,
  "palette": "maison_paysan.png",

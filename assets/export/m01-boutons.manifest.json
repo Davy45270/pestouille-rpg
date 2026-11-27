@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m01-boutons",
  "source": "assets/source/m01-boutons.decoupe.json",
- "atlas": "public/assets/m01-boutons.png",
+ "atlas": "public/assets/m01-boutons.webp",
  "frames": "public/assets/m01-boutons.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

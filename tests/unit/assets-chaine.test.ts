@@ -358,7 +358,7 @@ describe('export Aseprite et intégration Phaser', () => {
                 const bas = t.elements.filter(e => e.ancre === 'bas').length * 2 >= t.elements.length;
                 expect(livre ? manifest(key) : referenceManifest(key), key).toEqual({
                     schemaVersion: 1, id: `pestouille.${key}`, source: `assets/source/${key}.decoupe.json`,
-                    atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
+                    atlas: `public/assets/${key}.webp`, frames: `public/assets/${key}.json`, pixelScale: 1,
                     palette: t.planche, status: t.status,
                     directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
                     pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-SA-4.0',

@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-corbeau-saltimbanque",
  "source": "assets/source/v2-pnj-corbeau-saltimbanque.decoupe.json",
- "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.png",
+ "atlas": "public/assets/v2-pnj-corbeau-saltimbanque.webp",
  "frames": "public/assets/v2-pnj-corbeau-saltimbanque.json",
  "pixelScale": 1,
  "palette": "corbeau_saltimbanque.png",

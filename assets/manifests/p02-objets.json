@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.p02-objets",
  "source": "assets/source/p02-objets.decoupe.json",
- "atlas": "public/assets/p02-objets.png",
+ "atlas": "public/assets/p02-objets.webp",
  "frames": "public/assets/p02-objets.json",
  "pixelScale": 1,
  "palette": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
