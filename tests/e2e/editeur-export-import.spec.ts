@@ -99,3 +99,31 @@ test('[editeur] export portable d’une variante retouchée et réimport sur la 
     expect((await lireExport(reexport, info.outputPath('reexport.tmj'))).properties)
         .toEqual(expect.arrayContaining(proprietes.map(p => expect.objectContaining(p))));
 });
+
+test('[editeur] changer de carte pendant la lecture abandonne l’import', async ({ page }, info) => {
+    await page.addInitScript(() => {
+        const signal = new Promise<void>(resolve => {
+            window.addEventListener('e2e-reprendre-lecture', () => { resolve(); }, { once: true });
+        });
+        File.prototype.text = async function (this: File): Promise<string> {
+            document.body.dataset.lectureImport = 'attente';
+            await signal;
+            return Blob.prototype.text.call(this);
+        };
+    });
+    await page.goto('/pilote.html');
+    await expect(page.locator('#carte')).toHaveValue('0');
+    expect(generees[0]!.lignes).not.toEqual(variante.lignes);
+    await page.locator('#importer').setInputFiles('content/cartes-generees/village-1.tmj');
+    await expect(page.locator('body')).toHaveAttribute('data-lecture-import', 'attente');
+    await page.locator('#carte').selectOption({ label: variante.nom });
+    await page.evaluate(() => { window.dispatchEvent(new Event('e2e-reprendre-lecture')); });
+
+    await expect(page.locator('#message')).toHaveText('Import abandonné : la carte sélectionnée a changé pendant la lecture.');
+    expect(await lire(page, 'lignes')).toEqual(variante.lignes);
+    const [tmj] = await Promise.all([telecharger(page, '.tmj'), page.locator('#exporter').click()]);
+    expect((await lireExport(tmj, info.outputPath('selection.tmj'))).properties)
+        .toContainEqual(expect.objectContaining({ name: 'nom', value: variante.nom }));
+    await page.locator('#annuler').click();
+    expect(await lire(page, 'lignes')).toEqual(variante.lignes);
+});
