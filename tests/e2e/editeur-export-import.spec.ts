@@ -1,7 +1,13 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Download, type Page } from '@playwright/test';
 import './ecrans-outils';
-import generees from '../../apps/web/pilote-cartes.json';
+
+const generees = JSON.parse(readFileSync('apps/web/pilote-cartes.json', 'utf8')) as {
+    nom: string;
+    graine: number;
+    lignes: string[];
+}[];
 
 // Éditeur de cartes : « Annuler » restaure le relief, « Exporter » télécharge la carte, « Importer » applique le
 // relief du fichier. P8 (barrière du 25/11) : ces trois gestes pouvaient ne rien faire sans qu'aucun test le voie.
