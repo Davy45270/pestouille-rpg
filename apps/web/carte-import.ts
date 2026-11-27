@@ -1,4 +1,4 @@
-import { MAX_CONTENT_FILE_BYTES } from '@pestouille/content';
+import { MAX_CONTENT_FILE_BYTES } from '@pestouille/content/content-limits';
 import { appliquerCarte, carteEditable } from '@pestouille/content/game-data';
 import type { GameData } from '@pestouille/engine';
 
