@@ -668,7 +668,7 @@ window.__cadresVisibles = () => cadresVisibles(document, ready && visibleDansLaF
 Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze({
     souffle: () => ready ? view.etatSouffle() : [],
     largeurLogique: WIDTH, sprites: () => ready ? view.visibleSprites() : [], textes: () => [],
-    tuilesTemple: () => (view.children.getAll('type', 'Image') as import('phaser').GameObjects.Image[]).filter(o => (o.depth === -2 || o.depth === -1.5) && o.willRender(view.cameras.main)).map(o => ({ x: o.x, y: o.y, cle: o.texture.key })),
+    tuilesTemple: () => ready ? view.tuilesTemple() : [],
     boites: () => ready ? view.spriteBoxes() : null,
     animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null,
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],

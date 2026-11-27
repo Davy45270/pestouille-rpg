@@ -220,6 +220,12 @@ export class GameView extends Phaser.Scene {
         return this.textures.exists(cle);
     }
 
+    tuilesTemple(): { x: number; y: number; cle: string }[] {
+        return (this.children.getAll('type', 'Image') as Phaser.GameObjects.Image[]).flatMap(image =>
+            (image.depth === -2 || image.depth === -1.5) && image.willRender(this.cameras.main)
+                ? [{ x: image.x, y: image.y, cle: image.texture.key }] : []);
+    }
+
     visibleSprites(): { cle: string; miroir: boolean }[] {
         return this.children.list.flatMap(child => {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || child.alpha === 0) return [];
@@ -761,10 +767,11 @@ export class GameView extends Phaser.Scene {
             const mur = cle === 'temple-pierre';
             const nom = mur ? 'temple-mur' : cle;
             const f = planche.add(nom, 0, (i + TUILE_TEMPLE_SOL - 1) * 16, 0, 16, 16) || planche.get(nom);
-            const toile = this.textures.createCanvas(cle, f.cutWidth, f.cutHeight)!;
+            const { cutWidth, cutHeight } = f;
+            const toile = this.textures.createCanvas(cle, cutWidth, cutHeight)!;
             const ctx = toile.getContext();
-            ctx.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight);
-            const image = ctx.getImageData(0, 0, f.cutWidth, f.cutHeight);
+            ctx.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, cutWidth, cutHeight, 0, 0, cutWidth, cutHeight);
+            const image = ctx.getImageData(0, 0, cutWidth, cutHeight);
             recolorer(image.data, mur ? PALETTE_TEMPLE.pierre : PALETTE_TEMPLE.dalle);
             ctx.putImageData(image, 0, 0);
             toile.refresh();
@@ -774,20 +781,22 @@ export class GameView extends Phaser.Scene {
         let horsSol = 0;
         tuiles.forEach((ligne, y) => ligne.forEach((gid, x) => {
             const mur = gid === TUILE_TEMPLE_MUR;
-            const image = this.add.image(x * cote, y * cote, cles[gid - TUILE_TEMPLE_SOL]!).setOrigin(0)
+            const gauche = x * cote, haut = y * cote;
+            const image = this.add.image(gauche, haut, cles[gid - TUILE_TEMPLE_SOL]!).setOrigin(0)
                 .setDisplaySize(cote, cote).setDepth(mur ? -1.5 : -2);
             if (caseHorsSolTemple(map.terrain[y]![x]!, image.texture.key)) horsSol++;
             if (mur) {
                 // Liseré de mousse au pied du mur, là où il donne sur le sol : les 3 rangées du haut de la tuile d'origine.
-                if (tuiles[y + 1]?.[x] !== undefined && tuiles[y + 1]![x] !== TUILE_TEMPLE_MUR) {
-                    this.add.image(x * cote, (y + 1) * cote - cote * 3 / 16, 'planches-tuiles', 'temple-mur').setOrigin(0)
+                const dessous = tuiles[y + 1]?.[x];
+                if (dessous !== undefined && dessous !== TUILE_TEMPLE_MUR) {
+                    this.add.image(gauche, (y + 1) * cote - cote * 3 / 16, 'planches-tuiles', 'temple-mur').setOrigin(0)
                         .setDisplaySize(cote, cote).setCrop(0, 0, 16, 3).setDepth(-1.45);
                 }
                 return;
             }
             // Dalle en contrebas : l'ombre portée du mur du dessus et de gauche (le relief se lit sans couleur).
-            if (tuiles[y - 1]?.[x] === TUILE_TEMPLE_MUR) this.add.rectangle(x * cote, y * cote, cote, cote * .28, 0x000000, .45).setOrigin(0).setDepth(-1.8);
-            if (tuiles[y]?.[x - 1] === TUILE_TEMPLE_MUR) this.add.rectangle(x * cote, y * cote, cote * .16, cote, 0x000000, .3).setOrigin(0).setDepth(-1.8);
+            if (tuiles[y - 1]?.[x] === TUILE_TEMPLE_MUR) this.add.rectangle(gauche, haut, cote, cote * .28, 0x000000, .45).setOrigin(0).setDepth(-1.8);
+            if (ligne[x - 1] === TUILE_TEMPLE_MUR) this.add.rectangle(gauche, haut, cote * .16, cote, 0x000000, .3).setOrigin(0).setDepth(-1.8);
         }));
         // Décor de la façade (braseros, lierre, colonnes, eau), découpé dans fond-temple, posé sur des faces de mur.
         const fond = texture('fond-temple');
