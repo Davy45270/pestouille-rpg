@@ -1,0 +1,64 @@
+import { expect, it, vi } from 'vitest';
+import { appliquerCarte, carteEditable, playableTiledMaps } from '@pestouille/content/game-data';
+import { data } from '../../apps/web/content';
+import { lireCarteImportee } from '../../apps/web/carte-import';
+
+const base = 'village_lucioles_overworld';
+const origine = playableTiledMaps[base]!;
+const limite = 256 * 1024;
+
+function fichier(carte: typeof origine, taille?: number) {
+    const json = JSON.stringify(carte);
+    const contenu = taille === undefined ? json : json.padEnd(taille);
+    return { size: new TextEncoder().encode(contenu).length, text: vi.fn(() => Promise.resolve(contenu)) };
+}
+
+it('[E135] T01 refuse un fichier trop volumineux avant de lire son texte', async () => {
+    const entree = fichier(origine, limite + 1);
+    const resultat = await lireCarteImportee(entree, base, data).catch((erreur: unknown) => erreur);
+    expect(entree.text).not.toHaveBeenCalled();
+    expect(resultat).toBeInstanceOf(Error);
+    expect(resultat).toHaveProperty('message', expect.stringMatching(/256 Kio/u));
+});
+
+it('[E135] T02 accepte un fichier valide de taille exactement égale à la limite', async () => {
+    const entree = fichier(origine, limite);
+    expect(entree.size).toBe(limite);
+    await expect(lireCarteImportee(entree, base, data)).resolves.toEqual(carteEditable(base).lignes);
+});
+
+it('T03 refuse une carte privée de sa dernière rangée', async () => {
+    const carte = structuredClone(origine);
+    carte.height--;
+    for (const calque of [carte.layers[0], carte.layers[1]]) {
+        calque.height--;
+        calque.data = calque.data.slice(0, -carte.width);
+    }
+    await expect(lireCarteImportee(fichier(carte), base, data)).rejects.toThrow(/taille/u);
+});
+
+it('T04 refuse une carte privée de sa dernière colonne', async () => {
+    const carte = structuredClone(origine);
+    carte.width--;
+    for (const calque of [carte.layers[0], carte.layers[1]]) {
+        calque.width--;
+        calque.data = calque.data.filter((_, i) => (i + 1) % origine.width !== 0);
+    }
+    await expect(lireCarteImportee(fichier(carte), base, data)).rejects.toThrow(/taille/u);
+});
+
+it('T05 importe le village et une retouche libre que le jeu peut lancer et exporter', async () => {
+    const { fixe, lignes } = carteEditable(base);
+    const y = lignes.findIndex((ligne, j) => Array.from(ligne).some((c, x) => c === '.' && fixe[j]![x] === ','));
+    const x = Array.from(lignes[y]!).findIndex((c, i) => c === '.' && fixe[y]![i] === ',');
+    const carte = structuredClone(origine);
+    const chemin = [...new Set(origine.layers[0].data)].sort((a, b) => a - b)[1]!;
+    carte.layers[0].data[y * carte.width + x] = chemin;
+    const retouche = [...lignes];
+    retouche[y] = lignes[y]!.slice(0, x) + '-' + lignes[y]!.slice(x + 1);
+    for (const [entree, attendu] of [[origine, lignes], [carte, retouche]] as const) {
+        const relief = await lireCarteImportee(fichier(entree), base, data);
+        expect(relief).toEqual(attendu);
+        expect(() => appliquerCarte(data, { nom: 'Village', base, lignes: relief })).not.toThrow();
+    }
+});
