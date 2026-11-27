@@ -150,10 +150,6 @@ body[data-mode="combat"] :is([data-bandeau-lieu], #ouvrir-menus > .illustration)
 .carte-heros > .illustration + .illustration { position: absolute; left: 67.2%; top: 94.5%; width: 15.2%; translate: -50% -50%; }
 #embleme .illustration, .carte > .illustration { width: 100%; }
 #embleme .illustration { max-height: 30dvh; object-fit: contain; }
-@media (min-width: 1000px) and (min-height: 700px) {
-    #embleme { width: max(40%, 42dvh); }
-    #embleme .illustration { max-height: 44dvh; }
-}
 #jouer { background: var(--or); color: var(--sur-or); font-weight: bold; }
 button, select, input {
     min-height: 44px;
