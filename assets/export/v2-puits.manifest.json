@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-puits",
  "source": "assets/source/v2-puits.decoupe.json",
- "atlas": "public/assets/v2-puits.png",
+ "atlas": "public/assets/v2-puits.webp",
  "frames": "public/assets/v2-puits.json",
  "pixelScale": 1,
  "palette": "puits_village.png",

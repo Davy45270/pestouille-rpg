@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m01-heros",
  "source": "assets/source/m01-heros.decoupe.json",
- "atlas": "public/assets/m01-heros.png",
+ "atlas": "public/assets/m01-heros.webp",
  "frames": "public/assets/m01-heros.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

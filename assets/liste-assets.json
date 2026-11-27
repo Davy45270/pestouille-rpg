@@ -1260,8 +1260,8 @@
   },
   {
    "fichier": "assets/export/e03-interface.manifest.json",
-   "sha256": "5a9a4406cb3dfcfb5d1d09de87f05a7afedac8ec357ea8fa5de30c5d374f2f15",
-   "octets": 561,
+   "sha256": "ee0ae2c95b586c901578d7ab6a3602c1b206f148336948d71320f8a112c61bfc",
+   "octets": 562,
    "origine": [
     "planche"
    ],
@@ -1296,8 +1296,8 @@
   },
   {
    "fichier": "assets/export/e03-menu.manifest.json",
-   "sha256": "18bce0bce749eaa4c90f1d54c58400d0791b26bc20b97fbe29a386b2ae5c50cb",
-   "octets": 574,
+   "sha256": "61c72cb6a7569226ec31660a10418dc1b0e55dcf7cfdcda591ebf7346bda40ed",
+   "octets": 575,
    "origine": [
     "planche"
    ],
@@ -1332,8 +1332,8 @@
   },
   {
    "fichier": "assets/export/e03-objets.manifest.json",
-   "sha256": "1dade83f6d0a9622728e3c08175bedfadb2f0e7c3454f5466752418aab24ddc6",
-   "octets": 1093,
+   "sha256": "f7a0c557a5bc682b32053189c57ca672f49438ef410aa120a91c3d021c1b4783",
+   "octets": 1094,
    "origine": [
     "planche"
    ],
@@ -1368,8 +1368,8 @@
   },
   {
    "fichier": "assets/export/e03-personnages.manifest.json",
-   "sha256": "840bccfe1c6c3c7245dc9bbb0c8125b67586a57433b9547d92c2b6874ff51d93",
-   "octets": 759,
+   "sha256": "fdc34bd8cabb5dd3bda60f4372a9bd929a33ee4eebb8e5d68b9ffc6c3584f55f",
+   "octets": 760,
    "origine": [
     "planche"
    ],
@@ -1405,8 +1405,8 @@
   },
   {
    "fichier": "assets/export/e03-portraits.manifest.json",
-   "sha256": "66a342ad5c8af9228321a84260e7264ca363964105ad08d9ed51cd8030e1eb7f",
-   "octets": 728,
+   "sha256": "c0e9779964c2900f6bdf0b4608a6951b841fddd40c7517ba48e0ccb579e23e6a",
+   "octets": 729,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1443,8 +1443,8 @@
   },
   {
    "fichier": "assets/export/e04-boss.manifest.json",
-   "sha256": "47369ea341119f1e9a4ff950dec42525ee2ef4cf412f57eb315fe80889d15050",
-   "octets": 497,
+   "sha256": "477c2517bb1431152edaa798a4e92cff8730d30c8f13a65d5505c58e5b02c4d4",
+   "octets": 498,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1480,8 +1480,8 @@
   },
   {
    "fichier": "assets/export/e04-heros.manifest.json",
-   "sha256": "a9571bba0a4579b9496425bd436610cc78e0f99529531555f50dce9ed9b725de",
-   "octets": 3561,
+   "sha256": "cd7dde29522ac1a1aee5fa89b60b8a72a475ff67aaa2ba6bc1e7d8fe4edcc823",
+   "octets": 3562,
    "origine": [
     "planche"
    ],
@@ -1516,8 +1516,8 @@
   },
   {
    "fichier": "assets/export/e04-icones.manifest.json",
-   "sha256": "fc5896e967c1af5bbf15bc315d033c5e7f8f1bd5272cdf61926c960b92ab6210",
-   "octets": 884,
+   "sha256": "83b0c2e70bf288e32b7a7e6dff1fd65042c9f66ea1966b2f1cfe350cfbe0f194",
+   "octets": 885,
    "origine": [
     "planche"
    ],
@@ -1552,8 +1552,8 @@
   },
   {
    "fichier": "assets/export/e04-monstres.manifest.json",
-   "sha256": "e42c3b2b2622ac87c489535d31ea2142b12b05578c2c3f81647f1aad1c2db563",
-   "octets": 695,
+   "sha256": "de453861a1a1e957131cdad056815633526cae6bcfdd060024479daba104c4c8",
+   "octets": 696,
    "origine": [
     "planche"
    ],
@@ -1588,8 +1588,8 @@
   },
   {
    "fichier": "assets/export/e04-portraits.manifest.json",
-   "sha256": "9238eb89203043bd1c56ce4853e83a2fecf17d589889c71d8bbff16e97dd5da4",
-   "octets": 541,
+   "sha256": "b214cae034c7874846895a973956543f9225da26e4520732371cd299f3e7c58a",
+   "octets": 542,
    "origine": [
     "planche"
    ],
@@ -1624,8 +1624,8 @@
   },
   {
    "fichier": "assets/export/m01-boutons.manifest.json",
-   "sha256": "85e7a589d31eddf72615eae6f4b4eb9890038b120445e77ecfb1ed492b7a84ac",
-   "octets": 573,
+   "sha256": "9c3e556545c4c837a9d3426a05ee46f647d3977e147172785497f760e5790cea",
+   "octets": 574,
    "origine": [
     "planche"
    ],
@@ -1660,8 +1660,8 @@
   },
   {
    "fichier": "assets/export/m01-ennemis.manifest.json",
-   "sha256": "3783f3c3cacdda16d653b1b64e29e8642a087f56019cdcaaa2317f3277dd0990",
-   "octets": 458,
+   "sha256": "e1d50fe16c5d455ead4129cf2e32d585b2ad71da3934db9093f2f97030f2c63d",
+   "octets": 459,
    "origine": [
     "planche"
    ],
@@ -1697,8 +1697,8 @@
   },
   {
    "fichier": "assets/export/m01-fonds.manifest.json",
-   "sha256": "de3454b40e9dcd0b53a1f5aae2fba5c404194014229be5cf4e80f281bc445974",
-   "octets": 586,
+   "sha256": "c579a175ebe9294e58cf868c587cab48ad883379f473042ed9551697f235e040",
+   "octets": 587,
    "origine": [
     "dérivé",
     "planche"
@@ -1734,8 +1734,8 @@
   },
   {
    "fichier": "assets/export/m01-heros.manifest.json",
-   "sha256": "5d9d788dfb83d39e01960b8f15b844f97f77ffb648e9f1ffde9a7f03b39decb0",
-   "octets": 2979,
+   "sha256": "b4ccf0b894939cb968b80ce28e86effac2d10191b5de89e7e7ae419185133051",
+   "octets": 2980,
    "origine": [
     "planche"
    ],
@@ -1770,8 +1770,8 @@
   },
   {
    "fichier": "assets/export/m01-icones.manifest.json",
-   "sha256": "bd5a9d0357bda7f6f7334fa137b84aed7ce2d3809ee027a303e319d231297bb5",
-   "octets": 733,
+   "sha256": "e53f45b2edab3a71fac319bfe741e589505f83fafeb3c6e7ca5bc37c0a8a429e",
+   "octets": 734,
    "origine": [
     "planche"
    ],
@@ -1807,8 +1807,8 @@
   },
   {
    "fichier": "assets/export/m02-creatures.manifest.json",
-   "sha256": "0999c6f46a212ea82f49263a04fa9f3de0fdfad6b0169dbba6ec7a9da35d7657",
-   "octets": 664,
+   "sha256": "7a7b580491c1088275796bf0815b2444dfc50a694e118e016cf5d03dfe5bd5ca",
+   "octets": 665,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1844,8 +1844,8 @@
   },
   {
    "fichier": "assets/export/m02-fonds.manifest.json",
-   "sha256": "0e90a32f1402fc2d4cbffa1cdf6fe9a45794f8a5feb0bdf8d3940696e8504c60",
-   "octets": 491,
+   "sha256": "25044b9e4d04149723e852cc456d02b4cdaf425010dcc45dea544171705bfd15",
+   "octets": 492,
    "origine": [
     "planche"
    ],
@@ -1881,8 +1881,8 @@
   },
   {
    "fichier": "assets/export/p02-objets.manifest.json",
-   "sha256": "9b1656727fc4b7211b1b51e05df9af6424d343af74027cdb72962aef4161a053",
-   "octets": 520,
+   "sha256": "df6655db61a64039cde23c5fca8b0b2af3f3b6ccd66895dba4bc49f406ed0c41",
+   "octets": 521,
    "origine": [
     "planche",
     "redessiné (marque)"
@@ -1918,8 +1918,8 @@
   },
   {
    "fichier": "assets/export/p02-pestouille.manifest.json",
-   "sha256": "45736581516505ae1bf71b6bc08d10ec624c554822bfb0c26153ba3c69b265d4",
-   "octets": 3508,
+   "sha256": "3fdc15a4052aa0b1b79ccc30688372991a21cabe9225c2147a755db37c6480d3",
+   "octets": 3509,
    "origine": [
     "planche"
    ],
@@ -2607,8 +2607,8 @@
   },
   {
    "fichier": "assets/export/pestouille-north.manifest.json",
-   "sha256": "92310b298c0bb7c61e92adef0a9146558c2d8fb452a7a99710f169ad1b89ceb9",
-   "octets": 2522,
+   "sha256": "d1f67757d1a1cc51108b298eb884d1cb5b28302ac82f3eb97f039acc22416f5d",
+   "octets": 2523,
    "origine": [
     "planche"
    ],
@@ -2697,8 +2697,8 @@
   },
   {
    "fichier": "assets/export/pestouille-south.manifest.json",
-   "sha256": "7296c88688178d6dbd9b82e1edfaaba5736d40fd211a1c427a99f3bd0526e42c",
-   "octets": 2698,
+   "sha256": "7d445284796fbebaf467b7838fcb9b7f6fa314cdbfa063ac428538d3308fe0bf",
+   "octets": 2699,
    "origine": [
     "planche"
    ],
@@ -2787,8 +2787,8 @@
   },
   {
    "fichier": "assets/export/pestouille-east.manifest.json",
-   "sha256": "89929f293af47e723f99b866b4b27362cbf622b2f5f53d060a632dbe8e74a8ba",
-   "octets": 2482,
+   "sha256": "f99a5ec630598b044d406fe631eb67931365b2d42f2946b55092a6e3f9d7f383",
+   "octets": 2483,
    "origine": [
     "planche"
    ],
@@ -2877,8 +2877,8 @@
   },
   {
    "fichier": "assets/export/m01-dialogue.manifest.json",
-   "sha256": "9cd766c080fc0095d9abbe8743d2b383ddd65084021ce9fe9906b64fd3467604",
-   "octets": 472,
+   "sha256": "fbf7bbe083d2a002e9df2791d4945a59f384bb8bec3475c4da22128f6d33bd24",
+   "octets": 473,
    "origine": [
     "planche"
    ],
@@ -2895,8 +2895,8 @@
   },
   {
    "fichier": "public/assets/e04-recrutement.json",
-   "sha256": "b5fc33166bab27a71caca5002c969e67263925871998b5c1465eb6865e7f16bd",
-   "octets": 3450,
+   "sha256": "170a7207890f0e2116b629c029b02b9ad6ec09271149f3abdeae22f77d9615fb",
+   "octets": 4578,
    "origine": [
     "planche"
    ],
@@ -2909,7 +2909,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "public/assets/e04-recrutement.png",
@@ -2927,7 +2927,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "public/assets/e04-recrutement.webp",
@@ -2945,12 +2945,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "assets/export/e04-recrutement.json",
-   "sha256": "b5fc33166bab27a71caca5002c969e67263925871998b5c1465eb6865e7f16bd",
-   "octets": 3450,
+   "sha256": "170a7207890f0e2116b629c029b02b9ad6ec09271149f3abdeae22f77d9615fb",
+   "octets": 4578,
    "origine": [
     "planche"
    ],
@@ -2963,12 +2963,12 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "assets/export/e04-recrutement.manifest.json",
-   "sha256": "3925335ec20368d964fb9138426b4ea7dfa750f903956c39ed311850639f3096",
-   "octets": 739,
+   "sha256": "25c686c4fd7f9c1bf5ed97c14e2324def95d63ee847adb0b947b3aa0ba0a2ba1",
+   "octets": 794,
    "origine": [
     "planche"
    ],
@@ -2981,7 +2981,7 @@
      "sha256": "e9fb9bef0b87b1a065938fc06f85693966fc9ae7c4ef028581d74ef318f9358a"
     }
    ],
-   "cadres": 13
+   "cadres": 15
   },
   {
    "fichier": "assets/cartes/decoupe.json",
@@ -3054,8 +3054,8 @@
   },
   {
    "fichier": "assets/export/v2-arbre-village.manifest.json",
-   "sha256": "a80a0f55bafe83ff7df42bc18456e2e88b3f149ce78b08373120298ba14c9bed",
-   "octets": 516,
+   "sha256": "1b4d401ce791e218213001798bb67264991e641b4b2e4919cff5bb3c37b968be",
+   "octets": 517,
    "origine": [
     "planche"
    ],
@@ -3144,8 +3144,8 @@
   },
   {
    "fichier": "assets/export/v2-armurier.manifest.json",
-   "sha256": "de9405b567392e3569c1ba8531f678feb70588d11dafeaf6720339b4b1353b8e",
-   "octets": 439,
+   "sha256": "0a107daa0285ccca5db0101d80fc3446c6a8ac832513d4f1887b61e8f5d09b0d",
+   "octets": 440,
    "origine": [
     "planche"
    ],
@@ -3234,8 +3234,8 @@
   },
   {
    "fichier": "assets/export/v2-auberge.manifest.json",
-   "sha256": "9f0257d52f14c3fe979ccff32a993709418f4c18247ddea6f6873bc4b32cb281",
-   "octets": 417,
+   "sha256": "4b68db87cb60ae58cd66baa3b82acbdb8d36de7683c4fda6e0c6e70d4e6bc64d",
+   "octets": 418,
    "origine": [
     "planche"
    ],
@@ -3324,8 +3324,8 @@
   },
   {
    "fichier": "assets/export/v2-forgeron.manifest.json",
-   "sha256": "a7a5e31b57c15e220446d3c8602d7dd047f70086ae3a816d7135a8525c77ad83",
-   "octets": 437,
+   "sha256": "ca367b765abcfb850793424c2bf26563d5d1b1d7912c95db3e50aafce479c715",
+   "octets": 438,
    "origine": [
     "planche"
    ],
@@ -3414,8 +3414,8 @@
   },
   {
    "fichier": "assets/export/v2-herboriste.manifest.json",
-   "sha256": "38c7e7cdb5495392e15db7493801aad78fbe339084bc089da5b4e34d771b32a5",
-   "octets": 442,
+   "sha256": "3e2022733f2889dfc2fa31ca916e6d8e85005afd66e7bac342e71cb183de3536",
+   "octets": 443,
    "origine": [
     "planche"
    ],
@@ -3504,8 +3504,8 @@
   },
   {
    "fichier": "assets/export/v2-maison-paysan.manifest.json",
-   "sha256": "1b6e347a12553e8831fc13b9a45fd87563da9c1cd7e68268010d0116a773a105",
-   "octets": 453,
+   "sha256": "8ce5dc1a41868c386aea212ed715917ce245e3aa5e59fa4adcb8a55e632abba4",
+   "octets": 454,
    "origine": [
     "planche"
    ],
@@ -3594,8 +3594,8 @@
   },
   {
    "fichier": "assets/export/v2-place-sol.manifest.json",
-   "sha256": "3d6a00d284c43c046d5b7841ce873ecd91efd143471da06976ff07151e839474",
-   "octets": 460,
+   "sha256": "9e596529d15c15b878aca8eaeb9e9ff29a15ea7fd43eab91e0a350ae3b7cdee3",
+   "octets": 461,
    "origine": [
     "planche"
    ],
@@ -3684,8 +3684,8 @@
   },
   {
    "fichier": "assets/export/v2-place.manifest.json",
-   "sha256": "c99298256ae33680ed407ec479a1b381604e997da31b31a1d147a441cced7598",
-   "octets": 663,
+   "sha256": "3d494a437d1ca026a2b54bd6511f5ac3556561747a0f4ad7c819c2055d6084c7",
+   "octets": 664,
    "origine": [
     "planche"
    ],
@@ -3774,8 +3774,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.manifest.json",
-   "sha256": "c8315c944004f057145dc1b3d46d7145410bac2c1ffb50438373a44e72f18add",
-   "octets": 1018,
+   "sha256": "feb18b96ab3f24430b6362af230aab1a890b40d313889cf36b7a98b2b805b35b",
+   "octets": 1019,
    "origine": [
     "planche"
    ],
@@ -3864,8 +3864,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.manifest.json",
-   "sha256": "0bed920dcc618972d7dcceef5b9863ade7129f8d6493a6f58f17d903d04b07a2",
-   "octets": 1003,
+   "sha256": "edba1f5a87358858fafcc8e986740f3f5f3b4323c1f853bdc78c0f261feb2250",
+   "octets": 1004,
    "origine": [
     "planche"
    ],
@@ -3954,8 +3954,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-enfant-renard.manifest.json",
-   "sha256": "6fae69a7d73937d305d6651c01bf41548ebfe38ab1e69c371b8921e20c30a07e",
-   "octets": 898,
+   "sha256": "1f54314be651d172fdf17c357934120c7e54a5a3b068ddc28c20cd4b0d9fdde0",
+   "octets": 899,
    "origine": [
     "planche"
    ],
@@ -4044,8 +4044,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-garde-renard.manifest.json",
-   "sha256": "b0955a4be6fb1f0b16f931d9c1a5d891691881d66b1033f0eaccf2788324064e",
-   "octets": 883,
+   "sha256": "7ac514fe9088aba5b0ce0652f6d4d90a8af299ec6d19e84ef86c75f564850e3b",
+   "octets": 884,
    "origine": [
     "planche"
    ],
@@ -4134,8 +4134,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-garde-zebre.manifest.json",
-   "sha256": "bf534af65b143f1e9a2a77a3d0f9032e189c911b1498f43608673bcaf13a526d",
-   "octets": 868,
+   "sha256": "70341782e055d1cbce14d4382be0ce319b192f8d7a14aaed7d8ce34c880b5e89",
+   "octets": 869,
    "origine": [
     "planche"
    ],
@@ -4224,8 +4224,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-girafe-barde.manifest.json",
-   "sha256": "5961c07b0e9101dbfa4802eb65b05e6417f2ff4cfc31acc9a2218370ba9ee223",
-   "octets": 883,
+   "sha256": "63b2c72b194880344379242b50d6fa6cf5f665d19556c81f152962ee0442858d",
+   "octets": 884,
    "origine": [
     "planche"
    ],
@@ -4314,8 +4314,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-medecin-zebre.manifest.json",
-   "sha256": "6b3739777f72f29969ba750d7b335d2344629ded4e8e5c621c5d665c576042aa",
-   "octets": 898,
+   "sha256": "e1ff835d628f9c538d01936ec3e4cfb1f229cad2ff6acd5fd5cfced15461870c",
+   "octets": 899,
    "origine": [
     "planche"
    ],
@@ -4404,8 +4404,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-renard.manifest.json",
-   "sha256": "17a9e73d1a61d48681013c83bbfd3deaca857542444a273e89ef0e8124e99c2d",
-   "octets": 898,
+   "sha256": "6fcb66d686376a5ccad96d479be14570e26b5a905b36765b99e6f5419585b213",
+   "octets": 899,
    "origine": [
     "planche"
    ],
@@ -4494,8 +4494,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-zebre.manifest.json",
-   "sha256": "09454073479668a8ea02fd43a2e26c56a1bebd2cb12e40160dad10f73a466634",
-   "octets": 883,
+   "sha256": "3bfc81e85d8b3aee12a867c14a9246993507fa2837b7fa5369b32ae2792b7bdb",
+   "octets": 884,
    "origine": [
     "planche"
    ],
@@ -4584,8 +4584,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-paysanne-renard.manifest.json",
-   "sha256": "7849e4d9bfa7cfc32b929735b2d6333a80b90642b9995956c8247ca7762174a3",
-   "octets": 928,
+   "sha256": "8af1e22420fbf8a40f6e0ad070771dd9f886a6ab3c946da6754c3563345e8386",
+   "octets": 929,
    "origine": [
     "planche"
    ],
@@ -4674,8 +4674,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-villageoise-lemurienne.manifest.json",
-   "sha256": "2b02c4b82bbaf5dbe51e2d62c64a36c5da5f00952840dbfa28d7915909faca48",
-   "octets": 1033,
+   "sha256": "49f7c216a91105efc8dcfb799cb0d36b0cb1ebec6849dcb4ceeafbc7103b147d",
+   "octets": 1034,
    "origine": [
     "planche"
    ],
@@ -4764,8 +4764,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-zebre-cuisinier.manifest.json",
-   "sha256": "c6a3ce6a2fb9277ad1582bbec4792e34c478889d2f485a19c4ac42290846f03e",
-   "octets": 928,
+   "sha256": "ba6385bb1cb1f6dd2858272131d74c6e3e3454a19104f083c226cfd03c1521a3",
+   "octets": 929,
    "origine": [
     "planche"
    ],
@@ -4854,8 +4854,8 @@
   },
   {
    "fichier": "assets/export/v2-puits.manifest.json",
-   "sha256": "7989f97b5c59d119445e9bde307ab357c4fc52ad0a48ebfbb4378470f441ff3b",
-   "octets": 413,
+   "sha256": "437a150e4d7494c93eb68253b4b35ab32711ced7d4bad91caaddd13b7eda7bd4",
+   "octets": 414,
    "origine": [
     "planche"
    ],
@@ -4944,8 +4944,8 @@
   },
   {
    "fichier": "assets/export/v2-temple-soigneur.manifest.json",
-   "sha256": "316a76d0b6d1c42006c5f3c0bba3ce9c154462eb846b6c8b2e766c21e35fb5c2",
-   "octets": 465,
+   "sha256": "b2b22848e790230f7e2023b44a1285cd6af30450e93775a7e058d373ecf97e8c",
+   "octets": 466,
    "origine": [
     "planche"
    ],

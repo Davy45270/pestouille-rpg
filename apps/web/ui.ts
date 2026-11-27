@@ -792,8 +792,11 @@ export class Panel {
         jauge.setAttribute('aria-label', apercu.issue === 'tirage'
             ? `${libelle} · Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`
             : libelle);
-        const piste = node('span', undefined, 'piste');
-        piste.append(node('span', undefined, 'remplissage'));
+        const piste = art('jauge-piste');
+        piste.classList.add('piste');
+        const remplissage = art('jauge-remplissage');
+        remplissage.classList.add('remplissage');
+        piste.append(remplissage);
         jauge.append(art('jauge'), piste);
         etat.append(coeurs, jauge);
         if (apercu.issue !== 'tirage') etat.append(node('p', libelle, 'libelle-recrutement'));

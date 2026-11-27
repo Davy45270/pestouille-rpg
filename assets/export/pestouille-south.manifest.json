@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.pestouille-south",
  "source": "assets/source/pestouille-south.decoupe.json",
- "atlas": "public/assets/pestouille-south.png",
+ "atlas": "public/assets/pestouille-south.webp",
  "frames": "public/assets/pestouille-south.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Animations_Face_Drive.png",

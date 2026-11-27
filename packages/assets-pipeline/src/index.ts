@@ -76,7 +76,7 @@ function webpDimensions(file: Buffer): { w: number; h: number } {
 
 function manifestProblems(m: Manifest, key: string): boolean {
     return !stableName.test(key) || m.schemaVersion !== 1 || m.id !== `pestouille.${key}` || m.source !== `assets/source/${key}.decoupe.json`
-        || m.atlas !== `${publicPath}/${key}.png` || m.frames !== `${publicPath}/${key}.json`
+        || m.atlas !== `${publicPath}/${key}.webp` || m.frames !== `${publicPath}/${key}.json`
         || !Number.isFinite(m.pixelScale) || m.pixelScale <= 0 || m.pivot?.x !== 0.5 || ![0.5, 1].includes(m.pivot.y)
         || !Array.isArray(m.directions) || m.directions.some(d => !['north', 'south', 'east', 'west'].includes(d))
         || !Array.isArray(m.animations) || !Array.isArray(m.cadres) || m.license !== drawingLicense;
@@ -223,15 +223,15 @@ export function checkAssets(root: string): Checks {
                 verifierTags(reference, refSheet, animationsSource, `${key} (référence)`, errors);
             }
             let image: ReturnType<typeof pngAlpha> | undefined;
-            try { image = pngAlpha(readFileSync(join(root, remap(m.atlas)))); }
+            try { image = pngAlpha(readFileSync(join(root, exportPath, `${key}.png`))); }
             catch (error) { errors.alpha.push(`${key}.png : ${String(error)}`); }
             try {
-                const webp = webpDimensions(readFileSync(join(root, publicPath, `${key}.webp`)));
+                const webp = webpDimensions(readFileSync(join(root, m.atlas)));
                 if (webp.w !== w || webp.h !== h) errors.cadres.push(`${key}.webp : dimensions différentes du JSON`);
             } catch (error) { errors.alpha.push(`${key}.webp : ${String(error)}`); }
             const refSize = refSheet.meta.size;
             if (image && (image.width !== refSize.w || image.height !== refSize.h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON de référence`);
-            const origins = new Map(provenance.filter(entry => entry.atlas === m.atlas).map(entry => [entry.id, entry]));
+            const origins = new Map(provenance.filter(entry => entry.atlas === `${publicPath}/${key}.png`).map(entry => [entry.id, entry]));
             for (const [id, frame] of frames) {
                 if (!origins.has(id) || !source.has(id)) errors.provenance.push(`${key}/${id} : provenance ou découpe absente`);
                 if (!bounds(frame.frame, w, h)) errors.cadres.push(`${key}/${id} : cadre hors atlas`);

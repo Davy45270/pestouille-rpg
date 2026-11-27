@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m01-fonds",
  "source": "assets/source/m01-fonds.decoupe.json",
- "atlas": "public/assets/m01-fonds.png",
+ "atlas": "public/assets/m01-fonds.webp",
  "frames": "public/assets/m01-fonds.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

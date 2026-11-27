@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m01-dialogue",
  "source": "assets/source/m01-dialogue.decoupe.json",
- "atlas": "public/assets/m01-dialogue.png",
+ "atlas": "public/assets/m01-dialogue.webp",
  "frames": "public/assets/m01-dialogue.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

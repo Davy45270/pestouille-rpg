@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-girafe-barde",
  "source": "assets/source/v2-pnj-girafe-barde.decoupe.json",
- "atlas": "public/assets/v2-pnj-girafe-barde.png",
+ "atlas": "public/assets/v2-pnj-girafe-barde.webp",
  "frames": "public/assets/v2-pnj-girafe-barde.json",
  "pixelScale": 1,
  "palette": "girafe_barde.png",

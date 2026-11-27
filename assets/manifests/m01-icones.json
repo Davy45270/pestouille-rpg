@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m01-icones",
  "source": "assets/source/m01-icones.decoupe.json",
- "atlas": "public/assets/m01-icones.png",
+ "atlas": "public/assets/m01-icones.webp",
  "frames": "public/assets/m01-icones.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

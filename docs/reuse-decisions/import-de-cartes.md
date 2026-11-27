@@ -16,3 +16,7 @@ La limite de 256 Kio s’applique à la taille du fichier avant sa lecture.
 
 - `tests/unit/carte-import.test.ts` vérifie la limite de taille, le refus de dimensions incorrectes
   et l’acceptation d’un fichier valide avec une retouche sur une case libre.
+
+« Exporter » télécharge la carte `.tmj` et son jeu de tuiles `tuiles.png`. Placez
+les deux fichiers dans le même dossier pour ouvrir la carte dans Tiled. Pour
+réimporter la carte dans le jeu, sélectionnez le fichier `.tmj` avec « Importer ».

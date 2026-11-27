@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.pestouille-north",
  "source": "assets/source/pestouille-north.decoupe.json",
- "atlas": "public/assets/pestouille-north.png",
+ "atlas": "public/assets/pestouille-north.webp",
  "frames": "public/assets/pestouille-north.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Animations_Dos_Drive.png",

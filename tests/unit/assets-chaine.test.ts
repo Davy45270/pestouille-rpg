@@ -119,6 +119,19 @@ describe('contrat minimal des manifestes', () => {
         expect(keys.length).toBeGreaterThanOrEqual(19);
         for (const key of keys) for (const f of [`assets/manifests/${key}.json`, `assets/source/${key}.decoupe.json`, `public/assets/${key}.json`]) expect(existsSync(f), f).toBe(true);
     });
+    it('[E279] chaque manifeste résout les cadres et l’image WebP chargée par le jeu', () => {
+        const chargeur = readFileSync('packages/renderer-phaser/src/view.ts', 'utf8');
+        expect(chargeur).toContain('this.load.atlas(key, assetUrl(`${key}.webp`), assetUrl(`${key}.json`))');
+        const fichiers = readdirSync('assets/manifests').filter(f => f.endsWith('.json'));
+        expect(fichiers).toHaveLength(registre.length);
+        for (const fichier of fichiers) {
+            const key = fichier.slice(0, -5);
+            const m = manifest(key);
+            expect(existsSync(join(process.cwd(), m.atlas)), m.atlas).toBe(true);
+            expect(existsSync(join(process.cwd(), m.frames)), m.frames).toBe(true);
+            expect(m.atlas).toBe(`public/assets/${key}.webp`);
+        }
+    });
     it('[E278][E956] schemaVersion 1, identifiant pestouille.<atlas>, licence et source dans chaque manifeste', () => {
         for (const key of keys) {
             const m = manifest(key);
@@ -345,7 +358,7 @@ describe('export Aseprite et intégration Phaser', () => {
                 const bas = t.elements.filter(e => e.ancre === 'bas').length * 2 >= t.elements.length;
                 expect(livre ? manifest(key) : referenceManifest(key), key).toEqual({
                     schemaVersion: 1, id: `pestouille.${key}`, source: `assets/source/${key}.decoupe.json`,
-                    atlas: `public/assets/${key}.png`, frames: `public/assets/${key}.json`, pixelScale: 1,
+                    atlas: `public/assets/${key}.webp`, frames: `public/assets/${key}.json`, pixelScale: 1,
                     palette: t.planche, status: t.status,
                     directions: t.directions ?? [], animations: Object.keys(tags).sort(), tags,
                     pivot: { x: 0.5, y: bas ? 1 : 0.5 }, cadres: Object.keys(s.frames).sort(), license: 'CC-BY-SA-4.0',

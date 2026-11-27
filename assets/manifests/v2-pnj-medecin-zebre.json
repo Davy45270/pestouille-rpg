@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-pnj-medecin-zebre",
  "source": "assets/source/v2-pnj-medecin-zebre.decoupe.json",
- "atlas": "public/assets/v2-pnj-medecin-zebre.png",
+ "atlas": "public/assets/v2-pnj-medecin-zebre.webp",
  "frames": "public/assets/v2-pnj-medecin-zebre.json",
  "pixelScale": 1,
  "palette": "medecin_zebre.png",

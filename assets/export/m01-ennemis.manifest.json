@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.m01-ennemis",
  "source": "assets/source/m01-ennemis.decoupe.json",
- "atlas": "public/assets/m01-ennemis.png",
+ "atlas": "public/assets/m01-ennemis.webp",
  "frames": "public/assets/m01-ennemis.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

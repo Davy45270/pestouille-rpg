@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-forgeron",
  "source": "assets/source/v2-forgeron.decoupe.json",
- "atlas": "public/assets/v2-forgeron.png",
+ "atlas": "public/assets/v2-forgeron.webp",
  "frames": "public/assets/v2-forgeron.json",
  "pixelScale": 1,
  "palette": "maison_fabricant_armes.png",

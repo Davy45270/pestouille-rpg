@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.e04-recrutement",
  "source": "assets/source/e04-recrutement.decoupe.json",
- "atlas": "public/assets/e04-recrutement.png",
+ "atlas": "public/assets/e04-recrutement.webp",
  "frames": "public/assets/e04-recrutement.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",
@@ -27,6 +27,8 @@
   "sprite-fleche-bas",
   "sprite-fleche-haut",
   "sprite-jauge",
+  "sprite-jauge-piste",
+  "sprite-jauge-remplissage",
   "sprite-tiret"
  ],
  "license": "CC-BY-SA-4.0"

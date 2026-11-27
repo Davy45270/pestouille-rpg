@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.e04-portraits",
  "source": "assets/source/e04-portraits.decoupe.json",
- "atlas": "public/assets/e04-portraits.png",
+ "atlas": "public/assets/e04-portraits.webp",
  "frames": "public/assets/e04-portraits.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",

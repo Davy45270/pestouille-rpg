@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.e04-heros",
  "source": "assets/source/e04-heros.decoupe.json",
- "atlas": "public/assets/e04-heros.png",
+ "atlas": "public/assets/e04-heros.webp",
  "frames": "public/assets/e04-heros.json",
  "pixelScale": 1,
  "palette": "Pestouille_RPG_Elements_04_Combat_Progression.png",

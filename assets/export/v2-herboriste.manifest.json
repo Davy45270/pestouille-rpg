@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "pestouille.v2-herboriste",
  "source": "assets/source/v2-herboriste.decoupe.json",
- "atlas": "public/assets/v2-herboriste.png",
+ "atlas": "public/assets/v2-herboriste.webp",
  "frames": "public/assets/v2-herboriste.json",
  "pixelScale": 1,
  "palette": "maison_herboriste.png",
