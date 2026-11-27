@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Download, type Page } from '@playwright/test';
 import './ecrans-outils';
+import generees from '../../apps/web/pilote-cartes.json';
 
 // Éditeur de cartes : « Annuler » restaure le relief, « Exporter » télécharge la carte, « Importer » applique le
 // relief du fichier. P8 (barrière du 25/11) : ces trois gestes pouvaient ne rien faire sans qu'aucun test le voie.
@@ -37,4 +38,64 @@ test('éditeur : retouche, export téléchargé, annulation restaurée, réimpor
     await page.locator('#importer').setInputFiles(fichier);
     await expect(page.locator('#message')).toContainText('Carte importée');
     expect(await lire(page, 'lignes'), 'le relief du fichier est appliqué').toEqual(retouche);
+});
+
+const variante = generees[1]!;
+const telecharger = (page: Page, suffixe: string): Promise<Download> =>
+    page.waitForEvent('download', { predicate: d => d.suggestedFilename().endsWith(suffixe), timeout: 10_000 });
+async function lireExport(telechargement: Download, chemin: string) {
+    await telechargement.saveAs(chemin);
+    return JSON.parse(await readFile(chemin, 'utf8')) as {
+        tilesets: [{ image: string; imagewidth: number; imageheight: number }];
+        properties: { name: string; value: string | number }[];
+    };
+}
+
+test('[editeur] export portable d’une variante retouchée et réimport sur la même sélection', async ({ page }, info) => {
+    await page.goto('/pilote.html');
+    await page.locator('#carte').selectOption({ label: variante.nom });
+    const avant = await lire(page, 'lignes'), fixe = await lire(page, 'fixe');
+    expect(avant).toEqual(variante.lignes);
+    const y = avant.findIndex((ligne, j) => Array.from(ligne).some((c, i) => c === '#' && fixe[j]![i] === ','));
+    expect(y).toBeGreaterThanOrEqual(0);
+    const x = Array.from(avant[y]!).findIndex((c, i) => c === '#' && fixe[y]![i] === ',');
+    await page.getByRole('button', { name: 'Herbe' }).click();
+    const toile = page.locator('#toile');
+    const taille = await toile.evaluate((el: HTMLCanvasElement) => el.width) / avant[0]!.length;
+    const position = { x: (x + 0.5) * taille, y: (y + 0.5) * taille };
+    await page.locator('#grille').evaluate((el, p) => { el.scrollTo(p.x - el.clientWidth / 2, p.y - el.clientHeight / 2); }, position);
+    await toile.click({ position });
+    const retouche = avant.map((l, j) => j === y ? l.slice(0, x) + '.' + l.slice(x + 1) : l);
+    await expect.poll(() => lire(page, 'lignes')).toEqual(retouche);
+
+    const exporter = page.locator('#exporter');
+    const fichiers: Download[] = [];
+    const compter = (d: Download): void => { fichiers.push(d); };
+    page.on('download', compter);
+    const [tmj, png] = await Promise.all([telecharger(page, '.tmj'), telecharger(page, '.png'), exporter.click()]);
+    page.off('download', compter);
+    expect(fichiers).toHaveLength(2);
+    const chemin = info.outputPath(tmj.suggestedFilename());
+    const carte = await lireExport(tmj, chemin);
+    await png.saveAs(info.outputPath(png.suggestedFilename()));
+    const octets = await readFile(info.outputPath(png.suggestedFilename()));
+    expect(png.suggestedFilename()).toBe('tuiles.png');
+    expect(octets.equals(await readFile('public/assets/cartes/tuiles.png'))).toBe(true);
+    expect(carte.tilesets[0]).toMatchObject({
+        image: png.suggestedFilename(), imagewidth: octets.readUInt32BE(16), imageheight: octets.readUInt32BE(20)
+    });
+    const proprietes = [
+        { name: 'nom', value: `${variante.nom} (retouchée)` },
+        { name: 'graine', value: variante.graine }
+    ];
+    expect(carte.properties).toEqual(expect.arrayContaining(proprietes.map(p => expect.objectContaining(p))));
+
+    await page.locator('#annuler').click();
+    await expect.poll(() => lire(page, 'lignes')).toEqual(avant);
+    await page.locator('#importer').setInputFiles(chemin);
+    await expect(page.locator('#message')).toContainText('Carte importée');
+    expect(await lire(page, 'lignes')).toEqual(retouche);
+    const [reexport] = await Promise.all([telecharger(page, '.tmj'), exporter.click()]);
+    expect((await lireExport(reexport, info.outputPath('reexport.tmj'))).properties)
+        .toEqual(expect.arrayContaining(proprietes.map(p => expect.objectContaining(p))));
 });

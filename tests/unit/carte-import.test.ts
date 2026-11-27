@@ -72,3 +72,12 @@ it('refuse de remplacer le chemin du point de départ du village par de l’herb
     carte.layers[0].data[y * carte.width + x] = herbe;
     await expect(lireCarteImportee(fichier(carte), base, data)).rejects.toThrow(/case fixe/u);
 });
+
+it('[editeur] importe un export dont le tileset est à côté du fichier de carte', async () => {
+    const carte = structuredClone(origine);
+    carte.tilesets[0].image = 'tuiles.png';
+    await expect(lireCarteImportee(fichier(carte), base, data)).resolves.toEqual(carteEditable(base).lignes);
+    expect(() => carteEditable(base, carte)).toThrow(/tilesets\/0\/image/u);
+    carte.tilesets[0].image = 'autre/tuiles.png';
+    await expect(lireCarteImportee(fichier(carte), base, data)).rejects.toThrow(/tilesets\/0\/image/u);
+});
