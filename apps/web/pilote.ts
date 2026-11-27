@@ -2,7 +2,7 @@
 // case, export et import Tiled (.tmj), et « Jouer » qui lance la partie sur la carte éditée (?carte=, encodée en utf-8).
 import { appliquerCarte, carteEditable, playableTiledMaps, type CarteEditable } from '@pestouille/content/game-data';
 import { assetUrl } from '@pestouille/renderer-phaser/sprites';
-import { lireCarteImportee } from './carte-import';
+import { FICHIER_TUILES, lireCarteImportee } from './carte-import';
 import { encoderCarte } from './carte-url';
 import generees from './pilote-cartes.json';
 import { data } from './content';
@@ -24,7 +24,7 @@ const liste = document.querySelector<HTMLSelectElement>('#carte')!;
 const message = document.querySelector<HTMLElement>('#message')!;
 const grille = document.querySelector<HTMLElement>('#grille')!;
 const tuiles = new Image();
-tuiles.src = assetUrl('cartes/tuiles.png');
+tuiles.src = assetUrl(`cartes/${FICHIER_TUILES}`);
 const famille = [...new Set((playableTiledMaps[BASE]!.layers[0].data))].sort((a, b) => a - b);
 const gid: Record<string, number> = { '.': famille[0] ?? 1, '-': famille[1] ?? 2, '#': famille[2] ?? 3 };
 
@@ -96,8 +96,9 @@ document.querySelector('#jouer-carte')!.addEventListener('click', () => {
 document.querySelector('#exporter')!.addEventListener('click', () => {
     const jugee = juger();
     if (!jugee) return;
-    const { layers } = jugee.tiled[BASE]!;
-    const tmj = { ...jugee.tiled[BASE], layers: layers.slice(0, 3), properties: [
+    const exportee = jugee.tiled[BASE]!;
+    const tmj = { ...exportee, tilesets: [{ ...exportee.tilesets[0], image: FICHIER_TUILES }],
+        layers: exportee.layers.slice(0, 3), properties: [
         { name: 'base', type: 'string', value: BASE }, { name: 'nom', type: 'string', value: retouchee() },
         ...(courant.graine === undefined ? [] : [{ name: 'graine', type: 'int', value: courant.graine }])] };
     const lien = document.createElement('a');
@@ -105,6 +106,9 @@ document.querySelector('#exporter')!.addEventListener('click', () => {
     lien.download = `${retouchee().normalize('NFD').replace(/[^a-z0-9]+/giu, '-').replace(/^-|-$/gu, '').toLowerCase()}.tmj`;
     lien.click();
     URL.revokeObjectURL(lien.href);
+    lien.href = tuiles.src;
+    lien.download = FICHIER_TUILES;
+    lien.click();
 });
 
 async function importer(champ: HTMLInputElement): Promise<void> {
