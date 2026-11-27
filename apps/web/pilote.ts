@@ -2,6 +2,7 @@
 // case, export et import Tiled (.tmj), et « Jouer » qui lance la partie sur la carte éditée (?carte=, encodée en utf-8).
 import { appliquerCarte, carteEditable, playableTiledMaps, type CarteEditable } from '@pestouille/content/game-data';
 import { assetUrl } from '@pestouille/renderer-phaser/sprites';
+import { lireCarteImportee } from './carte-import';
 import { encoderCarte } from './carte-url';
 import generees from './pilote-cartes.json';
 import { data } from './content';
@@ -111,12 +112,9 @@ async function importer(champ: HTMLInputElement): Promise<void> {
     champ.value = '';
     if (!fichier) return;
     try {
-        const importee = carteEditable(BASE, JSON.parse(await fichier.text()));
-        if (importee.lignes.some((l, y) => Array.from(l).some((c, x) => carte.fixe[y]![x] !== ',' && carte.fixe[y]![x] !== c))) {
-            throw new Error('cases fixes différentes de la carte de base');
-        }
+        const importee = await lireCarteImportee(fichier, BASE, data);
         historique.push([...lignes]);
-        lignes = importee.lignes;
+        lignes = importee;
         message.textContent = `Carte importée : ${fichier.name}.`;
         dessiner();
     } catch (erreur) {
