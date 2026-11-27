@@ -10,7 +10,7 @@ const limite = 256 * 1024;
 function fichier(carte: typeof origine, taille?: number) {
     const json = JSON.stringify(carte);
     const contenu = taille === undefined ? json : json.padEnd(taille);
-    return { size: new TextEncoder().encode(contenu).length, text: vi.fn(() => Promise.resolve(contenu)) };
+    return { name: 'village.tmj', size: new TextEncoder().encode(contenu).length, text: vi.fn(() => Promise.resolve(contenu)) };
 }
 
 it('[E135] T01 refuse un fichier trop volumineux avant de lire son texte', async () => {
@@ -24,7 +24,7 @@ it('[E135] T01 refuse un fichier trop volumineux avant de lire son texte', async
 it('[E135] T02 accepte un fichier valide de taille exactement égale à la limite', async () => {
     const entree = fichier(origine, limite);
     expect(entree.size).toBe(limite);
-    await expect(lireCarteImportee(entree, base, data)).resolves.toEqual(carteEditable(base).lignes);
+    await expect(lireCarteImportee(entree, base, data)).resolves.toEqual({ nom: 'village', lignes: carteEditable(base).lignes });
 });
 
 it('T03 refuse une carte privée de sa dernière rangée', async () => {
@@ -57,9 +57,9 @@ it('T05 importe le village et une retouche libre que le jeu peut lancer et expor
     const retouche = [...lignes];
     retouche[y] = lignes[y]!.slice(0, x) + '-' + lignes[y]!.slice(x + 1);
     for (const [entree, attendu] of [[origine, lignes], [carte, retouche]] as const) {
-        const relief = await lireCarteImportee(fichier(entree), base, data);
-        expect(relief).toEqual(attendu);
-        expect(() => appliquerCarte(data, { nom: 'Village', base, lignes: relief })).not.toThrow();
+        const importee = await lireCarteImportee(fichier(entree), base, data);
+        expect(importee).toEqual({ nom: 'village', lignes: attendu });
+        expect(() => appliquerCarte(data, { ...importee, base })).not.toThrow();
     }
 });
 
@@ -76,8 +76,19 @@ it('refuse de remplacer le chemin du point de départ du village par de l’herb
 it('[editeur] importe un export dont le tileset est à côté du fichier de carte', async () => {
     const carte = structuredClone(origine);
     carte.tilesets[0].image = 'tuiles.png';
-    await expect(lireCarteImportee(fichier(carte), base, data)).resolves.toEqual(carteEditable(base).lignes);
+    await expect(lireCarteImportee(fichier(carte), base, data)).resolves.toEqual({ nom: 'village', lignes: carteEditable(base).lignes });
     expect(() => carteEditable(base, carte)).toThrow(/tilesets\/0\/image/u);
     carte.tilesets[0].image = 'autre/tuiles.png';
     await expect(lireCarteImportee(fichier(carte), base, data)).rejects.toThrow(/tilesets\/0\/image/u);
+});
+
+it('importe le nom et la graine de la carte au lieu du nom du fichier', async () => {
+    const carte = {
+        ...origine, properties: [
+            { name: 'nom', type: 'string', value: 'Village réinventé' },
+            { name: 'graine', type: 'int', value: 0 }
+        ]
+    };
+    await expect(lireCarteImportee(fichier(carte), base, data))
+        .resolves.toEqual({ nom: 'Village réinventé', graine: 0, lignes: carteEditable(base).lignes });
 });

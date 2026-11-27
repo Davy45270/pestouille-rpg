@@ -35,7 +35,7 @@ test('éditeur : retouche, export téléchargé, annulation restaurée, réimpor
     expect(telechargement.suggestedFilename()).toMatch(/\.tmj$/u);
     const fichier = info.outputPath('carte.tmj');
     await telechargement.saveAs(fichier);
-    const exportee = JSON.parse(await readFile(fichier, 'utf8')) as { layers?: unknown[] };
+    const exportee = JSON.parse(readFileSync(fichier, 'utf8')) as { layers?: unknown[] };
     expect(exportee.layers?.length, 'calques de la carte exportée').toBeGreaterThan(0);
 
     await page.locator('#annuler').click();
@@ -51,7 +51,7 @@ const telecharger = (page: Page, suffixe: string): Promise<Download> =>
     page.waitForEvent('download', { predicate: d => d.suggestedFilename().endsWith(suffixe), timeout: 10_000 });
 async function lireExport(telechargement: Download, chemin: string) {
     await telechargement.saveAs(chemin);
-    return JSON.parse(await readFile(chemin, 'utf8')) as {
+    return JSON.parse(readFileSync(chemin, 'utf8')) as {
         tilesets: [{ image: string; imagewidth: number; imageheight: number }];
         properties: { name: string; value: string | number }[];
     };
@@ -132,4 +132,61 @@ test('[editeur] changer de carte pendant la lecture abandonne l’import', async
         .toContainEqual(expect.objectContaining({ name: 'nom', value: variante.nom }));
     await page.locator('#annuler').click();
     expect(await lire(page, 'lignes')).toEqual(variante.lignes);
+});
+
+test('un import adopte le nom et la graine de la variante exportée', async ({ page }, info) => {
+    await page.goto('/pilote.html');
+    const liste = page.locator('#carte');
+    await liste.selectOption({ label: variante.nom });
+    const exporter = page.locator('#exporter');
+    const [source] = await Promise.all([telecharger(page, '.tmj'), exporter.click()]);
+    const chemin = info.outputPath('variante-source.tmj');
+    await source.saveAs(chemin);
+
+    await liste.selectOption({ label: generees[0]!.nom });
+    await page.locator('#importer').setInputFiles(chemin);
+    await expect(page.locator('#message')).toContainText('Carte importée');
+    const [retour] = await Promise.all([telecharger(page, '.tmj'), exporter.click()]);
+    const fichier = await lireExport(retour, info.outputPath('variante-importee.tmj'));
+    expect(fichier.properties).toEqual(expect.arrayContaining([
+        expect.objectContaining({ name: 'nom', value: variante.nom }),
+        expect.objectContaining({ name: 'graine', value: variante.graine })
+    ]));
+    await page.locator('#annuler').click();
+    expect(await lire(page, 'lignes')).toEqual(variante.lignes);
+});
+
+test('un premier import qui finit en dernier laisse le second en place', async ({ page }) => {
+    await page.addInitScript(() => {
+        let appels = 0;
+        File.prototype.text = async function (this: File): Promise<string> {
+            const id = String(++appels);
+            const signal = new Promise<void>(resolve => {
+                window.addEventListener(`e2e-lire-${id}`, () => { resolve(); }, { once: true });
+            });
+            document.body.dataset.importAttente = id;
+            await signal;
+            const texte = await Blob.prototype.text.call(this);
+            requestAnimationFrame(() => { document.body.dataset.importLu = id; });
+            return texte;
+        };
+    });
+    await page.goto('/pilote.html');
+    const champ = page.locator('#importer');
+    const corps = page.locator('body');
+    const liberer = (id: string): Promise<void> =>
+        page.evaluate(i => { window.dispatchEvent(new Event(`e2e-lire-${i}`)); }, id);
+    expect(generees[0]!.lignes).not.toEqual(variante.lignes);
+
+    await champ.setInputFiles('content/cartes-generees/village-1.tmj');
+    await expect(corps).toHaveAttribute('data-import-attente', '1');
+    await champ.setInputFiles('content/cartes-generees/village-2.tmj');
+    await expect(corps).toHaveAttribute('data-import-attente', '2');
+    await liberer('2');
+    await expect(corps).toHaveAttribute('data-import-lu', '2');
+    expect(await lire(page, 'lignes')).toEqual(variante.lignes);
+    await liberer('1');
+    await expect(corps).toHaveAttribute('data-import-lu', '1');
+    expect(await lire(page, 'lignes')).toEqual(variante.lignes);
+    await expect(page.locator('#message')).toHaveText('Carte importée : village-2.tmj.');
 });
