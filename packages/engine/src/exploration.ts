@@ -61,7 +61,7 @@ export function gridExits(state: GameState, data: GameData) {
     });
 }
 
-function walkingRoute(data: GameData, map: TileMap, from: TilePoint, to: TilePoint): GridAction[] | undefined {
+export function walkingRoute(data: GameData, map: TileMap, from: TilePoint, to: TilePoint): GridAction[] | undefined {
     const occupied = [
         ...Object.values(data.mapLocations ?? {}).filter(l => l.mapId === map.id).map(l => l.at),
         ...map.exits.map(exit => exit.at)

@@ -1,5 +1,6 @@
 // Adresse d'une carte éditée : JSON encodé en base64url depuis l'utf-8. `btoa` seul refuse tout caractère hors
 // latin-1 (le « é » de « retouchée ») : le bouton « Jouer » ne ferait alors rien.
+import { MAX_CONTENT_FILE_BYTES } from '@pestouille/content/content-limits';
 import type { CarteEditee } from '@pestouille/content';
 
 export function encoderCarte(carte: CarteEditee): string {
@@ -9,6 +10,9 @@ export function encoderCarte(carte: CarteEditee): string {
 }
 
 export function decoderCarte(code: string): CarteEditee | undefined {
+    if (Math.ceil(code.length * 3 / 4) > MAX_CONTENT_FILE_BYTES) {
+        throw new Error(`adresse de carte trop volumineuse (limite ${MAX_CONTENT_FILE_BYTES / 1024} Kio)`);
+    }
     try {
         const binaire = atob(code.replace(/-/gu, '+').replace(/_/gu, '/'));
         const valeur: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true })

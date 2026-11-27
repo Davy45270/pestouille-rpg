@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { ecran, ouvrir } from './ecrans-outils';
 
@@ -117,3 +118,55 @@ for (const id of ['temple', 'leviers', 'ouverture-coffre'] as const) {
         });
     }
 }
+
+test('le temple affiche la découpe de sol de chaque GID et de la pierre sur chaque mur visible', async ({ page }) => {
+    const { width, tilewidth, layers } = JSON.parse(readFileSync('content/tiled/temple.json', 'utf8')) as {
+        width: number; tilewidth: number; layers: { name: string; data: number[] }[];
+    };
+    const sol = layers.find(l => l.name === 'sol')!.data;
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await ouvrir(page, ECRANS.temple);
+    await expect(page.locator('body')).toHaveAttribute('data-cases-hors-sol', '0');
+
+    const { attendues, affichees } = await page.evaluate(({ sol, width, cote }) => {
+        const t = window.__PESTOUILLE_RPG_TEST__! as NonNullable<Window['__PESTOUILLE_RPG_TEST__']> & {
+            tuilesTemple?: () => { x: number; y: number; cle: string }[];
+        };
+        const terrain = t.terrain()!;
+        const cases = sol.flatMap((gid, i) => {
+            const x = i % width, y = Math.floor(i / width);
+            if (!t.caseEcran(x, y)) return [];
+            return [{ x, y, cle: terrain[y]![x] === '#' ? 'temple-pierre' : gid === 7 ? 'temple-sol' : 'temple-sol-variante' }];
+        });
+        const images = (t.tuilesTemple?.() ?? []).flatMap(({ x, y, cle }) =>
+            t.caseEcran(x / cote, y / cote) ? [{ x: x / cote, y: y / cote, cle }] : []);
+        return { attendues: cases, affichees: images.sort((a, b) => a.y - b.y || a.x - b.x) };
+    }, { sol, width, cote: tilewidth * 2 });
+    for (const cle of ['temple-sol', 'temple-sol-variante', 'temple-pierre']) {
+        const nombre = attendues.filter(c => c.cle === cle).length;
+        expect(nombre, cle).toBeGreaterThan(0);
+        expect.soft(affichees.filter(c => c.cle === cle)).toHaveLength(nombre);
+    }
+    expect(affichees).toEqual(attendues);
+});
+
+test('le diagnostic du temple détecte un sol dessiné avec la texture du mur', async ({ page }) => {
+    await page.addInitScript(() => {
+        // La distribution de production expose Phaser avant la création de la scène.
+        // On dévie une texture à la fabrique pour éprouver le diagnostic sur l’image réellement créée.
+        Object.defineProperty(window, 'Phaser', {
+            configurable: true,
+            set(phaser: typeof import('phaser')) {
+                Object.defineProperty(window, 'Phaser', { configurable: true, writable: true, value: phaser });
+                const fabrique = phaser.GameObjects.GameObjectFactory.prototype;
+                const image = Reflect.get(fabrique, 'image');
+                fabrique.image = function (x, y, cle, cadre) {
+                    return image.call(this, x, y, cle === 'temple-sol' || cle === 'temple-dalle' ? 'temple-pierre' : cle, cadre);
+                };
+            }
+        });
+    });
+    await ouvrir(page, ECRANS.temple);
+    await expect.poll(async () => Number(await page.locator('body').getAttribute('data-cases-hors-sol'))).toBeGreaterThan(0);
+});

@@ -34,9 +34,15 @@ window.addEventListener('unhandledrejection', () => { diagnostic.capture(); });
 const params = new URLSearchParams(location.search);
 const variante = lireRejeuVisuel(params.get('rejeu'));
 const etape = variante?.etape;
-const startGame = (): GameState => params.get('graine') === 'slice'
-    ? newGame(data, graineSlice, 'slice-1.1')
-    : newCampaign(data, `partie-${Date.now().toString(36)}`);
+function startGame(auDepart = false): GameState {
+    const partie = params.get('graine') === 'slice'
+        ? newGame(data, graineSlice, 'slice-1.1')
+        : newCampaign(data, `partie-${Date.now().toString(36)}`);
+    const position = auDepart && gridPosition(partie, data);
+    const map = position && data.maps?.[position.mapId];
+    if (map) partie.grid = { mapId: map.id, at: { ...map.spawn } };
+    return partie;
+}
 let state: GameState | undefined;
 let ready = false;
 let numeroSouffle = 0;
@@ -494,10 +500,7 @@ function restart(): void {
     panel.resetDraft();
     delete document.body.dataset.cible;
     if (ready) view.marquerCase();
-    state = startGame();
-    const initial = gridPosition(state, data);
-    const map = initial && data.maps?.[initial.mapId];
-    if (map) state.grid = { mapId: map.id, at: { ...map.spawn } };
+    state = startGame(true);
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
 }
@@ -638,20 +641,23 @@ async function boot(): Promise<void> {
             if (id === data.presentation?.leader) carte.append(spriteImage(`${id}-embleme`));
             return [carte];
         }));
-        const saved = await loadSave();
+        resume.disabled = await loadSave() === null;
         title.hidden = false;
-        resume.disabled = saved === null;
         start.addEventListener('click', () => { title.hidden = true; lancerIntroduction(); });
         resume.addEventListener('click', () => {
-            if (!saved) return;
-            try { state = recalerSauvegardeVillage(deserialize(saved), data); panel.log(['Partie reprise.']); }
-            catch (error) {
-                state = startGame();
-                panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);
-            }
-            title.hidden = true;
-            draw();
-            document.querySelector<HTMLElement>('#actions button')?.focus();
+            resume.disabled = start.disabled = true;
+            void loadSave().then(saved => {
+                try {
+                    state = saved ? recalerSauvegardeVillage(deserialize(saved), data) : startGame(true);
+                    panel.log([saved ? 'Partie reprise.' : 'Sauvegarde introuvable. Nouvelle partie.']);
+                } catch (error) {
+                    state = startGame();
+                    panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);
+                }
+                title.hidden = true;
+                draw();
+                document.querySelector<HTMLElement>('#actions button')?.focus();
+            });
         });
     }
     startRenderer(view);
@@ -662,6 +668,7 @@ window.__cadresVisibles = () => cadresVisibles(document, ready && visibleDansLaF
 Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze({
     souffle: () => ready ? view.etatSouffle() : [],
     largeurLogique: WIDTH, sprites: () => ready ? view.visibleSprites() : [], textes: () => [],
+    tuilesTemple: () => ready ? view.tuilesTemple() : [],
     boites: () => ready ? view.spriteBoxes() : null,
     animations: () => structuredClone(animationChecks), camera: () => ready ? view.cameraPosition() : null,
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],

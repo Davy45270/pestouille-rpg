@@ -24,9 +24,9 @@ function carteDemandee(): { data: GameData; tiled: typeof tiledOrigine; carte?: 
     // Hors navigateur (tests unitaires sous Node), pas d'adresse : le contenu d'origine.
     const code = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('carte');
     if (code === null) return { data: origine, tiled: tiledOrigine };
-    const carte = decoderCarte(code);
-    if (!carte) return { data: origine, tiled: tiledOrigine, refus: 'adresse de carte illisible' };
     try {
+        const carte = decoderCarte(code);
+        if (!carte) throw new Error('adresse de carte illisible');
         const r = appliquerCarte(origine, carte);
         return { ...r, carte: { nom: carte.nom, base: carte.base } };
     } catch (erreur) {

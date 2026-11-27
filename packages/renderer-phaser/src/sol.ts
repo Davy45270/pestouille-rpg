@@ -97,6 +97,10 @@ export function casesHorsSolTuiles(terrain: readonly string[], tuiles: readonly 
     return n;
 }
 
+export function caseHorsSolTemple(caseTerrain: string, cle: string): boolean {
+    return caseTerrain === '#' ? cle !== 'temple-pierre' : cle !== 'temple-sol' && cle !== 'temple-sol-variante';
+}
+
 /** Cases praticables dont le centre tombe hors du sol peint ; `undefined` si ce fond n'a pas de masque de sol. */
 export function casesHorsSolPeint(map: { width: number; height: number; terrain: readonly string[] }, fond: string,
     cadre: { width: number; height: number }): number | undefined {

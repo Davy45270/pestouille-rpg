@@ -29,7 +29,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { solveMap, statsAt, type BossDef, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { solveMap, statsAt, walkingRoute, type BossDef, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
@@ -144,13 +144,14 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
     tiled.layers[1].data = Array.from(cases, c => c === '#' ? 1 : 0);
     const terrain = carte.lignes.map(l => l.replace(/-/gu, '.'));
     const map = withTiledGeometry(parseSourceMap({ ...base[0], terrain }), readTiledMap(tiled));
+    const arrivee = map.arrival ?? map.spawn;
     for (const [node, location] of Object.entries(data.mapLocations ?? {})) {
-        if (location.mapId === map.id && solveMap(map, map.spawn, location.at).status !== 'solved') {
+        if (location.mapId === map.id && !walkingRoute(data, map, arrivee, location.at)) {
             throw new Error(`Lieu inaccessible sur la carte éditée : ${node}`);
         }
     }
     for (const exit of map.exits) {
-        if (solveMap(map, map.spawn, exit.at).status !== 'solved') throw new Error(`Sortie inaccessible : ${exit.id}`);
+        if (!walkingRoute(data, map, arrivee, exit.at)) throw new Error(`Sortie inaccessible : ${exit.id}`);
     }
     // Un calque « obstacles » liste CHAQUE mur de la carte éditée, avec `ajoute` pour ceux absents du relief d'origine :
     // un rendu qui garde l'illustration du lieu ne redessine que les ajoutés, un rendu qui retire le décor d'origine

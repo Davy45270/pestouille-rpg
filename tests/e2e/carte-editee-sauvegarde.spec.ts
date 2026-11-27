@@ -1,19 +1,27 @@
 import { expect, test, type Page } from '@playwright/test';
-import './ecrans-outils';
+import { deserialize, newGame, serialize } from '@pestouille/engine';
+import { data } from '../unit/slice-bot';
+import { demarrer, lancer } from './outils';
+
+const sauvegardeVillage = (x: number, y: number): string => serialize({
+    ...newGame(data, 'village'), grid: { mapId: 'village_lucioles_overworld', at: { x, y } }
+});
 
 // [E348] Une partie lancée depuis l'éditeur (« Jouer » une carte éditée) ne touche jamais la sauvegarde de campagne.
 // Le 25/11, la relecture adverse a montré deux chemins qui l'atteignaient : la première ouverture de « Carte »
 // (geste du tutoriel, écrit dans l'entrée « auto ») et « Nouvelle partie » (qui l'effaçait).
 const TEMOIN = '{"temoin":"campagne de David, à garder"}';
 
-function campagne(page: Page, ecrire?: string): Promise<string | null> {
+function campagne(page: Page, ecrire?: string | null): Promise<string | null> {
     return page.evaluate(valeur => new Promise<string | null>((resolve, reject) => {
         const r = indexedDB.open('pestouille-rpg', 1);
         r.onupgradeneeded = () => { r.result.createObjectStore('saves'); };
         r.onerror = () => { reject(r.error ?? new Error('IndexedDB')); };
         r.onsuccess = () => {
             const tx = r.result.transaction('saves', valeur === undefined ? 'readonly' : 'readwrite');
-            const req = valeur === undefined ? tx.objectStore('saves').get('auto') : tx.objectStore('saves').put(valeur, 'auto');
+            const sauvegardes = tx.objectStore('saves');
+            const req = valeur === undefined ? sauvegardes.get('auto')
+                : valeur === null ? sauvegardes.delete('auto') : sauvegardes.put(valeur, 'auto');
             tx.oncomplete = () => { r.result.close(); resolve(valeur ?? (typeof req.result === 'string' ? req.result : null)); };
             tx.onerror = () => { reject(tx.error ?? new Error('transaction')); };
         };
@@ -55,4 +63,56 @@ test('[E348] jouer une carte éditée laisse la sauvegarde de campagne intacte (
     // Le nouveau geste « Carte » écrit après l’effacement dans la même file.
     await ouvrirCarteEtAttendreSauvegarde(page);
     expect(await campagne(page), 'après « Nouvelle partie »').toBe(TEMOIN);
+});
+
+test('Reprendre lit la progression sauvegardée depuis un autre onglet', async ({ page, context }, info) => {
+    await page.goto('/pilote.html');
+    await campagne(page, sauvegardeVillage(16, 12));
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
+    await expect(page.locator('#continuer')).toBeEnabled();
+
+    const autre = await context.newPage();
+    await demarrer(autre, info);
+    await autre.keyboard.press('ArrowRight');
+    await expect(autre.locator('body')).toHaveAttribute('data-x', '17');
+    await autre.locator('#ouvrir-menus').click();
+    await autre.locator('#menus button', { hasText: 'Carte' }).click();
+    await expect(autre.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
+    expect(deserialize((await campagne(autre))!).grid?.at).toEqual({ x: 17, y: 12 });
+    const trajetVersPlace = (onglet: Page) =>
+        onglet.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.trajet('village.place'));
+    const trajet = await trajetVersPlace(autre);
+    expect(trajet).toHaveLength(2);
+
+    await page.bringToFront();
+    await lancer(page, info, true);
+    await expect(page.locator('body')).toHaveAttribute('data-x', '17');
+    await expect(page.locator('body')).toHaveAttribute('data-y', '12');
+    expect(await trajetVersPlace(page)).toEqual(trajet);
+});
+
+test('Reprendre recale une sauvegarde dont la case est devenue un mur', async ({ page }, info) => {
+    await page.goto('/pilote.html');
+    await campagne(page, sauvegardeVillage(16, 10));
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
+    await lancer(page, info, true);
+    await expect(page.locator('body')).toHaveAttribute('data-x', '15');
+    await expect(page.locator('body')).toHaveAttribute('data-y', '12');
+    expect(await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.terrain()?.[12]?.[15])).toBe('.');
+});
+
+test('Reprendre démarre une partie si la sauvegarde a disparu depuis l’ouverture du titre', async ({ page }, info) => {
+    await page.goto('/pilote.html');
+    await campagne(page, sauvegardeVillage(15, 12));
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
+    await expect(page.locator('#continuer')).toBeEnabled();
+    await campagne(page, null);
+
+    await lancer(page, info, true);
+    await expect(page.locator('#journal')).toContainText('Sauvegarde introuvable. Nouvelle partie.');
+    await expect(page.locator('body')).toHaveAttribute('data-x', '16');
+    await expect(page.locator('body')).toHaveAttribute('data-y', '12');
 });

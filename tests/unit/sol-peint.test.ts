@@ -3,7 +3,7 @@ import { playableTiledMaps } from '@pestouille/content';
 import { describe, expect, it } from 'vitest';
 import { data } from '../../apps/web/content';
 import { regionOf } from '../../packages/renderer-phaser/src/layout';
-import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, solPeint, TUILE_TEMPLE_MUR, tuilesInterieur } from '../../packages/renderer-phaser/src/sol';
+import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, solPeint, TUILE_TEMPLE_MUR, tuilesInterieur } from '../../packages/renderer-phaser/src/sol';
 import { explorationBackground } from '../../packages/renderer-phaser/src/sprites';
 
 // Règle C0 (relecture P12 du 26/11 ; décision David 26/11, bouton : « Façade = entrée ») : on ne marche jamais sur un
@@ -31,6 +31,16 @@ describe('C0 : le sol praticable est du sol dessiné', () => {
             expect(casesHorsSolTuiles(m.terrain, tuiles), m.id).toBe(0);
             m.terrain.forEach((ligne, y) => { for (let x = 0; x < ligne.length; x++) expect(tuiles[y]![x] === TUILE_TEMPLE_MUR, `${m.id} ${x},${y}`).toBe(ligne[x] === '#'); });
         }
+    });
+
+    it('le diagnostic du temple distingue les deux sols, le mur et une texture inattendue', () => {
+        expect(caseHorsSolTemple('.', 'temple-sol')).toBe(false);
+        expect(caseHorsSolTemple('.', 'temple-sol-variante')).toBe(false);
+        expect(caseHorsSolTemple('#', 'temple-pierre')).toBe(false);
+        expect(caseHorsSolTemple('#', 'temple-sol')).toBe(true);
+        expect(caseHorsSolTemple('.', 'temple-pierre')).toBe(true);
+        expect(caseHorsSolTemple('#', '__MISSING')).toBe(true);
+        expect(caseHorsSolTemple('.', '__MISSING')).toBe(true);
     });
 
     it('façade peinte (parvis) : chaque case praticable tombe sur le palier ou l\'escalier', () => {
