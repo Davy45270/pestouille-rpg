@@ -106,13 +106,18 @@ recettes. Les 110 fichiers publics et de référence des atlas du village figure
 dans `assets/liste-assets.json`. Les 72 cadres sont couverts par les relevés de
 couleur de `tests/assets/empreintes-planches.json`.
 
-L’herbe du village est un aplat généré de couleur `#88b323`. La mesure porte
-sur l’encart « Tilesets — Village » de
-`Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png` (x = 785, y = 505,
-largeur = 173, hauteur = 85 px). Le filtre retient 3 896 pixels sur 14 705
-avec `G > R + 10`, `R > B + 10` et `85 < G < 220`. Leur moyenne RVB arrondie
-donne (136, 179, 35). La texture générée `village-herbe` contient un seul
-pixel opaque, étiré pour couvrir la carte et les marges de la caméra.
+L’herbe du village reprend trois verts de la tuile `village-sol` de
+`Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png` (x = 795, y = 573,
+16 × 16 px). Le filtre `G > R + 10`, `R > B + 10` et `85 < G < 220`
+retient 181 pixels, classés par luminance. Les moyennes RVB autour des
+10e, 30e et 50e centiles donnent l’ombre `#346f20`, la base `#538c28`
+et la lumière `#6ea32a`.
+
+La texture opaque `village-herbe` mesure 512 × 512 px. Un bruit de valeur
+périodique à trois octaves, lissé et généré par hachage entier avec la graine
+fixe `0x6d2b79f5`, module l’interpolation entre la base et les deux autres
+verts. Le motif se raccorde sur les bords et couvre le village et les marges
+à raison d’un texel par unité du monde.
 
 Les cases d’allée reprennent le cadre `sprite-dalle-carree` de l’atlas
 `v2-place-sol`, issu de `place_village.png`. La boîte de découpe de la

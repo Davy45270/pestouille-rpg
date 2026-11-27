@@ -345,18 +345,24 @@ async function verifierSolVillage(page: Page): Promise<void> {
         return { sol: t.solVillage()!, paveExiste: t.textureExiste('village-pave') };
     });
     expect(sol.herbe).toEqual(['village-herbe']);
-    expect(sol.couleurHerbe).toBe(HERBE_VILLAGE);
+    const couleur = sol.couleurHerbe ?? -1;
+    expect(couleur).toBeGreaterThanOrEqual(0);
+    for (const [canal, decalage] of [16, 8, 0].entries()) {
+        const valeur = (couleur >> decalage) & 0xff;
+        expect(valeur).toBeGreaterThanOrEqual(HERBE_VILLAGE.ombre[canal]!);
+        expect(valeur).toBeLessThanOrEqual(HERBE_VILLAGE.lumiere[canal]!);
+    }
     expect([...new Set(sol.allees)]).toEqual(['v2-place-sol/sprite-dalle-carree']);
     expect(paveExiste).toBe(false);
 }
 
-test('[sol] herbe unie aux couleurs de la planche, allées en dalles découpées', async ({ page }) => {
+test('[sol] herbe grainée aux couleurs de la planche, allées en dalles découpées', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await ouvrir(page, ecran('village'));
     await verifierSolVillage(page);
 });
 
-test('[sol] herbe unie aux couleurs de la planche, allées en dalles découpées dans le village édité', async ({ page }) => {
+test('[sol] herbe grainée aux couleurs de la planche, allées en dalles découpées dans le village édité', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/pilote.html');
     await expect(page.locator('#carte option')).not.toHaveCount(0);
@@ -377,6 +383,7 @@ for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const)
         expect(energies.length, 'cases de sol libres relevées').toBeGreaterThan(8);
         const triees = [...energies].sort((a, b) => a - b);
         const mediane = triees[Math.floor(triees.length / 2)]!;
+        test.info().annotations.push({ type: 'energie-sol', description: String(mediane) });
         // Herbe de tuiles v1 à 199caf7+lot 2 passe 1 : 25 ; sol peint de la forêt : 6 à 8.
         expect(mediane, 'énergie de gradient médiane du sol (herbe sans damier criard)').toBeLessThanOrEqual(12);
         expect(orange, 'cases de sol couvertes de briques orange').toEqual([]);

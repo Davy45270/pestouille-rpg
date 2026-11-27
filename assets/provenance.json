@@ -10407,17 +10407,38 @@
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
    "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
    "boite": [
-    785,
-    505,
-    173,
-    85
+    795,
+    573,
+    16,
+    16
+   ],
+   "tuile": "village-sol",
+   "filtre": "G > R + 10, R > B + 10 et 85 < G < 220",
+   "pixels_retenus": 181,
+   "palette": {
+    "ombre": {
+     "couleur": "#346f20",
+     "centile": 10
+    },
+    "base": {
+     "couleur": "#538c28",
+     "centile": 30
+    },
+    "lumiere": {
+     "couleur": "#6ea32a",
+     "centile": 50
+    }
+   },
+   "graine": "0x6d2b79f5",
+   "taille": [
+    512,
+    512
    ],
    "transformations": [
-    "filtre de l’encart Tilesets — Village : G > R + 10, R > B + 10 et 85 < G < 220",
-    "moyenne RVB arrondie des 3 896 pixels retenus sur 14 705 : (136, 179, 35)",
-    "aplat uni, texture 1 × 1"
+    "tri par luminance et moyenne RVB autour de chaque centile",
+    "bruit de valeur périodique à trois octaves, hachage entier à graine fixe et interpolation lissée",
+    "interpolation RVB autour de la base vers l’ombre ou la lumière, texture RGBA opaque"
    ],
-   "couleur": "#88b323",
    "recette": "docs/content-provenance/illustrations.md",
    "licence": "CC-BY-SA-4.0"
   }

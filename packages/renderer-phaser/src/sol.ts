@@ -5,9 +5,61 @@
  * - sur une carte en tuiles, la case praticable porte une tuile de sol et la case bloquée une tuile de mur.
  */
 
-// Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png, encart « Tilesets — Village », boîte [785, 505, 173, 85].
-// Filtre : G > R + 10, R > B + 10 et 85 < G < 220. Moyenne arrondie des 3 896 pixels retenus : (136, 179, 35).
-export const HERBE_VILLAGE = 0x88b323;
+// Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png, tuile village-sol, boîte [795, 573, 16, 16].
+// Filtre : G > R + 10, R > B + 10 et 85 < G < 220. Les 181 pixels retenus sont classés par luminance.
+// Chaque vert est la moyenne autour du centile indiqué.
+export const HERBE_VILLAGE = {
+    ombre: [52, 111, 32], // 10e centile
+    base: [83, 140, 40], // 30e centile
+    lumiere: [110, 163, 42] // 50e centile
+} as const;
+export const TAILLE_HERBE_VILLAGE = 512;
+export const GRAINE_HERBE_VILLAGE = 0x6d2b79f5;
+
+function valeurHerbe(x: number, y: number, octave: number): number {
+    let h = GRAINE_HERBE_VILLAGE ^ Math.imul(x, 0x9e3779b1) ^ Math.imul(y, 0x85ebca77) ^ Math.imul(octave, 0xc2b2ae3d);
+    h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
+    h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
+    return ((h ^ (h >>> 16)) >>> 0) / 0x80000000 - 1;
+}
+
+function interpoler(a: number, b: number, t: number): number {
+    return a + (b - a) * t;
+}
+
+function lisser(t: number): number {
+    return t * t * (3 - 2 * t);
+}
+
+/** Génère un grain RGBA opaque sur une grille périodique de la taille demandée. */
+export function pixelsHerbeVillage(largeur: number, hauteur: number): Uint8ClampedArray {
+    const pixels = new Uint8ClampedArray(largeur * hauteur * 4);
+    const octaves = ([[4, .16], [2, .40], [1, .40]] as const).map(([pas, poids]) => ({
+        pas, poids, colonnes: Math.max(1, Math.round(largeur / pas)), lignes: Math.max(1, Math.round(hauteur / pas))
+    }));
+    const { ombre, base, lumiere } = HERBE_VILLAGE;
+    for (let y = 0; y < hauteur; y++) {
+        for (let x = 0; x < largeur; x++) {
+            let bruit = 0;
+            for (const { pas, poids, colonnes, lignes } of octaves) {
+                const u = x * colonnes / largeur, v = y * lignes / hauteur;
+                const gauche = Math.floor(u), haut = Math.floor(v);
+                const droite = (gauche + 1) % colonnes, bas = (haut + 1) % lignes;
+                const tx = lisser(u - gauche), ty = lisser(v - haut);
+                const nord = interpoler(valeurHerbe(gauche, haut, pas), valeurHerbe(droite, haut, pas), tx);
+                const sud = interpoler(valeurHerbe(gauche, bas, pas), valeurHerbe(droite, bas, pas), tx);
+                bruit += poids * interpoler(nord, sud, ty);
+            }
+            const cible = bruit < 0 ? ombre : lumiere;
+            const index = (y * largeur + x) * 4;
+            for (let canal = 0; canal < base.length; canal++) {
+                pixels[index + canal] = interpoler(base[canal]!, cible[canal]!, Math.abs(bruit));
+            }
+            pixels[index + 3] = 255;
+        }
+    }
+    return pixels;
+}
 
 /** Sol peint de chaque fond d'exploration, en pixels du cadre de l'atlas. Un fond absent d'ici n'est pas mesuré. */
 export const solPeint: Readonly<Record<string, readonly { x: number; y: number; w: number; h: number }[]>> = {

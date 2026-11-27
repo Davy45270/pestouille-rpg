@@ -25,3 +25,13 @@ Le village utilise la seconde solution et reprend le déplacement du moteur et l
 | Reprendre la génération de texture du champ d’herbe avec la palette de `dalle-carree` | MIT pour le code, CC-BY-SA-4.0 de Davy45270 pour le dessin dérivé | Un sprite opaque par case couvre la grille, avec des joints périodiques qui se raccordent. |
 
 Le pavage reprend la génération en scène et utilise des sprites à la taille native de la case.
+
+## Grain de l’herbe
+
+| Candidat | Licence | Évaluation |
+| --- | --- | --- |
+| Répéter la tuile découpée `village-sol` | CC-BY-SA-4.0 de Davy45270 | Le dessin original revient tous les 16 pixels. |
+| Générer un bruit de valeur périodique avec la palette de la tuile | MIT pour le code, CC-BY-SA-4.0 de Davy45270 pour la palette | Le grain se raccorde sur une période de 512 pixels et reste stable entre deux rendus. |
+
+Le rendu génère le bruit dans le module de sol et réutilise le canevas et le
+sprite répétitif de Phaser pour couvrir le village et les marges.
