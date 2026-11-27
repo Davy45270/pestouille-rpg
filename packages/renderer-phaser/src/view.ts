@@ -9,7 +9,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 import { boisHorsCarte, boiteDecorVillage, cadreHabitant, decorsVillage, habitantsVillage, projectionVillage,
     TAILLE_CASE_VILLAGE, TAILLE_HEROS_VILLAGE, TUILE_PAVE } from './village';
 import { cadresAnimation } from './cadres-animation';
-import { CARTES_EN_TUILES, casesHorsSolPeint, casesHorsSolTuiles, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, pixelsHerbeVillage, recolorer, TAILLE_HERBE_VILLAGE, TUILE_TEMPLE_MUR, tuilesInterieur } from './sol';
+import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, pixelsHerbeVillage, recolorer, TAILLE_HERBE_VILLAGE, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
 import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './souffle';
 
@@ -755,26 +755,28 @@ export class GameView extends Phaser.Scene {
         // « une haie sur de l'herbe ») ; la mousse verte d'origine ne reste qu'en liseré au pied des murs.
         // Mesures : tests/e2e/temple-contraste.spec.ts (contraste ≥ 3:1, WCAG 1.4.11 ; teinte gris-bleu).
         const planche = this.textures.get('planches-tuiles');
-        for (const [nom, gid] of [['temple-sol-variante', 8], ['temple-mur', 9]] as const) {
-            if (!planche.has(nom)) planche.add(nom, 0, (gid - 1) * 16, 0, 16, 16);
-        }
-        for (const [cle, cadre, rampe] of [['temple-pierre', 'temple-mur', PALETTE_TEMPLE.pierre], ['temple-dalle', 'temple-sol-variante', PALETTE_TEMPLE.dalle]] as const) {
+        const cles = ['temple-sol', 'temple-sol-variante', 'temple-pierre'];
+        for (const [i, cle] of cles.entries()) {
             if (this.textures.exists(cle)) continue;
-            const f = planche.get(cadre);
+            const mur = cle === 'temple-pierre';
+            const nom = mur ? 'temple-mur' : cle;
+            const f = planche.add(nom, 0, (i + TUILE_TEMPLE_SOL - 1) * 16, 0, 16, 16) || planche.get(nom);
             const toile = this.textures.createCanvas(cle, f.cutWidth, f.cutHeight)!;
             const ctx = toile.getContext();
             ctx.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight);
             const image = ctx.getImageData(0, 0, f.cutWidth, f.cutHeight);
-            recolorer(image.data, rampe);
+            recolorer(image.data, mur ? PALETTE_TEMPLE.pierre : PALETTE_TEMPLE.dalle);
             ctx.putImageData(image, 0, 0);
             toile.refresh();
         }
         // Hors de la carte (marges des bandeaux du HUD), le mur continue : jamais de bande vide.
         this.add.rectangle(-largeur, -hauteur, largeur * 3, hauteur * 3, TEINTE_MUR).setOrigin(0).setDepth(-3);
+        let horsSol = 0;
         tuiles.forEach((ligne, y) => ligne.forEach((gid, x) => {
             const mur = gid === TUILE_TEMPLE_MUR;
-            this.add.image(x * cote, y * cote, mur ? 'temple-pierre' : 'temple-dalle').setOrigin(0)
+            const image = this.add.image(x * cote, y * cote, cles[gid - TUILE_TEMPLE_SOL]!).setOrigin(0)
                 .setDisplaySize(cote, cote).setDepth(mur ? -1.5 : -2);
+            if (caseHorsSolTemple(map.terrain[y]![x]!, image.texture.key)) horsSol++;
             if (mur) {
                 // Liseré de mousse au pied du mur, là où il donne sur le sol : les 3 rangées du haut de la tuile d'origine.
                 if (tuiles[y + 1]?.[x] !== undefined && tuiles[y + 1]![x] !== TUILE_TEMPLE_MUR) {
@@ -802,7 +804,7 @@ export class GameView extends Phaser.Scene {
             this.add.image((x + .5) * cote, (y + 1) * cote, fond.key, `decor-temple-${nom}`).setOrigin(.5, 1)
                 .setDisplaySize(d.w * k, d.h * k).setDepth(-1.4);
         }
-        this.casesHorsSol = casesHorsSolTuiles(map.terrain, tuiles);
+        this.casesHorsSol = horsSol;
         return gridProjection(map, { left: 0, top: 0, width: largeur, height: hauteur }, ECHELLE_TUILES);
     }
 

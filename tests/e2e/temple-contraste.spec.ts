@@ -160,7 +160,7 @@ test('le diagnostic du temple détecte un sol dessiné avec la texture du mur', 
             set(phaser: typeof import('phaser')) {
                 Object.defineProperty(window, 'Phaser', { configurable: true, writable: true, value: phaser });
                 const fabrique = phaser.GameObjects.GameObjectFactory.prototype;
-                const image = fabrique.image;
+                const image = Reflect.get(fabrique, 'image');
                 fabrique.image = function (x, y, cle, cadre) {
                     return image.call(this, x, y, cle === 'temple-sol' || cle === 'temple-dalle' ? 'temple-pierre' : cle, cadre);
                 };
