@@ -62,3 +62,13 @@ it('T05 importe le village et une retouche libre que le jeu peut lancer et expor
         expect(() => appliquerCarte(data, { nom: 'Village', base, lignes: relief })).not.toThrow();
     }
 });
+
+it('refuse de remplacer le chemin du point de départ du village par de l’herbe', async () => {
+    const carte = structuredClone(origine);
+    const depart = carte.layers[2].objects.find(objet => objet.type === 'spawn')!;
+    const x = depart.x / carte.tilewidth, y = depart.y / carte.tileheight;
+    expect(carteEditable(base).fixe[y]![x]).toBe('-');
+    const herbe = Math.min(...carte.layers[0].data);
+    carte.layers[0].data[y * carte.width + x] = herbe;
+    await expect(lireCarteImportee(fichier(carte), base, data)).rejects.toThrow(/case fixe/u);
+});
