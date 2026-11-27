@@ -1,9 +1,73 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { activer } from './outils';
+
+async function verifierPixels(jauge: Locator, chance: number): Promise<void> {
+    const piste = jauge.locator('.piste');
+    await piste.scrollIntoViewIfNeeded();
+    const boite = await piste.boundingBox();
+    expect(boite).not.toBeNull();
+    const { x, y, width, height } = boite!;
+    // Les pixels au bord de la boîte peuvent couvrir une fraction du cadre.
+    const clip = {
+        x: Math.ceil(x), y: Math.ceil(y),
+        width: Math.floor(x + width) - Math.ceil(x),
+        height: Math.floor(y + height) - Math.ceil(y)
+    };
+    const page = jauge.page();
+    const capture = await page.screenshot({ clip, scale: 'css', animations: 'disabled' });
+    const mesure = await page.evaluate(async png => {
+        type Rect = { x: number; y: number; w: number; h: number };
+        const url = '/assets/e04-recrutement';
+        const { frames } = await (await fetch(`${url}.json`)).json() as { frames: Record<string, { frame: Rect }> };
+        async function lire(src: string): Promise<CanvasRenderingContext2D> {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext('2d')!;
+            ctx.drawImage(img, 0, 0);
+            return ctx;
+        }
+        const atlas = await lire(`${url}.webp`);
+        const palette = (id: string): number[][] => {
+            const cadre = frames[`sprite-jauge-${id}`];
+            if (!cadre) throw new Error(`Cadre absent : jauge-${id}`);
+            const { x, y, w, h } = cadre.frame;
+            const pixels = atlas.getImageData(x, y, w, h).data;
+            return Array.from({ length: w * h }, (_, i) => Array.from(pixels.subarray(4 * i, 4 * i + 3)));
+        };
+        const remplissage = palette('remplissage');
+        const piste = palette('piste');
+        const image = await lire(`data:image/png;base64,${png}`);
+        const { width, height } = image.canvas;
+        const pixels = image.getImageData(0, 0, width, height).data;
+        const proches = (couleurs: number[][], i: number): number =>
+            Math.min(...couleurs.map(([r, g, b]) => (r! - pixels[i]!) ** 2 + (g! - pixels[i + 1]!) ** 2 + (b! - pixels[i + 2]!) ** 2));
+        let distanceMax = 0;
+        let colonnesRemplies = 0;
+        for (let x = 0; x < width; x++) {
+            let votes = 0;
+            for (let y = 0; y < height; y++) {
+                const i = 4 * (y * width + x);
+                const plein = proches(remplissage, i);
+                const vide = proches(piste, i);
+                distanceMax = Math.max(distanceMax, Math.min(plein, vide));
+                if (plein < vide) votes++;
+            }
+            if (votes > height / 2) colonnesRemplies++;
+        }
+        return { distanceMax: Math.sqrt(distanceMax), fraction: colonnesRemplies / width };
+    }, capture.toString('base64'));
+    expect(mesure.distanceMax, 'distance RVB maximale aux couleurs de la planche').toBeLessThanOrEqual(24);
+    expect(Math.abs(mesure.fraction - chance / 100), `remplissage visible ${(mesure.fraction * 100).toFixed(1)} % pour ${chance} %`)
+        .toBeLessThanOrEqual(0.04);
+}
 
 // La jauge d'affinité du recrutement se remplit à la chance calculée (relecture adverse du 25/11 : `--niveau` était
 // posé, mais aucune règle ne le consommait pour `.jauge-affinite` ; la jauge montrait le remplissage imprimé).
-test('recrutement : la jauge est remplie à la chance annoncée', async ({ page }) => {
+test('[recrutement] recrutement : la jauge est remplie à la chance annoncée', async ({ page }) => {
     await page.goto('/?rejeu=recrutement');
     await expect(page.locator('#fiche[data-ecran=recrutement]')).toBeVisible({ timeout: 30_000 });
     const jauge = page.locator('#fiche .jauge-affinite');
@@ -17,9 +81,10 @@ test('recrutement : la jauge est remplie à la chance annoncée', async ({ page 
         return remplissage.width / piste.width;
     });
     expect(Math.abs(mesure - chance / 100), `remplissage ${(mesure * 100).toFixed(1)} % pour ${chance} %`).toBeLessThanOrEqual(0.02);
+    await verifierPixels(jauge, chance);
 });
 
-test('recrutement en campagne : la jauge annonce 40 % pour le Moussin à l’orée', async ({ page }, info) => {
+test('[recrutement] recrutement en campagne : la jauge annonce 40 % pour le Moussin à l’orée', async ({ page }, info) => {
     await page.goto('/?rejeu=combat-oree');
     await activer(page, info, page.locator('#actions [data-cmd="soothe"]'));
     await activer(page, info, page.locator('#actions [data-target="mossling-1"]'));
@@ -28,4 +93,5 @@ test('recrutement en campagne : la jauge annonce 40 % pour le Moussin à l’or�
     // et Pestouille de niveau 5 face au Moussin de niveau 3.
     await expect(jauge).toHaveAttribute('aria-valuenow', '40');
     await expect(jauge).toHaveAttribute('data-issue', 'tirage');
+    await verifierPixels(jauge, 40);
 });
