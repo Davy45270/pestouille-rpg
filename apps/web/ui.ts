@@ -1,4 +1,4 @@
-import { canManageCamp, canInteract, chanceRecrutement, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { apercuRecrutement, canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -764,7 +764,8 @@ export class Panel {
         // La jauge se remplit à la chance que le moteur appliquera : même recruteur (le héros qui choisit), même formule.
         const jauge = node('p', undefined, 'jauge-affinite');
         const recruteur = s.battle?.units.filter(u => u.team === 'player' && u.hp > 0)[this.draft.chosen.length];
-        const chance = recruteur ? chanceRecrutement(s.battle!.rulesetVersion, recruteur, target) : 0;
+        const apercu = s.battle && recruteur ? apercuRecrutement(s.battle, recruteur, target.id, d.rules) : undefined;
+        const chance = apercu?.issue === 'tirage' ? apercu.chance : 0;
         jauge.style.setProperty('--niveau', `${chance}%`);
         jauge.setAttribute('role', 'meter');
         jauge.setAttribute('aria-valuemin', '0');

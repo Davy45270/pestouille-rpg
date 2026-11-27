@@ -25,6 +25,22 @@ export function chanceRecrutement(version: RulesetVersion, actor: Unit, target: 
     return version === 'slice-1.1' ? sootheChance(target) : recruitChance(actor, target, itemBonus);
 }
 
+export type RaisonRefusRecrutement = Extract<SootheCheck, { ok: false }>['reason']
+    | 'target_missing' | 'actor_ko' | 'recruitment_locked' | 'not_enemy' | 'reserve_full' | 'no_item';
+
+export type ApercuRecrutement =
+    | { issue: 'refusee'; raison: RaisonRefusRecrutement }
+    | { issue: 'garantie' }
+    | { issue: 'tirage'; chance: number };
+
+export function apercuRecrutement(
+    input: Battle, actor: Unit, targetId: string, rules: Rules, itemId?: string
+): ApercuRecrutement {
+    const target = input.units.find(u => u.id === targetId);
+    const item = itemId !== undefined && Object.hasOwn(rules.items, itemId) ? rules.items[itemId] : undefined;
+    return { issue: 'tirage', chance: target ? chanceRecrutement(input.rulesetVersion, actor, target, item?.recruitBonus ?? 0) : 0 };
+}
+
 export function resolveRecruit(
     input: Battle, actor: Unit, targetId: string, rules: Rules, itemId?: string
 ): { battle: Battle; event: BattleEvent } {
