@@ -280,6 +280,18 @@ export function currentDialogue(s: GameState, data: GameData): { key: string; ev
     return { key: entry?.id ?? s.node, event: entry?.event ?? data.nodes[s.node]?.event };
 }
 
+/** Règles du round et des aperçus de commande sur l’état courant. */
+export function battleRules(s: GameState, data: GameData, battle: Battle): Rules {
+    const { event } = currentDialogue(s, data);
+    const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
+    return {
+        ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !battle.tutorialRecruitDone,
+        ...(recruitment === undefined ? {} : {
+            recruitment: { minMastery: recruitment.minMastery, allowed: s.flags.includes(recruitment.flag) }
+        })
+    };
+}
+
 export function nextQuestEvent(s: GameState, data: GameData): QuestSceneEvent | undefined {
     if (s.battle || s.activeQuestEvent || s.puzzle && !solved(s.puzzle)) return undefined;
     return data.nodes[s.node]?.questEvents?.find(candidate => {
@@ -599,14 +611,7 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
         if (boss && bossDef && boss.skills === undefined && boss.definitionId === data.boss.unit.definitionId) {
             boss.skills = [...new Set(Object.values(bossDef.phases).flat())];
         }
-        const { event } = currentDialogue(s, data);
-        const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
-        const rules: Rules = {
-            ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !b.tutorialRecruitDone,
-            ...(recruitment === undefined ? {} : {
-                recruitment: { minMastery: recruitment.minMastery, allowed: s.flags.includes(recruitment.flag) }
-            })
-        };
+        const rules = battleRules(s, data, b);
         const players = a.commands.filter(c => b.units.find(u => u.id === c.actorId)?.team === 'player');
         const r = resolveRound(b, [...players, ...enemyCommands(b, rules, bossDef)], rules);
         s.battle = r.battle;

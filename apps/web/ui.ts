@@ -1,9 +1,22 @@
-import { apercuRecrutement, canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { apercuRecrutement, battleRules, canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
 import { commands, croquisBestiaire, flammes, foeArt, foes, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
     pestouilleExpressions, portraitImage, portraitsMetiers, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
+
+const raisonsRefusRecrutement: Record<RaisonRefusRecrutement, string> = {
+    boss: 'cette créature est un boss',
+    not_recruitable: 'cette créature ne peut pas être recrutée',
+    too_healthy: 'ses PV dépassent 30 % de son maximum',
+    ko: 'la cible est KO',
+    target_missing: 'la cible est absente',
+    actor_ko: 'aucun héros en état d’agir',
+    recruitment_locked: 'le recrutement est verrouillé',
+    not_enemy: 'la cible n’est pas un ennemi',
+    reserve_full: 'la réserve est pleine',
+    no_item: 'l’objet de recrutement est indisponible'
+};
 
 /** Portrait de dialogue d'un interlocuteur autre que Pestouille, dont le portrait suit l'expression de la réplique. */
 export function artInterlocuteur(d: GameData, locuteur: string, guide: string | undefined): string {
@@ -761,21 +774,29 @@ export class Panel {
         coeurs.setAttribute('role', 'img');
         coeurs.setAttribute('aria-label', `PV : ${target.hp} / ${target.stats.hp}`);
         for (let i = 0; i < 3; i++) { const c = art('coeur'); c.classList.toggle('vide', i >= pleins); coeurs.append(c); }
-        // La jauge se remplit à la chance que le moteur appliquera : même recruteur (le héros qui choisit), même formule.
         const jauge = node('p', undefined, 'jauge-affinite');
-        const recruteur = s.battle?.units.filter(u => u.team === 'player' && u.hp > 0)[this.draft.chosen.length];
-        const apercu = s.battle && recruteur ? apercuRecrutement(s.battle, recruteur, target.id, d.rules) : undefined;
-        const chance = apercu?.issue === 'tirage' ? apercu.chance : 0;
-        jauge.style.setProperty('--niveau', `${chance}%`);
+        const combat = s.battle;
+        const recruteur = combat?.units.filter(u => u.team === 'player' && u.hp > 0)[this.draft.chosen.length];
+        const apercu = combat && recruteur
+            ? apercuRecrutement(combat, recruteur, target.id, battleRules(s, d, combat))
+            : { issue: 'refusee', raison: 'actor_ko' } as const;
+        const niveau = apercu.issue === 'tirage' ? apercu.chance : apercu.issue === 'garantie' ? 100 : 0;
+        const libelle = apercu.issue === 'refusee' ? `Recrutement impossible : ${raisonsRefusRecrutement[apercu.raison]}`
+            : apercu.issue === 'garantie' ? 'Recrutement garanti' : `Chance de recruter : ${niveau} %`;
+        jauge.dataset.issue = apercu.issue;
+        jauge.style.setProperty('--niveau', `${niveau}%`);
         jauge.setAttribute('role', 'meter');
         jauge.setAttribute('aria-valuemin', '0');
         jauge.setAttribute('aria-valuemax', '100');
-        jauge.setAttribute('aria-valuenow', String(chance));
-        jauge.setAttribute('aria-label', `Chance de recruter : ${chance} % · Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`);
+        jauge.setAttribute('aria-valuenow', String(niveau));
+        jauge.setAttribute('aria-label', apercu.issue === 'tirage'
+            ? `${libelle} · Affinité : ${target.affinity} · Élément : ${elements[target.element] ?? target.element}`
+            : libelle);
         const piste = node('span', undefined, 'piste');
         piste.append(node('span', undefined, 'remplissage'));
         jauge.append(art('jauge'), piste);
         etat.append(coeurs, jauge);
+        if (apercu.issue !== 'tirage') etat.append(node('p', libelle, 'libelle-recrutement'));
         portrait.append(etat);
         const question = node('p', `Recruter ${name} dans l’équipe ?`, 'question-recrutement');
         const affinites = node('div', undefined, 'affinites');
