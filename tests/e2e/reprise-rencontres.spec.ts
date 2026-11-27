@@ -28,12 +28,12 @@ test('Reprendre conserve le nom d’une créature rencontrée dans le bestiaire'
     // Le chargement de l’écran titre a déjà ouvert le magasin de sauvegardes.
     await page.evaluate(sauvegarde => new Promise<void>((resolve, reject) => {
         const requete = indexedDB.open('pestouille-rpg', 1);
-        requete.onerror = () => reject(requete.error);
+        requete.onerror = () => reject(requete.error ?? new Error('ouverture de la base impossible'));
         requete.onsuccess = () => {
             const db = requete.result;
             const transaction = db.transaction('saves', 'readwrite');
             transaction.oncomplete = () => { db.close(); resolve(); };
-            transaction.onabort = () => { db.close(); reject(transaction.error); };
+            transaction.onabort = () => { db.close(); reject(transaction.error ?? new Error('transaction de sauvegarde interrompue')); };
             transaction.objectStore('saves').put(sauvegarde, 'auto');
         };
     }), serialize(state));
