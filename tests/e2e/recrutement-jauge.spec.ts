@@ -46,6 +46,7 @@ async function verifierPixels(jauge: Locator, chance: number): Promise<void> {
         const proches = (couleurs: number[][], i: number): number =>
             Math.min(...couleurs.map(([r, g, b]) => (r! - pixels[i]!) ** 2 + (g! - pixels[i + 1]!) ** 2 + (b! - pixels[i + 2]!) ** 2));
         let distanceMax = 0;
+        let pixelsProches = 0;
         let colonnesRemplies = 0;
         for (let x = 0; x < width; x++) {
             let votes = 0;
@@ -53,14 +54,24 @@ async function verifierPixels(jauge: Locator, chance: number): Promise<void> {
                 const i = 4 * (y * width + x);
                 const plein = proches(remplissage, i);
                 const vide = proches(piste, i);
-                distanceMax = Math.max(distanceMax, Math.min(plein, vide));
+                const distanceCarree = Math.min(plein, vide);
+                distanceMax = Math.max(distanceMax, distanceCarree);
+                if (distanceCarree <= 24 ** 2) pixelsProches++;
                 if (plein < vide) votes++;
             }
             if (votes > height / 2) colonnesRemplies++;
         }
-        return { distanceMax: Math.sqrt(distanceMax), fraction: colonnesRemplies / width };
+        return {
+            distanceMax: Math.sqrt(distanceMax),
+            fractionPixelsProches: pixelsProches / (width * height),
+            fraction: colonnesRemplies / width
+        };
     }, capture.toString('base64'));
-    expect(mesure.distanceMax, 'distance RVB maximale aux couleurs de la planche').toBeLessThanOrEqual(24);
+    // Le seuil de 98 % laisse quelques pixels de transition à la coupe et dans le WebP quasi sans perte.
+    // Le plafond de 48 couvre ces écarts, alors qu'une piste peinte d'une autre couleur s'écarte de plus de 100.
+    const diagnostic = `${(mesure.fractionPixelsProches * 100).toFixed(2)} % des pixels à distance RVB ≤ 24 (minimum 98 %), distance maximale ${mesure.distanceMax.toFixed(2)} (plafond 48)`;
+    expect(mesure.fractionPixelsProches, diagnostic).toBeGreaterThanOrEqual(0.98);
+    expect(mesure.distanceMax, diagnostic).toBeLessThanOrEqual(48);
     expect(Math.abs(mesure.fraction - chance / 100), `remplissage visible ${(mesure.fraction * 100).toFixed(1)} % pour ${chance} %`)
         .toBeLessThanOrEqual(0.04);
 }
