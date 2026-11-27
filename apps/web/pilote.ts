@@ -28,6 +28,7 @@ tuiles.src = assetUrl(`cartes/${FICHIER_TUILES}`);
 const famille = [...new Set((playableTiledMaps[BASE]!.layers[0].data))].sort((a, b) => a - b);
 const gid: Record<string, number> = { '.': famille[0] ?? 1, '-': famille[1] ?? 2, '#': famille[2] ?? 3 };
 
+let generation = 0;
 let courant: Choix = choix[0]!;
 let carte: CarteEditable = carteEditable(BASE);
 let lignes: string[] = [];
@@ -52,6 +53,7 @@ function dessiner(): void {
 }
 
 function charger(i: number): void {
+    generation++;
     courant = choix[i]!;
     carte = carteEditable(BASE);
     lignes = [...courant.lignes];
@@ -115,14 +117,18 @@ async function importer(champ: HTMLInputElement): Promise<void> {
     const fichier = champ.files?.[0];
     champ.value = '';
     if (!fichier) return;
+    const selection = generation;
     try {
         const importee = await lireCarteImportee(fichier, BASE, data);
+        if (selection !== generation) return;
         historique.push([...lignes]);
         lignes = importee;
         message.textContent = `Carte importée : ${fichier.name}.`;
         dessiner();
     } catch (erreur) {
         message.textContent = `Import impossible : ${erreur instanceof Error ? erreur.message : String(erreur)}.`;
+    } finally {
+        if (selection !== generation) message.textContent = 'Import abandonné : la carte sélectionnée a changé pendant la lecture.';
     }
 }
 const champImport = document.querySelector<HTMLInputElement>('#importer')!;
