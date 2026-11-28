@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
-import { canEnter, currentDialogue, gridRoute, newGame, step } from '@pestouille/engine';
+import { canEnter, currentDialogue, gridRoute, newGame, step, type GameAction, type GameState, type ReplayLog } from '@pestouille/engine';
 import { sceneContentErrors } from '@pestouille/content';
 import dialogues from '../../content/dialogues/first_flame.json';
 import scene from '../../content/scenes/first_flame.json';
+import campagne from '../../web/journal-campagne.json';
+import { newCampaign } from '../../apps/web/campaign';
 import { defaults } from '../../apps/web/options';
 import { cadresVisibles } from '../../apps/web/cadres-visibles';
 import { Panel } from '../../apps/web/ui';
@@ -35,6 +37,11 @@ class ElementTemoin {
         this.replaceChildren(...(value ? [value] : []));
     }
     hidden = false;
+    disabled = false;
+
+    click(): void {
+        if (!this.disabled) for (const [, listener] of this.addEventListener.mock.calls.filter(([type]) => type === 'click')) listener();
+    }
     naturalWidth = 100;
     checkVisibility(): boolean { return !this.hidden; }
     getBoundingClientRect() { return { left: 0, right: 20, top: 0, bottom: 20 }; }
@@ -80,11 +87,93 @@ function interfaceTemoin() {
         body: new ElementTemoin('body'), createElement: (tag: string) => new ElementTemoin(tag),
         querySelector: (selector: string) => menus.get(selector) ?? null
     });
-    const panel = new Panel(root as unknown as HTMLElement, () => {}, () => false, () => {}, defaults, () => {});
-    return { panel, fiche, actions };
+    const act = vi.fn<(action: GameAction) => void>();
+    const panel = new Panel(root as unknown as HTMLElement, act, () => false, () => {}, defaults, () => {});
+    return { panel, fiche, actions, act };
 }
 
 afterEach(() => { vi.unstubAllGlobals(); });
+
+const pagesAChoix = Object.entries(data.nodes).flatMap(([node, lieu]) =>
+    (lieu.questEvents ?? []).flatMap(({ id, event, requires }) =>
+        event.kind === 'talk' && event.choices?.length && !event.lines.length
+            ? [{ id, node, question: event.question, choices: event.choices, flags: requires ?? [] }] : []));
+
+it('découvre les dix pages à question et choix', () => {
+    expect(pagesAChoix).toHaveLength(10);
+});
+
+function verifierQuestion(fiche: ElementTemoin, question: string | undefined): void {
+    expect(question?.trim()).toBeTruthy();
+    const texte = question!.replace(/^[^:]+:\s*/u, '');
+    expect(texte.trim()).not.toBe('');
+    expect(fiche.hidden).toBe(false);
+    const replique = fiche.descendants().find(el => el.tag === 'p');
+    expect(replique?.textContent).toBe(texte);
+    expect(replique?.hidden).toBe(false);
+    expect(fiche.descendants().find(el => el.attributes['data-replique'] === 'suivante')?.hidden).toBe(true);
+}
+
+function cliquerChoix(fiche: ElementTemoin, choiceId: string): void {
+    const choix = fiche.descendants().find(el => el.className === 'rangee choix-dialogue');
+    expect(choix?.hidden).toBe(false);
+    const bouton = choix?.children.find(el => el.attributes['data-choix'] === choiceId);
+    expect(bouton).toMatchObject({ hidden: false, disabled: false });
+    bouton!.click();
+}
+
+it.each(pagesAChoix)('affiche la question et enregistre chaque choix de $id en ouverture directe', ({ id, node, question, choices, flags }) => {
+    for (const choix of choices) {
+        const { panel, fiche, act } = interfaceTemoin();
+        let state: GameState = { ...newCampaign(data, 'dialogue'), node, activeQuestEvent: id, flags: [...flags, ...choix.requires ?? []] };
+        act.mockImplementation(action => { state = step(state, data, action).state; });
+        panel.ouvrir('dialogue', state, data);
+        verifierQuestion(fiche, question);
+        cliquerChoix(fiche, choix.id);
+        expect(state.dialogueChoices[id]).toBe(choix.id);
+    }
+});
+
+it('affiche les questions et enregistre les choix après les branches menant à une autre page à choix', () => {
+    const transitions: string[] = [];
+    let campagneEnCours = newCampaign(data, campagne.seed);
+    for (const action of (campagne.log as ReplayLog).actions) {
+        const depart = campagneEnCours;
+        campagneEnCours = step(depart, data, action).state;
+        if (action.type !== 'choose_dialogue') continue;
+        const source = pagesAChoix.find(page => page.id === currentDialogue(depart, data).key);
+        if (!source) continue;
+        for (const choix of source.choices) {
+            if (!choix.lines?.length) continue;
+            const suite = step(depart, data, { type: 'choose_dialogue', choiceId: choix.id }).state;
+            const cible = pagesAChoix.find(page => page.id === suite.activeQuestEvent && page.id !== source.id);
+            if (!cible) continue;
+            transitions.push(`${choix.id} → ${cible.id}`);
+            for (const reponse of cible.choices) {
+                if (reponse.requires?.some(flag => !suite.flags.includes(flag))) continue;
+                const { panel, fiche, act } = interfaceTemoin();
+                let state = depart;
+                act.mockImplementation(commande => {
+                    state = step(state, data, commande).state;
+                    panel.render(state, data);
+                });
+                panel.ouvrir('dialogue', state, data);
+                cliquerChoix(fiche, choix.id);
+                expect(currentDialogue(state, data).key).toBe(cible.id);
+                for (const ligne of choix.lines) {
+                    expect(fiche.descendants().find(el => el.tag === 'p')?.textContent).toBe(ligne.replace(/^[^:]+:\s*/u, ''));
+                    const suivante = fiche.descendants().find(el => el.attributes['data-replique'] === 'suivante');
+                    expect(suivante?.hidden).toBe(false);
+                    suivante!.click();
+                }
+                verifierQuestion(fiche, cible.question);
+                cliquerChoix(fiche, reponse.id);
+                expect(state.dialogueChoices[cible.id]).toBe(reponse.id);
+            }
+        }
+    }
+    expect(transitions).toContain('doyen_choix_a → vigie_choix');
+});
 
 it.each([
     ['village.place', 'doyen_choix', 'Aubépin, le doyen'],
