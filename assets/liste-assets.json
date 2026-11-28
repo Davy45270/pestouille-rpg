@@ -5016,7 +5016,7 @@
   },
   {
    "fichier": "assets/cartes/tuiles-village.json",
-   "sha256": "6a9869d27110b48722c11e817943d632908e460173bfaf343bc1a4743756ce56",
+   "sha256": "cd2aabc624ac87ab1d3a494d6c55c588d53a3fa7d6ad1c762c01a784443f19a3",
    "octets": 3070,
    "origine": [
     "village en tuiles"
@@ -5028,10 +5028,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -5046,8 +5042,8 @@
   },
   {
    "fichier": "assets/cartes/tuiles-village.png",
-   "sha256": "ad0177e1ef72ca5e6533704e9855df4d32654088a1527518db3eab8d25395b22",
-   "octets": 3878,
+   "sha256": "5f53a826aa4feba48dada4f258473091c6e4acc0a2f71afe4a5964f00b181dcd",
+   "octets": 4344,
    "origine": [
     "village en tuiles"
    ],
@@ -5058,10 +5054,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -5418,7 +5410,7 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.json",
-   "sha256": "23b8a116e8e672f87bd3f153780f613445cc9301165e17c17510558394231417",
+   "sha256": "1c7f4f2ff4df4231b47ece80d876c8865440da1931eb889821d09945becbc82d",
    "octets": 15285,
    "origine": [
     "village en tuiles"
@@ -5430,10 +5422,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -5448,8 +5436,8 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.manifest.json",
-   "sha256": "5c4b2b1800f8e40f8a6973b0fa1b5013194e61be2a74b5154cf2cc2ddcad0cbd",
-   "octets": 3307,
+   "sha256": "660349d1c361031e1ab6d1f06dab391e6361f46ab3911ec223e02fc0f9228a34",
+   "octets": 3259,
    "origine": [
     "village en tuiles"
    ],
@@ -5460,10 +5448,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -5478,8 +5462,8 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.png",
-   "sha256": "ad0177e1ef72ca5e6533704e9855df4d32654088a1527518db3eab8d25395b22",
-   "octets": 3878,
+   "sha256": "5f53a826aa4feba48dada4f258473091c6e4acc0a2f71afe4a5964f00b181dcd",
+   "octets": 4344,
    "origine": [
     "village en tuiles"
    ],
@@ -5490,10 +5474,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -7134,8 +7114,8 @@
   },
   {
    "fichier": "assets/manifests/cartes/tuiles-village.json",
-   "sha256": "5c4b2b1800f8e40f8a6973b0fa1b5013194e61be2a74b5154cf2cc2ddcad0cbd",
-   "octets": 3307,
+   "sha256": "660349d1c361031e1ab6d1f06dab391e6361f46ab3911ec223e02fc0f9228a34",
+   "octets": 3259,
    "origine": [
     "village en tuiles"
    ],
@@ -7146,10 +7126,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -7782,7 +7758,7 @@
   },
   {
    "fichier": "assets/source/cartes/tuiles-village.decoupe.json",
-   "sha256": "2fd2a2adc91864a40a08ac04b2f66c8eb6493eb842e9bb445a7e9e8157e6bfa6",
+   "sha256": "a1668c676b435e0599fc052e2718d066244c2d5fa9ba31d276ff5fa947306ac3",
    "octets": 21374,
    "origine": [
     "village en tuiles"
@@ -7794,10 +7770,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -8544,7 +8516,7 @@
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.json",
-   "sha256": "23b8a116e8e672f87bd3f153780f613445cc9301165e17c17510558394231417",
+   "sha256": "1c7f4f2ff4df4231b47ece80d876c8865440da1931eb889821d09945becbc82d",
    "octets": 15285,
    "origine": [
     "village en tuiles"
@@ -8556,10 +8528,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
@@ -8574,8 +8542,8 @@
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.png",
-   "sha256": "ad0177e1ef72ca5e6533704e9855df4d32654088a1527518db3eab8d25395b22",
-   "octets": 3878,
+   "sha256": "5f53a826aa4feba48dada4f258473091c6e4acc0a2f71afe4a5964f00b181dcd",
+   "octets": 4344,
    "origine": [
     "village en tuiles"
    ],
@@ -8586,10 +8554,6 @@
     {
      "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
-    },
-    {
-     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
-     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
     },
     {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",

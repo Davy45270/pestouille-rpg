@@ -19,8 +19,8 @@ LICENCE = 'CC-BY-SA-4.0'
 SAMPLES = {
     'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
     'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (236, 500, 260, 540)),
-    'terre': ('Pestouille_RPG_Elements_03_Monde_Interface.png', (805, 520, 850, 530)),
-    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 523, 548, 550)),
+    'terre': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (482, 541, 490, 548)),
+    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 531, 545, 547)),
     'pont': ('maison_paysan.png', (262, 760, 290, 810)),
     'roche': ('maison_paysan.png', (235, 560, 265, 600)),
 }
@@ -115,25 +115,27 @@ def raccord(lignes, x, y):
     return masque
 
 
-def transition(base, herbe, masque, berge=None):
+def transition(base, herbe, masque, berge, variante):
     image = base.copy()
     for y in range(CELL):
         for x in range(CELL):
             distances = (y, CELL - 1 - x, CELL - 1 - y, x)
-            limite = 2 + int(hasard(x // 2, y // 2, 91) > .6)
             profondeur = CELL
             for i, distance in enumerate(distances):
                 autre = distances[(i + 1) % 4]
                 if masque & (1 << i):
-                    profondeur = min(profondeur, distance)
+                    # Le profil retrouve la même largeur au bord de la tuile suivante.
+                    bosse = min(autre, CELL - 1 - autre) // 2
+                    limite = 2 + (int(hasard(i, masque, 91 + variante) * 4) * bosse + 1) // 3
+                    profondeur = min(profondeur, distance - limite)
                     if masque & (1 << ((i + 1) % 4)) and distance + autre < 8:
-                        profondeur = min(profondeur, (distance + autre) // 3)
+                        profondeur = min(profondeur, (distance + autre) // 3 - 2)
                 if masque & (16 << i) and distance * distance + autre * autre < 16:
-                    profondeur = min(profondeur, (distance + autre) // 2)
-            if profondeur < limite:
+                    profondeur = min(profondeur, (distance + autre) // 2 - 2)
+            if profondeur < 0:
                 image.putpixel((x, y), herbe.getpixel((x, y)))
-            elif berge and profondeur < limite + 2:
-                image.putpixel((x, y), (*berge[profondeur - limite], 255))
+            elif berge and profondeur < len(berge):
+                image.putpixel((x, y), (*berge[profondeur], 255))
     return image
 
 
@@ -163,13 +165,13 @@ def tuiles(echantillons, lignes):
             else:
                 cles.append(f'{nom}-v{variante}' if variante else nom)
     for nom, valeurs in masques.items():
+        terre = couleurs['terre']
+        berge = (terre[2], terre[1], terre[0]) if nom == 'eau' else None
         for masque in sorted(valeurs):
-            berge = (couleurs['terre'][1], couleurs['terre'][0]) if nom == 'eau' else None
-            images[f'{nom}-bord-{masque}'] = transition(images[nom], images['herbe'], masque, berge)
-    for nom, masque, variante in sorted(variantes_bord):
-        berge = (couleurs['terre'][1], couleurs['terre'][0]) if nom == 'eau' else None
-        images[f'{nom}-bord-{masque}-v{variante}'] = transition(
-            images[f'{nom}-v{variante}'], images['herbe'], masque, berge)
+            images[f'{nom}-bord-{masque}'] = transition(images[nom], images['herbe'], masque, berge, 0)
+        for _, masque, variante in sorted(v for v in variantes_bord if v[0] == nom):
+            images[f'{nom}-bord-{masque}-v{variante}'] = transition(
+                images[f'{nom}-v{variante}'], images['herbe'], masque, berge, variante)
     planche = Image.new('RGBA', (CELL * len(images), CELL))
     for i, image in enumerate(images.values()):
         planche.paste(image, (i * CELL, 0))
@@ -311,8 +313,7 @@ def cataloguer(fichiers, path, image, cadres, provenances, ancre, detoure):
 def collisions(carte, table):
     sol, relief, _, objets = carte['layers'][:4]
     largeur, hauteur = carte['width'], carte['height']
-    base = [int(gid in table['impraticables']) for gid in sol['data']]
-    murs = base.copy()
+    murs = [int(gid in table['impraticables']) for gid in sol['data']]
     emprises = []
     for o in objets['objects']:
         x, y, w, h = (o[k] // CELL for k in ('x', 'y', 'width', 'height'))

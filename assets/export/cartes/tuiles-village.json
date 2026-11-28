@@ -342,7 +342,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-1": {
+    "sprite-pave-bord-1-v1": {
       "frame": {
         "x": 608,
         "y": 0,
@@ -351,7 +351,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-2": {
+    "sprite-pave-bord-1-v2": {
       "frame": {
         "x": 624,
         "y": 0,
@@ -360,7 +360,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-3": {
+    "sprite-pave-bord-2-v1": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -369,7 +369,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-4": {
+    "sprite-pave-bord-2-v2": {
       "frame": {
         "x": 656,
         "y": 0,
@@ -378,7 +378,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-6": {
+    "sprite-pave-bord-3-v1": {
       "frame": {
         "x": 672,
         "y": 0,
@@ -387,7 +387,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-8": {
+    "sprite-pave-bord-3-v2": {
       "frame": {
         "x": 688,
         "y": 0,
@@ -396,7 +396,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-9": {
+    "sprite-pave-bord-4-v1": {
       "frame": {
         "x": 704,
         "y": 0,
@@ -405,7 +405,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-12": {
+    "sprite-pave-bord-4-v2": {
       "frame": {
         "x": 720,
         "y": 0,
@@ -414,7 +414,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-14": {
+    "sprite-pave-bord-5-v1": {
       "frame": {
         "x": 736,
         "y": 0,
@@ -423,7 +423,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-16": {
+    "sprite-pave-bord-5-v2": {
       "frame": {
         "x": 752,
         "y": 0,
@@ -432,7 +432,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-20": {
+    "sprite-pave-bord-6-v1": {
       "frame": {
         "x": 768,
         "y": 0,
@@ -441,7 +441,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-32": {
+    "sprite-pave-bord-6-v2": {
       "frame": {
         "x": 784,
         "y": 0,
@@ -450,7 +450,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-64": {
+    "sprite-pave-bord-8-v1": {
       "frame": {
         "x": 800,
         "y": 0,
@@ -459,7 +459,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-112": {
+    "sprite-pave-bord-8-v2": {
       "frame": {
         "x": 816,
         "y": 0,
@@ -468,7 +468,7 @@
       },
       "duration": 100
     },
-    "sprite-terre-bord-128": {
+    "sprite-pave-bord-9-v1": {
       "frame": {
         "x": 832,
         "y": 0,
@@ -477,7 +477,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-1": {
+    "sprite-pave-bord-9-v2": {
       "frame": {
         "x": 848,
         "y": 0,
@@ -486,7 +486,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-2": {
+    "sprite-pave-bord-12-v1": {
       "frame": {
         "x": 864,
         "y": 0,
@@ -495,7 +495,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-3": {
+    "sprite-pave-bord-12-v2": {
       "frame": {
         "x": 880,
         "y": 0,
@@ -504,7 +504,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-4": {
+    "sprite-pave-bord-13-v2": {
       "frame": {
         "x": 896,
         "y": 0,
@@ -513,7 +513,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-6": {
+    "sprite-pave-bord-16-v1": {
       "frame": {
         "x": 912,
         "y": 0,
@@ -522,7 +522,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-8": {
+    "sprite-pave-bord-16-v2": {
       "frame": {
         "x": 928,
         "y": 0,
@@ -531,7 +531,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-9": {
+    "sprite-pave-bord-20-v2": {
       "frame": {
         "x": 944,
         "y": 0,
@@ -540,7 +540,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-12": {
+    "sprite-pave-bord-32-v1": {
       "frame": {
         "x": 960,
         "y": 0,
@@ -549,7 +549,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-16": {
+    "sprite-pave-bord-64-v2": {
       "frame": {
         "x": 976,
         "y": 0,
@@ -558,7 +558,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-32": {
+    "sprite-pave-bord-65-v2": {
       "frame": {
         "x": 992,
         "y": 0,
@@ -567,7 +567,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-64": {
+    "sprite-pave-bord-80-v1": {
       "frame": {
         "x": 1008,
         "y": 0,
@@ -576,7 +576,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-128": {
+    "sprite-pave-bord-128-v1": {
       "frame": {
         "x": 1024,
         "y": 0,
@@ -585,7 +585,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-2-v1": {
+    "sprite-pave-bord-130-v2": {
       "frame": {
         "x": 1040,
         "y": 0,
@@ -594,7 +594,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-2-v2": {
+    "sprite-pave-bord-132-v1": {
       "frame": {
         "x": 1056,
         "y": 0,
@@ -603,7 +603,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-8-v1": {
+    "sprite-pave-bord-132-v2": {
       "frame": {
         "x": 1072,
         "y": 0,
@@ -612,7 +612,7 @@
       },
       "duration": 100
     },
-    "sprite-eau-bord-8-v2": {
+    "sprite-pave-bord-160-v2": {
       "frame": {
         "x": 1088,
         "y": 0,
@@ -621,7 +621,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-1-v1": {
+    "sprite-terre-bord-1": {
       "frame": {
         "x": 1104,
         "y": 0,
@@ -630,7 +630,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-1-v2": {
+    "sprite-terre-bord-2": {
       "frame": {
         "x": 1120,
         "y": 0,
@@ -639,7 +639,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-2-v1": {
+    "sprite-terre-bord-3": {
       "frame": {
         "x": 1136,
         "y": 0,
@@ -648,7 +648,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-2-v2": {
+    "sprite-terre-bord-4": {
       "frame": {
         "x": 1152,
         "y": 0,
@@ -657,7 +657,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-3-v1": {
+    "sprite-terre-bord-6": {
       "frame": {
         "x": 1168,
         "y": 0,
@@ -666,7 +666,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-3-v2": {
+    "sprite-terre-bord-8": {
       "frame": {
         "x": 1184,
         "y": 0,
@@ -675,7 +675,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-4-v1": {
+    "sprite-terre-bord-9": {
       "frame": {
         "x": 1200,
         "y": 0,
@@ -684,7 +684,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-4-v2": {
+    "sprite-terre-bord-12": {
       "frame": {
         "x": 1216,
         "y": 0,
@@ -693,7 +693,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-5-v1": {
+    "sprite-terre-bord-14": {
       "frame": {
         "x": 1232,
         "y": 0,
@@ -702,7 +702,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-5-v2": {
+    "sprite-terre-bord-16": {
       "frame": {
         "x": 1248,
         "y": 0,
@@ -711,7 +711,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-6-v1": {
+    "sprite-terre-bord-20": {
       "frame": {
         "x": 1264,
         "y": 0,
@@ -720,7 +720,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-6-v2": {
+    "sprite-terre-bord-32": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -729,7 +729,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-8-v1": {
+    "sprite-terre-bord-64": {
       "frame": {
         "x": 1296,
         "y": 0,
@@ -738,7 +738,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-8-v2": {
+    "sprite-terre-bord-112": {
       "frame": {
         "x": 1312,
         "y": 0,
@@ -747,7 +747,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-9-v1": {
+    "sprite-terre-bord-128": {
       "frame": {
         "x": 1328,
         "y": 0,
@@ -756,7 +756,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-9-v2": {
+    "sprite-eau-bord-1": {
       "frame": {
         "x": 1344,
         "y": 0,
@@ -765,7 +765,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-12-v1": {
+    "sprite-eau-bord-2": {
       "frame": {
         "x": 1360,
         "y": 0,
@@ -774,7 +774,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-12-v2": {
+    "sprite-eau-bord-3": {
       "frame": {
         "x": 1376,
         "y": 0,
@@ -783,7 +783,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-13-v2": {
+    "sprite-eau-bord-4": {
       "frame": {
         "x": 1392,
         "y": 0,
@@ -792,7 +792,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-16-v1": {
+    "sprite-eau-bord-6": {
       "frame": {
         "x": 1408,
         "y": 0,
@@ -801,7 +801,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-16-v2": {
+    "sprite-eau-bord-8": {
       "frame": {
         "x": 1424,
         "y": 0,
@@ -810,7 +810,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-20-v2": {
+    "sprite-eau-bord-9": {
       "frame": {
         "x": 1440,
         "y": 0,
@@ -819,7 +819,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-32-v1": {
+    "sprite-eau-bord-12": {
       "frame": {
         "x": 1456,
         "y": 0,
@@ -828,7 +828,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-64-v2": {
+    "sprite-eau-bord-16": {
       "frame": {
         "x": 1472,
         "y": 0,
@@ -837,7 +837,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-65-v2": {
+    "sprite-eau-bord-32": {
       "frame": {
         "x": 1488,
         "y": 0,
@@ -846,7 +846,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-80-v1": {
+    "sprite-eau-bord-64": {
       "frame": {
         "x": 1504,
         "y": 0,
@@ -855,7 +855,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-128-v1": {
+    "sprite-eau-bord-128": {
       "frame": {
         "x": 1520,
         "y": 0,
@@ -864,7 +864,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-130-v2": {
+    "sprite-eau-bord-2-v1": {
       "frame": {
         "x": 1536,
         "y": 0,
@@ -873,7 +873,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-132-v1": {
+    "sprite-eau-bord-2-v2": {
       "frame": {
         "x": 1552,
         "y": 0,
@@ -882,7 +882,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-132-v2": {
+    "sprite-eau-bord-8-v1": {
       "frame": {
         "x": 1568,
         "y": 0,
@@ -891,7 +891,7 @@
       },
       "duration": 100
     },
-    "sprite-pave-bord-160-v2": {
+    "sprite-eau-bord-8-v2": {
       "frame": {
         "x": 1584,
         "y": 0,
