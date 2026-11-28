@@ -222,6 +222,11 @@ export class Panel {
         this.root.querySelector('#aide')?.replaceChildren();
     }
 
+    /** Dernière ligne du journal, en attente ou affichée. */
+    derniere(): string | null | undefined {
+        return this.messages.at(-1)?.line ?? this.root.querySelector('#journal')?.lastElementChild?.textContent;
+    }
+
     log(lines: readonly string[], visible?: (line: string) => boolean): void {
         this.messages.push(...lines.map(line => ({ line, ...(visible ? { visible: () => visible(line) } : {}) })));
         if (this.timer === undefined) this.flushMessages();
