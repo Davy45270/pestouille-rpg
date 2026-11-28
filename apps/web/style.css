@@ -261,7 +261,7 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
 #hud[data-replie] .replier-groupe::after { content: '+'; }
 #hud[data-replie] { width: min(calc(var(--membres, 4) * 48px), 100% - var(--gauche) - var(--droite)); }
 #hud[data-replie] .membre { min-height: 44px; place-items: center; align-content: center; }
-#hud[data-replie] .membre > div { display: none; }
+#hud[data-replie] .membre > :is(strong, div) { display: none; }
 #hud[data-replie] .membre > .illustration:not(.cadre) { width: 30px; height: 30px; }
 .jauge {
     display: grid;
@@ -891,32 +891,48 @@ body:is([data-mode="exploration"], [data-mode="enigme"]) {
         min-height: 44px;
         padding: 0;
     }
-    #ouvrir-menus { flex: none; border-radius: 50%; font-size: 0; gap: 0; }
+    #ouvrir-menus { flex: none; border-radius: 50%; }
+    #ouvrir-menus > .libelle-menu { display: none; }
     #ouvrir-menus .illustration { width: 24px; }
     #ouvrir-journal { position: absolute; top: 48px; right: 0; font-size: 1.25rem; }
     #hud {
-        top: calc(var(--haut) + 48px);
+        top: calc(var(--haut) + 42px);
         max-width: calc(100% - var(--gauche) - var(--droite) - 48px);
     }
     #hud .cadre { display: none; }
     #hud[data-replie] { width: min(calc(var(--membres, 4) * 9rem), 100% - var(--gauche) - var(--droite)); }
     #hud .membre {
-        height: 26px;
-        min-height: 0;
-        grid-template-columns: 20px minmax(0, 1fr);
+        min-height: 32px;
+        grid-template-columns: 12px minmax(0, 1fr);
         align-content: center;
         align-items: center;
         justify-items: stretch;
-        gap: 3px;
-        padding-inline: 3px 9px;
+        gap: 1px 3px;
+        padding: 0 2px 2px;
     }
     #hud .membre > .illustration:not(.cadre) {
-        width: 20px;
-        height: 20px;
+        width: 12px;
+        height: 12px;
         margin: 0;
     }
-    #hud[data-replie] .membre > div { display: grid; gap: 3px; }
-    #hud[data-replie] .membre :is(strong, .jauge > span:first-child) { display: none; }
+    #hud .membre > strong {
+        display: block;
+        grid-area: 2 / 1 / auto / -1;
+        text-align: center;
+    }
+    @media (max-width: 439px) {
+        #hud .membre > strong { font-weight: normal; letter-spacing: -.03em; }
+    }
+    @media (max-width: 379px) {
+        #hud .membre > strong { letter-spacing: -.06em; }
+    }
+    #hud[data-replie] .membre > div {
+        display: grid;
+        grid-area: 1 / 2;
+        gap: 3px;
+        margin-right: 10px;
+    }
+    #hud[data-replie] .membre .jauge > span:first-child { display: none; }
     #hud[data-replie] .jauge { grid-template-columns: minmax(0, 1fr); }
     #hud:not([data-replie]) .membre > div {
         position: absolute;

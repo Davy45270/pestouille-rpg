@@ -507,10 +507,10 @@ export class Panel {
             const stats = node('div');
             const name = node('strong', m.name);
             if (!s.battle) name.append(node('span', ` · Niv. ${m.level}`, 'niveau'));
-            stats.append(name,
+            stats.append(
                 jauge('pv', m.name, unit?.hp ?? m.hp, unit?.stats.hp ?? max.hp, m.id),
                 jauge('pm', m.name, unit?.mp ?? m.mp, unit?.stats.mp ?? max.mp, m.id));
-            card.append(stats);
+            card.append(name, stats);
             h.append(card);
         }
         const purse = node('div', undefined, 'bourse');
