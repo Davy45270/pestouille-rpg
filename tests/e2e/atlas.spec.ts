@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import village from '../../public/assets/cartes/personnages-village.json';
+import village from '../../public/assets/cartes/personnages-village.json' with { type: 'json' };
 import type { AnimationChecks } from '../../web/animation-check';
 import type { CrochetTest } from './ecrans-outils';
 
