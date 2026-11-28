@@ -19,6 +19,8 @@ const formats = [{ width: 360, height: 740 }, { width: 844, height: 390 }];
 test('chaque réplique de PNJ est dite avec le locuteur dans la vue de la caméra', async ({ page }, info) => {
     for (const format of formats) {
         await test.step(`${format.width}×${format.height}`, async () => {
+            // Au tactile, le premier toucher passe le jeu en plein écran : on en sort avant de changer de format.
+            await page.evaluate(async () => { if (document.fullscreenElement) await document.exitFullscreen(); });
             await page.setViewportSize(format);
             await ouvrir(page, { ...ecran('dialogue'), chemin: '/?rejeu=dialogue&hors-champ=1' });
             await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
