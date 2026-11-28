@@ -368,12 +368,12 @@ export class GameView extends Phaser.Scene {
         return sprite.setOrigin(pivot.x, pivot.y).setScale(size / Math.max(sprite.width, sprite.height));
     }
 
-    /** Pixels CSS par pixel de la caméra (canevas affiché / caméra) ; 1 sans canevas affiché (vue hors navigateur). */
+    /** Pixels CSS par pixel de jeu, ou 1 si les dimensions sont indisponibles. */
     private cssParPixel(): number {
-        const { width, height } = this.scale.gameSize;
+        const taille = (this.scale as Partial<Phaser.Scale.ScaleManager> | undefined)?.gameSize;
         const canevas = (this.game as Partial<Phaser.Game> | undefined)?.canvas?.getBoundingClientRect();
-        if (!canevas) return 1;
-        return Math.max(canevas.width / width, canevas.height / height) || 1;
+        if (!taille?.width || !taille.height || !canevas) return 1;
+        return Math.max(canevas.width / taille.width, canevas.height / taille.height) || 1;
     }
 
     /** A2 : un fond qui couvre l'écran s'affiche à un facteur entier (px CSS par px de l'atlas), arrondi au-dessus. */
