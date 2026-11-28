@@ -164,10 +164,12 @@ for (const [width, height] of [[405, 720], [390, 844]] as const) {
 
         // Le résumé replié de Premiers pas reste dégagé quand le journal affiche un message.
         test('Premiers pas et le journal occupent des surfaces distinctes', async ({ page }, info) => {
+            // Partie neuve : le volet peut partir ouvert ; le premier pas du glisser le replie, comme chez le joueur.
             await partieNeuve(page, info);
-            const resume = page.locator('[data-tutoriel]:not([open]) summary');
-            await expect(resume).toHaveText('Premiers pas');
+            await expect(page.locator('[data-tutoriel] summary')).toHaveText('Premiers pas');
             await glisserContreUnObstacle(page);
+            const resume = page.locator('[data-tutoriel]:not([open]) summary');
+            await expect(resume, 'volet replié après le premier pas').toHaveText('Premiers pas');
             const journal = page.locator('#journal');
             await expect(journal.getByText(passageFerme, { exact: true }).first()).toBeVisible();
             await expect(resume).toBeVisible();
