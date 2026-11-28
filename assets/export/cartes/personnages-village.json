@@ -2702,7 +2702,7 @@
       "personnage": "stormwing",
       "duration": 100
     },
-    "sprite-eglantine": {
+    "sprite-eglantine-terrain": {
       "frame": {
         "x": 42,
         "y": 416,

@@ -273,12 +273,12 @@ export class GameView extends Phaser.Scene {
         });
     }
 
-    visibleFrames(): string[] {
+    visibleFrames(instantane = false): string[] {
         const camera = this.cameras.main;
         return this.children.list.flatMap(child => {
             if (!(child instanceof Phaser.GameObjects.Sprite) || !child.visible || !child.willRender(camera)
                 || !Phaser.Geom.Intersects.RectangleToRectangle(child.getBounds(), camera.worldView)) return [];
-            return cadresAnimation(child, redrawn);
+            return cadresAnimation(child, redrawn, instantane);
         });
     }
 
@@ -872,7 +872,7 @@ export class GameView extends Phaser.Scene {
             const art = heroArt(o.name);
             const cadreInitial = art ? this.anims.get(art.idle)?.frames[0] : undefined;
             const frame = cadreInitial ? cadrePersonnageVillage(cadreInitial.textureFrame, cadreInitial.textureKey)
-                : this.anims.get(animation)?.frames[0]?.textureFrame ?? cadrePersonnageVillage(o.name);
+                : this.anims.get(animation)?.frames[0]?.textureFrame ?? cadrePersonnageVillage(o.name === 'eglantine' ? 'eglantine-terrain' : o.name);
             const sprite = this.add.sprite((o.x ?? 0) + 8, (o.y ?? 0) + 14, PERSONNAGES_VILLAGE, frame)
                 .setOrigin(.5, 1).setScale(1).setDepth((o.y ?? 0) + 14);
             if (!this.reduced && this.anims.exists(animation)) sprite.play(animation);
@@ -912,9 +912,8 @@ export class GameView extends Phaser.Scene {
         const membres = groupe.map(member => {
             const art = heroArt(member.id);
             const pose = member.id === meneurId ? pestouillePose(this.facing, 'idle') : undefined;
-            const idle = this.boucleRejeu && !action
-                ? reposDirectionnel[member.id]?.[this.facing] ?? pose?.animation ?? art?.idle
-                : pose?.animation ?? art?.idle;
+            const reposCompagnon = this.boucleRejeu && !action ? reposDirectionnel[member.id]?.[this.facing] : undefined;
+            const idle = pose?.animation ?? reposCompagnon ?? art?.idle;
             const cadreIdle = idle ? this.anims.get(idle)?.frames[0] : undefined;
             const frame = cadreIdle ? cadrePersonnageVillage(cadreIdle.textureFrame, cadreIdle.textureKey) : cadrePersonnageVillage(member.definitionId);
             const courant = this.partySprites.get(member.id);

@@ -2128,7 +2128,7 @@
       "planche": "e04-monstres.png"
     },
     {
-      "id": "eglantine",
+      "id": "eglantine-terrain",
       "ancre": "bas",
       "boite": [
         0,

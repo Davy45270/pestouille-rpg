@@ -5076,8 +5076,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.json",
-   "sha256": "08ab8336281fc963ea09078df984e6ca1be9cbe2b7b125ba81c8baf3fd0e0d69",
-   "octets": 53406,
+   "sha256": "d7a672a0f7ec7877d4ab8cbea2638a98d13ab184225ede1645fcc830761165c4",
+   "octets": 53414,
    "origine": [
     "village en tuiles"
    ],
@@ -5190,8 +5190,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.manifest.json",
-   "sha256": "c712e9adbdbfcd508606f9de21dfb04b2837ccc7f6224aa63736252538fa3e21",
-   "octets": 10979,
+   "sha256": "f6d8223ab8de82869479d9afd4296467bfc0dfbf35c097ad6ed33cf78a7594cd",
+   "octets": 10987,
    "origine": [
     "village en tuiles"
    ],
@@ -7008,8 +7008,8 @@
   },
   {
    "fichier": "assets/manifests/cartes/personnages-village.json",
-   "sha256": "c712e9adbdbfcd508606f9de21dfb04b2837ccc7f6224aa63736252538fa3e21",
-   "octets": 10979,
+   "sha256": "f6d8223ab8de82869479d9afd4296467bfc0dfbf35c097ad6ed33cf78a7594cd",
+   "octets": 10987,
    "origine": [
     "village en tuiles"
    ],
@@ -7652,8 +7652,8 @@
   },
   {
    "fichier": "assets/source/cartes/personnages-village.decoupe.json",
-   "sha256": "0592eafab454495c863f31630becb72356a408682bc95384578b858c127eaefe",
-   "octets": 40262,
+   "sha256": "98912d540f0abdadf3135db1e1d2e7806c9382bc4d475edfe0305650e727ad84",
+   "octets": 40270,
    "origine": [
     "village en tuiles"
    ],
@@ -8296,8 +8296,8 @@
   },
   {
    "fichier": "public/assets/cartes/personnages-village.json",
-   "sha256": "08ab8336281fc963ea09078df984e6ca1be9cbe2b7b125ba81c8baf3fd0e0d69",
-   "octets": 53406,
+   "sha256": "d7a672a0f7ec7877d4ab8cbea2638a98d13ab184225ede1645fcc830761165c4",
+   "octets": 53414,
    "origine": [
     "village en tuiles"
    ],

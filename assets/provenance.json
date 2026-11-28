@@ -13609,7 +13609,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-borin-dos"
   },
   {
    "id": "sprite-e04-heros-borin-face",
@@ -13634,7 +13635,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-borin-face"
   },
   {
    "id": "sprite-e04-heros-lila-dos",
@@ -13659,7 +13661,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-lila-dos"
   },
   {
    "id": "sprite-e04-heros-lila-face",
@@ -13684,7 +13687,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-lila-face"
   },
   {
    "id": "sprite-e04-heros-nox-dos",
@@ -13709,7 +13713,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-nox-dos"
   },
   {
    "id": "sprite-e04-heros-nox-face",
@@ -13734,7 +13739,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-nox-face"
   },
   {
    "id": "sprite-e04-heros-pestouille-attaque-a",
@@ -13759,7 +13765,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-attaque-a"
   },
   {
    "id": "sprite-e04-heros-pestouille-attaque-b",
@@ -13784,7 +13791,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-attaque-b"
   },
   {
    "id": "sprite-e04-heros-pestouille-attaque-c",
@@ -13809,7 +13817,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-attaque-c"
   },
   {
    "id": "sprite-e04-heros-pestouille-course-a",
@@ -13834,7 +13843,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-course-a"
   },
   {
    "id": "sprite-e04-heros-pestouille-course-b",
@@ -13859,7 +13869,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-course-b"
   },
   {
    "id": "sprite-e04-heros-pestouille-course-c",
@@ -13884,7 +13895,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-course-c"
   },
   {
    "id": "sprite-e04-heros-pestouille-course-d",
@@ -13909,7 +13921,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-course-d"
   },
   {
    "id": "sprite-e04-heros-pestouille-course-e",
@@ -13934,7 +13947,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-course-e"
   },
   {
    "id": "sprite-e04-heros-pestouille-dos",
@@ -13959,7 +13973,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-dos"
   },
   {
    "id": "sprite-e04-heros-pestouille-face",
@@ -13984,7 +13999,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-face"
   },
   {
    "id": "sprite-e04-heros-pestouille-marche-a",
@@ -14009,7 +14025,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-marche-a"
   },
   {
    "id": "sprite-e04-heros-pestouille-marche-b",
@@ -14034,7 +14051,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-marche-b"
   },
   {
    "id": "sprite-e04-heros-pestouille-marche-c",
@@ -14059,7 +14077,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-marche-c"
   },
   {
    "id": "sprite-e04-heros-pestouille-marche-d",
@@ -14084,7 +14103,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-marche-d"
   },
   {
    "id": "sprite-e04-heros-pestouille-marche-e",
@@ -14109,7 +14129,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-marche-e"
   },
   {
    "id": "sprite-e04-heros-pestouille-pose-cote",
@@ -14134,7 +14155,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-pose-cote"
   },
   {
    "id": "sprite-e04-heros-pestouille-sommeil",
@@ -14159,7 +14181,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-sommeil"
   },
   {
    "id": "sprite-e04-heros-pestouille-vol-a",
@@ -14184,7 +14207,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-vol-a"
   },
   {
    "id": "sprite-e04-heros-pestouille-vol-b",
@@ -14209,7 +14233,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "e04-heros/sprite-pestouille-vol-b"
   },
   {
    "id": "sprite-m01-heros-borin-cote-a",
@@ -14234,7 +14259,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-borin-cote-a"
   },
   {
    "id": "sprite-m01-heros-borin-cote-b",
@@ -14259,7 +14285,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-borin-cote-b"
   },
   {
    "id": "sprite-m01-heros-borin-cote-c",
@@ -14284,7 +14311,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-borin-cote-c"
   },
   {
    "id": "sprite-m01-heros-borin-cote-d",
@@ -14309,7 +14337,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-borin-cote-d"
   },
   {
    "id": "sprite-m01-heros-borin-cote-e",
@@ -14334,7 +14363,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-borin-cote-e"
   },
   {
    "id": "sprite-m01-heros-lila-cote-a",
@@ -14359,7 +14389,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-lila-cote-a"
   },
   {
    "id": "sprite-m01-heros-lila-cote-b",
@@ -14384,7 +14415,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-lila-cote-b"
   },
   {
    "id": "sprite-m01-heros-lila-cote-c",
@@ -14409,7 +14441,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-lila-cote-c"
   },
   {
    "id": "sprite-m01-heros-lila-cote-d",
@@ -14434,7 +14467,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-lila-cote-d"
   },
   {
    "id": "sprite-m01-heros-lila-cote-e",
@@ -14459,7 +14493,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-lila-cote-e"
   },
   {
    "id": "sprite-m01-heros-lila-cote-f",
@@ -14484,7 +14519,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-lila-cote-f"
   },
   {
    "id": "sprite-m01-heros-nox-cote-a",
@@ -14509,7 +14545,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-nox-cote-a"
   },
   {
    "id": "sprite-m01-heros-nox-cote-b",
@@ -14534,7 +14571,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-nox-cote-b"
   },
   {
    "id": "sprite-m01-heros-nox-cote-c",
@@ -14559,7 +14597,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-nox-cote-c"
   },
   {
    "id": "sprite-m01-heros-nox-cote-d",
@@ -14584,7 +14623,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-nox-cote-d"
   },
   {
    "id": "sprite-m01-heros-nox-cote-e",
@@ -14609,7 +14649,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-nox-cote-e"
   },
   {
    "id": "sprite-m01-heros-nox-cote-f",
@@ -14634,7 +14675,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-nox-cote-f"
   },
   {
    "id": "sprite-m01-heros-pestouille-cote-a",
@@ -14659,7 +14701,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-pestouille-cote-a"
   },
   {
    "id": "sprite-m01-heros-pestouille-cote-b",
@@ -14684,7 +14727,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-pestouille-cote-b"
   },
   {
    "id": "sprite-m01-heros-pestouille-cote-c",
@@ -14709,7 +14753,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-pestouille-cote-c"
   },
   {
    "id": "sprite-m01-heros-pestouille-cote-d",
@@ -14734,7 +14779,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-pestouille-cote-d"
   },
   {
    "id": "sprite-m01-heros-pestouille-cote-e",
@@ -14759,7 +14805,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-pestouille-cote-e"
   },
   {
    "id": "sprite-m01-heros-pestouille-cote-f",
@@ -14784,7 +14831,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "m01-heros/sprite-pestouille-cote-f"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-attaque-a",
@@ -14809,7 +14857,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-attaque-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-attaque-b",
@@ -14834,7 +14883,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-attaque-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-attaque-c",
@@ -14859,7 +14909,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-attaque-c"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-course-a",
@@ -14884,7 +14935,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-course-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-course-b",
@@ -14909,7 +14961,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-course-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-course-c",
@@ -14934,7 +14987,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-course-c"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-course-d",
@@ -14959,7 +15013,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-course-d"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-degats-a",
@@ -14984,7 +15039,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-degats-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-degats-b",
@@ -15009,7 +15065,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-degats-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-expression-bouderie",
@@ -15034,7 +15091,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-expression-bouderie"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-expression-colere",
@@ -15059,7 +15117,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-expression-colere"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-expression-joie",
@@ -15084,7 +15143,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-expression-joie"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-expression-mefiance",
@@ -15109,7 +15169,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-expression-mefiance"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-expression-sommeil",
@@ -15134,7 +15195,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-expression-sommeil"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-expression-surprise",
@@ -15159,7 +15221,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-expression-surprise"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-marche-a",
@@ -15184,7 +15247,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-marche-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-marche-b",
@@ -15209,7 +15273,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-marche-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-marche-c",
@@ -15234,7 +15299,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-marche-c"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-marche-d",
@@ -15259,7 +15325,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-marche-d"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-repos-a",
@@ -15284,7 +15351,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-repos-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-repos-b",
@@ -15309,7 +15377,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-repos-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-souffle",
@@ -15334,7 +15403,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-souffle"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-victoire-a",
@@ -15359,7 +15429,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-victoire-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-victoire-b",
@@ -15384,7 +15455,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-victoire-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-vol-a",
@@ -15409,7 +15481,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-vol-a"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-vol-b",
@@ -15434,7 +15507,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-vol-b"
   },
   {
    "id": "sprite-p02-pestouille-pestouille-vol-c",
@@ -15459,7 +15533,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "p02-pestouille/sprite-pestouille-vol-c"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-attack-a",
@@ -15484,7 +15559,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-attack-a"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-attack-b",
@@ -15509,7 +15585,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-attack-b"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-attack-c",
@@ -15534,7 +15611,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-attack-c"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-attack-d",
@@ -15559,7 +15637,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-attack-d"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-attack-e",
@@ -15584,7 +15663,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-attack-e"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-attack-f",
@@ -15609,7 +15689,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-attack-f"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-hurt-a",
@@ -15634,7 +15715,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-hurt-a"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-hurt-b",
@@ -15659,7 +15741,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-hurt-b"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-hurt-c",
@@ -15684,7 +15767,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-hurt-c"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-idle-a",
@@ -15709,7 +15793,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-idle-a"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-idle-b",
@@ -15734,7 +15819,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-idle-b"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-idle-c",
@@ -15759,7 +15845,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-idle-c"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-idle-d",
@@ -15784,7 +15871,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-idle-d"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-walk-a",
@@ -15809,7 +15897,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-walk-a"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-walk-b",
@@ -15834,7 +15923,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-walk-b"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-walk-c",
@@ -15859,7 +15949,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-walk-c"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-walk-d",
@@ -15884,7 +15975,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-walk-d"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-walk-e",
@@ -15909,7 +16001,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-walk-e"
   },
   {
    "id": "sprite-pestouille-east-pestouille-east-walk-f",
@@ -15934,7 +16027,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-east/sprite-pestouille-east-walk-f"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-attack-a",
@@ -15959,7 +16053,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-attack-a"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-attack-b",
@@ -15984,7 +16079,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-attack-b"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-attack-c",
@@ -16009,7 +16105,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-attack-c"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-attack-d",
@@ -16034,7 +16131,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-attack-d"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-attack-e",
@@ -16059,7 +16157,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-attack-e"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-attack-f",
@@ -16084,7 +16183,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-attack-f"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-hurt-a",
@@ -16109,7 +16209,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-hurt-a"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-hurt-b",
@@ -16134,7 +16235,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-hurt-b"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-hurt-c",
@@ -16159,7 +16261,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-hurt-c"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-idle-a",
@@ -16184,7 +16287,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-idle-a"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-idle-b",
@@ -16209,7 +16313,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-idle-b"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-idle-c",
@@ -16234,7 +16339,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-idle-c"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-idle-d",
@@ -16259,7 +16365,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-idle-d"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-walk-a",
@@ -16284,7 +16391,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-walk-a"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-walk-b",
@@ -16309,7 +16417,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-walk-b"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-walk-c",
@@ -16334,7 +16443,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-walk-c"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-walk-d",
@@ -16359,7 +16469,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-walk-d"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-walk-e",
@@ -16384,7 +16495,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-walk-e"
   },
   {
    "id": "sprite-pestouille-north-pestouille-north-walk-f",
@@ -16409,7 +16521,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-north/sprite-pestouille-north-walk-f"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-attack-a",
@@ -16434,7 +16547,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-attack-a"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-attack-b",
@@ -16459,7 +16573,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-attack-b"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-attack-c",
@@ -16484,7 +16599,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-attack-c"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-attack-d",
@@ -16509,7 +16625,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-attack-d"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-attack-e",
@@ -16534,7 +16651,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-attack-e"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-attack-f",
@@ -16559,7 +16677,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-attack-f"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-hurt-a",
@@ -16584,7 +16703,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-hurt-a"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-hurt-b",
@@ -16609,7 +16729,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-hurt-b"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-hurt-c",
@@ -16634,7 +16755,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-hurt-c"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-idle-a",
@@ -16659,7 +16781,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-idle-a"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-idle-b",
@@ -16684,7 +16807,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-idle-b"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-idle-c",
@@ -16709,7 +16833,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-idle-c"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-idle-d",
@@ -16734,7 +16859,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-idle-d"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-walk-a",
@@ -16759,7 +16885,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-walk-a"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-walk-b",
@@ -16784,7 +16911,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-walk-b"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-walk-c",
@@ -16809,7 +16937,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-walk-c"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-walk-d",
@@ -16834,7 +16963,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-walk-d"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-walk-e",
@@ -16859,7 +16989,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-walk-e"
   },
   {
    "id": "sprite-pestouille-south-pestouille-south-walk-f",
@@ -16884,7 +17015,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "pestouille-south/sprite-pestouille-south-walk-f"
   },
   {
    "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a",
@@ -16909,7 +17041,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b",
@@ -16934,7 +17067,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c",
@@ -16959,7 +17093,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d",
@@ -16984,7 +17119,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a",
@@ -17009,7 +17145,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b",
@@ -17034,7 +17171,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c",
@@ -17059,7 +17197,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d",
@@ -17084,7 +17223,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-a",
@@ -17109,7 +17249,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-b",
@@ -17134,7 +17275,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-c",
@@ -17159,7 +17301,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-d",
@@ -17184,7 +17327,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-a",
@@ -17209,7 +17353,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-b",
@@ -17234,7 +17379,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-c",
@@ -17259,7 +17405,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-d",
@@ -17284,7 +17431,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a",
@@ -17309,7 +17457,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-b",
@@ -17334,7 +17483,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-c",
@@ -17359,7 +17509,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-d",
@@ -17384,7 +17535,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-a",
@@ -17409,7 +17561,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-b",
@@ -17434,7 +17587,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-c",
@@ -17459,7 +17613,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-d",
@@ -17484,7 +17639,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a",
@@ -17509,7 +17665,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b",
@@ -17534,7 +17691,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c",
@@ -17559,7 +17717,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d",
@@ -17584,7 +17743,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-a",
@@ -17609,7 +17769,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-b",
@@ -17634,7 +17795,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-c",
@@ -17659,7 +17821,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-d",
@@ -17684,7 +17847,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a",
@@ -17709,7 +17873,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b",
@@ -17734,7 +17899,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c",
@@ -17759,7 +17925,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d",
@@ -17784,7 +17951,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a",
@@ -17809,7 +17977,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b",
@@ -17834,7 +18003,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c",
@@ -17859,7 +18029,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d",
@@ -17884,7 +18055,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a",
@@ -17909,7 +18081,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b",
@@ -17934,7 +18107,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c",
@@ -17959,7 +18133,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d",
@@ -17984,7 +18159,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-d"
   },
   {
    "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a",
@@ -18009,7 +18185,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-a"
   },
   {
    "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b",
@@ -18034,7 +18211,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-b"
   },
   {
    "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c",
@@ -18059,7 +18237,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-c"
   },
   {
    "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d",
@@ -18084,7 +18263,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-d"
   },
   {
    "id": "sprite-sporillon",
@@ -18412,7 +18592,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "sprite-eglantine",
+   "id": "sprite-eglantine-terrain",
    "origine": "village en tuiles",
    "planche": "eglantine-terrain.png",
    "planche_sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8",
@@ -18434,7 +18614,8 @@
     "atlas json-hash"
    ],
    "atlas": "public/assets/cartes/personnages-village.png",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-SA-4.0",
+   "cadre_source": "redessine/eglantine-terrain"
   },
   {
    "id": "sprite-aubepin",

@@ -698,7 +698,8 @@ async function boot(): Promise<void> {
     startRenderer(view);
 }
 
-window.__cadresVisibles = () => cadresVisibles(document, ready && visibleDansLaFenetre(view.game.canvas) ? view.visibleFrames() : []);
+window.__cadresVisibles = instantane =>
+    cadresVisibles(document, ready && visibleDansLaFenetre(view.game.canvas) ? view.visibleFrames(instantane) : []);
 
 Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze({
     souffle: () => ready ? view.etatSouffle() : [],

@@ -306,7 +306,7 @@ def personnages(tailles, variantes):
         if id_perso == 'eglantine':
             path = ROOT / 'public/assets/redessine/eglantine-terrain.png'
             with Image.open(path) as image:
-                yield id_perso, id_perso, reduire(image.convert('RGBA'), 0, tailles[id_perso], True), path, (0, 0, *image.size)
+                yield f'redessine/{path.stem}', id_perso, reduire(image.convert('RGBA'), 0, tailles[id_perso], True), path, (0, 0, *image.size)
         else:
             image, box = cadre('e03-personnages', nom)
             yield id_perso, id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / 'e03-personnages.png', box
@@ -327,7 +327,7 @@ def atlas_personnages(tailles, variantes):
 
 
 def id_personnage(nom):
-    return 'sprite-' + nom.replace('/sprite-', '-')
+    return 'sprite-' + nom.removeprefix('redessine/').replace('/sprite-', '-')
 
 
 def rectangle(x, y, w, h):
@@ -439,6 +439,9 @@ def generer(palettes):
     path = DELIVERY / 'personnages-village.png'
     provenances = [origine(id_personnage(nom), source, box, path, TRANSFORMATIONS + ['atlas json-hash'])
                    for nom, _, _, source, box in sprites]
+    for (nom, _, _, _, _), provenance in zip(sprites, provenances, strict=True):
+        if '/' in nom:
+            provenance['cadre_source'] = nom
     liste.extend(provenances)
     livrees.update(cataloguer(fichiers, path, sheet, cadres, provenances, 'bas', True))
     source['terrain'], emprises = collisions(carte, table)
