@@ -330,6 +330,11 @@ function versClient(box: { x: number; y: number; width: number; height: number }
     return { x: rect.left + box.x * sx, y: rect.top + box.y * sy, width: box.width * sx, height: box.height * sy };
 }
 
+function basDecorSud(): number | null {
+    const bas = ready ? view.basDecorSudCanevas() : null;
+    return bas === null ? null : versClient({ x: 0, y: bas, width: 0, height: 0 }).y;
+}
+
 function grilleEcran() {
     const grille = ready ? view.grilleCanevas() : null;
     if (!grille) return null;
@@ -739,7 +744,7 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     locuteurDansLaVue: (locuteur: string) => ready ? view.locuteurDansLaVue(locuteur) : null,
     vueAvantDialogue: () => vueAvantDialogue,
     textureExiste: (cle: string) => ready && view.textureExiste(cle),
-    grilleEcran, echelles,
+    grilleEcran, basDecorSud, echelles,
     caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
     /** Ce qui empêche un toucher d'agir (lecture seule, pour les diagnostics des tests). */
     bloqueurs: () => Object.entries({ partie: !state, pret: !ready, cinematique: intro.open, fiche: panel.ficheOuverte, menu: panel.menuOuvert, souffle: Boolean(souffleFige) }).filter(([, v]) => v).map(([k]) => k)
