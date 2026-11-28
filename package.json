@@ -31,7 +31,7 @@
     "check:licenses": "node scripts/check-licenses.ts",
     "check:audit": "node scripts/audit.ts",
     "hooks:install": "git config core.hooksPath .githooks",
-    "assets:check": "node scripts/assets-check.ts",
+    "assets:check": "python3 -I tools/tuiles/village.py --check && node scripts/assets-check.ts",
     "generate:validators": "node scripts/generate-validators.mjs"
   },
   "devDependencies": {

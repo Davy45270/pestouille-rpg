@@ -1,0 +1,310 @@
+"""Reproduit les images du village et synchronise ses collisions."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+CELL = 16
+DELIVERY = Path('public/assets/cartes')
+EXPORT = ROOT / 'assets/export'
+TABLE = Path('assets/cartes/tuiles-village.json')
+TILED = Path('content/tiled/village.json')
+SOURCE = Path('content/maps/village_lucioles/overworld.json')
+SAMPLES = {
+    'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
+    'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (236, 500, 260, 540)),
+    'terre': ('Pestouille_RPG_Elements_03_Monde_Interface.png', (805, 520, 850, 530)),
+    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (515, 520, 545, 545)),
+    'pont': ('maison_paysan.png', (262, 760, 290, 810)),
+    'roche': ('maison_paysan.png', (235, 560, 265, 600)),
+}
+
+
+def lire(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def json_bytes(data):
+    return (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+def png(image):
+    flux = io.BytesIO()
+    image.save(flux, format='PNG')
+    return flux.getvalue()
+
+
+def empreinte(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def palette(image):
+    values = sorted(image.convert('RGB').get_flattened_data(), key=lambda c: .30*c[0] + .59*c[1] + .11*c[2])
+    return [values[int(len(values)*q)] for q in (.10, .35, .60, .90)]
+
+
+def hasard(x, y, graine):
+    v = (x * 374761393 + y * 668265263 + graine * 2246822519) & 0xffffffff
+    v = ((v ^ (v >> 13)) * 1274126177) & 0xffffffff
+    return (v ^ (v >> 16)) / 0xffffffff
+
+
+def motif(nom, couleurs, graine):
+    a, b, c, d = couleurs
+    image = Image.new('RGBA', (CELL, CELL))
+    for y in range(CELL):
+        for x in range(CELL):
+            r = hasard(x, y, graine)
+            if nom == 'pave':
+                jx, jy = (x + 4 * (y // 8)) % 8, y % 8
+                couleur = a if not jx or not jy else d if jx == 1 or jy == 1 else c if r > .8 else b
+            elif nom == 'eau':
+                vague = (x + 2 * (y // 4)) % 8
+                couleur = d if y % 4 == 1 and vague < 3 else a if y % 4 == 3 and vague > 5 else b
+            elif nom == 'pont':
+                couleur = a if y % 4 == 3 else c if r > .85 else b
+            elif nom == 'roche':
+                couleur = a if y % 4 == 3 or (x + 4 * (y // 4)) % 8 == 7 else c if r > .8 else b
+            else:
+                couleur = a if r < .12 else d if r > .97 else c if r > .86 else b
+            image.putpixel((x, y), (*couleur, 255))
+    return image
+
+
+# Bits nord, est, sud, ouest. Les motifs de base gardent la même phase
+# de part et d'autre des raccords. Deux lisières voisines forment un coin.
+DIRECTIONS = ((0, -1), (1, 0), (0, 1), (-1, 0))
+
+
+def transition(base, herbe, masque):
+    image = base.copy()
+    for y in range(CELL):
+        for x in range(CELL):
+            distances = (y, CELL - 1 - x, CELL - 1 - y, x)
+            if any(masque & (1 << i) and distance < 2 + int(hasard(x, y, 91) > .75)
+                   for i, distance in enumerate(distances)):
+                image.putpixel((x, y), herbe.getpixel((x, y)))
+    return image
+
+
+def tuiles(echantillons):
+    motifs = {nom: motif(nom, palette(image), 31 + i) for i, (nom, image) in enumerate(echantillons.items())}
+    noms = list(motifs)
+    images = list(motifs.values())
+    for nom in ('pave', 'eau'):
+        for masque in range(1, 16):
+            noms.append(f'{nom}-{masque}')
+            images.append(transition(motifs[nom], motifs['herbe'], masque))
+    planche = Image.new('RGBA', (CELL * len(images), CELL))
+    for i, image in enumerate(images):
+        planche.paste(image, (i * CELL, 0))
+    gids = {nom: i + 1 for i, nom in enumerate(noms)}
+    return planche, {'gids': gids, 'impraticables': [gid for nom, gid in gids.items() if nom.startswith('eau') or nom == 'roche'],
+                     'paves': [gid for nom, gid in gids.items() if nom.startswith('pave')]}
+
+
+def cadre(atlas, nom):
+    atlas_path = EXPORT / f'{atlas}.png'
+    with Image.open(atlas_path) as image:
+        f = lire(EXPORT / f'{atlas}.json')['frames'][nom]['frame']
+        box = (f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h'])
+        return image.convert('RGBA').crop(box), box
+
+
+def reduire(image, largeur, hauteur, fixer_hauteur=False):
+    image = image.crop(image.getbbox())
+    facteur = hauteur / image.height if fixer_hauteur else min(largeur / image.width, hauteur / image.height)
+    image = image.resize((max(1, round(image.width * facteur)), max(1, round(image.height * facteur))), Image.Resampling.LANCZOS)
+    alpha = image.getchannel('A').point(lambda v: 255 if v >= 128 else 0)
+    rgb = image.convert('RGB').quantize(40, method=Image.Quantize.MEDIANCUT).convert('RGB')
+    rgb.putalpha(alpha)
+    return rgb
+
+
+def origine(id_image, path, box, sortie, transformations):
+    return {'id': id_image, 'origine': 'village en tuiles', 'planche': path.name,
+            'planche_sha256': empreinte(path), 'boite': list(box), 'marge': 0, 'ancre': 'pied',
+            'transformations': transformations, 'atlas': str(sortie), 'licence': 'CC-BY-SA-4.0'}
+
+
+TRANSFORMATIONS = ['crop', 'trim', 'Lanczos', 'alpha binaire seuil 128', 'palette de 40 couleurs au plus', 'PNG RGBA']
+MAISONS = ('maison-paysan', 'temple-soigneur', 'forgeron', 'auberge', 'armurier', 'herboriste')
+
+
+def decors():
+    definitions = {nom: (f'v2-{nom}', 64, 64) for nom in MAISONS}
+    definitions['puits'] = ('v2-puits', 32, 32)
+    for nom in lire(EXPORT / 'v2-place.json')['frames']:
+        nom = nom.removeprefix('sprite-')
+        definitions[nom] = ('v2-place', 32 if nom == 'fontaine' else 16, 32 if nom in ('fontaine', 'lanterne') else 16)
+    for nom, w, h in [('arbre', 32, 32), ('souche', 16, 16), ('barriere', 32, 16), ('dalle-grise', 16, 16)]:
+        definitions[nom] = ('v2-arbre-village', w, h)
+    definitions['dalle-carree'] = ('v2-place-sol', 16, 16)
+    for nom in ('tonneau', 'chaudron', 'pot'):
+        definitions[nom] = ('e03-objets', 16, 16)
+    return definitions
+
+
+def personnages(tailles, variantes):
+    sources = ('e04-heros', 'm01-heros', 'p02-pestouille', 'pestouille-east', 'pestouille-north', 'pestouille-south',
+               *sorted(p.stem for p in EXPORT.glob('v2-pnj-*.json') if not p.name.endswith('.manifest.json')))
+    for atlas in sources:
+        for nom in lire(EXPORT / f'{atlas}.json')['frames']:
+            id_perso = next((p for p in tailles if nom.startswith(f'sprite-{p}-')), None)
+            if id_perso:
+                image, box = cadre(atlas, nom)
+                yield f'{atlas}/{nom}', id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / f'{atlas}.png', box
+    creatures = {
+        'sporillon': 'champignon-mignon', 'mossling': 'mossling', 'dewdrop': 'nenuphine',
+        'flameling': 'bete-ecarlate', 'gustling': 'plumir', 'groveguard': 'golem-pierre',
+        'emberdrake': 'dragon-violet', 'riverwisp': 'nenuphine-lotus', 'crystalimp': 'golem-glace',
+        'nightmoth': 'chauve-souris', 'moonmoth': 'lapin-aile', 'prismite': 'golemice', 'stormwing': 'oiseau-dore',
+    }
+    for id_perso, art in creatures.items():
+        nom = f'sprite-{art}'
+        atlas = next((p.stem for p in sorted(EXPORT.glob('*.json')) if nom in lire(p).get('frames', {})), None)
+        if atlas is not None:
+            image, box = cadre(atlas, nom)
+            yield id_perso, id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / f'{atlas}.png', box
+        else:
+            path = ROOT / f'public/assets/redessine/{art}.png'
+            with Image.open(path) as image:
+                yield id_perso, id_perso, reduire(image.convert('RGBA'), 0, tailles[id_perso], True), path, (0, 0, *image.size)
+    for id_perso, nom in variantes.items():
+        if id_perso == 'eglantine':
+            path = ROOT / 'public/assets/redessine/eglantine-terrain.png'
+            with Image.open(path) as image:
+                yield id_perso, id_perso, reduire(image.convert('RGBA'), 0, tailles[id_perso], True), path, (0, 0, *image.size)
+        else:
+            image, box = cadre('e03-personnages', nom)
+            yield id_perso, id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / 'e03-personnages.png', box
+
+
+def atlas_personnages(tailles, variantes):
+    sprites = list(personnages(tailles, variantes))
+    frames = {}
+    sheet = Image.new('RGBA', (512, 26 * ((len(sprites) + 11) // 12)))
+    for i, (nom, personnage, image, _, _) in enumerate(sprites):
+        x, y = (i % 12) * 42, (i // 12) * 26
+        if image.width > 41:
+            raise ValueError(f'Cadre trop large : {nom}')
+        sheet.paste(image, (x, y))
+        frames[nom] = {'frame': {'x': x, 'y': y, 'w': image.width, 'h': image.height}, 'pivot': {'x': .5, 'y': 1}, 'personnage': personnage}
+    return sheet, {'frames': frames}, sprites
+
+
+def collisions(carte, table):
+    sol, relief, _, objets = carte['layers'][:4]
+    largeur, hauteur = carte['width'], carte['height']
+    murs = [int(gid in table['impraticables']) for gid in sol['data']]
+    for o in objets['objects']:
+        x, y, w, h = (o[k] // CELL for k in ('x', 'y', 'width', 'height'))
+        if x < 0 or y < 0 or x + w > largeur or y + h > hauteur:
+            raise ValueError(f'Emprise hors carte : {o["name"]}')
+        for dy in range(h):
+            for dx in range(w):
+                murs[(y + dy) * largeur + x + dx] = 1
+    relief['data'] = murs
+    return [''.join('#' if m else '.' for m in murs[y * largeur:(y + 1) * largeur]) for y in range(hauteur)]
+
+
+def generer(palettes):
+    variantes = {'eglantine': '', 'aubepin': 'sprite-pnj-sage', 'sauge': 'sprite-pnj-villageoise',
+                 'mirabelle': 'sprite-pnj-fillette', 'brioche': 'sprite-pnj-boulanger'}
+    echantillons = {nom: Image.open(ROOT / f'tools/tuiles/palettes/{nom}.png') for nom in SAMPLES}
+    planche, table = tuiles(echantillons)
+    fichiers = {TABLE: json_bytes(table)}
+    liste = []
+    sol = DELIVERY / 'tuiles-village.png'
+    fichiers[TABLE.with_suffix('.png')] = fichiers[sol] = png(planche)
+    for nom, (atlas, largeur, hauteur) in decors().items():
+        frame = f'sprite-{nom}'
+        image, box = cadre(atlas, frame)
+        path = DELIVERY / 'village' / f'{nom}.png'
+        fichiers[path] = png(reduire(image, largeur, hauteur))
+        liste.append(origine(nom, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS))
+    sheet, atlas, sprites = atlas_personnages(lire('content/echelles.json'), variantes)
+    path = DELIVERY / 'personnages-village.png'
+    fichiers[path] = png(sheet)
+    fichiers[path.with_suffix('.json')] = json_bytes(atlas)
+    for nom, _, _, source, box in sprites:
+        liste.append(origine(nom, source, box, path, TRANSFORMATIONS + ['atlas json-hash']))
+    carte, source = lire(TILED), lire(SOURCE)
+    source['terrain'] = collisions(carte, table)
+    inventaire = Path('assets/liste-assets.json')
+    stock = lire(inventaire)
+    livrees = {path: data for path, data in fichiers.items() if path.is_relative_to(DELIVERY)}
+    stock['assets'] = [e for e in stock['assets'] if Path(e['fichier']) not in livrees]
+    for path, data in sorted(livrees.items()):
+        provenance = [e for e in palettes + liste if e['atlas'] == str(path.with_suffix('.png'))]
+        stock['assets'].append({
+            'fichier': str(path), 'sha256': hashlib.sha256(data).hexdigest(), 'octets': len(data),
+            'origine': ['village en tuiles'], 'licence': ['CC-BY-SA-4.0'],
+            'planches': [dict(planche=nom, sha256=sha) for nom, sha in sorted(
+                {(e['planche'], e['planche_sha256']) for e in provenance})],
+            'cadres': len(provenance),
+        })
+    fichiers[inventaire] = (json.dumps(stock, ensure_ascii=False, indent=1) + '\n').encode()
+    fichiers[TILED] = json_bytes(carte)
+    fichiers[SOURCE] = json_bytes(source)
+    return fichiers, liste
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--planches', type=Path, help='Racine des planches pour actualiser les échantillons et leur provenance')
+    args = parser.parse_args()
+    if args.check and args.planches:
+        parser.error('--check ne modifie aucun fichier')
+    provenance_path = ROOT / 'assets/provenance.json'
+    texte = provenance_path.read_text()
+    provenance = json.loads(texte)
+    entrees = [e for e in provenance['assets'] if e['origine'] == 'village en tuiles']
+    palettes = [e for e in entrees if e['id'].startswith('palette-village-')]
+    if args.planches:
+        palettes = []
+        for nom, (planche, box) in SAMPLES.items():
+            source = (args.planches / 'v2-2026-11-21/Pestouille' if planche == 'maison_paysan.png'
+                      else args.planches / 'planches') / planche
+            dest = Path(f'tools/tuiles/palettes/{nom}.png')
+            with Image.open(source) as image:
+                (ROOT / dest).write_bytes(png(image.convert('RGB').crop(box)))
+            e = origine(f'palette-village-{nom}', source, box, DELIVERY / 'tuiles-village.png',
+                        ['centiles de luminance 10, 35, 60, 90', 'motif périodique à graine fixe'])
+            e['element'] = str(dest)
+            e['echantillon_sha256'] = empreinte(ROOT / dest)
+            palettes.append(e)
+    for entry in palettes:
+        if empreinte(ROOT / entry['element']) != entry['echantillon_sha256']:
+            raise SystemExit(f'Échantillon divergent : {entry["element"]}')
+    if len(palettes) != len(SAMPLES):
+        raise SystemExit('Les provenances des échantillons sont incomplètes')
+    fichiers, liste = generer(palettes)
+    attendues = palettes + liste
+    if args.check and entrees != attendues:
+        raise SystemExit('Provenance des tuiles divergente')
+    if not args.check and entrees != attendues:
+        existantes = [e for e in provenance['assets'] if e['origine'] != 'village en tuiles']
+        # Conserve le format et toutes les entrées historiques.
+        provenance['assets'] = existantes + attendues
+        fichiers[Path('assets/provenance.json')] = (json.dumps(provenance, ensure_ascii=False, indent=1) + '\n').encode()
+    divergences = []
+    for path, data in fichiers.items():
+        dest = ROOT / path
+        if args.check:
+            if not dest.exists() or dest.read_bytes() != data:
+                divergences.append(str(path))
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+    if divergences:
+        raise SystemExit('Fichiers divergents : ' + ', '.join(divergences))
+
+
+if __name__ == '__main__':
+    main()

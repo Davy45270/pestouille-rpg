@@ -10408,6 +10408,5712 @@
    ],
    "atlas": "public/assets/e04-recrutement.png",
    "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "palette-village-herbe",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    1060,
+    560,
+    1110,
+    568
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/herbe.png",
+   "echantillon_sha256": "ff3d4e452c1eb14e4b7fe1bf1949408f47b45e2e0f54f1ba66cb40c4561c5314"
+  },
+  {
+   "id": "palette-village-pave",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/pave.png",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "palette-village-terre",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/terre.png",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "palette-village-eau",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/eau.png",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "palette-village-pont",
+   "origine": "village en tuiles",
+   "planche": "maison_paysan.png",
+   "planche_sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0",
+   "boite": [
+    262,
+    760,
+    290,
+    810
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/pont.png",
+   "echantillon_sha256": "4e33af7f23ad5e8aac76d8c5cfaa060689fadfbc52d7f5f2639e0e82aee1b892"
+  },
+  {
+   "id": "palette-village-roche",
+   "origine": "village en tuiles",
+   "planche": "maison_paysan.png",
+   "planche_sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0",
+   "boite": [
+    235,
+    560,
+    265,
+    600
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/roche.png",
+   "echantillon_sha256": "2a1d08e654a24a0b264bf9e51a42fe285338373a64e3bb9d35107dc088cc89db"
+  },
+  {
+   "id": "maison-paysan",
+   "origine": "village en tuiles",
+   "planche": "v2-maison-paysan.png",
+   "planche_sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/maison-paysan.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "temple-soigneur",
+   "origine": "village en tuiles",
+   "planche": "v2-temple-soigneur.png",
+   "planche_sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/temple-soigneur.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "forgeron",
+   "origine": "village en tuiles",
+   "planche": "v2-forgeron.png",
+   "planche_sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/forgeron.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "auberge",
+   "origine": "village en tuiles",
+   "planche": "v2-auberge.png",
+   "planche_sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/auberge.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "armurier",
+   "origine": "village en tuiles",
+   "planche": "v2-armurier.png",
+   "planche_sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/armurier.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "herboriste",
+   "origine": "village en tuiles",
+   "planche": "v2-herboriste.png",
+   "planche_sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/herboriste.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "puits",
+   "origine": "village en tuiles",
+   "planche": "v2-puits.png",
+   "planche_sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934",
+   "boite": [
+    0,
+    0,
+    320,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/puits.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "banc",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    0,
+    128,
+    101,
+    229
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/banc.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "banniere-bleue",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    365,
+    113,
+    473,
+    221
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/banniere-bleue.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "banniere-rouge",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    248,
+    117,
+    356,
+    225
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/banniere-rouge.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "caisses",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    0,
+    0,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/caisses.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "etal",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    356,
+    221,
+    454,
+    319
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/etal.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "fontaine",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    248,
+    0,
+    365,
+    117
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/fontaine.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "lanterne",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    128,
+    0,
+    248,
+    120
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/lanterne.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "panneau-affichage",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    128,
+    120,
+    233,
+    225
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/panneau-affichage.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "panneau-indicateur",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    365,
+    0,
+    478,
+    113
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/panneau-indicateur.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pot-fleurs-blanc",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    101,
+    225,
+    179,
+    303
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/pot-fleurs-blanc.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pot-fleurs-rose",
+   "origine": "village en tuiles",
+   "planche": "v2-place.png",
+   "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
+   "boite": [
+    179,
+    225,
+    252,
+    298
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/pot-fleurs-rose.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "arbre",
+   "origine": "village en tuiles",
+   "planche": "v2-arbre-village.png",
+   "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "boite": [
+    0,
+    0,
+    160,
+    160
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/arbre.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "souche",
+   "origine": "village en tuiles",
+   "planche": "v2-arbre-village.png",
+   "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "boite": [
+    0,
+    160,
+    75,
+    235
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/souche.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "barriere",
+   "origine": "village en tuiles",
+   "planche": "v2-arbre-village.png",
+   "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "boite": [
+    160,
+    136,
+    269,
+    245
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/barriere.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "dalle-grise",
+   "origine": "village en tuiles",
+   "planche": "v2-arbre-village.png",
+   "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "boite": [
+    160,
+    0,
+    296,
+    136
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/dalle-grise.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "dalle-carree",
+   "origine": "village en tuiles",
+   "planche": "v2-place-sol.png",
+   "planche_sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd",
+   "boite": [
+    136,
+    0,
+    270,
+    134
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/dalle-carree.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "tonneau",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    192,
+    256,
+    256,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/tonneau.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "chaudron",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/chaudron.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pot",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    64,
+    256,
+    128,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/pot.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-borin-dos",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-borin-face",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    64,
+    0,
+    128,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-lila-dos",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    192,
+    0,
+    256,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-lila-face",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    256,
+    0,
+    320,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-nox-dos",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    320,
+    0,
+    384,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-nox-face",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    0,
+    64,
+    64,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-attaque-a",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    64,
+    64,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-attaque-b",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    128,
+    64,
+    192,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-attaque-c",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-course-a",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    256,
+    64,
+    320,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-course-b",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    320,
+    64,
+    384,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-course-c",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    0,
+    128,
+    64,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-course-d",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    64,
+    128,
+    128,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-course-e",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    128,
+    128,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-dos",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    192,
+    128,
+    256,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-face",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    256,
+    128,
+    320,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-marche-a",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    320,
+    128,
+    384,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-marche-b",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    0,
+    192,
+    64,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-marche-c",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    64,
+    192,
+    128,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-marche-d",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    128,
+    192,
+    192,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-marche-e",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    192,
+    192,
+    256,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-pose-cote",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    256,
+    192,
+    320,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-sommeil",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    320,
+    192,
+    384,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-vol-a",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    0,
+    256,
+    64,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "e04-heros/sprite-pestouille-vol-b",
+   "origine": "village en tuiles",
+   "planche": "e04-heros.png",
+   "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
+   "boite": [
+    64,
+    256,
+    128,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-borin-cote-a",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-borin-cote-b",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    64,
+    0,
+    128,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-borin-cote-c",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-borin-cote-d",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    192,
+    0,
+    256,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-borin-cote-e",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    256,
+    0,
+    320,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-lila-cote-a",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    0,
+    64,
+    64,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-lila-cote-b",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    64,
+    64,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-lila-cote-c",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    128,
+    64,
+    192,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-lila-cote-d",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-lila-cote-e",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    256,
+    64,
+    320,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-lila-cote-f",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    0,
+    128,
+    64,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-nox-cote-a",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    64,
+    128,
+    128,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-nox-cote-b",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    128,
+    128,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-nox-cote-c",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    192,
+    128,
+    256,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-nox-cote-d",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    256,
+    128,
+    320,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-nox-cote-e",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    0,
+    192,
+    64,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-nox-cote-f",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    64,
+    192,
+    128,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-pestouille-cote-a",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    128,
+    192,
+    192,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-pestouille-cote-b",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    192,
+    192,
+    256,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-pestouille-cote-c",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    256,
+    192,
+    320,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-pestouille-cote-d",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    0,
+    256,
+    64,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-pestouille-cote-e",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    64,
+    256,
+    128,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "m01-heros/sprite-pestouille-cote-f",
+   "origine": "village en tuiles",
+   "planche": "m01-heros.png",
+   "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
+   "boite": [
+    128,
+    256,
+    192,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-attaque-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    64,
+    0,
+    128,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-attaque-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-attaque-c",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    192,
+    0,
+    256,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-course-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    256,
+    0,
+    320,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-course-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    320,
+    0,
+    384,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-course-c",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    0,
+    64,
+    64,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-course-d",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    64,
+    64,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-degats-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    128,
+    64,
+    192,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-degats-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-expression-bouderie",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    256,
+    64,
+    320,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-expression-colere",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    320,
+    64,
+    384,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-expression-joie",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    0,
+    128,
+    64,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-expression-mefiance",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    64,
+    128,
+    128,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-expression-sommeil",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    128,
+    128,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-expression-surprise",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    192,
+    128,
+    256,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-marche-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    256,
+    128,
+    320,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-marche-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    320,
+    128,
+    384,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-marche-c",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    0,
+    192,
+    64,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-marche-d",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    64,
+    192,
+    128,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-repos-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    128,
+    192,
+    192,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-repos-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    192,
+    192,
+    256,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-souffle",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    256,
+    192,
+    320,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-victoire-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    320,
+    192,
+    384,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-victoire-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    0,
+    256,
+    64,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-vol-a",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    64,
+    256,
+    128,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-vol-b",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    128,
+    256,
+    192,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "p02-pestouille/sprite-pestouille-vol-c",
+   "origine": "village en tuiles",
+   "planche": "p02-pestouille.png",
+   "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
+   "boite": [
+    192,
+    256,
+    256,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-attack-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-attack-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    64,
+    0,
+    128,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-attack-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-attack-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    192,
+    0,
+    256,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-attack-e",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    256,
+    0,
+    320,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-attack-f",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    0,
+    64,
+    64,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-hurt-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    64,
+    64,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-hurt-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    128,
+    64,
+    192,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-hurt-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-idle-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    256,
+    64,
+    320,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-idle-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    0,
+    128,
+    64,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-idle-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    64,
+    128,
+    128,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-idle-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    128,
+    128,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-walk-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    192,
+    128,
+    256,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-walk-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    256,
+    128,
+    320,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-walk-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    0,
+    192,
+    64,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-walk-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    64,
+    192,
+    128,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-walk-e",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    128,
+    192,
+    192,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-east/sprite-pestouille-east-walk-f",
+   "origine": "village en tuiles",
+   "planche": "pestouille-east.png",
+   "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
+   "boite": [
+    192,
+    192,
+    256,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-attack-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-attack-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    64,
+    0,
+    128,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-attack-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-attack-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    192,
+    0,
+    256,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-attack-e",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    256,
+    0,
+    320,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-attack-f",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    0,
+    64,
+    64,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-hurt-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    64,
+    64,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-hurt-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    128,
+    64,
+    192,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-hurt-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-idle-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    256,
+    64,
+    320,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-idle-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    0,
+    128,
+    64,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-idle-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    64,
+    128,
+    128,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-idle-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    128,
+    128,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-walk-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    192,
+    128,
+    256,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-walk-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    256,
+    128,
+    320,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-walk-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    0,
+    192,
+    64,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-walk-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    64,
+    192,
+    128,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-walk-e",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    128,
+    192,
+    192,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-north/sprite-pestouille-north-walk-f",
+   "origine": "village en tuiles",
+   "planche": "pestouille-north.png",
+   "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
+   "boite": [
+    192,
+    192,
+    256,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-attack-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-attack-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    64,
+    0,
+    128,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-attack-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-attack-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    192,
+    0,
+    256,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-attack-e",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    256,
+    0,
+    320,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-attack-f",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    0,
+    64,
+    64,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-hurt-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    64,
+    64,
+    128,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-hurt-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    128,
+    64,
+    192,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-hurt-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-idle-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    256,
+    64,
+    320,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-idle-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    0,
+    128,
+    64,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-idle-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    64,
+    128,
+    128,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-idle-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    128,
+    128,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-walk-a",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    192,
+    128,
+    256,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-walk-b",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    256,
+    128,
+    320,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-walk-c",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    0,
+    192,
+    64,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-walk-d",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    64,
+    192,
+    128,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-walk-e",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    128,
+    192,
+    192,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "pestouille-south/sprite-pestouille-south-walk-f",
+   "origine": "village en tuiles",
+   "planche": "pestouille-south.png",
+   "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
+   "boite": [
+    192,
+    192,
+    256,
+    256
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-cochon-moine-soigneur.png",
+   "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
+   "boite": [
+    0,
+    0,
+    88,
+    88
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-cochon-moine-soigneur.png",
+   "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
+   "boite": [
+    88,
+    0,
+    176,
+    88
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-cochon-moine-soigneur.png",
+   "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
+   "boite": [
+    0,
+    88,
+    88,
+    176
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-cochon-moine-soigneur.png",
+   "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
+   "boite": [
+    88,
+    88,
+    176,
+    176
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-corbeau-saltimbanque.png",
+   "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
+   "boite": [
+    0,
+    0,
+    95,
+    95
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-corbeau-saltimbanque.png",
+   "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
+   "boite": [
+    95,
+    0,
+    190,
+    95
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-corbeau-saltimbanque.png",
+   "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
+   "boite": [
+    0,
+    95,
+    95,
+    190
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-corbeau-saltimbanque.png",
+   "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
+   "boite": [
+    95,
+    95,
+    190,
+    190
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-enfant-renard.png",
+   "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-enfant-renard.png",
+   "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-enfant-renard.png",
+   "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-enfant-renard.png",
+   "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-renard.png",
+   "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-renard.png",
+   "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-renard.png",
+   "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-renard.png",
+   "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-zebre.png",
+   "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-zebre.png",
+   "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-zebre.png",
+   "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-garde-zebre.png",
+   "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-girafe-barde.png",
+   "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-girafe-barde.png",
+   "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-girafe-barde.png",
+   "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-girafe-barde.png",
+   "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-medecin-zebre.png",
+   "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-medecin-zebre.png",
+   "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-medecin-zebre.png",
+   "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-medecin-zebre.png",
+   "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-renard.png",
+   "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-renard.png",
+   "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-renard.png",
+   "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-renard.png",
+   "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-zebre.png",
+   "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-zebre.png",
+   "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-zebre.png",
+   "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysan-zebre.png",
+   "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysanne-renard.png",
+   "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysanne-renard.png",
+   "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysanne-renard.png",
+   "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-paysanne-renard.png",
+   "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-villageoise-lemurienne.png",
+   "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-villageoise-lemurienne.png",
+   "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-villageoise-lemurienne.png",
+   "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-villageoise-lemurienne.png",
+   "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-a",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-zebre-cuisinier.png",
+   "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-b",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-zebre-cuisinier.png",
+   "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-c",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-zebre-cuisinier.png",
+   "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-d",
+   "origine": "village en tuiles",
+   "planche": "v2-pnj-zebre-cuisinier.png",
+   "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
+   "boite": [
+    96,
+    96,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "sporillon",
+   "origine": "village en tuiles",
+   "planche": "m02-creatures.png",
+   "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
+   "boite": [
+    96,
+    0,
+    192,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "mossling",
+   "origine": "village en tuiles",
+   "planche": "m02-creatures.png",
+   "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
+   "boite": [
+    192,
+    96,
+    288,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "dewdrop",
+   "origine": "village en tuiles",
+   "planche": "nenuphine.png",
+   "planche_sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "flameling",
+   "origine": "village en tuiles",
+   "planche": "e04-monstres.png",
+   "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "gustling",
+   "origine": "village en tuiles",
+   "planche": "e03-personnages.png",
+   "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
+   "boite": [
+    288,
+    0,
+    384,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "groveguard",
+   "origine": "village en tuiles",
+   "planche": "e04-monstres.png",
+   "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "emberdrake",
+   "origine": "village en tuiles",
+   "planche": "e04-boss.png",
+   "planche_sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c",
+   "boite": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "riverwisp",
+   "origine": "village en tuiles",
+   "planche": "nenuphine-lotus.png",
+   "planche_sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0",
+   "boite": [
+    0,
+    0,
+    96,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "crystalimp",
+   "origine": "village en tuiles",
+   "planche": "e04-boss.png",
+   "planche_sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c",
+   "boite": [
+    192,
+    0,
+    384,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "nightmoth",
+   "origine": "village en tuiles",
+   "planche": "e04-monstres.png",
+   "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
+   "boite": [
+    192,
+    0,
+    288,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "moonmoth",
+   "origine": "village en tuiles",
+   "planche": "m02-creatures.png",
+   "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
+   "boite": [
+    192,
+    0,
+    288,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "prismite",
+   "origine": "village en tuiles",
+   "planche": "e03-personnages.png",
+   "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
+   "boite": [
+    192,
+    0,
+    288,
+    96
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "stormwing",
+   "origine": "village en tuiles",
+   "planche": "e04-monstres.png",
+   "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
+   "boite": [
+    288,
+    96,
+    384,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "eglantine",
+   "origine": "village en tuiles",
+   "planche": "eglantine-terrain.png",
+   "planche_sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8",
+   "boite": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "aubepin",
+   "origine": "village en tuiles",
+   "planche": "e03-personnages.png",
+   "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
+   "boite": [
+    96,
+    192,
+    192,
+    288
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "sauge",
+   "origine": "village en tuiles",
+   "planche": "e03-personnages.png",
+   "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
+   "boite": [
+    288,
+    192,
+    384,
+    288
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "mirabelle",
+   "origine": "village en tuiles",
+   "planche": "e03-personnages.png",
+   "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
+   "boite": [
+    192,
+    96,
+    288,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "brioche",
+   "origine": "village en tuiles",
+   "planche": "e03-personnages.png",
+   "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
+   "boite": [
+    0,
+    96,
+    96,
+    192
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/cartes/personnages-village.png",
+   "licence": "CC-BY-SA-4.0"
   }
  ],
  "hors_atlas": [

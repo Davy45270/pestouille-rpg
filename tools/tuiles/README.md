@@ -1,0 +1,11 @@
+# Génération du village
+
+Installer la version de Pillow de `requirements.txt` dans l’environnement Python utilisé. Depuis la racine du dépôt, `python3 -I tools/tuiles/village.py` régénère les PNG à partir des échantillons et des atlas de référence, synchronise le relief et met à jour les empreintes et la provenance. `python3 -I tools/tuiles/village.py --check` compare les octets en mémoire. La CI lance ce contrôle via `npm run assets:check`.
+
+L’option `--planches <racine>` réextrait les échantillons et leurs empreintes depuis le dossier des sources. Les boîtes sont exprimées en `[gauche, haut, droite, bas]`, bord droit et bas exclus. Les sources des personnages et des objets sont les cadres déjà détourés des atlas de référence. Les cadres sont réduits au Lanczos, leur alpha est ramené à 0 ou 255 au seuil 128 et leur palette ne dépasse pas 40 couleurs. Les pivots sont au milieu du pied.
+
+Dans `content/tiled/village.json`, éditer le calque **sol** pour le terrain, **objets** pour les pieds des éléments qui bloquent et **decors** pour les images visibles de la collection Tiled. Les coordonnées de l’image sont en bas à gauche. Les rectangles des pieds des maisons font 4×2 cases et ceux des arbres 2×1 case. Le calque **reperes** contient les portes, les sorties, les PNJ et les autres points du jeu. Une propriété `locuteur` relie la figure d’un PNJ à son nom de dialogue. La projection d’Églantine est visible près de la place.
+
+Dans la table du sol, les variantes de raccord portent le masque des bords donnant sur l’herbe ou la terre. Les bits 1, 2, 4 et 8 représentent le nord, l’est, le sud et l’ouest. Deux bords adjacents forment un coin. L’eau et la roche bloquent. Le pont permet de traverser la rivière à la hauteur de la sortie est. Après édition, régénérer le calque **collisions**, le terrain de la carte moteur et leurs empreintes.
+
+Le jeu affiche les textures à leur taille native et applique le zoom CSS à la caméra. Les copies historiques des atlas du village servent de référence graphique et d’animation. La livraison web exclut leurs WebP et JSON historiques, remplacés par les PNG du village. L’export portable de l’éditeur continue de produire le relief avec sa planche de tuiles historique. Le fichier Tiled de production contient aussi le décor et les PNJ.
