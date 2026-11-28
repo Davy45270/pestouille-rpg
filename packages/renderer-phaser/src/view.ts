@@ -70,6 +70,7 @@ export class GameView extends Phaser.Scene {
     afficherCollisions = false;
     /** Hauteurs (px du canevas) des bandeaux du HUD, haut et bas, marge sous les boutons comprise : mesurées par l'habillage. */
     private margesHud = { haut: 0, bas: 0 };
+    private sommetCarte = 0;
 
     /** Diagnostic de test : où regarde la caméra, ses bornes, les marges reçues et le meneur suivi. */
     etatCamera(): { scrollY: number; zoom: number; hauteur: number; bornes: [number, number]; marges: { haut: number; bas: number }; suivi: [number, number] | null; decalage: number } {
@@ -78,9 +79,11 @@ export class GameView extends Phaser.Scene {
             marges: this.margesHud, suivi: suivi ? [suivi.x, suivi.y] : null, decalage: c.followOffset.y };
     }
 
-    poserMarges(haut: number, bas: number): void {
-        if (Math.abs(haut - this.margesHud.haut) < 1 && Math.abs(bas - this.margesHud.bas) < 1) return;
+    poserMarges(haut: number, bas: number, sommetCarte: number): void {
+        if (Math.abs(haut - this.margesHud.haut) < 1 && Math.abs(bas - this.margesHud.bas) < 1
+            && Math.abs(sommetCarte - this.sommetCarte) < 1) return;
         this.margesHud = { haut, bas };
+        this.sommetCarte = sommetCarte;
         this.cameraFrame?.();
     }
 
@@ -928,7 +931,9 @@ export class GameView extends Phaser.Scene {
         const leader = meneurId && this.partySprites.get(meneurId);
         if (!leader) return;
         const rejeu = this.boucleRejeu;
-        let decalage = 0;
+        let decalageVisee = 0;
+        let decalageCadre = 0;
+        let demiHauteurUtile = 0;
         const cadrerFile = (): void => {
             const cadres = membres.map(({ sprite }) => sprite.getBounds());
             const [viseX, viseY] = rejeu ? [departX, Math.round(departY)] : [leader.x, leader.y];
@@ -939,7 +944,7 @@ export class GameView extends Phaser.Scene {
                 return debut <= fin ? Phaser.Math.Clamp(vise, debut, fin) : (min + max) / 2;
             };
             const x = axe(viseX, Math.min(...cadres.map(b => b.left)), Math.max(...cadres.map(b => b.right)), camera.displayWidth / 2);
-            const y = axe(viseY - decalage, Math.min(...cadres.map(b => b.top)), Math.max(...cadres.map(b => b.bottom)), camera.displayHeight / 2);
+            const y = axe(viseY - decalageVisee, Math.min(...cadres.map(b => b.top)), Math.max(...cadres.map(b => b.bottom)), demiHauteurUtile) - decalageCadre;
             if (rejeu) camera.centerOn(x, y);
             else camera.setFollowOffset(leader.x - x, leader.y - y);
         };
@@ -968,16 +973,20 @@ export class GameView extends Phaser.Scene {
         } else places.forEach(positionner);
         this.cameraFrame = () => {
             const { width, height } = this.scale.gameSize;
-            // Le cadre s'inscrit entre les gardes sur les écrans étroits. Les cases aux bords
-            // de la carte peuvent ainsi sortir sous les commandes, même en portrait haut.
+            // Sur écran étroit, le décor commence sous le HUD et se poursuit derrière les commandes.
+            // Le suivi de la file garde pour cible la zone entre les gardes.
             const court = width * this.cssParPixel() < bounds.width * ZOOM_VILLAGE_CSS || height < 600;
-            const haut = court ? Math.ceil(this.margesHud.haut) : 0;
-            const bas = court ? Math.ceil(this.margesHud.bas) : 0;
-            const cadre = height - haut - bas >= 64;
-            camera.setViewport(0, cadre ? haut : 0, width, cadre ? height - haut - bas : height);
+            const gardeHaut = Math.ceil(this.margesHud.haut);
+            const gardeBas = Math.ceil(this.margesHud.bas);
+            const hauteurUtile = height - gardeHaut - gardeBas;
+            const cadre = court && hauteurUtile >= 64;
+            const haut = cadre ? Math.floor(this.sommetCarte) : 0;
+            camera.setViewport(0, haut, width, height - haut);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true)
                 .setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
-            decalage = court && cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
+            demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
+            decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
+            decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;
             if (!rejeu) camera.startFollow(leader, true);
             // Suivre le meneur en gardant les suiveurs dans le cadre dès que la file y tient.
             cadrerFile();
