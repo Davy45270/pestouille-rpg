@@ -164,7 +164,9 @@ function poserGardes(): void {
     const canevas = view.game.canvas.getBoundingClientRect();
     const k = canevas.height > 0 ? view.scale.gameSize.height / canevas.height : 1;
     // Quelques pixels de plus : la case du bord sort franchement de la garde.
-    view.poserMarges(haut ? (haut + 8) * k : 0, bas ? (bas + 8) * k : 0, sommetCarte * k);
+    const dialogue = boites('#fiche[data-ecran="dialogue"]:not([hidden])')[0];
+    const basDialogue = dialogue ? Math.max(0, zone.bottom - dialogue.top + 8) * k : 0;
+    view.poserMarges(haut ? (haut + 8) * k : 0, bas ? (bas + 8) * k : 0, sommetCarte * k, basDialogue);
 }
 let gardesPrevues = false;
 function prevoirGardes(): void {
@@ -173,7 +175,7 @@ function prevoirGardes(): void {
     requestAnimationFrame(() => { gardesPrevues = false; poserGardes(); });
 }
 const observateurGardes = new ResizeObserver(prevoirGardes);
-for (const sel of ['#gardes', '#entete', '#hud', '#bas-interface', '#actions', '#journal']) {
+for (const sel of ['#gardes', '#entete', '#hud', '#bas-interface', '#actions', '#journal', '#fiche']) {
     const e = document.querySelector(sel);
     if (e) observateurGardes.observe(e);
 }
@@ -205,7 +207,7 @@ function locuteursVillage(s: GameState, d: GameData): string[] | undefined {
     return [...s.party.map(member => member.name), ...(ready ? view.locuteursVillage() : [])];
 }
 const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic,
-    etape ? undefined : terminerGeste, locuteursVillage);
+    etape ? undefined : terminerGeste, locuteursVillage, locuteur => { view.cadrerLocuteurVillage(locuteur); });
 view.surCadreVillage = () => { panel.actualiserPresenceDialogue(); };
 
 function configure(next: Options): void {

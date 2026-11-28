@@ -7,3 +7,17 @@ export function projectionVillage(map: { width: number; height: number; tileWidt
     const cote = map.tileWidth ?? 16;
     return gridProjection(map, { left: 0, top: 0, width: map.width * cote, height: map.height * cote });
 }
+
+/** Déplace le centre de la caméra juste assez pour garder le sprite entier dans la zone dégagée. */
+export function centreLocuteurVillage(
+    champ: { x: number; y: number; width: number; height: number },
+    sprite: { left: number; right: number; top: number; bottom: number },
+    haut: number, bas: number
+): { x: number; y: number } | undefined {
+    const marge = 2;
+    if (sprite.right - sprite.left + 2 * marge > champ.width
+        || sprite.bottom - sprite.top + 2 * marge > champ.height - haut - bas) return undefined;
+    const dx = Math.max(sprite.right + marge - (champ.x + champ.width), Math.min(0, sprite.left - marge - champ.x));
+    const dy = Math.max(sprite.bottom + marge - (champ.y + champ.height - bas), Math.min(0, sprite.top - marge - (champ.y + haut)));
+    return { x: champ.x + champ.width / 2 + dx, y: champ.y + champ.height / 2 + dy };
+}

@@ -159,7 +159,8 @@ export class Panel {
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
         _move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
         private readonly diagnostic = new Diagnostic(), private readonly geste?: (gesture: TutorialGesture) => void,
-        private readonly presenceVillage?: (s: GameState, d: GameData) => readonly string[] | undefined) {
+        private readonly presenceVillage?: (s: GameState, d: GameData) => readonly string[] | undefined,
+        private readonly cadrerDialogue?: (locuteur?: string) => void) {
         const menu = document.querySelector<HTMLElement>('#menus');
         const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
         if (!menu) throw new Error('Élément requis par Panel absent (#menus)');
@@ -489,6 +490,7 @@ export class Panel {
         delete p.dataset.interlocuteur;
         const modale = this.fiche !== undefined && modales.includes(this.fiche);
         p.classList.toggle('panneau-bois', modale);
+        if (this.fiche !== 'dialogue') this.cadrerDialogue?.();
         if (!this.fiche) return;
         p.dataset.ecran = this.fiche;
         this.menuButton.disabled = this.fiche === 'inventaire';
@@ -613,6 +615,7 @@ export class Panel {
         this.onRecruit = undefined;
         p.hidden = true;
         delete p.dataset.ecran;
+        this.cadrerDialogue?.();
         const opener = this.opener?.isConnected ? this.opener
             : this.opener?.dataset.interagir === 'parler' ? this.root.querySelector<HTMLElement>('[data-interagir="parler"]') : undefined;
         opener?.focus({ preventScroll: true });
@@ -659,6 +662,9 @@ export class Panel {
             // Une question sans locuteur nommé est une narration : ni nom ni portrait (clairiere_ecoute, 25/11).
             const questionNarree = lines === question && !changeLocuteur;
             const locuteur = changeLocuteur ? prefix : narration || questionNarree && prefix !== name ? undefined : name;
+            if (!presenceSeulement) {
+                this.cadrerDialogue?.(village && line && locuteur && !s.party.some(member => member.name === locuteur) ? locuteur : undefined);
+            }
             const presents = village ? this.presenceVillage(s, d) : undefined;
             const absent = presents !== undefined && locuteur !== undefined && !presents.includes(locuteur);
             if (presenceSeulement && absent === absentPrecedent) return;
@@ -679,7 +685,6 @@ export class Panel {
             replique.hidden = !line || absent;
             replique.textContent = absent ? '' : separator >= 0 && prefix === locuteur
                 ? line.slice(separator + 1).trimStart() : line;
-            choices.hidden = absent;
             // Avec des choix, c'est un choix qui fait avancer : ▼ fermerait le dialogue sans réponse.
             avancer.hidden = absent || choixOuverts && this.replique.index + 1 >= lines.length;
         };

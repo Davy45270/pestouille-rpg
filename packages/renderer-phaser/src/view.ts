@@ -8,7 +8,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 
 import tableVillage from '../../../assets/cartes/tuiles-village.json';
 import carteVillage from '../../../content/tiled/village.json';
-import { PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
+import { centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
@@ -59,7 +59,9 @@ export class GameView extends Phaser.Scene {
     /** Coffres dont l'ouverture a déjà été montrée dans cette session (l'objet n'en sort qu'une fois). */
     private coffresOuverts = new Set<string>();
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
-    private cameraFrame: (() => void) | undefined;
+    private cameraFrame: ((notifier?: boolean) => void) | undefined;
+    private locuteurCadre: string | undefined;
+    private basDialogue = 0;
     /** Point fixe suivi par la caméra pendant un rejeu en boucle : la case d'arrivée du meneur. */
     private ancreRejeu: Phaser.GameObjects.Zone | undefined;
     private projection: ReturnType<typeof mapProjection> | undefined;
@@ -80,11 +82,12 @@ export class GameView extends Phaser.Scene {
             marges: this.margesHud, suivi: suivi ? [suivi.x, suivi.y] : null, decalage: c.followOffset.y };
     }
 
-    poserMarges(haut: number, bas: number, sommetCarte: number): void {
+    poserMarges(haut: number, bas: number, sommetCarte: number, basDialogue = 0): void {
         if (Math.abs(haut - this.margesHud.haut) < 1 && Math.abs(bas - this.margesHud.bas) < 1
-            && Math.abs(sommetCarte - this.sommetCarte) < 1) return;
+            && Math.abs(sommetCarte - this.sommetCarte) < 1 && Math.abs(basDialogue - this.basDialogue) < 1) return;
         this.margesHud = { haut, bas };
         this.sommetCarte = sommetCarte;
+        this.basDialogue = basDialogue;
         this.cameraFrame?.();
     }
 
@@ -251,6 +254,12 @@ export class GameView extends Phaser.Scene {
     }
 
     surCadreVillage?: () => void;
+
+    cadrerLocuteurVillage(locuteur?: string): void {
+        if (locuteur === this.locuteurCadre) return;
+        this.locuteurCadre = locuteur;
+        if (this.village) this.cameraFrame?.(false);
+    }
 
     locuteursVillage(): string[] {
         return this.village?.habitants.flatMap(({ locuteur, sprite }) => locuteur && this.spriteCamera(sprite) ? [locuteur] : []) ?? [];
@@ -982,7 +991,9 @@ export class GameView extends Phaser.Scene {
                 onComplete: () => { if (!boucle) for (const { reposer } of membres) reposer(); }
             });
         } else places.forEach(positionner);
-        this.cameraFrame = () => {
+        this.cameraFrame = (notifier = true) => {
+            const locuteur = this.village?.habitants.find(({ locuteur, sprite }) =>
+                locuteur !== undefined && locuteur === this.locuteurCadre && sprite.visible)?.sprite;
             const { width, height } = this.scale.gameSize;
             // Sur écran étroit, le décor commence sous le HUD et se poursuit derrière les commandes.
             // Le suivi de la file garde pour cible la zone entre les gardes.
@@ -995,7 +1006,9 @@ export class GameView extends Phaser.Scene {
             camera.setViewport(0, haut, width, height - haut);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
             // À la borne sud, le bord de la carte remonte au-dessus de la garde basse.
-            const margeSud = Math.ceil(Math.max(gardeBas / camera.zoom, camera.displayHeight - bounds.height, 0));
+            const basDialogue = locuteur ? this.basDialogue : 0;
+            const margeSud = Math.ceil(Math.max((Math.max(gardeBas, basDialogue) + (locuteur ? 2 * camera.zoom : 0)) / camera.zoom,
+                camera.displayHeight - bounds.height, 0));
             camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height + margeSud);
             lisiereSud.setSize(bounds.width, Math.max(1, margeSud)).setVisible(margeSud > 0);
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
@@ -1006,7 +1019,13 @@ export class GameView extends Phaser.Scene {
             cadrerFile();
             this.zoomFractionnaire = false;
             camera.preRender();
-            this.surCadreVillage?.();
+            if (locuteur) {
+                const dessus = Math.max(0, gardeHaut - camera.y) / camera.zoom;
+                const dessous = basDialogue / camera.zoom;
+                const centre = centreLocuteurVillage(camera.worldView, locuteur.getBounds(), dessus, dessous);
+                if (centre) camera.stopFollow().centerOn(centre.x, centre.y).preRender();
+            }
+            if (notifier) this.surCadreVillage?.();
         };
     }
 
