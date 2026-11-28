@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from subprocess import PIPE, run
 
 from PIL import Image, ImageDraw
 
@@ -14,6 +15,7 @@ EXPORT = ROOT / 'assets/export'
 TABLE = Path('assets/cartes/tuiles-village.json')
 TILED = Path('content/tiled/village.json')
 SOURCE = Path('content/maps/village_lucioles/overworld.json')
+EMPREINTES = Path('tests/fixtures/village-empreintes.json')
 DECOR = Path('content/world/mvp-decor.json')
 LICENCE = 'CC-BY-SA-4.0'
 SAMPLES = {
@@ -442,6 +444,10 @@ def generer(palettes):
     fichiers[inventaire] = (json.dumps(stock, ensure_ascii=False, indent=1) + '\n').encode()
     fichiers[TILED] = json_bytes(carte)
     fichiers[SOURCE] = json_bytes(source)
+    fichiers[EMPREINTES] = run(
+        ['node', str(ROOT / 'tools/tuiles/empreintes-village.mjs')],
+        input=fichiers[SOURCE], stdout=PIPE, check=True,
+    ).stdout
     return fichiers, liste
 
 

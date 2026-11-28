@@ -2,6 +2,8 @@
 
 Installer la version de Pillow de `requirements.txt` dans l’environnement Python utilisé. Depuis la racine du dépôt, `python3 -I tools/tuiles/village.py` régénère les PNG à partir des échantillons et des atlas de référence, synchronise le relief et met à jour les empreintes et la provenance. `python3 -I tools/tuiles/village.py --check` compare les octets en mémoire. La CI lance ce contrôle via `npm run assets:check`.
 
+Le générateur utilise aussi le Node du projet pour produire les empreintes de la carte moteur et de son aperçu textuel dans `tests/fixtures/village-empreintes.json`, à partir de la carte régénérée.
+
 L’option `--planches <racine>` réextrait les échantillons et leurs empreintes depuis le dossier des sources. Les boîtes sont exprimées en `[gauche, haut, droite, bas]`, bord droit et bas exclus. Les sources des personnages et des objets sont les cadres déjà détourés des atlas de référence. Les cadres sont réduits au Lanczos, leur alpha est ramené à 0 ou 255 au seuil 128 et leur palette ne dépasse pas 40 couleurs. Les pivots sont au milieu du pied.
 
 Éditer `sol-village.txt` pour le terrain. Les signes `.`, `+`, `:`, `~`, `=` et `X` désignent respectivement l’herbe, les pavés, la terre, l’eau, le pont et le sous-bois bloquant. Dans `content/tiled/village.json`, éditer **objets** pour les pieds des éléments qui bloquent et **decors** pour les images visibles de la collection Tiled. Les coordonnées de l’image sont en bas à gauche. Les rectangles des pieds des maisons font 4×2 cases et ceux des arbres 2×1 case. Le calque **reperes** contient les portes, les sorties, les PNJ et les autres points du jeu. Une propriété `locuteur` relie la figure d’un PNJ à son nom de dialogue. La projection d’Églantine est visible près de la place.
