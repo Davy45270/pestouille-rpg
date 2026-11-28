@@ -298,8 +298,9 @@ function peutToucher(): boolean {
     return Boolean(state && ready && !intro.open && !panel.ficheOuverte && !panel.menuOuvert && !souffleFige);
 }
 
-function glisser(direction?: Dir, gesteTermine = false): void {
-    if (gesteTermine || (direction && direction !== directionBloquee)) directionBloquee = undefined;
+function glisser(direction?: Dir): void {
+    // Sans direction, le geste est fini ou revenu au point de départ : la direction bloquée est oubliée.
+    if (direction !== directionBloquee) directionBloquee = undefined;
     joystick = direction;
     if (!direction || direction === directionBloquee || walking || !peutToucher() || state?.battle) return;
     view.marquerCase();
