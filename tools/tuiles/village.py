@@ -208,6 +208,7 @@ def origine(id_image, path, box, sortie, transformations):
 
 TRANSFORMATIONS = ['crop', 'trim', 'Lanczos', 'alpha binaire seuil 128', 'palette de 40 couleurs au plus', 'PNG RGBA']
 MAISONS = ('maison-paysan', 'temple-soigneur', 'forgeron', 'auberge', 'armurier', 'herboriste')
+OBJETS_BATIMENTS = ('tonneau', 'chaudron', 'pot')
 
 
 def decors():
@@ -219,7 +220,7 @@ def decors():
     for nom, w, h in [('arbre', 32, 32), ('souche', 16, 16), ('barriere', 32, 16), ('dalle-grise', 16, 16)]:
         definitions[nom] = ('v2-arbre-village', w, h)
     definitions['dalle-carree'] = ('v2-place-sol', 16, 16)
-    for nom in ('tonneau', 'chaudron', 'pot'):
+    for nom in OBJETS_BATIMENTS:
         definitions[nom] = ('e03-objets', 16, 16)
     definitions['buisson'] = ('v2-arbre-village', 16, 12)
     definitions['fleur-bleue'] = ('e03-objets', 12, 12)
@@ -374,7 +375,8 @@ def generer(palettes):
             box = (box[0] + 24, box[1] + 3, box[0] + 145, box[1] + 62)
         reduite = reduire(image, largeur, hauteur)
         path = DELIVERY / 'village' / f'{nom}.png'
-        provenance = origine(frame, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
+        id_provenance = nom if nom in OBJETS_BATIMENTS else frame
+        provenance = origine(id_provenance, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
         liste.append(provenance)
         livrees.update(cataloguer(fichiers, path, reduite,
                                   {frame: {'frame': rectangle(0, 0, *reduite.size)}}, [provenance], 'bas', True))
