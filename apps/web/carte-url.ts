@@ -10,7 +10,8 @@ export function encoderCarte(carte: CarteEditee): string {
 }
 
 export function decoderCarte(code: string): CarteEditee | undefined {
-    if (Math.ceil(code.length * 3 / 4) > MAX_CONTENT_FILE_BYTES) {
+    const longueur = code.length - (code.endsWith('==') ? 2 : code.endsWith('=') ? 1 : 0);
+    if (Math.floor(longueur * 3 / 4) > MAX_CONTENT_FILE_BYTES) {
         throw new Error(`adresse de carte trop volumineuse (limite ${MAX_CONTENT_FILE_BYTES / 1024} Kio)`);
     }
     try {
