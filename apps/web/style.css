@@ -900,16 +900,17 @@ body:is([data-mode="exploration"], [data-mode="enigme"]) {
     }
     #hud .cadre { display: none; }
     #hud[data-replie] { width: min(calc(var(--membres, 4) * 9rem), 100% - var(--gauche) - var(--droite)); }
-    #hud[data-replie] .membre {
+    #hud .membre {
         height: 26px;
         min-height: 0;
         grid-template-columns: 20px minmax(0, 1fr);
+        align-content: center;
         align-items: center;
         justify-items: stretch;
         gap: 3px;
         padding-inline: 3px 9px;
     }
-    #hud[data-replie] .membre > .illustration:not(.cadre) {
+    #hud .membre > .illustration:not(.cadre) {
         width: 20px;
         height: 20px;
         margin: 0;
@@ -917,6 +918,13 @@ body:is([data-mode="exploration"], [data-mode="enigme"]) {
     #hud[data-replie] .membre > div { display: grid; gap: 3px; }
     #hud[data-replie] .membre :is(strong, .jauge > span:first-child) { display: none; }
     #hud[data-replie] .jauge { grid-template-columns: minmax(0, 1fr); }
+    #hud:not([data-replie]) .membre > div {
+        position: absolute;
+        inset: calc(100% + 26px) 0 auto;
+        padding: 4px 2px;
+        border-radius: 6px;
+        background: var(--voile-hud);
+    }
     #hud .replier-groupe { inset: 0 0 auto; min-height: max(44px, 100%); }
     #hud .bourse {
         top: calc(100% + 2px);
