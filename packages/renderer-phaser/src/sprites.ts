@@ -20,7 +20,7 @@ export const atlases = Object.entries(manifests).map(([path, manifest]) => {
     return { key, ...sheet, pivot: manifest.pivot, tags: manifest.tags };
 });
 
-export const assetUrl = (path: string): string => `${import.meta.env.BASE_URL}assets/${path}`;
+export const assetUrl = (path: string): string => `${import.meta.env.BASE_URL}assets/${path}?v=${import.meta.env.EMPREINTE_ASSETS}`;
 export const redrawn = ['cristal-luciole', 'eglantine-portrait', 'eglantine-terrain', 'flammeche-pleine',
     'flammeche-vide', 'fronde-lianes', 'graine-petard', 'nenuphine-lotus', 'nenuphine'] as const;
 const redrawnKeys = new Set<string>(redrawn);

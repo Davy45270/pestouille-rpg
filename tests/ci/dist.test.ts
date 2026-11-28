@@ -55,7 +55,10 @@ export function cspProblems(index: string): string[] {
 // Le village en tuiles (carte Tiled, tuiles et décors PNG, personnages réduits ; anciens atlas WebP retirés) retire
 // 602_658 octets d'images et ajoute 47_683 octets de scripts : carte Tiled +35_546 dans le contenu, rendu en tuiles
 // +10_132. Mesure du build du 28/11 : total 4_697_634, scripts 2_246_476, images 2_232_380 ; marges d'environ 0,16 %.
-export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_250_000, imageBytes: 2_236_000 };
+// Incident du 28/11 (atlas périmés sur le téléphone, écran-titre en mosaïque) : les fichiers publics prennent une
+// révision dans le précache au lieu de `revision:null` ; sw.js +642 octets (révisions raccourcies à 8 hex, 3_584 en MD5
+// complet) ; `?v=<empreinte>` dans assetUrl +13 octets. Mesure : scripts 2_250_632, total 4_702_088 (total inchangé).
+export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_251_000, imageBytes: 2_236_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 
