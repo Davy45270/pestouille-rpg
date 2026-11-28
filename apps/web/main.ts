@@ -201,14 +201,12 @@ view.surViseur = v => {
         width: `${2 * r}px`, height: `${2 * r}px`
     });
 };
-function locuteursVillage(s: GameState, d: GameData): string[] | undefined {
+function estDansVillage(s: GameState, d: GameData): boolean {
     const position = gridPosition(s, d);
-    if (s.battle || position?.mapId !== d.mapLocations?.['village.place']?.mapId) return undefined;
-    return [...s.party.map(member => member.name), ...(ready ? view.locuteursVillage() : [])];
+    return !s.battle && position !== undefined && position.mapId === d.mapLocations?.['village.place']?.mapId;
 }
 const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic,
-    etape ? undefined : terminerGeste, locuteursVillage, locuteur => { view.cadrerLocuteurVillage(locuteur); });
-view.surCadreVillage = () => { panel.actualiserPresenceDialogue(); };
+    etape ? undefined : terminerGeste, () => ready ? view.habitantsVillage() : [], locuteur => { view.cadrerLocuteurVillage(locuteur); });
 
 function configure(next: Options): void {
     options = next;
@@ -426,14 +424,15 @@ function dispatch(action: GameAction): boolean {
     const r = step(state, data, action);
     state = r.state;
     const journal = [...narrate(r.events, data), ...r.lines];
-    const narrationVillage = locuteursVillage(state, data) !== undefined;
+    const narrationVillage = estDansVillage(state, data);
     const visible = narrationVillage ? (line: string): boolean => {
         const separateur = line.indexOf(':');
         if (separateur < 0) return true;
         const locuteur = line.slice(0, separateur).trim();
         if (data.speakerIds?.[locuteur] === undefined) return true;
         // Les répliques sont espacées dans le journal. Vérifier le cadre lorsque chacune paraît.
-        return Boolean(state && locuteursVillage(state, data)?.includes(locuteur));
+        return Boolean(state && estDansVillage(state, data)
+            && (state.party.some(member => member.name === locuteur) || ready && view.locuteursVillage().includes(locuteur)));
     } : undefined;
     if (state === previous) { panel.log(journal, visible); return false; }
     if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {

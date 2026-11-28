@@ -144,7 +144,7 @@ export class Panel {
     private draft: Draft = { chosen: [], pick: null };
     private fiche: Fiche | undefined;
     private replique = { key: '', index: 0 };
-    private presenceDialogue: (() => void) | undefined;
+    private presenceReplique: { ligne: string; locuteur: string | undefined; absent: boolean } | undefined;
     private branche: { key: string; id: string; lines: readonly string[] } | undefined;
     private target: Unit | undefined;
     private onRecruit: (() => void) | undefined;
@@ -159,7 +159,7 @@ export class Panel {
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
         _move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
         private readonly diagnostic = new Diagnostic(), private readonly geste?: (gesture: TutorialGesture) => void,
-        private readonly presenceVillage?: (s: GameState, d: GameData) => readonly string[] | undefined,
+        private readonly habitantsVillage?: () => readonly string[],
         private readonly cadrerDialogue?: (locuteur?: string) => void) {
         const menu = document.querySelector<HTMLElement>('#menus');
         const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
@@ -230,6 +230,7 @@ export class Panel {
     ouvrir(fiche: Fiche, s: GameState, d: GameData, target?: Unit, onRecruit?: () => void, repliqueInitiale = 0): void {
         this.fiche = fiche;
         if (fiche === 'dialogue') {
+            this.presenceReplique = undefined;
             this.replique = { key: currentDialogue(s, d).key, index: repliqueInitiale };
             this.branche = undefined;
         }
@@ -237,10 +238,6 @@ export class Panel {
         this.onRecruit = onRecruit;
         this.renderFiche(s, d);
         this.root.querySelector<HTMLElement>('#fiche button, #fiche select')?.focus({ preventScroll: true });
-    }
-
-    actualiserPresenceDialogue(): void {
-        if (this.fiche === 'dialogue') this.presenceDialogue?.();
     }
 
     get menuOuvert(): boolean { return !this.menu.hidden; }
@@ -483,14 +480,16 @@ export class Panel {
     private renderFiche(s: GameState, d: GameData): void {
         const p = this.root.querySelector<HTMLElement>('#fiche');
         if (!p) return;
-        this.presenceDialogue = undefined;
         p.replaceChildren();
         p.hidden = !this.fiche;
         delete p.dataset.ecran;
         delete p.dataset.interlocuteur;
         const modale = this.fiche !== undefined && modales.includes(this.fiche);
         p.classList.toggle('panneau-bois', modale);
-        if (this.fiche !== 'dialogue') this.cadrerDialogue?.();
+        if (this.fiche !== 'dialogue') {
+            this.presenceReplique = undefined;
+            this.cadrerDialogue?.();
+        }
         if (!this.fiche) return;
         p.dataset.ecran = this.fiche;
         this.menuButton.disabled = this.fiche === 'inventaire';
@@ -615,6 +614,7 @@ export class Panel {
         this.onRecruit = undefined;
         p.hidden = true;
         delete p.dataset.ecran;
+        this.presenceReplique = undefined;
         this.cadrerDialogue?.();
         const opener = this.opener?.isConnected ? this.opener
             : this.opener?.dataset.interagir === 'parler' ? this.root.querySelector<HTMLElement>('[data-interagir="parler"]') : undefined;
@@ -626,7 +626,9 @@ export class Panel {
         const { key, event } = currentDialogue(s, d);
         const intro = d.nodes[d.world.start]?.event;
         const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
-        const village = this.presenceVillage?.(s, d) !== undefined;
+        const position = gridPosition(s, d);
+        const village = this.habitantsVillage !== undefined && !s.battle && position !== undefined
+            && position.mapId === d.mapLocations?.['village.place']?.mapId;
         const guide = intro?.kind === 'talk' ? intro.speaker : undefined;
         const narration = event?.kind === 'talk' && speaker === undefined;
         const card = node('div', undefined, 'dialogue');
@@ -648,12 +650,14 @@ export class Panel {
         const question = choixOuverts && !pageLines.length && event.question ? [event.question] : [];
         let lines = brancheEnCours && branch ? branch.lines : pageLines.length ? pageLines : question;
         if (village || !narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
-        if (this.replique.key !== key) this.replique = { key, index: 0 };
+        if (this.replique.key !== key) {
+            this.replique = { key, index: 0 };
+            this.presenceReplique = undefined;
+        }
         const replique = node('p');
         replique.setAttribute('aria-live', 'polite');
         const choices = node('div', undefined, 'rangee choix-dialogue');
-        let absentPrecedent: boolean | undefined;
-        const actualiser = (presenceSeulement = false): void => {
+        const actualiser = (): void => {
             const line = lines[this.replique.index] ?? '';
             const separator = line.indexOf(':');
             const prefix = separator < 0 ? undefined : line.slice(0, separator).trim();
@@ -663,13 +667,15 @@ export class Panel {
             // Une question sans locuteur nommé est une narration : ni nom ni portrait (clairiere_ecoute, 25/11).
             const questionNarree = lines === question && !changeLocuteur;
             const locuteur = changeLocuteur ? prefix : narration || questionNarree && prefix !== name ? undefined : name;
-            if (!presenceSeulement) {
-                this.cadrerDialogue?.(village && line && locuteur && !s.party.some(member => member.name === locuteur) ? locuteur : undefined);
+            if (!this.presenceReplique || this.presenceReplique.ligne !== line || this.presenceReplique.locuteur !== locuteur) {
+                const pnj = village && locuteur && locuteur !== 'Pestouille' && !s.party.some(member => member.name === locuteur)
+                    ? locuteur : undefined;
+                const presents = pnj ? this.habitantsVillage?.() : undefined;
+                const absent = pnj !== undefined && presents !== undefined && !presents.includes(pnj);
+                this.cadrerDialogue?.(absent ? undefined : pnj);
+                this.presenceReplique = { ligne: line, locuteur, absent };
             }
-            const presents = village ? this.presenceVillage(s, d) : undefined;
-            const absent = presents !== undefined && locuteur !== undefined && !presents.includes(locuteur);
-            if (presenceSeulement && absent === absentPrecedent) return;
-            absentPrecedent = absent;
+            const { absent } = this.presenceReplique;
             portraitSlot.hidden = nom.hidden = !locuteur || absent;
             if (locuteur && !absent) {
                 const expression = locuteur === 'Pestouille' ? d.dialogueTones?.[line] ?? 'joie' : undefined;
@@ -686,10 +692,9 @@ export class Panel {
             const texte = absent ? '' : separator >= 0 && prefix === locuteur
                 ? line.slice(separator + 1).trimStart() : line;
             const questionVisible = texte.trim().length > 0;
-            if (!questionVisible) choices.hidden = true;
             replique.textContent = texte;
             replique.hidden = !questionVisible;
-            if (questionVisible) choices.hidden = false;
+            choices.hidden = !questionVisible;
             // Avec des choix, c'est un choix qui fait avancer : ▼ fermerait le dialogue sans réponse.
             avancer.hidden = absent || choixOuverts && this.replique.index + 1 >= lines.length;
         };
@@ -701,6 +706,7 @@ export class Panel {
                 lines = pageLines;
                 this.replique.index = 0;
             } else { this.fermer(p); return; }
+            this.presenceReplique = undefined;
             actualiser();
         }, { 'data-replique': 'suivante', 'aria-label': 'Réplique suivante' });
         avancer.classList.add('replique-suivante');
@@ -713,6 +719,7 @@ export class Panel {
                     choices.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => {
                         this.branche = { key, id: choice.id, lines: choice.lines ?? [] };
                         this.replique.index = 0;
+                        this.presenceReplique = undefined;
                         this.act({ type: 'choose_dialogue', choiceId: choice.id });
                     }, { 'data-choix': choice.id }));
                 }
@@ -720,7 +727,6 @@ export class Panel {
         }
         actualiser();
         if (choices.childElementCount) p.append(choices);
-        if (village) this.presenceDialogue = () => { actualiser(true); };
     }
 
     private equipement(p: HTMLElement, state: GameState, data: GameData): void {

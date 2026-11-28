@@ -59,7 +59,7 @@ export class GameView extends Phaser.Scene {
     /** Coffres dont l'ouverture a déjà été montrée dans cette session (l'objet n'en sort qu'une fois). */
     private coffresOuverts = new Set<string>();
     private readonly tilemaps = new Map<string, Phaser.Tilemaps.Tilemap>();
-    private cameraFrame: ((notifier?: boolean) => void) | undefined;
+    private cameraFrame: (() => void) | undefined;
     private locuteurCadre: string | undefined;
     private basDialogue = 0;
     /** Point fixe suivi par la caméra pendant un rejeu en boucle : la case d'arrivée du meneur. */
@@ -253,12 +253,14 @@ export class GameView extends Phaser.Scene {
             && Phaser.Geom.Intersects.RectangleToRectangle(sprite.getBounds(), camera.worldView);
     }
 
-    surCadreVillage?: () => void;
-
     cadrerLocuteurVillage(locuteur?: string): void {
         if (locuteur === this.locuteurCadre) return;
         this.locuteurCadre = locuteur;
-        if (this.village) this.cameraFrame?.(false);
+        if (this.village) this.cameraFrame?.();
+    }
+
+    habitantsVillage(): string[] {
+        return this.village?.habitants.flatMap(({ locuteur, sprite }) => locuteur && sprite.visible ? [locuteur] : []) ?? [];
     }
 
     locuteursVillage(): string[] {
@@ -982,7 +984,7 @@ export class GameView extends Phaser.Scene {
             const poser = (t: number): void => {
                 const pied: [number, number] = [Phaser.Math.Linear(x, departX, t), Phaser.Math.Linear(y, departY, t)];
                 placerSurTrace([pied, ...tracePixels.slice(1)], boites, 4).forEach(positionner);
-                if (!rejeu) cadrerFile();
+                if (!rejeu && !this.locuteurCadre) cadrerFile();
             };
             poser(0);
             this.tweens.addCounter({
@@ -991,7 +993,7 @@ export class GameView extends Phaser.Scene {
                 onComplete: () => { if (!boucle) for (const { reposer } of membres) reposer(); }
             });
         } else places.forEach(positionner);
-        this.cameraFrame = (notifier = true) => {
+        this.cameraFrame = () => {
             const locuteur = this.village?.habitants.find(({ locuteur, sprite }) =>
                 locuteur !== undefined && locuteur === this.locuteurCadre && sprite.visible)?.sprite;
             const { width, height } = this.scale.gameSize;
@@ -1014,18 +1016,21 @@ export class GameView extends Phaser.Scene {
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
             decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
             decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;
-            if (!rejeu) camera.startFollow(leader, true);
-            // Suivre le meneur en gardant les suiveurs dans le cadre dès que la file y tient.
-            cadrerFile();
             this.zoomFractionnaire = false;
-            camera.preRender();
             if (locuteur) {
+                camera.stopFollow().preRender();
                 const dessus = Math.max(0, gardeHaut - camera.y) / camera.zoom;
                 const dessous = basDialogue / camera.zoom;
-                const centre = centreLocuteurVillage(camera.worldView, locuteur.getBounds(), dessus, dessous);
-                if (centre) camera.stopFollow().centerOn(centre.x, centre.y).preRender();
+                const sprite = locuteur.getBounds();
+                const centre = centreLocuteurVillage(camera.worldView, sprite, dessus, dessous);
+                // Si les gardes laissent trop peu de place, garder le locuteur dans le champ de la caméra.
+                camera.centerOn(centre?.x ?? sprite.centerX, centre?.y ?? sprite.centerY);
+            } else {
+                if (!rejeu) camera.startFollow(leader, true);
+                // Suivre le meneur en gardant les suiveurs dans le cadre dès que la file y tient.
+                cadrerFile();
             }
-            if (notifier) this.surCadreVillage?.();
+            camera.preRender();
         };
     }
 
