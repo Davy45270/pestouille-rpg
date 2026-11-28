@@ -48,8 +48,9 @@ describe('pipeline Woodpecker', () => {
     });
     it('[E139] le démarrage sous la CSP de production a son étape, avant les autres e2e, sur la même image préparée', () => {
         const e2eSteps = steps(e2e);
-        expect(e2eSteps.map(s => s.name)).toEqual(['G5 démarrage sous CSP', 'G5 e2e et captures']);
-        const [csp, g5] = e2eSteps as [Step, Step];
+        expect(e2eSteps.map(s => s.name)).toEqual(['G5 sélection par impact', 'G5 démarrage sous CSP', 'G5 e2e et captures']);
+        const [selection, csp, g5] = e2eSteps as [Step, Step, Step];
+        expect(selection.commands).toEqual([expect.stringMatching(/^node scripts\/e2e-impact\.ts --event "\$\$\{CI_PIPELINE_EVENT\}" .*--out \.e2e-select\.out$/)]);
         expect(csp.commands.slice(1)).toEqual(['npm run build', 'npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier']);
         expect(csp.body).toMatch(/image: &playwright mcr\.microsoft\.com\/playwright:v\d+\.\d+\.\d+-noble\n/);
         expect(csp.body).toMatch(/PW_IMAGE: \*playwright/);
@@ -58,7 +59,13 @@ describe('pipeline Woodpecker', () => {
         for (const attendu of [/dejavu-fonts-ttf@2\.37\.3/, /fc-match/, /npm ci/, /versions divergentes/]) expect(csp.body).toMatch(attendu);
         expect(csp.body.indexOf('npm ci')).toBeLessThan(csp.body.indexOf('versions divergentes'));
         expect(g5.body).toMatch(/image: \*playwright/);
-        expect(g5.commands).toEqual(['*preparer', 'npm run build', 'npm run test:e2e']);
+        // Sélection par impact : H et N0 sortent avant tout navigateur ; N3 (non classé, configuration, cron) = toute la suite.
+        expect(g5.commands).toEqual(['|', '*preparer', 'npm run build', '|']);
+        expect(g5.body).toMatch(/N3\)\n\s+echo "Niveau N3 : suite complète\."\n\s+npm run test:e2e ;;/);
+        expect(g5.body).toMatch(/N1\|N2\|manuel\)[\s\S]*npx playwright test \$\$SPECS ;;/);
+        expect(g5.body).toMatch(/\*\) echo "sélection illisible[^\n]*exit 1 ;;/);
+        expect(e2e).toMatch(/- event: \[pull_request, manual, cron\]/);
+        expect(e2e).toMatch(/depth: 0\n\s+partial: false/);
         // Aucun échec ignoré : le rouge de l'étape CSP arrête les e2e.
         expect(e2e).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e|status: \[success, failure\]/);
     });
