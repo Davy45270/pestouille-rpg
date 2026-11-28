@@ -60,9 +60,9 @@ it('un pas est cardinal, quitte le repère et garde ses coordonnées en sauvegar
     expect(gridPosition(deserialize(serialize(moved)), data)?.at).toEqual(next);
 
     const map = data.maps![gridPosition(start, data)!.mapId]!;
-    expect(map.terrain[12]?.[6]).toBe('#');
-    const besideHouse = { ...start, grid: { mapId: map.id, at: { x: 7, y: 12 } } };
-    expect(walk(besideHouse, { x: 6, y: 12 })).toBe(besideHouse);
+    expect(map.terrain[7]?.[8]).toBe('#');
+    const besideHouse = { ...start, grid: { mapId: map.id, at: { x: 7, y: 7 } } };
+    expect(walk(besideHouse, { x: 8, y: 7 })).toBe(besideHouse);
 });
 
 it('[E384][E498] la sortie exige sa case et ses drapeaux, puis la rencontre se déclenche au pas suivant', () => {

@@ -13,10 +13,13 @@ it('refuse une adresse trop volumineuse avant le décodage', () => {
     }
 });
 
-it('décode une carte valide juste sous la limite', () => {
+it('décode une carte valide de taille exactement égale à la limite', () => {
     const carte = { nom: '', base: 'village_lucioles_overworld', lignes: ['.'] };
-    carte.nom = 'a'.repeat(MAX_CONTENT_FILE_BYTES - 1 - JSON.stringify(carte).length);
-    expect(decoderCarte(encoderCarte(carte))).toEqual(carte);
     const versionnee = { ...carte, versionRelief: 2 as const };
-    expect(decoderCarte(encoderCarte(versionnee))).toEqual(versionnee);
+    for (const fixture of [carte, versionnee]) {
+        const taille = () => new TextEncoder().encode(JSON.stringify(fixture)).length;
+        fixture.nom = 'a'.repeat(MAX_CONTENT_FILE_BYTES - taille());
+        expect(taille()).toBe(MAX_CONTENT_FILE_BYTES);
+        expect(decoderCarte(encoderCarte(fixture))).toEqual(fixture);
+    }
 });

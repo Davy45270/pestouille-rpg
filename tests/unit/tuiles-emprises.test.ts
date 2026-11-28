@@ -1,7 +1,7 @@
 import table from '../../assets/cartes/tuiles-village.json';
 import { expect, test } from 'vitest';
 import village from '../../content/tiled/village.json';
-import source from '../../content/maps/village_lucioles/overworld.json';
+import { data } from './slice-bot';
 
 test('les pieds et l’eau déterminent exactement les collisions du village', () => {
     const calque = village.layers.find(l => l.name === 'objets');
@@ -12,10 +12,11 @@ test('les pieds et l’eau déterminent exactement les collisions du village', (
             pieds.add((o.y / 16 + dy) * village.width + o.x / 16 + dx);
         }
     }
+    const terrain = data.maps!.village_lucioles_overworld!.terrain;
     village.layers[0]!.data!.forEach((gid, i) => {
         expect(Object.values(table.gids)).toContain(gid);
         const bloque = pieds.has(i) || table.impraticables.includes(gid);
         expect(village.layers[1]!.data![i]).toBe(Number(bloque));
-        expect(source.terrain[Math.floor(i / village.width)]![i % village.width]).toBe(bloque ? '#' : '.');
+        expect(terrain[Math.floor(i / village.width)]![i % village.width]).toBe(bloque ? '#' : '.');
     });
 });

@@ -23,7 +23,7 @@ it('chaque habitant des planches a ses propres cadres réduits et sa propre case
     const atlas = JSON.parse(readFileSync('public/assets/cartes/personnages-village.json', 'utf8')) as { frames: Record<string, unknown> };
     const habitants = village.layers.find(l => l.name === 'reperes')!.objects!.filter(o => o.type === 'pnj');
     expect(new Set(habitants.map(o => `${o.x},${o.y}`)).size).toBe(habitants.length);
-    const v2 = habitants.filter(o => Object.hasOwn(atlas.frames, `v2-pnj-${o.name}/sprite-${o.name}-bas-repos-a`));
+    const v2 = habitants.filter(o => Object.hasOwn(atlas.frames, `sprite-v2-pnj-${o.name}-${o.name}-bas-repos-a`));
     expect(v2.length).toBeGreaterThanOrEqual(10);
 });
 

@@ -10,7 +10,7 @@ const limite = 256 * 1024;
 
 function fichier(carte: typeof origine, taille?: number) {
     const json = JSON.stringify(carte);
-    const contenu = taille === undefined ? json : json.padEnd(taille);
+    const contenu = taille === undefined ? json : json + ' '.repeat(taille - new TextEncoder().encode(json).length);
     return { name: 'village.tmj', size: new TextEncoder().encode(contenu).length, text: vi.fn(() => Promise.resolve(contenu)) };
 }
 
