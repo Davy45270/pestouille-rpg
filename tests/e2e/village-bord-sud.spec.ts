@@ -3,11 +3,11 @@
 // Arbitrage du 28/11 : des rangées d'arbres existantes ferment le sud de la carte, ajoutées au rendu pour toute carte de
 // 24 rangées (source, générée, éditée, partagée). Exigences au bord sud, à chaque format :
 // - aucune bande vide : le bas du décor dessiné (carte et forêt) atteint le bas de l'écran, aussi pendant un dialogue
-//   avec un habitant du sud du village (Lila, à l'auberge) ;
+//   à l'auberge, au sud du village (« Parler » : Brioche et Lila) ;
 // - la dernière rangée JOUABLE, où le meneur se tient, reste entièrement au-dessus du journal, de « Premiers pas » et
 //   des actions.
 import { expect, test, type Page } from '@playwright/test';
-import { allerA, demarrer } from './outils';
+import { activer, allerA, demarrer, ouvrirMenu } from './outils';
 
 const FORMATS = [[390, 844], [360, 740], [405, 720], [1280, 800], [360, 569]] as const;
 
@@ -71,12 +71,19 @@ for (const [largeur, hauteur] of FORMATS) {
 }
 
 for (const [largeur, hauteur] of FORMATS) {
-    test(`bord sud du village en ${largeur}×${hauteur} : aucune bande vide pendant le dialogue avec Lila`, async ({ page }, info) => {
+    test(`bord sud du village en ${largeur}×${hauteur} : aucune bande vide pendant le dialogue à l'auberge`, async ({ page }, info) => {
         await page.setViewportSize({ width: largeur, height: hauteur });
         await demarrer(page, info, '/?graine=slice');
         const terrain = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.terrain()))!;
         await allerA(page, info, 'village.inn');
-        await expect(page.locator('#fiche[data-ecran="dialogue"]')).toBeVisible({ timeout: 15_000 });
+        // « Parler » est une commande directe sur les grands écrans et une entrée du menu sur les petits.
+        const parler = page.getByRole('button', { name: 'Parler', exact: true });
+        if (await parler.isVisible()) await activer(page, info, parler);
+        else await ouvrirMenu(page, info, 'Parler');
+        const dialogue = page.locator('#fiche[data-ecran="dialogue"]');
+        await expect(dialogue).toBeVisible();
+        // Un habitant du village parle : la caméra le cadre au-dessus du dialogue.
+        await expect(dialogue).toHaveAttribute('data-interlocuteur', /^(brioche|lila)$/u);
         await page.waitForTimeout(1_500);
         expect(await bandeVide(page, terrain.length), 'bande vide sous le décor pendant le dialogue (px)').toBe(0);
     });
