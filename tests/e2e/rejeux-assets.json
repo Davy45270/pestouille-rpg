@@ -138,7 +138,7 @@
     "chemin": "/?rejeu=apparition-eglantine",
     "attendre": "body[data-node=\"village.place\"] #scene canvas",
     "elements": [
-      "redessine/eglantine-terrain"
+      "personnages-village/sprite-eglantine-terrain"
     ]
   },
   {
@@ -178,7 +178,7 @@
     "chemin": "/?rejeu=lisiere",
     "attendre": "body[data-node=\"village.forest_gate\"] #scene canvas",
     "elements": [
-      "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-a"
+      "personnages-village/sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a"
     ]
   },
   {
@@ -294,10 +294,10 @@
     "chemin": "/?rejeu=repos-nord",
     "attendre": "#jeu[data-rejeu-anime=\"repos\"]",
     "elements": [
-      "pestouille-north/sprite-pestouille-north-idle-a",
-      "pestouille-north/sprite-pestouille-north-idle-b",
-      "pestouille-north/sprite-pestouille-north-idle-c",
-      "pestouille-north/sprite-pestouille-north-idle-d"
+      "personnages-village/sprite-pestouille-north-pestouille-north-idle-a",
+      "personnages-village/sprite-pestouille-north-pestouille-north-idle-b",
+      "personnages-village/sprite-pestouille-north-pestouille-north-idle-c",
+      "personnages-village/sprite-pestouille-north-pestouille-north-idle-d"
     ]
   },
   {
@@ -305,10 +305,10 @@
     "chemin": "/?rejeu=repos-sud",
     "attendre": "#jeu[data-rejeu-anime=\"repos\"]",
     "elements": [
-      "pestouille-south/sprite-pestouille-south-idle-a",
-      "pestouille-south/sprite-pestouille-south-idle-b",
-      "pestouille-south/sprite-pestouille-south-idle-c",
-      "pestouille-south/sprite-pestouille-south-idle-d"
+      "personnages-village/sprite-pestouille-south-pestouille-south-idle-a",
+      "personnages-village/sprite-pestouille-south-pestouille-south-idle-b",
+      "personnages-village/sprite-pestouille-south-pestouille-south-idle-c",
+      "personnages-village/sprite-pestouille-south-pestouille-south-idle-d"
     ]
   },
   {
@@ -338,19 +338,19 @@
     "chemin": "/?rejeu=trajet-village",
     "attendre": "#jeu[data-rejeu-anime=\"trajet\"]",
     "elements": [
-      "m01-heros/sprite-pestouille-cote-b",
-      "m01-heros/sprite-pestouille-cote-c",
-      "m01-heros/sprite-pestouille-cote-d",
-      "m01-heros/sprite-pestouille-cote-e",
-      "m01-heros/sprite-lila-cote-b",
-      "m01-heros/sprite-lila-cote-c",
-      "m01-heros/sprite-lila-cote-d",
-      "m01-heros/sprite-borin-cote-b",
-      "m01-heros/sprite-borin-cote-c",
-      "m01-heros/sprite-borin-cote-d",
-      "m01-heros/sprite-nox-cote-b",
-      "m01-heros/sprite-nox-cote-c",
-      "m01-heros/sprite-nox-cote-d"
+      "personnages-village/sprite-m01-heros-pestouille-cote-b",
+      "personnages-village/sprite-m01-heros-pestouille-cote-c",
+      "personnages-village/sprite-m01-heros-pestouille-cote-d",
+      "personnages-village/sprite-m01-heros-pestouille-cote-e",
+      "personnages-village/sprite-m01-heros-lila-cote-b",
+      "personnages-village/sprite-m01-heros-lila-cote-c",
+      "personnages-village/sprite-m01-heros-lila-cote-d",
+      "personnages-village/sprite-m01-heros-borin-cote-b",
+      "personnages-village/sprite-m01-heros-borin-cote-c",
+      "personnages-village/sprite-m01-heros-borin-cote-d",
+      "personnages-village/sprite-m01-heros-nox-cote-b",
+      "personnages-village/sprite-m01-heros-nox-cote-c",
+      "personnages-village/sprite-m01-heros-nox-cote-d"
     ]
   },
   {
@@ -412,7 +412,7 @@
     "chemin": "/?rejeu=sommeil-village",
     "attendre": "#jeu[data-rejeu-anime=\"sommeil\"]",
     "elements": [
-      "e04-heros/sprite-pestouille-sommeil"
+      "personnages-village/sprite-e04-heros-pestouille-sommeil"
     ]
   },
   {
