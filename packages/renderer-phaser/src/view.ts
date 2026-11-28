@@ -850,6 +850,12 @@ export class GameView extends Phaser.Scene {
         const tileset = tiled.getTileset(SOL_VILLAGE)!;
         const sol = tiled.createLayer('sol', tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
         sol.setScale(1).setDepth(-2);
+        // Prolonger le décor sous les commandes quand la caméra dégage les dernières cases.
+        const prolongement = tiled.createBlankLayer('prolongement-sud', tileset, 0, tiled.heightInPixels)!
+            .setDepth(-2);
+        const lignesMiroir = sol.layer.data.toReversed();
+        prolongement.putTilesAt(lignesMiroir, 0, 0, false);
+        prolongement.forEachTile(tuile => { tuile.flipY = !tuile.flipY; });
         const pleins = (tiled.getObjectLayer('decors')?.objects ?? []).map(o => ({
             id: o.name,
             sprite: this.add.sprite(o.x ?? 0, o.y ?? 0, cleDecorVillage(o.name))
@@ -867,7 +873,7 @@ export class GameView extends Phaser.Scene {
             if (!this.reduced && this.anims.exists(animation)) sprite.play(animation);
             return { id: o.name, sprite, lieu: proprieteTiled(o, 'lieu'), locuteur: proprieteTiled(o, 'locuteur') };
         });
-        return { objets: [sol, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite)],
+        return { objets: [sol, prolongement, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite)],
             sol, pleins, habitants, reduced: this.reduced };
     }
 
@@ -982,8 +988,9 @@ export class GameView extends Phaser.Scene {
             const cadre = court && hauteurUtile >= 64;
             const haut = cadre ? Math.floor(this.sommetCarte) : 0;
             camera.setViewport(0, haut, width, height - haut);
-            camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true)
-                .setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
+            camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
+            const margeSud = Math.min(bounds.height, Math.ceil(gardeBas / camera.zoom));
+            camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height + margeSud);
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
             decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
             decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;
