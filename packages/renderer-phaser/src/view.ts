@@ -222,7 +222,7 @@ export class GameView extends Phaser.Scene {
         if (!village) return [];
         const camera = this.cameras.main;
         const tiles = village.sol.cull(camera).map(tile => ({
-            id: `${tile.x},${tile.y}`, genre: 'sol',
+            id: `${tile.x},${tile.y}`, genre: 'sol', gid: tile.index,
             textureWidth: tile.width, textureHeight: tile.height,
             ...this.boiteCanevas({ x: tile.pixelX, y: tile.pixelY, width: tile.width * village.sol.scaleX, height: tile.height * village.sol.scaleY })
         }));
@@ -945,9 +945,9 @@ export class GameView extends Phaser.Scene {
         const rejeu = this.boucleRejeu;
         this.cameraFrame = () => {
             const { width, height } = this.scale.gameSize;
-            // Sur un écran bas, les gardes du HUD masqueraient la première et la dernière rangée
-            // lorsque la caméra atteint le bord. Le cadre tactile s'inscrit entre ces gardes.
-            const court = height < 600;
+            // Le cadre s'inscrit entre les gardes sur les écrans étroits. Les cases aux bords
+            // de la carte peuvent ainsi sortir sous les commandes, même en portrait haut.
+            const court = width * this.cssParPixel() < bounds.width * ZOOM_VILLAGE_CSS || height < 600;
             const haut = court ? Math.ceil(this.margesHud.haut) : 0;
             const bas = court ? Math.ceil(this.margesHud.bas) : 0;
             const cadre = height - haut - bas >= 64;
