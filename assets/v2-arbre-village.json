@@ -1,0 +1,43 @@
+{ "frames": {
+   "sprite-arbre": {
+    "frame": { "x": 0, "y": 0, "w": 160, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 },
+    "sourceSize": { "w": 160, "h": 160 },
+    "duration": 100
+   },
+   "sprite-barriere": {
+    "frame": { "x": 160, "y": 136, "w": 109, "h": 109 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 109, "h": 109 },
+    "sourceSize": { "w": 109, "h": 109 },
+    "duration": 100
+   },
+   "sprite-dalle-grise": {
+    "frame": { "x": 160, "y": 0, "w": 136, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 136, "h": 136 },
+    "sourceSize": { "w": 136, "h": 136 },
+    "duration": 100
+   },
+   "sprite-souche": {
+    "frame": { "x": 0, "y": 160, "w": 75, "h": 75 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 75, "h": 75 },
+    "sourceSize": { "w": 75, "h": 75 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "v2-arbre-village.png",
+  "format": "RGBA8888",
+  "size": { "w": 296, "h": 245 },
+  "scale": "1"
+ }
+}

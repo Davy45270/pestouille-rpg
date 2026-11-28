@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39; data: blob:; media-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#131f33">
+  <title>Pestouille RPG — éditeur de cartes</title>
+  <link rel="icon" href="icons/pestouille-192.png">
+  <script type="module" crossorigin src="./assets/pilote-DY4DvXpU.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/content-DdR_cFaI.js">
+  <link rel="stylesheet" crossorigin href="./assets/pilote-CaybrSC2.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body class="editeur">
+  <header>
+    <h1>Éditeur de cartes</h1>
+    <p class="aide">Cartes du village générées à partir des cartes du jeu. Touchez une case pour y poser de l'herbe,
+      un chemin ou un mur, puis « Jouer ». Les cases hachurées (bordure, maisons, lieux) restent fixes.</p>
+  </header>
+  <div class="barre">
+    <select id="carte" aria-label="Carte"></select>
+    <button type="button" class="jouer" id="jouer-carte">▶ Jouer</button>
+  </div>
+  <div class="barre outils" role="group" aria-label="Pinceau">
+    <button type="button" data-t="." aria-pressed="true">Herbe</button>
+    <button type="button" data-t="-" aria-pressed="false">Chemin</button>
+    <button type="button" data-t="#" aria-pressed="false">Mur</button>
+    <button type="button" id="annuler">↶ Annuler</button>
+    <button type="button" id="exporter">Exporter .tmj</button>
+    <label class="bouton">Importer .tmj<input type="file" id="importer" accept=".tmj,.json,application/json"></label>
+  </div>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div class="grille" id="grille"><canvas id="toile" aria-label="Carte à éditer"></canvas></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{ "frames": {
+   "sprite-cochon-moine-soigneur-bas-repos-a": {
+    "frame": { "x": 0, "y": 0, "w": 88, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 88 },
+    "sourceSize": { "w": 88, "h": 88 },
+    "duration": 100
+   },
+   "sprite-cochon-moine-soigneur-bas-repos-b": {
+    "frame": { "x": 88, "y": 0, "w": 88, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 88 },
+    "sourceSize": { "w": 88, "h": 88 },
+    "duration": 100
+   },
+   "sprite-cochon-moine-soigneur-bas-repos-c": {
+    "frame": { "x": 0, "y": 88, "w": 88, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 88 },
+    "sourceSize": { "w": 88, "h": 88 },
+    "duration": 100
+   },
+   "sprite-cochon-moine-soigneur-bas-repos-d": {
+    "frame": { "x": 88, "y": 88, "w": 88, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 88 },
+    "sourceSize": { "w": 88, "h": 88 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "v2-pnj-cochon-moine-soigneur.png",
+  "format": "RGBA8888",
+  "size": { "w": 176, "h": 176 },
+  "scale": "1"
+ }
+}
