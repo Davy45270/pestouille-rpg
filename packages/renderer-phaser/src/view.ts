@@ -925,6 +925,24 @@ export class GameView extends Phaser.Scene {
         });
         const boites = membres.map(({ sprite }) => ({ x: -sprite.width / 2, y: -sprite.height, width: sprite.width, height: sprite.height }));
         const places = placerSurTrace(tracePixels, boites, 4);
+        const leader = meneurId && this.partySprites.get(meneurId);
+        if (!leader) return;
+        const rejeu = this.boucleRejeu;
+        let decalage = 0;
+        const cadrerFile = (): void => {
+            const cadres = membres.map(({ sprite }) => sprite.getBounds());
+            const [viseX, viseY] = rejeu ? [departX, Math.round(departY)] : [leader.x, leader.y];
+            const axe = (vise: number, min: number, max: number, demiCadre: number): number => {
+                const marge = 2; // Pixels de jeu, pour l'arrondi de la caméra et des sprites.
+                const debut = max - demiCadre + marge;
+                const fin = min + demiCadre - marge;
+                return debut <= fin ? Phaser.Math.Clamp(vise, debut, fin) : (min + max) / 2;
+            };
+            const x = axe(viseX, Math.min(...cadres.map(b => b.left)), Math.max(...cadres.map(b => b.right)), camera.displayWidth / 2);
+            const y = axe(viseY - decalage, Math.min(...cadres.map(b => b.top)), Math.max(...cadres.map(b => b.bottom)), camera.displayHeight / 2);
+            if (rejeu) camera.centerOn(x, y);
+            else camera.setFollowOffset(leader.x - x, leader.y - y);
+        };
         const positionner = ({ x, y }: { x: number; y: number }, i: number): void => {
             const pied = Math.round(y);
             membres[i]!.sprite.setPosition(Math.round(x), pied).setDepth(pied);
@@ -939,6 +957,7 @@ export class GameView extends Phaser.Scene {
             const poser = (t: number): void => {
                 const pied: [number, number] = [Phaser.Math.Linear(x, departX, t), Phaser.Math.Linear(y, departY, t)];
                 placerSurTrace([pied, ...tracePixels.slice(1)], boites, 4).forEach(positionner);
+                if (!rejeu) cadrerFile();
             };
             poser(0);
             this.tweens.addCounter({
@@ -947,9 +966,6 @@ export class GameView extends Phaser.Scene {
                 onComplete: () => { if (!boucle) for (const { reposer } of membres) reposer(); }
             });
         } else places.forEach(positionner);
-        const leader = meneurId && this.partySprites.get(meneurId);
-        if (!leader) return;
-        const rejeu = this.boucleRejeu;
         this.cameraFrame = () => {
             const { width, height } = this.scale.gameSize;
             // Le cadre s'inscrit entre les gardes sur les écrans étroits. Les cases aux bords
@@ -961,11 +977,10 @@ export class GameView extends Phaser.Scene {
             camera.setViewport(0, cadre ? haut : 0, width, cadre ? height - haut - bas : height);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true)
                 .setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
-            const decalage = court && cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
-            if (rejeu) {
-                const [x, y] = point(position.at);
-                camera.centerOn(x, Math.round(y) - decalage);
-            } else camera.startFollow(leader, true, 1, 1, 0, decalage);
+            decalage = court && cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
+            if (!rejeu) camera.startFollow(leader, true);
+            // Suivre le meneur en gardant les suiveurs dans le cadre dès que la file y tient.
+            cadrerFile();
             this.zoomFractionnaire = false;
             camera.preRender();
             this.surCadreVillage?.();
