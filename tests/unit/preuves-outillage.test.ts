@@ -39,10 +39,13 @@ describe('Playwright', () => {
         expect(lire('tests/e2e/outils.ts')).toMatch(/hasTouch\) await el\.tap\(\)/);
     });
 
-    it('[E233][E900] la CI joue npx playwright test : le démarrage sous CSP, puis toute la suite e2e', () => {
+    it('[E233][E900] la CI joue npx playwright test : le démarrage sous CSP, puis les e2e touchés, toute la suite la nuit', () => {
         expect(scripts.scripts['test:e2e']).toBe('playwright test');
         expect(commandesYml).toContain('npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier');
-        expect(commandesYml).toContain('npm run test:e2e');
+        // Suite complète : niveau N3 de la sélection par impact, dont la passe de nuit (cron) ; sinon les specs choisis.
+        expect(e2eYml).toMatch(/N3\)[\s\S]*npm run test:e2e ;;/);
+        expect(e2eYml).toMatch(/npx playwright test \$\$SPECS/);
+        expect(e2eYml).toMatch(/event: \[pull_request, manual, cron\]/);
         // L'étape e2e est une étape du pipeline, liée aux contrôles et déclenchée sur main et les demandes de fusion.
         expect(e2eYml).toMatch(/^depends_on: \[checks\]/m);
         expect(e2eYml).toMatch(/branch: main/);

@@ -1,5 +1,11 @@
-# Repris d'echecs-kid (.woodpecker/e2e.yml), image Playwright alignée sur @playwright/test 1.65.1. Tous les specs de
-# tests/e2e sont joués en entier (npm run test:e2e), sur les deux projets (clavier, tactile), sous la CSP de production.
+# Repris d'echecs-kid (.woodpecker/e2e.yml), image Playwright alignée sur @playwright/test 1.65.1. Specs joués sur les
+# deux projets (clavier, tactile), sous la CSP de production.
+# Sélection par impact (scripts/e2e-impact.ts, porté d'Opencade) : seuls les specs touchés par le changement tournent ;
+# un fichier non classé, une dépendance ou une configuration (vite, playwright, package.json, sw, .woodpecker) donne la
+# suite complète (npm run test:e2e), comme la passe de nuit (évènement cron) et un pipeline manuel sans E2E_BASE.
+# Base du diff : PR -> dernier commit de main dans son historique ; push d'une fusion -> premier parent ; autre push ->
+# CI_PREV_COMMIT_SHA s'il est un ancêtre. Push d'une fusion dont l'arbre est celui de la tête de PR : niveau H, aucun
+# navigateur, les e2e de la PR valent (publier-opencade.py vérifie que son pipeline est vert).
 # Avant elles, une étape à part joue le seul démarrage sous la CSP de production (demarrage-csp.spec.ts, clavier) :
 # un jeu qui ne démarre pas dans un navigateur rougit tout de suite, sous son nom, et les autres e2e ne tournent pas.
 depends_on: [checks]
@@ -7,15 +13,22 @@ depends_on: [checks]
 when:
   - event: push
     branch: main
-  - event: [pull_request, manual]
+  - event: [pull_request, manual, cron]
 
 clone:
   - name: clone
     image: woodpeckerci/plugin-git:2.12.1
     settings:
-      depth: 1
+      # Historique complet : diff depuis la base, arbres des parents d'une fusion.
+      depth: 0
+      partial: false
 
 steps:
+  - name: G5 sélection par impact
+    image: harbor.pingfr.duckdns.org/dockerhub/library/node:26
+    commands:
+      - node scripts/e2e-impact.ts --event "$${CI_PIPELINE_EVENT}" --prev "$${CI_PREV_COMMIT_SHA:-}" --base "$${E2E_BASE:-}" --specs "$${E2E_SPECS:-}" --out .e2e-select.out
+
   - name: G5 démarrage sous CSP
     image: &playwright mcr.microsoft.com/playwright:v1.65.1-noble
     environment:
@@ -54,6 +67,24 @@ steps:
     environment:
       PW_IMAGE: *playwright
     commands:
+      - |
+        LEVEL=$(sed -n 's/^level=//p' .e2e-select.out)
+        case "$$LEVEL" in
+          H) echo "Niveau H : e2e hérités de $(sed -n 's/^source=//p' .e2e-select.out), aucun spec rejoué."; exit 0 ;;
+          N0) echo "Niveau N0 : aucun e2e concerné."; exit 0 ;;
+        esac
       - *preparer
       - npm run build
-      - npm run test:e2e
+      - |
+        LEVEL=$(sed -n 's/^level=//p' .e2e-select.out)
+        SPECS=$(sed -n 's/^specs=//p' .e2e-select.out)
+        case "$$LEVEL" in
+          N1|N2|manuel)
+            [ -n "$$SPECS" ] || { echo "sélection $$LEVEL vide inattendue"; exit 1; }
+            echo "Niveau $$LEVEL :"; printf '  %s\n' $$SPECS
+            npx playwright test $$SPECS --reporter=list ;;
+          N3)
+            echo "Niveau N3 : suite complète."
+            npm run test:e2e ;;
+          *) echo "sélection illisible ($$LEVEL) : voir .e2e-select.out"; exit 1 ;;
+        esac

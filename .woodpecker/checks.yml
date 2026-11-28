@@ -9,7 +9,7 @@ labels:
 when:
   - event: push
     branch: main
-  - event: [pull_request, manual]
+  - event: [pull_request, manual, cron]
 
 steps:
   - name: npm ci
