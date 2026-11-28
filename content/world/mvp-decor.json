@@ -1,5 +1,4 @@
 {
-  "village_lucioles_overworld": [],
   "foret_murmures_overworld": [
     { "kind": "arbre", "x": 3, "y": 7, "width": 3, "height": 5 },
     { "kind": "rocher", "x": 8, "y": 9, "width": 3, "height": 3 },

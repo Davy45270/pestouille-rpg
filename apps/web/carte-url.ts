@@ -18,10 +18,11 @@ export function decoderCarte(code: string): CarteEditee | undefined {
         const valeur: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true })
             .decode(Uint8Array.from(binaire, c => c.charCodeAt(0))));
         if (typeof valeur !== 'object' || valeur === null) return undefined;
-        const { nom, base, graine, lignes } = valeur as Record<string, unknown>;
+        const { nom, base, graine, lignes, versionRelief } = valeur as Record<string, unknown>;
         if (typeof nom !== 'string' || typeof base !== 'string' || !Array.isArray(lignes)
-            || !lignes.every(l => typeof l === 'string') || (graine !== undefined && !Number.isInteger(graine))) return undefined;
-        return { nom, base, ...(graine === undefined ? {} : { graine: graine as number }), lignes };
+            || !lignes.every(l => typeof l === 'string') || (graine !== undefined && !Number.isInteger(graine))
+            || (versionRelief !== undefined && versionRelief !== 2)) return undefined;
+        return { nom, base, ...(versionRelief === 2 ? { versionRelief } : {}), ...(graine === undefined ? {} : { graine: graine as number }), lignes };
     } catch {
         return undefined;
     }
