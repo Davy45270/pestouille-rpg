@@ -225,17 +225,6 @@
       "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
     },
     {
-      "id": "pave-bord-7",
-      "ancre": "centre",
-      "boite": [
-        236,
-        500,
-        260,
-        540
-      ],
-      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
-    },
-    {
       "id": "pave-bord-8",
       "ancre": "centre",
       "boite": [
@@ -325,6 +314,17 @@
     },
     {
       "id": "pave-bord-33",
+      "ancre": "centre",
+      "boite": [
+        236,
+        500,
+        260,
+        540
+      ],
+      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
+    },
+    {
+      "id": "pave-bord-48",
       "ancre": "centre",
       "boite": [
         236,
@@ -676,6 +676,17 @@
       "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
     },
     {
+      "id": "pave-bord-48-v1",
+      "ancre": "centre",
+      "boite": [
+        236,
+        500,
+        260,
+        540
+      ],
+      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
+    },
+    {
       "id": "pave-bord-64-v2",
       "ancre": "centre",
       "boite": [
@@ -742,17 +753,6 @@
       "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
     },
     {
-      "id": "pave-bord-132-v2",
-      "ancre": "centre",
-      "boite": [
-        236,
-        500,
-        260,
-        540
-      ],
-      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
-    },
-    {
       "id": "pave-bord-160-v2",
       "ancre": "centre",
       "boite": [
@@ -808,7 +808,29 @@
       "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
     },
     {
+      "id": "terre-bord-5",
+      "ancre": "centre",
+      "boite": [
+        482,
+        541,
+        490,
+        548
+      ],
+      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
+    },
+    {
       "id": "terre-bord-6",
+      "ancre": "centre",
+      "boite": [
+        482,
+        541,
+        490,
+        548
+      ],
+      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
+    },
+    {
+      "id": "terre-bord-7",
       "ancre": "centre",
       "boite": [
         482,
@@ -863,29 +885,7 @@
       "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
     },
     {
-      "id": "terre-bord-20",
-      "ancre": "centre",
-      "boite": [
-        482,
-        541,
-        490,
-        548
-      ],
-      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
-    },
-    {
       "id": "terre-bord-32",
-      "ancre": "centre",
-      "boite": [
-        482,
-        541,
-        490,
-        548
-      ],
-      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png"
-    },
-    {
-      "id": "terre-bord-48",
       "ancre": "centre",
       "boite": [
         482,

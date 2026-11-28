@@ -51,3 +51,42 @@ test('le village pose les raccords de pavé, de terre et de berge sans tuile de 
         expect(raccords.some(([, gid]) => sol.includes(gid)), terrain).toBe(true);
     }
 });
+
+test('chaque porte du village ouvre directement sur un chemin praticable relié à la place', () => {
+    const [sol, collisions, reperes, objets] = village.layers;
+    const { width, height, tilewidth } = village;
+    const index = (x: number, y: number) => y * width + x;
+    const chemins = new Map(Object.entries(table.gids)
+        .filter(([nom]) => /^(pave|terre)(-|$)/.test(nom))
+        .map(([nom, gid]) => [gid, nom]));
+    const pavage = (i: number) => chemins.get(sol!.data![i]!);
+    const praticable = (i: number) => collisions!.data![i] === 0 && pavage(i) !== undefined;
+
+    const place = reperes!.objects!.find(o => o.name === 'village.place')!;
+    const depart = index(place.x / tilewidth, place.y / tilewidth);
+    expect(praticable(depart), 'place du village').toBe(true);
+    const visites = new Set([depart]);
+    const file = [depart];
+    for (const i of file) {
+        const x = i % width;
+        const y = Math.floor(i / width);
+        for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]] as const) {
+            const voisin = index(nx, ny);
+            if (nx >= 0 && nx < width && ny >= 0 && ny < height && praticable(voisin) && !visites.has(voisin)) {
+                visites.add(voisin);
+                file.push(voisin);
+            }
+        }
+    }
+
+    const portes = reperes!.objects!.filter(o => o.name.startsWith('porte.'));
+    const maisons = objets!.objects!.filter(o => o.width === 4 * tilewidth && o.height === 2 * tilewidth);
+    expect(portes.map(o => o.name).sort()).toEqual(maisons.map(o => 'porte.' + o.name).sort());
+    for (const porte of portes) {
+        const i = index(porte.x / tilewidth, porte.y / tilewidth);
+        // Le raccord nord créerait une bande d’herbe entre le seuil et l’allée.
+        const seuil = pavage(i);
+        const masque = Number(seuil?.match(/-bord-(\d+)/)?.[1] ?? 0);
+        expect.soft(visites.has(i) && seuil?.startsWith('pave') === true && (masque & 1) === 0, porte.name).toBe(true);
+    }
+});
