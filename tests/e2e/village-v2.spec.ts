@@ -1,7 +1,7 @@
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { ecran, ouvrir } from './ecrans-outils';
 import { attendreArret, caseEcran, demarrer, toucher } from './outils';
-import village from '../../content/tiled/village.json';
+import village from '../../content/tiled/village.json' with { type: 'json' };
 
 type Case = { x: number; y: number };
 const reperes = village.layers.find(l => l.name === 'reperes')!.objects!;

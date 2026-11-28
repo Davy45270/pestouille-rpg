@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import village from '../../content/tiled/village.json';
-import table from '../../assets/cartes/tuiles-village.json';
+import village from '../../content/tiled/village.json' with { type: 'json' };
+import table from '../../assets/cartes/tuiles-village.json' with { type: 'json' };
 import './ecrans-outils';
 
 test('carte éditée du village : les murs conservés et ajoutés ont un décor ou une tuile impraticable', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import tailles from '../../content/echelles.json';
+import tailles from '../../content/echelles.json' with { type: 'json' };
 import { ouvrir, ecran } from './ecrans-outils';
 
 test('Borin, Pestouille et les habitants ont leur hauteur déclarée', async ({ page }) => {
