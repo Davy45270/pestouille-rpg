@@ -114,8 +114,9 @@ const MARGE_BOUTON = 32;
 const gardes = document.querySelector<HTMLElement>('#gardes')!;
 function poserGardes(): void {
     const boites = (sel: string) => Array.from(document.querySelectorAll(sel))
-        .filter(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0)
-        .map(e => e.getBoundingClientRect());
+        .filter(e => e.checkVisibility({ visibilityProperty: true }))
+        .map(e => e.getBoundingClientRect())
+        .filter(r => r.width > 0 && r.height > 0);
     const union = (r: DOMRect[]) => r.length ? {
         left: Math.min(...r.map(b => b.left)), right: Math.max(...r.map(b => b.right)),
         top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
