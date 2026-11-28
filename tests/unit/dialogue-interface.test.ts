@@ -148,17 +148,30 @@ it.each([
     expect(champ).toBe(champMeneur);
 });
 
-it('retient la réplique du PNJ absent de la carte et laisse les deux choix utilisables', () => {
+it('affiche et retire les choix avec la question quand la présence du locuteur change', () => {
     const cadrer = vi.fn();
-    const { panel, fiche, act } = interfaceTemoin(() => ['Pestouille'], cadrer);
-    const { state, donnees } = voeuAvecQuestionEglantine();
+    let presents = ['Pestouille'];
+    const { panel, fiche, act } = interfaceTemoin(() => presents, cadrer);
+    const { state, donnees, question } = voeuAvecQuestionEglantine();
     panel.ouvrir('dialogue', state, donnees);
     expect(cadrer).toHaveBeenCalledWith('Églantine');
-    expect(fiche.descendants().find(el => el.tag === 'p')).toMatchObject({ hidden: true, textContent: '' });
+    const replique = fiche.descendants().find(el => el.tag === 'p');
+    expect(replique).toMatchObject({ hidden: true, textContent: '' });
     expect(fiche.dataset).not.toHaveProperty('interlocuteur');
     const choix = fiche.descendants().find(el => el.className === 'rangee choix-dialogue');
-    expect(choix?.hidden).toBe(false);
     expect(choix?.children).toHaveLength(2);
+    expect(choix?.hidden).toBe(true);
+    presents = ['Pestouille', 'Églantine'];
+    panel.actualiserPresenceDialogue();
+    expect(replique).toMatchObject({ hidden: false, textContent: question.replace(/^Églantine\s*:\s*/u, '') });
+    expect(choix?.hidden).toBe(false);
+    presents = ['Pestouille'];
+    panel.actualiserPresenceDialogue();
+    expect(replique).toMatchObject({ hidden: true, textContent: '' });
+    expect(choix?.hidden).toBe(true);
+    presents = ['Pestouille', 'Églantine'];
+    panel.actualiserPresenceDialogue();
+    expect(choix?.hidden).toBe(false);
     choix?.children.find(el => el.attributes['data-choix'] === 'fete_voeu_a')?.addEventListener.mock.calls[0]?.[1]();
     expect(act).toHaveBeenCalledWith({ type: 'choose_dialogue', choiceId: 'fete_voeu_a' });
 });

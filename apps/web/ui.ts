@@ -651,6 +651,7 @@ export class Panel {
         if (this.replique.key !== key) this.replique = { key, index: 0 };
         const replique = node('p');
         replique.setAttribute('aria-live', 'polite');
+        const choices = node('div', undefined, 'rangee choix-dialogue');
         let absentPrecedent: boolean | undefined;
         const actualiser = (presenceSeulement = false): void => {
             const line = lines[this.replique.index] ?? '';
@@ -682,9 +683,13 @@ export class Panel {
                 delete p.dataset.interlocuteur;
                 portraitSlot.replaceChildren();
             }
-            replique.hidden = !line || absent;
-            replique.textContent = absent ? '' : separator >= 0 && prefix === locuteur
+            const texte = absent ? '' : separator >= 0 && prefix === locuteur
                 ? line.slice(separator + 1).trimStart() : line;
+            const questionVisible = texte.trim().length > 0;
+            if (!questionVisible) choices.hidden = true;
+            replique.textContent = texte;
+            replique.hidden = !questionVisible;
+            if (questionVisible) choices.hidden = false;
             // Avec des choix, c'est un choix qui fait avancer : ▼ fermerait le dialogue sans réponse.
             avancer.hidden = absent || choixOuverts && this.replique.index + 1 >= lines.length;
         };
@@ -702,7 +707,6 @@ export class Panel {
         words.append(replique, avancer);
         card.append(paper);
         p.append(card);
-        const choices = node('div', undefined, 'rangee choix-dialogue');
         if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)) {
             for (const choice of event.choices ?? []) {
                 if ((choice.requires ?? []).every(flag => s.flags.includes(flag))) {
@@ -714,8 +718,8 @@ export class Panel {
                 }
             }
         }
-        if (choices.childElementCount) p.append(choices);
         actualiser();
+        if (choices.childElementCount) p.append(choices);
         if (village) this.presenceDialogue = () => { actualiser(true); };
     }
 
