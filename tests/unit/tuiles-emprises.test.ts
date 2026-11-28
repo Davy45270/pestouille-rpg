@@ -79,14 +79,17 @@ test('chaque porte du village ouvre directement sur un chemin praticable relié 
         }
     }
 
-    const portes = reperes!.objects!.filter(o => o.name.startsWith('porte.'));
+    const colonneSeuil = new Map([
+        ['maison-paysan', 2], ['temple-soigneur', 2], ['forgeron', 3],
+        ['auberge', 2], ['armurier', 2], ['herboriste', 2],
+    ]);
     const maisons = objets!.objects!.filter(o => o.width === 4 * tilewidth && o.height === 2 * tilewidth);
-    expect(portes.map(o => o.name).sort()).toEqual(maisons.map(o => 'porte.' + o.name).sort());
-    for (const porte of portes) {
-        const i = index(porte.x / tilewidth, porte.y / tilewidth);
+    expect(maisons.map(o => o.name).sort()).toEqual([...colonneSeuil.keys()].sort());
+    for (const maison of maisons) {
+        const i = index(maison.x / tilewidth + colonneSeuil.get(maison.name)!, (maison.y + maison.height) / tilewidth);
         // Le raccord nord créerait une bande d’herbe entre le seuil et l’allée.
         const seuil = pavage(i);
         const masque = Number(seuil?.match(/-bord-(\d+)/)?.[1] ?? 0);
-        expect.soft(visites.has(i) && seuil?.startsWith('pave') === true && (masque & 1) === 0, porte.name).toBe(true);
+        expect.soft(visites.has(i) && seuil?.startsWith('pave') === true && (masque & 1) === 0, maison.name).toBe(true);
     }
 });
