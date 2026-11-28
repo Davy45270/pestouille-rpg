@@ -30,12 +30,12 @@ test('[E290] Pestouille marche dans les quatre directions', async ({ page }, inf
             await pas(page, info, direction);
             await expect(body, `coordonnée après le pas vers ${direction}`).toHaveAttribute(`data-${axis}`, String(target));
             expect(await observation.evaluate(r => r.sprites), `pose de marche vers ${direction}`)
-                .toContainEqual({ cle: expect.stringMatching(`^sprite-pestouille-${atlas}-walk-`), miroir: flip });
+                .toContainEqual({ cle: expect.stringMatching(`^pestouille-${atlas}/sprite-pestouille-${atlas}-walk-`), miroir: flip });
         } finally {
             await observation.evaluate(r => r.arreter());
             await observation.dispose();
         }
         await expect.poll(() => page.evaluate(({ atlas, flip }) => window.__PESTOUILLE_RPG_TEST__?.sprites()
-            .some(({ cle, miroir }) => cle.startsWith(`sprite-pestouille-${atlas}-idle-`) && miroir === flip), { atlas, flip })).toBe(true);
+            .some(({ cle, miroir }) => cle.startsWith(`pestouille-${atlas}/sprite-pestouille-${atlas}-idle-`) && miroir === flip), { atlas, flip })).toBe(true);
     }
 });

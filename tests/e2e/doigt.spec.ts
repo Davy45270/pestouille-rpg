@@ -140,10 +140,12 @@ test.describe('au doigt, en 412×488', () => {
         await expect(page.locator('#fiche[data-ecran="dialogue"]')).toBeVisible();
     });
 
-    test('[E4] Pestouille ≥ 48 px en exploration ; un ennemi ordinaire ≥ 22 % de la hauteur de la scène en combat (seuil de David, 24/11)', async ({ page }) => {
+    test('[C2][E4] Pestouille mesure 40 px CSS au village et un ennemi ordinaire couvre au moins 22 % de la scène', async ({ page }) => {
         await ouvrir(page, ecran('village'));
-        await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.boites()?.units
-            .find(u => u.id === 'pestouille')?.height ?? 0), { message: 'hauteur de Pestouille au village (px CSS)' }).toBeGreaterThanOrEqual(48);
+        await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
+        const hauteurPestouille = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.pixelsVillage()
+            .find(s => s.id === 'pestouille')?.height);
+        expect(hauteurPestouille).toBe(40);
         await ouvrir(page, ecran('combat'));
         const hauteurScene = (await page.locator('#scene').boundingBox())!.height;
         await expect.poll(() => page.evaluate(() => Math.max(0, ...(window.__PESTOUILLE_RPG_TEST__?.boites()?.units

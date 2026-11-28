@@ -57,7 +57,7 @@ test('éditeur : une case touchée puis « Jouer » lance la partie sur la carte
             terrain: attendu.map(l => l.replace(/-/gu, '.')) }));
     expect(await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carte()?.nom)).toContain('(retouchée)');
     // Les murs de la carte éditée sont dessinés dans l'exploration (sinon : murs invisibles).
-    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.sprites().filter(s => /bloc-pierre$/u.test(s.cle)).length ?? 0))
+    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.pixelsVillage().filter(s => s.genre === 'sol').length ?? 0))
         .toBeGreaterThan(0);
     await expect(page.locator('#titre')).toBeHidden();
     await expect(page.locator('[data-lieu]')).toBeVisible();

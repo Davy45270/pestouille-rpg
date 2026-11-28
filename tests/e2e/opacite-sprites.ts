@@ -27,10 +27,12 @@ export async function mesurerOpacite(page: Page, releve: Releve) {
             const slot = projeter(sprite);
             const url = new URL('assets/', location.href);
             const image = new Image();
-            image.src = new URL(`${sprite.atlas}.webp`, url).href;
+            const village = sprite.atlas === 'personnages-village';
+            const atlasPath = village ? `cartes/${sprite.atlas}` : sprite.atlas;
+            image.src = new URL(`${atlasPath}.${village ? 'png' : 'webp'}`, url).href;
             const [, atlas] = await Promise.all([
                 image.decode(),
-                fetch(new URL(`${sprite.atlas}.json`, url)).then(res => res.json() as Promise<{
+                fetch(new URL(`${atlasPath}.json`, url)).then(res => res.json() as Promise<{
                     frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }>
                 }>)
             ]);

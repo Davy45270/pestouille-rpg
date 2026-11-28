@@ -17,4 +17,6 @@ it('décode une carte valide juste sous la limite', () => {
     const carte = { nom: '', base: 'village_lucioles_overworld', lignes: ['.'] };
     carte.nom = 'a'.repeat(MAX_CONTENT_FILE_BYTES - 1 - JSON.stringify(carte).length);
     expect(decoderCarte(encoderCarte(carte))).toEqual(carte);
+    const versionnee = { ...carte, versionRelief: 2 as const };
+    expect(decoderCarte(encoderCarte(versionnee))).toEqual(versionnee);
 });

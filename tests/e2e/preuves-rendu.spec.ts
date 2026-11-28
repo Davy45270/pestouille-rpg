@@ -36,7 +36,7 @@ test('[E009][E506] la scène Phaser d’exploration est redessinée à chaque pa
         await restaurer();
     }
     // Les images de la scène sont celles que le moteur place : le groupe et les repères du village.
-    expect(await spritesScene(page)).toContain('pestouille-east-idle-a');
+    expect(await spritesScene(page)).toContain('pestouille-east/sprite-pestouille-east-idle-a');
 });
 
 test('[E509][E508] l’interface de combat montre combattants, PV, PM, commandes et la scène des deux camps', async ({ page }) => {

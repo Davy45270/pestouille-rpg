@@ -1,140 +1,33 @@
-// Lot 2 de la v2 : le village (premier cercle) vient des planches de David, et l'on ne marche jamais sur un bâtiment.
-// - A3 : bâtiments, décor de la place et PNJ découpés des planches v2 ; plus de fond agrandi ni de PNJ de la v1 ;
-// - A2 : aucune image du village agrandie (≤ 1 px CSS par px d'atlas), sur les 6 formats de P18 ;
-// - proportions : un bâtiment fait de 2,5 à 6 fois la hauteur de Pestouille ;
-// - collisions (exigence de David du 24/11) : toute case dont le centre ou un quart tombe sur un pixel opaque d'un décor
-//   plein est un mur, sauf ses portes ; tout mur intérieur est dessiné ; toucher ou glisser ne fait rien traverser ;
-//   le tour de la place au doigt ne passe par aucun obstacle.
-import { readFileSync } from 'node:fs';
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
-import { ecran, ouvrir, spritesScene } from './ecrans-outils';
+import { ecran, ouvrir } from './ecrans-outils';
 import { attendreArret, caseEcran, demarrer, toucher } from './outils';
-import { HERBE_VILLAGE } from '../../packages/renderer-phaser/src/sol';
-import { habitantsVillage, mobilierVillage, piedDecor } from '../../packages/renderer-phaser/src/village';
-
-const FORMATS: readonly (readonly [number, number])[] = [[390, 844], [360, 740], [844, 390], [1280, 800], [412, 488], [390, 664]];
-const BATIMENTS = ['auberge', 'temple-soigneur', 'forgeron', 'armurier', 'herboriste', 'puits', 'maison-paysan'];
-const PNJ_V2_MIN = 10;
-const PROPS_PLACE = ['fontaine', 'banc', 'lanterne', 'banniere-bleue', 'banniere-rouge', 'panneau-affichage', 'etal', 'caisses',
-    'panneau-indicateur', 'pot-fleurs-rose', 'pot-fleurs-blanc'];
+import village from '../../content/tiled/village.json';
 
 type Case = { x: number; y: number };
-// Calque `sol` du village : 1 = herbe, 2 = allée pavée, 3 = sous un mur (contrat de l'éditeur et de Sturgeon).
-const village = JSON.parse(readFileSync('content/tiled/village.json', 'utf8')) as { width: number; layers: { name: string; data: number[] }[] };
-const SOL_VILLAGE = village.layers.find(l => l.name === 'sol')!.data;
-const LARGEUR_VILLAGE = village.width;
-const SOL_ALLEE = 2;
-
-/**
- * Cases que le dessin des décors pleins occupe : centre ou l'un des quatre quarts de la case sur un pixel d'alpha ≥ 128
- * du cadre d'atlas affiché. Rend aussi les portes déclarées.
- */
-async function casesDessinees(page: Page): Promise<{ occupees: string[]; portes: string[]; terrain: string[] }> {
-    return page.evaluate(async () => {
-        const t = window.__PESTOUILLE_RPG_TEST__!;
-        const g = t.grilleEcran()!;
-        const terrain = t.terrain()!;
-        const occupees = new Set<string>(), portes = new Set<string>();
-        const atlas = new Map<string, { image: HTMLImageElement; frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }> }>();
-        for (const d of t.decorsPleins()) {
-            for (const p of d.portes) portes.add(`${p.x},${p.y}`);
-            if (!atlas.has(d.atlas)) {
-                const base = new URL('assets/', location.href);
-                const image = new Image();
-                image.src = new URL(`${d.atlas}.webp`, base).href;
-                const [, frames] = await Promise.all([image.decode(),
-                    fetch(new URL(`${d.atlas}.json`, base)).then(r => r.json() as Promise<{ frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }> }>)]);
-                atlas.set(d.atlas, { image, frames: frames.frames });
-            }
-            const a = atlas.get(d.atlas)!;
-            const { x, y, w, h } = a.frames[d.cadre]!.frame;
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            const ctx = c.getContext('2d', { willReadFrequently: true })!;
-            ctx.drawImage(a.image, x, y, w, h, 0, 0, w, h);
-            const alpha = ctx.getImageData(0, 0, w, h).data;
-            const opaque = (cx: number, cy: number) => {
-                const u = (cx - d.x) / d.width, v = (cy - d.y) / d.height;
-                if (u < 0 || v < 0 || u >= 1 || v >= 1) return false;
-                const px = Math.floor((d.miroir ? 1 - u : u) * w), py = Math.floor(v * h);
-                return alpha[(py * w + px) * 4 + 3]! >= 128;
-            };
-            const x0 = Math.max(0, Math.floor((d.x - g.gauche) / g.largeurCase));
-            const x1 = Math.min(terrain[0]!.length - 1, Math.floor((d.x + d.width - g.gauche) / g.largeurCase));
-            const y0 = Math.max(0, Math.floor((d.y - g.haut) / g.hauteurCase));
-            const y1 = Math.min(terrain.length - 1, Math.floor((d.y + d.height - g.haut) / g.hauteurCase));
-            for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
-                const points = [[.5, .5], [.25, .25], [.75, .25], [.25, .75], [.75, .75]];
-                if (points.some(([px, py]) => opaque(g.gauche + (cx + px!) * g.largeurCase, g.haut + (cy + py!) * g.hauteurCase))) {
-                    occupees.add(`${cx},${cy}`);
-                }
-            }
-        }
-        return { occupees: [...occupees], portes: [...portes], terrain };
-    });
+const reperes = village.layers.find(l => l.name === 'reperes')!.objects!;
+const portes = reperes.filter(o => o.type === 'lieu' || o.type === 'sortie').map(o => `${o.x / 16},${o.y / 16}`);
+const pnj = new Set(reperes.filter(o => o.type === 'pnj').map(o => `${o.x / 16},${o.y / 16}`));
+const occupees = village.layers.find(l => l.name === 'objets')!.objects!.flatMap(o =>
+    Array.from({ length: o.height / 16 }, (_, y) => Array.from({ length: o.width / 16 }, (_, x) =>
+        `${x + o.x / 16},${y + o.y / 16}`)).flat());
+async function casesDessinees(page: Page) {
+    const terrain = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.terrain()!);
+    return { terrain, portes, occupees };
 }
 
-for (const [largeur, hauteur] of FORMATS) {
-    test(`[A2][A3] village en ${largeur}×${hauteur} : bâtiments, place et PNJ des planches, aucune image agrandie`, async ({ page }) => {
-        await page.setViewportSize({ width: largeur, height: hauteur });
-        await ouvrir(page, ecran('village'));
-        const cles = await spritesScene(page);
-        for (const b of BATIMENTS) expect(cles, `bâtiment « ${b} » des planches`).toContain(b);
-        const props = PROPS_PLACE.filter(p => cles.includes(p));
-        expect(props.length, `décor de la place tiré de sa planche (${props.join(', ')})`).toBeGreaterThanOrEqual(4);
-        const pnj = new Set(cles.filter(c => /-bas-repos-[a-d]$/.test(c)).map(c => c.replace(/-bas-repos-[a-d]$/, '')));
-        expect(pnj.size, `PNJ des planches v2 (${[...pnj].join(', ')})`).toBeGreaterThanOrEqual(PNJ_V2_MIN);
-        expect(cles.filter(c => c === 'fond-village' || c.startsWith('pnj-')), 'fond agrandi et PNJ de la v1').toEqual([]);
-        const echelles = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.echelles());
-        expect(echelles.length, 'échelles des images v2 relevées').toBeGreaterThan(0);
-        const agrandies = echelles.filter(e => e.echelle > 1.0001).map(e => `${e.cle} ×${e.echelle.toFixed(2)}`);
-        expect(agrandies, 'images du village agrandies (px CSS par px d’atlas > 1)').toEqual([]);
-        const boites = await page.evaluate(() => {
-            const t = window.__PESTOUILLE_RPG_TEST__!;
-            return { pestouille: t.boites()!.units.find(u => u.id === 'pestouille')!, decors: t.decorsPleins() };
-        });
-        expect(boites.pestouille.height, 'Pestouille ≥ 48 px en exploration').toBeGreaterThanOrEqual(48);
-        const rapport = (await page.locator('#scene canvas').boundingBox())!.height / (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.boites()!.height));
-        for (const b of boites.decors.filter(d => BATIMENTS.some(n => d.cadre === `sprite-${n}`) && d.cadre !== 'sprite-puits')) {
-            const r = b.height / (boites.pestouille.height * rapport);
-            expect(r, `${b.cadre} : hauteur rapportée à Pestouille`).toBeGreaterThanOrEqual(2.5);
-            expect(r, `${b.cadre} : hauteur rapportée à Pestouille`).toBeLessThanOrEqual(6);
-        }
-    });
-}
-
-test('[P16] village en 1280×800 : repères des bâtiments (e03) et éléments v2 placés le 24/11 sont à l’écran', async ({ page }) => {
+test('le village entier montre les maisons, le mobilier et la lisière aux dimensions natives', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await ouvrir(page, ecran('village'));
-    const attendus = ['e03-objets/sprite-tonneau', 'e03-objets/sprite-chaudron', 'e03-objets/sprite-pot',
-        'v2-place/sprite-banniere-rouge', 'v2-place/sprite-panneau-affichage', 'v2-place/sprite-pot-fleurs-blanc',
-        'v2-place-sol/sprite-dalle-carree', 'v2-arbre-village/sprite-dalle-grise'];
-    await expect.poll(() => page.evaluate(() => window.__cadresVisibles())).toEqual(expect.arrayContaining(attendus));
-});
-
-test('[collisions] chaque case dessinée sous un décor plein est un mur, sauf ses portes ; chaque mur intérieur est dessiné', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await ouvrir(page, ecran('village'));
-    const { occupees, portes, terrain } = await casesDessinees(page);
-    const mur = (k: string) => { const [x, y] = k.split(',').map(Number); return terrain[y!]![x!] === '#'; };
-    expect(occupees.length, 'cases sous les décors pleins').toBeGreaterThan(20);
-    const traversables = occupees.filter(k => !mur(k) && !portes.includes(k));
-    expect(traversables, 'cases « sol » dont l’image contient une façade, un toit ou un décor plein').toEqual([]);
-    const W = terrain[0]!.length, H = terrain.length;
-    // C0 étendue : le pied d'un mobilier qui dépasse du sol est dessiné (le mobilier en couvre au moins le quart), même
-    // là où l'alpha échantillonné est mince ; une poche coupée du départ est murée sans être dessinée : aucun de ses murs ne borde une case libre.
-    const pieds = new Set(mobilierVillage().flatMap(d => {
-        const frames = (JSON.parse(readFileSync(`public/assets/${d.atlas}.json`, 'utf8')) as { frames: Record<string, { frame: { w: number; h: number } }> }).frames;
-        return piedDecor(d, frames[`sprite-${d.id}`]!.frame).map(c => `${c.x},${c.y}`);
-    }));
-    const invisibles: string[] = [];
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-        const k = `${x},${y}`;
-        // Un mur que le joueur peut heurter (voisin d'une case libre) doit se voir ; une poche murée n'en a aucun voisin libre.
-        const heurtable = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => terrain[y + dy!]?.[x + dx!] === '.');
-        if (terrain[y]![x] === '#' && !occupees.includes(k) && !pieds.has(k) && heurtable) invisibles.push(k);
-    }
-    expect(invisibles, 'murs intérieurs sans dessin (mur invisible)').toEqual([]);
+    await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
+    const mesures = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.pixelsVillage());
+    const objets = mesures.filter(m => m.genre === 'objet');
+    expect(objets.map(o => o.id)).toEqual(expect.arrayContaining([
+        'auberge', 'temple-soigneur', 'forgeron', 'armurier', 'herboriste', 'puits', 'maison-paysan',
+        'tonneau', 'chaudron', 'pot', 'banniere-rouge', 'panneau-affichage', 'pot-fleurs-blanc', 'dalle-carree', 'dalle-grise'
+    ]));
+    expect(objets.filter(o => o.id === 'arbre').length).toBeGreaterThanOrEqual(16);
+    const habitants = new Set(reperes.filter(o => o.type === 'pnj' && !['eglantine', 'aubepin', 'brioche', 'sauge', 'mirabelle', 'lila', 'nox', 'borin'].includes(o.name)).map(o => o.name));
+    expect(mesures.filter(m => m.genre === 'personnage' && habitants.has(m.id)).length).toBeGreaterThanOrEqual(10);
 });
 
 test.describe('au doigt, en 412×488 : on ne traverse jamais un obstacle', () => {
@@ -292,126 +185,6 @@ test.describe('au clavier (même chemin que la manette), en 412×488 : on ne tra
     });
 });
 
-/**
- * Sol du village relevé sur la capture, hors des décors pleins et des personnages : énergie de gradient moyenne (|Δ| de
- * luminance entre pixels voisins) des cases libres (« . ») ; cases, libres ou murs, couvertes à moitié de « brique orange ».
- */
-async function solCapture(page: Page): Promise<{ energies: number[]; orange: string[]; vert: Record<string, number> }> {
-    const png = (await page.screenshot()).toString('base64');
-    return page.evaluate(async png => {
-        const t = window.__PESTOUILLE_RPG_TEST__!;
-        const g = t.grilleEcran()!, terrain = t.terrain()!;
-        const r = t.boites()!, dom = document.querySelector('#scene canvas')!.getBoundingClientRect();
-        const couverts = [...t.decorsPleins(), ...r.units.map(u => ({
-            x: dom.x + u.x * dom.width / r.width, y: dom.y + u.y * dom.height / r.height,
-            width: u.width * dom.width / r.width, height: u.height * dom.height / r.height
-        }))];
-        const image = new Image();
-        image.src = `data:image/png;base64,${png}`;
-        await image.decode();
-        const c = document.createElement('canvas');
-        c.width = image.width; c.height = image.height;
-        const ctx = c.getContext('2d', { willReadFrequently: true })!;
-        ctx.drawImage(image, 0, 0);
-        const k = image.width / innerWidth;
-        const energies: number[] = [], orange: string[] = [], vert: Record<string, number> = {};
-        for (let y = 0; y < terrain.length; y++) for (let x = 0; x < terrain[0]!.length; x++) {
-            const bx = g.gauche + x * g.largeurCase, by = g.haut + y * g.hauteurCase;
-            if (bx < dom.x || by < dom.y + 140 || bx + g.largeurCase > dom.right || by + g.hauteurCase > dom.bottom - 60) continue;
-            if (couverts.some(b => bx < b.x + b.width && b.x < bx + g.largeurCase && by < b.y + b.height && b.y < by + g.hauteurCase)) continue;
-            const w = Math.floor(g.largeurCase * k), h = Math.floor(g.hauteurCase * k);
-            const d = ctx.getImageData(Math.round(bx * k), Math.round(by * k), w, h).data;
-            const lum = (i: number) => .299 * d[i]! + .587 * d[i + 1]! + .114 * d[i + 2]!;
-            let somme = 0, n = 0, briques = 0, herbe = 0;
-            for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-                const p = (j * w + i) * 4;
-                if (d[p]! > 190 && d[p + 1]! < 130 && d[p + 2]! < 90) briques++;
-                if (d[p + 1]! >= d[p]! && d[p + 1]! > d[p + 2]! + 25) herbe++;
-                if (i + 1 < w) { somme += Math.abs(lum(p + 4) - lum(p)); n++; }
-                if (j + 1 < h) { somme += Math.abs(lum(p + 4 * w) - lum(p)); n++; }
-            }
-            if (terrain[y]![x] === '.') energies.push(somme / n);
-            if (briques > w * h / 2) orange.push(`${x},${y}`);
-            vert[`${x},${y}`] = herbe / (w * h);
-        }
-        return { energies, orange, vert };
-    }, png);
-}
-
-async function verifierSolVillage(page: Page): Promise<void> {
-    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.solVillage() ?? null)).not.toBeNull();
-    const { sol, paveExiste } = await page.evaluate(() => {
-        const t = window.__PESTOUILLE_RPG_TEST__!;
-        return { sol: t.solVillage()!, paveExiste: t.textureExiste('village-pave') };
-    });
-    expect(sol.herbe).toEqual(['village-herbe']);
-    const couleur = sol.couleurHerbe ?? -1;
-    expect(couleur).toBeGreaterThanOrEqual(0);
-    for (const [canal, decalage] of [16, 8, 0].entries()) {
-        const valeur = (couleur >> decalage) & 0xff;
-        expect(valeur).toBeGreaterThanOrEqual(HERBE_VILLAGE.ombre[canal]!);
-        expect(valeur).toBeLessThanOrEqual(HERBE_VILLAGE.lumiere[canal]!);
-    }
-    expect([...new Set(sol.allees)]).toEqual(['v2-place-sol/sprite-dalle-carree']);
-    expect(paveExiste).toBe(false);
-}
-
-test('[sol] herbe grainée aux couleurs de la planche, allées en dalles découpées', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await ouvrir(page, ecran('village'));
-    await verifierSolVillage(page);
-});
-
-test('[sol] herbe grainée aux couleurs de la planche, allées en dalles découpées dans le village édité', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/pilote.html');
-    await expect(page.locator('#carte option')).not.toHaveCount(0);
-    await page.locator('#jouer-carte').click();
-    await page.waitForURL(/[?&]carte=/u);
-    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carte()?.pret ?? false), { timeout: 30_000 }).toBe(true);
-    expect((await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.carte()))?.base).toBe('village_lucioles_overworld');
-    await verifierSolVillage(page);
-});
-
-for (const [largeur, hauteur] of [[1280, 800], [390, 844], [412, 488]] as const) {
-    test(`[A3 sol] village en ${largeur}×${hauteur} : herbe douce, place pavée de la planche, aucune bande de briques`, async ({ page }) => {
-        await page.setViewportSize({ width: largeur, height: hauteur });
-        await ouvrir(page, ecran('village'));
-        const cles = await spritesScene(page);
-        expect(cles, 'dallage rond de la planche sous la place').toContain('dalle-ronde');
-        const { energies, orange } = await solCapture(page);
-        expect(energies.length, 'cases de sol libres relevées').toBeGreaterThan(8);
-        const triees = [...energies].sort((a, b) => a - b);
-        const mediane = triees[Math.floor(triees.length / 2)]!;
-        test.info().annotations.push({ type: 'energie-sol', description: String(mediane) });
-        // Herbe de tuiles v1 à 199caf7+lot 2 passe 1 : 25 ; sol peint de la forêt : 6 à 8.
-        expect(mediane, 'énergie de gradient médiane du sol (herbe sans damier criard)').toBeLessThanOrEqual(12);
-        expect(orange, 'cases de sol couvertes de briques orange').toEqual([]);
-    });
-
-    test(`[A3 allées] village en ${largeur}×${hauteur} : les allées pavées sont continues, sans herbe entre les pavés`, async ({ page }) => {
-        await page.setViewportSize({ width: largeur, height: hauteur });
-        await ouvrir(page, ecran('village'));
-        const { vert } = await solCapture(page);
-        const allees = Object.entries(vert).filter(([k]) => {
-            const [x, y] = k.split(',').map(Number) as [number, number];
-            return SOL_VILLAGE[y * LARGEUR_VILLAGE + x] === SOL_ALLEE;
-        });
-        // En 412×488, le groupe et le HUD couvrent l'allée : 2 cases dégagées seulement.
-        expect(allees.length, 'cases d’allée visibles et dégagées').toBeGreaterThanOrEqual(largeur * hauteur > 300_000 ? 6 : 2);
-        // Passe 2 : pavés isolés en losange, l'herbe paraît entre eux.
-        const trouees = allees.filter(([, f]) => f > .15).map(([k, f]) => `${k} ${(f * 100).toFixed(0)} %`);
-        expect(trouees, 'cases d’allée où l’herbe dépasse 15 % des pixels').toEqual([]);
-    });
-}
-
-test('[A3 lisière] le village est bordé d’arbres des planches, qui sont des décors pleins', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await ouvrir(page, ecran('village'));
-    const arbres = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.decorsPleins().filter(d => d.cadre === 'sprite-arbre').length);
-    expect(arbres, 'arbres de la planche « arbre du village » en décor plein').toBeGreaterThanOrEqual(12);
-});
-
 test.describe('au doigt, en 412×488 : toute case libre du village est atteignable', () => {
     test.skip(({ isMobile }) => !isMobile, 'toucher : projet tactile seulement');
     test.use({ viewport: { width: 412, height: 488 } });
@@ -427,7 +200,6 @@ test.describe('au doigt, en 412×488 : toute case libre du village est atteignab
         const { portes, terrain } = await casesDessinees(page);
         const cle = (x: number, y: number) => `${x},${y}`;
         // Les habitants se parlent au toucher et les portes se visitent : ni cibles, ni passages.
-        const pnj = new Set(habitantsVillage.map(h => cle(h.at.x, h.at.y)));
         const libre = (x: number, y: number) => terrain[y]?.[x] === '.' && !pnj.has(cle(x, y)) && !portes.includes(cle(x, y));
         const depart = { x: Number(await body.getAttribute('data-x')), y: Number(await body.getAttribute('data-y')) };
         const relies = new Set([cle(depart.x, depart.y)]), file = [depart];

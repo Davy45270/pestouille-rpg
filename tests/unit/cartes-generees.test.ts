@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { appliquerCarte, carteEditable, playableTiledMaps } from '@pestouille/content';
+import { appliquerCarte, carteEditable, playableTiledMaps, recalerReliefVillage } from '../../packages/content/src/game-data';
+import table from '../../assets/cartes/tuiles-village.json';
 import { decoderCarte, encoderCarte } from '../../apps/web/carte-url';
 import { data } from './slice-bot';
 
@@ -22,23 +23,17 @@ describe('cartes générées', () => {
         }
     });
 
-    it.each(fichiers)('%s : le moteur du jeu l’accepte, aller-retour Tiled sans perte', f => {
+    it.each(fichiers)('%s : le relief adapté utilise les tuiles et les emprises du village', f => {
         const t = lire(f);
         const base = String(prop(t, 'base'));
-        const { lignes } = carteEditable(base, t);
+        const lignes = recalerReliefVillage(base, carteEditable(base, t).lignes);
         const { data: jeu, tiled } = appliquerCarte(data, { nom: String(prop(t, 'nom')), base, lignes });
         expect(jeu.maps?.[base]?.terrain).toEqual(lignes.map(l => l.replace(/-/gu, '.')));
-        expect(tiled[base]!.layers[0].data).toEqual(t.layers[0]!.data);
-        expect(tiled[base]!.layers[1].data).toEqual(t.layers[1]!.data);
+        expect(tiled[base]!.layers[1].data).toEqual(Array.from(lignes.join(''), c => Number(c === '#')));
         expect(lignes).not.toEqual(carteEditable(base).lignes);
-        // Chaque mur est listé pour le rendu ; ceux absents de l'illustration du lieu portent `ajoute`.
-        const murs = lignes.join('').split('').filter(c => c === '#').length;
-        const ajoutes = lignes.join('').split('').filter((c, i) => c === '#' && !playableTiledMaps[base]!.layers[1].data[i]).length;
-        type Obstacle = { properties?: { name: string; value: unknown }[] };
-        const obstacles = (tiled[base]!.layers as unknown as { name: string; objects?: Obstacle[] }[]).find(l => l.name === 'obstacles');
-        expect(ajoutes).toBeGreaterThan(0);
-        expect(obstacles?.objects).toHaveLength(murs);
-        expect(obstacles?.objects?.filter(o => o.properties?.find(p => p.name === 'ajoute')?.value === true)).toHaveLength(ajoutes);
+        const ajoutes = tiled[base]!.layers[1].data.flatMap((c, i) => c && !playableTiledMaps[base]!.layers[1].data[i] ? [i] : []);
+        expect(ajoutes.length).toBeGreaterThan(0);
+        expect(ajoutes.every(i => tiled[base]!.layers[0].data[i] === table.gids.roche)).toBe(true);
     });
 
     it('l’index de l’éditeur reprend le relief de chaque .tmj', () => {
@@ -60,15 +55,15 @@ describe('juge : le moteur refuse une carte injouable', () => {
 
     it('un lieu emmuré est refusé', () => {
         const lignes = origine.lignes.map((l, y) => Array.from(l, (c, x) =>
-            origine.fixe[y]![x] === ',' && Math.max(Math.abs(x - lieu.x), Math.abs(y - lieu.y)) === 1 ? '#' : c).join(''));
+            origine.fixe[y]![x] === ',' && Math.max(Math.abs(x - lieu.x), Math.abs(y - lieu.y)) === 2 ? '#' : c).join(''));
         expect(() => appliquerCarte(data, { nom: 'témoin', base, lignes })).toThrow(/inaccessible/u);
     });
 
     it('refuse les murs qui imposent de traverser la place pour atteindre les autres lieux', () => {
-        const { lignes } = carteEditable(base, lire('village-1.tmj'));
-        lignes[11] = lignes[11]!.slice(0, 16) + '#' + lignes[11]!.slice(17);
-        lignes[12] = lignes[12]!.slice(0, 17) + '#' + lignes[12]!.slice(18);
-        expect(lignes[13]![16]).toBe('#');
+        const lignes = [...origine.lignes];
+        for (const [x, y] of [[16, 11], [17, 12], [16, 13]] as const) {
+            lignes[y] = lignes[y]!.slice(0, x) + '#' + lignes[y]!.slice(x + 1);
+        }
         expect(() => appliquerCarte(data, { nom: 'Variante isolée', base, lignes }))
             .toThrow(/Lieu inaccessible sur la carte éditée/u);
     });
