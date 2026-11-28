@@ -62,7 +62,7 @@ describe('pipeline Woodpecker', () => {
         // Sélection par impact : H et N0 sortent avant tout navigateur ; N3 (non classé, configuration, cron) = toute la suite.
         expect(g5.commands).toEqual(['|', '*preparer', 'npm run build', '|']);
         expect(g5.body).toMatch(/N3\)\n\s+echo "Niveau N3 : suite complète\."\n\s+npm run test:e2e ;;/);
-        expect(g5.body).toMatch(/N1\|N2\|manuel\)[\s\S]*npx playwright test \$\$SPECS ;;/);
+        expect(g5.body).toMatch(/N1\|N2\|manuel\)[\s\S]*npx playwright test \$\$SPECS --reporter=list ;;/);
         expect(g5.body).toMatch(/\*\) echo "sélection illisible[^\n]*exit 1 ;;/);
         expect(e2e).toMatch(/- event: \[pull_request, manual, cron\]/);
         expect(e2e).toMatch(/depth: 0\n\s+partial: false/);

@@ -82,7 +82,7 @@ steps:
           N1|N2|manuel)
             [ -n "$$SPECS" ] || { echo "sélection $$LEVEL vide inattendue"; exit 1; }
             echo "Niveau $$LEVEL :"; printf '  %s\n' $$SPECS
-            npx playwright test $$SPECS ;;
+            npx playwright test $$SPECS --reporter=list ;;
           N3)
             echo "Niveau N3 : suite complète."
             npm run test:e2e ;;
