@@ -93,12 +93,11 @@
     "sprite-terre-bord-8",
     "sprite-terre-bord-9",
     "sprite-terre-bord-12",
-    "sprite-terre-bord-14",
     "sprite-terre-bord-16",
     "sprite-terre-bord-20",
     "sprite-terre-bord-32",
+    "sprite-terre-bord-48",
     "sprite-terre-bord-64",
-    "sprite-terre-bord-112",
     "sprite-terre-bord-128",
     "sprite-eau-bord-1",
     "sprite-eau-bord-2",
@@ -114,7 +113,13 @@
     "sprite-eau-bord-128",
     "sprite-eau-bord-2-v1",
     "sprite-eau-bord-2-v2",
+    "sprite-eau-bord-6-v2",
     "sprite-eau-bord-8-v1",
-    "sprite-eau-bord-8-v2"
+    "sprite-eau-bord-8-v2",
+    "sprite-eau-bord-9-v1",
+    "sprite-eau-bord-12-v2",
+    "sprite-eau-bord-32-v1",
+    "sprite-eau-bord-64-v1",
+    "sprite-eau-bord-128-v2"
   ]
 }

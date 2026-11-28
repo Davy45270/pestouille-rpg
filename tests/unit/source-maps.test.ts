@@ -21,7 +21,7 @@ const fixtures = [
     ['tour_vents/dungeon', 'Tour des Vents — dungeon', '4b76bf8fb8e0ec35be82ea49ab9bf4ee5e23079f790a1e6b32deac64ccec1c1f', '06d75387d11a14ed4a2b2707d66383d6cce78d4382a4946fc7db2745cc95a2e0'],
     ['tour_vents/overworld', 'Tour des Vents — overworld', 'e512f202c5c723a9b09c513cdafafbc6a5bfe8cb8ae985b1bd26289ad35a2ac9', '443c591e0ea1b00e0b2fad96375b59825c86660048372eef35e5b9547e31771b'],
     ['village_lucioles/dungeon', 'Village des Lucioles — dungeon', '1498d8d621df3018c89df80a14fc326c637f5cd8dabb59fc41dc5adfdd999b22', '0c50d413d0e597ce2f724464f29af6bf146b38b8eb31d6024599ce50349f3a1e', '[E816][E817][E818][E819][E820][E821][E841]'],
-    ['village_lucioles/overworld', 'Village des Lucioles — overworld', 'e55652e5eb13668baeccef7a678fb0bdb16bc99c81fb931994a91da28567848b', '3600fb5cf3d234ec7f7c7cffb1aafbfea1ec79c4ffb2cebdd2b94832befbe5b5', '[E822][E823][E824][E825][E826][E842]'],
+    ['village_lucioles/overworld', 'Village des Lucioles — overworld', 'b4978f53c8a3e888e05e65dfe37e21270ac0e225a7ac9b3f7d82b1373381c23d', '2ddb50d238736a91be26974de3bc4fada5e447e79b9448286397daf7a1f22dea', '[E822][E823][E824][E825][E826][E842]'],
 ] as const;
 const read = (path: string) => readFileSync(new URL(`../../content/maps/${path}`, import.meta.url), 'utf8');
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');

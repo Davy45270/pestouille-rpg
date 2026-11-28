@@ -5016,8 +5016,8 @@
   },
   {
    "fichier": "assets/cartes/tuiles-village.json",
-   "sha256": "cd2aabc624ac87ab1d3a494d6c55c588d53a3fa7d6ad1c762c01a784443f19a3",
-   "octets": 3070,
+   "sha256": "95dcde490c26cbc3799e071e3377722feefb7c991e65560a7981f9136442dc5f",
+   "octets": 3257,
    "origine": [
     "village en tuiles"
    ],
@@ -5042,8 +5042,8 @@
   },
   {
    "fichier": "assets/cartes/tuiles-village.png",
-   "sha256": "5f53a826aa4feba48dada4f258473091c6e4acc0a2f71afe4a5964f00b181dcd",
-   "octets": 4344,
+   "sha256": "102b7974d781109b0d74b9a6fce575193aa31f9db8b1937db6247ba15093473d",
+   "octets": 4591,
    "origine": [
     "village en tuiles"
    ],
@@ -5410,8 +5410,8 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.json",
-   "sha256": "1c7f4f2ff4df4231b47ece80d876c8865440da1931eb889821d09945becbc82d",
-   "octets": 15285,
+   "sha256": "996ddc0d4231acdb1ce80d4d8c6135a21acc50e7d2d4f081696117f16c380a10",
+   "octets": 16054,
    "origine": [
     "village en tuiles"
    ],
@@ -5432,12 +5432,12 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.manifest.json",
-   "sha256": "660349d1c361031e1ab6d1f06dab391e6361f46ab3911ec223e02fc0f9228a34",
-   "octets": 3259,
+   "sha256": "72a4a52b98028ba0121b9d97aa561cec05df730e63db6175d9f946cf072d2cf8",
+   "octets": 3403,
    "origine": [
     "village en tuiles"
    ],
@@ -5458,12 +5458,12 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.png",
-   "sha256": "5f53a826aa4feba48dada4f258473091c6e4acc0a2f71afe4a5964f00b181dcd",
-   "octets": 4344,
+   "sha256": "102b7974d781109b0d74b9a6fce575193aa31f9db8b1937db6247ba15093473d",
+   "octets": 4591,
    "origine": [
     "village en tuiles"
    ],
@@ -5484,7 +5484,7 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "assets/export/cartes/village/arbre.json",
@@ -7114,8 +7114,8 @@
   },
   {
    "fichier": "assets/manifests/cartes/tuiles-village.json",
-   "sha256": "660349d1c361031e1ab6d1f06dab391e6361f46ab3911ec223e02fc0f9228a34",
-   "octets": 3259,
+   "sha256": "72a4a52b98028ba0121b9d97aa561cec05df730e63db6175d9f946cf072d2cf8",
+   "octets": 3403,
    "origine": [
     "village en tuiles"
    ],
@@ -7136,7 +7136,7 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "assets/manifests/cartes/village/arbre.json",
@@ -7758,8 +7758,8 @@
   },
   {
    "fichier": "assets/source/cartes/tuiles-village.decoupe.json",
-   "sha256": "a1668c676b435e0599fc052e2718d066244c2d5fa9ba31d276ff5fa947306ac3",
-   "octets": 21374,
+   "sha256": "5d58140a574035feabcc8a4cb97f9ab59e9a055945def7fa8d8768b80257bca7",
+   "octets": 22443,
    "origine": [
     "village en tuiles"
    ],
@@ -7780,7 +7780,7 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "assets/source/cartes/village/arbre.decoupe.json",
@@ -8516,8 +8516,8 @@
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.json",
-   "sha256": "1c7f4f2ff4df4231b47ece80d876c8865440da1931eb889821d09945becbc82d",
-   "octets": 15285,
+   "sha256": "996ddc0d4231acdb1ce80d4d8c6135a21acc50e7d2d4f081696117f16c380a10",
+   "octets": 16054,
    "origine": [
     "village en tuiles"
    ],
@@ -8538,12 +8538,12 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.png",
-   "sha256": "5f53a826aa4feba48dada4f258473091c6e4acc0a2f71afe4a5964f00b181dcd",
-   "octets": 4344,
+   "sha256": "102b7974d781109b0d74b9a6fce575193aa31f9db8b1937db6247ba15093473d",
+   "octets": 4591,
    "origine": [
     "village en tuiles"
    ],
@@ -8564,7 +8564,7 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 100
+   "cadres": 105
   },
   {
    "fichier": "public/assets/cartes/village/arbre.json",
