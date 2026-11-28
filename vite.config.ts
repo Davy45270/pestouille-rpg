@@ -70,7 +70,10 @@ export default defineConfig({
             // Seules les sorties du bundler ont une empreinte dans leur nom ; les fichiers publics (atlas, cartes) prennent
             // une révision, sinon le précache garde à jamais leur première copie (défaut du plugin : tout `assets/`).
             dontCacheBustURLsMatching: /^assets\/.+\.(?:js|css|woff2)$/, ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
-            // Révisions courtes (8 hex) : le sw.js compte dans le budget des scripts.
-            manifestTransforms: [entrees => ({ manifest: entrees.map(e => ({ ...e, revision: e.revision?.slice(0, 8) ?? null })), warnings: [] })] }
+            // Révisions courtes (8 hex) pour assets/ seulement : le sw.js compte dans le budget des scripts. Les icônes et
+            // le manifeste sont ajoutés une seconde fois par le plugin avec leur révision complète ; deux révisions
+            // différentes pour une URL font refuser tout le précache par Workbox (T22 rouge, pipeline 160).
+            manifestTransforms: [entrees => ({ manifest: entrees.map(e => e.url.startsWith('assets/')
+                ? { ...e, revision: e.revision?.slice(0, 8) ?? null } : e), warnings: [] })] }
     })]
 });
