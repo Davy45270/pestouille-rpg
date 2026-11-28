@@ -105,7 +105,7 @@
       {"id": "potager_recette", "questId": "quest_potager", "afterObjectives": ["objectif_healing_herb"], "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "potager_recette"}
     ]},
     "forest.pond": {"name": "Mare aux spores", "event": {"kind": "battle", "encounter": "veille_des_spores"}},
-    "forest.temple_gate": {"name": "Porte du temple", "dialogueId": "porte_sanctuaire", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}},
+    "forest.temple_gate": {"name": "Porte du temple", "dialogueId": "porte_sanctuaire", "event": {"kind": "talk", "speaker": "Pestouille", "lines": [], "repeatable": true}},
     "temple.parvis": { "name": "Parvis du temple" },
     "temple.hall": {"name": "Grand hall", "questEvents": [
       {"id": "hall_racines", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "hall_racines"},

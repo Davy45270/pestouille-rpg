@@ -131,7 +131,8 @@ function poserGardes(): void {
         const actions = boites('#actions:not(:empty)')[0];
         const zoom = Number.parseFloat(getComputedStyle(interfaceBas).zoom) || 1;
         const ancrage = actions ? actions.top - 4 * zoom : interfaceBas.getBoundingClientRect().bottom;
-        return zone.bottom - ancrage + (Number.parseFloat(style.maxHeight) || 0) * zoom + MARGE_BOUTON;
+        const hauteur = Math.max(Number.parseFloat(style.maxHeight) || 0, Number.parseFloat(style.minHeight) || 0);
+        return zone.bottom - ancrage + hauteur * zoom + MARGE_BOUTON;
     };
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];

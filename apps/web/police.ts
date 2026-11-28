@@ -36,10 +36,10 @@ export function hauteurLigneJournal(journal: HTMLElement): number {
     return hauteur;
 }
 
-/** Le journal montre deux lignes entières, plus sa bordure de 4 px en haut et en bas. */
+/** Le journal réserve quatre lignes, plus sa bordure de 4 px en haut et en bas. */
 export function calerJournal(): void {
     const journal = document.querySelector<HTMLElement>('#journal');
     if (!journal) return;
     const ligne = hauteurLigneJournal(journal);
-    if (ligne > 0) document.body.style.setProperty('--journal-hauteur', `${2 * ligne + 8}px`);
+    if (ligne > 0) document.body.style.setProperty('--journal-hauteur', `${4 * ligne + 8}px`);
 }

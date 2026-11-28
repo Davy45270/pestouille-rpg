@@ -140,6 +140,27 @@ function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, hero
     return g;
 }
 
+function calerParagraphes(journal: HTMLElement, suivreDernier: boolean): void {
+    if (!journal.clientWidth || !journal.lastElementChild) return;
+    const style = getComputedStyle(journal);
+    const zoom = Number.parseFloat(getComputedStyle(journal.parentElement!).zoom) || 1;
+    const bordures = journal.clientTop + Number.parseFloat(style.borderBottomWidth);
+    const budget = Number.parseFloat(style.maxHeight) - bordures;
+    const dernier = journal.lastElementChild.getBoundingClientRect();
+    let hauteur = dernier.height / zoom;
+    for (let p = journal.lastElementChild.previousElementSibling; p; p = p.previousElementSibling) {
+        const candidate = (dernier.bottom - p.getBoundingClientRect().top) / zoom;
+        if (candidate + 1 > budget) break;
+        hauteur = candidate;
+    }
+    // L'arrondi du défilement peut laisser un pixel : l'interligne protège le paragraphe précédent.
+    const taille = `${Math.ceil(hauteur) + bordures + 1}px`;
+    if (journal.style.height !== taille) journal.style.height = taille;
+    const minimum = `${Math.ceil(dernier.height / zoom) + bordures}px`;
+    if (journal.style.minHeight !== minimum) journal.style.minHeight = minimum;
+    if (suivreDernier) journal.scrollTop = journal.scrollHeight;
+}
+
 export class Panel {
     private draft: Draft = { chosen: [], pick: null };
     private fiche: Fiche | undefined;
@@ -170,13 +191,13 @@ export class Panel {
         this.menuButton = menuButton;
         this.menuButton.prepend(spriteImage(menuArt.inventaire));
         this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
-        // Le journal reste calé sur sa dernière ligne quand sa taille change (affiché après coup, polices, bandeaux),
+        // Le journal reste calé sur son dernier paragraphe quand sa taille change (affiché après coup, polices, bandeaux),
         // sauf si le joueur l'a remonté pour relire.
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (journal) {
             let cale = true;
             journal.addEventListener('scroll', () => { cale = journal.scrollTop + journal.clientHeight >= journal.scrollHeight - 2; });
-            const recaler = (): void => { if (cale) journal.scrollTop = journal.scrollHeight; };
+            const recaler = (): void => { calerParagraphes(journal, cale); };
             const observateur = new ResizeObserver(recaler);
             observateur.observe(journal);
             new MutationObserver(() => { for (const p of journal.children) observateur.observe(p); recaler(); })
@@ -224,7 +245,7 @@ export class Panel {
             journal.hidden = false;
             journal.append(...affiches.map(message => node('p', message.line)));
             while (journal.childElementCount > 40) journal.firstElementChild?.remove();
-            journal.scrollTop = journal.scrollHeight;
+            calerParagraphes(journal, true);
             window.clearTimeout(this.repliJournal);
             this.repliJournal = window.setTimeout(() => { journal.hidden = true; }, 5000);
         }

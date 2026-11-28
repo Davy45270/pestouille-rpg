@@ -98,6 +98,16 @@ export function sceneContentErrors(scene: unknown, script: unknown, bundle?: Con
     }
     if (typeof script === 'object' && script !== null) {
         for (const [id, entry] of Object.entries(script)) {
+            const conditions = field(entry, 'conditions');
+            if (typeof conditions === 'object' && conditions !== null) {
+                for (const index of Object.keys(conditions)) {
+                    for (const locale of ['fr', 'en']) {
+                        if (strings(field(entry, locale))[Number(index)] === undefined) {
+                            errors.push(`dialogues/${id}/conditions/${index}: réplique absente (${locale})`);
+                        }
+                    }
+                }
+            }
             const tons = field(entry, 'tons');
             if (typeof tons !== 'object' || tons === null) continue;
             for (const index of Object.keys(tons)) {

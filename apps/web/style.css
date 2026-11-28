@@ -37,8 +37,8 @@ body {
     --bas: max(6px, env(safe-area-inset-bottom));
     --gauche: max(8px, env(safe-area-inset-left));
     --droite: max(8px, env(safe-area-inset-right));
-    /* Deux lignes entières (20 px exacts, sans reste sous le pixel) plus la bordure de 4 px en haut et en bas. */
-    --journal-hauteur: calc(2.5rem + 8px);
+    /* Quatre lignes de texte et la bordure du journal. */
+    --journal-hauteur: calc(5rem + 8px);
     background: var(--fond);
     color: var(--encre);
     font: 1rem/1.3 var(--police);
@@ -384,8 +384,12 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     overflow: auto;
     overflow-wrap: anywhere;
     overscroll-behavior: contain;
+    overflow-anchor: none;
+    scroll-snap-type: y mandatory;
 }
-#journal p { margin: 0; }
+#journal p { margin: 0; scroll-snap-align: start; }
+#journal p + p { margin-top: 3px; }
+#journal p:last-child { scroll-snap-align: end; }
 #etat-sauvegarde { position: absolute; inset: auto var(--droite) calc(var(--bas) + 104px) var(--gauche); }
 .alerte { color: var(--or); background: var(--fond); font-weight: bold; }
 #fiche {

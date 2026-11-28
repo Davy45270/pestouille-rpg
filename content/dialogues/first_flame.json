@@ -1145,15 +1145,22 @@
       "Nox : C'est la porte de la carte. Regarde ces creux : chacun a juste assez de place pour une main ou une patte.",
       "Pestouille : Si je pousse seul, le bois ne bouge pas. Essayons chacun un creux, en même temps.",
       "Une lumière court d'une empreinte à l'autre. Quand la dernière s'allume, les racines s'écartent assez pour laisser passer le groupe.",
-      "La porte ne s'ouvre qu'à un groupe de quatre."
+      "La porte ne s'ouvre qu'à un groupe de quatre.",
+      "Il manque encore {missingMembers}."
     ],
     "en": [
       "A door stands at the end of the trail. Its roots cross four times, at four different heights above the ground.",
       "Nox: It's the door on the map. Look at these hollows. Each is big enough for a hand or a paw.",
       "Pestouille: If I push alone, the wood doesn't move. Let's each try a hollow, all at once.",
       "A light runs from one handprint to the next. When the last lights up, the roots spread far enough for the party to pass.",
-      "The door only opens for a party of four."
-    ]
+      "The door only opens for a party of four.",
+      "Still missing: {missingMembers}."
+    ],
+    "conditions": {
+      "3": {"flag": "party_four", "present": true},
+      "4": {"flag": "party_four", "present": false},
+      "5": {"flag": "party_four", "present": false}
+    }
   },
   "hall_racines": {
     "fr": [
