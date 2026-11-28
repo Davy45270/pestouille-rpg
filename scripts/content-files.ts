@@ -13,6 +13,7 @@ const source = {
     jobs: schemas.sourceJob, quests: schemas.sourceQuest, skills: schemas.sourceSkill
 };
 const files: Record<string, ValidateFunction> = {
+    'echelles.json': schemas.echelles,
     'dialogues/personnages.json': schemas.personnages,
     'v1.0/localisation.json': schemas.sourceLocalisation,
     'v1.0/references.json': schemas.sourceReferences,

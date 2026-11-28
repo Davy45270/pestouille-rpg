@@ -4,7 +4,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import standalone from 'ajv/dist/standalone/index.js';
 
 const schemas = new URL('../packages/content/src/schemas/', import.meta.url);
-const ajv = new Ajv2020({ allErrors: true, strict: true, code: { source: true, esm: true, lines: true } });
+const ajv = new Ajv2020({ allErrors: true, strict: true, inlineRefs: false, code: { source: true, esm: true, lines: true } });
 const exportsByName = {};
 for (const directory of ['', 'v1.0/']) {
     for (const file of readdirSync(new URL(directory, schemas)).sort()) {
