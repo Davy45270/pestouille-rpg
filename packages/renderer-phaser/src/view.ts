@@ -17,6 +17,7 @@ import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './so
 /** Facteur entier des tuiles de 16 px de l'intérieur du temple (A2 : pixels nets). */
 const ECHELLE_TUILES = 2;
 const SOL_VILLAGE = 'village-sol';
+const LISIERE_VILLAGE = 'lisiere';
 const cadrePersonnageVillage = (id: string | number, atlas?: string): string =>
     atlas ? `sprite-${atlas}-${String(id).replace(/^sprite-/u, '')}` : `sprite-${id}`;
 const carteVillageId = 'village_lucioles_overworld';
@@ -850,6 +851,16 @@ export class GameView extends Phaser.Scene {
         const tileset = tiled.getTileset(SOL_VILLAGE)!;
         const sol = tiled.createLayer('sol', tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
         sol.setScale(1).setDepth(-2);
+        // Le décor hors carte suit le cycle de vie de la scène et ne fait pas partie des calques Tiled.
+        const textureSol = this.textures.get(SOL_VILLAGE);
+        if (!textureSol.has(LISIERE_VILLAGE)) {
+            const planche = textureSol.get('__BASE');
+            textureSol.add(SOL_VILLAGE, 0, 0, 0, planche.width, planche.height);
+            const lisiere = tileset.getTileTextureCoordinates(tableVillage.gids.lisiere) as { x: number; y: number };
+            textureSol.add(LISIERE_VILLAGE, 0, lisiere.x, lisiere.y, tiled.tileWidth, tiled.tileHeight);
+        }
+        const lisiereSud = this.add.tileSprite(0, tiled.heightInPixels, tiled.widthInPixels, tiled.tileHeight,
+            SOL_VILLAGE, LISIERE_VILLAGE).setOrigin(0).setDepth(-2);
         const pleins = (tiled.getObjectLayer('decors')?.objects ?? []).map(o => ({
             id: o.name,
             sprite: this.add.sprite(o.x ?? 0, o.y ?? 0, cleDecorVillage(o.name))
@@ -867,13 +878,14 @@ export class GameView extends Phaser.Scene {
             if (!this.reduced && this.anims.exists(animation)) sprite.play(animation);
             return { id: o.name, sprite, lieu: proprieteTiled(o, 'lieu'), locuteur: proprieteTiled(o, 'locuteur') };
         });
-        return { objets: [sol, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite)],
-            sol, pleins, habitants, reduced: this.reduced };
+        return { objets: [sol, lisiereSud, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite)],
+            sol, lisiereSud, pleins, habitants, reduced: this.reduced };
     }
 
     private mondeVillage(s: GameState, map: NonNullable<GameData['maps']>[string], tiled: Phaser.Tilemaps.Tilemap,
         position: GridPosition, action?: GameAction): void {
         this.village ??= this.dessinerVillage(tiled);
+        const { lisiereSud } = this.village;
         const projection = projectionVillage(tiled);
         this.projection = projection;
         const { bounds, point } = projection;
@@ -982,8 +994,11 @@ export class GameView extends Phaser.Scene {
             const cadre = court && hauteurUtile >= 64;
             const haut = cadre ? Math.floor(this.sommetCarte) : 0;
             camera.setViewport(0, haut, width, height - haut);
-            camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true)
-                .setBounds(bounds.left, bounds.top, bounds.width, bounds.height);
+            camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
+            // À la borne sud, le bord de la carte remonte au-dessus de la garde basse.
+            const margeSud = Math.ceil(Math.max(gardeBas / camera.zoom, camera.displayHeight - bounds.height, 0));
+            camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height + margeSud);
+            lisiereSud.setSize(bounds.width, Math.max(1, margeSud)).setVisible(margeSud > 0);
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
             decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
             decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;
