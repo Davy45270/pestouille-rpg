@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import dialogues from '../../content/dialogues/first_flame.json';
+import dialogues from '../../content/dialogues/first_flame.json' with { type: 'json' };
 import { ouvrir, ecran } from './ecrans-outils';
 import { activer } from './outils';
 
