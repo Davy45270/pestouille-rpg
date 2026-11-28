@@ -10482,20 +10482,44 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "pied",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
    "element": "tools/tuiles/palettes/eau.png",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
+  },
+  {
+   "id": "palette-village-eau-foret",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    996,
+    450,
+    1007,
+    458
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "element": "tools/tuiles/palettes/eau-foret.png",
+   "echantillon_sha256": "e4c36b8af87801039bf889c12feff897b160014dc2296030403e83ab81281cd0"
   },
   {
    "id": "palette-village-pont",
@@ -10611,19 +10635,21 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
-    "motif périodique à graine fixe"
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
+    "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-pont",
@@ -10800,19 +10826,21 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
-    "motif périodique à graine fixe"
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
+    "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-v2",
@@ -10821,19 +10849,21 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
-    "motif périodique à graine fixe"
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
+    "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-pave-bord-1",
@@ -12291,20 +12321,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-2",
@@ -12313,20 +12345,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-3",
@@ -12335,20 +12369,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-4",
@@ -12357,20 +12393,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-6",
@@ -12379,20 +12417,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-8",
@@ -12401,20 +12441,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-9",
@@ -12423,20 +12465,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-12",
@@ -12445,20 +12489,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-16",
@@ -12467,20 +12513,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-32",
@@ -12489,20 +12537,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-64",
@@ -12511,20 +12561,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-128",
@@ -12533,20 +12585,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-2-v1",
@@ -12555,20 +12609,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-2-v2",
@@ -12577,20 +12633,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-6-v2",
@@ -12599,20 +12657,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-8-v1",
@@ -12621,20 +12681,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-8-v2",
@@ -12643,20 +12705,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-9-v1",
@@ -12665,20 +12729,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-12-v2",
@@ -12687,20 +12753,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-32-v1",
@@ -12709,20 +12777,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-64-v1",
@@ -12731,20 +12801,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-eau-bord-128-v2",
@@ -12753,20 +12825,22 @@
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
     526,
-    531,
+    528,
     545,
     547
    ],
    "marge": 0,
    "ancre": "centre",
    "transformations": [
-    "centiles de luminance 10, 35, 60, 90",
+    "centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau",
+    "rééquilibrage bleu-vert et désaturation",
     "motif périodique à graine fixe",
+    "Second échantillon d’eau : Pestouille_RPG_Elements_03_Monde_Interface.png [996, 450, 1007, 458]",
     "Liseré de berge : Pestouille_RPG_Maquette_01_Exploration_Combat.png [482, 541, 490, 548]"
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "19aa7b257732df67d4c3c07550547309f90dbf87265c7a27fcc43b3f4734d7da"
+   "echantillon_sha256": "93f58ac57927cc9c119ab35e43ca510a92037b0b83b239694e46142aac671d25"
   },
   {
    "id": "sprite-maison-paysan",

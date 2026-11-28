@@ -5030,6 +5030,10 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     },
     {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
      "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
     },
@@ -5038,12 +5042,12 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 6
+   "cadres": 7
   },
   {
    "fichier": "assets/cartes/tuiles-village.png",
-   "sha256": "102b7974d781109b0d74b9a6fce575193aa31f9db8b1937db6247ba15093473d",
-   "octets": 4591,
+   "sha256": "65dbad23e51557b51523e92b5233ddaf6b92b15ca7f1560bbd2d0cf86743c46e",
+   "octets": 4909,
    "origine": [
     "village en tuiles"
    ],
@@ -5056,6 +5060,10 @@
      "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
     },
     {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
      "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
      "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
     },
@@ -5064,7 +5072,7 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 6
+   "cadres": 7
   },
   {
    "fichier": "assets/export/cartes/personnages-village.json",
@@ -5462,8 +5470,8 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.png",
-   "sha256": "102b7974d781109b0d74b9a6fce575193aa31f9db8b1937db6247ba15093473d",
-   "octets": 4591,
+   "sha256": "65dbad23e51557b51523e92b5233ddaf6b92b15ca7f1560bbd2d0cf86743c46e",
+   "octets": 4909,
    "origine": [
     "village en tuiles"
    ],
@@ -7758,7 +7766,7 @@
   },
   {
    "fichier": "assets/source/cartes/tuiles-village.decoupe.json",
-   "sha256": "5d58140a574035feabcc8a4cb97f9ab59e9a055945def7fa8d8768b80257bca7",
+   "sha256": "b6c257f3f0464a6da1b7b354808e9b4767d07c58d7e126f282b20615f4d86226",
    "octets": 22443,
    "origine": [
     "village en tuiles"
@@ -8542,8 +8550,8 @@
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.png",
-   "sha256": "102b7974d781109b0d74b9a6fce575193aa31f9db8b1937db6247ba15093473d",
-   "octets": 4591,
+   "sha256": "65dbad23e51557b51523e92b5233ddaf6b92b15ca7f1560bbd2d0cf86743c46e",
+   "octets": 4909,
    "origine": [
     "village en tuiles"
    ],

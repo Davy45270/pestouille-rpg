@@ -20,7 +20,8 @@ SAMPLES = {
     'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
     'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (236, 500, 260, 540)),
     'terre': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (482, 541, 490, 548)),
-    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 531, 545, 547)),
+    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 528, 545, 547)),
+    'eau-foret': ('Pestouille_RPG_Elements_03_Monde_Interface.png', (996, 450, 1007, 458)),
     'pont': ('maison_paysan.png', (262, 760, 290, 810)),
     'roche': ('maison_paysan.png', (235, 560, 265, 600)),
 }
@@ -44,9 +45,24 @@ def empreinte(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def palette(image):
-    values = sorted(image.convert('RGB').get_flattened_data(), key=lambda c: .30*c[0] + .59*c[1] + .11*c[2])
-    return [values[int(len(values)*q)] for q in (.10, .35, .60, .90)]
+def centiles(pixels, quantiles):
+    valeurs = sorted(pixels, key=luminance)
+    return [valeurs[int(len(valeurs) * q)] for q in quantiles]
+
+
+def luminance(couleur):
+    r, g, b = couleur
+    return .30 * r + .59 * g + .11 * b
+
+
+def palette_eau(village, foret):
+    pixels = village.get_flattened_data() + foret.get_flattened_data()
+    couleurs = []
+    for r, g, b in centiles(pixels, (.10, .39, .68, .92)):
+        gris = luminance((r, g, b))
+        # Rapproche le bleu du vert, puis réduit la saturation autour de la luminance source.
+        couleurs.append(tuple(round(.58 * gris + .42 * v) for v in (r, (g + b) / 2, g)))
+    return couleurs
 
 
 def hasard(x, y, graine):
@@ -81,6 +97,15 @@ def motif(nom, couleurs, variante):
                 x += w
             y += h
             rang += 1
+    elif nom == 'eau':
+        for y in range(CELL):
+            for x in range(CELL):
+                teinte = b if hasard(x // 4, y // 2, graine) > .72 else a
+                image.putpixel((x, y), (*teinte, 255))
+        for i in range(3):
+            x = 2 + int(9 * hasard(i, 4, graine))
+            y = 2 + i * 4 + int(3 * hasard(i, 7, graine))
+            dessin.line((x, y, x + 1 + i % 2, y), fill=(*(d if i == variante else c), 255))
     elif nom == 'lisiere':
         dessin.rectangle((0, 0, 15, 15), fill=(*a, 255))
     elif nom in ('pont', 'roche'):
@@ -93,11 +118,8 @@ def motif(nom, couleurs, variante):
         for i in range(5 if nom != 'terre' else 3):
             x = 1 + int(11 * hasard(i, 4, graine))
             y = 1 + int(13 * hasard(i, 7, graine))
-            if nom == 'eau':
-                dessin.line((x, y, x + 2 + i % 3, y), fill=(*(d if i == 0 else c), 255))
-            else:
-                dessin.line((x, y, x + 1 + i % 2, y), fill=(*c, 255))
-                dessin.point((x + 1, y - 1), fill=(*(d if i == 0 and variante == 3 else a), 255))
+            dessin.line((x, y, x + 1 + i % 2, y), fill=(*c, 255))
+            dessin.point((x + 1, y - 1), fill=(*(d if i == 0 and variante == 3 else a), 255))
     return image
 
 
@@ -115,7 +137,7 @@ def raccord(lignes, x, y):
     return masque
 
 
-def transition(base, herbe, masque, berge, variante):
+def transition(base, herbe, masque, berge, eau, variante):
     image = base.copy()
     for y in range(CELL):
         for x in range(CELL):
@@ -136,11 +158,17 @@ def transition(base, herbe, masque, berge, variante):
                 image.putpixel((x, y), herbe.getpixel((x, y)))
             elif berge and profondeur < len(berge):
                 image.putpixel((x, y), (*berge[profondeur], 255))
+            elif eau and len(berge) <= profondeur < len(berge) + 5:
+                teinte = eau[2] if profondeur < len(berge) + 2 else eau[1]
+                if base.getpixel((x, y)) != (*eau[3], 255):
+                    image.putpixel((x, y), (*teinte, 255))
     return image
 
 
 def tuiles(echantillons, lignes):
-    couleurs = {nom: palette(image) for nom, image in echantillons.items()}
+    eau = palette_eau(echantillons['eau'], echantillons['eau-foret'])
+    couleurs = {nom: eau if nom == 'eau' else centiles(echantillons[nom].get_flattened_data(), (.10, .35, .60, .90))
+                for nom in SAMPLES if nom != 'eau-foret'}
     couleurs['lisiere'] = couleurs['herbe']
     images = {nom: motif(nom, pal, 0) for nom, pal in couleurs.items()}
     for nom, nombre in VARIANTES.items():
@@ -166,12 +194,13 @@ def tuiles(echantillons, lignes):
                 cles.append(f'{nom}-v{variante}' if variante else nom)
     for nom, valeurs in masques.items():
         terre = couleurs['terre']
-        berge = (terre[2], terre[1], terre[0]) if nom == 'eau' else None
+        teintes_eau = eau if nom == 'eau' else None
+        berge = (terre[2], terre[1], terre[0]) if teintes_eau else None
         for masque in sorted(valeurs):
-            images[f'{nom}-bord-{masque}'] = transition(images[nom], images['herbe'], masque, berge, 0)
+            images[f'{nom}-bord-{masque}'] = transition(images[nom], images['herbe'], masque, berge, teintes_eau, 0)
         for _, masque, variante in sorted(v for v in variantes_bord if v[0] == nom):
             images[f'{nom}-bord-{masque}-v{variante}'] = transition(
-                images[f'{nom}-v{variante}'], images['herbe'], masque, berge, variante)
+                images[f'{nom}-v{variante}'], images['herbe'], masque, berge, teintes_eau, variante)
     planche = Image.new('RGBA', (CELL * len(images), CELL))
     for i, image in enumerate(images.values()):
         planche.paste(image, (i * CELL, 0))
@@ -358,6 +387,10 @@ def generer(palettes):
                        for nom in table['gids']]
     for provenance in provenances_sol:
         provenance.pop('element')
+        if provenance['id'].startswith('sprite-eau'):
+            foret = par_motif['eau-foret']
+            provenance['transformations'] = [*provenance['transformations'],
+                                              f"Second échantillon d’eau : {foret['planche']} {foret['boite']}"]
         if provenance['id'].startswith('sprite-eau-bord-'):
             terre = par_motif['terre']
             provenance['transformations'] = [*provenance['transformations'],
@@ -432,8 +465,11 @@ def main():
             dest = Path(f'tools/tuiles/palettes/{nom}.png')
             with Image.open(source) as image:
                 (ROOT / dest).write_bytes(png(image.convert('RGB').crop(box)))
+            transformations = ['centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau',
+                               'rééquilibrage bleu-vert et désaturation'] if nom.startswith('eau') else [
+                                   'centiles de luminance 10, 35, 60, 90']
             e = origine(f'palette-village-{nom}', source, box, DELIVERY / 'tuiles-village.png',
-                        ['centiles de luminance 10, 35, 60, 90', 'motif périodique à graine fixe'])
+                        [*transformations, 'motif périodique à graine fixe'])
             e['element'] = str(dest)
             e['echantillon_sha256'] = empreinte(ROOT / dest)
             palettes.append(e)
