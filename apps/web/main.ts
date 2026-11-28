@@ -431,6 +431,12 @@ function dispatch(action: GameAction): boolean {
         return Boolean(state && locuteursVillage(state, data)?.includes(locuteur));
     } : undefined;
     if (state === previous) { panel.log(journal, visible); return false; }
+    if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
+        if (noterGeste('move')) {
+            const tutoriel = document.querySelector<HTMLDetailsElement>('[data-tutoriel]');
+            if (tutoriel) tutoriel.open = false;
+        }
+    }
     const suivant = state;
     const p = data.presentation;
     const souffle = ready && previous.battle && p && ciblesSouffle(action, r.events, p.leader, p.breath).length > 0;
