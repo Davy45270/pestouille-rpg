@@ -1518,7 +1518,7 @@ return errors === 0;
 validate53.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 export const dialogues = validate54;
-const schema21 = {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,"patternProperties":{"^[a-z][a-z0-9_-]{2,63}$":{"type":"object","additionalProperties":false,"required":["fr","en"],"properties":{"fr":{"$ref":"#/$defs/lines"},"en":{"$ref":"#/$defs/lines"},"tons":{"type":"object","propertyNames":{"pattern":"^(0|[1-9][0-9]*)$"},"additionalProperties":{"enum":["joie","mefiance","surprise","colere","bouderie","sommeil"]}}}}},"$defs":{"lines":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}}};
+const schema21 = {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,"patternProperties":{"^[a-z][a-z0-9_-]{2,63}$":{"type":"object","additionalProperties":false,"required":["fr","en"],"properties":{"fr":{"$ref":"#/$defs/lines"},"en":{"$ref":"#/$defs/lines"},"conditions":true,"tons":{"type":"object","propertyNames":{"pattern":"^(0|[1-9][0-9]*)$"},"additionalProperties":{"enum":["joie","mefiance","surprise","colere","bouderie","sommeil"]}}}}},"$defs":{"lines":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}}};
 const pattern13 = new RegExp("^(0|[1-9][0-9]*)$", "u");
 const schema22 = {"type":"array","minItems":1,"items":{"type":"string","minLength":1}};
 
@@ -1634,7 +1634,7 @@ vErrors.push(err2);
 errors++;
 }
 for(const key2 in data0){
-if(!(((key2 === "fr") || (key2 === "en")) || (key2 === "tons"))){
+if(!((((key2 === "fr") || (key2 === "en")) || (key2 === "conditions")) || (key2 === "tons"))){
 const err3 = {instancePath:instancePath+"/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"),schemaPath:"#/patternProperties/%5E%5Ba-z%5D%5Ba-z0-9_-%5D%7B2%2C63%7D%24/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err3];

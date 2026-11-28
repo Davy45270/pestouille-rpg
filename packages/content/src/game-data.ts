@@ -30,7 +30,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { solveMap, statsAt, walkingRoute, type BossDef, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { solveMap, statsAt, walkingRoute, type BossDef, type DialogueCondition, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
@@ -193,7 +193,7 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
 }
 
 type Locale = 'fr' | 'en';
-const dictionary: Readonly<Record<string, Readonly<Record<Locale, readonly string[]> & { tons?: Readonly<Record<string, string>> }>>> = dialogues;
+const dictionary: Readonly<Record<string, Readonly<Record<Locale, readonly string[]> & { tons?: Readonly<Record<string, string>>; conditions?: Readonly<Record<string, DialogueCondition>> }>>> = dialogues;
 
 function freezeData<T>(value: T): T {
     if (value !== null && typeof value === 'object') {
@@ -258,6 +258,9 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     };
     function localizedEvent(event: NodeEvent, dialogueIds: readonly string[]): NodeEvent {
         const localized = dialogueIds.length === 0 ? event : { ...event, lines: dialogueIds.flatMap(localizedLines) };
+        // Répliques conditionnées : dialogue seul de son événement (contrôlé par validate.ts), indices inchangés.
+        const conditions = dictionary[dialogueIds[0] ?? '']?.conditions;
+        if (localized.kind === 'talk' && conditions) localized.conditions = conditions;
         if (localized.kind === 'join' && localized.jobDialogues) {
             return { ...localized, jobLines: Object.fromEntries(Object.entries(localized.jobDialogues).map(
                 ([job, id]) => [job, localizedLines(id)])) };
@@ -300,6 +303,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     const { presentation, onboarding } = scene;
     const { intro, tutorial } = onboarding;
     const data: GameData = {
+        langue: locale,
         dialogueTones,
         presentation: { ...presentation, bossWarning: presentation.bossWarning[locale] },
         onboarding: {

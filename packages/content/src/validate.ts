@@ -96,8 +96,29 @@ export function sceneContentErrors(scene: unknown, script: unknown, bundle?: Con
     if (!checkDialogues(script)) for (const error of checkDialogues.errors ?? []) {
         errors.push(`dialogues${error.instancePath}: ${error.message ?? ''}`);
     }
+    // Les répliques conditionnées ne sont résolues que pour un dialogue seul dans son événement (game-data.ts).
+    for (const node of Object.values(field(scene, 'nodes') ?? {})) {
+        const ids = strings(field(node, 'dialogueIds'));
+        for (const id of ids.length > 1 ? ids : []) {
+            if (field(field(script, id), 'conditions') !== undefined) errors.push(`dialogues/${id}/conditions: dialogue non seul`);
+        }
+    }
     if (typeof script === 'object' && script !== null) {
         for (const [id, entry] of Object.entries(script)) {
+            const conditions = field(entry, 'conditions');
+            if (typeof conditions === 'object' && conditions !== null) {
+                // Forme vérifiée ici plutôt que par le schéma : le validateur compilé reste léger dans les scripts livrés.
+                for (const [index, condition] of Object.entries(conditions)) {
+                    if (!/^(0|[1-9][0-9]*)$/.test(index) || typeof condition !== 'string' || !/^!?[a-z][a-z0-9_-]{2,63}$/.test(condition)) {
+                        errors.push(`dialogues/${id}/conditions/${index}: condition invalide (drapeau ou !drapeau)`);
+                    }
+                    for (const locale of ['fr', 'en']) {
+                        if (strings(field(entry, locale))[Number(index)] === undefined) {
+                            errors.push(`dialogues/${id}/conditions/${index}: réplique absente (${locale})`);
+                        }
+                    }
+                }
+            }
             const tons = field(entry, 'tons');
             if (typeof tons !== 'object' || tons === null) continue;
             for (const index of Object.keys(tons)) {

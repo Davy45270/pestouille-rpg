@@ -59,6 +59,7 @@ let saveVersion = 0;
 let walking = false;
 let travel = 0;
 let joystick: Dir | undefined;
+let directionBloquee: Dir | undefined;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let montrerRejeu: (() => void) | undefined;
 let dialogueRejeu: (() => void) | undefined;
@@ -113,15 +114,17 @@ view.apresRendu = vue => {
 const MARGE_BOUTON = 32;
 const gardes = document.querySelector<HTMLElement>('#gardes')!;
 function poserGardes(): void {
-    const boites = (sel: string) => Array.from(document.querySelectorAll(sel))
-        .filter(e => (e as HTMLElement).checkVisibility() && e.getBoundingClientRect().width > 0)
-        .map(e => e.getBoundingClientRect());
+    const boites = (sel: string, visibles = true) => Array.from(document.querySelectorAll(sel))
+        .filter(e => e.checkVisibility({ visibilityProperty: visibles }))
+        .map(e => e.getBoundingClientRect())
+        .filter(r => r.width > 0 && r.height > 0);
     const union = (r: DOMRect[]) => r.length ? {
         left: Math.min(...r.map(b => b.left)), right: Math.max(...r.map(b => b.right)),
         top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
     } : undefined;
     // Le journal réserve sa hauteur maximale : ses lignes arrivent une à une, et la caméra ne doit pas bouger à chacune.
-    const journalReserve = (): DOMRect[] => boites('#journal').map(r => {
+    // Le journal replié (visibility) garde aussi sa réserve.
+    const journalReserve = (): DOMRect[] => boites('#journal', false).map(r => {
         const max = Number.parseFloat(getComputedStyle(document.querySelector('#journal')!).maxHeight);
         const haut = Number.isFinite(max) ? Math.max(r.height, max) : r.height;
         return new DOMRect(r.left, r.bottom - haut, r.width, haut);
@@ -266,7 +269,9 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
             // Un seul pas se marche ; la pose de trajet est réservée aux déplacements plus longs.
             view.etapeTrajet = unPas ? 0 : index + 1;
             const avance = dispatch(action);
-            if (state?.battle || (!avance && !continu)) break;
+            // Un pas bloqué arrête aussi le glisser : un seul « Passage fermé. » par geste et par direction.
+            if (!avance && continu) directionBloquee = joystick;
+            if (state?.battle || !avance) break;
             if (continu || !options.mouvementReduit) {
                 const reste = Math.max(0, STEP_MS - (performance.now() - debutPas));
                 await new Promise<void>(resolve => { window.setTimeout(resolve, reste); });
@@ -285,8 +290,10 @@ function peutToucher(): boolean {
 }
 
 function glisser(direction?: Dir): void {
+    // Sans direction, le geste est fini ou revenu au point de départ : la direction bloquée est oubliée.
+    if (direction !== directionBloquee) directionBloquee = undefined;
     joystick = direction;
-    if (!direction || walking || !peutToucher() || state?.battle) return;
+    if (!direction || direction === directionBloquee || walking || !peutToucher() || state?.battle) return;
     view.marquerCase();
     delete document.body.dataset.cible;
     void follow(() => state && joystick && commandeDirection(state, data, joystick), true);

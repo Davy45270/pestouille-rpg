@@ -140,6 +140,23 @@ function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, hero
     return g;
 }
 
+/** Hauteur du journal en paragraphes entiers (les plus récents qui tiennent), puis calage sur le dernier. */
+function calerParagraphes(journal: HTMLElement, suivreDernier: boolean): void {
+    const dernier = journal.lastElementChild;
+    if (!journal.clientWidth || !dernier) return;
+    const z = Number.parseFloat(getComputedStyle(journal.parentElement!).zoom) || 1;
+    const bordures = journal.offsetHeight - journal.clientHeight;
+    const max = Number.parseFloat(getComputedStyle(journal).maxHeight) - bordures - 1;
+    const bas = dernier.getBoundingClientRect().bottom;
+    const hauteur = (p: Element): number => (bas - p.getBoundingClientRect().top) / z;
+    let haut: Element = dernier;
+    for (let p = dernier.previousElementSibling; p && hauteur(p) <= max; p = p.previousElementSibling) haut = p;
+    // L'arrondi du défilement peut laisser un pixel : l'interligne protège le paragraphe précédent.
+    journal.style.height = `${Math.ceil(hauteur(haut)) + bordures + 1}px`;
+    journal.style.minHeight = `${Math.ceil(hauteur(dernier)) + bordures}px`;
+    if (suivreDernier) journal.scrollTop = journal.scrollHeight;
+}
+
 export class Panel {
     private draft: Draft = { chosen: [], pick: null };
     private fiche: Fiche | undefined;
@@ -152,6 +169,7 @@ export class Panel {
     private groupeReplie = false;
     private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
+    private repli: number | undefined;
     private opener: HTMLElement | undefined;
     private readonly menu: HTMLElement;
     private readonly menuButton: HTMLButtonElement;
@@ -169,13 +187,13 @@ export class Panel {
         this.menuButton = menuButton;
         this.menuButton.prepend(spriteImage(menuArt.inventaire));
         this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
-        // Le journal reste calé sur sa dernière ligne quand sa taille change (affiché après coup, polices, bandeaux),
+        // Le journal reste calé sur son dernier paragraphe quand sa taille change (affiché après coup, polices, bandeaux),
         // sauf si le joueur l'a remonté pour relire.
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (journal) {
             let cale = true;
             journal.addEventListener('scroll', () => { cale = journal.scrollTop + journal.clientHeight >= journal.scrollHeight - 2; });
-            const recaler = (): void => { if (cale) journal.scrollTop = journal.scrollHeight; };
+            const recaler = (): void => { calerParagraphes(journal, cale); };
             const observateur = new ResizeObserver(recaler);
             observateur.observe(journal);
             new MutationObserver(() => { for (const p of journal.children) observateur.observe(p); recaler(); })
@@ -199,6 +217,7 @@ export class Panel {
         this.timer = undefined;
         this.messages.length = 0;
         this.tutorielOuvert = undefined;
+        window.clearTimeout(this.repli);
         this.root.querySelector('#journal')?.replaceChildren();
         this.root.querySelector('#aide')?.replaceChildren();
     }
@@ -213,9 +232,15 @@ export class Panel {
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (!journal) return;
         const lines = this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1);
-        for (const message of lines) if (message.visible?.() ?? true) journal.append(node('p', message.line));
+        for (const message of lines) if (message.visible?.() ?? true) {
+            journal.append(node('p', message.line));
+            delete journal.dataset.replie;
+            // Replié (visibility) plutôt que retiré, 5 s après le dernier message : la caméra garde sa réserve.
+            window.clearTimeout(this.repli);
+            this.repli = window.setTimeout(() => { journal.dataset.replie = ''; }, 5000);
+        }
         while (journal.childElementCount > 40) journal.firstElementChild?.remove();
-        journal.scrollTop = journal.scrollHeight;
+        calerParagraphes(journal, true);
         if (this.messages.length) this.timer = window.setTimeout(() => { this.flushMessages(); }, this.options.messages);
     }
 
