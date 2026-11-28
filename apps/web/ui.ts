@@ -169,8 +169,8 @@ export class Panel {
     private groupeReplie = false;
     private groupeDetaille = false;
     private journalTimer: number | undefined;
-    private readonly journalButton = document.querySelector<HTMLButtonElement>('#ouvrir-journal')!;
-    private readonly journal = document.querySelector<HTMLElement>('#journal')!;
+    private readonly journalButton = document.querySelector<HTMLButtonElement>('#ouvrir-journal');
+    private readonly journal: HTMLElement | null;
     private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
     private opener: HTMLElement | undefined;
@@ -192,10 +192,16 @@ export class Panel {
         this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
         // Le journal reste calé sur son dernier paragraphe quand sa taille change (affiché après coup, polices, bandeaux),
         // sauf si le joueur l'a remonté pour relire.
-        const journal = this.journal;
-        this.journalButton.addEventListener('click', () => {
-            this.afficherJournal(journal.hasAttribute('data-replie'));
-        });
+        const journal = this.journal = root.querySelector<HTMLElement>('#journal');
+        if (!journal) return;
+        if (this.journalButton) {
+            this.journalButton.addEventListener('click', () => {
+                this.afficherJournal(journal.hasAttribute('data-replie'));
+            });
+        } else {
+            journal.removeAttribute('data-replie');
+            journal.tabIndex = 0;
+        }
         let cale = true;
         journal.addEventListener('scroll', () => { cale = journal.scrollTop + journal.clientHeight >= journal.scrollHeight - 2; });
         const recaler = (): void => { calerParagraphes(journal, cale); };
@@ -206,15 +212,17 @@ export class Panel {
     }
 
     private afficherJournal(ouvert: boolean): void {
+        const { journal, journalButton } = this;
+        if (!journal || !journalButton) return;
         window.clearTimeout(this.journalTimer);
-        this.journal.toggleAttribute('data-replie', !ouvert);
-        this.journal.tabIndex = ouvert || this.journalButton.hidden ? 0 : -1;
-        this.journalButton.setAttribute('aria-expanded', String(ouvert));
+        journal.toggleAttribute('data-replie', !ouvert);
+        journal.tabIndex = ouvert || journalButton.hidden ? 0 : -1;
+        journalButton.setAttribute('aria-expanded', String(ouvert));
         if (ouvert) {
-            this.journal.scrollTop = this.journal.scrollHeight;
+            journal.scrollTop = journal.scrollHeight;
             this.journalTimer = window.setTimeout(() => { this.afficherJournal(false); }, 4000);
-        } else if (!this.journalButton.hidden && document.activeElement === this.journal) {
-            this.journalButton.focus();
+        } else if (!journalButton.hidden && document.activeElement === journal) {
+            journalButton.focus();
         }
     }
 
@@ -235,7 +243,7 @@ export class Panel {
         this.messages.length = 0;
         this.tutorielOuvert = undefined;
         this.afficherJournal(false);
-        this.journal.replaceChildren();
+        this.journal?.replaceChildren();
         this.root.querySelector('#aide')?.replaceChildren();
     }
 
@@ -245,6 +253,7 @@ export class Panel {
     }
 
     log(lines: readonly string[], visible?: (line: string) => boolean): void {
+        if (!this.journal) return;
         this.messages.push(...lines.map(line => ({ line, ...(visible ? { visible: () => visible(line) } : {}) })));
         if (this.timer === undefined) this.flushMessages();
     }
@@ -252,6 +261,7 @@ export class Panel {
     private flushMessages(): void {
         this.timer = undefined;
         const journal = this.journal;
+        if (!journal) return;
         const lines = (this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1))
             .filter(message => message.visible?.() ?? true);
         if (lines.length) this.afficherJournal(true);
@@ -342,9 +352,12 @@ export class Panel {
 
         this.hud(s, d, humeur);
         this.combattants(s, d);
-        this.journalButton.hidden = Boolean(s.battle || s.finished);
-        if (this.journalButton.hidden) this.journal.tabIndex = 0;
-        else if (this.journal.hasAttribute('data-replie')) this.journal.tabIndex = -1;
+        const { journal, journalButton } = this;
+        if (journalButton) journalButton.hidden = !journal || Boolean(s.battle || s.finished);
+        if (journal) {
+            journal.hidden = false;
+            journal.tabIndex = journalButton?.hidden === false && journal.hasAttribute('data-replie') ? -1 : 0;
+        }
         this.renderActions(s, d);
         this.renderTutoriel(s, d);
         const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
