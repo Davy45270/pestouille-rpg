@@ -84,6 +84,14 @@ export async function feuilleE2e(page: Page, css: string): Promise<() => Promise
 
 export interface BoiteSprite { x: number; y: number; width: number; height: number }
 
+interface VueLocuteur {
+    locuteur: string;
+    dansLaVue: boolean;
+    ancrage: { x: number; y: number };
+    vue: BoiteSprite;
+    boite: BoiteSprite;
+}
+
 export interface CrochetTest {
     souffle(): { cadre: string; depart: { x: number; y: number }; arrivee: { x: number; y: number }; cible: string }[];
     largeurLogique: number;
@@ -108,6 +116,8 @@ export interface CrochetTest {
     } | null;
     pixelsVillage(): { id: string; genre: string; gid?: number; x: number; y: number; width: number; height: number; textureWidth: number; textureHeight: number }[];
     locuteursVillage(): string[];
+    locuteurDansLaVue(locuteur: string): VueLocuteur | null;
+    vueAvantDialogue(): VueLocuteur | null;
     textureExiste(cle: string): boolean;
     // Carte éditée (« Jouer » de l'éditeur) : relief appliqué par le moteur, carte où se tient le groupe.
     carte(): { nom: string; base: string; terrain: string[]; carteCourante: string | null; pret: boolean } | null;

@@ -267,6 +267,19 @@ export class GameView extends Phaser.Scene {
         return this.village?.habitants.flatMap(({ locuteur, sprite }) => locuteur && this.spriteCamera(sprite) ? [locuteur] : []) ?? [];
     }
 
+    locuteurDansLaVue(locuteur: string) {
+        const sprite = this.village?.habitants.find(habitant => habitant.locuteur === locuteur && habitant.sprite.visible)?.sprite;
+        if (!sprite) return null;
+        const champ = this.cameras.main.worldView;
+        const { x, y, width, height } = sprite.getBounds();
+        const ancrage = { x: sprite.x, y: sprite.y };
+        return {
+            locuteur, ancrage, dansLaVue: champ.contains(ancrage.x, ancrage.y),
+            vue: { x: champ.x, y: champ.y, width: champ.width, height: champ.height },
+            boite: { x, y, width, height }
+        };
+    }
+
     textureExiste(cle: string): boolean {
         return this.textures.exists(cle);
     }

@@ -62,6 +62,7 @@ let joystick: Dir | undefined;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let montrerRejeu: (() => void) | undefined;
 let dialogueRejeu: (() => void) | undefined;
+let vueAvantDialogue: ReturnType<GameView['locuteurDansLaVue']> = null;
 let travelStart: number | undefined;
 const panneau = document.querySelector<HTMLElement>('#panneau')!;
 const scene = document.querySelector<HTMLElement>('#scene')!;
@@ -556,6 +557,10 @@ async function boot(): Promise<void> {
         const { pose } = variante;
         const replay = preparerRejeuVisuel(variante, data);
         state = replay.state;
+        const horsChamp = etape === 'dialogue' && params.get('hors-champ') === '1';
+        const position = horsChamp ? gridPosition(state, data) : undefined;
+        // Rejeu de cadrage : placer le meneur au sud-est, loin de l'appel d'Églantine.
+        if (position) state = { ...state, grid: { ...position, at: { x: 29, y: 22 } } };
         const animation = replay.animation;
         if (animation) {
             montrerRejeu = () => {
@@ -587,7 +592,13 @@ async function boot(): Promise<void> {
                 break;
             case 'dialogue': {
                 const instant = state;
-                dialogueRejeu = () => { panel.ouvrir('dialogue', instant, data); };
+                dialogueRejeu = () => {
+                    if (horsChamp) {
+                        const { event } = currentDialogue(instant, data);
+                        if (event?.kind === 'talk' && event.speaker) vueAvantDialogue = view.locuteurDansLaVue(event.speaker);
+                    }
+                    panel.ouvrir('dialogue', instant, data);
+                };
                 break;
             }
             case 'victoire':
@@ -713,6 +724,8 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     carteRefusee: () => carteRefusee ?? null,
     pixelsVillage: () => ready ? view.pixelsVillage().map(m => ({ ...m, ...versClient(m) })) : [],
     locuteursVillage: () => ready ? view.locuteursVillage().map(nom => nom.toLowerCase().replace('églantine', 'eglantine')) : [],
+    locuteurDansLaVue: (locuteur: string) => ready ? view.locuteurDansLaVue(locuteur) : null,
+    vueAvantDialogue: () => vueAvantDialogue,
     textureExiste: (cle: string) => ready && view.textureExiste(cle),
     grilleEcran, echelles,
     caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
