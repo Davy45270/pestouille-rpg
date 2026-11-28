@@ -918,6 +918,11 @@ body:is([data-mode="exploration"], [data-mode="enigme"]) {
     #hud .membre > strong {
         display: block;
         grid-area: 2 / 1 / auto / -1;
+        position: relative;
+        color: white;
+        background: var(--voile-hud);
+        /* Couvre la boîte typographique de Nunito sans ajouter de hauteur à la carte. */
+        box-shadow: 0 0 0 2px var(--voile-hud);
         text-align: center;
     }
     @media (max-width: 439px) {
