@@ -1,6 +1,6 @@
 // La scène affiche uniquement des illustrations livrées et lit l'état produit par le moteur.
 import Phaser from 'phaser';
-import { blockTile, canEnter, solved, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
+import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, gridProjection, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
@@ -626,9 +626,10 @@ export class GameView extends Phaser.Scene {
         } : undefined;
         // Hauteur à tenir : la file entière et la case devant Pestouille.
         const hauteurFile = cadreFile ? cadreFile.bas - cadreFile.haut : 0;
-        // Énigme de blocs en cours (captures du 28/11) : le groupe se replie sur le meneur. Seul Pestouille est affiché, les
-        // pieds au centre de la case de l'énigme, à l'échelle de l'exploration ; les suiveurs reviennent à la sortie.
-        const enigme = s.puzzle?.kind === 'blocks' && !solved(s.puzzle) ? s.puzzle : undefined;
+        // Énigme de blocs (captures du 28/11) : tant que l'incrustation est affichée, résolue ou non, le groupe se replie sur
+        // le meneur. Seul Pestouille est affiché, les pieds au centre de la case de l'énigme, à l'échelle de l'exploration ;
+        // les suiveurs reviennent hors de la salle.
+        const enigme = s.puzzle?.kind === 'blocks' ? s.puzzle : undefined;
         const ancre = enigme && this.gameData.mapLocations?.[s.node]?.at;
         const surCase = enigme && ancre ? (() => {
             const [cx, cy] = point(blockTile(ancre, ...enigme.player));
