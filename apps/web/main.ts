@@ -1,4 +1,4 @@
-import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
+import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
@@ -61,6 +61,7 @@ let travel = 0;
 let joystick: Dir | undefined;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let montrerRejeu: (() => void) | undefined;
+let dialogueRejeu: (() => void) | undefined;
 let travelStart: number | undefined;
 const panneau = document.querySelector<HTMLElement>('#panneau')!;
 const scene = document.querySelector<HTMLElement>('#scene')!;
@@ -76,6 +77,7 @@ const view = new GameView(data, playableTiledMaps, () => {
         actions.inert = true;
     } else if (montrerRejeu) montrerRejeu();
     else view.render(state);
+    dialogueRejeu?.();
     placerRejeu();
     // Les gardes mesurées avant le démarrage de la scène n'ont pas encore atteint la caméra : tout de suite, avant
     // « prêt », pour que la scène ne saute pas d'une rangée sous le premier toucher.
@@ -156,8 +158,8 @@ function poserGardes(): void {
     }));
     // Avant le démarrage de la scène, pas de caméra : les gardes seules, la vue les recevra au rendu suivant.
     if (!ready) return;
-    const camera = view.cameras.main, canevas = view.game.canvas.getBoundingClientRect();
-    const k = canevas.height > 0 ? camera.height / canevas.height : 1;
+    const canevas = view.game.canvas.getBoundingClientRect();
+    const k = canevas.height > 0 ? view.scale.gameSize.height / canevas.height : 1;
     // Quelques pixels de plus : la case du bord sort franchement de la garde.
     view.poserMarges(haut ? (haut + 8) * k : 0, bas ? (bas + 8) * k : 0);
 }
@@ -184,8 +186,9 @@ scene.append(viseur);
 view.surViseur = v => {
     viseur.hidden = !v;
     if (!v) return;
-    const camera = view.cameras.main, rect = view.game.canvas.getBoundingClientRect(), cadre = scene.getBoundingClientRect();
-    const sx = rect.width / camera.width, sy = rect.height / camera.height;
+    const rect = view.game.canvas.getBoundingClientRect(), cadre = scene.getBoundingClientRect();
+    const { width, height } = view.scale.gameSize;
+    const sx = rect.width / width, sy = rect.height / height;
     const r = Math.max(10, v.rayon * Math.min(sx, sy));
     viseur.dataset.ok = String(v.ok);
     Object.assign(viseur.style, {
@@ -193,7 +196,14 @@ view.surViseur = v => {
         width: `${2 * r}px`, height: `${2 * r}px`
     });
 };
-const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic, etape ? undefined : terminerGeste);
+function locuteursVillage(s: GameState, d: GameData): string[] | undefined {
+    const position = gridPosition(s, d);
+    if (s.battle || position?.mapId !== d.mapLocations?.['village.place']?.mapId) return undefined;
+    return [...s.party.map(member => member.name), ...(ready ? view.locuteursVillage() : [])];
+}
+const panel = new Panel(panneau, apply, moveDirection, lancerIntroduction, options, configure, diagnostic,
+    etape ? undefined : terminerGeste, locuteursVillage);
+view.surCadreVillage = () => { panel.actualiserPresenceDialogue(); };
 
 function configure(next: Options): void {
     options = next;
@@ -216,8 +226,8 @@ function configure(next: Options): void {
 function draw(): void {
     if (!state) return;
     delete panneau.dataset.souffle;
-    panel.render(state, data);
     if (ready) view.render(state);
+    panel.render(state, data);
 }
 
 function apply(action: GameAction): void {
@@ -280,10 +290,10 @@ function glisser(direction?: Dir): void {
 
 function versCanevas(point: TilePoint): TilePoint {
     const rect = view.game.canvas.getBoundingClientRect();
-    const camera = view.cameras.main;
+    const { width, height } = view.scale.gameSize;
     return {
-        x: (point.x - rect.left) * camera.width / rect.width,
-        y: (point.y - rect.top) * camera.height / rect.height
+        x: (point.x - rect.left) * width / rect.width,
+        y: (point.y - rect.top) * height / rect.height
     };
 }
 
@@ -305,8 +315,7 @@ function caseEcran(x: number, y: number): TilePoint | null {
 
 function versClient(box: { x: number; y: number; width: number; height: number }) {
     const rect = view.game.canvas.getBoundingClientRect();
-    const camera = view.cameras.main;
-    const sx = rect.width / camera.width, sy = rect.height / camera.height;
+    const sx = rect.width / view.scale.gameSize.width, sy = rect.height / view.scale.gameSize.height;
     return { x: rect.left + box.x * sx, y: rect.top + box.y * sy, width: box.width * sx, height: box.height * sy };
 }
 
@@ -412,13 +421,16 @@ function dispatch(action: GameAction): boolean {
     const r = step(state, data, action);
     state = r.state;
     const journal = [...narrate(r.events, data), ...r.lines];
-    if (state === previous) { panel.log(journal); return false; }
-    if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
-        if (noterGeste('move')) {
-            const tutoriel = document.querySelector<HTMLDetailsElement>('[data-tutoriel]');
-            if (tutoriel) tutoriel.open = false;
-        }
-    }
+    const narrationVillage = locuteursVillage(state, data) !== undefined;
+    const visible = narrationVillage ? (line: string): boolean => {
+        const separateur = line.indexOf(':');
+        if (separateur < 0) return true;
+        const locuteur = line.slice(0, separateur).trim();
+        if (data.speakerIds?.[locuteur] === undefined) return true;
+        // Les répliques sont espacées dans le journal. Vérifier le cadre lorsque chacune paraît.
+        return Boolean(state && locuteursVillage(state, data)?.includes(locuteur));
+    } : undefined;
+    if (state === previous) { panel.log(journal, visible); return false; }
     const suivant = state;
     const p = data.presentation;
     const souffle = ready && previous.battle && p && ciblesSouffle(action, r.events, p.leader, p.breath).length > 0;
@@ -433,10 +445,10 @@ function dispatch(action: GameAction): boolean {
             view.render(state, undefined, r.events);
         } });
     } else delete panneau.dataset.souffle;
-    panel.log(journal);
     const humeur = action.type === 'rest' ? 'sommeil' : r.events.some(event => event.type === 'defeat') ? 'bouderie' : undefined;
-    panel.render(suivant, data, humeur);
     if (ready && !souffle) view.render(suivant, action, r.events);
+    panel.log(journal, visible);
+    panel.render(suivant, data, humeur);
     if (!wasFinished && suivant.finished) panel.ouvrir('victoire', suivant, data);
     if (ready && !state.battle && gridPosition(previous, data)?.mapId !== gridPosition(state, data)?.mapId) diagnostic.measure(start);
     // Une carte éditée se joue sans toucher à la sauvegarde de la vraie partie.
@@ -560,9 +572,14 @@ async function boot(): Promise<void> {
         if (params.get('rejeu') === 'menu') document.querySelector<HTMLButtonElement>('#ouvrir-menus')?.click();
         if (ready && montrerRejeu) montrerRejeu();
         switch (etape) {
-            case 'inventaire': case 'carte': case 'dialogue':
+            case 'inventaire': case 'carte':
                 panel.ouvrir(etape, state, data);
                 break;
+            case 'dialogue': {
+                const instant = state;
+                dialogueRejeu = () => { panel.ouvrir('dialogue', instant, data); };
+                break;
+            }
             case 'victoire':
                 if (!pose && !variante.fiche) panel.ouvrir(etape, state, data);
                 break;
@@ -572,14 +589,19 @@ async function boot(): Promise<void> {
                     .filter(e => e.event.kind === 'talk' && e.event.choices?.length).map(e => [e.id, lieu] as const));
                 document.querySelector('#jeu')?.setAttribute('data-pages-choix', pages.map(([id]) => id).join(' '));
                 const page = pages.find(([id]) => id === params.get('evenement'));
-                if (page) state = { ...state, node: page[1], activeQuestEvent: page[0] };
-                panel.ouvrir('dialogue', state, data);
-                // Rejeu de mesure (25/11) : tout portrait de dialogue tiré des données peut prendre la place d'Aubépin.
-                const portraits = portraitsDialogue(data), force = params.get('portrait');
-                document.querySelector('#jeu')?.setAttribute('data-portraits-dialogue', portraits.join(' '));
-                if (force && portraits.includes(force)) {
-                    document.querySelector('.dialogue > .portrait-dialogue')?.replaceChildren(portraitImage(force, force));
+                if (page) {
+                    state = { ...state, node: page[1], activeQuestEvent: page[0] };
+                    delete state.grid;
                 }
+                const instant = state;
+                dialogueRejeu = () => {
+                    panel.ouvrir('dialogue', instant, data);
+                    const portraits = portraitsDialogue(data), force = params.get('portrait');
+                    document.querySelector('#jeu')?.setAttribute('data-portraits-dialogue', portraits.join(' '));
+                    if (force && portraits.includes(force)) {
+                        document.querySelector('.dialogue > .portrait-dialogue')?.replaceChildren(portraitImage(force, force));
+                    }
+                };
                 break;
             }
             case 'dialogue-pestouille': {
@@ -588,7 +610,8 @@ async function boot(): Promise<void> {
                 const joie = variante.emotion === 'joie' && event?.kind === 'talk'
                     ? event.lines.findIndex((line, index) => index > expressive && /^Pestouille\s*:/u.test(line)
                         && (data.dialogueTones?.[line] ?? 'joie') === 'joie') : -1;
-                panel.ouvrir('dialogue', state, data, undefined, undefined, joie < 0 ? expressive : joie);
+                const instant = state;
+                dialogueRejeu = () => { panel.ouvrir('dialogue', instant, data, undefined, undefined, joie < 0 ? expressive : joie); };
                 break;
             }
             case 'souffle':
@@ -677,10 +700,10 @@ Object.defineProperty(window, '__PESTOUILLE_RPG_TEST__', { value: Object.freeze(
     carte: () => carteJouee && state ? { ...carteJouee, terrain: data.maps?.[carteJouee.base]?.terrain ?? [],
         carteCourante: gridPosition(state, data)?.mapId ?? null, pret: ready } : null,
     carteRefusee: () => carteRefusee ?? null,
-    solVillage: () => ready ? view.solVillage() : null,
+    pixelsVillage: () => ready ? view.pixelsVillage().map(m => ({ ...m, ...versClient(m) })) : [],
+    locuteursVillage: () => ready ? view.locuteursVillage().map(nom => nom.toLowerCase().replace('églantine', 'eglantine')) : [],
     textureExiste: (cle: string) => ready && view.textureExiste(cle),
     grilleEcran, echelles,
-    decorsPleins: () => ready ? view.decorsPleinsCanevas().map(decor => ({ ...decor, ...versClient(decor) })) : [],
     caseEcran, meneurEcran, etatCamera: () => view.etatCamera(), repere, terrain, trajet, ennemisEcran,
     /** Ce qui empêche un toucher d'agir (lecture seule, pour les diagnostics des tests). */
     bloqueurs: () => Object.entries({ partie: !state, pret: !ready, cinematique: intro.open, fiche: panel.ficheOuverte, menu: panel.menuOuvert, souffle: Boolean(souffleFige) }).filter(([, v]) => v).map(([k]) => k)

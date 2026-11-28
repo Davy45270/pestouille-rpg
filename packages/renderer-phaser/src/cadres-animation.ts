@@ -1,3 +1,5 @@
+import { PERSONNAGES_VILLAGE } from './village';
+
 interface Cadre {
     readonly textureKey: string;
     readonly textureFrame: string | number;
@@ -19,6 +21,10 @@ export function cadresAnimation(sprite: SpriteAnime, images: readonly string[]):
     const cadres = sprite.active && anims.isPlaying && !anims.isPaused && anims.currentAnim
         ? anims.currentAnim.frames : [{ textureKey: texture.key, textureFrame: frame.name }];
     return cadres.flatMap(({ textureKey, textureFrame }) => {
+        if (textureKey === PERSONNAGES_VILLAGE && typeof textureFrame === 'string') {
+            if (textureFrame === 'eglantine') return ['redessine/eglantine-terrain'];
+            if (textureFrame.includes('/')) return [textureFrame];
+        }
         if (typeof textureFrame === 'string' && textureFrame.startsWith('sprite-')) return [`${textureKey}/${textureFrame}`];
         return images.includes(textureKey) ? [`redessine/${textureKey}`] : [];
     });
