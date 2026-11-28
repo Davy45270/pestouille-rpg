@@ -5,7 +5,7 @@ import io
 import json
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 CELL = 16
@@ -20,7 +20,7 @@ SAMPLES = {
     'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
     'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (236, 500, 260, 540)),
     'terre': ('Pestouille_RPG_Elements_03_Monde_Interface.png', (805, 520, 850, 530)),
-    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (515, 520, 545, 545)),
+    'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 523, 548, 550)),
     'pont': ('maison_paysan.png', (262, 760, 290, 810)),
     'roche': ('maison_paysan.png', (235, 560, 265, 600)),
 }
@@ -55,58 +55,129 @@ def hasard(x, y, graine):
     return (v ^ (v >> 16)) / 0xffffffff
 
 
-def motif(nom, couleurs, graine):
-    a, b, c, d = couleurs
-    image = Image.new('RGBA', (CELL, CELL))
-    for y in range(CELL):
-        for x in range(CELL):
-            r = hasard(x, y, graine)
-            if nom == 'pave':
-                jx, jy = (x + 4 * (y // 8)) % 8, y % 8
-                couleur = a if not jx or not jy else d if jx == 1 or jy == 1 else c if r > .8 else b
-            elif nom == 'eau':
-                vague = (x + 2 * (y // 4)) % 8
-                couleur = d if y % 4 == 1 and vague < 3 else a if y % 4 == 3 and vague > 5 else b
-            elif nom == 'pont':
-                couleur = a if y % 4 == 3 else c if r > .85 else b
-            elif nom == 'roche':
-                couleur = a if y % 4 == 3 or (x + 4 * (y // 4)) % 8 == 7 else c if r > .8 else b
-            else:
-                couleur = a if r < .12 else d if r > .97 else c if r > .86 else b
-            image.putpixel((x, y), (*couleur, 255))
-    return image
-
-
-# Bits nord, est, sud, ouest. Les motifs de base gardent la même phase
-# de part et d'autre des raccords. Deux lisières voisines forment un coin.
+VARIANTES = {'herbe': 4, 'pave': 3, 'eau': 3}
+SOLS = {'.': 'herbe', '+': 'pave', ':': 'terre', '~': 'eau', '=': 'pont', 'X': 'lisiere'}
+RACCORDS = ('pave', 'terre', 'eau')
 DIRECTIONS = ((0, -1), (1, 0), (0, 1), (-1, 0))
 
 
-def transition(base, herbe, masque):
+def motif(nom, couleurs, variante):
+    a, b, c, d = couleurs
+    image = Image.new('RGBA', (CELL, CELL), (*b, 255))
+    dessin = ImageDraw.Draw(image)
+    graine = 31 + variante
+    if nom == 'pave':
+        dessin.rectangle((0, 0, 15, 15), fill=(*a, 255))
+        y = -3 + variante
+        rang = 0
+        while y < CELL:
+            h = 6 + (rang + variante) % 3
+            x = -5 + (3 * rang + variante) % 6
+            while x < CELL:
+                w = 6 + int(3 * hasard(x, rang, graine))
+                teinte = c if hasard(x, y, graine) > .45 else b
+                dessin.rounded_rectangle((x, y, x + w - 2, y + h - 2), radius=1, fill=(*teinte, 255))
+                dessin.line((x + 2, y, x + w - 3, y), fill=(*d, 255))
+                x += w
+            y += h
+            rang += 1
+    elif nom == 'lisiere':
+        dessin.rectangle((0, 0, 15, 15), fill=(*a, 255))
+    elif nom in ('pont', 'roche'):
+        for y in range(CELL):
+            for x in range(CELL):
+                joint = y % 4 == 3 or (nom == 'roche' and (x + 4 * (y // 4)) % 8 == 7)
+                valeur = a if joint else c if hasard(x, y, graine) > .85 else b
+                image.putpixel((x, y), (*valeur, 255))
+    else:
+        for i in range(5 if nom != 'terre' else 3):
+            x = 1 + int(11 * hasard(i, 4, graine))
+            y = 1 + int(13 * hasard(i, 7, graine))
+            if nom == 'eau':
+                dessin.line((x, y, x + 2 + i % 3, y), fill=(*(d if i == 0 else c), 255))
+            else:
+                dessin.line((x, y, x + 1 + i % 2, y), fill=(*c, 255))
+                dessin.point((x + 1, y - 1), fill=(*(d if i == 0 and variante == 3 else a), 255))
+    return image
+
+
+def raccord(lignes, x, y):
+    def herbe(dx, dy):
+        nx, ny = x + dx, y + dy
+        return 0 <= ny < len(lignes) and 0 <= nx < len(lignes[ny]) and lignes[ny][nx] in '.X'
+
+    bords = [herbe(*d) for d in DIRECTIONS]
+    masque = sum(1 << i for i, bord in enumerate(bords) if bord)
+    for i, (dx, dy) in enumerate(DIRECTIONS):
+        ex, ey = DIRECTIONS[(i + 1) % 4]
+        if not bords[i] and not bords[(i + 1) % 4] and herbe(dx + ex, dy + ey):
+            masque |= 16 << i
+    return masque
+
+
+def transition(base, herbe, masque, berge=None):
     image = base.copy()
     for y in range(CELL):
         for x in range(CELL):
             distances = (y, CELL - 1 - x, CELL - 1 - y, x)
-            if any(masque & (1 << i) and distance < 2 + int(hasard(x, y, 91) > .75)
-                   for i, distance in enumerate(distances)):
+            limite = 2 + int(hasard(x // 2, y // 2, 91) > .6)
+            profondeur = CELL
+            for i, distance in enumerate(distances):
+                autre = distances[(i + 1) % 4]
+                if masque & (1 << i):
+                    profondeur = min(profondeur, distance)
+                    if masque & (1 << ((i + 1) % 4)) and distance + autre < 8:
+                        profondeur = min(profondeur, (distance + autre) // 3)
+                if masque & (16 << i) and distance * distance + autre * autre < 16:
+                    profondeur = min(profondeur, (distance + autre) // 2)
+            if profondeur < limite:
                 image.putpixel((x, y), herbe.getpixel((x, y)))
+            elif berge and profondeur < limite + 2:
+                image.putpixel((x, y), (*berge[profondeur - limite], 255))
     return image
 
 
-def tuiles(echantillons):
-    motifs = {nom: motif(nom, palette(image), 31 + i) for i, (nom, image) in enumerate(echantillons.items())}
-    noms = list(motifs)
-    images = list(motifs.values())
-    for nom in ('pave', 'eau'):
-        for masque in range(1, 16):
-            noms.append(f'{nom}-{masque}')
-            images.append(transition(motifs[nom], motifs['herbe'], masque))
+def tuiles(echantillons, lignes):
+    couleurs = {nom: palette(image) for nom, image in echantillons.items()}
+    couleurs['lisiere'] = couleurs['herbe']
+    images = {nom: motif(nom, pal, 0) for nom, pal in couleurs.items()}
+    for nom, nombre in VARIANTES.items():
+        for i in range(1, nombre):
+            images[f'{nom}-v{i}'] = motif(nom, couleurs[nom], i)
+    cles = []
+    variantes_bord = set()
+    masques = {nom: {1 << i for i in range(8)} |
+               {(1 << i) | (1 << ((i + 1) % 4)) for i in range(4)} for nom in RACCORDS}
+    for y, ligne in enumerate(lignes):
+        for x, symbole in enumerate(ligne):
+            nom = SOLS[symbole]
+            masque = raccord(lignes, x, y) if nom in RACCORDS else 0
+            variante = min(VARIANTES.get(nom, 1) - 1, int(hasard(x, y, 41) * VARIANTES.get(nom, 1)))
+            if masque:
+                masques[nom].add(masque)
+                cle = f'{nom}-bord-{masque}'
+                if variante:
+                    variantes_bord.add((nom, masque, variante))
+                    cle += f'-v{variante}'
+                cles.append(cle)
+            else:
+                cles.append(f'{nom}-v{variante}' if variante else nom)
+    for nom, valeurs in masques.items():
+        for masque in sorted(valeurs):
+            berge = (couleurs['terre'][1], couleurs['terre'][0]) if nom == 'eau' else None
+            images[f'{nom}-bord-{masque}'] = transition(images[nom], images['herbe'], masque, berge)
+    for nom, masque, variante in sorted(variantes_bord):
+        berge = (couleurs['terre'][1], couleurs['terre'][0]) if nom == 'eau' else None
+        images[f'{nom}-bord-{masque}-v{variante}'] = transition(
+            images[f'{nom}-v{variante}'], images['herbe'], masque, berge)
     planche = Image.new('RGBA', (CELL * len(images), CELL))
-    for i, image in enumerate(images):
+    for i, image in enumerate(images.values()):
         planche.paste(image, (i * CELL, 0))
-    gids = {nom: i + 1 for i, nom in enumerate(noms)}
-    return planche, {'gids': gids, 'impraticables': [gid for nom, gid in gids.items() if nom.startswith('eau') or nom == 'roche'],
-                     'paves': [gid for nom, gid in gids.items() if nom.startswith('pave')]}
+    gids = {nom: i + 1 for i, nom in enumerate(images)}
+    table = {'gids': gids, 'impraticables': [gid for nom, gid in gids.items()
+                                          if nom.startswith('eau') or nom in ('roche', 'lisiere')],
+             'paves': [gid for nom, gid in gids.items() if nom.startswith('pave')]}
+    return planche, table, [gids[cle] for cle in cles]
 
 
 def cadre(atlas, nom):
@@ -148,6 +219,8 @@ def decors():
     definitions['dalle-carree'] = ('v2-place-sol', 16, 16)
     for nom in ('tonneau', 'chaudron', 'pot'):
         definitions[nom] = ('e03-objets', 16, 16)
+    definitions['buisson'] = ('v2-arbre-village', 16, 12)
+    definitions['fleur-bleue'] = ('e03-objets', 12, 12)
     return definitions
 
 
@@ -247,13 +320,13 @@ def collisions(carte, table):
         if x < 0 or y < 0 or x + w > largeur or y + h > hauteur:
             raise ValueError(f'Emprise hors carte : {nom}')
         kind = ('maison' if nom in (*MAISONS, 'puits') else 'panneau' if nom.startswith('panneau-')
-                else 'arbre' if nom in ('arbre', 'souche') else 'mobilier')
+                else 'arbre' if nom in ('arbre', 'souche', 'buisson') else 'mobilier')
         emprises.append(dict(kind=kind, x=x, y=y, width=w, height=h))
         for dy in range(h):
             for dx in range(w):
                 murs[(y + dy) * largeur + x + dx] = 1
     relief['data'] = murs
-    return [''.join('#' if m else '.' for m in base[y * largeur:(y + 1) * largeur])
+    return [''.join('#' if m else '.' for m in murs[y * largeur:(y + 1) * largeur])
             for y in range(hauteur)], emprises
 
 
@@ -261,24 +334,43 @@ def generer(palettes):
     variantes = {'eglantine': '', 'aubepin': 'sprite-pnj-sage', 'sauge': 'sprite-pnj-villageoise',
                  'mirabelle': 'sprite-pnj-fillette', 'brioche': 'sprite-pnj-boulanger'}
     echantillons = {nom: Image.open(ROOT / f'tools/tuiles/palettes/{nom}.png') for nom in SAMPLES}
-    planche, table = tuiles(echantillons)
+    carte, source = lire(TILED), lire(SOURCE)
+    lignes = (ROOT / 'tools/tuiles/sol-village.txt').read_text().splitlines()
+    if len(lignes) != carte['height'] or any(len(ligne) != carte['width'] for ligne in lignes):
+        raise ValueError('Dimensions du sol incompatibles avec la carte')
+    planche, table, sol_gid = tuiles(echantillons, lignes)
+    carte['layers'][0]['data'] = sol_gid
+    sol, collection = carte['tilesets']
+    ancien_gid = collection['firstgid']
+    collection['firstgid'] = len(table['gids']) + 1
+    sol.update(tilecount=len(table['gids']), columns=len(table['gids']), imagewidth=planche.width)
+    for o in carte['layers'][4]['objects']:
+        o['gid'] += collection['firstgid'] - ancien_gid
     fichiers = {TABLE: json_bytes(table)}
     liste = []
     sol = DELIVERY / 'tuiles-village.png'
     par_motif = {p['id'].removeprefix('palette-village-'): p for p in palettes}
     cadres_sol = {f'sprite-{nom}': {'frame': rectangle((gid - 1) * CELL, 0, CELL, CELL)}
                   for nom, gid in table['gids'].items()}
-    provenances_sol = [{**par_motif[nom.split('-')[0]], 'id': f'sprite-{nom}', 'ancre': 'centre'}
+    provenances_sol = [{**par_motif['herbe' if nom == 'lisiere' else nom.split('-')[0]], 'id': f'sprite-{nom}', 'ancre': 'centre'}
                        for nom in table['gids']]
     for provenance in provenances_sol:
         provenance.pop('element')
+        if provenance['id'].startswith('sprite-eau-bord-'):
+            terre = par_motif['terre']
+            provenance['transformations'] = [*provenance['transformations'],
+                                              f"Liseré de berge : {terre['planche']} {terre['boite']}"]
     liste.extend(provenances_sol)
     livrees = cataloguer(fichiers, sol, planche, cadres_sol, provenances_sol, 'centre', False)
     fichiers[TABLE.with_suffix('.png')] = fichiers[sol]
     livrees.update({TABLE: palettes, TABLE.with_suffix('.png'): palettes})
     for nom, (atlas, largeur, hauteur) in decors().items():
         frame = f'sprite-{nom}'
-        image, box = cadre(atlas, frame)
+        image, box = cadre(atlas, 'sprite-arbre' if nom == 'buisson' else frame)
+        if nom == 'buisson':
+            # Le haut du houppier, avant le départ du tronc.
+            image = image.crop((24, 3, 145, 62))
+            box = (box[0] + 24, box[1] + 3, box[0] + 145, box[1] + 62)
         reduite = reduire(image, largeur, hauteur)
         path = DELIVERY / 'village' / f'{nom}.png'
         provenance = origine(frame, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
@@ -291,7 +383,6 @@ def generer(palettes):
                    for nom, _, _, source, box in sprites]
     liste.extend(provenances)
     livrees.update(cataloguer(fichiers, path, sheet, cadres, provenances, 'bas', True))
-    carte, source = lire(TILED), lire(SOURCE)
     source['terrain'], emprises = collisions(carte, table)
     decor = lire(DECOR)
     decor[source['id']] = emprises

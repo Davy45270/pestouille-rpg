@@ -1,0 +1,19 @@
+{
+  "planche": "v2-arbre-village.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "buisson",
+      "ancre": "bas",
+      "boite": [
+        24,
+        3,
+        145,
+        62
+      ],
+      "planche": "v2-arbre-village.png"
+    }
+  ]
+}

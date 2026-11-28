@@ -10481,10 +10481,10 @@
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    526,
+    523,
+    548,
+    550
    ],
    "marge": 0,
    "ancre": "pied",
@@ -10495,7 +10495,7 @@
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
    "element": "tools/tuiles/palettes/eau.png",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
   },
   {
    "id": "palette-village-pont",
@@ -10610,10 +10610,10 @@
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    526,
+    523,
+    548,
+    550
    ],
    "marge": 0,
    "ancre": "centre",
@@ -10623,7 +10623,7 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
   },
   {
    "id": "sprite-pont",
@@ -10668,7 +10668,91 @@
    "echantillon_sha256": "2a1d08e654a24a0b264bf9e51a42fe285338373a64e3bb9d35107dc088cc89db"
   },
   {
-   "id": "sprite-pave-1",
+   "id": "sprite-lisiere",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    1060,
+    560,
+    1110,
+    568
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "ff3d4e452c1eb14e4b7fe1bf1949408f47b45e2e0f54f1ba66cb40c4561c5314"
+  },
+  {
+   "id": "sprite-herbe-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    1060,
+    560,
+    1110,
+    568
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "ff3d4e452c1eb14e4b7fe1bf1949408f47b45e2e0f54f1ba66cb40c4561c5314"
+  },
+  {
+   "id": "sprite-herbe-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    1060,
+    560,
+    1110,
+    568
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "ff3d4e452c1eb14e4b7fe1bf1949408f47b45e2e0f54f1ba66cb40c4561c5314"
+  },
+  {
+   "id": "sprite-herbe-v3",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    1060,
+    560,
+    1110,
+    568
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "ff3d4e452c1eb14e4b7fe1bf1949408f47b45e2e0f54f1ba66cb40c4561c5314"
+  },
+  {
+   "id": "sprite-pave-v1",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10689,7 +10773,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-2",
+   "id": "sprite-pave-v2",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10710,7 +10794,49 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-3",
+   "id": "sprite-eau-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-pave-bord-1",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10731,7 +10857,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-4",
+   "id": "sprite-pave-bord-2",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10752,7 +10878,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-5",
+   "id": "sprite-pave-bord-3",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10773,7 +10899,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-6",
+   "id": "sprite-pave-bord-4",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10794,7 +10920,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-7",
+   "id": "sprite-pave-bord-5",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10815,7 +10941,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-8",
+   "id": "sprite-pave-bord-6",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10836,7 +10962,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-9",
+   "id": "sprite-pave-bord-7",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10857,7 +10983,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-10",
+   "id": "sprite-pave-bord-8",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10878,7 +11004,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-11",
+   "id": "sprite-pave-bord-9",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10899,7 +11025,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-12",
+   "id": "sprite-pave-bord-10",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10920,7 +11046,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-13",
+   "id": "sprite-pave-bord-12",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10941,7 +11067,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-14",
+   "id": "sprite-pave-bord-13",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10962,7 +11088,7 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-pave-15",
+   "id": "sprite-pave-bord-16",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
@@ -10983,15 +11109,15 @@
    "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-1",
+   "id": "sprite-pave-bord-20",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11001,18 +11127,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-2",
+   "id": "sprite-pave-bord-32",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11022,18 +11148,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-3",
+   "id": "sprite-pave-bord-33",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11043,18 +11169,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-4",
+   "id": "sprite-pave-bord-64",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11064,18 +11190,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-5",
+   "id": "sprite-pave-bord-65",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11085,18 +11211,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-6",
+   "id": "sprite-pave-bord-80",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11106,18 +11232,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-7",
+   "id": "sprite-pave-bord-96",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11127,18 +11253,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-8",
+   "id": "sprite-pave-bord-128",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11148,18 +11274,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-9",
+   "id": "sprite-pave-bord-130",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11169,18 +11295,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-10",
+   "id": "sprite-pave-bord-132",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11190,18 +11316,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-11",
+   "id": "sprite-pave-bord-160",
    "origine": "village en tuiles",
    "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
    "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
    "boite": [
-    515,
-    520,
-    545,
-    545
+    236,
+    500,
+    260,
+    540
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11211,18 +11337,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
-   "id": "sprite-eau-12",
+   "id": "sprite-terre-bord-1",
    "origine": "village en tuiles",
-   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
-   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
    "boite": [
-    515,
+    805,
     520,
-    545,
-    545
+    850,
+    530
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11232,18 +11358,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
   },
   {
-   "id": "sprite-eau-13",
+   "id": "sprite-terre-bord-2",
    "origine": "village en tuiles",
-   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
-   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
    "boite": [
-    515,
+    805,
     520,
-    545,
-    545
+    850,
+    530
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11253,18 +11379,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
   },
   {
-   "id": "sprite-eau-14",
+   "id": "sprite-terre-bord-3",
    "origine": "village en tuiles",
-   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
-   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
    "boite": [
-    515,
+    805,
     520,
-    545,
-    545
+    850,
+    530
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11274,18 +11400,18 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
   },
   {
-   "id": "sprite-eau-15",
+   "id": "sprite-terre-bord-4",
    "origine": "village en tuiles",
-   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
-   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
    "boite": [
-    515,
+    805,
     520,
-    545,
-    545
+    850,
+    530
    ],
    "marge": 0,
    "ancre": "centre",
@@ -11295,7 +11421,1241 @@
    ],
    "atlas": "public/assets/cartes/tuiles-village.png",
    "licence": "CC-BY-SA-4.0",
-   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-6",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-8",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-9",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-12",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-14",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-16",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-20",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-32",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-64",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-112",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-terre-bord-128",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-eau-bord-1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-3",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-4",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-6",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-8",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-9",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-12",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-16",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-32",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-64",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-128",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-2-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-2-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-8-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-eau-bord-8-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    526,
+    523,
+    548,
+    550
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe",
+    "Liseré de berge : Pestouille_RPG_Elements_03_Monde_Interface.png [805, 520, 850, 530]"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "86e17cfced24349f1892e34cfcdc8b0afdc2d1b316109a657679e8b21305504a"
+  },
+  {
+   "id": "sprite-pave-bord-1-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-1-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-2-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-2-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-3-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-3-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-4-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-4-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-5-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-5-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-6-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-6-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-8-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-8-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-9-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-9-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-12-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-12-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-13-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-16-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-16-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-20-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-32-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-64-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-65-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-80-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-128-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-130-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-132-v1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-132-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-bord-160-v2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
   },
   {
    "id": "sprite-maison-paysan",
@@ -11919,6 +13279,54 @@
     "PNG RGBA"
    ],
    "atlas": "public/assets/cartes/village/pot.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "sprite-buisson",
+   "origine": "village en tuiles",
+   "planche": "v2-arbre-village.png",
+   "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
+   "boite": [
+    24,
+    3,
+    145,
+    62
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/buisson.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "sprite-fleur-bleue",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    192,
+    64,
+    256,
+    128
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/fleur-bleue.png",
    "licence": "CC-BY-SA-4.0"
   },
   {

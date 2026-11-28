@@ -20,3 +20,34 @@ test('les pieds et l’eau déterminent exactement les collisions du village', (
         expect(terrain[Math.floor(i / village.width)]![i % village.width]).toBe(bloque ? '#' : '.');
     });
 });
+
+test('le mobilier dressé bloque sous son sprite et les dalles restent libres', () => {
+    const objets = village.layers[3]!.objects!;
+    const decors = village.layers[4]!.objects!;
+    const mobilier = ['fontaine', 'etal', 'banc', 'lanterne', 'caisses', 'pot-fleurs-rose', 'pot-fleurs-blanc',
+        'panneau-indicateur', 'panneau-affichage', 'tonneau'];
+    for (const nom of mobilier) {
+        const sprites = decors.filter(o => o.name === nom);
+        expect(sprites.length, nom).toBeGreaterThan(0);
+        for (const sprite of sprites) {
+            const centre = sprite.x + sprite.width / 2;
+            expect(objets.some(o => o.name === nom && o.x <= centre && centre < o.x + o.width
+                && o.y + o.height === sprite.y && o.height === 16 && o.width === (nom === 'fontaine' ? 32 : 16)),
+            nom).toBe(true);
+        }
+    }
+    for (const dalle of decors.filter(o => o.name.startsWith('dalle-'))) {
+        const i = (dalle.y / 16 - 1) * village.width + Math.floor(dalle.x / 16);
+        expect(village.layers[1]!.data![i], dalle.name).toBe(0);
+    }
+});
+
+test('le village pose les raccords de pavé, de terre et de berge sans tuile de brique', () => {
+    const sol = village.layers[0]!.data!;
+    expect(sol).not.toContain(table.gids.roche);
+    for (const terrain of ['pave', 'terre', 'eau']) {
+        const raccords = Object.entries(table.gids).filter(([nom]) => nom.startsWith(terrain + '-bord-'));
+        expect(raccords.length).toBeGreaterThanOrEqual(12);
+        expect(raccords.some(([, gid]) => sol.includes(gid)), terrain).toBe(true);
+    }
+});
