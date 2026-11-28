@@ -47,6 +47,25 @@ def empreinte(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def memes_pixels(a, b):
+    with Image.open(io.BytesIO(a)) as x, Image.open(io.BytesIO(b)) as y:
+        return x.mode == y.mode and x.size == y.size and x.tobytes() == y.tobytes()
+
+
+def stabiliser_png(fichiers):
+    """Garde les octets d'un PNG déjà livré quand ses pixels sont identiques.
+
+    zlib-ng compresse différemment selon le processeur : mêmes pixels, autres octets. Sans cela, `--check` diverge
+    d'une machine à l'autre (poste de travail contre agent de CI).
+    """
+    for path, data in fichiers.items():
+        dest = ROOT / path
+        if path.suffix == '.png' and dest.exists():
+            existant = dest.read_bytes()
+            if existant != data and memes_pixels(existant, data):
+                fichiers[path] = existant
+
+
 def centiles(pixels, quantiles):
     valeurs = sorted(pixels, key=luminance)
     return [valeurs[int(len(valeurs) * q)] for q in quantiles]
@@ -429,6 +448,7 @@ def generer(palettes):
         '    ' + json.dumps(emprise).replace('{', '{ ').replace('}', ' }') for emprise in empreintes) + '\n  ]'
         for id_carte, empreintes in decor.items()]
     fichiers[DECOR] = ('{\n' + ',\n'.join(sections) + '\n}\n').encode()
+    stabiliser_png(fichiers)
     inventaire = Path('assets/liste-assets.json')
     stock = lire(inventaire)
     stock['assets'] = [e for e in stock['assets'] if Path(e['fichier']) not in livrees]
