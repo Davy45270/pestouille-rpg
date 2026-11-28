@@ -7,6 +7,10 @@ import { encoderCarte } from './carte-url';
 import generees from './pilote-cartes.json';
 import { data } from './content';
 import './pilote.css';
+import { suivreLesMisesAJour } from './mise-a-jour';
+
+// L'éditeur reste sous le service worker du jeu (avant : registerSW.js injecté dans pilote.html aussi).
+void suivreLesMisesAJour().catch(() => { /* Service worker refusé. */ });
 
 const BASE = 'village_lucioles_overworld';
 const CASE = 44;                                   // cible tactile : 44 px au moins

@@ -52,7 +52,7 @@ it('[E101] la CI construit la véritable entrée web avec Vite', () => {
 
 it('[E093][E140][E543] le service worker précache l’entrée, les scripts et les ressources du jeu', () => {
     const config = lire('vite.config.ts');
-    expect(config).toMatch(/VitePWA\(\{\s*strategies: 'generateSW', registerType: 'autoUpdate', manifest,/);
+    expect(config).toMatch(/VitePWA\(\{\s*strategies: 'generateSW', registerType: 'prompt', injectRegister: false, manifest,/);
     const extensions = /workbox: \{[^\n]*globPatterns: \['\*\*\/\*\.\{([^}]+)\}'\]/.exec(config)?.[1]?.split(',');
     expect(extensions).toEqual(expect.arrayContaining(['html', 'js', 'css', 'png', 'webp', 'json', 'webmanifest']));
     // Plein écran d'abord (lot 1 de la v2), avec repli sur le mode autonome.
