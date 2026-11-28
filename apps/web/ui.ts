@@ -144,10 +144,11 @@ export class Panel {
     private draft: Draft = { chosen: [], pick: null };
     private fiche: Fiche | undefined;
     private replique = { key: '', index: 0 };
+    private presenceReplique: { ligne: string; locuteur: string | undefined; absent: boolean } | undefined;
     private branche: { key: string; id: string; lines: readonly string[] } | undefined;
     private target: Unit | undefined;
     private onRecruit: (() => void) | undefined;
-    private messages: string[] = [];
+    private messages: { line: string; visible?: () => boolean }[] = [];
     private groupeReplie = false;
     private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
@@ -157,7 +158,9 @@ export class Panel {
 
     constructor(private readonly root: HTMLElement, private readonly act: (a: GameAction) => void,
         _move: (dir: Dir) => boolean, private readonly reset: () => void, private options: Options, private readonly changeOptions: (o: Options) => void,
-        private readonly diagnostic = new Diagnostic(), private readonly geste?: (gesture: TutorialGesture) => void) {
+        private readonly diagnostic = new Diagnostic(), private readonly geste?: (gesture: TutorialGesture) => void,
+        private readonly habitantsVillage?: () => readonly string[],
+        private readonly cadrerDialogue?: (locuteur?: string) => void) {
         const menu = document.querySelector<HTMLElement>('#menus');
         const menuButton = document.querySelector<HTMLButtonElement>('#ouvrir-menus');
         if (!menu) throw new Error('Élément requis par Panel absent (#menus)');
@@ -200,8 +203,8 @@ export class Panel {
         this.root.querySelector('#aide')?.replaceChildren();
     }
 
-    log(lines: readonly string[]): void {
-        this.messages.push(...lines);
+    log(lines: readonly string[], visible?: (line: string) => boolean): void {
+        this.messages.push(...lines.map(line => ({ line, ...(visible ? { visible: () => visible(line) } : {}) })));
         if (this.timer === undefined) this.flushMessages();
     }
 
@@ -210,7 +213,7 @@ export class Panel {
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (!journal) return;
         const lines = this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1);
-        for (const line of lines) journal.append(node('p', line));
+        for (const message of lines) if (message.visible?.() ?? true) journal.append(node('p', message.line));
         while (journal.childElementCount > 40) journal.firstElementChild?.remove();
         journal.scrollTop = journal.scrollHeight;
         if (this.messages.length) this.timer = window.setTimeout(() => { this.flushMessages(); }, this.options.messages);
@@ -227,6 +230,7 @@ export class Panel {
     ouvrir(fiche: Fiche, s: GameState, d: GameData, target?: Unit, onRecruit?: () => void, repliqueInitiale = 0): void {
         this.fiche = fiche;
         if (fiche === 'dialogue') {
+            this.presenceReplique = undefined;
             this.replique = { key: currentDialogue(s, d).key, index: repliqueInitiale };
             this.branche = undefined;
         }
@@ -482,6 +486,10 @@ export class Panel {
         delete p.dataset.interlocuteur;
         const modale = this.fiche !== undefined && modales.includes(this.fiche);
         p.classList.toggle('panneau-bois', modale);
+        if (this.fiche !== 'dialogue') {
+            this.presenceReplique = undefined;
+            this.cadrerDialogue?.();
+        }
         if (!this.fiche) return;
         p.dataset.ecran = this.fiche;
         this.menuButton.disabled = this.fiche === 'inventaire';
@@ -606,6 +614,8 @@ export class Panel {
         this.onRecruit = undefined;
         p.hidden = true;
         delete p.dataset.ecran;
+        this.presenceReplique = undefined;
+        this.cadrerDialogue?.();
         const opener = this.opener?.isConnected ? this.opener
             : this.opener?.dataset.interagir === 'parler' ? this.root.querySelector<HTMLElement>('[data-interagir="parler"]') : undefined;
         opener?.focus({ preventScroll: true });
@@ -616,6 +626,9 @@ export class Panel {
         const { key, event } = currentDialogue(s, d);
         const intro = d.nodes[d.world.start]?.event;
         const speaker = event?.kind === 'talk' ? event.speaker : event?.kind === 'join' ? d.heroes[event.hero]?.name : undefined;
+        const position = gridPosition(s, d);
+        const village = this.habitantsVillage !== undefined && !s.battle && position !== undefined
+            && position.mapId === d.mapLocations?.['village.place']?.mapId;
         const guide = intro?.kind === 'talk' ? intro.speaker : undefined;
         const narration = event?.kind === 'talk' && speaker === undefined;
         const card = node('div', undefined, 'dialogue');
@@ -624,11 +637,11 @@ export class Panel {
         frame.classList.add('cadre');
         const words = node('div', undefined, 'paroles');
         paper.append(frame, words);
-        const name = speaker ?? guide;
+        const name = speaker ?? (village ? undefined : guide);
         const portraitSlot = node('div', undefined, 'portrait-dialogue');
         const nom = node('strong', undefined, 'nom-interlocuteur');
         card.append(portraitSlot);
-        const pageLines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : intro?.kind === 'talk' ? intro.lines : [];
+        const pageLines = event && (event.kind === 'talk' || event.kind === 'join') ? event.lines : !village && intro?.kind === 'talk' ? intro.lines : [];
         const branch = this.branche;
         let brancheEnCours = !!branch?.lines.length && s.dialogueChoices[branch.key] === branch.id;
         // Page à choix sans réplique : la question (dernière réplique entendue) reste lisible au-dessus des choix.
@@ -637,22 +650,35 @@ export class Panel {
         const question = choixDisponibles && !pageLines.length && event.question ? [event.question] : [];
         const lignesPage = pageLines.length ? pageLines : question;
         let lines = brancheEnCours && branch ? branch.lines : lignesPage;
-        if (!narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
-        if (this.replique.key !== key) this.replique = { key, index: 0 };
+        if (village || !narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
+        if (this.replique.key !== key) {
+            this.replique = { key, index: 0 };
+            this.presenceReplique = undefined;
+        }
         const replique = node('p');
         replique.setAttribute('aria-live', 'polite');
+        const choices = node('div', undefined, 'rangee choix-dialogue');
         const actualiser = (): void => {
             const line = lines[this.replique.index] ?? '';
             const separator = line.indexOf(':');
             const prefix = separator < 0 ? undefined : line.slice(0, separator).trim();
             const changeLocuteur = prefix === 'Pestouille' || (
-                (brancheEnCours || name === 'Pestouille' || lines === question) && prefix !== undefined && d.speakerIds?.[prefix] !== undefined
+                (village || brancheEnCours || name === 'Pestouille' || lines === question) && prefix !== undefined && d.speakerIds?.[prefix] !== undefined
             );
             // Une question sans locuteur nommé est une narration : ni nom ni portrait (clairiere_ecoute, 25/11).
             const questionNarree = lines === question && !changeLocuteur;
             const locuteur = changeLocuteur ? prefix : narration || questionNarree && prefix !== name ? undefined : name;
-            portraitSlot.hidden = nom.hidden = !locuteur;
-            if (locuteur) {
+            if (!this.presenceReplique || this.presenceReplique.ligne !== line || this.presenceReplique.locuteur !== locuteur) {
+                const pnj = village && locuteur && locuteur !== 'Pestouille' && !s.party.some(member => member.name === locuteur)
+                    ? locuteur : undefined;
+                const presents = pnj ? this.habitantsVillage?.() : undefined;
+                const absent = pnj !== undefined && presents !== undefined && !presents.includes(pnj);
+                this.cadrerDialogue?.(absent ? undefined : pnj);
+                this.presenceReplique = { ligne: line, locuteur, absent };
+            }
+            const { absent } = this.presenceReplique;
+            portraitSlot.hidden = nom.hidden = !locuteur || absent;
+            if (locuteur && !absent) {
                 const expression = locuteur === 'Pestouille' ? d.dialogueTones?.[line] ?? 'joie' : undefined;
                 const art = expression ? pestouilleExpressions[expression] : artInterlocuteur(d, locuteur, guide);
                 p.dataset.interlocuteur = locuteur === guide ? 'eglantine' : locuteur.toLowerCase();
@@ -664,12 +690,15 @@ export class Panel {
                 delete p.dataset.interlocuteur;
                 portraitSlot.replaceChildren();
             }
-            replique.hidden = !line;
-            replique.textContent = separator >= 0 && prefix === locuteur
+            const texte = absent ? '' : separator >= 0 && prefix === locuteur
                 ? line.slice(separator + 1).trimStart() : line;
+            const questionVisible = texte.trim().length > 0;
+            replique.textContent = texte;
+            replique.hidden = !questionVisible;
+            choices.hidden = !questionVisible;
             // Avec des choix, c'est un choix qui fait avancer : ▼ fermerait le dialogue sans réponse.
             const choixOuverts = choixDisponibles && !brancheEnCours;
-            avancer.hidden = choixOuverts && this.replique.index + 1 >= lines.length;
+            avancer.hidden = absent || choixOuverts && this.replique.index + 1 >= lines.length;
         };
         const avancer = button('▼', () => {
             if (this.replique.index + 1 < lines.length) this.replique.index++;
@@ -679,25 +708,26 @@ export class Panel {
                 lines = lignesPage;
                 this.replique.index = 0;
             } else { this.fermer(p); return; }
+            this.presenceReplique = undefined;
             actualiser();
         }, { 'data-replique': 'suivante', 'aria-label': 'Réplique suivante' });
         avancer.classList.add('replique-suivante');
-        actualiser();
         words.append(replique, avancer);
         card.append(paper);
         p.append(card);
-        const choices = node('div', undefined, 'rangee choix-dialogue');
         if (event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)) {
             for (const choice of event.choices ?? []) {
                 if ((choice.requires ?? []).every(flag => s.flags.includes(flag))) {
                     choices.append(button(choice.label ?? d.names[choice.id] ?? choice.lines?.[0] ?? choice.id, () => {
                         this.branche = { key, id: choice.id, lines: choice.lines ?? [] };
                         this.replique.index = 0;
+                        this.presenceReplique = undefined;
                         this.act({ type: 'choose_dialogue', choiceId: choice.id });
                     }, { 'data-choix': choice.id }));
                 }
             }
         }
+        actualiser();
         if (choices.childElementCount) p.append(choices);
     }
 

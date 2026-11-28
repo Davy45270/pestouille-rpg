@@ -1,0 +1,19 @@
+{
+  "planche": "e03-objets.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "tonneau",
+      "ancre": "bas",
+      "boite": [
+        192,
+        256,
+        256,
+        320
+      ],
+      "planche": "e03-objets.png"
+    }
+  ]
+}

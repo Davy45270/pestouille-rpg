@@ -19,6 +19,10 @@ describe('cadres du sprite visible', () => {
         expect(cadresAnimation(sprite, [])).toEqual(['pestouille/sprite-a', 'pestouille/sprite-b']);
     });
 
+    it('relève le seul cadre affiché en mode instantané, même pendant une animation', () => {
+        expect(cadresAnimation(sprite, [], true)).toEqual(['pestouille/sprite-a']);
+    });
+
     it.each([{ isPlaying: false }, { isPaused: true }])('relève seulement le cadre affiché si le sprite est figé (%j)', options => {
         expect(cadresAnimation({ ...sprite, anims: { ...sprite.anims, ...options } }, [])).toEqual(['pestouille/sprite-a']);
     });

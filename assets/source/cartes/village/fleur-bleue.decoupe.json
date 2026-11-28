@@ -1,0 +1,19 @@
+{
+  "planche": "e03-objets.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "fleur-bleue",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "e03-objets.png"
+    }
+  ]
+}

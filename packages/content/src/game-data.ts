@@ -5,7 +5,8 @@ import { mapDecor as validateDecor, mapLocations as validateLocations } from './
 import { compileSourceQuest } from './source-content.ts';
 import decor from '../../../content/world/mvp-decor.json' with { type: 'json' };
 import { parseSourceMap } from './map-validation.ts';
-import { readTiledMap, tiledPoint, tiledTerrain, withTiledGeometry, type TiledMap } from './tiled-map.ts';
+import { piedTiled, readTiledMap, tiledPoint, withTiledGeometry, type TiledMap } from './tiled-map.ts';
+import tableVillage from '../../../assets/cartes/tuiles-village.json' with { type: 'json' };
 import villageTiled from '../../../content/tiled/village.json' with { type: 'json' };
 import forestTiled from '../../../content/tiled/foret.json' with { type: 'json' };
 import templeTiled from '../../../content/tiled/temple.json' with { type: 'json' };
@@ -82,16 +83,16 @@ const footprintsByMap: Record<string, { x: number; y: number; width: number; hei
 const mapsAndTiles = [[villageMap, villageTiled], [forestMap, forestTiled], [templeMap, templeTiled], [parvisMap, parvisTiled]] as const;
 export const playableTiledMaps = Object.fromEntries(mapsAndTiles.map(([map, tiled]) => [map.id, readTiledMap(tiled)]));
 const maps = Object.fromEntries(mapsAndTiles.map(([raw]) => {
+    const tiled = playableTiledMaps[raw.id]!;
     const footprints = footprintsByMap[raw.id];
-    if (!footprints || footprints.some(({ x, y, width, height }) => x + width >= raw.width || y + height >= raw.height)) {
+    const marge = raw.id === villageMap.id ? 0 : 1;
+    if (!footprints || footprints.some(({ x, y, width, height }) =>
+        x < marge || y < marge || x + width > raw.width - marge || y + height > raw.height - marge)) {
         throw new Error(`Décor absent ou hors carte : ${raw.id}`);
     }
-    const tiled = playableTiledMaps[raw.id]!;
-    // Pour le village des planches, l’alpha des sprites est reporté dans Tiled. Les fonds des autres cartes
-    // conservent leurs emprises rectangulaires.
-    const terrain = raw.id === villageMap.id ? tiledTerrain(tiled) : raw.terrain.map((row, y) => Array.from(row, (cell, x) =>
+    const terrain = raw.terrain.map((row, y) => Array.from(row, (cell, x) =>
         footprints.some(f => x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height) ? '#' : cell).join(''));
-    return [raw.id, withTiledGeometry(parseSourceMap({ ...raw, terrain }), tiled)];
+    return [raw.id, withTiledGeometry(parseSourceMap({ ...raw, terrain }), tiled)] as const;
 }));
 if (Object.keys(decor).some(id => !Object.hasOwn(maps, id))) throw new Error('Décor associé à une carte inconnue');
 for (const [node, location] of Object.entries(mapLocations)) {
@@ -100,7 +101,7 @@ for (const [node, location] of Object.entries(mapLocations)) {
 }
 
 /** Carte éditée (éditeur tactile) : relief d'une carte jouable, en lignes « # » mur, « - » chemin, « . » herbe. */
-export interface CarteEditee { nom: string; base: string; graine?: number; lignes: readonly string[] }
+export interface CarteEditee { nom: string; base: string; graine?: number; versionRelief?: 2; lignes: readonly string[] }
 export interface CarteEditable { base: string; lignes: string[]; fixe: string[] }
 
 const dansEmprise = (id: string, x: number, y: number): boolean =>
@@ -110,18 +111,36 @@ const dansEmprise = (id: string, x: number, y: number): boolean =>
 export function carteEditable(id: string, tiled: unknown = playableTiledMaps[id]): CarteEditable {
     // Les propriétés Tiled d'une carte générée (base, graine, générateur, nom) ne font pas partie du schéma de jeu.
     const { properties: _proprietes, ...sansProprietes } = (tiled ?? {}) as Record<string, unknown>;
+    const reference = playableTiledMaps[id];
+    if (reference && (sansProprietes.width !== reference.width || sansProprietes.height !== reference.height)) {
+        throw new Error('Relief de taille invalide');
+    }
     const map = readTiledMap(sansProprietes);
     const [sol, collisions, reperes] = map.layers;
-    const chemin = [...new Set(sol.data)].sort((a, b) => a - b)[1];
+    const village = map.tilesets[0].name === 'village-sol';
+    const chemins = new Set(village ? tableVillage.paves : [[...new Set(sol.data)].sort((a, b) => a - b)[1]]);
+    const obstacles = new Set([...tableVillage.impraticables, tableVillage.gids.pont]);
     const lignes = Array.from({ length: map.height }, (_, y) => Array.from({ length: map.width }, (_, x) => {
         const i = y * map.width + x;
-        return collisions.data[i] ? '#' : sol.data[i] === chemin ? '-' : '.';
+        return collisions.data[i] ? '#' : chemins.has(sol.data[i]) ? '-' : '.';
     }).join(''));
     const marques = new Set(reperes.objects.map(o => { const p = tiledPoint(map, o); return `${p.x},${p.y}`; }));
     const fixe = lignes.map((ligne, y) => Array.from(ligne, (c, x) =>
-        x === 0 || y === 0 || x === map.width - 1 || y === map.height - 1 || dansEmprise(id, x, y) || marques.has(`${x},${y}`)
+        x === 0 || y === 0 || x === map.width - 1 || y === map.height - 1 || (village ? piedTiled(map, x, y) || obstacles.has(sol.data[y * map.width + x]!) : dansEmprise(id, x, y)) || marques.has(`${x},${y}`)
             ? c : ',').join(''));
     return { base: id, lignes, fixe };
+}
+
+/** Conserve le relief d'une variante historique hors des nouveaux décors et des accès du village. */
+export function recalerReliefVillage(id: string, relief: readonly string[]): string[] {
+    const { lignes, fixe } = carteEditable(id);
+    if (relief.length !== lignes.length || relief.some((ligne, y) => ligne.length !== lignes[y]!.length || /[^#.-]/u.test(ligne))) {
+        throw new Error('Relief de taille ou de caractères invalides');
+    }
+    return relief.map((ligne, y) => Array.from(ligne, (c, x) => {
+        const base = lignes[y]![x]!, masque = fixe[y]![x]!;
+        return masque !== ',' ? masque : base === '-' && c === '#' ? base : c;
+    }).join(''));
 }
 
 /** Le jeu avec une carte éditée à la place de sa base. Le moteur juge : relief conforme au masque, chaque lieu et
@@ -140,7 +159,12 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
     const [herbe, chemin, mur] = [...new Set(origine.layers[0].data)].sort((a, b) => a - b);
     const tiled = structuredClone(origine);
     const cases = carte.lignes.join('');
-    tiled.layers[0].data = Array.from(cases, c => (c === '#' ? mur : c === '-' ? chemin : herbe) ?? 1);
+    const village = origine.tilesets[0].name === 'village-sol';
+    tiled.layers[0].data = Array.from(cases, (c, i) => {
+        if (!village) return (c === '#' ? mur : c === '-' ? chemin : herbe) ?? 1;
+        if (c === lignes[Math.floor(i / origine.width)]?.[i % origine.width]) return origine.layers[0].data[i]!;
+        return c === '#' ? tableVillage.gids.roche : c === '-' ? tableVillage.gids.pave : tableVillage.gids.herbe;
+    });
     tiled.layers[1].data = Array.from(cases, c => c === '#' ? 1 : 0);
     const terrain = carte.lignes.map(l => l.replace(/-/gu, '.'));
     const map = withTiledGeometry(parseSourceMap({ ...base[0], terrain }), readTiledMap(tiled));
@@ -153,9 +177,7 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
     for (const exit of map.exits) {
         if (!walkingRoute(data, map, arrivee, exit.at)) throw new Error(`Sortie inaccessible : ${exit.id}`);
     }
-    // Un calque « obstacles » liste CHAQUE mur de la carte éditée, avec `ajoute` pour ceux absents du relief d'origine :
-    // un rendu qui garde l'illustration du lieu ne redessine que les ajoutés, un rendu qui retire le décor d'origine
-    // (le village édité) les dessine tous. Sinon, un mur d'origine resterait invisible (relecture adverse du 25/11).
+    // Le calque des obstacles complète les illustrations des cartes peintes.
     const murOrigine = origine.layers[1].data;
     const obstacles = Array.from(cases).flatMap((c, i) => c === '#' ? [{
         id: 100000 + i, name: 'mur', type: 'obstacle', x: (i % map.width) * tiled.tilewidth, y: Math.floor(i / map.width) * tiled.tileheight,
@@ -166,7 +188,7 @@ export function appliquerCarte(data: GameData, carte: CarteEditee): { data: Game
         opacity: 1, x: 0, y: 0, objects: obstacles }] } as unknown as TiledMap;
     return {
         data: freezeData({ ...structuredClone(data), maps: { ...structuredClone(data.maps), [map.id]: map } }),
-        tiled: { ...playableTiledMaps, [map.id]: avecObstacles }
+        tiled: { ...playableTiledMaps, [map.id]: village ? tiled : avecObstacles }
     };
 }
 
@@ -318,6 +340,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
         boss: { unit: { id: boss.id, definitionId: boss.id, team: 'enemy', level: 8, stats: scene.bossStats, hp: scene.bossStats.hp, mp: scene.bossStats.mp, element: 'earth', skills: [...new Set(Object.values(def.phases).flat())], recruitable: false, boss: true, affinity: 0 }, def, name: names[boss.id]!, ...encounterBalance(boss.id) },
         speakerIds: Object.fromEntries<string>([
             ...Object.entries(scene.heroes).map(([id, h]) => [h.name, id] as const),
+            ['Églantine', 'eglantine'],
             ...Object.entries(personnages).map(([id, p]) => [p.nom, id] as const)
         ]),
         speakerTitles: {

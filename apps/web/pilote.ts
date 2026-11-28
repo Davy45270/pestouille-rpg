@@ -1,9 +1,10 @@
 // Éditeur tactile des cartes d'exploration : cartes générées (Sturgeon, content/cartes-generees/), édition case par
 // case, export et import Tiled (.tmj), et « Jouer » qui lance la partie sur la carte éditée (?carte=, encodée en utf-8).
-import { appliquerCarte, carteEditable, playableTiledMaps, type CarteEditable } from '@pestouille/content/game-data';
+import { appliquerCarte, carteEditable, playableTiledMaps, recalerReliefVillage, type CarteEditable } from '@pestouille/content/game-data';
 import { assetUrl } from '@pestouille/renderer-phaser/sprites';
 import { FICHIER_TUILES, lireCarteImportee } from './carte-import';
 import { encoderCarte } from './carte-url';
+import tableVillage from '../../assets/cartes/tuiles-village.json';
 import generees from './pilote-cartes.json';
 import { data } from './content';
 import './pilote.css';
@@ -18,7 +19,7 @@ interface Choix { nom: string; graine?: number; lignes: readonly string[] }
 
 // Relief des cartes générées (index léger écrit par tools/cartes/sturgeon.py à côté des .tmj).
 const choix: Choix[] = [
-    ...(generees as { nom: string; graine: number; lignes: string[] }[]).map(({ nom, graine, lignes }) => ({ nom, graine, lignes })),
+    ...(generees as { nom: string; graine: number; lignes: string[] }[]).map(({ nom, graine, lignes }) => ({ nom, graine, lignes: recalerReliefVillage(BASE, lignes) })),
     { nom: 'Village des Lucioles — carte d’origine', lignes: carteEditable(BASE).lignes }
 ];
 
@@ -28,9 +29,8 @@ const liste = document.querySelector<HTMLSelectElement>('#carte')!;
 const message = document.querySelector<HTMLElement>('#message')!;
 const grille = document.querySelector<HTMLElement>('#grille')!;
 const tuiles = new Image();
-tuiles.src = assetUrl(`cartes/${FICHIER_TUILES}`);
-const famille = [...new Set((playableTiledMaps[BASE]!.layers[0].data))].sort((a, b) => a - b);
-const gid: Record<string, number> = { '.': famille[0] ?? 1, '-': famille[1] ?? 2, '#': famille[2] ?? 3 };
+tuiles.src = assetUrl('cartes/tuiles-village.png');
+const gid: Record<string, number> = { '.': tableVillage.gids.herbe, '-': tableVillage.gids.pave, '#': tableVillage.gids.roche };
 
 let generation = 0, lecture = 0;
 let courant: Choix = choix[0]!;
@@ -95,7 +95,7 @@ function juger(): ReturnType<typeof appliquerCarte> | undefined {
 
 document.querySelector('#jouer-carte')!.addEventListener('click', () => {
     if (!juger()) return;
-    const code = encoderCarte({ nom: retouchee(), base: BASE, ...(courant.graine === undefined ? {} : { graine: courant.graine }), lignes });
+    const code = encoderCarte({ nom: retouchee(), base: BASE, versionRelief: 2, ...(courant.graine === undefined ? {} : { graine: courant.graine }), lignes });
     location.href = `./?carte=${code}`;
 });
 
@@ -103,16 +103,22 @@ document.querySelector('#exporter')!.addEventListener('click', () => {
     const jugee = juger();
     if (!jugee) return;
     const exportee = jugee.tiled[BASE]!;
-    const tmj = { ...exportee, tilesets: [{ ...exportee.tilesets[0], image: FICHIER_TUILES }],
-        layers: exportee.layers.slice(0, 3), properties: [
+    // Le format portable de l'éditeur transporte le relief et les repères avec une seule image.
+    const [sol, collisions, reperes] = exportee.layers;
+    const premier = playableTiledMaps[data.mapLocations!['forest.entry']!.mapId]!.tilesets[0];
+    const tmj = { ...exportee, tilesets: [{ ...premier, image: FICHIER_TUILES }],
+        layers: [{ ...sol, data: lignes.join('').split('').map(c => c === '#' ? 3 : c === '-' ? 2 : 1) },
+            collisions, { ...reperes, objects: reperes.objects.filter(o => o.type !== 'pnj') }],
+        properties: [
         { name: 'base', type: 'string', value: BASE }, { name: 'nom', type: 'string', value: retouchee() },
+        { name: 'versionRelief', type: 'int', value: 2 },
         ...(courant.graine === undefined ? [] : [{ name: 'graine', type: 'int', value: courant.graine }])] };
     const lien = document.createElement('a');
     lien.href = URL.createObjectURL(new Blob([JSON.stringify(tmj, null, 1)], { type: 'application/json' }));
     lien.download = `${retouchee().normalize('NFD').replace(/[^a-z0-9]+/giu, '-').replace(/^-|-$/gu, '').toLowerCase()}.tmj`;
     lien.click();
     URL.revokeObjectURL(lien.href);
-    lien.href = tuiles.src;
+    lien.href = assetUrl(`cartes/${FICHIER_TUILES}`);
     lien.download = FICHIER_TUILES;
     lien.click();
 });

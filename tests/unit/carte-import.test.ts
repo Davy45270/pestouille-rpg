@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest';
+import table from '../../assets/cartes/tuiles-village.json';
 import { appliquerCarte, carteEditable, playableTiledMaps } from '@pestouille/content/game-data';
 import { data } from '../../apps/web/content';
 import { lireCarteImportee } from '../../apps/web/carte-import';
@@ -9,7 +10,7 @@ const limite = 256 * 1024;
 
 function fichier(carte: typeof origine, taille?: number) {
     const json = JSON.stringify(carte);
-    const contenu = taille === undefined ? json : json.padEnd(taille);
+    const contenu = taille === undefined ? json : json + ' '.repeat(taille - new TextEncoder().encode(json).length);
     return { name: 'village.tmj', size: new TextEncoder().encode(contenu).length, text: vi.fn(() => Promise.resolve(contenu)) };
 }
 
@@ -52,7 +53,7 @@ it('T05 importe le village et une retouche libre que le jeu peut lancer et expor
     const y = lignes.findIndex((ligne, j) => Array.from(ligne).some((c, x) => c === '.' && fixe[j]![x] === ','));
     const x = Array.from(lignes[y]!).findIndex((c, i) => c === '.' && fixe[y]![i] === ',');
     const carte = structuredClone(origine);
-    const chemin = [...new Set(origine.layers[0].data)].sort((a, b) => a - b)[1]!;
+    const chemin = table.gids.pave;
     carte.layers[0].data[y * carte.width + x] = chemin;
     const retouche = [...lignes];
     retouche[y] = lignes[y]!.slice(0, x) + '-' + lignes[y]!.slice(x + 1);

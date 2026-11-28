@@ -1,20 +1,30 @@
 import { expect, test } from '@playwright/test';
+import village from '../../content/tiled/village.json' with { type: 'json' };
+import table from '../../assets/cartes/tuiles-village.json' with { type: 'json' };
 import './ecrans-outils';
 
-// Carte éditée (« Jouer » de l'éditeur) : chaque mur du relief est visible. Sur le village édité, le rendu retire les
-// décors d'origine ; le 25/11, seuls les murs AJOUTÉS par l'éditeur étaient redessinés, et 138 cases intérieures
-// murées ressemblaient à du sol libre (relecture adverse). Un mur invisible bloque le joueur sans qu'il le voie.
-test('carte éditée du village : chaque case murée intérieure porte un bloc dessiné', async ({ page }) => {
+test('carte éditée du village : les murs conservés et ajoutés ont un décor ou une tuile impraticable', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/pilote.html');
     await expect(page.locator('#carte option')).not.toHaveCount(0);
     await page.locator('#jouer-carte').click();
     await page.waitForURL(/[?&]carte=/u);
-    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.carte()?.pret ?? false), { timeout: 30_000 }).toBe(true);
+    await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
     const carte = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.carte()))!;
     expect(carte.base).toBe('village_lucioles_overworld');
-    const interieurs = carte.terrain.flatMap((ligne, y) => Array.from(ligne).flatMap((c, x) =>
-        c === '#' && x > 0 && y > 0 && x < ligne.length - 1 && y < carte.terrain.length - 1 ? [`${x},${y}`] : []));
-    expect(interieurs.length, 'le village a des murs intérieurs').toBeGreaterThan(0);
-    await expect.poll(() => page.evaluate(() => window.__PESTOUILLE_RPG_TEST__?.sprites().filter(s => /bloc-pierre$/u.test(s.cle)).length ?? 0),
-        { message: `${interieurs.length} cases murées intérieures` }).toBeGreaterThanOrEqual(interieurs.length);
+    const mesures = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.pixelsVillage());
+    const sol = new Map(mesures.filter(m => m.genre === 'sol').map(m => [m.id, m.gid]));
+    const objets = new Set(mesures.filter(m => m.genre === 'objet').map(m => m.id));
+    const pieds = village.layers.find(l => l.name === 'objets')!.objects!;
+    const interieurs: string[] = [];
+    for (const [y, ligne] of carte.terrain.entries()) for (const [x, c] of Array.from(ligne).entries()) {
+        if (c !== '#' || x === 0 || x === ligne.length - 1 || y === 0 || y === carte.terrain.length - 1) continue;
+        const cle = `${x},${y}`;
+        interieurs.push(cle);
+        expect(sol.has(cle), cle).toBe(true);
+        const objet = pieds.find(o => x * 16 >= o.x && x * 16 < o.x + o.width && y * 16 >= o.y && y * 16 < o.y + o.height);
+        expect(table.impraticables.includes(sol.get(cle)!) || Boolean(objet && objets.has(objet.name)), cle).toBe(true);
+    }
+    expect(interieurs.length).toBeGreaterThan(0);
+    await expect(page.locator('body')).toHaveAttribute('data-cases-hors-sol', '0');
 });

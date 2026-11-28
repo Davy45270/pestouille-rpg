@@ -6,6 +6,7 @@ import { buildGameData, contentErrors, parseSourceMap, playableTiledMaps, readTi
     tiledPoint, type Scene } from '@pestouille/content';
 import { campaignEncounter, gridExits, gridRoute, maxStats, memberSkills, newGame, samePoint, simulateEncounter, solveMap,
     step, validateWorld, type Dir, type GameAction, type GameData, type GameState, type Unit } from '@pestouille/engine';
+import echelles from '../../content/echelles.json' with { type: 'json' };
 import scene from '../../content/scenes/first_flame.json' with { type: 'json' };
 import dialogues from '../../content/dialogues/first_flame.json' with { type: 'json' };
 import world from '../../content/world/first_flame.json' with { type: 'json' };
@@ -67,6 +68,13 @@ export function checkMaps(data: GameData, tiledMaps: Readonly<Record<string, unk
             }
         }
         for (const marker of tiled.layers[2].objects) {
+            if (marker.type === 'pnj') {
+                const lieu = marker.properties?.find(p => p.name === 'lieu')?.value;
+                verify(Object.hasOwn(echelles, marker.name) && (!lieu || data.mapLocations?.[lieu]?.mapId === id),
+                    `Habitant inconnu : ${id}/${marker.name}`);
+                verify(solveMap(map, map.spawn, tiledPoint(tiled, marker)).status === 'solved', `Habitant inaccessible : ${marker.name}`);
+                continue;
+            }
             const key = `${marker.type}/${marker.name}`;
             const target = expected.get(key);
             const at = tiledPoint(tiled, marker);

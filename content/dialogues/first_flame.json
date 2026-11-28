@@ -754,7 +754,7 @@
     "tons": { "1": "surprise" },
     "fr": [
       "Églantine : Pestouille ! Les Sept Flammes sont la clé pour libérer notre royaume. Je compte sur toi et tes amis !",
-      "Pestouille : Églantine ? Une luciole vient de se poser sur le banc, et j'ai entendu ta voix juste derrière elle.",
+      "Pestouille : Églantine ? Une luciole vient de se poser sur le banc, et ta silhouette a pris forme dans sa lumière.",
       "Églantine : Le Seigneur des Brumes a dispersé les Sept Flammes et me retient loin du village. Aide-moi à les restaurer pour me libérer.",
       "Églantine : Depuis qu'il a soufflé sur les flammes, les chemins s'effacent dans le brouillard avant que les voyageurs puissent rentrer.",
       "Pestouille : J'ai une petite flamme à moi. Où faut-il que je l'emporte pour retrouver la première des sept ?",
@@ -764,7 +764,7 @@
     ],
     "en": [
       "Eglantine: Pestouille! The Seven Flames are the key to freeing our kingdom. I'm counting on you and your friends!",
-      "Pestouille: Eglantine? A firefly just landed on the bench, and I heard your voice right behind it.",
+      "Pestouille: Eglantine? A firefly just landed on the bench, and your silhouette took shape in its light.",
       "Eglantine: The Lord of Mists scattered the Seven Flames and is holding me far from the village. Help me restore them to set me free.",
       "Eglantine: Ever since he blew on the flames, paths have vanished in the fog before travellers can get back home.",
       "Pestouille: I have a little flame of my own. Where should I take it to find the first of the seven?",
@@ -841,14 +841,14 @@
   },
   "auberge_brioche": {
     "fr": [
-      "Brioche : Entre, Pestouille. J'ai posé le pain près de la fenêtre, pour qu'il refroidisse sans durcir sous le courant d'air.",
+      "Brioche : Approche, Pestouille. J'ai posé le pain près de la fenêtre, pour qu'il refroidisse sans durcir sous le courant d'air.",
       "Pestouille : Aubépin m'a envoyé chercher Lila. Je croyais entendre sa voix, mais ça fait surtout un bruit de bulles.",
       "Brioche : Elle s'entraîne dans l'arrière-salle depuis l'arrivée des brumes. Ce matin, j'ai déplacé les tasses hors de sa portée.",
       "Pestouille : Elle veut faire fondre la brume comme on fait fondre du beurre près d'une flamme ?",
       "Brioche : Demande-lui. Je garde la petite table libre pour vous, au cas où son sort aurait besoin de place pour atterrir."
     ],
     "en": [
-      "Brioche: Come in, Pestouille. I put the bread by the window so it could cool without going hard in the draught.",
+      "Brioche: Come closer, Pestouille. I put the bread by the window so it could cool without going hard in the draught.",
       "Pestouille: Aubépin sent me to find Lila. I thought I heard her voice, but mostly it sounds like bubbles.",
       "Brioche: She's been practising in the back room since the mist came. This morning I moved the cups out of reach.",
       "Pestouille: Is she trying to melt the mist like butter next to a flame?",
@@ -983,7 +983,7 @@
   },
   "nox_carte": {
     "fr": [
-      "Nox : Entre sur la pointe des pieds. J'ai posé des papiers partout et la carte des sentiers n'est sous aucun d'eux.",
+      "Nox : Reste sur le seuil. J'ai étalé mes papiers jusque devant la porte et la carte des sentiers se cache encore.",
       "Pestouille : Même sous celui qui dépasse du bol ? Il a la bonne taille, sauf si c'est encore une liste de courses.",
       "Nox : C'est le dessin de la serrure de ma porte. Je l'ai fait quand j'ai oublié de quel côté tournait la clé.",
       "Pestouille : La carte a des traces de doigts sur les bords ? On peut chercher un papier qui a déjà beaucoup servi.",
@@ -991,7 +991,7 @@
       "Nox : Sans elle, je ne sors pas. Les brumes ont caché les bornes, et on se perd vite en suivant les mauvais arbres."
     ],
     "en": [
-      "Nox: Come in on tiptoe. I've put papers everywhere, and the trail map isn't under any of them.",
+      "Nox: Stay on the doorstep. I spread my papers right up to the door, and the trail map is still hiding.",
       "Pestouille: Even under the one sticking out of the bowl? It's the right size, unless it's another shopping list.",
       "Nox: That's a drawing of my door lock. I made it when I forgot which way the key turned.",
       "Pestouille: Does the map have fingerprints around the edges? We can look for a sheet that's had a lot of use.",

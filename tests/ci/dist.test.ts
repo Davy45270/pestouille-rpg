@@ -52,7 +52,10 @@ export function cspProblems(index: string): string[] {
 // de 10_000 octets (ADR 0009, mesure du 26/11).
 // La mise à jour au premier rechargement (service worker en mode « prompt », sans image) relève le total de
 // 2_000 octets (mesure CI du 28/11 : 5_198_524).
-export const BUDGET = { totalBytes: 5_200_349, scriptBytes: 2_200_000, imageBytes: 2_840_568 };
+// Le village en tuiles (carte Tiled, tuiles et décors PNG, personnages réduits ; anciens atlas WebP retirés) retire
+// 602_658 octets d'images et ajoute 47_683 octets de scripts : carte Tiled +35_546 dans le contenu, rendu en tuiles
+// +10_132. Mesure du build du 28/11 : total 4_697_634, scripts 2_246_476, images 2_232_380 ; marges d'environ 0,16 %.
+export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_250_000, imageBytes: 2_236_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 

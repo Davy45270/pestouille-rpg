@@ -25,6 +25,7 @@
 | cartes générées, éditeur de cartes | `tools/cartes/sturgeon.py`, `content/cartes-generees/`, `apps/web/pilote.ts` | Sturgeon (hors build), format Tiled | [generateur-de-cartes](generateur-de-cartes.md) |
 | import de cartes | `apps/web/carte-import.ts`, `packages/content/src/game-data.ts` | Décodage Tiled et validation des cartes éditées | [import-de-cartes](import-de-cartes.md) |
 | village des planches | `packages/renderer-phaser/src/village.ts`, `content/tiled/village.json` | Phaser, Tiled | [village-planches](village-planches.md) |
+| village en tuiles | `tools/tuiles/`, `content/tiled/village.json` | Phaser Tilemaps, Tiled, Pillow | [village-en-tuiles](village-en-tuiles.md) |
 | atlas, planches | `assets/`, `public/assets/` | Aseprite, Phaser | [atlas-des-planches](atlas-des-planches.md), [encodage-fonds](encodage-fonds.md) |
 | projectile de combat | `packages/renderer-phaser/src/` | Phaser | [projectile-combat](projectile-combat.md) |
 | projet éditable | `assets/aseprite/` | Aseprite en mode batch | [projet-animation](projet-animation.md) |

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { commands, landmarks, menuArt, texture } from '@pestouille/renderer-phaser/sprites';
-import { cadreHabitant, habitantsVillage } from '../../packages/renderer-phaser/src/village';
+import { readFileSync } from 'node:fs';
+import village from '../../content/tiled/village.json';
 
 // Les icônes découpées de la planche des menus et de celle des commandes de combat sont celles que l'interface affiche :
 // `menuArt` alimente les boutons de `#menus`, `commands` les commandes de combat (ui.ts, `button`).
@@ -18,42 +19,15 @@ describe('icônes des menus et des commandes branchées sur les atlas fusionnés
     });
 });
 
-it('chaque habitant v2 a sa propre figure dans sa table et paraît à son seul lieu', () => {
-    const lieux = {
-        'corbeau-saltimbanque': 'village.place',
-        'paysan-renard': 'village.home',
-        'cochon-moine-soigneur': 'village.clinic',
-        'girafe-barde': 'village.inn',
-        'garde-zebre': 'village.forest_gate',
-        'garde-renard': 'village.forge'
-    };
-    expect(Object.fromEntries(habitantsVillage.flatMap(({ id, lieu }) => lieu ? [[id, lieu]] : []))).toEqual(lieux);
-    const figures = new Set<string>();
-    const cases = new Set<string>();
-    for (const habitant of habitantsVillage) {
-        const { id, at } = habitant;
-        const { atlas, pose } = cadreHabitant(habitant);
-        const { key, frame } = texture(pose, atlas);
-        expect(key).toBe(`v2-pnj-${id}`);
-        expect(frame).toBe(`sprite-${id}-bas-repos-a`);
-        figures.add(`${key}/${frame}`);
-        cases.add(`${at.x},${at.y}`);
-    }
-    expect(figures.size).toBe(habitantsVillage.length);
-    expect(cases.size).toBe(habitantsVillage.length);
-    expect(habitantsVillage.length).toBeGreaterThanOrEqual(10);
+it('chaque habitant des planches a ses propres cadres réduits et sa propre case', () => {
+    const atlas = JSON.parse(readFileSync('public/assets/cartes/personnages-village.json', 'utf8')) as { frames: Record<string, unknown> };
+    const habitants = village.layers.find(l => l.name === 'reperes')!.objects!.filter(o => o.type === 'pnj');
+    expect(new Set(habitants.map(o => `${o.x},${o.y}`)).size).toBe(habitants.length);
+    const v2 = habitants.filter(o => Object.hasOwn(atlas.frames, `sprite-v2-pnj-${o.name}-${o.name}-bas-repos-a`));
+    expect(v2.length).toBeGreaterThanOrEqual(10);
 });
 
-// La narration fait foi pour la logique du monde : Églantine est « retenue loin du village » et ne parle que par les
-// lucioles, puis par la flamme. Le MVP ne la libère pas : sa figure ne paraît dans aucun lieu. Son portrait reste
-// celui du panneau de dialogue, où l'on entend sa voix.
-const figuresDEglantine = (decor: Record<string, readonly string[]>): string[] =>
-    Object.entries(decor).flatMap(([lieu, l]) => l.filter(f => /eglantine|princ/i.test(f)).map(f => `${lieu}:${f}`));
-describe('Églantine n\'apparaît dans aucun lieu', () => {
-    it('aucun décor de lieu ne porte une figure d\'Églantine', () => {
-        expect(figuresDEglantine(landmarks)).toEqual([]);
-    });
-    it('contre-épreuve : la figure de terrain posée sur la place est trouvée', () => {
-        expect(figuresDEglantine({ ...landmarks, 'village.place': ['eglantine-terrain', 'pnj-sage'] })).toEqual(['village.place:eglantine-terrain']);
-    });
+it('Églantine est projetée sur la place et les autres lieux gardent leurs repères', () => {
+    expect(village.layers.find(l => l.name === 'reperes')!.objects).toContainEqual(expect.objectContaining({ type: 'pnj', name: 'eglantine' }));
+    expect(Object.values(landmarks).flat().filter(f => /eglantine/u.test(f))).toEqual([]);
 });

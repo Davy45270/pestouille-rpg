@@ -4,9 +4,10 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { checkAssets, budgetProblems } from '../../scripts/assets-check';
 import { gridPosition, newGame, step, type GameState } from '@pestouille/engine';
-import { coverZoom, explorationZoom, HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
+import { HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { atlases, backgrounds, foeArt, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 import { data, playSlice } from './slice-bot';
+import { projectionVillage, ZOOM_VILLAGE_CSS } from '../../packages/renderer-phaser/src/village';
 import { Panel } from '../../apps/web/ui';
 import { defaults } from '../../apps/web/options';
 
@@ -167,26 +168,22 @@ describe('ressources de l’interface', () => {
     });
 });
 
-it('[E505][E507] le cadrage zoomé conserve une marge de suivi sur quatre pas depuis le village', () => {
+it('[E505][E507] la projection du village avance de quatre cases au zoom de jeu', () => {
     const initial = newGame(data, 'camera');
     const position = gridPosition(initial, data)!;
-    const map = data.maps?.[position.mapId];
-    const { atlas, frame } = texture(backgrounds.village);
-    const rect = frame && atlas.frames[frame]?.frame;
-    if (!map || !rect) throw new Error('Carte ou fond du village absent');
-    const { bounds, point } = mapProjection(map, { width: rect.w, height: rect.h });
+    const map = data.maps![position.mapId]!;
+    const { point, bounds } = projectionVillage(map);
+    const [startX] = point(position.at);
     let moved = initial;
     for (let offset = 1; offset <= 4; offset++) {
         moved = step(moved, data, { type: 'walk', to: { x: position.at.x + offset, y: position.at.y } }).state;
     }
-    const [startX] = point(position.at);
     const [endX] = point(gridPosition(moved, data)!.at);
-    expect(endX).toBeGreaterThan(startX);
-    for (const [width, height] of [[390, 475], [360, 415], [1280, 610]] as const) {
-        const zoom = explorationZoom(width, height, bounds);
-        expect(zoom).toBeGreaterThan(coverZoom(width, height, WIDTH, HEIGHT));
-        const halfView = width / (2 * zoom);
-        const clamped = (x: number) => Math.max(bounds.left + halfView, Math.min(x, bounds.left + bounds.width - halfView));
-        expect(clamped(endX)).toBeGreaterThan(clamped(startX));
+    expect((endX - startX) * ZOOM_VILLAGE_CSS).toBe(4 * 32);
+    for (const width of [390, 360, 1280]) {
+        const demi = width / (2 * ZOOM_VILLAGE_CSS);
+        const cadrer = (x: number) => 2 * demi >= bounds.width ? bounds.width / 2 : Math.max(demi, Math.min(x, bounds.width - demi));
+        if (width < bounds.width * ZOOM_VILLAGE_CSS) expect(cadrer(endX)).toBeGreaterThan(cadrer(startX));
+        else expect(cadrer(endX)).toBe(cadrer(startX));
     }
 });

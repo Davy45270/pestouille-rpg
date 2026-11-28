@@ -22,5 +22,5 @@ export function cadresVisibles(documentCourant: Document, cadresPhaser: readonly
 }
 
 declare global {
-    interface Window { __cadresVisibles: () => string[] }
+    interface Window { __cadresVisibles: (instantane?: boolean) => string[] }
 }

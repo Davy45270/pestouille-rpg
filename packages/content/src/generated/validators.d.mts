@@ -3,6 +3,7 @@ import type { ValidateFunction } from 'ajv';
 export const boss: ValidateFunction<unknown>;
 export const creature: ValidateFunction<unknown>;
 export const dialogues: ValidateFunction<unknown>;
+export const echelles: ValidateFunction<unknown>;
 export const encounterBalance: ValidateFunction<unknown>;
 export const encounter: ValidateFunction<unknown>;
 export const item: ValidateFunction<unknown>;

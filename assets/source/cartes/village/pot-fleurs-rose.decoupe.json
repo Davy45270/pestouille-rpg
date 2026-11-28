@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "pot-fleurs-rose",
+      "ancre": "bas",
+      "boite": [
+        179,
+        225,
+        252,
+        298
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

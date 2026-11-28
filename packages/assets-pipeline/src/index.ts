@@ -27,10 +27,11 @@ const publicPath = 'public/assets';
 const exportPath = 'assets/export';
 const drawingLicense = 'CC-BY-SA-4.0';
 const stableName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const villagePng = (key: string): boolean => /^cartes\/(?:tuiles-village|personnages-village|village\/[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(key);
 const validStatus = (status: string | undefined): boolean => status === 'provisoire' || status === 'final';
-// La planche Tiled est livrée en PNG, tandis que les atlas de sprites sont livrés en WebP.
+// Les PNG natifs du village et leurs références ont chacun leur empreinte.
 const remap = (path: string): string => path.startsWith(publicPath + '/') && path !== `${publicPath}/cartes/tuiles.png`
-    && !path.includes('/redessine/') && path.endsWith('.png')
+    && !path.includes('/redessine/') && path.endsWith('.png') && !villagePng(path.slice(publicPath.length + 1, -4))
     ? path.replace(publicPath, exportPath) : path;
 
 const files = (root: string, dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true })
@@ -75,8 +76,9 @@ function webpDimensions(file: Buffer): { w: number; h: number } {
 }
 
 function manifestProblems(m: Manifest, key: string): boolean {
-    return !stableName.test(key) || m.schemaVersion !== 1 || m.id !== `pestouille.${key}` || m.source !== `assets/source/${key}.decoupe.json`
-        || m.atlas !== `${publicPath}/${key}.webp` || m.frames !== `${publicPath}/${key}.json`
+    const png = villagePng(key);
+    return (!png && !stableName.test(key)) || m.schemaVersion !== 1 || m.id !== `pestouille.${key}` || m.source !== `assets/source/${key}.decoupe.json`
+        || m.atlas !== `${publicPath}/${key}.${png ? 'png' : 'webp'}` || m.frames !== `${publicPath}/${key}.json`
         || !Number.isFinite(m.pixelScale) || m.pixelScale <= 0 || m.pivot?.x !== 0.5 || ![0.5, 1].includes(m.pivot.y)
         || !Array.isArray(m.directions) || m.directions.some(d => !['north', 'south', 'east', 'west'].includes(d))
         || !Array.isArray(m.animations) || !Array.isArray(m.cadres) || m.license !== drawingLicense;
@@ -223,12 +225,19 @@ export function checkAssets(root: string): Checks {
                 verifierTags(reference, refSheet, animationsSource, `${key} (référence)`, errors);
             }
             let image: ReturnType<typeof pngAlpha> | undefined;
-            try { image = pngAlpha(readFileSync(join(root, exportPath, `${key}.png`))); }
+            try { image = pngAlpha(readFileSync(join(root, exportPath, `${key}.png`)), key === 'cartes/tuiles-village'); }
             catch (error) { errors.alpha.push(`${key}.png : ${String(error)}`); }
             try {
-                const webp = webpDimensions(readFileSync(join(root, m.atlas)));
-                if (webp.w !== w || webp.h !== h) errors.cadres.push(`${key}.webp : dimensions différentes du JSON`);
-            } catch (error) { errors.alpha.push(`${key}.webp : ${String(error)}`); }
+                const delivered = readFileSync(join(root, m.atlas));
+                if (villagePng(key)) {
+                    if (!delivered.equals(readFileSync(join(root, exportPath, `${key}.png`)))) {
+                        errors.empreintes.push(`${m.atlas} : PNG différent de la référence`);
+                    }
+                } else {
+                    const dimensions = webpDimensions(delivered);
+                    if (dimensions.w !== w || dimensions.h !== h) errors.cadres.push(`${key}.webp : dimensions différentes du JSON`);
+                }
+            } catch (error) { errors.alpha.push(`${m.atlas} : ${String(error)}`); }
             const refSize = refSheet.meta.size;
             if (image && (image.width !== refSize.w || image.height !== refSize.h)) errors.cadres.push(`${key}.png : dimensions différentes du JSON de référence`);
             const origins = new Map(provenance.filter(entry => entry.atlas === `${publicPath}/${key}.png`).map(entry => [entry.id, entry]));

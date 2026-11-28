@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-panneau-indicateur": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 16
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "panneau-indicateur.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 8,
+      "h": 16
+    }
+  }
+}

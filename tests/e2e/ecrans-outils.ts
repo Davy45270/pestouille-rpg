@@ -84,6 +84,14 @@ export async function feuilleE2e(page: Page, css: string): Promise<() => Promise
 
 export interface BoiteSprite { x: number; y: number; width: number; height: number }
 
+interface VueLocuteur {
+    locuteur: string;
+    dansLaVue: boolean;
+    ancrage: { x: number; y: number };
+    vue: BoiteSprite;
+    boite: BoiteSprite;
+}
+
 export interface CrochetTest {
     souffle(): { cadre: string; depart: { x: number; y: number }; arrivee: { x: number; y: number }; cible: string }[];
     largeurLogique: number;
@@ -106,7 +114,10 @@ export interface CrochetTest {
         // Le build témoin précède ce relevé et sa sonde ne trouve aucune traînée.
         projectiles?: { cible: string; boule: BoiteSprite; trainee: BoiteSprite | null; angle: number | null }[];
     } | null;
-    solVillage(): { herbe: string[]; couleurHerbe: number | null; allees: string[] } | null;
+    pixelsVillage(): { id: string; genre: string; gid?: number; x: number; y: number; width: number; height: number; textureWidth: number; textureHeight: number }[];
+    locuteursVillage(): string[];
+    locuteurDansLaVue(locuteur: string): VueLocuteur | null;
+    vueAvantDialogue(): VueLocuteur | null;
     textureExiste(cle: string): boolean;
     // Carte éditée (« Jouer » de l'éditeur) : relief appliqué par le moteur, carte où se tient le groupe.
     carte(): { nom: string; base: string; terrain: string[]; carteCourante: string | null; pret: boolean } | null;
@@ -137,7 +148,6 @@ export interface CrochetTest {
      * Décors pleins de la carte courante (bâtiments, puits, fontaine, étal, caisses, arbres…) : boîte du cadre d'atlas
      * affiché et cases franchissables qu'il recouvre volontairement (portes et entrées qui ont une fonction).
      */
-    decorsPleins(): { id: string; atlas: string; cadre: string; miroir: boolean; x: number; y: number; width: number; height: number; portes: { x: number; y: number }[] }[];
     /** Échelle d'affichage de chaque image de la carte courante tirée d'un atlas v2 : px CSS affichés par px de l'atlas. */
     echelles(): { cle: string; atlas: string; echelle: number; fractionnaire: boolean; largeur: number }[];
 }

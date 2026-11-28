@@ -25,7 +25,7 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 BASE = "village"                                   # carte de départ du jeu : « Jouer » y place le groupe
 TILED = {n: RACINE / f"content/tiled/{n}.json" for n in ("village", "foret", "temple")}
 SORTIE = RACINE / "content/cartes-generees"
-DECOR = RACINE / "content/world/mvp-decor.json"
+TUILES_VILLAGE = RACINE / "assets/cartes/tuiles-village.json"
 CARTE_ID = "village_lucioles_overworld"
 
 
@@ -34,8 +34,9 @@ def texte(tiled):
     sol, coll = tiled["layers"][0]["data"], tiled["layers"][1]["data"]
     w, h = tiled["width"], tiled["height"]
     gids = sorted(set(sol))
-    chemin = gids[1] if len(gids) == 3 else None
-    return ["".join("#" if coll[y * w + x] else "-" if sol[y * w + x] == chemin else "." for x in range(w)) for y in range(h)]
+    chemins = (set(json.loads(TUILES_VILLAGE.read_text())["paves"]) if tiled["tilesets"][0]["name"] == "village-sol"
+               else {gids[1]} if len(gids) == 3 else set())
+    return ["".join("#" if coll[y * w + x] else "-" if sol[y * w + x] in chemins else "." for x in range(w)) for y in range(h)]
 
 
 def reperes(tiled):
@@ -68,9 +69,16 @@ def fixes(tiled):
         for x in range(w):
             if x in (0, w - 1) or y in (0, h - 1):
                 f[y][x] = lignes[y][x]
-    for d in json.loads(DECOR.read_text())[CARTE_ID]:
-        for y in range(d["y"], d["y"] + d["height"]):
-            for x in range(d["x"], d["x"] + d["width"]):
+    c = tiled["tilewidth"]
+    tuiles = json.loads(TUILES_VILLAGE.read_text())
+    fixes_sol = set(tuiles["impraticables"]) | {tuiles["gids"]["pont"]}
+    for i, gid in enumerate(tiled["layers"][0]["data"]):
+        if gid in fixes_sol:
+            y, x = divmod(i, w)
+            f[y][x] = lignes[y][x]
+    for d in tiled["layers"][3]["objects"]:
+        for y in range(d["y"] // c, (d["y"] + d["height"]) // c):
+            for x in range(d["x"] // c, (d["x"] + d["width"]) // c):
                 f[y][x] = "#"
     for _, _, x, y in reperes(tiled):
         f[y][x] = lignes[y][x]
@@ -115,10 +123,11 @@ def generer(depot, graine, travail, village):
 
 
 def en_tiled(village, lignes, graine, version):
-    sol_v = sorted(set(village["layers"][0]["data"]))           # famille du village : herbe, chemin, mur
-    herbe, chemin, mur = sol_v
+    gids = json.loads(TUILES_VILLAGE.read_text())["gids"]
     t = json.loads(json.dumps(village))
-    t["layers"][0]["data"] = [mur if c == "#" else chemin if c == "-" else herbe for l in lignes for c in l]
+    affectation = {"#": gids["roche"], "-": gids["pave"], ".": gids["herbe"]}
+    t["layers"][0]["data"] = [ancien if c == precedent else affectation[c] for c, precedent, ancien in
+                               zip("".join(lignes), "".join(texte(village)), village["layers"][0]["data"], strict=True)]
     t["layers"][1]["data"] = [1 if c == "#" else 0 for l in lignes for c in l]
     t["properties"] = [{"name": "base", "type": "string", "value": CARTE_ID},
                        {"name": "graine", "type": "int", "value": graine},

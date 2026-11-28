@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/fleur-bleue",
+  "source": "assets/source/cartes/village/fleur-bleue.decoupe.json",
+  "atlas": "public/assets/cartes/village/fleur-bleue.png",
+  "frames": "public/assets/cartes/village/fleur-bleue.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "e03-objets.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-fleur-bleue"
+  ]
+}

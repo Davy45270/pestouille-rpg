@@ -1,0 +1,2785 @@
+{
+  "frames": {
+    "sprite-e04-heros-borin-dos": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-e04-heros-borin-face": {
+      "frame": {
+        "x": 42,
+        "y": 0,
+        "w": 21,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-e04-heros-lila-dos": {
+      "frame": {
+        "x": 84,
+        "y": 0,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-e04-heros-lila-face": {
+      "frame": {
+        "x": 126,
+        "y": 0,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-e04-heros-nox-dos": {
+      "frame": {
+        "x": 168,
+        "y": 0,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-e04-heros-nox-face": {
+      "frame": {
+        "x": 210,
+        "y": 0,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-attaque-a": {
+      "frame": {
+        "x": 252,
+        "y": 0,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-attaque-b": {
+      "frame": {
+        "x": 294,
+        "y": 0,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-attaque-c": {
+      "frame": {
+        "x": 336,
+        "y": 0,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-course-a": {
+      "frame": {
+        "x": 378,
+        "y": 0,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-course-b": {
+      "frame": {
+        "x": 420,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-course-c": {
+      "frame": {
+        "x": 462,
+        "y": 0,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-course-d": {
+      "frame": {
+        "x": 0,
+        "y": 26,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-course-e": {
+      "frame": {
+        "x": 42,
+        "y": 26,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-dos": {
+      "frame": {
+        "x": 84,
+        "y": 26,
+        "w": 15,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-face": {
+      "frame": {
+        "x": 126,
+        "y": 26,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 26,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 26,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 26,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 26,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 26,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-pose-cote": {
+      "frame": {
+        "x": 378,
+        "y": 26,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-sommeil": {
+      "frame": {
+        "x": 420,
+        "y": 26,
+        "w": 38,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-vol-a": {
+      "frame": {
+        "x": 462,
+        "y": 26,
+        "w": 29,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-e04-heros-pestouille-vol-b": {
+      "frame": {
+        "x": 0,
+        "y": 52,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-m01-heros-borin-cote-a": {
+      "frame": {
+        "x": 42,
+        "y": 52,
+        "w": 25,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-m01-heros-borin-cote-b": {
+      "frame": {
+        "x": 84,
+        "y": 52,
+        "w": 21,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-m01-heros-borin-cote-c": {
+      "frame": {
+        "x": 126,
+        "y": 52,
+        "w": 32,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-m01-heros-borin-cote-d": {
+      "frame": {
+        "x": 168,
+        "y": 52,
+        "w": 21,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-m01-heros-borin-cote-e": {
+      "frame": {
+        "x": 210,
+        "y": 52,
+        "w": 22,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "borin",
+      "duration": 100
+    },
+    "sprite-m01-heros-lila-cote-a": {
+      "frame": {
+        "x": 252,
+        "y": 52,
+        "w": 24,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-m01-heros-lila-cote-b": {
+      "frame": {
+        "x": 294,
+        "y": 52,
+        "w": 22,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-m01-heros-lila-cote-c": {
+      "frame": {
+        "x": 336,
+        "y": 52,
+        "w": 24,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-m01-heros-lila-cote-d": {
+      "frame": {
+        "x": 378,
+        "y": 52,
+        "w": 22,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-m01-heros-lila-cote-e": {
+      "frame": {
+        "x": 420,
+        "y": 52,
+        "w": 24,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-m01-heros-lila-cote-f": {
+      "frame": {
+        "x": 462,
+        "y": 52,
+        "w": 21,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "lila",
+      "duration": 100
+    },
+    "sprite-m01-heros-nox-cote-a": {
+      "frame": {
+        "x": 0,
+        "y": 78,
+        "w": 27,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-m01-heros-nox-cote-b": {
+      "frame": {
+        "x": 42,
+        "y": 78,
+        "w": 25,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-m01-heros-nox-cote-c": {
+      "frame": {
+        "x": 84,
+        "y": 78,
+        "w": 25,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-m01-heros-nox-cote-d": {
+      "frame": {
+        "x": 126,
+        "y": 78,
+        "w": 29,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-m01-heros-nox-cote-e": {
+      "frame": {
+        "x": 168,
+        "y": 78,
+        "w": 28,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-m01-heros-nox-cote-f": {
+      "frame": {
+        "x": 210,
+        "y": 78,
+        "w": 27,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nox",
+      "duration": 100
+    },
+    "sprite-m01-heros-pestouille-cote-a": {
+      "frame": {
+        "x": 252,
+        "y": 78,
+        "w": 24,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-m01-heros-pestouille-cote-b": {
+      "frame": {
+        "x": 294,
+        "y": 78,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-m01-heros-pestouille-cote-c": {
+      "frame": {
+        "x": 336,
+        "y": 78,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-m01-heros-pestouille-cote-d": {
+      "frame": {
+        "x": 378,
+        "y": 78,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-m01-heros-pestouille-cote-e": {
+      "frame": {
+        "x": 420,
+        "y": 78,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-m01-heros-pestouille-cote-f": {
+      "frame": {
+        "x": 462,
+        "y": 78,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-attaque-a": {
+      "frame": {
+        "x": 0,
+        "y": 104,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-attaque-b": {
+      "frame": {
+        "x": 42,
+        "y": 104,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-attaque-c": {
+      "frame": {
+        "x": 84,
+        "y": 104,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-course-a": {
+      "frame": {
+        "x": 126,
+        "y": 104,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-course-b": {
+      "frame": {
+        "x": 168,
+        "y": 104,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-course-c": {
+      "frame": {
+        "x": 210,
+        "y": 104,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-course-d": {
+      "frame": {
+        "x": 252,
+        "y": 104,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-degats-a": {
+      "frame": {
+        "x": 294,
+        "y": 104,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-degats-b": {
+      "frame": {
+        "x": 336,
+        "y": 104,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-expression-bouderie": {
+      "frame": {
+        "x": 378,
+        "y": 104,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-expression-colere": {
+      "frame": {
+        "x": 420,
+        "y": 104,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-expression-joie": {
+      "frame": {
+        "x": 462,
+        "y": 104,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-expression-mefiance": {
+      "frame": {
+        "x": 0,
+        "y": 130,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-expression-sommeil": {
+      "frame": {
+        "x": 42,
+        "y": 130,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-expression-surprise": {
+      "frame": {
+        "x": 84,
+        "y": 130,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-marche-a": {
+      "frame": {
+        "x": 126,
+        "y": 130,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-marche-b": {
+      "frame": {
+        "x": 168,
+        "y": 130,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-marche-c": {
+      "frame": {
+        "x": 210,
+        "y": 130,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-marche-d": {
+      "frame": {
+        "x": 252,
+        "y": 130,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-repos-a": {
+      "frame": {
+        "x": 294,
+        "y": 130,
+        "w": 30,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-repos-b": {
+      "frame": {
+        "x": 336,
+        "y": 130,
+        "w": 35,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-souffle": {
+      "frame": {
+        "x": 378,
+        "y": 130,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-victoire-a": {
+      "frame": {
+        "x": 420,
+        "y": 130,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-victoire-b": {
+      "frame": {
+        "x": 462,
+        "y": 130,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-vol-a": {
+      "frame": {
+        "x": 0,
+        "y": 156,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-vol-b": {
+      "frame": {
+        "x": 42,
+        "y": 156,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-p02-pestouille-pestouille-vol-c": {
+      "frame": {
+        "x": 84,
+        "y": 156,
+        "w": 25,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-attack-a": {
+      "frame": {
+        "x": 126,
+        "y": 156,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-attack-b": {
+      "frame": {
+        "x": 168,
+        "y": 156,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-attack-c": {
+      "frame": {
+        "x": 210,
+        "y": 156,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-attack-d": {
+      "frame": {
+        "x": 252,
+        "y": 156,
+        "w": 26,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-attack-e": {
+      "frame": {
+        "x": 294,
+        "y": 156,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-attack-f": {
+      "frame": {
+        "x": 336,
+        "y": 156,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-hurt-a": {
+      "frame": {
+        "x": 378,
+        "y": 156,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-hurt-b": {
+      "frame": {
+        "x": 420,
+        "y": 156,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-hurt-c": {
+      "frame": {
+        "x": 462,
+        "y": 156,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-idle-a": {
+      "frame": {
+        "x": 0,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-idle-b": {
+      "frame": {
+        "x": 42,
+        "y": 182,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-idle-c": {
+      "frame": {
+        "x": 84,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-idle-d": {
+      "frame": {
+        "x": 126,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-walk-a": {
+      "frame": {
+        "x": 168,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-walk-b": {
+      "frame": {
+        "x": 210,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-walk-c": {
+      "frame": {
+        "x": 252,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-walk-d": {
+      "frame": {
+        "x": 294,
+        "y": 182,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-walk-e": {
+      "frame": {
+        "x": 336,
+        "y": 182,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-east-pestouille-east-walk-f": {
+      "frame": {
+        "x": 378,
+        "y": 182,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-attack-a": {
+      "frame": {
+        "x": 420,
+        "y": 182,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-attack-b": {
+      "frame": {
+        "x": 462,
+        "y": 182,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-attack-c": {
+      "frame": {
+        "x": 0,
+        "y": 208,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-attack-d": {
+      "frame": {
+        "x": 42,
+        "y": 208,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-attack-e": {
+      "frame": {
+        "x": 84,
+        "y": 208,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-attack-f": {
+      "frame": {
+        "x": 126,
+        "y": 208,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-hurt-a": {
+      "frame": {
+        "x": 168,
+        "y": 208,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-hurt-b": {
+      "frame": {
+        "x": 210,
+        "y": 208,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-hurt-c": {
+      "frame": {
+        "x": 252,
+        "y": 208,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-idle-a": {
+      "frame": {
+        "x": 294,
+        "y": 208,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-idle-b": {
+      "frame": {
+        "x": 336,
+        "y": 208,
+        "w": 15,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-idle-c": {
+      "frame": {
+        "x": 378,
+        "y": 208,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-idle-d": {
+      "frame": {
+        "x": 420,
+        "y": 208,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-walk-a": {
+      "frame": {
+        "x": 462,
+        "y": 208,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-walk-b": {
+      "frame": {
+        "x": 0,
+        "y": 234,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-walk-c": {
+      "frame": {
+        "x": 42,
+        "y": 234,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-walk-d": {
+      "frame": {
+        "x": 84,
+        "y": 234,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-walk-e": {
+      "frame": {
+        "x": 126,
+        "y": 234,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-north-pestouille-north-walk-f": {
+      "frame": {
+        "x": 168,
+        "y": 234,
+        "w": 16,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-attack-a": {
+      "frame": {
+        "x": 210,
+        "y": 234,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-attack-b": {
+      "frame": {
+        "x": 252,
+        "y": 234,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-attack-c": {
+      "frame": {
+        "x": 294,
+        "y": 234,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-attack-d": {
+      "frame": {
+        "x": 336,
+        "y": 234,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-attack-e": {
+      "frame": {
+        "x": 378,
+        "y": 234,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-attack-f": {
+      "frame": {
+        "x": 420,
+        "y": 234,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-hurt-a": {
+      "frame": {
+        "x": 462,
+        "y": 234,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-hurt-b": {
+      "frame": {
+        "x": 0,
+        "y": 260,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-hurt-c": {
+      "frame": {
+        "x": 42,
+        "y": 260,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-idle-a": {
+      "frame": {
+        "x": 84,
+        "y": 260,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-idle-b": {
+      "frame": {
+        "x": 126,
+        "y": 260,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-idle-c": {
+      "frame": {
+        "x": 168,
+        "y": 260,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-idle-d": {
+      "frame": {
+        "x": 210,
+        "y": 260,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-walk-a": {
+      "frame": {
+        "x": 252,
+        "y": 260,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-walk-b": {
+      "frame": {
+        "x": 294,
+        "y": 260,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-walk-c": {
+      "frame": {
+        "x": 336,
+        "y": 260,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-walk-d": {
+      "frame": {
+        "x": 378,
+        "y": 260,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-walk-e": {
+      "frame": {
+        "x": 420,
+        "y": 260,
+        "w": 18,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-pestouille-south-pestouille-south-walk-f": {
+      "frame": {
+        "x": 462,
+        "y": 260,
+        "w": 17,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "pestouille",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 286,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 286,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 286,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 286,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 286,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 286,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 286,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 286,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 286,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 286,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 286,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 286,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 312,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 312,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 312,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 312,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 312,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 312,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 312,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 312,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 312,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 312,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 312,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 312,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 338,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 338,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 338,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 338,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 338,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 338,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 338,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 338,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 338,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 338,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 338,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 338,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 364,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 364,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 364,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 364,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 364,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 364,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 364,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 364,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 364,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 364,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 364,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 364,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-sporillon": {
+      "frame": {
+        "x": 0,
+        "y": 390,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "sporillon",
+      "duration": 100
+    },
+    "sprite-mossling": {
+      "frame": {
+        "x": 42,
+        "y": 390,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "mossling",
+      "duration": 100
+    },
+    "sprite-dewdrop": {
+      "frame": {
+        "x": 84,
+        "y": 390,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "dewdrop",
+      "duration": 100
+    },
+    "sprite-flameling": {
+      "frame": {
+        "x": 126,
+        "y": 390,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "flameling",
+      "duration": 100
+    },
+    "sprite-gustling": {
+      "frame": {
+        "x": 168,
+        "y": 390,
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "gustling",
+      "duration": 100
+    },
+    "sprite-groveguard": {
+      "frame": {
+        "x": 210,
+        "y": 390,
+        "w": 21,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "groveguard",
+      "duration": 100
+    },
+    "sprite-emberdrake": {
+      "frame": {
+        "x": 252,
+        "y": 390,
+        "w": 14,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "emberdrake",
+      "duration": 100
+    },
+    "sprite-riverwisp": {
+      "frame": {
+        "x": 294,
+        "y": 390,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "riverwisp",
+      "duration": 100
+    },
+    "sprite-crystalimp": {
+      "frame": {
+        "x": 336,
+        "y": 390,
+        "w": 15,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "crystalimp",
+      "duration": 100
+    },
+    "sprite-nightmoth": {
+      "frame": {
+        "x": 378,
+        "y": 390,
+        "w": 35,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "nightmoth",
+      "duration": 100
+    },
+    "sprite-moonmoth": {
+      "frame": {
+        "x": 420,
+        "y": 390,
+        "w": 20,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "moonmoth",
+      "duration": 100
+    },
+    "sprite-prismite": {
+      "frame": {
+        "x": 462,
+        "y": 390,
+        "w": 30,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "prismite",
+      "duration": 100
+    },
+    "sprite-stormwing": {
+      "frame": {
+        "x": 0,
+        "y": 416,
+        "w": 19,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "stormwing",
+      "duration": 100
+    },
+    "sprite-eglantine-terrain": {
+      "frame": {
+        "x": 42,
+        "y": 416,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "eglantine",
+      "duration": 100
+    },
+    "sprite-aubepin": {
+      "frame": {
+        "x": 84,
+        "y": 416,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "aubepin",
+      "duration": 100
+    },
+    "sprite-sauge": {
+      "frame": {
+        "x": 126,
+        "y": 416,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "sauge",
+      "duration": 100
+    },
+    "sprite-mirabelle": {
+      "frame": {
+        "x": 168,
+        "y": 416,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "mirabelle",
+      "duration": 100
+    },
+    "sprite-brioche": {
+      "frame": {
+        "x": 210,
+        "y": 416,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "brioche",
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "personnages-village.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 512,
+      "h": 442
+    }
+  }
+}

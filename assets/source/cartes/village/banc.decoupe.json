@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "banc",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        101,
+        229
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

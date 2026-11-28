@@ -13,8 +13,9 @@ supplémentaire pour les PNG sources.
 
 Les sorties distribuées sont couvertes par [l’avis de licence](../../LICENSE-ASSETS.md).
 Les références PNG des atlas ont été déplacées de `public/assets/` vers `assets/export/`.
-Le validateur tient compte de cette seule translation des chemins dans la liste livrée
-et compare les octets aux empreintes fournies. Les outils de découpe et d’export
+Le validateur résout les chemins historiques dans la liste livrée et compare les
+octets aux empreintes fournies. Pour les PNG natifs du village, l’inventaire
+répertorie séparément la livraison et la référence. Les outils de découpe et d’export
 sont utilisés hors du jeu. Le binaire Aseprite est compilé et installé séparément.
 
 Les 28 cadres de l’atlas Pestouille sont conservés individuellement dans
@@ -53,7 +54,9 @@ de `east` pour `west`.
 Chaque atlas de référence dans `assets/export/` accompagne son PNG du JSON
 de cadres et de son manifeste de référence. La chaîne les écrit ensemble.
 Les atlas distribués sont les WebP et leurs JSON de cadres dans `public/assets/`.
-Le jeu lit leurs animations dans `assets/manifests/`. Pour la planche 02, les découpes
+Le jeu lit leurs animations dans `assets/manifests/`. Le générateur du village
+produit les tables, cadres et manifestes de ses PNG sous les sous-dossiers
+`cartes/`. La planche de sol est opaque et les sprites conservent leur canal alpha. Pour la planche 02, les découpes
 marquées `livre: false` et leurs tags sont réservés à la référence. La commande
 `python3 tools/assets/decouper.py --webp p02-pestouille` rempile les cadres conservés
 depuis le PNG de référence et réécrit les métadonnées de livraison.
@@ -86,6 +89,7 @@ d’exécution du jeu.
 | `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
 | `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `CC-BY-SA-4.0`. |
 | `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`CC-BY-SA-4.0`). |
+| `assets/cartes/tuiles-village.png`, `assets/cartes/tuiles-village.json` | Planche et table du village, produites par `tools/tuiles/village.py` depuis les palettes des planches de Davy45270 (`CC-BY-SA-4.0`). |
 | `assets/liste-assets.json`, `assets/provenance.json` | Inventaires du projet (MIT pour les métadonnées) |
 
 La palette déclarée par un manifeste est celle de sa planche, conservée en couleurs directes. Le statut

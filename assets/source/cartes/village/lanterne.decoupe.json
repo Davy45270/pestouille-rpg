@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "lanterne",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        248,
+        120
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

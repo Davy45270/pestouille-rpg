@@ -100,15 +100,6 @@ function ecart(a: Boite, b: Boite): number {
     return Math.max(b.x - droite(a), a.x - droite(b), b.y - bas(a), a.y - bas(b));
 }
 
-function mesurerRangee(boites: Boite[]): void {
-    const [premier, ...suite] = boites;
-    expect(boites).toHaveLength(4);
-    for (const [index, box] of suite.entries()) {
-        expect(box.x - droite(boites[index]!)).toBeGreaterThanOrEqual(4);
-        expect(Math.abs(bas(box) - bas(premier!))).toBeLessThanOrEqual(1);
-    }
-}
-
 async function mesurerPortrait(page: Page, scene: Boite, largeur: number) {
     const dialogue = page.locator('#fiche[data-ecran="dialogue"]');
     const portrait = dialogue.locator('img.portrait-dialogue');
@@ -172,7 +163,7 @@ for (const [width, height, projet] of formats) {
             await page.setViewportSize({ width, height });
         });
 
-        test('village : la scène remplit l’écran, le décor reste visible à 70 % et quatre héros côte à côte', async ({ page }, info) => {
+        test('village : la scène remplit l’écran, le décor reste visible à 70 % et la file de quatre héros reste lisible', async ({ page }, info) => {
             await ouvrir(page, ecran('village'));
             const { scene, actions } = await mesurerScene(page, height);
             const { hud, fiches } = await mesurerHud(page, scene);
@@ -185,7 +176,10 @@ for (const [width, height, projet] of formats) {
             expect(Math.min(...textes)).toBeGreaterThanOrEqual(16);
             const cibles = await Promise.all((await page.locator('#actions button:visible, #entete button:visible').all()).map(boite));
             expect(Math.min(...cibles.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
-            mesurerRangee(heros);
+            expect(heros).toHaveLength(4);
+            const groupe = await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.boites()!.groupe);
+            expect(groupe).toHaveLength(4);
+            expect(groupe!.every(membre => !membre.muree)).toBe(true);
             expect(Math.abs(bas(pestouille) - bas(heros[0]!))).toBeLessThanOrEqual(4);
             expect(reperes.length).toBeGreaterThan(0);
             // Les héros ne passent pas sous le groupe ni sous les commandes.

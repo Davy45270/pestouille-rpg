@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-fleur-bleue": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 12
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "fleur-bleue.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 12,
+      "h": 12
+    }
+  }
+}

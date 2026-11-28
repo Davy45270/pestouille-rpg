@@ -1,7 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { expect, it, vi } from 'vitest';
 import { deserialize, gridPosition, gridRoute, newGame, serialize, step, type GameAction, type GameState } from '@pestouille/engine';
-import { mapProjection } from '@pestouille/renderer-phaser/layout';
+import { projectionVillage } from '../../packages/renderer-phaser/src/village';
 import { commandeDirection } from '../../apps/web/commandes';
 import { defaults, directionPour } from '../../apps/web/options';
 import { narrate } from '../../apps/web/narrate';
@@ -30,7 +30,7 @@ it('[E080][E122][E130] du clavier au réducteur, à la projection et à l’inst
         expect(original).toEqual(before);
         expect(gridPosition(moved.state, data)?.at).toEqual(fixture.to);
         const map = data.maps![position.mapId]!;
-        const project = mapProjection(map, { width: 960, height: 540 });
+        const project = projectionVillage(map);
         const projected = gridPosition(moved.state, data)!;
         expect(project.point(projected.at)[0]).toBeGreaterThan(project.point(position.at)[0]);
         projected.at.x = 0;

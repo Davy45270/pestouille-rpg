@@ -1,13 +1,21 @@
+import tableVillage from '../../../assets/cartes/tuiles-village.json' with { type: 'json' };
 import { samePoint, type TileMap, type TilePoint } from '@pestouille/engine';
 import { tiledMap } from './generated/validators.mjs';
 import { parseSourceMap } from './map-validation.ts';
 
-type ObjectKind = 'lieu' | 'rencontre' | 'sortie' | 'source' | 'spawn';
+type ObjectKind = 'lieu' | 'rencontre' | 'sortie' | 'source' | 'spawn' | 'pnj';
 export interface TiledObject extends TilePoint {
     id: number;
     name: string;
     type: ObjectKind;
     properties?: { name: string; value: string }[];
+}
+interface RectangleTiled extends TilePoint { id: number; name: string; width: number; height: number }
+interface DecorTiled extends RectangleTiled { gid: number; properties?: { name: string; value: string }[] }
+interface CollectionTiled {
+    firstgid: number;
+    tilecount: number;
+    tiles: { id: number; image: string; imagewidth: number; imageheight: number }[];
 }
 interface TileLayer { name: string; width: number; height: number; data: number[] }
 export interface TiledMap {
@@ -15,8 +23,9 @@ export interface TiledMap {
     height: number;
     tilewidth: number;
     tileheight: number;
-    tilesets: [{ image: string; tilecount: number; columns: number; imagewidth: number; imageheight: number }];
-    layers: [TileLayer, TileLayer, { objects: TiledObject[] }];
+    tilesets: [{ name: string; image: string; tilecount: number; columns: number; imagewidth: number; imageheight: number }, CollectionTiled?];
+    layers: [TileLayer, TileLayer, { objects: TiledObject[] },
+        { objects: RectangleTiled[] }?, { objects: DecorTiled[] }?];
 }
 
 export function readTiledMap(raw: unknown): TiledMap {
@@ -45,7 +54,44 @@ export function readTiledMap(raw: unknown): TiledMap {
         }
         ids.add(object.id);
     }
+    const [, , , pieds, decors] = map.layers;
+    const collection = map.tilesets[1];
+    if (tiles.name === 'village-sol') {
+        if (!pieds || !decors || !collection || tiles.image !== '../../assets/cartes/tuiles-village.png'
+            || tiles.tilecount !== Object.keys(tableVillage.gids).length
+            || collection.firstgid !== tiles.tilecount + 1 || collection.tilecount !== collection.tiles.length
+            || collection.tiles.some((tile, i) => tile.id !== i)) throw new Error('Calques du village incomplets');
+        const impraticables = new Set(tableVillage.impraticables);
+        for (const pied of pieds.objects) {
+            const { x, y, width, height } = pied;
+            if (ids.has(pied.id) || [x, y, width, height].some(n => n % map.tilewidth !== 0)
+                || x + width > map.width * map.tilewidth || y + height > map.height * map.tileheight) {
+                throw new Error(`Emprise Tiled invalide : ${pied.name}`);
+            }
+            ids.add(pied.id);
+        }
+        for (const decor of decors.objects) {
+            const tile = collection.tiles[decor.gid - collection.firstgid];
+            if (ids.has(decor.id) || !tile || !tile.image.endsWith(`/${decor.name}.png`)
+                || tile.imagewidth !== decor.width || tile.imageheight !== decor.height) {
+                throw new Error(`Décor Tiled invalide : ${decor.name}`);
+            }
+            ids.add(decor.id);
+        }
+        for (const [i, gid] of floor.data.entries()) {
+            if ((impraticables.has(gid) || piedTiled(map, i % map.width, Math.floor(i / map.width))) !== Boolean(collision.data[i])) {
+                throw new Error(`Emprise et collision Tiled divergentes : ${i}`);
+            }
+        }
+    } else if (collection || pieds || decors || tiles.image !== '../../assets/cartes/tuiles.png') {
+        throw new Error('Jeu de tuiles incompatible');
+    }
     return map;
+}
+
+export function piedTiled(map: TiledMap, x: number, y: number): boolean {
+    const px = x * map.tilewidth, py = y * map.tileheight;
+    return map.layers[3]?.objects.some(o => px >= o.x && px < o.x + o.width && py >= o.y && py < o.y + o.height) ?? false;
 }
 
 export const tiledPoint = (map: TiledMap, { x, y }: TilePoint): TilePoint =>

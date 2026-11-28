@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "caisses",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

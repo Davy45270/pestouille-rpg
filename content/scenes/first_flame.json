@@ -31,13 +31,13 @@
       {"id": "appel_eglantine", "questId": "quest_first_flame", "dialogueId": "appel_eglantine", "event": {"kind": "talk", "speaker": "Églantine", "lines": []}},
       {"id": "doyen_tutoriel", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "dialogueId": "doyen_tutoriel"},
       {"id": "doyen_choix", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": [], "choices": [{"id": "doyen_choix_a", "flag": "doyen_choix_choisi", "dialogueId": "doyen_choix", "label": "Commencer par l'auberge"}, {"id": "doyen_choix_b", "flag": "doyen_choix_choisi", "dialogueId": "doyen_choix_b", "label": "Commencer par la forge"}]}},
-      {"id": "prologue_depart", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Pestouille", "lines": []}, "dialogueId": "prologue_depart"},
+      {"id": "prologue_depart", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "dialogueId": "prologue_depart"},
       {"id": "vigie_mirabelle", "questId": "quest_vigie", "event": {"kind": "talk", "speaker": "Mirabelle", "lines": []}, "targetId": "mirabelle", "dialogueId": "vigie_mirabelle"},
       {"id": "vigie_choix", "questId": "quest_vigie", "event": {"kind": "talk", "speaker": "Mirabelle", "lines": [], "choices": [{"id": "vigie_choix_a", "flag": "vigie_choix_choisi", "dialogueId": "vigie_choix", "label": "Promettre de revenir"}, {"id": "vigie_choix_b", "flag": "vigie_choix_choisi", "dialogueId": "vigie_choix_b", "label": "Confier la garde du village"}]}},
       {"id": "vigie_signal", "questId": "quest_vigie", "event": {"kind": "talk", "speaker": "Mirabelle", "lines": []}, "dialogueId": "vigie_signal"},
       {"id": "reunion_conseil", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "requires": ["party_four"], "dialogueId": "reunion_conseil"},
       {"id": "reunion_devise", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Aubépin", "lines": [], "choices": [{"id": "reunion_devise_a", "flag": "reunion_devise_choisi", "dialogueId": "reunion_devise", "label": "On avance ensemble"}, {"id": "reunion_devise_b", "flag": "reunion_devise_choisi", "dialogueId": "reunion_devise_b", "label": "Une lumière pour quatre"}]}, "requires": ["party_four"]},
-      {"id": "reunion_depart", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "requires": ["party_four"], "dialogueId": "reunion_depart"},
+      {"id": "reunion_depart", "questId": "quest_reunion", "event": {"kind": "talk", "speaker": "Nox", "lines": []}, "requires": ["party_four"], "dialogueId": "reunion_depart"},
       {"id": "flamme_lanterne", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}, "dialogueId": "flamme_lanterne", "requires": ["flame_1"]},
       {"id": "epilogue_flammes", "questId": "quest_first_flame", "dialogueId": "epilogue_flammes", "requires": ["flame_1"], "event": {"kind": "talk", "lines": []}},
       {"id": "doyen_benediction", "questId": "quest_first_flame", "dialogueId": "doyen_benediction", "requires": ["flame_1"], "event": {"kind": "talk", "speaker": "Aubépin", "lines": []}},
@@ -64,7 +64,7 @@
       {"id": "alliage_borin", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Borin", "lines": []}, "dialogueId": "alliage_borin"}
     ]},
     "village.inn": {"name": "Auberge", "event": {"kind": "join", "hero": "lila", "step": "meet_lila", "lines": [], "jobDialogues": {"mage": "lila_voie", "healer": "lila_voie_b"}}, "dialogueIds": ["auberge_brioche", "lila_rencontre"], "questEvents": [
-      {"id": "lila_essai", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "lila_essai"},
+      {"id": "lila_essai", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Brioche", "lines": []}, "dialogueId": "lila_essai"},
       {"id": "alliage_lila", "questId": "quest_first_flame", "event": {"kind": "talk", "speaker": "Lila", "lines": []}, "dialogueId": "alliage_lila"},
       {"id": "fete_brioche", "questId": "quest_retour", "after": ["fete_lucioles"], "event": {"kind": "talk", "speaker": "Brioche", "lines": []}, "dialogueId": "fete_brioche"}
     ]},

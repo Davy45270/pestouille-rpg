@@ -1,0 +1,19 @@
+{
+  "planche": "e03-objets.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "chaudron",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "planche": "e03-objets.png"
+    }
+  ]
+}

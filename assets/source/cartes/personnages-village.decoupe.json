@@ -1,0 +1,2186 @@
+{
+  "planche": "e03-personnages.png, e04-boss.png, e04-heros.png, e04-monstres.png, eglantine-terrain.png, m01-heros.png, m02-creatures.png, nenuphine-lotus.png, nenuphine.png, p02-pestouille.png, pestouille-east.png, pestouille-north.png, pestouille-south.png, v2-pnj-cochon-moine-soigneur.png, v2-pnj-corbeau-saltimbanque.png, v2-pnj-enfant-renard.png, v2-pnj-garde-renard.png, v2-pnj-garde-zebre.png, v2-pnj-girafe-barde.png, v2-pnj-medecin-zebre.png, v2-pnj-paysan-renard.png, v2-pnj-paysan-zebre.png, v2-pnj-paysanne-renard.png, v2-pnj-villageoise-lemurienne.png, v2-pnj-zebre-cuisinier.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "e04-heros-borin-dos",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-borin-face",
+      "ancre": "bas",
+      "boite": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-lila-dos",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-lila-face",
+      "ancre": "bas",
+      "boite": [
+        256,
+        0,
+        320,
+        64
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-nox-dos",
+      "ancre": "bas",
+      "boite": [
+        320,
+        0,
+        384,
+        64
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-nox-face",
+      "ancre": "bas",
+      "boite": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-attaque-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-attaque-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-attaque-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-course-a",
+      "ancre": "bas",
+      "boite": [
+        256,
+        64,
+        320,
+        128
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-course-b",
+      "ancre": "bas",
+      "boite": [
+        320,
+        64,
+        384,
+        128
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-course-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        64,
+        192
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-course-d",
+      "ancre": "bas",
+      "boite": [
+        64,
+        128,
+        128,
+        192
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-course-e",
+      "ancre": "bas",
+      "boite": [
+        128,
+        128,
+        192,
+        192
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-dos",
+      "ancre": "bas",
+      "boite": [
+        192,
+        128,
+        256,
+        192
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-face",
+      "ancre": "bas",
+      "boite": [
+        256,
+        128,
+        320,
+        192
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-marche-a",
+      "ancre": "bas",
+      "boite": [
+        320,
+        128,
+        384,
+        192
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        64,
+        256
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-marche-c",
+      "ancre": "bas",
+      "boite": [
+        64,
+        192,
+        128,
+        256
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-marche-d",
+      "ancre": "bas",
+      "boite": [
+        128,
+        192,
+        192,
+        256
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-marche-e",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        256,
+        256
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-pose-cote",
+      "ancre": "bas",
+      "boite": [
+        256,
+        192,
+        320,
+        256
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-sommeil",
+      "ancre": "bas",
+      "boite": [
+        320,
+        192,
+        384,
+        256
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-vol-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        256,
+        64,
+        320
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "e04-heros-pestouille-vol-b",
+      "ancre": "bas",
+      "boite": [
+        64,
+        256,
+        128,
+        320
+      ],
+      "planche": "e04-heros.png"
+    },
+    {
+      "id": "m01-heros-borin-cote-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-borin-cote-b",
+      "ancre": "bas",
+      "boite": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-borin-cote-c",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-borin-cote-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-borin-cote-e",
+      "ancre": "bas",
+      "boite": [
+        256,
+        0,
+        320,
+        64
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-lila-cote-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-lila-cote-b",
+      "ancre": "bas",
+      "boite": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-lila-cote-c",
+      "ancre": "bas",
+      "boite": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-lila-cote-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-lila-cote-e",
+      "ancre": "bas",
+      "boite": [
+        256,
+        64,
+        320,
+        128
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-lila-cote-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        64,
+        192
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-nox-cote-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        128,
+        128,
+        192
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-nox-cote-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        128,
+        192,
+        192
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-nox-cote-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        128,
+        256,
+        192
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-nox-cote-d",
+      "ancre": "bas",
+      "boite": [
+        256,
+        128,
+        320,
+        192
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-nox-cote-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        64,
+        256
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-nox-cote-f",
+      "ancre": "bas",
+      "boite": [
+        64,
+        192,
+        128,
+        256
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-pestouille-cote-a",
+      "ancre": "bas",
+      "boite": [
+        128,
+        192,
+        192,
+        256
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-pestouille-cote-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        256,
+        256
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-pestouille-cote-c",
+      "ancre": "bas",
+      "boite": [
+        256,
+        192,
+        320,
+        256
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-pestouille-cote-d",
+      "ancre": "bas",
+      "boite": [
+        0,
+        256,
+        64,
+        320
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-pestouille-cote-e",
+      "ancre": "bas",
+      "boite": [
+        64,
+        256,
+        128,
+        320
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "m01-heros-pestouille-cote-f",
+      "ancre": "bas",
+      "boite": [
+        128,
+        256,
+        192,
+        320
+      ],
+      "planche": "m01-heros.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-attaque-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-attaque-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-attaque-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-course-a",
+      "ancre": "bas",
+      "boite": [
+        256,
+        0,
+        320,
+        64
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-course-b",
+      "ancre": "bas",
+      "boite": [
+        320,
+        0,
+        384,
+        64
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-course-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-course-d",
+      "ancre": "bas",
+      "boite": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-degats-a",
+      "ancre": "bas",
+      "boite": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-degats-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-expression-bouderie",
+      "ancre": "bas",
+      "boite": [
+        256,
+        64,
+        320,
+        128
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-expression-colere",
+      "ancre": "bas",
+      "boite": [
+        320,
+        64,
+        384,
+        128
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-expression-joie",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        64,
+        192
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-expression-mefiance",
+      "ancre": "bas",
+      "boite": [
+        64,
+        128,
+        128,
+        192
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-expression-sommeil",
+      "ancre": "bas",
+      "boite": [
+        128,
+        128,
+        192,
+        192
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-expression-surprise",
+      "ancre": "bas",
+      "boite": [
+        192,
+        128,
+        256,
+        192
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-marche-a",
+      "ancre": "bas",
+      "boite": [
+        256,
+        128,
+        320,
+        192
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-marche-b",
+      "ancre": "bas",
+      "boite": [
+        320,
+        128,
+        384,
+        192
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-marche-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        64,
+        256
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-marche-d",
+      "ancre": "bas",
+      "boite": [
+        64,
+        192,
+        128,
+        256
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-repos-a",
+      "ancre": "bas",
+      "boite": [
+        128,
+        192,
+        192,
+        256
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        256,
+        256
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-souffle",
+      "ancre": "bas",
+      "boite": [
+        256,
+        192,
+        320,
+        256
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-victoire-a",
+      "ancre": "bas",
+      "boite": [
+        320,
+        192,
+        384,
+        256
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-victoire-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        256,
+        64,
+        320
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-vol-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        256,
+        128,
+        320
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-vol-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        256,
+        192,
+        320
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "p02-pestouille-pestouille-vol-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        256,
+        256,
+        320
+      ],
+      "planche": "p02-pestouille.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-attack-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-attack-b",
+      "ancre": "bas",
+      "boite": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-attack-c",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-attack-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-attack-e",
+      "ancre": "bas",
+      "boite": [
+        256,
+        0,
+        320,
+        64
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-attack-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-hurt-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-hurt-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-hurt-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-idle-a",
+      "ancre": "bas",
+      "boite": [
+        256,
+        64,
+        320,
+        128
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-idle-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        64,
+        192
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-idle-c",
+      "ancre": "bas",
+      "boite": [
+        64,
+        128,
+        128,
+        192
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-idle-d",
+      "ancre": "bas",
+      "boite": [
+        128,
+        128,
+        192,
+        192
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-walk-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        128,
+        256,
+        192
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-walk-b",
+      "ancre": "bas",
+      "boite": [
+        256,
+        128,
+        320,
+        192
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-walk-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        64,
+        256
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-walk-d",
+      "ancre": "bas",
+      "boite": [
+        64,
+        192,
+        128,
+        256
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-walk-e",
+      "ancre": "bas",
+      "boite": [
+        128,
+        192,
+        192,
+        256
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-east-pestouille-east-walk-f",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        256,
+        256
+      ],
+      "planche": "pestouille-east.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-attack-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-attack-b",
+      "ancre": "bas",
+      "boite": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-attack-c",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-attack-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-attack-e",
+      "ancre": "bas",
+      "boite": [
+        256,
+        0,
+        320,
+        64
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-attack-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-hurt-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-hurt-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-hurt-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-idle-a",
+      "ancre": "bas",
+      "boite": [
+        256,
+        64,
+        320,
+        128
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-idle-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        64,
+        192
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-idle-c",
+      "ancre": "bas",
+      "boite": [
+        64,
+        128,
+        128,
+        192
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-idle-d",
+      "ancre": "bas",
+      "boite": [
+        128,
+        128,
+        192,
+        192
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-walk-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        128,
+        256,
+        192
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-walk-b",
+      "ancre": "bas",
+      "boite": [
+        256,
+        128,
+        320,
+        192
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-walk-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        64,
+        256
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-walk-d",
+      "ancre": "bas",
+      "boite": [
+        64,
+        192,
+        128,
+        256
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-walk-e",
+      "ancre": "bas",
+      "boite": [
+        128,
+        192,
+        192,
+        256
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-north-pestouille-north-walk-f",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        256,
+        256
+      ],
+      "planche": "pestouille-north.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-attack-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-attack-b",
+      "ancre": "bas",
+      "boite": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-attack-c",
+      "ancre": "bas",
+      "boite": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-attack-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-attack-e",
+      "ancre": "bas",
+      "boite": [
+        256,
+        0,
+        320,
+        64
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-attack-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-hurt-a",
+      "ancre": "bas",
+      "boite": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-hurt-b",
+      "ancre": "bas",
+      "boite": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-hurt-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-idle-a",
+      "ancre": "bas",
+      "boite": [
+        256,
+        64,
+        320,
+        128
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-idle-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        128,
+        64,
+        192
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-idle-c",
+      "ancre": "bas",
+      "boite": [
+        64,
+        128,
+        128,
+        192
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-idle-d",
+      "ancre": "bas",
+      "boite": [
+        128,
+        128,
+        192,
+        192
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-walk-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        128,
+        256,
+        192
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-walk-b",
+      "ancre": "bas",
+      "boite": [
+        256,
+        128,
+        320,
+        192
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-walk-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        64,
+        256
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-walk-d",
+      "ancre": "bas",
+      "boite": [
+        64,
+        192,
+        128,
+        256
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-walk-e",
+      "ancre": "bas",
+      "boite": [
+        128,
+        192,
+        192,
+        256
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "pestouille-south-pestouille-south-walk-f",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        256,
+        256
+      ],
+      "planche": "pestouille-south.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        88,
+        88
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        88,
+        0,
+        176,
+        88
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        88,
+        88,
+        176
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        88,
+        88,
+        176,
+        176
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        95,
+        95
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        95,
+        0,
+        190,
+        95
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        95,
+        95,
+        190
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        95,
+        95,
+        190,
+        190
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "sporillon",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "m02-creatures.png"
+    },
+    {
+      "id": "mossling",
+      "ancre": "bas",
+      "boite": [
+        192,
+        96,
+        288,
+        192
+      ],
+      "planche": "m02-creatures.png"
+    },
+    {
+      "id": "dewdrop",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "nenuphine.png"
+    },
+    {
+      "id": "flameling",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "e04-monstres.png"
+    },
+    {
+      "id": "gustling",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "e03-personnages.png"
+    },
+    {
+      "id": "groveguard",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "e04-monstres.png"
+    },
+    {
+      "id": "emberdrake",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "planche": "e04-boss.png"
+    },
+    {
+      "id": "riverwisp",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "nenuphine-lotus.png"
+    },
+    {
+      "id": "crystalimp",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        384,
+        192
+      ],
+      "planche": "e04-boss.png"
+    },
+    {
+      "id": "nightmoth",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "e04-monstres.png"
+    },
+    {
+      "id": "moonmoth",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "m02-creatures.png"
+    },
+    {
+      "id": "prismite",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "e03-personnages.png"
+    },
+    {
+      "id": "stormwing",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "e04-monstres.png"
+    },
+    {
+      "id": "eglantine-terrain",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "planche": "eglantine-terrain.png"
+    },
+    {
+      "id": "aubepin",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "e03-personnages.png"
+    },
+    {
+      "id": "sauge",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "e03-personnages.png"
+    },
+    {
+      "id": "mirabelle",
+      "ancre": "bas",
+      "boite": [
+        192,
+        96,
+        288,
+        192
+      ],
+      "planche": "e03-personnages.png"
+    },
+    {
+      "id": "brioche",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "e03-personnages.png"
+    }
+  ]
+}

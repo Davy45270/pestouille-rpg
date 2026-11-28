@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/pot-fleurs-rose",
+  "source": "assets/source/cartes/village/pot-fleurs-rose.decoupe.json",
+  "atlas": "public/assets/cartes/village/pot-fleurs-rose.png",
+  "frames": "public/assets/cartes/village/pot-fleurs-rose.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "v2-place.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-pot-fleurs-rose"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-banniere-rouge": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 16
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "banniere-rouge.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 9,
+      "h": 16
+    }
+  }
+}

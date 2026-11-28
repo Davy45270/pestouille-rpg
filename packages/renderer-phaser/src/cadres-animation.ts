@@ -14,9 +14,9 @@ interface SpriteAnime {
     };
 }
 
-export function cadresAnimation(sprite: SpriteAnime, images: readonly string[]): string[] {
+export function cadresAnimation(sprite: SpriteAnime, images: readonly string[], instantane = false): string[] {
     const { anims, texture, frame } = sprite;
-    const cadres = sprite.active && anims.isPlaying && !anims.isPaused && anims.currentAnim
+    const cadres = !instantane && sprite.active && anims.isPlaying && !anims.isPaused && anims.currentAnim
         ? anims.currentAnim.frames : [{ textureKey: texture.key, textureFrame: frame.name }];
     return cadres.flatMap(({ textureKey, textureFrame }) => {
         if (typeof textureFrame === 'string' && textureFrame.startsWith('sprite-')) return [`${textureKey}/${textureFrame}`];

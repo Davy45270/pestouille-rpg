@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-dalle-grise": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 9
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "dalle-grise.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 16,
+      "h": 9
+    }
+  }
+}

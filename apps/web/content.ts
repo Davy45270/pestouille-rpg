@@ -1,5 +1,5 @@
 // Contenu du jeu, embarqué au build (import.meta.glob) : rien n'est demandé au réseau en jeu (T22).
-import { appliquerCarte, buildGameData, playableTiledMaps as tiledOrigine, type Scene } from '@pestouille/content/game-data';
+import { appliquerCarte, buildGameData, playableTiledMaps as tiledOrigine, recalerReliefVillage, type Scene } from '@pestouille/content/game-data';
 import { decoderCarte } from './carte-url';
 import type { ContentBundle } from '@pestouille/content';
 import type { GameData } from '@pestouille/engine';
@@ -27,7 +27,8 @@ function carteDemandee(): { data: GameData; tiled: typeof tiledOrigine; carte?: 
     try {
         const carte = decoderCarte(code);
         if (!carte) throw new Error('adresse de carte illisible');
-        const r = appliquerCarte(origine, carte);
+        const historique = carte.versionRelief === undefined && tiledOrigine[carte.base]?.tilesets[0].name === 'village-sol';
+        const r = appliquerCarte(origine, historique ? { ...carte, lignes: recalerReliefVillage(carte.base, carte.lignes) } : carte);
         return { ...r, carte: { nom: carte.nom, base: carte.base } };
     } catch (erreur) {
         return { data: origine, tiled: tiledOrigine, refus: erreur instanceof Error ? erreur.message : String(erreur) };

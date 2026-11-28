@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hauteurs des personnages en pixels de jeu",
+  "type": "object",
+  "required": ["pestouille", "borin", "lila", "nox"],
+  "properties": {
+    "pestouille": { "const": 20 },
+    "borin": { "const": 24 },
+    "lila": { "const": 24 },
+    "nox": { "const": 24 }
+  },
+  "propertyNames": { "pattern": "^[a-z][a-z-]*$" },
+  "additionalProperties": { "type": "integer", "enum": [20, 24] }
+}

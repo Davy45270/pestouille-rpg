@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Download, type Page } from '@playwright/test';
+import { recalerReliefVillage } from '../../packages/content/src/game-data';
 import './ecrans-outils';
 
 const generees = JSON.parse(readFileSync('apps/web/pilote-cartes.json', 'utf8')) as {
@@ -46,7 +47,7 @@ test('éditeur : retouche, export téléchargé, annulation restaurée, réimpor
     expect(await lire(page, 'lignes'), 'le relief du fichier est appliqué').toEqual(retouche);
 });
 
-const variante = generees[1]!;
+const variante = { ...generees[1]!, lignes: recalerReliefVillage('village_lucioles_overworld', generees[1]!.lignes) };
 const telecharger = (page: Page, suffixe: string): Promise<Download> =>
     page.waitForEvent('download', { predicate: d => d.suggestedFilename().endsWith(suffixe), timeout: 10_000 });
 async function lireExport(telechargement: Download, chemin: string) {
