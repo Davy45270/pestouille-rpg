@@ -152,6 +152,7 @@ export class Panel {
     private groupeReplie = false;
     private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
+    private repliJournal: number | undefined;
     private opener: HTMLElement | undefined;
     private readonly menu: HTMLElement;
     private readonly menuButton: HTMLButtonElement;
@@ -199,7 +200,12 @@ export class Panel {
         this.timer = undefined;
         this.messages.length = 0;
         this.tutorielOuvert = undefined;
-        this.root.querySelector('#journal')?.replaceChildren();
+        window.clearTimeout(this.repliJournal);
+        const journal = this.root.querySelector<HTMLElement>('#journal');
+        if (journal) {
+            journal.hidden = true;
+            journal.replaceChildren();
+        }
         this.root.querySelector('#aide')?.replaceChildren();
     }
 
@@ -213,9 +219,15 @@ export class Panel {
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (!journal) return;
         const lines = this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1);
-        for (const message of lines) if (message.visible?.() ?? true) journal.append(node('p', message.line));
-        while (journal.childElementCount > 40) journal.firstElementChild?.remove();
-        journal.scrollTop = journal.scrollHeight;
+        const affiches = lines.filter(message => message.visible?.() ?? true);
+        if (affiches.length) {
+            journal.hidden = false;
+            journal.append(...affiches.map(message => node('p', message.line)));
+            while (journal.childElementCount > 40) journal.firstElementChild?.remove();
+            journal.scrollTop = journal.scrollHeight;
+            window.clearTimeout(this.repliJournal);
+            this.repliJournal = window.setTimeout(() => { journal.hidden = true; }, 5000);
+        }
         if (this.messages.length) this.timer = window.setTimeout(() => { this.flushMessages(); }, this.options.messages);
     }
 
@@ -300,8 +312,6 @@ export class Panel {
 
         this.hud(s, d, humeur);
         this.combattants(s, d);
-        const journal = this.root.querySelector<HTMLElement>('#journal');
-        if (journal) journal.hidden = false;
         this.renderActions(s, d);
         this.renderTutoriel(s, d);
         const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);

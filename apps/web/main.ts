@@ -59,6 +59,7 @@ let saveVersion = 0;
 let walking = false;
 let travel = 0;
 let joystick: Dir | undefined;
+let directionBloquee: Dir | undefined;
 let souffleFige: { action: GameAction; events: readonly BattleEvent[] } | undefined;
 let montrerRejeu: (() => void) | undefined;
 let dialogueRejeu: (() => void) | undefined;
@@ -122,17 +123,22 @@ function poserGardes(): void {
         top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
     } : undefined;
     // Le journal réserve sa hauteur maximale : ses lignes arrivent une à une, et la caméra ne doit pas bouger à chacune.
-    const journalReserve = (): DOMRect[] => boites('#journal').map(r => {
-        const max = Number.parseFloat(getComputedStyle(document.querySelector('#journal')!).maxHeight);
-        const haut = Number.isFinite(max) ? Math.max(r.height, max) : r.height;
-        return new DOMRect(r.left, r.bottom - haut, r.width, haut);
-    });
+    const journalReserve = (): number => {
+        const journal = document.querySelector('#journal')!;
+        const style = getComputedStyle(journal);
+        if (style.visibility !== 'visible') return 0;
+        const interfaceBas = document.querySelector('#bas-interface')!;
+        const actions = boites('#actions:not(:empty)')[0];
+        const zoom = Number.parseFloat(getComputedStyle(interfaceBas).zoom) || 1;
+        const ancrage = actions ? actions.top - 4 * zoom : interfaceBas.getBoundingClientRect().bottom;
+        return zone.bottom - ancrage + (Number.parseFloat(style.maxHeight) || 0) * zoom + MARGE_BOUTON;
+    };
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
     let sommetCarte = 0;
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
-        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union([...boites('#actions:not(:empty), [data-tutoriel]'), ...journalReserve()]);
+        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), [data-tutoriel], #journal'));
         sommetCarte = Math.max(zone.top, entete?.bottom ?? zone.top, hud?.bottom ?? zone.top,
             ...boites('#hud .bourse').map(b => b.bottom)) - zone.top;
         if (entete) rects.push({ ...entete, top: zone.top });
@@ -148,7 +154,9 @@ function poserGardes(): void {
     const milieu = zone.top + zone.height / 2;
     const enHaut = rects.filter(r => r.top + r.bottom < 2 * milieu), enBas = rects.filter(r => r.top + r.bottom >= 2 * milieu);
     const haut = Math.max(0, ...enHaut.map(r => r.bottom - zone.top));
-    const bas = Math.max(0, ...enBas.map(r => zone.bottom - r.top));
+    const bas = rects.length
+        ? Math.max(journalReserve(), ...enBas.map(r => zone.bottom - r.top))
+        : 0;
     // Bornées à la zone de jeu : une garde qui déborderait agrandirait la page (défilement, bande vide).
     for (const r of rects) {
         r.left = Math.max(r.left, zone.left); r.right = Math.min(r.right, zone.right);
@@ -267,7 +275,11 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
             // Un seul pas se marche ; la pose de trajet est réservée aux déplacements plus longs.
             view.etapeTrajet = unPas ? 0 : index + 1;
             const avance = dispatch(action);
-            if (state?.battle || (!avance && !continu)) break;
+            if (!avance) {
+                if (continu) directionBloquee = joystick;
+                break;
+            }
+            if (state?.battle) break;
             if (continu || !options.mouvementReduit) {
                 const reste = Math.max(0, STEP_MS - (performance.now() - debutPas));
                 await new Promise<void>(resolve => { window.setTimeout(resolve, reste); });
@@ -285,9 +297,10 @@ function peutToucher(): boolean {
     return Boolean(state && ready && !intro.open && !panel.ficheOuverte && !panel.menuOuvert && !souffleFige);
 }
 
-function glisser(direction?: Dir): void {
+function glisser(direction?: Dir, gesteTermine = false): void {
+    if (gesteTermine || (direction && direction !== directionBloquee)) directionBloquee = undefined;
     joystick = direction;
-    if (!direction || walking || !peutToucher() || state?.battle) return;
+    if (!direction || direction === directionBloquee || walking || !peutToucher() || state?.battle) return;
     view.marquerCase();
     delete document.body.dataset.cible;
     void follow(() => state && joystick && commandeDirection(state, data, joystick), true);
