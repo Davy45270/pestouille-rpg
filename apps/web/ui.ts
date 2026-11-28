@@ -167,9 +167,12 @@ export class Panel {
     private onRecruit: (() => void) | undefined;
     private messages: { line: string; visible?: () => boolean }[] = [];
     private groupeReplie = false;
+    private groupeDetaille = false;
+    private journalTimer: number | undefined;
+    private readonly journalButton = document.querySelector<HTMLButtonElement>('#ouvrir-journal')!;
+    private readonly journal = document.querySelector<HTMLElement>('#journal')!;
     private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
-    private repli: number | undefined;
     private opener: HTMLElement | undefined;
     private readonly menu: HTMLElement;
     private readonly menuButton: HTMLButtonElement;
@@ -189,15 +192,29 @@ export class Panel {
         this.menuButton.addEventListener('click', () => { this.toggleMenu(this.menu.hasAttribute('hidden')); });
         // Le journal reste calé sur son dernier paragraphe quand sa taille change (affiché après coup, polices, bandeaux),
         // sauf si le joueur l'a remonté pour relire.
-        const journal = this.root.querySelector<HTMLElement>('#journal');
-        if (journal) {
-            let cale = true;
-            journal.addEventListener('scroll', () => { cale = journal.scrollTop + journal.clientHeight >= journal.scrollHeight - 2; });
-            const recaler = (): void => { calerParagraphes(journal, cale); };
-            const observateur = new ResizeObserver(recaler);
-            observateur.observe(journal);
-            new MutationObserver(() => { for (const p of journal.children) observateur.observe(p); recaler(); })
-                .observe(journal, { childList: true });
+        const journal = this.journal;
+        this.journalButton.addEventListener('click', () => {
+            this.afficherJournal(journal.hasAttribute('data-replie'));
+        });
+        let cale = true;
+        journal.addEventListener('scroll', () => { cale = journal.scrollTop + journal.clientHeight >= journal.scrollHeight - 2; });
+        const recaler = (): void => { calerParagraphes(journal, cale); };
+        const observateur = new ResizeObserver(recaler);
+        observateur.observe(journal);
+        new MutationObserver(() => { for (const p of journal.children) observateur.observe(p); recaler(); })
+            .observe(journal, { childList: true });
+    }
+
+    private afficherJournal(ouvert: boolean): void {
+        window.clearTimeout(this.journalTimer);
+        this.journal.toggleAttribute('data-replie', !ouvert);
+        this.journal.tabIndex = ouvert || this.journalButton.hidden ? 0 : -1;
+        this.journalButton.setAttribute('aria-expanded', String(ouvert));
+        if (ouvert) {
+            this.journal.scrollTop = this.journal.scrollHeight;
+            this.journalTimer = window.setTimeout(() => { this.afficherJournal(false); }, 4000);
+        } else if (!this.journalButton.hidden && document.activeElement === this.journal) {
+            this.journalButton.focus();
         }
     }
 
@@ -217,8 +234,8 @@ export class Panel {
         this.timer = undefined;
         this.messages.length = 0;
         this.tutorielOuvert = undefined;
-        window.clearTimeout(this.repli);
-        this.root.querySelector('#journal')?.replaceChildren();
+        this.afficherJournal(false);
+        this.journal.replaceChildren();
         this.root.querySelector('#aide')?.replaceChildren();
     }
 
@@ -234,16 +251,11 @@ export class Panel {
 
     private flushMessages(): void {
         this.timer = undefined;
-        const journal = this.root.querySelector<HTMLElement>('#journal');
-        if (!journal) return;
-        const lines = this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1);
-        for (const message of lines) if (message.visible?.() ?? true) {
-            journal.append(node('p', message.line));
-            delete journal.dataset.replie;
-            // Replié (visibility) plutôt que retiré, 5 s après le dernier message : la caméra garde sa réserve.
-            window.clearTimeout(this.repli);
-            this.repli = window.setTimeout(() => { journal.dataset.replie = ''; }, 5000);
-        }
+        const journal = this.journal;
+        const lines = (this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1))
+            .filter(message => message.visible?.() ?? true);
+        if (lines.length) this.afficherJournal(true);
+        for (const message of lines) journal.append(node('p', message.line));
         while (journal.childElementCount > 40) journal.firstElementChild?.remove();
         calerParagraphes(journal, true);
         if (this.messages.length) this.timer = window.setTimeout(() => { this.flushMessages(); }, this.options.messages);
@@ -330,8 +342,9 @@ export class Panel {
 
         this.hud(s, d, humeur);
         this.combattants(s, d);
-        const journal = this.root.querySelector<HTMLElement>('#journal');
-        if (journal) journal.hidden = false;
+        this.journalButton.hidden = Boolean(s.battle || s.finished);
+        if (this.journalButton.hidden) this.journal.tabIndex = 0;
+        else if (this.journal.hasAttribute('data-replie')) this.journal.tabIndex = -1;
         this.renderActions(s, d);
         this.renderTutoriel(s, d);
         const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
@@ -493,15 +506,18 @@ export class Panel {
         if (trophy && s.inventory[trophy]) purse.append(spriteImage(itemArt(trophy), (d.names[trophy] ?? trophy).toLowerCase()));
         if (s.reserve.length) purse.append(node('span', `Réserve : ${s.reserve.map(r => r.name).join(', ')}`));
         if (!s.battle) purse.append(spriteImage('minicarte', 'Mini-carte'));
+        const exploration = !s.battle && !s.finished;
         const toggle = button('', () => {
-            this.groupeReplie = !this.groupeReplie;
+            if (exploration) this.groupeDetaille = !this.groupeDetaille;
+            else this.groupeReplie = !this.groupeReplie;
             etatGroupe();
         });
         toggle.className = 'replier-groupe';
         toggle.setAttribute('aria-label', 'Détails du groupe');
         const etatGroupe = (): void => {
-            h.toggleAttribute('data-replie', this.groupeReplie);
-            toggle.setAttribute('aria-expanded', String(!this.groupeReplie));
+            const replie = exploration ? !this.groupeDetaille : this.groupeReplie;
+            h.toggleAttribute('data-replie', replie);
+            toggle.setAttribute('aria-expanded', String(!replie));
         };
         etatGroupe();
         h.append(purse, toggle);
