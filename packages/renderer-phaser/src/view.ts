@@ -626,9 +626,28 @@ export class GameView extends Phaser.Scene {
         } : undefined;
         // Hauteur à tenir : la file entière et la case devant Pestouille.
         const hauteurFile = cadreFile ? cadreFile.bas - cadreFile.haut : 0;
+        // Énigme de blocs (captures du 28/11) : Pestouille sur la case de l'énigme, les autres sur les dalles libres les plus
+        // proches (ni bloc, ni plaque) ; jamais sur le sol du hall ni sur une bordure. Pieds au centre de la dalle, à l'échelle
+        // de l'exploration : le sprite déborde vers le haut.
+        const enigme = s.puzzle?.kind === 'blocks' ? s.puzzle : undefined;
+        const ancre = enigme && this.gameData.mapLocations?.[s.node]?.at;
+        const surDalles = enigme && ancre ? (() => {
+            const [px, py] = enigme.player, ecart = ([c, r]: readonly [number, number]) => Math.abs(c - px) + Math.abs(r - py);
+            const pris = [enigme.player, enigme.block, enigme.plate].map(String);
+            const libres = enigme.map.flatMap((ligne, r) => Array.from(ligne).flatMap((t, c) =>
+                t === '.' && !pris.includes(String([c, r])) ? [[c, r] as const] : [])).sort((a, b) => ecart(a) - ecart(b));
+            const cases = [[px, py] as const, ...libres];
+            return ordre.map((_, i) => {
+                const [cx, cy] = point(blockTile(ancre, ...cases[i % cases.length]!));
+                return { x: cx, y: cy - 0.35 * cellHeight };
+            });
+        })() : undefined;
+        const dalleDe = (member: (typeof s.party)[number]) => surDalles?.[ordre.indexOf(member)];
         const formation =
             // En file, la largeur à tenir est celle de la file et de la case devant Pestouille.
             cadreFile ? { width: cadreFile.droite - cadreFile.gauche, x: (index: number) => placeDe(index)!.x }
+            : surDalles ? { width: Math.max(...surDalles.map(d => d.x)) - Math.min(...surDalles.map(d => d.x)) + heroSize,
+                x: (index: number) => dalleDe(s.party[index]!)!.x }
             : explorationFormation(x, s.party.length, bounds, heroSize);
         if (trace && places) {
             this.casesGroupe = s.party.map((member, index) => {
@@ -646,7 +665,7 @@ export class GameView extends Phaser.Scene {
         const arrivees = new Map<Phaser.GameObjects.Sprite, { x: number; y: number }>();
         s.party.forEach((member, index) => {
             const place = placeDe(index);
-            const targetX = formation.x(index), targetY = place ? place.y : rowY;
+            const targetX = formation.x(index), targetY = place ? place.y : dalleDe(member)?.y ?? rowY;
             const art = heroArt(member.id);
             const pose = member.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             let hero = this.partySprites.get(member.id);
@@ -1212,7 +1231,11 @@ export class GameView extends Phaser.Scene {
             this.sprite('interrupteur-mural', ix, iy, tile * 1.1).setAlpha(puzzle.on.every(Boolean) ? 1 : 0.7).setDepth(iy);
             return;
         }
-        const cell = (column: number, row: number): [number, number] => point(blockTile(anchor, column, row));
+        // Les dalles couvrent exactement leur case de la carte (le groupe s'y pose, captures du 28/11).
+        const cell = (column: number, row: number): [number, number] => {
+            const [x, y] = point(blockTile(anchor, column, row));
+            return [x, y + 0.15 * tile];
+        };
         for (const [row, cells] of puzzle.map.entries()) {
             for (const [column, terrain] of Array.from(cells).entries()) {
                 const [x, y] = cell(column, row);
