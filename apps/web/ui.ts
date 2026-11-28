@@ -645,10 +645,11 @@ export class Panel {
         const branch = this.branche;
         let brancheEnCours = !!branch?.lines.length && s.dialogueChoices[branch.key] === branch.id;
         // Page à choix sans réplique : la question (dernière réplique entendue) reste lisible au-dessus des choix.
-        const choixOuverts = event?.kind === 'talk' && !brancheEnCours && !Object.hasOwn(s.dialogueChoices, key)
+        const choixDisponibles = event?.kind === 'talk' && !Object.hasOwn(s.dialogueChoices, key)
             && !!event.choices?.some(choice => (choice.requires ?? []).every(flag => s.flags.includes(flag)));
-        const question = choixOuverts && !pageLines.length && event.question ? [event.question] : [];
-        let lines = brancheEnCours && branch ? branch.lines : pageLines.length ? pageLines : question;
+        const question = choixDisponibles && !pageLines.length && event.question ? [event.question] : [];
+        const lignesPage = pageLines.length ? pageLines : question;
+        let lines = brancheEnCours && branch ? branch.lines : lignesPage;
         if (village || !narration || lines.some(line => /^Pestouille\s*:/u.test(line))) words.append(nom);
         if (this.replique.key !== key) {
             this.replique = { key, index: 0 };
@@ -696,6 +697,7 @@ export class Panel {
             replique.hidden = !questionVisible;
             choices.hidden = !questionVisible;
             // Avec des choix, c'est un choix qui fait avancer : ▼ fermerait le dialogue sans réponse.
+            const choixOuverts = choixDisponibles && !brancheEnCours;
             avancer.hidden = absent || choixOuverts && this.replique.index + 1 >= lines.length;
         };
         const avancer = button('▼', () => {
@@ -703,7 +705,7 @@ export class Panel {
             else if (brancheEnCours && branch?.key !== key && event?.kind === 'talk' && (pageLines.length || event.choices?.length)) {
                 this.branche = undefined;
                 brancheEnCours = false;
-                lines = pageLines;
+                lines = lignesPage;
                 this.replique.index = 0;
             } else { this.fermer(p); return; }
             this.presenceReplique = undefined;
