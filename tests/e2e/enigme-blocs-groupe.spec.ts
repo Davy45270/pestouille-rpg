@@ -1,7 +1,8 @@
 // Captures de David du 28/11 (19:55, salle d'énigme du temple) : Pestouille se tenait sur le sol du hall, à gauche de la
 // salle, et Lila sur sa bordure de blocs ; posés sur les dalles, les quatre faisaient un amas qui cachait Pestouille.
 // Décision : pendant une énigme de blocs, le groupe se replie sur le meneur (convention de RPG). Seul Pestouille est
-// affiché, les pieds sur la case du joueur, à l'échelle de l'exploration ; les quatre reviennent à la sortie de l'énigme.
+// affiché, les pieds sur la case du joueur, à l'échelle de l'exploration, tant que l'incrustation est affichée (résolue
+// ou non) ; les quatre reviennent dès qu'on a quitté la salle.
 import { expect, test, type Page } from '@playwright/test';
 import { WORLD_HERO_SIZE } from '../../packages/renderer-phaser/src/layout';
 import { newBlocks } from '../../packages/world/src/puzzles';
@@ -26,7 +27,7 @@ function relever(page: Page) {
 }
 
 for (const [largeur, hauteur] of FORMATS) {
-    test(`énigme de blocs en ${largeur}×${hauteur} : Pestouille seul sur la case du joueur, le groupe revient à la sortie`, async ({ page }, info) => {
+    test(`énigme de blocs en ${largeur}×${hauteur} : Pestouille seul sur la case du joueur, le groupe revient hors de la salle`, async ({ page }, info) => {
         await page.setViewportSize({ width: largeur, height: hauteur });
         await ouvrir(page, { id: 'blocs', chemin: '/?rejeu=blocs', attendre: '#scene' });
         await page.waitForTimeout(2_000);
@@ -50,8 +51,13 @@ for (const [largeur, hauteur] of FORMATS) {
         }
         await expect(page.locator('body[data-poussee]'), 'énigme résolue').toHaveCount(0);
         await page.waitForTimeout(1_000);
+        expect((await relever(page))?.heros.length, 'juste après la résolution, toujours un seul héros').toBe(1);
+        // Un pas hors de la salle d'énigme : l'incrustation disparaît, le groupe revient.
+        await pas(page, info, 'up');
+        await attendreArret(page);
+        await page.waitForTimeout(1_000);
         const apres = await relever(page);
-        expect(apres?.heros.length, 'les quatre héros affichés à la sortie de l’énigme').toBe(4);
+        expect(apres?.heros.length, 'les quatre héros affichés hors de la salle').toBe(4);
         for (const h of apres!.heros) expect(h.taille, `${h.id} à l'échelle de l'exploration`).toBeGreaterThanOrEqual(WORLD_HERO_SIZE - 1);
     });
 }
