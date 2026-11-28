@@ -2,7 +2,7 @@
 // et la comparaison visuelle de la scène de test à trois résolutions fixes.
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { DELAI_REJEU, feuilleE2e, spritesScene, type CrochetTest } from './ecrans-outils';
+import { DELAI_REJEU, feuilleE2e, ouvrir, ecran, spritesScene } from './ecrans-outils';
 import { activer, demarrer, pas } from './outils';
 
 async function scene(page: Page): Promise<Buffer> {
@@ -36,7 +36,7 @@ test('[E009][E506] la scène Phaser d’exploration est redessinée à chaque pa
         await restaurer();
     }
     // Les images de la scène sont celles que le moteur place : le groupe et les repères du village.
-    expect(await spritesScene(page)).toContain('pestouille-east/sprite-pestouille-east-idle-a');
+    expect(await spritesScene(page)).toContain('pestouille-east-pestouille-east-idle-a');
 });
 
 test('[E509][E508] l’interface de combat montre combattants, PV, PM, commandes et la scène des deux camps', async ({ page }) => {
@@ -87,10 +87,20 @@ for (const [largeur, hauteur] of [[390, 844], [360, 740], [1280, 800]] as const)
     test(`[E272][E291][E874][E875] scène Phaser de test en ${largeur}×${hauteur} : capture archivée et comparée au pixel près, avec tolérance`, async ({ page }, info) => {
         await page.setViewportSize({ width: largeur, height: hauteur });
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.goto('/?rejeu=village&animations=1');
-        await expect(page.locator('[data-lieu="village"]')).toBeVisible({ timeout: DELAI_REJEU });
-        await expect.poll(() => page.evaluate(() => (window.__PESTOUILLE_RPG_TEST__ as (CrochetTest & { animations(): { atlasManquants: string[] } | undefined }) | undefined)?.animations()?.atlasManquants),
-            { timeout: 15_000 }).toEqual([]);
+        await ouvrir(page, ecran('village'));
+        await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
+        const textures = await page.evaluate(() => {
+            const rendu = window.__PESTOUILLE_RPG_TEST__!;
+            return {
+                atlasPersonnages: rendu.textureExiste('personnages-village'),
+                sol: rendu.textureExiste('village-sol'),
+                atlasHeros: rendu.boites()?.units.map(sprite => sprite.atlas)
+            };
+        });
+        expect(textures).toEqual({
+            atlasPersonnages: true, sol: true,
+            atlasHeros: Array<string>(4).fill('personnages-village')
+        });
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
         expect(await page.evaluate(() => document.documentElement.scrollHeight), 'la page tient dans la hauteur de référence')
             .toBeLessThanOrEqual(hauteur);
