@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-souche": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 12
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "souche.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 16,
+      "h": 12
+    }
+  }
+}

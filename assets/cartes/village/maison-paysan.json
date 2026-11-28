@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-maison-paysan": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 59,
+        "h": 64
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "maison-paysan.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 59,
+      "h": 64
+    }
+  }
+}
