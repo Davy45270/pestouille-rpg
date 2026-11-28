@@ -389,7 +389,9 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 #journal p { margin: 0; scroll-snap-align: start; }
 #journal p + p { margin-top: 3px; }
-#journal p:last-child { scroll-snap-align: end; }
+/* Un pixel sous le dernier paragraphe : sous zoom fractionnaire, le défilement s'arrondit au pixel de l'écran et
+   laisserait le bas du dernier paragraphe à un demi-pixel sous la bordure. */
+#journal p:last-child { scroll-snap-align: end; margin-bottom: 1px; }
 #etat-sauvegarde { position: absolute; inset: auto var(--droite) calc(var(--bas) + 104px) var(--gauche); }
 .alerte { color: var(--or); background: var(--fond); font-weight: bold; }
 #fiche {
