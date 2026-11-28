@@ -20,11 +20,14 @@ import { directionDominante } from './gestes';
 import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel, portraitsDialogue } from './ui';
+import { suivreLesMisesAJour } from './mise-a-jour';
 import { GameView, startRenderer } from '@pestouille/renderer-phaser';
 import './style.css';
 
 // Une carte jouée depuis l'éditeur a sa propre entrée de sauvegarde : la campagne n'est jamais touchée (E348).
 const cleSauvegarde = carteJouee ? CLE_ESSAI_CARTE : CLE_CAMPAGNE;
+
+void suivreLesMisesAJour().catch(() => { /* Service worker refusé (navigation privée, navigateur ancien). */ });
 
 const diagnostic = new Diagnostic();
 const bootStart = performance.now();

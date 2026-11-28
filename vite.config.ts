@@ -29,8 +29,9 @@ export default defineConfig({
     build: { chunkSizeWarningLimit: 2000, rolldownOptions: { input: { index: 'index.html', pilote: 'pilote.html' } } },
     // La prévisualisation sert dist/ avec l'en-tête CSP de production, en plus du <meta> injecté au build.
     preview: { headers: { 'Content-Security-Policy': CSP } },
+    // Le service worker est enregistré par apps/web/mise-a-jour.ts : nouvelle version affichée au premier rechargement.
     plugins: [phaserGlobal(), cspPlugin(), VitePWA({
-        strategies: 'generateSW', registerType: 'autoUpdate', manifest,
+        strategies: 'generateSW', registerType: 'prompt', injectRegister: false, manifest,
         workbox: { cacheId: 'pestouille-rpg', clientsClaim: true, cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, globPatterns: ['**/*.{html,js,css,png,webp,woff2,json,webmanifest}'] }
     })]
 });
