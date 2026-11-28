@@ -387,6 +387,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     overflow-anchor: none;
     scroll-snap-type: y mandatory;
 }
+#journal[data-replie] { visibility: hidden; }
 #journal p { margin: 0; scroll-snap-align: start; }
 #journal p + p { margin-top: 3px; }
 /* Un pixel sous le dernier paragraphe : sous zoom fractionnaire, le défilement s'arrondit au pixel de l'écran et

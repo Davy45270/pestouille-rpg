@@ -30,9 +30,10 @@ export interface MvpEncounter {
 }
 export type DialogueTone = 'joie' | 'mefiance' | 'surprise' | 'colere' | 'bouderie' | 'sommeil';
 export interface DialogueChoice { id: string; dialogueId?: string; label?: string; requires?: readonly string[]; flag: string; step?: string; lines?: readonly string[] }
-export interface DialogueCondition { flag: string; present: boolean }
+/** Drapeau requis pour jouer la réplique ; préfixé de « ! », drapeau qui doit être absent. */
+export type DialogueCondition = string;
 export type NodeEvent =
-    | { kind: 'talk'; speaker?: string; repeatable?: boolean; lines: string[]; conditions?: Readonly<Partial<Record<number, DialogueCondition>>>; choices?: readonly DialogueChoice[]; question?: string }
+    | { kind: 'talk'; speaker?: string; lines: string[]; conditions?: Readonly<Partial<Record<number, DialogueCondition>>>; choices?: readonly DialogueChoice[]; question?: string }
     | { kind: 'join'; hero: string; step: string; lines: string[]; jobDialogues?: Record<string, string>; jobLines?: Record<string, string[]> }
     | { kind: 'rest'; lines: string[] }
     | { kind: 'battle'; encounter: string; tutorialRecruit?: boolean; recruitment?: { flag: string; minMastery: number }; lines?: string[] }
@@ -262,7 +263,8 @@ function enter(input: GameState, data: GameData, node: string, events: BattleEve
     else progressQuest(s, data, lines);
     const ev = data.nodes[node]?.event;
     if (!ev) return { state: s, lines, events };
-    const repeatable = ev.kind === 'rest' || (ev.kind === 'talk' && ev.repeatable);
+    // Une réplique conditionnée par un drapeau se rejoue : le groupe a pu changer depuis la dernière visite.
+    const repeatable = ev.kind === 'rest' || (ev.kind === 'talk' && ev.conditions !== undefined);
     if (s.cleared.includes(node) && !repeatable) return { state: s, lines, events };
     playNodeEvent(s, data, ev, node, lines);
     return { state: s, lines, events };
@@ -289,14 +291,11 @@ export function currentDialogue(s: GameState, data: GameData): { key: string; ev
 function talkLines(s: GameState, data: GameData, event: Extract<NodeEvent, { kind: 'talk' }>): string[] {
     return event.lines.flatMap((line, index) => {
         const condition = event.conditions?.[index];
-        if (condition && s.flags.includes(condition.flag) !== condition.present) return [];
-        if (!line.includes('{missingMembers}')) return [line];
-        const membres = [...s.party, ...s.reserve];
-        const absents = data.partyFlag.members.filter(id => !membres.some(m => m.id === id))
+        if (condition && s.flags.includes(condition.replace('!', '')) === condition.startsWith('!')) return [];
+        // {absents} : les membres du groupe complet (partyFlag) qui manquent encore, en liste de la langue du jeu.
+        const absents = data.partyFlag.members.filter(id => ![...s.party, ...s.reserve].some(m => m.id === id))
             .map(id => data.heroes[id]?.name ?? id);
-        return absents.length
-            ? [line.replace('{missingMembers}', new Intl.ListFormat(data.dialogueLocale ?? 'fr', { type: 'conjunction' }).format(absents))]
-            : [];
+        return [line.replace('{absents}', new Intl.ListFormat(data.dialogueLocale, { type: 'conjunction' }).format(absents))];
     });
 }
 
@@ -355,7 +354,7 @@ function playNodeEvent(s: GameState, data: GameData, ev: NodeEvent, key: string,
     if (said && !checkpoint) lines.push(...said);
     switch (ev.kind) {
         case 'talk':
-            if (ev.repeatable && s.activeQuestEvent === undefined && s.cleared.includes(key)) break;
+            if (ev.conditions && s.activeQuestEvent === undefined && s.cleared.includes(key)) break;
             if (s.activeQuestEvent === undefined || !ev.choices?.length) completeSceneEvent(s, key);
             break;
         case 'rest':

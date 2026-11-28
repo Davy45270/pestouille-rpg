@@ -258,17 +258,11 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     };
     function localizedEvent(event: NodeEvent, dialogueIds: readonly string[]): NodeEvent {
         const localized = dialogueIds.length === 0 ? event : { ...event, lines: dialogueIds.flatMap(localizedLines) };
-        if (localized.kind === 'talk') {
-            const conditions: Record<number, DialogueCondition> = {};
-            let offset = 0;
-            for (const id of dialogueIds) {
-                const entry = dictionary[id]!;
-                for (const [index, condition] of Object.entries(entry.conditions ?? {})) {
-                    conditions[offset + Number(index)] = condition;
-                }
-                offset += entry[locale].length;
-            }
-            if (Object.keys(conditions).length) localized.conditions = conditions;
+        // Répliques conditionnées : seulement dans le dernier dialogue de l'événement (contrôlé par validate.ts).
+        const dernier = dictionary[dialogueIds.at(-1) ?? ''];
+        if (localized.kind === 'talk' && dernier?.conditions) {
+            const debut = localized.lines.length - dernier[locale].length;
+            localized.conditions = Object.fromEntries(Object.entries(dernier.conditions).map(([i, c]) => [debut + Number(i), c]));
         }
         if (localized.kind === 'join' && localized.jobDialogues) {
             return { ...localized, jobLines: Object.fromEntries(Object.entries(localized.jobDialogues).map(

@@ -140,24 +140,20 @@ function jauge(type: 'pv' | 'pm', nom: string, valeur: number, max: number, hero
     return g;
 }
 
+/** Hauteur du journal en paragraphes entiers (les plus récents qui tiennent), puis calage sur le dernier. */
 function calerParagraphes(journal: HTMLElement, suivreDernier: boolean): void {
-    if (!journal.clientWidth || !journal.lastElementChild) return;
-    const style = getComputedStyle(journal);
-    const zoom = Number.parseFloat(getComputedStyle(journal.parentElement!).zoom) || 1;
-    const bordures = journal.clientTop + Number.parseFloat(style.borderBottomWidth);
-    const budget = Number.parseFloat(style.maxHeight) - bordures;
-    const dernier = journal.lastElementChild.getBoundingClientRect();
-    let hauteur = dernier.height / zoom;
-    for (let p = journal.lastElementChild.previousElementSibling; p; p = p.previousElementSibling) {
-        const candidate = (dernier.bottom - p.getBoundingClientRect().top) / zoom;
-        if (candidate + 1 > budget) break;
-        hauteur = candidate;
-    }
+    const dernier = journal.lastElementChild;
+    if (!journal.clientWidth || !dernier) return;
+    const z = Number.parseFloat(getComputedStyle(journal.parentElement!).zoom) || 1;
+    const bordures = journal.offsetHeight - journal.clientHeight;
+    const max = Number.parseFloat(getComputedStyle(journal).maxHeight) - bordures - 1;
+    const bas = dernier.getBoundingClientRect().bottom;
+    const hauteur = (p: Element): number => (bas - p.getBoundingClientRect().top) / z;
+    let haut: Element = dernier;
+    for (let p = dernier.previousElementSibling; p && hauteur(p) <= max; p = p.previousElementSibling) haut = p;
     // L'arrondi du défilement peut laisser un pixel : l'interligne protège le paragraphe précédent.
-    const taille = `${Math.ceil(hauteur) + bordures + 1}px`;
-    if (journal.style.height !== taille) journal.style.height = taille;
-    const minimum = `${Math.ceil(dernier.height / zoom) + bordures}px`;
-    if (journal.style.minHeight !== minimum) journal.style.minHeight = minimum;
+    journal.style.height = `${Math.ceil(hauteur(haut)) + bordures + 1}px`;
+    journal.style.minHeight = `${Math.ceil(hauteur(dernier)) + bordures}px`;
     if (suivreDernier) journal.scrollTop = journal.scrollHeight;
 }
 
@@ -222,11 +218,7 @@ export class Panel {
         this.messages.length = 0;
         this.tutorielOuvert = undefined;
         window.clearTimeout(this.repliJournal);
-        const journal = this.root.querySelector<HTMLElement>('#journal');
-        if (journal) {
-            journal.hidden = true;
-            journal.replaceChildren();
-        }
+        this.root.querySelector('#journal')?.replaceChildren();
         this.root.querySelector('#aide')?.replaceChildren();
     }
 
@@ -240,15 +232,15 @@ export class Panel {
         const journal = this.root.querySelector<HTMLElement>('#journal');
         if (!journal) return;
         const lines = this.options.messages === 0 ? this.messages.splice(0) : this.messages.splice(0, 1);
-        const affiches = lines.filter(message => message.visible?.() ?? true);
-        if (affiches.length) {
-            journal.hidden = false;
-            journal.append(...affiches.map(message => node('p', message.line)));
-            while (journal.childElementCount > 40) journal.firstElementChild?.remove();
-            calerParagraphes(journal, true);
+        for (const message of lines) if (message.visible?.() ?? true) {
+            journal.append(node('p', message.line));
+            delete journal.dataset.replie;
+            // Replié (visibility) plutôt que retiré, 5 s après le dernier message : la caméra garde sa réserve.
             window.clearTimeout(this.repliJournal);
-            this.repliJournal = window.setTimeout(() => { journal.hidden = true; }, 5000);
+            this.repliJournal = window.setTimeout(() => { journal.dataset.replie = ''; }, 5000);
         }
+        while (journal.childElementCount > 40) journal.firstElementChild?.remove();
+        calerParagraphes(journal, true);
         if (this.messages.length) this.timer = window.setTimeout(() => { this.flushMessages(); }, this.options.messages);
     }
 
@@ -333,6 +325,8 @@ export class Panel {
 
         this.hud(s, d, humeur);
         this.combattants(s, d);
+        const journal = this.root.querySelector<HTMLElement>('#journal');
+        if (journal) journal.hidden = false;
         this.renderActions(s, d);
         this.renderTutoriel(s, d);
         const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);

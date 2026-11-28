@@ -114,8 +114,8 @@ view.apresRendu = vue => {
 const MARGE_BOUTON = 32;
 const gardes = document.querySelector<HTMLElement>('#gardes')!;
 function poserGardes(): void {
-    const boites = (sel: string) => Array.from(document.querySelectorAll(sel))
-        .filter(e => e.checkVisibility({ visibilityProperty: true }))
+    const boites = (sel: string, visibles = true) => Array.from(document.querySelectorAll(sel))
+        .filter(e => e.checkVisibility({ visibilityProperty: visibles }))
         .map(e => e.getBoundingClientRect())
         .filter(r => r.width > 0 && r.height > 0);
     const union = (r: DOMRect[]) => r.length ? {
@@ -123,23 +123,18 @@ function poserGardes(): void {
         top: Math.min(...r.map(b => b.top)), bottom: Math.max(...r.map(b => b.bottom))
     } : undefined;
     // Le journal réserve sa hauteur maximale : ses lignes arrivent une à une, et la caméra ne doit pas bouger à chacune.
-    const journalReserve = (): number => {
-        const journal = document.querySelector('#journal')!;
-        const style = getComputedStyle(journal);
-        if (style.visibility !== 'visible') return 0;
-        const interfaceBas = document.querySelector('#bas-interface')!;
-        const actions = boites('#actions:not(:empty)')[0];
-        const zoom = Number.parseFloat(getComputedStyle(interfaceBas).zoom) || 1;
-        const ancrage = actions ? actions.top - 4 * zoom : interfaceBas.getBoundingClientRect().bottom;
-        const hauteur = Math.max(Number.parseFloat(style.maxHeight) || 0, Number.parseFloat(style.minHeight) || 0);
-        return zone.bottom - ancrage + hauteur * zoom + MARGE_BOUTON;
-    };
+    // Le journal replié (visibility) garde aussi sa réserve.
+    const journalReserve = (): DOMRect[] => boites('#journal', false).map(r => {
+        const max = Number.parseFloat(getComputedStyle(document.querySelector('#journal')!).maxHeight);
+        const haut = Number.isFinite(max) ? Math.max(r.height, max) : r.height;
+        return new DOMRect(r.left, r.bottom - haut, r.width, haut);
+    });
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
     let sommetCarte = 0;
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
-        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union(boites('#actions:not(:empty), [data-tutoriel], #journal'));
+        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union([...boites('#actions:not(:empty), [data-tutoriel]'), ...journalReserve()]);
         sommetCarte = Math.max(zone.top, entete?.bottom ?? zone.top, hud?.bottom ?? zone.top,
             ...boites('#hud .bourse').map(b => b.bottom)) - zone.top;
         if (entete) rects.push({ ...entete, top: zone.top });
@@ -155,9 +150,7 @@ function poserGardes(): void {
     const milieu = zone.top + zone.height / 2;
     const enHaut = rects.filter(r => r.top + r.bottom < 2 * milieu), enBas = rects.filter(r => r.top + r.bottom >= 2 * milieu);
     const haut = Math.max(0, ...enHaut.map(r => r.bottom - zone.top));
-    const bas = rects.length
-        ? Math.max(journalReserve(), ...enBas.map(r => zone.bottom - r.top))
-        : 0;
+    const bas = Math.max(0, ...enBas.map(r => zone.bottom - r.top));
     // Bornées à la zone de jeu : une garde qui déborderait agrandirait la page (défilement, bande vide).
     for (const r of rects) {
         r.left = Math.max(r.left, zone.left); r.right = Math.min(r.right, zone.right);
