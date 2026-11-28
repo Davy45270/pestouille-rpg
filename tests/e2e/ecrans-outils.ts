@@ -145,6 +145,11 @@ export interface CrochetTest {
     /** Rectangle de la grille de la carte courante : case (x, y) = [gauche + x·largeurCase, haut + y·hauteurCase[. */
     grilleEcran(): { gauche: number; haut: number; largeurCase: number; hauteurCase: number } | null;
     /**
+     * Bas (px CSS client) de ce que le village dessine : la carte et, sous elle, la forêt qui la prolonge vers le sud.
+     * Absent avant la forêt du 28/11 : le bas du décor est alors le bas de la grille.
+     */
+    basDecorSud?(): number | null;
+    /**
      * Décors pleins de la carte courante (bâtiments, puits, fontaine, étal, caisses, arbres…) : boîte du cadre d'atlas
      * affiché et cases franchissables qu'il recouvre volontairement (portes et entrées qui ont une fonction).
      */
