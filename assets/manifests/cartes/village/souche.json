@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/souche",
+  "source": "assets/source/cartes/village/souche.decoupe.json",
+  "atlas": "public/assets/cartes/village/souche.png",
+  "frames": "public/assets/cartes/village/souche.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "v2-arbre-village.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-souche"
+  ]
+}

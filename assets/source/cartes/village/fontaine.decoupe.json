@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "fontaine",
+      "ancre": "bas",
+      "boite": [
+        248,
+        0,
+        365,
+        117
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

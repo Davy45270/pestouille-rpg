@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/forgeron",
+  "source": "assets/source/cartes/village/forgeron.decoupe.json",
+  "atlas": "public/assets/cartes/village/forgeron.png",
+  "frames": "public/assets/cartes/village/forgeron.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "v2-forgeron.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-forgeron"
+  ]
+}

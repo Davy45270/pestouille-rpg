@@ -95,7 +95,8 @@ steps:
       - apt-get install -y -qq python3-venv
       - python3 -m venv /tmp/pestouille-tuiles
       - /tmp/pestouille-tuiles/bin/pip install -r tools/tuiles/requirements.txt
-      - PATH="/tmp/pestouille-tuiles/bin:$$PATH" npm run assets:check
+      - /tmp/pestouille-tuiles/bin/python -I tools/tuiles/village.py --check
+      - npm run assets:check
   - name: G6 budget et CSP
     image: *node
     when: *toujours

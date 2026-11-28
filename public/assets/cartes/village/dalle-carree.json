@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-dalle-carree": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 10
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "dalle-carree.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 16,
+      "h": 10
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/armurier",
+  "source": "assets/source/cartes/village/armurier.decoupe.json",
+  "atlas": "public/assets/cartes/village/armurier.png",
+  "frames": "public/assets/cartes/village/armurier.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "v2-armurier.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-armurier"
+  ]
+}

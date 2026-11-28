@@ -84,9 +84,10 @@ const mapsAndTiles = [[villageMap, villageTiled], [forestMap, forestTiled], [tem
 export const playableTiledMaps = Object.fromEntries(mapsAndTiles.map(([map, tiled]) => [map.id, readTiledMap(tiled)]));
 const maps = Object.fromEntries(mapsAndTiles.map(([raw]) => {
     const tiled = playableTiledMaps[raw.id]!;
-    if (raw.id === villageMap.id) return [raw.id, withTiledGeometry(parseSourceMap(raw), tiled)] as const;
     const footprints = footprintsByMap[raw.id];
-    if (!footprints || footprints.some(({ x, y, width, height }) => x + width >= raw.width || y + height >= raw.height)) {
+    const marge = raw.id === villageMap.id ? 0 : 1;
+    if (!footprints || footprints.some(({ x, y, width, height }) =>
+        x < marge || y < marge || x + width > raw.width - marge || y + height > raw.height - marge)) {
         throw new Error(`Décor absent ou hors carte : ${raw.id}`);
     }
     const terrain = raw.terrain.map((row, y) => Array.from(row, (cell, x) =>

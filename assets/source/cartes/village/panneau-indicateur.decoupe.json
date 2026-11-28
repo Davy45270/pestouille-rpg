@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "panneau-indicateur",
+      "ancre": "bas",
+      "boite": [
+        365,
+        0,
+        478,
+        113
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

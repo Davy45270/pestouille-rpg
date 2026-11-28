@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-arbre": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 32
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "arbre.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 27,
+      "h": 32
+    }
+  }
+}

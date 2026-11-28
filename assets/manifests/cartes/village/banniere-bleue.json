@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/banniere-bleue",
+  "source": "assets/source/cartes/village/banniere-bleue.decoupe.json",
+  "atlas": "public/assets/cartes/village/banniere-bleue.png",
+  "frames": "public/assets/cartes/village/banniere-bleue.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "v2-place.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-banniere-bleue"
+  ]
+}

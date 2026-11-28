@@ -1,0 +1,19 @@
+{
+  "planche": "v2-arbre-village.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "dalle-grise",
+      "ancre": "bas",
+      "boite": [
+        160,
+        0,
+        296,
+        136
+      ],
+      "planche": "v2-arbre-village.png"
+    }
+  ]
+}

@@ -17,6 +17,9 @@ import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './so
 /** Facteur entier des tuiles de 16 px de l'intérieur du temple (A2 : pixels nets). */
 const ECHELLE_TUILES = 2;
 const SOL_VILLAGE = 'village-sol';
+const cadrePersonnageVillage = (id: string | number, atlas?: string): string =>
+    atlas ? `sprite-${atlas}-${String(id).replace(/^sprite-/u, '')}` : `sprite-${id}`;
+const carteVillageId = 'village_lucioles_overworld';
 const decorsEnTuiles = carteVillage.tilesets[1]!.tiles!;
 const cleDecorVillage = (nom: string): string => `village/${nom}`;
 const fichierDecor = (image: string): string => image.slice(image.lastIndexOf('/') + 1);
@@ -192,7 +195,7 @@ export class GameView extends Phaser.Scene {
                 const frames = animation.frames.map((frame, index) => ({ key: atlas.key, frame, duration: animation.durations[index] ?? 100 }));
                 const duration = animation.durations.reduce((sum, ms) => sum + ms, 0);
                 if (!atlas.key.startsWith('v2-')) this.anims.create({ key, frames, duration, repeat: -1 });
-                const reduits = frames.map(f => ({ ...f, key: PERSONNAGES_VILLAGE, frame: `${atlas.key}/${f.frame}` }));
+                const reduits = frames.map(f => ({ ...f, key: PERSONNAGES_VILLAGE, frame: cadrePersonnageVillage(f.frame, atlas.key) }));
                 if (reduits.length && reduits.every(f => this.textures.get(f.key).has(f.frame))) {
                     this.anims.create({ key: `village/${key}`, frames: reduits, duration, repeat: -1 });
                 }
@@ -418,8 +421,12 @@ export class GameView extends Phaser.Scene {
         if (!sameMap || this.village?.reduced !== this.reduced) this.village = undefined;
         if (this.reduced) this.partySprites.clear();
         const retained = new Set<Phaser.GameObjects.GameObject>([...this.partySprites.values(), ...this.village?.objets ?? []]);
-        this.cameras.main.stopFollow().removeBounds().setRoundPixels(this.game.renderer.type === Phaser.WEBGL)
-            .setViewport(0, 0, this.scale.gameSize.width, this.scale.gameSize.height);
+        const camera = this.cameras.main;
+        camera.stopFollow().removeBounds();
+        if (this.previousPosition?.mapId === carteVillageId && position?.mapId !== carteVillageId) {
+            camera.setRoundPixels(this.game.renderer.type === Phaser.WEBGL)
+                .setViewport(0, 0, this.scale.gameSize.width, this.scale.gameSize.height);
+        }
         this.tweens.killAll();
         for (const child of [...this.children.list]) {
             if (!retained.has(child)) {
@@ -850,8 +857,8 @@ export class GameView extends Phaser.Scene {
             const animation = `village/${atlas}/${o.name}/idle`;
             const art = heroArt(o.name);
             const cadreInitial = art ? this.anims.get(art.idle)?.frames[0] : undefined;
-            const frame = cadreInitial ? `${cadreInitial.textureKey}/${cadreInitial.textureFrame}`
-                : this.anims.get(animation)?.frames[0]?.textureFrame ?? o.name;
+            const frame = cadreInitial ? cadrePersonnageVillage(cadreInitial.textureFrame, cadreInitial.textureKey)
+                : this.anims.get(animation)?.frames[0]?.textureFrame ?? cadrePersonnageVillage(o.name);
             const sprite = this.add.sprite((o.x ?? 0) + 8, (o.y ?? 0) + 14, PERSONNAGES_VILLAGE, frame)
                 .setOrigin(.5, 1).setScale(1).setDepth((o.y ?? 0) + 14);
             if (!this.reduced && this.anims.exists(animation)) sprite.play(animation);
@@ -894,7 +901,7 @@ export class GameView extends Phaser.Scene {
                 ? reposDirectionnel[member.id]?.[this.facing] ?? pose?.animation ?? art?.idle
                 : pose?.animation ?? art?.idle;
             const cadreIdle = idle ? this.anims.get(idle)?.frames[0] : undefined;
-            const frame = cadreIdle ? `${cadreIdle.textureKey}/${cadreIdle.textureFrame}` : member.definitionId;
+            const frame = cadreIdle ? cadrePersonnageVillage(cadreIdle.textureFrame, cadreIdle.textureKey) : cadrePersonnageVillage(member.definitionId);
             const courant = this.partySprites.get(member.id);
             const sprite = courant ?? this.add.sprite(departX, departY, PERSONNAGES_VILLAGE, frame).setOrigin(.5, 1).setScale(1);
             if (!courant) this.partySprites.set(member.id, sprite);

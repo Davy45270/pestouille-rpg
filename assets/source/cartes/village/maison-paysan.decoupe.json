@@ -1,0 +1,19 @@
+{
+  "planche": "v2-maison-paysan.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "maison-paysan",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        320,
+        320
+      ],
+      "planche": "v2-maison-paysan.png"
+    }
+  ]
+}

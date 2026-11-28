@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "etal",
+      "ancre": "bas",
+      "boite": [
+        356,
+        221,
+        454,
+        319
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place-sol.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "dalle-carree",
+      "ancre": "bas",
+      "boite": [
+        136,
+        0,
+        270,
+        134
+      ],
+      "planche": "v2-place-sol.png"
+    }
+  ]
+}

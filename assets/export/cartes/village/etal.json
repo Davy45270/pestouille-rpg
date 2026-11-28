@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-etal": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 16
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "etal.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 14,
+      "h": 16
+    }
+  }
+}

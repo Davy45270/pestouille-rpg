@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "sprite-fontaine": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 27
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "image": "fontaine.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 32,
+      "h": 27
+    }
+  }
+}

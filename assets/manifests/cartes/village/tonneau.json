@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/tonneau",
+  "source": "assets/source/cartes/village/tonneau.decoupe.json",
+  "atlas": "public/assets/cartes/village/tonneau.png",
+  "frames": "public/assets/cartes/village/tonneau.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "e03-objets.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-tonneau"
+  ]
+}

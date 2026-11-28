@@ -5015,9 +5015,3129 @@
    "cadres": 1
   },
   {
+   "fichier": "assets/cartes/tuiles-village.json",
+   "sha256": "4cf28cb15f2ccf83c9f98eeaae299538bbd0e0587eaf30ba081ff9beaa2baa77",
+   "octets": 945,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 6
+  },
+  {
+   "fichier": "assets/cartes/tuiles-village.png",
+   "sha256": "b6bcd2d51f3dc38fab009cd1fc409a0495ba752ef2b5e4d4234c24026baa4917",
+   "octets": 2301,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 6
+  },
+  {
+   "fichier": "assets/export/cartes/personnages-village.json",
+   "sha256": "08ab8336281fc963ea09078df984e6ca1be9cbe2b7b125ba81c8baf3fd0e0d69",
+   "octets": 53406,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-personnages.png",
+     "sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd"
+    },
+    {
+     "planche": "e04-boss.png",
+     "sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c"
+    },
+    {
+     "planche": "e04-heros.png",
+     "sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61"
+    },
+    {
+     "planche": "e04-monstres.png",
+     "sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209"
+    },
+    {
+     "planche": "eglantine-terrain.png",
+     "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8"
+    },
+    {
+     "planche": "m01-heros.png",
+     "sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1"
+    },
+    {
+     "planche": "m02-creatures.png",
+     "sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3"
+    },
+    {
+     "planche": "nenuphine-lotus.png",
+     "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0"
+    },
+    {
+     "planche": "nenuphine.png",
+     "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c"
+    },
+    {
+     "planche": "p02-pestouille.png",
+     "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003"
+    },
+    {
+     "planche": "pestouille-east.png",
+     "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f"
+    },
+    {
+     "planche": "pestouille-north.png",
+     "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353"
+    },
+    {
+     "planche": "pestouille-south.png",
+     "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "v2-pnj-cochon-moine-soigneur.png",
+     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+    },
+    {
+     "planche": "v2-pnj-corbeau-saltimbanque.png",
+     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+    },
+    {
+     "planche": "v2-pnj-enfant-renard.png",
+     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+    },
+    {
+     "planche": "v2-pnj-garde-renard.png",
+     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+    },
+    {
+     "planche": "v2-pnj-garde-zebre.png",
+     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+    },
+    {
+     "planche": "v2-pnj-girafe-barde.png",
+     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+    },
+    {
+     "planche": "v2-pnj-medecin-zebre.png",
+     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+    },
+    {
+     "planche": "v2-pnj-paysan-renard.png",
+     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+    },
+    {
+     "planche": "v2-pnj-paysan-zebre.png",
+     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+    },
+    {
+     "planche": "v2-pnj-paysanne-renard.png",
+     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+    },
+    {
+     "planche": "v2-pnj-villageoise-lemurienne.png",
+     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+    },
+    {
+     "planche": "v2-pnj-zebre-cuisinier.png",
+     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+    }
+   ],
+   "cadres": 198
+  },
+  {
+   "fichier": "assets/export/cartes/personnages-village.manifest.json",
+   "sha256": "c712e9adbdbfcd508606f9de21dfb04b2837ccc7f6224aa63736252538fa3e21",
+   "octets": 10979,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-personnages.png",
+     "sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd"
+    },
+    {
+     "planche": "e04-boss.png",
+     "sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c"
+    },
+    {
+     "planche": "e04-heros.png",
+     "sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61"
+    },
+    {
+     "planche": "e04-monstres.png",
+     "sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209"
+    },
+    {
+     "planche": "eglantine-terrain.png",
+     "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8"
+    },
+    {
+     "planche": "m01-heros.png",
+     "sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1"
+    },
+    {
+     "planche": "m02-creatures.png",
+     "sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3"
+    },
+    {
+     "planche": "nenuphine-lotus.png",
+     "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0"
+    },
+    {
+     "planche": "nenuphine.png",
+     "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c"
+    },
+    {
+     "planche": "p02-pestouille.png",
+     "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003"
+    },
+    {
+     "planche": "pestouille-east.png",
+     "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f"
+    },
+    {
+     "planche": "pestouille-north.png",
+     "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353"
+    },
+    {
+     "planche": "pestouille-south.png",
+     "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "v2-pnj-cochon-moine-soigneur.png",
+     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+    },
+    {
+     "planche": "v2-pnj-corbeau-saltimbanque.png",
+     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+    },
+    {
+     "planche": "v2-pnj-enfant-renard.png",
+     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+    },
+    {
+     "planche": "v2-pnj-garde-renard.png",
+     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+    },
+    {
+     "planche": "v2-pnj-garde-zebre.png",
+     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+    },
+    {
+     "planche": "v2-pnj-girafe-barde.png",
+     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+    },
+    {
+     "planche": "v2-pnj-medecin-zebre.png",
+     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+    },
+    {
+     "planche": "v2-pnj-paysan-renard.png",
+     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+    },
+    {
+     "planche": "v2-pnj-paysan-zebre.png",
+     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+    },
+    {
+     "planche": "v2-pnj-paysanne-renard.png",
+     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+    },
+    {
+     "planche": "v2-pnj-villageoise-lemurienne.png",
+     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+    },
+    {
+     "planche": "v2-pnj-zebre-cuisinier.png",
+     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+    }
+   ],
+   "cadres": 198
+  },
+  {
+   "fichier": "assets/export/cartes/personnages-village.png",
+   "sha256": "5eb4302ea0112ca6d0cd8c45bf94567bd17c15c5a7c5dff5c9dd6d943dd57a65",
+   "octets": 221373,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-personnages.png",
+     "sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd"
+    },
+    {
+     "planche": "e04-boss.png",
+     "sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c"
+    },
+    {
+     "planche": "e04-heros.png",
+     "sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61"
+    },
+    {
+     "planche": "e04-monstres.png",
+     "sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209"
+    },
+    {
+     "planche": "eglantine-terrain.png",
+     "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8"
+    },
+    {
+     "planche": "m01-heros.png",
+     "sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1"
+    },
+    {
+     "planche": "m02-creatures.png",
+     "sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3"
+    },
+    {
+     "planche": "nenuphine-lotus.png",
+     "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0"
+    },
+    {
+     "planche": "nenuphine.png",
+     "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c"
+    },
+    {
+     "planche": "p02-pestouille.png",
+     "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003"
+    },
+    {
+     "planche": "pestouille-east.png",
+     "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f"
+    },
+    {
+     "planche": "pestouille-north.png",
+     "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353"
+    },
+    {
+     "planche": "pestouille-south.png",
+     "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "v2-pnj-cochon-moine-soigneur.png",
+     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+    },
+    {
+     "planche": "v2-pnj-corbeau-saltimbanque.png",
+     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+    },
+    {
+     "planche": "v2-pnj-enfant-renard.png",
+     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+    },
+    {
+     "planche": "v2-pnj-garde-renard.png",
+     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+    },
+    {
+     "planche": "v2-pnj-garde-zebre.png",
+     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+    },
+    {
+     "planche": "v2-pnj-girafe-barde.png",
+     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+    },
+    {
+     "planche": "v2-pnj-medecin-zebre.png",
+     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+    },
+    {
+     "planche": "v2-pnj-paysan-renard.png",
+     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+    },
+    {
+     "planche": "v2-pnj-paysan-zebre.png",
+     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+    },
+    {
+     "planche": "v2-pnj-paysanne-renard.png",
+     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+    },
+    {
+     "planche": "v2-pnj-villageoise-lemurienne.png",
+     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+    },
+    {
+     "planche": "v2-pnj-zebre-cuisinier.png",
+     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+    }
+   ],
+   "cadres": 198
+  },
+  {
+   "fichier": "assets/export/cartes/tuiles-village.json",
+   "sha256": "9f543a22aad8ffececefcacda5c4f9c0fbeab19d1d8c967aff1a57a11063eac9",
+   "octets": 5366,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 36
+  },
+  {
+   "fichier": "assets/export/cartes/tuiles-village.manifest.json",
+   "sha256": "d80b7658ed8e575cf5623049ff31319360cd9d6c5bbe2a211316422b4ce0d645",
+   "octets": 1362,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 36
+  },
+  {
+   "fichier": "assets/export/cartes/tuiles-village.png",
+   "sha256": "b6bcd2d51f3dc38fab009cd1fc409a0495ba752ef2b5e4d4234c24026baa4917",
+   "octets": 2301,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 36
+  },
+  {
+   "fichier": "assets/export/cartes/village/arbre.json",
+   "sha256": "874075062d0ae252e2e9ec4ffd346e6d29b3defe50fbfb250675a5f42d33ac46",
+   "octets": 299,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/arbre.manifest.json",
+   "sha256": "021228e7804f31b50d8097744dc7b954417c545dcf0b5b52b750920065a0b01f",
+   "octets": 485,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/arbre.png",
+   "sha256": "ad0591fda5bafa6ea823764aaadbb78c9e8632463314d8bbe3348b93735ea47e",
+   "octets": 1830,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/armurier.json",
+   "sha256": "d91eb3b667d52d91b444beb62c2b5c7fe82c100ba553f1ea423fbb4c784717d4",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-armurier.png",
+     "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/armurier.manifest.json",
+   "sha256": "7efe3e21c4f46a0ff66f512a59ab367fdd9d909fbb7f654b5f6a0972ac3175d4",
+   "octets": 495,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-armurier.png",
+     "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/armurier.png",
+   "sha256": "a351ecbf19c901a5e088ced5adb4f765858ea64b881a184fbbb5c2dfa6d5f7dc",
+   "octets": 7613,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-armurier.png",
+     "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/auberge.json",
+   "sha256": "85905a355c905eeabb1248684505a4559b7ab4bf64fd30eab0ab74900e7e344b",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-auberge.png",
+     "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/auberge.manifest.json",
+   "sha256": "b5c12c5ddb2bdc4caed11b921f74405f528673f644243ce39caf754cf0f95c40",
+   "octets": 489,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-auberge.png",
+     "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/auberge.png",
+   "sha256": "6a7129f311c8e619182f5009d344eef0bb0323b5c2f6bece804d038a18426f9d",
+   "octets": 8020,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-auberge.png",
+     "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banc.json",
+   "sha256": "20f051ef7f56c9702d6f896cf5edbf54bba9e0c6628f979b19fb8d715e56b2dd",
+   "octets": 297,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banc.manifest.json",
+   "sha256": "b2d806c13058e46fcec0b22048510e95559ee511293cdc2f19c79a98e8d418e4",
+   "octets": 472,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banc.png",
+   "sha256": "2c4530519c55c32c561852eadcec3624f26a91a276a791d82363e821a2a9dba3",
+   "octets": 627,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banniere-bleue.json",
+   "sha256": "b2acb44b5c6f17085c9c5fd23c9e71c309b661686a1fd9879e1fa2ed4f61ebe1",
+   "octets": 317,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banniere-bleue.manifest.json",
+   "sha256": "ea1deaba2c1d3ed1f4db025af8d3d7f7a1776cac11298646423ac9be7f7a6800",
+   "octets": 522,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banniere-bleue.png",
+   "sha256": "22cf2d80b087174c2d5251bea28667f01eb5e903edfc00be8f611647d831b299",
+   "octets": 561,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banniere-rouge.json",
+   "sha256": "399d7b58f917c86cba7fbde3d1ebd9d0871c16eeac5d942b50121cb888fa875c",
+   "octets": 315,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banniere-rouge.manifest.json",
+   "sha256": "7f1954a8f7d3e39a373e53f6e41b5a2412fd0f01d47527b392b478a17e438588",
+   "octets": 522,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/banniere-rouge.png",
+   "sha256": "beb200603e5e860241a7d8385e45ba512f035920eb3d6ace081869338cdb8957",
+   "octets": 483,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/barriere.json",
+   "sha256": "fb8cf461da2067dd4fa5eb023fb28275856af81a5668bb69b9d0d5991f3cc846",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/barriere.manifest.json",
+   "sha256": "7acf9109304888613cab99041f6d9603859b98d543755f063b8700b678835e01",
+   "octets": 500,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/barriere.png",
+   "sha256": "533338df4cb5bfb8be12830bcf5272b477dff24e4480b97b17501ef119c8914d",
+   "octets": 885,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/caisses.json",
+   "sha256": "c181d10344a07e7f55cc9f6498e72273cd1d58a0521b92cdc52ae1091a79178c",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/caisses.manifest.json",
+   "sha256": "4cf38f89816b93b91dcfd0f20d89c84fa3794465067fc86cac7845cfe99a55f3",
+   "octets": 487,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/caisses.png",
+   "sha256": "7d59fcf887ea04af50edc5f2bb0536b4eeb6f490b543d3b440d69a1c1334ea10",
+   "octets": 605,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/chaudron.json",
+   "sha256": "ba3ab235bdc43458f0ef68f36a1390e910c4c759061dc26c6ce8186a6ea1da37",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/chaudron.manifest.json",
+   "sha256": "566c0bb5c661826f7f77b3e175544220b605b182b90da50bd859e36dc6d0dc32",
+   "octets": 494,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/chaudron.png",
+   "sha256": "7972638b741008673084f89cbf0bb330fde0b2ce87e12f9bd5089b53bae3b18b",
+   "octets": 744,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-carree.json",
+   "sha256": "eefef1f5d9e6eb6187f9296ee92023789d6f8eefa2e82374bbf639305f107f41",
+   "octets": 313,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-carree.manifest.json",
+   "sha256": "63d5feb47b37c69c9a975af0f4d2ef5b8e4b0903674fc87cc6285ded7de33a2a",
+   "octets": 516,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-carree.png",
+   "sha256": "f5df42138406fbf201adfb73ead7217601acf49081360b8b01b367a3754a7d03",
+   "octets": 590,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-grise.json",
+   "sha256": "2f5660428b6a74ca24bdb7e96b00bac5ede593e66cfff9c8c88d577edcb81d04",
+   "octets": 309,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-grise.manifest.json",
+   "sha256": "de73e32682a1ce2da59ea4fb46e7c67be13882e7ae4efe1ca986ca5e156c9775",
+   "octets": 515,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-grise.png",
+   "sha256": "6cb73f4baf4344d54583a8292d8ee13297385b005bd7da7616f03f99541d52ae",
+   "octets": 530,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/etal.json",
+   "sha256": "6982196fd8b0dee16162fff816358275ef413338ca455e085a57ae4e019a64d8",
+   "octets": 297,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/etal.manifest.json",
+   "sha256": "a29cd7dead6e7645013ef308b96d6167fab9e0440d91ce6ff98d21fa20a533a7",
+   "octets": 472,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/etal.png",
+   "sha256": "573888c872d9bd070bc0af9838a49b28ea3300cde760bd030dbc9b27574edf59",
+   "octets": 750,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/fontaine.json",
+   "sha256": "e5f3ee83f7e0ce530eee71a51ab3080313f74933d62d4eb7c994a002cf1f5325",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/fontaine.manifest.json",
+   "sha256": "82655d67438b2372df246e01805995f33e18c0f5122ae2218c7ca479bd7897f0",
+   "octets": 492,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/fontaine.png",
+   "sha256": "d3714664cc9f71ed631efcc65db6d6fd4186225429f7e4e4fea16afca7085316",
+   "octets": 1875,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/forgeron.json",
+   "sha256": "cbb322c0e994171c377934d4c929fee763adef8dd2f71150b17f1ab9209c84e8",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-forgeron.png",
+     "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/forgeron.manifest.json",
+   "sha256": "a38ffa5e52ba294fff0315d7fcd6dc62bd913d96079336c22de358582cb21400",
+   "octets": 495,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-forgeron.png",
+     "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/forgeron.png",
+   "sha256": "7bcc6e71be6f265a1f55f278a4fd81680d0cd67ec56166cc7641f0e00f85a600",
+   "octets": 7201,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-forgeron.png",
+     "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/herboriste.json",
+   "sha256": "57ddacdb2a92a054fe498f2c0f8ffe3cd885217967be989b04071a4d5368e522",
+   "octets": 309,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-herboriste.png",
+     "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/herboriste.manifest.json",
+   "sha256": "0c03bc978412ae88984918fb508d1495c243b507d43fb22a45a63c7ed4889e72",
+   "octets": 507,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-herboriste.png",
+     "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/herboriste.png",
+   "sha256": "2b21dbec789ae87605830effe5795b21f871cb5a7035419eaf26c754b2c6be3d",
+   "octets": 7841,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-herboriste.png",
+     "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/lanterne.json",
+   "sha256": "59f45114cdeddd998037ca54dde1cff14fea726d05df618ad52223d62a035f52",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/lanterne.manifest.json",
+   "sha256": "b77a77956eeb1ba66e6b57ff7dbae709c45e76d580a344f8f709a93f88edf8f5",
+   "octets": 492,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/lanterne.png",
+   "sha256": "9b04617493ea6742efc0b1612fc6e9cb76b3feab68681dce4c00a3dbd5a0a696",
+   "octets": 901,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/maison-paysan.json",
+   "sha256": "4a89b7412a38874390fc033537582056e0dc2a2f9c00be5f18b61194a9df82e1",
+   "octets": 315,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-maison-paysan.png",
+     "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/maison-paysan.manifest.json",
+   "sha256": "3cfe981ee88520fc3f6a36e57924ff13cab5c6adf9e97d79ec883a0c7281c194",
+   "octets": 525,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-maison-paysan.png",
+     "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/maison-paysan.png",
+   "sha256": "f192ee8d8e4fe7158007790d272a2586be39c74c75f49291a8c7ea9caee8d085",
+   "octets": 7285,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-maison-paysan.png",
+     "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/panneau-affichage.json",
+   "sha256": "3c5bcc06d8c8a47ef3e28de04ac7e34911625021557c33efa19529b7d74dde2e",
+   "octets": 323,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/panneau-affichage.manifest.json",
+   "sha256": "3b25cc97b5db57024a21a0e34134d3e36f7f994272f985ad2bd36868f385bf35",
+   "octets": 537,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/panneau-affichage.png",
+   "sha256": "cd06f99bdf9ee36ab10a7f8ffb68a62ef3ee9591f347fb3fa2827a3ab177bc3e",
+   "octets": 723,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/panneau-indicateur.json",
+   "sha256": "c36cd961400e7bf16bd4265b516162c75b6a571c82354c518027d749c63594ed",
+   "octets": 323,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/panneau-indicateur.manifest.json",
+   "sha256": "7ea735a3481760e8939861db9d07479fef7d7d85ba42b0674acfc658dd323c1f",
+   "octets": 542,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/panneau-indicateur.png",
+   "sha256": "04908ae3c00c84f706b35c1948710a28b106178a6307d059fe08db686539e961",
+   "octets": 489,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot-fleurs-blanc.json",
+   "sha256": "cd2566ba4a51329e66385e7f7160b8dd09c0fbb088bfb9a52a238eda3158d4ee",
+   "octets": 321,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot-fleurs-blanc.manifest.json",
+   "sha256": "6bedf5f0c256cba7b7d7eebcdc9c0a163450f1f4a694c50d77c7508897178213",
+   "octets": 532,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot-fleurs-blanc.png",
+   "sha256": "ae6ca90a240ff85d9f2f70a08d9cc057f93d66a0d7fd566ab07464728b81ce19",
+   "octets": 803,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot-fleurs-rose.json",
+   "sha256": "9cbd105491e39c763be77ea0ab3f829a4ae9edeeee0e3e41af30186428aca0b6",
+   "octets": 319,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot-fleurs-rose.manifest.json",
+   "sha256": "845986fb2dc76adf1040f2fcd976fe9080b109d368c88d83129cda4d106352bc",
+   "octets": 527,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot-fleurs-rose.png",
+   "sha256": "1aae750e96115c1deba6c1b86652d724eb8b38fdc362600bd003402430597d77",
+   "octets": 778,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot.json",
+   "sha256": "c523233cbb75273cc420186d744a51bef6d7f4e8c897431b401e016f5025be08",
+   "octets": 295,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot.manifest.json",
+   "sha256": "2d7afabb4dc080d7d48eba9eb322132c5be87e7ff3d4103288b7ac452a319a43",
+   "octets": 469,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/pot.png",
+   "sha256": "9439576da6a4de37f4ad63225c0f92f20cc2fc2afa645ec6767f6741ef7993a9",
+   "octets": 753,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/puits.json",
+   "sha256": "dde8f6a2ef9ff0015a8ce05d85f19535626205e6cea976c48975e916468b51a7",
+   "octets": 299,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-puits.png",
+     "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/puits.manifest.json",
+   "sha256": "4b11bfcf3c472ec2cb2a4d1106f6acfa20742f1df57683add413846957e06c88",
+   "octets": 477,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-puits.png",
+     "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/puits.png",
+   "sha256": "67512ff1588fc7e4c70aab9085a4ed992afb457fcda9af70a544a0ac8720d122",
+   "octets": 2230,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-puits.png",
+     "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/souche.json",
+   "sha256": "ae9c39895f3f7d4b8a2d5d4468ade247c4846ffb52ab1f3d71b19216b25073ce",
+   "octets": 301,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/souche.manifest.json",
+   "sha256": "71cddd7d03a746447962d79a9e683886501ccab448ab68c37c239b9fe5710f83",
+   "octets": 490,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/souche.png",
+   "sha256": "2e7e18b1683f06426c26f9e9218b2d4cab6a120aa6829b6bb582c075575bab2a",
+   "octets": 608,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/temple-soigneur.json",
+   "sha256": "59cb08a784089d199e1a2e572f4e245c47bb87b289ae08bc08b574f3b0a711bc",
+   "octets": 319,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-temple-soigneur.png",
+     "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/temple-soigneur.manifest.json",
+   "sha256": "2cf308dab9e1db2b37995beebd78bde93f465e9c42f87f7ea5871e9b97af7c6f",
+   "octets": 537,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-temple-soigneur.png",
+     "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/temple-soigneur.png",
+   "sha256": "b8180f5b6dba3d3d735fc98d9839ef65f91988aa29de395a70703fdcb0aa071d",
+   "octets": 6595,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-temple-soigneur.png",
+     "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/tonneau.json",
+   "sha256": "6e248fa5b1e2aa7e235bc0518a8bb1df777a16e4defd530adf344c22aed3648c",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/tonneau.manifest.json",
+   "sha256": "1f0baa2b5f8870a7d56e5c5e5bbc0c3d77957d8f6028f70078cde40e2efec077",
+   "octets": 489,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/tonneau.png",
+   "sha256": "c06694377a3278b10683cbe28aaf11ecdcc6339db66d0468b68b651207bf1ccc",
+   "octets": 695,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/personnages-village.json",
+   "sha256": "c712e9adbdbfcd508606f9de21dfb04b2837ccc7f6224aa63736252538fa3e21",
+   "octets": 10979,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-personnages.png",
+     "sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd"
+    },
+    {
+     "planche": "e04-boss.png",
+     "sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c"
+    },
+    {
+     "planche": "e04-heros.png",
+     "sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61"
+    },
+    {
+     "planche": "e04-monstres.png",
+     "sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209"
+    },
+    {
+     "planche": "eglantine-terrain.png",
+     "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8"
+    },
+    {
+     "planche": "m01-heros.png",
+     "sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1"
+    },
+    {
+     "planche": "m02-creatures.png",
+     "sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3"
+    },
+    {
+     "planche": "nenuphine-lotus.png",
+     "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0"
+    },
+    {
+     "planche": "nenuphine.png",
+     "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c"
+    },
+    {
+     "planche": "p02-pestouille.png",
+     "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003"
+    },
+    {
+     "planche": "pestouille-east.png",
+     "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f"
+    },
+    {
+     "planche": "pestouille-north.png",
+     "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353"
+    },
+    {
+     "planche": "pestouille-south.png",
+     "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "v2-pnj-cochon-moine-soigneur.png",
+     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+    },
+    {
+     "planche": "v2-pnj-corbeau-saltimbanque.png",
+     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+    },
+    {
+     "planche": "v2-pnj-enfant-renard.png",
+     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+    },
+    {
+     "planche": "v2-pnj-garde-renard.png",
+     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+    },
+    {
+     "planche": "v2-pnj-garde-zebre.png",
+     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+    },
+    {
+     "planche": "v2-pnj-girafe-barde.png",
+     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+    },
+    {
+     "planche": "v2-pnj-medecin-zebre.png",
+     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+    },
+    {
+     "planche": "v2-pnj-paysan-renard.png",
+     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+    },
+    {
+     "planche": "v2-pnj-paysan-zebre.png",
+     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+    },
+    {
+     "planche": "v2-pnj-paysanne-renard.png",
+     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+    },
+    {
+     "planche": "v2-pnj-villageoise-lemurienne.png",
+     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+    },
+    {
+     "planche": "v2-pnj-zebre-cuisinier.png",
+     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+    }
+   ],
+   "cadres": 198
+  },
+  {
+   "fichier": "assets/manifests/cartes/tuiles-village.json",
+   "sha256": "d80b7658ed8e575cf5623049ff31319360cd9d6c5bbe2a211316422b4ce0d645",
+   "octets": 1362,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 36
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/arbre.json",
+   "sha256": "021228e7804f31b50d8097744dc7b954417c545dcf0b5b52b750920065a0b01f",
+   "octets": 485,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/armurier.json",
+   "sha256": "7efe3e21c4f46a0ff66f512a59ab367fdd9d909fbb7f654b5f6a0972ac3175d4",
+   "octets": 495,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-armurier.png",
+     "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/auberge.json",
+   "sha256": "b5c12c5ddb2bdc4caed11b921f74405f528673f644243ce39caf754cf0f95c40",
+   "octets": 489,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-auberge.png",
+     "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/banc.json",
+   "sha256": "b2d806c13058e46fcec0b22048510e95559ee511293cdc2f19c79a98e8d418e4",
+   "octets": 472,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/banniere-bleue.json",
+   "sha256": "ea1deaba2c1d3ed1f4db025af8d3d7f7a1776cac11298646423ac9be7f7a6800",
+   "octets": 522,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/banniere-rouge.json",
+   "sha256": "7f1954a8f7d3e39a373e53f6e41b5a2412fd0f01d47527b392b478a17e438588",
+   "octets": 522,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/barriere.json",
+   "sha256": "7acf9109304888613cab99041f6d9603859b98d543755f063b8700b678835e01",
+   "octets": 500,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/caisses.json",
+   "sha256": "4cf38f89816b93b91dcfd0f20d89c84fa3794465067fc86cac7845cfe99a55f3",
+   "octets": 487,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/chaudron.json",
+   "sha256": "566c0bb5c661826f7f77b3e175544220b605b182b90da50bd859e36dc6d0dc32",
+   "octets": 494,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/dalle-carree.json",
+   "sha256": "63d5feb47b37c69c9a975af0f4d2ef5b8e4b0903674fc87cc6285ded7de33a2a",
+   "octets": 516,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/dalle-grise.json",
+   "sha256": "de73e32682a1ce2da59ea4fb46e7c67be13882e7ae4efe1ca986ca5e156c9775",
+   "octets": 515,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/etal.json",
+   "sha256": "a29cd7dead6e7645013ef308b96d6167fab9e0440d91ce6ff98d21fa20a533a7",
+   "octets": 472,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/fontaine.json",
+   "sha256": "82655d67438b2372df246e01805995f33e18c0f5122ae2218c7ca479bd7897f0",
+   "octets": 492,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/forgeron.json",
+   "sha256": "a38ffa5e52ba294fff0315d7fcd6dc62bd913d96079336c22de358582cb21400",
+   "octets": 495,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-forgeron.png",
+     "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/herboriste.json",
+   "sha256": "0c03bc978412ae88984918fb508d1495c243b507d43fb22a45a63c7ed4889e72",
+   "octets": 507,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-herboriste.png",
+     "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/lanterne.json",
+   "sha256": "b77a77956eeb1ba66e6b57ff7dbae709c45e76d580a344f8f709a93f88edf8f5",
+   "octets": 492,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/maison-paysan.json",
+   "sha256": "3cfe981ee88520fc3f6a36e57924ff13cab5c6adf9e97d79ec883a0c7281c194",
+   "octets": 525,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-maison-paysan.png",
+     "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/panneau-affichage.json",
+   "sha256": "3b25cc97b5db57024a21a0e34134d3e36f7f994272f985ad2bd36868f385bf35",
+   "octets": 537,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/panneau-indicateur.json",
+   "sha256": "7ea735a3481760e8939861db9d07479fef7d7d85ba42b0674acfc658dd323c1f",
+   "octets": 542,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/pot-fleurs-blanc.json",
+   "sha256": "6bedf5f0c256cba7b7d7eebcdc9c0a163450f1f4a694c50d77c7508897178213",
+   "octets": 532,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/pot-fleurs-rose.json",
+   "sha256": "845986fb2dc76adf1040f2fcd976fe9080b109d368c88d83129cda4d106352bc",
+   "octets": 527,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/pot.json",
+   "sha256": "2d7afabb4dc080d7d48eba9eb322132c5be87e7ff3d4103288b7ac452a319a43",
+   "octets": 469,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/puits.json",
+   "sha256": "4b11bfcf3c472ec2cb2a4d1106f6acfa20742f1df57683add413846957e06c88",
+   "octets": 477,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-puits.png",
+     "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/souche.json",
+   "sha256": "71cddd7d03a746447962d79a9e683886501ccab448ab68c37c239b9fe5710f83",
+   "octets": 490,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/temple-soigneur.json",
+   "sha256": "2cf308dab9e1db2b37995beebd78bde93f465e9c42f87f7ea5871e9b97af7c6f",
+   "octets": 537,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-temple-soigneur.png",
+     "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/manifests/cartes/village/tonneau.json",
+   "sha256": "1f0baa2b5f8870a7d56e5c5e5bbc0c3d77957d8f6028f70078cde40e2efec077",
+   "octets": 489,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/personnages-village.decoupe.json",
+   "sha256": "0592eafab454495c863f31630becb72356a408682bc95384578b858c127eaefe",
+   "octets": 40262,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-personnages.png",
+     "sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd"
+    },
+    {
+     "planche": "e04-boss.png",
+     "sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c"
+    },
+    {
+     "planche": "e04-heros.png",
+     "sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61"
+    },
+    {
+     "planche": "e04-monstres.png",
+     "sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209"
+    },
+    {
+     "planche": "eglantine-terrain.png",
+     "sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8"
+    },
+    {
+     "planche": "m01-heros.png",
+     "sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1"
+    },
+    {
+     "planche": "m02-creatures.png",
+     "sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3"
+    },
+    {
+     "planche": "nenuphine-lotus.png",
+     "sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0"
+    },
+    {
+     "planche": "nenuphine.png",
+     "sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c"
+    },
+    {
+     "planche": "p02-pestouille.png",
+     "sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003"
+    },
+    {
+     "planche": "pestouille-east.png",
+     "sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f"
+    },
+    {
+     "planche": "pestouille-north.png",
+     "sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353"
+    },
+    {
+     "planche": "pestouille-south.png",
+     "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "v2-pnj-cochon-moine-soigneur.png",
+     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+    },
+    {
+     "planche": "v2-pnj-corbeau-saltimbanque.png",
+     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+    },
+    {
+     "planche": "v2-pnj-enfant-renard.png",
+     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+    },
+    {
+     "planche": "v2-pnj-garde-renard.png",
+     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+    },
+    {
+     "planche": "v2-pnj-garde-zebre.png",
+     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+    },
+    {
+     "planche": "v2-pnj-girafe-barde.png",
+     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+    },
+    {
+     "planche": "v2-pnj-medecin-zebre.png",
+     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+    },
+    {
+     "planche": "v2-pnj-paysan-renard.png",
+     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+    },
+    {
+     "planche": "v2-pnj-paysan-zebre.png",
+     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+    },
+    {
+     "planche": "v2-pnj-paysanne-renard.png",
+     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+    },
+    {
+     "planche": "v2-pnj-villageoise-lemurienne.png",
+     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+    },
+    {
+     "planche": "v2-pnj-zebre-cuisinier.png",
+     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+    }
+   ],
+   "cadres": 198
+  },
+  {
+   "fichier": "assets/source/cartes/tuiles-village.decoupe.json",
+   "sha256": "6b9f897a4775d167879c300b22b72a2b8e2ba68ec8603def3ce8939566ca0415",
+   "octets": 7622,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 36
+  },
+  {
+   "fichier": "assets/source/cartes/village/arbre.decoupe.json",
+   "sha256": "265b98beb0f11e2e7dc45102f54cd1c13dcd6c5408852578bcdbe6022983d50d",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/armurier.decoupe.json",
+   "sha256": "ea4371e437dafcba7e31e325c4e5c61cc80cebaed997fdb0d8a869fc1d5d587c",
+   "octets": 296,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-armurier.png",
+     "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/auberge.decoupe.json",
+   "sha256": "20bb814694d164872c3079e101a7b54533ad3b5130ba4281dccd8b7494aadcfb",
+   "octets": 293,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-auberge.png",
+     "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/banc.decoupe.json",
+   "sha256": "e705e6bc7e67ccdc0190ce6c5d0f04306c3ffd8429c20cb59f54d9b750536919",
+   "octets": 288,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/banniere-bleue.decoupe.json",
+   "sha256": "a229947fddc16cef4f595b369ebeda9056f3ceac0523a1ebe5cb0e63cb10d2a2",
+   "octets": 300,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/banniere-rouge.decoupe.json",
+   "sha256": "79cfff327f9b5e37cac233f54b419cd5e9aa5934f501e1461ba5af99a20ba7d6",
+   "octets": 300,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/barriere.decoupe.json",
+   "sha256": "553b060a9bb442d00f0c114909eb668c220ecd97e5e3341a580f640466d2cef7",
+   "octets": 310,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/caisses.decoupe.json",
+   "sha256": "791a9b11d34c7484d7b6752dc6a75a9b87481aa55df1fdcd0ed4d8f84b657e3d",
+   "octets": 289,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/chaudron.decoupe.json",
+   "sha256": "facf2b7b662854f3b6217a0bea53766fd968a1d5a251090736215da3fb5bd813",
+   "octets": 295,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/dalle-carree.decoupe.json",
+   "sha256": "bdf700c9729142da7adb97ca9821e289d3c9a5939c81cb5377a32e401064f8ee",
+   "octets": 304,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/dalle-grise.decoupe.json",
+   "sha256": "bc45503aa32746f6266c68b49390731c3f3971aea5733b7b047fd1428a23cf38",
+   "octets": 311,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/etal.decoupe.json",
+   "sha256": "a9fa545ab92e6ac5df197279440061e979cdd498db4552ca5d08dff078c74a5c",
+   "octets": 290,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/fontaine.decoupe.json",
+   "sha256": "ff8f164d550eac7df2ffe5bef1b14909985cbe8d369d081c0dcdc1e2228bee68",
+   "octets": 292,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/forgeron.decoupe.json",
+   "sha256": "546bcb7ab706e137e0c6fe8f9ae9105cc98d1422eaf830f62ead41d9b2a55722",
+   "octets": 296,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-forgeron.png",
+     "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/herboriste.decoupe.json",
+   "sha256": "d7b1f8538b1094a895d887fa289a08fc308b5a3db63e35601630ae0499aa2dd8",
+   "octets": 302,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-herboriste.png",
+     "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/lanterne.decoupe.json",
+   "sha256": "5573a1c979c79e3e27817328d329ee209274aaac0eeeb23e09e5b1653e831878",
+   "octets": 292,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/maison-paysan.decoupe.json",
+   "sha256": "4c03a6c08950007edb50350b62c552073818887b7e85488bae0603025814224b",
+   "octets": 311,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-maison-paysan.png",
+     "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/panneau-affichage.decoupe.json",
+   "sha256": "fa2bf645ff44c96a68e26eee626fd3d5fad32291b11cfab87fae2f078af28b71",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/panneau-indicateur.decoupe.json",
+   "sha256": "3ea85700bc720b08eb58010fe544e7e9d4fd4f1830a8f25e7f29ac93e5c57c3c",
+   "octets": 302,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/pot-fleurs-blanc.decoupe.json",
+   "sha256": "81bc00707b318b1acdba7a9d9d6c0722646ab6f05e4ba1bb745badd3e4bd18bd",
+   "octets": 302,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/pot-fleurs-rose.decoupe.json",
+   "sha256": "0db7558613a3661cd759b82b1e4c8fa7a2079b36d41877da7ba2d5606ec5dcfb",
+   "octets": 301,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/pot.decoupe.json",
+   "sha256": "3435db068c10126917ef1367be55315abc6d18856a72600010b64f060400f712",
+   "octets": 292,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/puits.decoupe.json",
+   "sha256": "2e0bebc0a487873c21a8713cc216472d3d80a202c869e800513693e1b441008d",
+   "octets": 287,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-puits.png",
+     "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/souche.decoupe.json",
+   "sha256": "55675e3e66c67c29bf7d6a50ece3d752eef134d3ca764b8048ab3d42d939620f",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/temple-soigneur.decoupe.json",
+   "sha256": "5fd27ea943d3d661878295c40b889b05aac29acee0d9400939747f6c7bdbc4ea",
+   "octets": 317,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-temple-soigneur.png",
+     "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/tonneau.decoupe.json",
+   "sha256": "06c487ec9c2961704640187aeea9cff4a72e37ebcbcab3fee52561b7e0d4ebe8",
+   "octets": 297,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/personnages-village.json",
-   "sha256": "005200b225e2262aa1c7d45964d2c8ba874d87bcefc54b415e5e3f9eadfa6fe0",
-   "octets": 48574,
+   "sha256": "08ab8336281fc963ea09078df984e6ca1be9cbe2b7b125ba81c8baf3fd0e0d69",
+   "octets": 53406,
    "origine": [
     "village en tuiles"
    ],
@@ -5243,6 +8363,36 @@
    "cadres": 198
   },
   {
+   "fichier": "public/assets/cartes/tuiles-village.json",
+   "sha256": "9f543a22aad8ffececefcacda5c4f9c0fbeab19d1d8c967aff1a57a11063eac9",
+   "octets": 5366,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+     "sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2"
+    },
+    {
+     "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+     "sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd"
+    },
+    {
+     "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+     "sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479"
+    },
+    {
+     "planche": "maison_paysan.png",
+     "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
+    }
+   ],
+   "cadres": 36
+  },
+  {
    "fichier": "public/assets/cartes/tuiles-village.png",
    "sha256": "b6bcd2d51f3dc38fab009cd1fc409a0495ba752ef2b5e4d4234c24026baa4917",
    "octets": 2301,
@@ -5270,7 +8420,25 @@
      "sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0"
     }
    ],
-   "cadres": 6
+   "cadres": 36
+  },
+  {
+   "fichier": "public/assets/cartes/village/arbre.json",
+   "sha256": "874075062d0ae252e2e9ec4ffd346e6d29b3defe50fbfb250675a5f42d33ac46",
+   "octets": 299,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
   },
   {
    "fichier": "public/assets/cartes/village/arbre.png",
@@ -5286,6 +8454,24 @@
     {
      "planche": "v2-arbre-village.png",
      "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/armurier.json",
+   "sha256": "d91eb3b667d52d91b444beb62c2b5c7fe82c100ba553f1ea423fbb4c784717d4",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-armurier.png",
+     "sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb"
     }
    ],
    "cadres": 1
@@ -5309,6 +8495,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/auberge.json",
+   "sha256": "85905a355c905eeabb1248684505a4559b7ab4bf64fd30eab0ab74900e7e344b",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-auberge.png",
+     "sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/auberge.png",
    "sha256": "6a7129f311c8e619182f5009d344eef0bb0323b5c2f6bece804d038a18426f9d",
    "octets": 8020,
@@ -5327,9 +8531,45 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/banc.json",
+   "sha256": "20f051ef7f56c9702d6f896cf5edbf54bba9e0c6628f979b19fb8d715e56b2dd",
+   "octets": 297,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/banc.png",
    "sha256": "2c4530519c55c32c561852eadcec3624f26a91a276a791d82363e821a2a9dba3",
    "octets": 627,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/banniere-bleue.json",
+   "sha256": "b2acb44b5c6f17085c9c5fd23c9e71c309b661686a1fd9879e1fa2ed4f61ebe1",
+   "octets": 317,
    "origine": [
     "village en tuiles"
    ],
@@ -5363,6 +8603,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/banniere-rouge.json",
+   "sha256": "399d7b58f917c86cba7fbde3d1ebd9d0871c16eeac5d942b50121cb888fa875c",
+   "octets": 315,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/banniere-rouge.png",
    "sha256": "beb200603e5e860241a7d8385e45ba512f035920eb3d6ace081869338cdb8957",
    "octets": 483,
@@ -5376,6 +8634,24 @@
     {
      "planche": "v2-place.png",
      "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/barriere.json",
+   "sha256": "fb8cf461da2067dd4fa5eb023fb28275856af81a5668bb69b9d0d5991f3cc846",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
     }
    ],
    "cadres": 1
@@ -5399,6 +8675,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/caisses.json",
+   "sha256": "c181d10344a07e7f55cc9f6498e72273cd1d58a0521b92cdc52ae1091a79178c",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/caisses.png",
    "sha256": "7d59fcf887ea04af50edc5f2bb0536b4eeb6f490b543d3b440d69a1c1334ea10",
    "octets": 605,
@@ -5412,6 +8706,24 @@
     {
      "planche": "v2-place.png",
      "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/chaudron.json",
+   "sha256": "ba3ab235bdc43458f0ef68f36a1390e910c4c759061dc26c6ce8186a6ea1da37",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
     }
    ],
    "cadres": 1
@@ -5435,6 +8747,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/dalle-carree.json",
+   "sha256": "eefef1f5d9e6eb6187f9296ee92023789d6f8eefa2e82374bbf639305f107f41",
+   "octets": 313,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/dalle-carree.png",
    "sha256": "f5df42138406fbf201adfb73ead7217601acf49081360b8b01b367a3754a7d03",
    "octets": 590,
@@ -5448,6 +8778,24 @@
     {
      "planche": "v2-place-sol.png",
      "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/dalle-grise.json",
+   "sha256": "2f5660428b6a74ca24bdb7e96b00bac5ede593e66cfff9c8c88d577edcb81d04",
+   "octets": 309,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
     }
    ],
    "cadres": 1
@@ -5471,9 +8819,45 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/etal.json",
+   "sha256": "6982196fd8b0dee16162fff816358275ef413338ca455e085a57ae4e019a64d8",
+   "octets": 297,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/etal.png",
    "sha256": "573888c872d9bd070bc0af9838a49b28ea3300cde760bd030dbc9b27574edf59",
    "octets": 750,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/fontaine.json",
+   "sha256": "e5f3ee83f7e0ce530eee71a51ab3080313f74933d62d4eb7c994a002cf1f5325",
+   "octets": 305,
    "origine": [
     "village en tuiles"
    ],
@@ -5507,6 +8891,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/forgeron.json",
+   "sha256": "cbb322c0e994171c377934d4c929fee763adef8dd2f71150b17f1ab9209c84e8",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-forgeron.png",
+     "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/forgeron.png",
    "sha256": "7bcc6e71be6f265a1f55f278a4fd81680d0cd67ec56166cc7641f0e00f85a600",
    "octets": 7201,
@@ -5520,6 +8922,24 @@
     {
      "planche": "v2-forgeron.png",
      "sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/herboriste.json",
+   "sha256": "57ddacdb2a92a054fe498f2c0f8ffe3cd885217967be989b04071a4d5368e522",
+   "octets": 309,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-herboriste.png",
+     "sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a"
     }
    ],
    "cadres": 1
@@ -5543,6 +8963,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/lanterne.json",
+   "sha256": "59f45114cdeddd998037ca54dde1cff14fea726d05df618ad52223d62a035f52",
+   "octets": 305,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/lanterne.png",
    "sha256": "9b04617493ea6742efc0b1612fc6e9cb76b3feab68681dce4c00a3dbd5a0a696",
    "octets": 901,
@@ -5556,6 +8994,24 @@
     {
      "planche": "v2-place.png",
      "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/maison-paysan.json",
+   "sha256": "4a89b7412a38874390fc033537582056e0dc2a2f9c00be5f18b61194a9df82e1",
+   "octets": 315,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-maison-paysan.png",
+     "sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c"
     }
    ],
    "cadres": 1
@@ -5579,9 +9035,45 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/panneau-affichage.json",
+   "sha256": "3c5bcc06d8c8a47ef3e28de04ac7e34911625021557c33efa19529b7d74dde2e",
+   "octets": 323,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/panneau-affichage.png",
    "sha256": "cd06f99bdf9ee36ab10a7f8ffb68a62ef3ee9591f347fb3fa2827a3ab177bc3e",
    "octets": 723,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/panneau-indicateur.json",
+   "sha256": "c36cd961400e7bf16bd4265b516162c75b6a571c82354c518027d749c63594ed",
+   "octets": 323,
    "origine": [
     "village en tuiles"
    ],
@@ -5615,9 +9107,45 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/pot-fleurs-blanc.json",
+   "sha256": "cd2566ba4a51329e66385e7f7160b8dd09c0fbb088bfb9a52a238eda3158d4ee",
+   "octets": 321,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/pot-fleurs-blanc.png",
    "sha256": "ae6ca90a240ff85d9f2f70a08d9cc057f93d66a0d7fd566ab07464728b81ce19",
    "octets": 803,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place.png",
+     "sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/pot-fleurs-rose.json",
+   "sha256": "9cbd105491e39c763be77ea0ab3f829a4ae9edeeee0e3e41af30186428aca0b6",
+   "octets": 319,
    "origine": [
     "village en tuiles"
    ],
@@ -5651,6 +9179,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/pot.json",
+   "sha256": "c523233cbb75273cc420186d744a51bef6d7f4e8c897431b401e016f5025be08",
+   "octets": 295,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/pot.png",
    "sha256": "9439576da6a4de37f4ad63225c0f92f20cc2fc2afa645ec6767f6741ef7993a9",
    "octets": 753,
@@ -5664,6 +9210,24 @@
     {
      "planche": "e03-objets.png",
      "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/puits.json",
+   "sha256": "dde8f6a2ef9ff0015a8ce05d85f19535626205e6cea976c48975e916468b51a7",
+   "octets": 299,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-puits.png",
+     "sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934"
     }
    ],
    "cadres": 1
@@ -5687,6 +9251,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/souche.json",
+   "sha256": "ae9c39895f3f7d4b8a2d5d4468ade247c4846ffb52ab1f3d71b19216b25073ce",
+   "octets": 301,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-arbre-village.png",
+     "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/souche.png",
    "sha256": "2e7e18b1683f06426c26f9e9218b2d4cab6a120aa6829b6bb582c075575bab2a",
    "octets": 608,
@@ -5705,6 +9287,24 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/cartes/village/temple-soigneur.json",
+   "sha256": "59cb08a784089d199e1a2e572f4e245c47bb87b289ae08bc08b574f3b0a711bc",
+   "octets": 319,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-temple-soigneur.png",
+     "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "public/assets/cartes/village/temple-soigneur.png",
    "sha256": "b8180f5b6dba3d3d735fc98d9839ef65f91988aa29de395a70703fdcb0aa071d",
    "octets": 6595,
@@ -5718,6 +9318,24 @@
     {
      "planche": "v2-temple-soigneur.png",
      "sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/tonneau.json",
+   "sha256": "6e248fa5b1e2aa7e235bc0518a8bb1df777a16e4defd530adf344c22aed3648c",
+   "octets": 303,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "e03-objets.png",
+     "sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618"
     }
    ],
    "cadres": 1

@@ -1,0 +1,19 @@
+{
+  "planche": "v2-arbre-village.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "arbre",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "planche": "v2-arbre-village.png"
+    }
+  ]
+}

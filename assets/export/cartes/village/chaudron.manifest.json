@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/chaudron",
+  "source": "assets/source/cartes/village/chaudron.decoupe.json",
+  "atlas": "public/assets/cartes/village/chaudron.png",
+  "frames": "public/assets/cartes/village/chaudron.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "e03-objets.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-chaudron"
+  ]
+}

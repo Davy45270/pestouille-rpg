@@ -10542,7 +10542,763 @@
    "echantillon_sha256": "2a1d08e654a24a0b264bf9e51a42fe285338373a64e3bb9d35107dc088cc89db"
   },
   {
-   "id": "maison-paysan",
+   "id": "sprite-herbe",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
+   "planche_sha256": "568f2011186c415e477fe54463f2dbab38332c631995c6711bb6d353655f4ef2",
+   "boite": [
+    1060,
+    560,
+    1110,
+    568
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "ff3d4e452c1eb14e4b7fe1bf1949408f47b45e2e0f54f1ba66cb40c4561c5314"
+  },
+  {
+   "id": "sprite-pave",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-terre",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Elements_03_Monde_Interface.png",
+   "planche_sha256": "21d74c8655c9bfc6e62690aa3b4bc1a72d7e0f18752d723ea6ed0cb85f615ebd",
+   "boite": [
+    805,
+    520,
+    850,
+    530
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "1de40da033d41330ba87025c47c42d46a515658bfb382079bd5f6bee744dc99a"
+  },
+  {
+   "id": "sprite-eau",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-pont",
+   "origine": "village en tuiles",
+   "planche": "maison_paysan.png",
+   "planche_sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0",
+   "boite": [
+    262,
+    760,
+    290,
+    810
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "4e33af7f23ad5e8aac76d8c5cfaa060689fadfbc52d7f5f2639e0e82aee1b892"
+  },
+  {
+   "id": "sprite-roche",
+   "origine": "village en tuiles",
+   "planche": "maison_paysan.png",
+   "planche_sha256": "e1880c97f5faa68a70f0c3be5471dda3524cbc1dbb32cf79fc0bf0824d00ebf0",
+   "boite": [
+    235,
+    560,
+    265,
+    600
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "2a1d08e654a24a0b264bf9e51a42fe285338373a64e3bb9d35107dc088cc89db"
+  },
+  {
+   "id": "sprite-pave-1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-3",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-4",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-5",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-6",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-7",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-8",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-9",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-10",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-11",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-12",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-13",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-14",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-pave-15",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    236,
+    500,
+    260,
+    540
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "b39ec97916809605dde98d40f7df0558a9229cd454046a701ffeeb82c9548f20"
+  },
+  {
+   "id": "sprite-eau-1",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-2",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-3",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-4",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-5",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-6",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-7",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-8",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-9",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-10",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-11",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-12",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-13",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-14",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-eau-15",
+   "origine": "village en tuiles",
+   "planche": "Pestouille_RPG_Maquette_01_Exploration_Combat.png",
+   "planche_sha256": "3ced6ff532c1f474f6d80724190ea6ce7ba21dffc984de129fe219365ad5e479",
+   "boite": [
+    515,
+    520,
+    545,
+    545
+   ],
+   "marge": 0,
+   "ancre": "centre",
+   "transformations": [
+    "centiles de luminance 10, 35, 60, 90",
+    "motif périodique à graine fixe"
+   ],
+   "atlas": "public/assets/cartes/tuiles-village.png",
+   "licence": "CC-BY-SA-4.0",
+   "echantillon_sha256": "e451cb9a46213dc5ec6972dba1e3d281b75e4cae00d7220e6b7d87393e683185"
+  },
+  {
+   "id": "sprite-maison-paysan",
    "origine": "village en tuiles",
    "planche": "v2-maison-paysan.png",
    "planche_sha256": "48368203c406a211ae538dc33cfa46322858e94ef9fd6817e7f5b176417d6e3c",
@@ -10566,7 +11322,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "temple-soigneur",
+   "id": "sprite-temple-soigneur",
    "origine": "village en tuiles",
    "planche": "v2-temple-soigneur.png",
    "planche_sha256": "aed630c1720194ac7d774c03f8393c643ffd9c5cdcb3472652e8f7d1287612e8",
@@ -10590,7 +11346,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "forgeron",
+   "id": "sprite-forgeron",
    "origine": "village en tuiles",
    "planche": "v2-forgeron.png",
    "planche_sha256": "78a505e588f01410680fa5610d4850c7e9a0adb1f3c7569d9691e20b1a298def",
@@ -10614,7 +11370,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "auberge",
+   "id": "sprite-auberge",
    "origine": "village en tuiles",
    "planche": "v2-auberge.png",
    "planche_sha256": "96b5937046359bd5b9324ee76e1847c50e69f0e5453b19c82d69d6d253132243",
@@ -10638,7 +11394,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "armurier",
+   "id": "sprite-armurier",
    "origine": "village en tuiles",
    "planche": "v2-armurier.png",
    "planche_sha256": "7d93026742caef5116aff8c96f3cd788fc3764ef434da80f6bff941d9a6d3abb",
@@ -10662,7 +11418,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "herboriste",
+   "id": "sprite-herboriste",
    "origine": "village en tuiles",
    "planche": "v2-herboriste.png",
    "planche_sha256": "3d27b1c05ecee1b2f4579eaf3d49befeaff5a924e77019d5651e93b77e01207a",
@@ -10686,7 +11442,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "puits",
+   "id": "sprite-puits",
    "origine": "village en tuiles",
    "planche": "v2-puits.png",
    "planche_sha256": "519d54b2e8adfcbd464a1893ab21ab2be732f4c53b9a3f989787fb848fda6934",
@@ -10710,7 +11466,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "banc",
+   "id": "sprite-banc",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10734,7 +11490,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "banniere-bleue",
+   "id": "sprite-banniere-bleue",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10758,7 +11514,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "banniere-rouge",
+   "id": "sprite-banniere-rouge",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10782,7 +11538,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "caisses",
+   "id": "sprite-caisses",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10806,7 +11562,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "etal",
+   "id": "sprite-etal",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10830,7 +11586,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "fontaine",
+   "id": "sprite-fontaine",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10854,7 +11610,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "lanterne",
+   "id": "sprite-lanterne",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10878,7 +11634,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "panneau-affichage",
+   "id": "sprite-panneau-affichage",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10902,7 +11658,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "panneau-indicateur",
+   "id": "sprite-panneau-indicateur",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10926,7 +11682,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pot-fleurs-blanc",
+   "id": "sprite-pot-fleurs-blanc",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10950,7 +11706,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pot-fleurs-rose",
+   "id": "sprite-pot-fleurs-rose",
    "origine": "village en tuiles",
    "planche": "v2-place.png",
    "planche_sha256": "7f9d31ea4c3695f42b83229f6be6b90b808c36a2f73bde49e721d7ea7b9b9027",
@@ -10974,7 +11730,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "arbre",
+   "id": "sprite-arbre",
    "origine": "village en tuiles",
    "planche": "v2-arbre-village.png",
    "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
@@ -10998,7 +11754,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "souche",
+   "id": "sprite-souche",
    "origine": "village en tuiles",
    "planche": "v2-arbre-village.png",
    "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
@@ -11022,7 +11778,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "barriere",
+   "id": "sprite-barriere",
    "origine": "village en tuiles",
    "planche": "v2-arbre-village.png",
    "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
@@ -11046,7 +11802,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "dalle-grise",
+   "id": "sprite-dalle-grise",
    "origine": "village en tuiles",
    "planche": "v2-arbre-village.png",
    "planche_sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4",
@@ -11070,7 +11826,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "dalle-carree",
+   "id": "sprite-dalle-carree",
    "origine": "village en tuiles",
    "planche": "v2-place-sol.png",
    "planche_sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd",
@@ -11094,7 +11850,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "tonneau",
+   "id": "sprite-tonneau",
    "origine": "village en tuiles",
    "planche": "e03-objets.png",
    "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
@@ -11118,7 +11874,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "chaudron",
+   "id": "sprite-chaudron",
    "origine": "village en tuiles",
    "planche": "e03-objets.png",
    "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
@@ -11142,7 +11898,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pot",
+   "id": "sprite-pot",
    "origine": "village en tuiles",
    "planche": "e03-objets.png",
    "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
@@ -11166,7 +11922,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-borin-dos",
+   "id": "sprite-e04-heros-borin-dos",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11191,7 +11947,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-borin-face",
+   "id": "sprite-e04-heros-borin-face",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11216,7 +11972,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-lila-dos",
+   "id": "sprite-e04-heros-lila-dos",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11241,7 +11997,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-lila-face",
+   "id": "sprite-e04-heros-lila-face",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11266,7 +12022,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-nox-dos",
+   "id": "sprite-e04-heros-nox-dos",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11291,7 +12047,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-nox-face",
+   "id": "sprite-e04-heros-nox-face",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11316,7 +12072,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-attaque-a",
+   "id": "sprite-e04-heros-pestouille-attaque-a",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11341,7 +12097,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-attaque-b",
+   "id": "sprite-e04-heros-pestouille-attaque-b",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11366,7 +12122,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-attaque-c",
+   "id": "sprite-e04-heros-pestouille-attaque-c",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11391,7 +12147,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-course-a",
+   "id": "sprite-e04-heros-pestouille-course-a",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11416,7 +12172,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-course-b",
+   "id": "sprite-e04-heros-pestouille-course-b",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11441,7 +12197,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-course-c",
+   "id": "sprite-e04-heros-pestouille-course-c",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11466,7 +12222,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-course-d",
+   "id": "sprite-e04-heros-pestouille-course-d",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11491,7 +12247,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-course-e",
+   "id": "sprite-e04-heros-pestouille-course-e",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11516,7 +12272,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-dos",
+   "id": "sprite-e04-heros-pestouille-dos",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11541,7 +12297,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-face",
+   "id": "sprite-e04-heros-pestouille-face",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11566,7 +12322,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-marche-a",
+   "id": "sprite-e04-heros-pestouille-marche-a",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11591,7 +12347,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-marche-b",
+   "id": "sprite-e04-heros-pestouille-marche-b",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11616,7 +12372,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-marche-c",
+   "id": "sprite-e04-heros-pestouille-marche-c",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11641,7 +12397,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-marche-d",
+   "id": "sprite-e04-heros-pestouille-marche-d",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11666,7 +12422,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-marche-e",
+   "id": "sprite-e04-heros-pestouille-marche-e",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11691,7 +12447,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-pose-cote",
+   "id": "sprite-e04-heros-pestouille-pose-cote",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11716,7 +12472,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-sommeil",
+   "id": "sprite-e04-heros-pestouille-sommeil",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11741,7 +12497,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-vol-a",
+   "id": "sprite-e04-heros-pestouille-vol-a",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11766,7 +12522,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "e04-heros/sprite-pestouille-vol-b",
+   "id": "sprite-e04-heros-pestouille-vol-b",
    "origine": "village en tuiles",
    "planche": "e04-heros.png",
    "planche_sha256": "8d2d4a748b204c88fb5ab2526d353a7bb0011560db206a9737395531fa9f9a61",
@@ -11791,7 +12547,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-borin-cote-a",
+   "id": "sprite-m01-heros-borin-cote-a",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11816,7 +12572,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-borin-cote-b",
+   "id": "sprite-m01-heros-borin-cote-b",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11841,7 +12597,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-borin-cote-c",
+   "id": "sprite-m01-heros-borin-cote-c",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11866,7 +12622,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-borin-cote-d",
+   "id": "sprite-m01-heros-borin-cote-d",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11891,7 +12647,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-borin-cote-e",
+   "id": "sprite-m01-heros-borin-cote-e",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11916,7 +12672,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-lila-cote-a",
+   "id": "sprite-m01-heros-lila-cote-a",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11941,7 +12697,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-lila-cote-b",
+   "id": "sprite-m01-heros-lila-cote-b",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11966,7 +12722,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-lila-cote-c",
+   "id": "sprite-m01-heros-lila-cote-c",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -11991,7 +12747,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-lila-cote-d",
+   "id": "sprite-m01-heros-lila-cote-d",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12016,7 +12772,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-lila-cote-e",
+   "id": "sprite-m01-heros-lila-cote-e",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12041,7 +12797,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-lila-cote-f",
+   "id": "sprite-m01-heros-lila-cote-f",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12066,7 +12822,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-nox-cote-a",
+   "id": "sprite-m01-heros-nox-cote-a",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12091,7 +12847,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-nox-cote-b",
+   "id": "sprite-m01-heros-nox-cote-b",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12116,7 +12872,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-nox-cote-c",
+   "id": "sprite-m01-heros-nox-cote-c",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12141,7 +12897,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-nox-cote-d",
+   "id": "sprite-m01-heros-nox-cote-d",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12166,7 +12922,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-nox-cote-e",
+   "id": "sprite-m01-heros-nox-cote-e",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12191,7 +12947,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-nox-cote-f",
+   "id": "sprite-m01-heros-nox-cote-f",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12216,7 +12972,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-pestouille-cote-a",
+   "id": "sprite-m01-heros-pestouille-cote-a",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12241,7 +12997,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-pestouille-cote-b",
+   "id": "sprite-m01-heros-pestouille-cote-b",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12266,7 +13022,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-pestouille-cote-c",
+   "id": "sprite-m01-heros-pestouille-cote-c",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12291,7 +13047,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-pestouille-cote-d",
+   "id": "sprite-m01-heros-pestouille-cote-d",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12316,7 +13072,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-pestouille-cote-e",
+   "id": "sprite-m01-heros-pestouille-cote-e",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12341,7 +13097,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "m01-heros/sprite-pestouille-cote-f",
+   "id": "sprite-m01-heros-pestouille-cote-f",
    "origine": "village en tuiles",
    "planche": "m01-heros.png",
    "planche_sha256": "4fbad7f83a3a852d2b833b1beb04c68fd8ebb7b823074b534ce36483d18c50e1",
@@ -12366,7 +13122,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-attaque-a",
+   "id": "sprite-p02-pestouille-pestouille-attaque-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12391,7 +13147,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-attaque-b",
+   "id": "sprite-p02-pestouille-pestouille-attaque-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12416,7 +13172,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-attaque-c",
+   "id": "sprite-p02-pestouille-pestouille-attaque-c",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12441,7 +13197,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-course-a",
+   "id": "sprite-p02-pestouille-pestouille-course-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12466,7 +13222,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-course-b",
+   "id": "sprite-p02-pestouille-pestouille-course-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12491,7 +13247,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-course-c",
+   "id": "sprite-p02-pestouille-pestouille-course-c",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12516,7 +13272,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-course-d",
+   "id": "sprite-p02-pestouille-pestouille-course-d",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12541,7 +13297,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-degats-a",
+   "id": "sprite-p02-pestouille-pestouille-degats-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12566,7 +13322,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-degats-b",
+   "id": "sprite-p02-pestouille-pestouille-degats-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12591,7 +13347,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-expression-bouderie",
+   "id": "sprite-p02-pestouille-pestouille-expression-bouderie",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12616,7 +13372,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-expression-colere",
+   "id": "sprite-p02-pestouille-pestouille-expression-colere",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12641,7 +13397,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-expression-joie",
+   "id": "sprite-p02-pestouille-pestouille-expression-joie",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12666,7 +13422,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-expression-mefiance",
+   "id": "sprite-p02-pestouille-pestouille-expression-mefiance",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12691,7 +13447,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-expression-sommeil",
+   "id": "sprite-p02-pestouille-pestouille-expression-sommeil",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12716,7 +13472,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-expression-surprise",
+   "id": "sprite-p02-pestouille-pestouille-expression-surprise",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12741,7 +13497,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-marche-a",
+   "id": "sprite-p02-pestouille-pestouille-marche-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12766,7 +13522,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-marche-b",
+   "id": "sprite-p02-pestouille-pestouille-marche-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12791,7 +13547,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-marche-c",
+   "id": "sprite-p02-pestouille-pestouille-marche-c",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12816,7 +13572,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-marche-d",
+   "id": "sprite-p02-pestouille-pestouille-marche-d",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12841,7 +13597,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-repos-a",
+   "id": "sprite-p02-pestouille-pestouille-repos-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12866,7 +13622,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-repos-b",
+   "id": "sprite-p02-pestouille-pestouille-repos-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12891,7 +13647,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-souffle",
+   "id": "sprite-p02-pestouille-pestouille-souffle",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12916,7 +13672,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-victoire-a",
+   "id": "sprite-p02-pestouille-pestouille-victoire-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12941,7 +13697,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-victoire-b",
+   "id": "sprite-p02-pestouille-pestouille-victoire-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12966,7 +13722,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-vol-a",
+   "id": "sprite-p02-pestouille-pestouille-vol-a",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -12991,7 +13747,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-vol-b",
+   "id": "sprite-p02-pestouille-pestouille-vol-b",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -13016,7 +13772,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "p02-pestouille/sprite-pestouille-vol-c",
+   "id": "sprite-p02-pestouille-pestouille-vol-c",
    "origine": "village en tuiles",
    "planche": "p02-pestouille.png",
    "planche_sha256": "af08a1d16d2d0158311ef71dd3e3b556d9cb1a16c0dd3ba710fe1b9867576003",
@@ -13041,7 +13797,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-attack-a",
+   "id": "sprite-pestouille-east-pestouille-east-attack-a",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13066,7 +13822,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-attack-b",
+   "id": "sprite-pestouille-east-pestouille-east-attack-b",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13091,7 +13847,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-attack-c",
+   "id": "sprite-pestouille-east-pestouille-east-attack-c",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13116,7 +13872,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-attack-d",
+   "id": "sprite-pestouille-east-pestouille-east-attack-d",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13141,7 +13897,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-attack-e",
+   "id": "sprite-pestouille-east-pestouille-east-attack-e",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13166,7 +13922,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-attack-f",
+   "id": "sprite-pestouille-east-pestouille-east-attack-f",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13191,7 +13947,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-hurt-a",
+   "id": "sprite-pestouille-east-pestouille-east-hurt-a",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13216,7 +13972,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-hurt-b",
+   "id": "sprite-pestouille-east-pestouille-east-hurt-b",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13241,7 +13997,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-hurt-c",
+   "id": "sprite-pestouille-east-pestouille-east-hurt-c",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13266,7 +14022,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-idle-a",
+   "id": "sprite-pestouille-east-pestouille-east-idle-a",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13291,7 +14047,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-idle-b",
+   "id": "sprite-pestouille-east-pestouille-east-idle-b",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13316,7 +14072,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-idle-c",
+   "id": "sprite-pestouille-east-pestouille-east-idle-c",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13341,7 +14097,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-idle-d",
+   "id": "sprite-pestouille-east-pestouille-east-idle-d",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13366,7 +14122,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-walk-a",
+   "id": "sprite-pestouille-east-pestouille-east-walk-a",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13391,7 +14147,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-walk-b",
+   "id": "sprite-pestouille-east-pestouille-east-walk-b",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13416,7 +14172,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-walk-c",
+   "id": "sprite-pestouille-east-pestouille-east-walk-c",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13441,7 +14197,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-walk-d",
+   "id": "sprite-pestouille-east-pestouille-east-walk-d",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13466,7 +14222,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-walk-e",
+   "id": "sprite-pestouille-east-pestouille-east-walk-e",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13491,7 +14247,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-east/sprite-pestouille-east-walk-f",
+   "id": "sprite-pestouille-east-pestouille-east-walk-f",
    "origine": "village en tuiles",
    "planche": "pestouille-east.png",
    "planche_sha256": "91e10081fa877eca442acb3c0d9be59b79569db37d7fef21355b64a92a24185f",
@@ -13516,7 +14272,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-attack-a",
+   "id": "sprite-pestouille-north-pestouille-north-attack-a",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13541,7 +14297,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-attack-b",
+   "id": "sprite-pestouille-north-pestouille-north-attack-b",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13566,7 +14322,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-attack-c",
+   "id": "sprite-pestouille-north-pestouille-north-attack-c",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13591,7 +14347,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-attack-d",
+   "id": "sprite-pestouille-north-pestouille-north-attack-d",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13616,7 +14372,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-attack-e",
+   "id": "sprite-pestouille-north-pestouille-north-attack-e",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13641,7 +14397,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-attack-f",
+   "id": "sprite-pestouille-north-pestouille-north-attack-f",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13666,7 +14422,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-hurt-a",
+   "id": "sprite-pestouille-north-pestouille-north-hurt-a",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13691,7 +14447,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-hurt-b",
+   "id": "sprite-pestouille-north-pestouille-north-hurt-b",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13716,7 +14472,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-hurt-c",
+   "id": "sprite-pestouille-north-pestouille-north-hurt-c",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13741,7 +14497,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-idle-a",
+   "id": "sprite-pestouille-north-pestouille-north-idle-a",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13766,7 +14522,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-idle-b",
+   "id": "sprite-pestouille-north-pestouille-north-idle-b",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13791,7 +14547,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-idle-c",
+   "id": "sprite-pestouille-north-pestouille-north-idle-c",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13816,7 +14572,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-idle-d",
+   "id": "sprite-pestouille-north-pestouille-north-idle-d",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13841,7 +14597,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-walk-a",
+   "id": "sprite-pestouille-north-pestouille-north-walk-a",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13866,7 +14622,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-walk-b",
+   "id": "sprite-pestouille-north-pestouille-north-walk-b",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13891,7 +14647,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-walk-c",
+   "id": "sprite-pestouille-north-pestouille-north-walk-c",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13916,7 +14672,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-walk-d",
+   "id": "sprite-pestouille-north-pestouille-north-walk-d",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13941,7 +14697,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-walk-e",
+   "id": "sprite-pestouille-north-pestouille-north-walk-e",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13966,7 +14722,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-north/sprite-pestouille-north-walk-f",
+   "id": "sprite-pestouille-north-pestouille-north-walk-f",
    "origine": "village en tuiles",
    "planche": "pestouille-north.png",
    "planche_sha256": "039dd8b41b5aed3e37a9e38e27dde17861d98ddaa0c5a8411781d448d9820353",
@@ -13991,7 +14747,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-attack-a",
+   "id": "sprite-pestouille-south-pestouille-south-attack-a",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14016,7 +14772,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-attack-b",
+   "id": "sprite-pestouille-south-pestouille-south-attack-b",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14041,7 +14797,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-attack-c",
+   "id": "sprite-pestouille-south-pestouille-south-attack-c",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14066,7 +14822,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-attack-d",
+   "id": "sprite-pestouille-south-pestouille-south-attack-d",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14091,7 +14847,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-attack-e",
+   "id": "sprite-pestouille-south-pestouille-south-attack-e",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14116,7 +14872,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-attack-f",
+   "id": "sprite-pestouille-south-pestouille-south-attack-f",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14141,7 +14897,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-hurt-a",
+   "id": "sprite-pestouille-south-pestouille-south-hurt-a",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14166,7 +14922,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-hurt-b",
+   "id": "sprite-pestouille-south-pestouille-south-hurt-b",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14191,7 +14947,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-hurt-c",
+   "id": "sprite-pestouille-south-pestouille-south-hurt-c",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14216,7 +14972,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-idle-a",
+   "id": "sprite-pestouille-south-pestouille-south-idle-a",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14241,7 +14997,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-idle-b",
+   "id": "sprite-pestouille-south-pestouille-south-idle-b",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14266,7 +15022,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-idle-c",
+   "id": "sprite-pestouille-south-pestouille-south-idle-c",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14291,7 +15047,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-idle-d",
+   "id": "sprite-pestouille-south-pestouille-south-idle-d",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14316,7 +15072,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-walk-a",
+   "id": "sprite-pestouille-south-pestouille-south-walk-a",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14341,7 +15097,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-walk-b",
+   "id": "sprite-pestouille-south-pestouille-south-walk-b",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14366,7 +15122,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-walk-c",
+   "id": "sprite-pestouille-south-pestouille-south-walk-c",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14391,7 +15147,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-walk-d",
+   "id": "sprite-pestouille-south-pestouille-south-walk-d",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14416,7 +15172,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-walk-e",
+   "id": "sprite-pestouille-south-pestouille-south-walk-e",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14441,7 +15197,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "pestouille-south/sprite-pestouille-south-walk-f",
+   "id": "sprite-pestouille-south-pestouille-south-walk-f",
    "origine": "village en tuiles",
    "planche": "pestouille-south.png",
    "planche_sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77",
@@ -14466,7 +15222,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-a",
+   "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-cochon-moine-soigneur.png",
    "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
@@ -14491,7 +15247,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-b",
+   "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-cochon-moine-soigneur.png",
    "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
@@ -14516,7 +15272,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-c",
+   "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-cochon-moine-soigneur.png",
    "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
@@ -14541,7 +15297,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-cochon-moine-soigneur/sprite-cochon-moine-soigneur-bas-repos-d",
+   "id": "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-cochon-moine-soigneur.png",
    "planche_sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
@@ -14566,7 +15322,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-a",
+   "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-corbeau-saltimbanque.png",
    "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
@@ -14591,7 +15347,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-b",
+   "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-corbeau-saltimbanque.png",
    "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
@@ -14616,7 +15372,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-c",
+   "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-corbeau-saltimbanque.png",
    "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
@@ -14641,7 +15397,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-corbeau-saltimbanque/sprite-corbeau-saltimbanque-bas-repos-d",
+   "id": "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-corbeau-saltimbanque.png",
    "planche_sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
@@ -14666,7 +15422,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-a",
+   "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-enfant-renard.png",
    "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
@@ -14691,7 +15447,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-b",
+   "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-enfant-renard.png",
    "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
@@ -14716,7 +15472,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-c",
+   "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-enfant-renard.png",
    "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
@@ -14741,7 +15497,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-enfant-renard/sprite-enfant-renard-bas-repos-d",
+   "id": "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-enfant-renard.png",
    "planche_sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
@@ -14766,7 +15522,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-a",
+   "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-renard.png",
    "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
@@ -14791,7 +15547,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-b",
+   "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-renard.png",
    "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
@@ -14816,7 +15572,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-c",
+   "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-renard.png",
    "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
@@ -14841,7 +15597,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-renard/sprite-garde-renard-bas-repos-d",
+   "id": "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-renard.png",
    "planche_sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
@@ -14866,7 +15622,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-a",
+   "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-zebre.png",
    "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
@@ -14891,7 +15647,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-b",
+   "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-zebre.png",
    "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
@@ -14916,7 +15672,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-c",
+   "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-zebre.png",
    "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
@@ -14941,7 +15697,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-garde-zebre/sprite-garde-zebre-bas-repos-d",
+   "id": "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-garde-zebre.png",
    "planche_sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
@@ -14966,7 +15722,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-a",
+   "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-girafe-barde.png",
    "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
@@ -14991,7 +15747,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-b",
+   "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-girafe-barde.png",
    "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
@@ -15016,7 +15772,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-c",
+   "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-girafe-barde.png",
    "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
@@ -15041,7 +15797,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-girafe-barde/sprite-girafe-barde-bas-repos-d",
+   "id": "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-girafe-barde.png",
    "planche_sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
@@ -15066,7 +15822,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-a",
+   "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-medecin-zebre.png",
    "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
@@ -15091,7 +15847,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-b",
+   "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-medecin-zebre.png",
    "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
@@ -15116,7 +15872,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-c",
+   "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-medecin-zebre.png",
    "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
@@ -15141,7 +15897,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-medecin-zebre/sprite-medecin-zebre-bas-repos-d",
+   "id": "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-medecin-zebre.png",
    "planche_sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
@@ -15166,7 +15922,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-a",
+   "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-renard.png",
    "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
@@ -15191,7 +15947,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-b",
+   "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-renard.png",
    "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
@@ -15216,7 +15972,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-c",
+   "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-renard.png",
    "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
@@ -15241,7 +15997,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-renard/sprite-paysan-renard-bas-repos-d",
+   "id": "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-renard.png",
    "planche_sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
@@ -15266,7 +16022,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-a",
+   "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-zebre.png",
    "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
@@ -15291,7 +16047,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-b",
+   "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-zebre.png",
    "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
@@ -15316,7 +16072,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-c",
+   "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-zebre.png",
    "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
@@ -15341,7 +16097,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysan-zebre/sprite-paysan-zebre-bas-repos-d",
+   "id": "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysan-zebre.png",
    "planche_sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
@@ -15366,7 +16122,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-a",
+   "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysanne-renard.png",
    "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
@@ -15391,7 +16147,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-b",
+   "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysanne-renard.png",
    "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
@@ -15416,7 +16172,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-c",
+   "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysanne-renard.png",
    "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
@@ -15441,7 +16197,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-paysanne-renard/sprite-paysanne-renard-bas-repos-d",
+   "id": "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-paysanne-renard.png",
    "planche_sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
@@ -15466,7 +16222,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-a",
+   "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-villageoise-lemurienne.png",
    "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
@@ -15491,7 +16247,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-b",
+   "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-villageoise-lemurienne.png",
    "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
@@ -15516,7 +16272,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-c",
+   "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-villageoise-lemurienne.png",
    "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
@@ -15541,7 +16297,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-villageoise-lemurienne/sprite-villageoise-lemurienne-bas-repos-d",
+   "id": "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-villageoise-lemurienne.png",
    "planche_sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
@@ -15566,7 +16322,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-a",
+   "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a",
    "origine": "village en tuiles",
    "planche": "v2-pnj-zebre-cuisinier.png",
    "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
@@ -15591,7 +16347,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-b",
+   "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b",
    "origine": "village en tuiles",
    "planche": "v2-pnj-zebre-cuisinier.png",
    "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
@@ -15616,7 +16372,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-c",
+   "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c",
    "origine": "village en tuiles",
    "planche": "v2-pnj-zebre-cuisinier.png",
    "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
@@ -15641,7 +16397,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "v2-pnj-zebre-cuisinier/sprite-zebre-cuisinier-bas-repos-d",
+   "id": "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d",
    "origine": "village en tuiles",
    "planche": "v2-pnj-zebre-cuisinier.png",
    "planche_sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
@@ -15666,7 +16422,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "sporillon",
+   "id": "sprite-sporillon",
    "origine": "village en tuiles",
    "planche": "m02-creatures.png",
    "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
@@ -15691,7 +16447,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "mossling",
+   "id": "sprite-mossling",
    "origine": "village en tuiles",
    "planche": "m02-creatures.png",
    "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
@@ -15716,7 +16472,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "dewdrop",
+   "id": "sprite-dewdrop",
    "origine": "village en tuiles",
    "planche": "nenuphine.png",
    "planche_sha256": "6cb2abc77b115cab2df1371eab87d7540fdd896050659ec6d2002321bf2c611c",
@@ -15741,7 +16497,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "flameling",
+   "id": "sprite-flameling",
    "origine": "village en tuiles",
    "planche": "e04-monstres.png",
    "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
@@ -15766,7 +16522,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "gustling",
+   "id": "sprite-gustling",
    "origine": "village en tuiles",
    "planche": "e03-personnages.png",
    "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
@@ -15791,7 +16547,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "groveguard",
+   "id": "sprite-groveguard",
    "origine": "village en tuiles",
    "planche": "e04-monstres.png",
    "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
@@ -15816,7 +16572,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "emberdrake",
+   "id": "sprite-emberdrake",
    "origine": "village en tuiles",
    "planche": "e04-boss.png",
    "planche_sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c",
@@ -15841,7 +16597,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "riverwisp",
+   "id": "sprite-riverwisp",
    "origine": "village en tuiles",
    "planche": "nenuphine-lotus.png",
    "planche_sha256": "84d039c66a87670280969a0811fd24c5366740a7da9f14c93991facaea3150c0",
@@ -15866,7 +16622,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "crystalimp",
+   "id": "sprite-crystalimp",
    "origine": "village en tuiles",
    "planche": "e04-boss.png",
    "planche_sha256": "36e9728bb5d2144c52bbf3113ccd588b7f583ad5ce1a66b45df66494c214d11c",
@@ -15891,7 +16647,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "nightmoth",
+   "id": "sprite-nightmoth",
    "origine": "village en tuiles",
    "planche": "e04-monstres.png",
    "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
@@ -15916,7 +16672,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "moonmoth",
+   "id": "sprite-moonmoth",
    "origine": "village en tuiles",
    "planche": "m02-creatures.png",
    "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
@@ -15941,7 +16697,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "prismite",
+   "id": "sprite-prismite",
    "origine": "village en tuiles",
    "planche": "e03-personnages.png",
    "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
@@ -15966,7 +16722,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "stormwing",
+   "id": "sprite-stormwing",
    "origine": "village en tuiles",
    "planche": "e04-monstres.png",
    "planche_sha256": "e482aa3def8daf73f2d05d694ee9c5ab3ddad675dc13762b50f2c2ad3d10d209",
@@ -15991,7 +16747,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "eglantine",
+   "id": "sprite-eglantine",
    "origine": "village en tuiles",
    "planche": "eglantine-terrain.png",
    "planche_sha256": "43e7a556d41d7c69b938a0622d7aee74d65a911a26b5b14ae6e65c2b4f60e8b8",
@@ -16016,7 +16772,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "aubepin",
+   "id": "sprite-aubepin",
    "origine": "village en tuiles",
    "planche": "e03-personnages.png",
    "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
@@ -16041,7 +16797,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "sauge",
+   "id": "sprite-sauge",
    "origine": "village en tuiles",
    "planche": "e03-personnages.png",
    "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
@@ -16066,7 +16822,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "mirabelle",
+   "id": "sprite-mirabelle",
    "origine": "village en tuiles",
    "planche": "e03-personnages.png",
    "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",
@@ -16091,7 +16847,7 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
-   "id": "brioche",
+   "id": "sprite-brioche",
    "origine": "village en tuiles",
    "planche": "e03-personnages.png",
    "planche_sha256": "324503ccdaa50eb37ef8357035cdb0c782d93cad2764357a1d023ce352f78bbd",

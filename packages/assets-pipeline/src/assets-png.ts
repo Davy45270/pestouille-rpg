@@ -1,7 +1,7 @@
 import { inflateSync } from 'node:zlib';
 
 // Lit seulement le canal alpha des PNG RGBA 8 bits non entrelacés produits par la chaîne.
-export function pngAlpha(file: Buffer) {
+export function pngAlpha(file: Buffer, opaque = false) {
     const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
     if (!file.subarray(0, 8).equals(signature) || file.toString('ascii', 12, 16) !== 'IHDR') throw new Error('PNG invalide');
     if (file[24] !== 8 || file[25] !== 6 || file[28] !== 0) throw new Error('PNG RGBA 8 bits non entrelacé attendu (canal alpha)');
@@ -40,6 +40,8 @@ export function pngAlpha(file: Buffer) {
             }
         }
     }
-    if (!alpha.includes(0)) throw new Error('Atlas sans pixel transparent');
+    if (opaque ? alpha.some(value => value !== 255) : !alpha.includes(0)) {
+        throw new Error(opaque ? 'Planche de sol non opaque' : 'Atlas sans pixel transparent');
+    }
     return { width, height, alpha };
 }

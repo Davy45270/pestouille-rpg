@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "pot-fleurs-blanc",
+      "ancre": "bas",
+      "boite": [
+        101,
+        225,
+        179,
+        303
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pestouille.cartes/village/dalle-carree",
+  "source": "assets/source/cartes/village/dalle-carree.decoupe.json",
+  "atlas": "public/assets/cartes/village/dalle-carree.png",
+  "frames": "public/assets/cartes/village/dalle-carree.json",
+  "license": "CC-BY-SA-4.0",
+  "palette": "v2-place-sol.png",
+  "status": "provisoire",
+  "pixelScale": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "directions": [],
+  "animations": [],
+  "tags": {},
+  "cadres": [
+    "sprite-dalle-carree"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "banniere-rouge",
+      "ancre": "bas",
+      "boite": [
+        248,
+        117,
+        356,
+        225
+      ],
+      "planche": "v2-place.png"
+    }
+  ]
+}

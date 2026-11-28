@@ -14,6 +14,8 @@ EXPORT = ROOT / 'assets/export'
 TABLE = Path('assets/cartes/tuiles-village.json')
 TILED = Path('content/tiled/village.json')
 SOURCE = Path('content/maps/village_lucioles/overworld.json')
+DECOR = Path('content/world/mvp-decor.json')
+LICENCE = 'CC-BY-SA-4.0'
 SAMPLES = {
     'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
     'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (236, 500, 260, 540)),
@@ -128,7 +130,7 @@ def reduire(image, largeur, hauteur, fixer_hauteur=False):
 def origine(id_image, path, box, sortie, transformations):
     return {'id': id_image, 'origine': 'village en tuiles', 'planche': path.name,
             'planche_sha256': empreinte(path), 'boite': list(box), 'marge': 0, 'ancre': 'pied',
-            'transformations': transformations, 'atlas': str(sortie), 'licence': 'CC-BY-SA-4.0'}
+            'transformations': transformations, 'atlas': str(sortie), 'licence': LICENCE}
 
 
 TRANSFORMATIONS = ['crop', 'trim', 'Lanczos', 'alpha binaire seuil 128', 'palette de 40 couleurs au plus', 'PNG RGBA']
@@ -193,23 +195,66 @@ def atlas_personnages(tailles, variantes):
         if image.width > 41:
             raise ValueError(f'Cadre trop large : {nom}')
         sheet.paste(image, (x, y))
-        frames[nom] = {'frame': {'x': x, 'y': y, 'w': image.width, 'h': image.height}, 'pivot': {'x': .5, 'y': 1}, 'personnage': personnage}
-    return sheet, {'frames': frames}, sprites
+        frames[id_personnage(nom)] = {'frame': rectangle(x, y, image.width, image.height),
+                                       'pivot': {'x': .5, 'y': 1}, 'personnage': personnage}
+    return sheet, frames, sprites
+
+
+def id_personnage(nom):
+    return 'sprite-' + nom.replace('/sprite-', '-')
+
+
+def rectangle(x, y, w, h):
+    return {'x': x, 'y': y, 'w': w, 'h': h}
+
+
+def cataloguer(fichiers, path, image, cadres, provenances, ancre, detoure):
+    cle = str(path.relative_to('public/assets').with_suffix(''))
+    reference = Path('assets/export') / cle
+    source = Path(f'assets/source/{cle}.decoupe.json')
+    planches = sorted({p['planche'] for p in provenances})
+    palette_source = ', '.join(planches)
+    table = {'planche': palette_source, 'licence': LICENCE, 'status': 'provisoire', 'detoure': detoure,
+             'elements': [{'id': nom.removeprefix('sprite-'), 'ancre': ancre,
+                           'boite': p['boite'], 'planche': p['planche']}
+                          for nom, p in zip(cadres, provenances, strict=True)]}
+    pivot = {'x': .5, 'y': 1 if ancre == 'bas' else .5}
+    manifeste = {'schemaVersion': 1, 'id': f'pestouille.{cle}', 'source': str(source),
+                 'atlas': str(path), 'frames': str(path.with_suffix('.json')), 'license': LICENCE,
+                 'palette': palette_source, 'status': 'provisoire', 'pixelScale': 1, 'pivot': pivot,
+                 'directions': [], 'animations': [], 'tags': {}, 'cadres': list(cadres)}
+    sheet = {'frames': {nom: {**cadre, 'duration': 100} for nom, cadre in cadres.items()},
+             'meta': {'image': path.name, 'format': 'RGBA8888', 'scale': '1',
+                      'size': {'w': image.width, 'h': image.height}}}
+    fichiers[path] = fichiers[reference.with_suffix('.png')] = png(image)
+    fichiers[path.with_suffix('.json')] = fichiers[reference.with_suffix('.json')] = json_bytes(sheet)
+    fichiers[Path(f'assets/manifests/{cle}.json')] = fichiers[reference.with_suffix('.manifest.json')] = json_bytes(manifeste)
+    fichiers[source] = json_bytes(table)
+    return {fichier: provenances for fichier in (path, path.with_suffix('.json'), reference.with_suffix('.png'),
+                                                reference.with_suffix('.json'), reference.with_suffix('.manifest.json'),
+                                                Path(f'assets/manifests/{cle}.json'), source)}
 
 
 def collisions(carte, table):
     sol, relief, _, objets = carte['layers'][:4]
     largeur, hauteur = carte['width'], carte['height']
-    murs = [int(gid in table['impraticables']) for gid in sol['data']]
+    base = [int(gid in table['impraticables']) for gid in sol['data']]
+    murs = base.copy()
+    emprises = []
     for o in objets['objects']:
         x, y, w, h = (o[k] // CELL for k in ('x', 'y', 'width', 'height'))
+        nom = o['name']
         if x < 0 or y < 0 or x + w > largeur or y + h > hauteur:
-            raise ValueError(f'Emprise hors carte : {o["name"]}')
+            raise ValueError(f'Emprise hors carte : {nom}')
+        kind = ('maison' if nom in (*MAISONS, 'puits') else 'panneau' if nom.startswith('panneau-')
+                else 'arbre' if nom in ('arbre', 'souche') else 'mobilier')
+        emprises.append(dict(kind=kind, x=x, y=y, width=w, height=h))
         for dy in range(h):
             for dx in range(w):
                 murs[(y + dy) * largeur + x + dx] = 1
     relief['data'] = murs
-    return [''.join('#' if m else '.' for m in murs[y * largeur:(y + 1) * largeur]) for y in range(hauteur)]
+    return [''.join('#' if m else '.' for m in base[y * largeur:(y + 1) * largeur])
+            for y in range(hauteur)], emprises
 
 
 def generer(palettes):
@@ -220,30 +265,48 @@ def generer(palettes):
     fichiers = {TABLE: json_bytes(table)}
     liste = []
     sol = DELIVERY / 'tuiles-village.png'
-    fichiers[TABLE.with_suffix('.png')] = fichiers[sol] = png(planche)
+    par_motif = {p['id'].removeprefix('palette-village-'): p for p in palettes}
+    cadres_sol = {f'sprite-{nom}': {'frame': rectangle((gid - 1) * CELL, 0, CELL, CELL)}
+                  for nom, gid in table['gids'].items()}
+    provenances_sol = [{**par_motif[nom.split('-')[0]], 'id': f'sprite-{nom}', 'ancre': 'centre'}
+                       for nom in table['gids']]
+    for provenance in provenances_sol:
+        provenance.pop('element')
+    liste.extend(provenances_sol)
+    livrees = cataloguer(fichiers, sol, planche, cadres_sol, provenances_sol, 'centre', False)
+    fichiers[TABLE.with_suffix('.png')] = fichiers[sol]
+    livrees.update({TABLE: palettes, TABLE.with_suffix('.png'): palettes})
     for nom, (atlas, largeur, hauteur) in decors().items():
         frame = f'sprite-{nom}'
         image, box = cadre(atlas, frame)
+        reduite = reduire(image, largeur, hauteur)
         path = DELIVERY / 'village' / f'{nom}.png'
-        fichiers[path] = png(reduire(image, largeur, hauteur))
-        liste.append(origine(nom, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS))
-    sheet, atlas, sprites = atlas_personnages(lire('content/echelles.json'), variantes)
+        provenance = origine(frame, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
+        liste.append(provenance)
+        livrees.update(cataloguer(fichiers, path, reduite,
+                                  {frame: {'frame': rectangle(0, 0, *reduite.size)}}, [provenance], 'bas', True))
+    sheet, cadres, sprites = atlas_personnages(lire('content/echelles.json'), variantes)
     path = DELIVERY / 'personnages-village.png'
-    fichiers[path] = png(sheet)
-    fichiers[path.with_suffix('.json')] = json_bytes(atlas)
-    for nom, _, _, source, box in sprites:
-        liste.append(origine(nom, source, box, path, TRANSFORMATIONS + ['atlas json-hash']))
+    provenances = [origine(id_personnage(nom), source, box, path, TRANSFORMATIONS + ['atlas json-hash'])
+                   for nom, _, _, source, box in sprites]
+    liste.extend(provenances)
+    livrees.update(cataloguer(fichiers, path, sheet, cadres, provenances, 'bas', True))
     carte, source = lire(TILED), lire(SOURCE)
-    source['terrain'] = collisions(carte, table)
+    source['terrain'], emprises = collisions(carte, table)
+    decor = lire(DECOR)
+    decor[source['id']] = emprises
+    sections = [f'  "{id_carte}": [\n' + ',\n'.join(
+        '    ' + json.dumps(emprise).replace('{', '{ ').replace('}', ' }') for emprise in empreintes) + '\n  ]'
+        for id_carte, empreintes in decor.items()]
+    fichiers[DECOR] = ('{\n' + ',\n'.join(sections) + '\n}\n').encode()
     inventaire = Path('assets/liste-assets.json')
     stock = lire(inventaire)
-    livrees = {path: data for path, data in fichiers.items() if path.is_relative_to(DELIVERY)}
     stock['assets'] = [e for e in stock['assets'] if Path(e['fichier']) not in livrees]
-    for path, data in sorted(livrees.items()):
-        provenance = [e for e in palettes + liste if e['atlas'] == str(path.with_suffix('.png'))]
+    for path, provenance in sorted(livrees.items()):
+        data = fichiers[path]
         stock['assets'].append({
             'fichier': str(path), 'sha256': hashlib.sha256(data).hexdigest(), 'octets': len(data),
-            'origine': ['village en tuiles'], 'licence': ['CC-BY-SA-4.0'],
+            'origine': ['village en tuiles'], 'licence': [LICENCE],
             'planches': [dict(planche=nom, sha256=sha) for nom, sha in sorted(
                 {(e['planche'], e['planche_sha256']) for e in provenance})],
             'cadres': len(provenance),
