@@ -718,39 +718,35 @@
       "Nox: We'll tell what we saw here first. I'll ask Mirabelle to stop me if I forget to count the fireflies."
     ]
   },
-  "fete_voeu_question": {
-    "fr": ["Pestouille : Quel vœu vais-je confier à la première flamme ?"],
-    "en": ["Pestouille: What wish shall I entrust to the first flame?"]
-  },
   "fete_voeu": {
     "fr": [
       "Pestouille : Je souhaite que les amis qui se perdent aient toujours une petite lumière pour les ramener jusqu'à la maison.",
-      "Pestouille : Les lucioles se rassemblent autour de moi. Églantine y verrait le début d'un chemin.",
+      "Églantine : Je vois les lucioles se rassembler autour de toi. Même d'ici, leurs points éclairés dessinent le début d'un chemin.",
       "Pestouille : J'aimerais que le chemin soit assez large pour les amis qui se tiennent la patte quand ils ont peur.",
-      "Pestouille : Je vais laisser la lanterne près de la marche. Elle éclairera les deux côtés, même si on arrive par le chemin bas.",
+      "Églantine : Alors laisse la lanterne près de la marche. Elle éclairera les deux côtés, même si on arrive par le chemin bas.",
       "Pestouille : Elle restera là. Mirabelle saura me rappeler de vérifier la mèche quand je passerai sur la place."
     ],
     "en": [
       "Pestouille: I wish that friends who get lost might always have a little light to lead them home.",
-      "Pestouille: The fireflies are gathering around me. Eglantine would see the start of a path in their lights.",
+      "Eglantine: I can see the fireflies gathering around you. Even from here, their lights draw the start of a path.",
       "Pestouille: I'd like the path to be wide enough for friends who hold paws when they're scared.",
-      "Pestouille: I'll leave the lantern near the step. It will light both sides, even if someone comes by the lower path.",
+      "Eglantine: Then leave the lantern near the step. It will light both sides, even if someone comes by the lower path.",
       "Pestouille: It will stay there. Mirabelle will remind me to check the wick whenever I pass through the square."
     ]
   },
   "fete_voeu_b": {
     "fr": [
       "Pestouille : Je souhaite qu'on puisse partager la chaleur de la flamme sans que personne ait besoin d'attendre son tour trop longtemps.",
-      "Pestouille : Les lucioles se posent en rond près de nous. Elles laissent juste assez d'espace pour que l'air chaud passe.",
+      "Églantine : Les lucioles se posent en rond près de vous. Il reste un espace entre chacune pour laisser passer l'air chaud.",
       "Pestouille : On pourrait faire pareil avec les bancs. Les plus petits pourraient s'asseoir devant, sans toucher à la lanterne.",
-      "Pestouille : Comme le ferait Églantine, laissons une place au bord du rond pour les amis qui arriveront après le début des histoires.",
+      "Églantine : Laisse une place au bord du rond. Quelqu'un arrivera peut-être quand les histoires auront déjà commencé.",
       "Pestouille : Je garderai cette place libre. Quand quelqu'un viendra, je lui demanderai de nous raconter le chemin qu'il a pris."
     ],
     "en": [
       "Pestouille: I wish we could share the warmth of the flame without anyone having to wait too long for their turn.",
-      "Pestouille: The fireflies are landing in a circle near us. They're leaving just enough room for the warm air to pass through.",
+      "Eglantine: The fireflies are landing in a circle near you. There's a gap between each one to let the warm air through.",
       "Pestouille: We could do the same with the benches. The smallest ones could sit in front without touching the lantern.",
-      "Pestouille: Let's do what Eglantine would do and leave a place at the edge for friends who arrive after the stories start.",
+      "Eglantine: Leave a place at the edge of the circle. Someone might arrive after the stories have already started.",
       "Pestouille: I'll keep that spot free. When someone comes, I'll ask them to tell us which way they came."
     ]
   },
