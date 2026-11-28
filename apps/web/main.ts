@@ -107,7 +107,8 @@ view.apresRendu = vue => {
     if (vue.casesHorsSol === undefined) delete document.body.dataset.casesHorsSol;
     else document.body.dataset.casesHorsSol = String(vue.casesHorsSol);
 };
-// Le cadrage réserve l'espace des bandeaux du HUD et une marge autour des boutons.
+// Bandeaux du HUD : en exploration, l'en-tête, les cartes du groupe (jusqu'à l'en-tête) et le bas de l'écran sont des
+// gardes pleines, chaque bouton y ajoute une marge de 32 px ; la vue en tire de combien dépasser la carte.
 const MARGE_BOUTON = 32;
 const gardes = document.querySelector<HTMLElement>('#gardes')!;
 function poserGardes(): void {
@@ -126,9 +127,6 @@ function poserGardes(): void {
     });
     const zone = gardes.getBoundingClientRect();
     const rects: { left: number; right: number; top: number; bottom: number }[] = [];
-    const carte = document.body.dataset.map;
-    const village = carte !== undefined && carte === data.mapLocations?.['village.place']?.mapId;
-    let nombreGardesHautes = 0;
     let sommetCarte = 0;
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
@@ -137,30 +135,24 @@ function poserGardes(): void {
             ...boites('#hud .bourse').map(b => b.bottom)) - zone.top;
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
-        const ajouterMargesBoutons = (boutons: DOMRect[]): void => {
-            for (const b of boutons) rects.push({
-                left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON,
-                top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON
-            });
-        };
-        ajouterMargesBoutons(boites('#entete button, #hud button'));
-        nombreGardesHautes = rects.length;
         if (bas) rects.push({ ...bas, bottom: zone.bottom });
-        // Chromium peut attirer un toucher proche vers un bouton. Réserver cette marge dans le cadrage.
-        ajouterMargesBoutons(boites('#actions button, [data-tutoriel] summary, #journal'));
+        // Le résumé du volet « Premiers pas » est un bouton : Chromium y attire un toucher voisin, comme vers les autres.
+        // Le journal aussi (mesuré le 24/11 en 412×488, polices de la CI : un toucher 4 px au-dessus de son bord partait
+        // au journal, et la case visée ne répondait pas).
+        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary, #journal')) {
+            rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
+        }
     }
     const milieu = zone.top + zone.height / 2;
     const enHaut = rects.filter(r => r.top + r.bottom < 2 * milieu), enBas = rects.filter(r => r.top + r.bottom >= 2 * milieu);
     const haut = Math.max(0, ...enHaut.map(r => r.bottom - zone.top));
     const bas = Math.max(0, ...enBas.map(r => zone.bottom - r.top));
-    // Au village, la réserve basse sert au cadrage. Les commandes reçoivent le toucher sur leur propre surface.
-    const zonesTactiles = village ? rects.slice(0, nombreGardesHautes) : rects;
     // Bornées à la zone de jeu : une garde qui déborderait agrandirait la page (défilement, bande vide).
-    for (const r of zonesTactiles) {
+    for (const r of rects) {
         r.left = Math.max(r.left, zone.left); r.right = Math.min(r.right, zone.right);
         r.top = Math.max(r.top, zone.top); r.bottom = Math.min(r.bottom, zone.bottom);
     }
-    gardes.replaceChildren(...zonesTactiles.filter(r => r.right > r.left && r.bottom > r.top).map(r => {
+    gardes.replaceChildren(...rects.filter(r => r.right > r.left && r.bottom > r.top).map(r => {
         const garde = document.createElement('div');
         Object.assign(garde.style, {
             left: `${r.left - zone.left}px`, top: `${r.top - zone.top}px`, width: `${r.right - r.left}px`, height: `${r.bottom - r.top}px`
@@ -185,7 +177,7 @@ for (const sel of ['#gardes', '#entete', '#hud', '#bas-interface', '#actions', '
     const e = document.querySelector(sel);
     if (e) observateurGardes.observe(e);
 }
-new MutationObserver(prevoirGardes).observe(document.body, { attributeFilter: ['data-mode', 'data-map'] });
+new MutationObserver(prevoirGardes).observe(document.body, { attributeFilter: ['data-mode'] });
 new MutationObserver(r => { if (r.some(m => !gardes.contains(m.target))) prevoirGardes(); }).observe(document.querySelector('#panneau')!, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 
 // Repère de la case touchée : un rond posé sur la scène (vert = on y va, rouge barré = refusé).
