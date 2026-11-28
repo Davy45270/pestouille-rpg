@@ -50,7 +50,9 @@ export function cspProblems(index: string): string[] {
 // Le lot 3 (corrections de la relecture adverse, du code sans image) relève scripts et total de 10_000 octets (ADR 0009).
 // Le parvis du temple (une carte, son masque de sol, les journaux de rejeu ; aucun octet d'image) relève scripts et total
 // de 10_000 octets (ADR 0009, mesure du 26/11).
-export const BUDGET = { totalBytes: 5_198_349, scriptBytes: 2_200_000, imageBytes: 2_840_568 };
+// La mise à jour au premier rechargement (service worker en mode « prompt », sans image) relève le total de
+// 2_000 octets (mesure CI du 28/11 : 5_198_524).
+export const BUDGET = { totalBytes: 5_200_349, scriptBytes: 2_200_000, imageBytes: 2_840_568 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 
