@@ -169,7 +169,7 @@ export class Panel {
     private groupeReplie = false;
     private tutorielOuvert: boolean | undefined;
     private timer: number | undefined;
-    private repliJournal: number | undefined;
+    private repli: number | undefined;
     private opener: HTMLElement | undefined;
     private readonly menu: HTMLElement;
     private readonly menuButton: HTMLButtonElement;
@@ -217,7 +217,7 @@ export class Panel {
         this.timer = undefined;
         this.messages.length = 0;
         this.tutorielOuvert = undefined;
-        window.clearTimeout(this.repliJournal);
+        window.clearTimeout(this.repli);
         this.root.querySelector('#journal')?.replaceChildren();
         this.root.querySelector('#aide')?.replaceChildren();
     }
@@ -236,8 +236,8 @@ export class Panel {
             journal.append(node('p', message.line));
             delete journal.dataset.replie;
             // Replié (visibility) plutôt que retiré, 5 s après le dernier message : la caméra garde sa réserve.
-            window.clearTimeout(this.repliJournal);
-            this.repliJournal = window.setTimeout(() => { journal.dataset.replie = ''; }, 5000);
+            window.clearTimeout(this.repli);
+            this.repli = window.setTimeout(() => { journal.dataset.replie = ''; }, 5000);
         }
         while (journal.childElementCount > 40) journal.firstElementChild?.remove();
         calerParagraphes(journal, true);

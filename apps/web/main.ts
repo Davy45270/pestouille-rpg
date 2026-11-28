@@ -269,11 +269,9 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
             // Un seul pas se marche ; la pose de trajet est réservée aux déplacements plus longs.
             view.etapeTrajet = unPas ? 0 : index + 1;
             const avance = dispatch(action);
-            if (!avance) {
-                if (continu) directionBloquee = joystick;
-                break;
-            }
-            if (state?.battle) break;
+            // Un pas bloqué arrête aussi le glisser : un seul « Passage fermé. » par geste et par direction.
+            if (!avance && continu) directionBloquee = joystick;
+            if (state?.battle || !avance) break;
             if (continu || !options.mouvementReduit) {
                 const reste = Math.max(0, STEP_MS - (performance.now() - debutPas));
                 await new Promise<void>(resolve => { window.setTimeout(resolve, reste); });

@@ -96,10 +96,11 @@ export function sceneContentErrors(scene: unknown, script: unknown, bundle?: Con
     if (!checkDialogues(script)) for (const error of checkDialogues.errors ?? []) {
         errors.push(`dialogues${error.instancePath}: ${error.message ?? ''}`);
     }
-    // Les répliques conditionnées ne sont résolues que dans le dernier dialogue d'un événement (game-data.ts).
+    // Les répliques conditionnées ne sont résolues que pour un dialogue seul dans son événement (game-data.ts).
     for (const node of Object.values(field(scene, 'nodes') ?? {})) {
-        for (const id of strings(field(node, 'dialogueIds')).slice(0, -1)) {
-            if (field(field(script, id), 'conditions') !== undefined) errors.push(`dialogues/${id}/conditions: dialogue pas en dernier`);
+        const ids = strings(field(node, 'dialogueIds'));
+        for (const id of ids.length > 1 ? ids : []) {
+            if (field(field(script, id), 'conditions') !== undefined) errors.push(`dialogues/${id}/conditions: dialogue non seul`);
         }
     }
     if (typeof script === 'object' && script !== null) {

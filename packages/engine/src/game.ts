@@ -54,7 +54,7 @@ export interface GameData {
         regions: Readonly<Record<string, string>>; regionAttributes: Readonly<Record<string, string>>; currency: string;
     };
     onboarding?: { intro: { title: string; lines: readonly string[]; skip: string }; tutorial: Record<TutorialGesture, string> };
-    dialogueLocale?: 'fr' | 'en';
+    langue?: 'fr' | 'en';
     dialogueTones?: Readonly<Partial<Record<string, DialogueTone>>>;
     speakerIds?: Readonly<Record<string, string>>;
     maps?: Record<string, TileMap>; mapLocations?: Record<string, MapLocation>;
@@ -295,7 +295,7 @@ function talkLines(s: GameState, data: GameData, event: Extract<NodeEvent, { kin
         // {absents} : les membres du groupe complet (partyFlag) qui manquent encore, en liste de la langue du jeu.
         const absents = data.partyFlag.members.filter(id => ![...s.party, ...s.reserve].some(m => m.id === id))
             .map(id => data.heroes[id]?.name ?? id);
-        return [line.replace('{absents}', new Intl.ListFormat(data.dialogueLocale, { type: 'conjunction' }).format(absents))];
+        return [line.replace('{absents}', new Intl.ListFormat(data.langue, { type: 'conjunction' }).format(absents))];
     });
 }
 
