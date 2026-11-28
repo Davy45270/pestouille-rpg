@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { ecran, ouvrir } from './ecrans-outils';
 
-for (const [width, height] of [[390, 844], [360, 740]] as const) {
+for (const [width, height] of [[390, 844], [405, 720], [360, 740]] as const) {
     for (const lieu of ['village', 'foret', 'temple'] as const) {
         test(`la carte du lieu ${lieu} remplit l’écran sous le HUD en ${width}×${height}`, async ({ page }) => {
             await page.setViewportSize({ width, height });
@@ -12,9 +12,11 @@ for (const [width, height] of [[390, 844], [360, 740]] as const) {
             await expect(page.locator('#hud')).toBeVisible();
             const mesures = await canvas.evaluate(el => {
                 const cadre = el.getBoundingClientRect();
-                const hud = Math.max(...Array.from(document.querySelectorAll('#hud, #hud .bourse'), e => e.getBoundingClientRect().bottom));
+                const hud = Math.max(...Array.from(document.querySelectorAll('[data-bandeau-lieu], #ouvrir-menus, #hud, #hud .bourse'), e => e.getBoundingClientRect().bottom));
                 return { haut: cadre.top, bas: cadre.bottom, largeur: cadre.width, hud, hauteur: innerHeight, viewport: innerWidth };
             });
+            expect(mesures.hud, 'hauteur occupée par le HUD').toBeLessThanOrEqual(104);
+            expect(Math.abs(mesures.haut), 'le canvas commence en haut du viewport').toBeLessThanOrEqual(1);
             expect(mesures.haut - mesures.hud, 'écart entre le HUD et le canvas').toBeLessThanOrEqual(8);
             expect(Math.abs(mesures.hauteur - mesures.bas), 'écart entre le canvas et le bas du viewport').toBeLessThanOrEqual(8);
             expect(mesures.largeur).toBeGreaterThanOrEqual(.95 * mesures.viewport);
@@ -26,6 +28,8 @@ for (const [width, height] of [[390, 844], [360, 740]] as const) {
                 expect(cible!.width).toBeGreaterThanOrEqual(44);
                 expect(cible!.height).toBeGreaterThanOrEqual(44);
                 expect(cible!.y + cible!.height).toBeLessThanOrEqual(mesures.bas);
+                expect(cible!.x + cible!.width / 2).toBeGreaterThan(mesures.viewport / 2);
+                expect(cible!.y + cible!.height / 2).toBeGreaterThan(mesures.hauteur / 2);
             }
 
             // Le canvas peut remplir le viewport alors que la caméra laisse une bande de sa couleur d’effacement.

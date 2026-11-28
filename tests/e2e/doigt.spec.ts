@@ -7,7 +7,7 @@
 // - D2 et E3 : ni croix ni liste de lieux ; aucun texte coupé, aucun défilement, cibles ≥ 44 px, sur 7 formats.
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { DELAI_REJEU, ouvrir, ecran } from './ecrans-outils';
-import { allerA, attendreArret, caseEcran, demarrer, toucher, viser } from './outils';
+import { activer, allerA, attendreArret, caseEcran, demarrer, toucher, viser } from './outils';
 
 const TELEPHONE = { width: 412, height: 488 };
 
@@ -325,10 +325,18 @@ for (const [largeur, hauteur] of FORMATS) {
 // change après l'ajout (affichage, polices, bandeaux).
 for (const [largeur, hauteur] of FORMATS) {
     for (const id of ['village', 'foret'] as const) {
-        test(`[E3] ${id} en ${largeur}×${hauteur} : la dernière ligne du journal est entièrement visible`, async ({ page, isMobile }) => {
+        test(`[E3] ${id} en ${largeur}×${hauteur} : la dernière ligne du journal est entièrement visible`, async ({ page, isMobile }, info) => {
             test.skip(!isMobile, 'mesures de téléphone : projet tactile');
             await page.setViewportSize({ width: largeur, height: hauteur });
-            await ouvrir(page, ecran(id));
+            await page.clock.install();
+            if (id === 'village') await demarrer(page, info);
+            else await ouvrir(page, ecran(id));
+            const journal = page.locator('#journal');
+            await expect(journal.locator('p').first()).toBeAttached();
+            await page.clock.fastForward(4_100);
+            await expect(journal).toBeHidden();
+            await activer(page, info, page.getByRole('button', { name: 'Journal', exact: true }));
+            await expect(journal).toBeVisible();
             await page.evaluate(() => new Promise<void>(r => { requestAnimationFrame(() => requestAnimationFrame(() => r())); }));
             const derniere = await page.evaluate(() => {
                 const journal = document.querySelector('#journal');
@@ -337,8 +345,8 @@ for (const [largeur, hauteur] of FORMATS) {
                 const j = journal.getBoundingClientRect(), r = p.getBoundingClientRect();
                 return { texte: p.textContent.slice(0, 40), cachee: Math.max(0, Math.round(r.bottom - Math.min(j.bottom, innerHeight))) };
             });
-            if (!derniere) return;
-            expect(derniere.cachee, `« ${derniere.texte} » cachée de ${derniere.cachee} px sous le bas du journal`).toBeLessThanOrEqual(1);
+            expect(derniere).not.toBeNull();
+            expect(derniere!.cachee, `« ${derniere!.texte} » cachée de ${derniere!.cachee} px sous le bas du journal`).toBeLessThanOrEqual(1);
         });
     }
 }
