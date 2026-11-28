@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
-import { canEnter, currentDialogue, gridRoute, newGame, step } from '@pestouille/engine';
+import { canEnter, currentDialogue, gridRoute, newGame, step, type GameState } from '@pestouille/engine';
 import { sceneContentErrors } from '@pestouille/content';
 import dialogues from '../../content/dialogues/first_flame.json';
 import scene from '../../content/scenes/first_flame.json';
@@ -64,7 +64,7 @@ function elementDeLaPage(id: string): ElementTemoin {
     return new ElementTemoin(tag);
 }
 
-function interfaceTemoin() {
+function interfaceTemoin(presenceVillage?: () => readonly string[]) {
     const root = elementDeLaPage('panneau');
     const fiche = elementDeLaPage('fiche');
     const actions = elementDeLaPage('actions');
@@ -80,11 +80,39 @@ function interfaceTemoin() {
         body: new ElementTemoin('body'), createElement: (tag: string) => new ElementTemoin(tag),
         querySelector: (selector: string) => menus.get(selector) ?? null
     });
-    const panel = new Panel(root as unknown as HTMLElement, () => {}, () => false, () => {}, defaults, () => {});
-    return { panel, fiche, actions };
+    const act = vi.fn();
+    const panel = new Panel(root as unknown as HTMLElement, act, () => false, () => {}, defaults, () => {}, undefined, undefined, presenceVillage);
+    return { panel, fiche, actions, act };
 }
 
 afterEach(() => { vi.unstubAllGlobals(); });
+
+it.each(['fete_voeu_a', 'fete_voeu_b'])('pose le vœu et permet de lire la réponse %s sans PNJ visible', choiceId => {
+    const { panel, fiche, act } = interfaceTemoin(() => ['Pestouille']);
+    const state = { ...newGame(data, 'fete'), node: 'village.place', activeQuestEvent: 'fete_voeu' };
+    const { key, event } = currentDialogue(state, data);
+    panel.ouvrir('dialogue', state, data);
+    const replique = () => fiche.descendants().find(el => el.tag === 'p');
+    const suivante = () => fiche.descendants().find(el => el.attributes['data-replique'] === 'suivante');
+    const choix = fiche.descendants().find(el => el.className === 'rangee choix-dialogue');
+    expect(replique()?.textContent).toBe('Quel vœu vais-je confier à la première flamme ?');
+    expect(choix?.hidden).toBe(false);
+    expect(choix?.children).toHaveLength(2);
+    expect(suivante()?.hidden).toBe(true);
+    choix?.children.find(el => el.attributes['data-choix'] === choiceId)?.addEventListener.mock.calls[0]?.[1]();
+    expect(act).toHaveBeenCalledWith({ type: 'choose_dialogue', choiceId });
+    const apresChoix: GameState = { ...state, dialogueChoices: { [key]: choiceId } };
+    delete apresChoix.activeQuestEvent;
+    panel.render(apresChoix, data);
+    const lignes = event?.kind === 'talk' ? event.choices?.find(c => c.id === choiceId)?.lines ?? [] : [];
+    expect(lignes).toHaveLength(5);
+    for (const ligne of lignes) {
+        expect(replique()?.hidden).toBe(false);
+        expect(replique()?.textContent).toBe(ligne.replace(/^Pestouille\s*:\s*/u, ''));
+        expect(suivante()?.hidden).toBe(false);
+        suivante()?.addEventListener.mock.calls[0]?.[1]();
+    }
+});
 
 it.each([
     ['village.place', 'doyen_choix', 'Aubépin, le doyen'],

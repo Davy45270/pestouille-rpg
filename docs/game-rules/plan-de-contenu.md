@@ -737,7 +737,7 @@ nouveaux pointent sur ce contenu propre.
 | `fete_brioche` | `village.inn` | Brioche, Borin | 5 | 90 | Brioche a cuit un gâteau en forme de flamme ; Borin en reprend deux fois. |
 | `fete_sauge` | `village.clinic` | Sauge, Lila | 4 | 70 | Sauge remercie Lila et lui offre un sachet de graines pour la suite. |
 | `fete_doyen` | `village.place` | Aubépin, Nox | 6 | 110 | Le doyen parle des six flammes qui restent, sans ouvrir de nouvelle région. |
-| `fete_voeu` | `village.place` | Pestouille, Églantine (par les lucioles) | 5 × 2 | 90 × 2 | Choix : le vœu de Pestouille à la flamme. Églantine répond à chaque vœu. |
+| `fete_voeu` | `village.place` | Pestouille | 1 + 5 × 2 | ≈ 90 par branche | Pestouille choisit son vœu à la flamme. Il pense à Églantine en regardant les lucioles. |
 
 ## 8. Les rencontres
 
