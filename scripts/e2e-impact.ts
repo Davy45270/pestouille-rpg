@@ -28,8 +28,10 @@ export const E2E_DIR = 'tests/e2e';
  * correspond à au moins un motif ; plusieurs zones s'additionnent. */
 export const ZONES: [RegExp, string[]][] = [
     // Village : projection, zoom et centrage du locuteur (renderer-phaser/src/village.ts), carte et table des tuiles.
+    // Pas camera-stable (5 min, 60 tests, mesuré le 28/11) : il juge la caméra d'exploration de view.ts sur 15 rejeux de
+    // tous les lieux, et view.ts déclenche déjà la suite complète ; le centrage du locuteur est jugé par tuiles-locuteurs.
     [/^(packages\/renderer-phaser\/src\/village\.ts|content\/tiled\/village\.json|content\/maps\/village_lucioles\/.*|assets\/cartes\/tuiles-village\.json)$/,
-        ['village-v2', 'camera-stable', 'tuiles-locuteurs', 'tuiles-doigt', 'tuiles-pixel', 'tuiles-tailles', 'tuiles-emprises',
+        ['village-v2', 'tuiles-locuteurs', 'tuiles-doigt', 'tuiles-pixel', 'tuiles-tailles', 'tuiles-emprises',
             'bandeau-lieu', 'carte-plein-ecran', 'doigt']],
     // Éditeur de cartes (pilote.html) et cartes éditées.
     [/^(pilote\.html|apps\/web\/pilote\.(ts|css)|apps\/web\/pilote-cartes\.json|apps\/web\/carte-(import|url)\.ts)$/,
