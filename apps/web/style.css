@@ -907,8 +907,9 @@ body:is([data-mode="exploration"], [data-mode="enigme"]) {
         align-content: center;
         align-items: center;
         justify-items: stretch;
-        gap: 1px 3px;
-        padding: 0 2px 2px;
+        /* 3 px entre jauges et nom : la boîte des glyphes (≈ 19 px pour 17 px de ligne) ne doit pas toucher la jauge. */
+        gap: 3px 3px;
+        padding: 0 2px;
     }
     #hud .membre > .illustration:not(.cadre) {
         width: 12px;
