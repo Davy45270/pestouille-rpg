@@ -375,9 +375,10 @@ def generer(palettes):
             box = (box[0] + 24, box[1] + 3, box[0] + 145, box[1] + 62)
         reduite = reduire(image, largeur, hauteur)
         path = DELIVERY / 'village' / f'{nom}.png'
-        id_provenance = nom if nom in OBJETS_BATIMENTS else frame
-        provenance = origine(id_provenance, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
+        provenance = origine(frame, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
         liste.append(provenance)
+        if nom in OBJETS_BATIMENTS:
+            liste.append({**provenance, 'id': nom})
         livrees.update(cataloguer(fichiers, path, reduite,
                                   {frame: {'frame': rectangle(0, 0, *reduite.size)}}, [provenance], 'bas', True))
     sheet, cadres, sprites = atlas_personnages(lire('content/echelles.json'), variantes)

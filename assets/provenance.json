@@ -13321,6 +13321,30 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
+   "id": "sprite-tonneau",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    192,
+    256,
+    256,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/tonneau.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
    "id": "tonneau",
    "origine": "village en tuiles",
    "planche": "e03-objets.png",
@@ -13345,6 +13369,30 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
+   "id": "sprite-chaudron",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    128,
+    0,
+    192,
+    64
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/chaudron.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
    "id": "chaudron",
    "origine": "village en tuiles",
    "planche": "e03-objets.png",
@@ -13366,6 +13414,30 @@
     "PNG RGBA"
    ],
    "atlas": "public/assets/cartes/village/chaudron.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
+   "id": "sprite-pot",
+   "origine": "village en tuiles",
+   "planche": "e03-objets.png",
+   "planche_sha256": "cf8e7e397159fba8109145af9ab6fdcc0cba4ac29ad9ce61ada45abcfb1b1618",
+   "boite": [
+    64,
+    256,
+    128,
+    320
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/pot.png",
    "licence": "CC-BY-SA-4.0"
   },
   {
