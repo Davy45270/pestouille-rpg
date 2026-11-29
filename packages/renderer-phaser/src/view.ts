@@ -339,7 +339,7 @@ export class GameView extends Phaser.Scene {
     spriteBoxes() {
         const camera = this.cameras.main;
         const units = this.battleSprites.length ? this.battleSprites
-            : Array.from(this.partySprites, ([id, sprite]) => ({ id, sprite, team: 'hero' as const }));
+            : Array.from(this.partySprites, ([id, sprite]) => ({ id, sprite, team: 'hero' as const })).filter(u => u.sprite.visible);
         const bounds = (box: Phaser.Geom.Rectangle) => this.boiteCanevas(box);
         const unitSprites = new Set(units.map(({ sprite }) => sprite));
         return {
@@ -626,9 +626,19 @@ export class GameView extends Phaser.Scene {
         } : undefined;
         // Hauteur à tenir : la file entière et la case devant Pestouille.
         const hauteurFile = cadreFile ? cadreFile.bas - cadreFile.haut : 0;
+        // Énigme de blocs (captures du 28/11) : tant que l'incrustation est affichée, résolue ou non, le groupe se replie sur
+        // le meneur. Seul Pestouille est affiché, les pieds au centre de la case de l'énigme, à l'échelle de l'exploration ;
+        // les suiveurs reviennent hors de la salle.
+        const enigme = s.puzzle?.kind === 'blocks' ? s.puzzle : undefined;
+        const ancre = enigme && this.gameData.mapLocations?.[s.node]?.at;
+        const surCase = enigme && ancre ? (() => {
+            const [cx, cy] = point(blockTile(ancre, ...enigme.player));
+            return { x: cx, y: cy - 0.35 * cellHeight };
+        })() : undefined;
         const formation =
             // En file, la largeur à tenir est celle de la file et de la case devant Pestouille.
             cadreFile ? { width: cadreFile.droite - cadreFile.gauche, x: (index: number) => placeDe(index)!.x }
+            : surCase ? { width: heroSize, x: () => surCase.x }
             : explorationFormation(x, s.party.length, bounds, heroSize);
         if (trace && places) {
             this.casesGroupe = s.party.map((member, index) => {
@@ -646,7 +656,7 @@ export class GameView extends Phaser.Scene {
         const arrivees = new Map<Phaser.GameObjects.Sprite, { x: number; y: number }>();
         s.party.forEach((member, index) => {
             const place = placeDe(index);
-            const targetX = formation.x(index), targetY = place ? place.y : rowY;
+            const targetX = formation.x(index), targetY = place ? place.y : surCase?.y ?? rowY;
             const art = heroArt(member.id);
             const pose = member.id === this.gameData.presentation?.leader ? pestouillePose(this.facing, 'idle') : undefined;
             let hero = this.partySprites.get(member.id);
@@ -657,7 +667,7 @@ export class GameView extends Phaser.Scene {
                 this.suivreAnimation(sprite, () => { dimensionner(sprite, Boolean(pose)); });
                 this.partySprites.set(member.id, hero);
             }
-            const sprite = hero.setDepth(targetY);
+            const sprite = hero.setDepth(targetY).setVisible(!surCase || member.id === meneurId);
             arrivees.set(sprite, { x: targetX, y: targetY });
             dimensionner(sprite, Boolean(pose));
             if (pose) sprite.setFlipX(pose.flip);
@@ -943,6 +953,7 @@ export class GameView extends Phaser.Scene {
             const courant = this.partySprites.get(member.id);
             const sprite = courant ?? this.add.sprite(departX, departY, PERSONNAGES_VILLAGE, frame).setOrigin(.5, 1).setScale(1);
             if (!courant) this.partySprites.set(member.id, sprite);
+            sprite.setVisible(true);
             if (pose) sprite.setFlipX(pose.flip);
             else if (moving) sprite.setFlipX(this.facing === 'west');
             const reposer = (): void => {
@@ -1212,7 +1223,11 @@ export class GameView extends Phaser.Scene {
             this.sprite('interrupteur-mural', ix, iy, tile * 1.1).setAlpha(puzzle.on.every(Boolean) ? 1 : 0.7).setDepth(iy);
             return;
         }
-        const cell = (column: number, row: number): [number, number] => point(blockTile(anchor, column, row));
+        // Les dalles couvrent exactement leur case de la carte (le groupe s'y pose, captures du 28/11).
+        const cell = (column: number, row: number): [number, number] => {
+            const [x, y] = point(blockTile(anchor, column, row));
+            return [x, y + 0.15 * tile];
+        };
         for (const [row, cells] of puzzle.map.entries()) {
             for (const [column, terrain] of Array.from(cells).entries()) {
                 const [x, y] = cell(column, row);

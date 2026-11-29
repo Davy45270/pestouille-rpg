@@ -242,7 +242,7 @@ function apply(action: GameAction): void {
     if (action.type === 'move') {
         const route = gridRoute(state, data, action.to);
         if (route?.length) { void follow(index => route[index]); }
-        else if (!route) panel.log(['Passage fermé.']);
+        else if (!route) panel.log(sansRefusRepete(['Passage fermé.']));
         return;
     }
     dispatch(action);
@@ -424,6 +424,11 @@ function toucher(point: TilePoint): void {
     }
 }
 
+/** Un nouveau geste contre le même obstacle ne répète pas « Passage fermé. » déjà en dernière ligne (captures du 28/11, parvis). */
+function sansRefusRepete(lignes: readonly string[]): readonly string[] {
+    return panel.derniere() === 'Passage fermé.' ? lignes.filter(ligne => ligne !== 'Passage fermé.') : lignes;
+}
+
 function dispatch(action: GameAction): boolean {
     if (!state) return false;
     const previous = state;
@@ -442,7 +447,7 @@ function dispatch(action: GameAction): boolean {
         return Boolean(state && estDansVillage(state, data)
             && (state.party.some(member => member.name === locuteur) || ready && view.locuteursVillage().includes(locuteur)));
     } : undefined;
-    if (state === previous) { panel.log(journal, visible); return false; }
+    if (state === previous) { panel.log(sansRefusRepete(journal), visible); return false; }
     if ((action.type === 'walk' || action.type === 'use_exit') && regionOf(previous.node) === regionOf(data.world.start)) {
         if (noterGeste('move')) {
             const tutoriel = document.querySelector<HTMLDetailsElement>('[data-tutoriel]');

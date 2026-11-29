@@ -58,7 +58,10 @@ export function cspProblems(index: string): string[] {
 // Incident du 28/11 (atlas périmés sur le téléphone, écran-titre en mosaïque) : les fichiers publics prennent une
 // révision dans le précache au lieu de `revision:null` ; sw.js +642 octets (révisions raccourcies à 8 hex, 3_584 en MD5
 // complet) ; `?v=<empreinte>` dans assetUrl +13 octets. Mesure : scripts 2_250_632, total 4_702_088 (total inchangé).
-export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_251_000, imageBytes: 2_236_000 };
+// Captures de David du 28/11 (temple) : « Passage fermé. » non répété d'un geste à l'autre +214 octets (main.ts, ui.ts) ;
+// groupe replié sur Pestouille pendant l'énigme de blocs et dalles recalées sur leur case +317 (view.ts). Mesure :
+// scripts 2_251_283, total 4_702_739 (total inchangé).
+export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_251_300, imageBytes: 2_236_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 
