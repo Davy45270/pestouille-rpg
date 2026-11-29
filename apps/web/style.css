@@ -796,6 +796,8 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
     align-self: end;
     width: min(32rem, 100% - var(--tutoriel-largeur-max) - 4px);
 }
+/* Les commandes laissent aussi la place du volet replié : « Parler » était sous « Premiers pas » à l'auberge (29/11). */
+#panneau:has([data-tutoriel]:not([open])) #actions { max-width: calc(100% - var(--tutoriel-largeur-max) - 4px); }
 [data-tutoriel] summary { min-width: 44px; min-height: 44px; padding: 10px; cursor: pointer; touch-action: manipulation; }
 [data-tutoriel] ul { list-style: none; margin: 0; padding: 0 9px 6px; }
 [data-tutoriel] label { display: flex; gap: .4em; align-items: baseline; }

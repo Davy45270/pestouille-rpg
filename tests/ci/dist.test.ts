@@ -61,7 +61,10 @@ export function cspProblems(index: string): string[] {
 // Captures de David du 28/11 (temple) : « Passage fermé. » non répété d'un geste à l'autre +214 octets (main.ts, ui.ts) ;
 // groupe replié sur Pestouille pendant l'énigme de blocs et dalles recalées sur leur case +317 (view.ts). Mesure :
 // scripts 2_251_283, total 4_702_739 (total inchangé).
-export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_251_300, imageBytes: 2_236_000 };
+// Bord sud du village (28/11, bande vide vert sombre) : la forêt prolonge la carte au rendu, sans JSON ni image en plus ;
+// view.ts (sol et arbres sous la carte, marge sud) et le crochet de test basDecorSud : scripts +1_164 octets.
+// Mesure après #54 : scripts 2_252_432, total 4_703_888 (total inchangé).
+export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_252_500, imageBytes: 2_236_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 

@@ -318,6 +318,12 @@ export class GameView extends Phaser.Scene {
         return { x: hautGauche.x, y: hautGauche.y, width: basDroite.x - hautGauche.x, height: basDroite.y - hautGauche.y };
     }
 
+    /** Bas, dans le canevas, du décor dessiné du village (carte et forêt du sud) ; null hors du village. */
+    basDecorSudCanevas(): number | null {
+        if (!this.village || !this.village.sol.visible || !this.projection) return null;
+        return this.boiteCanevas({ x: 0, y: this.village.basDessine(), width: 0, height: 0 }).y;
+    }
+
     grilleCanevas() {
         const projection = this.projection;
         if (!projection) return null;
@@ -893,8 +899,38 @@ export class GameView extends Phaser.Scene {
             const lisiere = tileset.getTileTextureCoordinates(tableVillage.gids.lisiere) as { x: number; y: number };
             textureSol.add(LISIERE_VILLAGE, 0, lisiere.x, lisiere.y, tiled.tileWidth, tiled.tileHeight);
         }
-        const lisiereSud = this.add.tileSprite(0, tiled.heightInPixels, tiled.widthInPixels, tiled.tileHeight,
-            SOL_VILLAGE, LISIERE_VILLAGE).setOrigin(0).setDepth(-2);
+        // Sud de la carte (arbitrage du 28/11) : là où la caméra dépasse la dernière rangée, le sol de cette rangée se
+        // prolonge colonne par colonne (lisière, rivière) et sa forêt continue en quinconce. Ajouté au rendu, pour toute
+        // carte du village (source, générée, éditée, partagée) : le relief et sa taille ne changent pas.
+        const derniere = tiled.height - 1, cw = tiled.tileWidth, ch = tiled.tileHeight;
+        const gids = Array.from({ length: tiled.width }, (_, x) =>
+            tiled.getTileAt(x, derniere, true, 'sol')?.index ?? tableVillage.gids.lisiere);
+        const solSud = gids.map((gid, x) => {
+            const cadre = gid === tableVillage.gids.lisiere ? LISIERE_VILLAGE : `sol-${gid}`;
+            if (!textureSol.has(cadre)) {
+                const coin = tileset.getTileTextureCoordinates(gid) as { x: number; y: number };
+                textureSol.add(cadre, 0, coin.x, coin.y, cw, ch);
+            }
+            return this.add.tileSprite(x * cw, tiled.heightInPixels, cw, ch, SOL_VILLAGE, cadre).setOrigin(0).setDepth(-2);
+        });
+        const boisee = (x: number) => gids[x] === tableVillage.gids.lisiere && gids[x + 1] === tableVillage.gids.lisiere;
+        const foretSud: Phaser.GameObjects.Sprite[][] = [];
+        // Gardés d'un rendu à l'autre, arbres de la forêt créés à la demande compris.
+        const objets: Phaser.GameObjects.GameObject[] = [];
+        // Rangée r sous la carte : un arbre (32 px de haut, ancré en bas) couvre les rangées r - 1 et r ; le décalage
+        // alterne en partant de celui de la dernière rangée de la carte (arbres aux colonnes paires).
+        const boiser = (hauteur: number) => {
+            const rangees = hauteur > 0 ? Math.ceil(hauteur / ch) + 1 : 0;
+            for (let r = foretSud.length; r < rangees; r++) {
+                const y = tiled.heightInPixels + (r + 1) * ch;
+                const arbres = Array.from({ length: tiled.width }, (_, x) => x).filter(x => x % 2 === (r % 2 === 0 ? 1 : 0) && boisee(x))
+                    .map(x => this.add.sprite(x * cw + 2, y, cleDecorVillage('arbre')).setOrigin(0, 1).setDepth(y));
+                foretSud.push(arbres);
+                objets.push(...arbres);
+            }
+            foretSud.forEach((rangee, r) => rangee.forEach(arbre => arbre.setVisible(r < rangees)));
+            for (const sprite of solSud) sprite.setSize(cw, Math.max(1, hauteur)).setVisible(hauteur > 0);
+        };
         const pleins = (tiled.getObjectLayer('decors')?.objects ?? []).map(o => ({
             id: o.name,
             sprite: this.add.sprite(o.x ?? 0, o.y ?? 0, cleDecorVillage(o.name))
@@ -912,14 +948,16 @@ export class GameView extends Phaser.Scene {
             if (!this.reduced && this.anims.exists(animation)) sprite.play(animation);
             return { id: o.name, sprite, lieu: proprieteTiled(o, 'lieu'), locuteur: proprieteTiled(o, 'locuteur') };
         });
-        return { objets: [sol, lisiereSud, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite)],
-            sol, lisiereSud, pleins, habitants, reduced: this.reduced };
+        const basDessine = () => Math.max(tiled.heightInPixels, ...foretSud.flat().filter(a => a.visible).map(a => a.getBounds().bottom));
+        objets.push(sol, ...solSud, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite));
+        return { objets,
+            sol, solSud, foretSud, boiser, basDessine, pleins, habitants, reduced: this.reduced };
     }
 
     private mondeVillage(s: GameState, map: NonNullable<GameData['maps']>[string], tiled: Phaser.Tilemaps.Tilemap,
         position: GridPosition, action?: GameAction): void {
         this.village ??= this.dessinerVillage(tiled);
-        const { lisiereSud } = this.village;
+        const { boiser } = this.village;
         const projection = projectionVillage(tiled);
         this.projection = projection;
         const { bounds, point } = projection;
@@ -1017,6 +1055,9 @@ export class GameView extends Phaser.Scene {
                 onComplete: () => { if (!boucle) for (const { reposer } of membres) reposer(); }
             });
         } else places.forEach(positionner);
+        // Rangées boisées de la carte sous la dernière rangée jouable : elles passent déjà derrière la garde basse.
+        const derniereJouable = map.terrain.reduce((d, ligne, y) => ligne.includes('.') ? y : d, map.terrain.length - 1);
+        const fondSud = Math.max(0, bounds.height - (derniereJouable + 1) * projection.cellHeight);
         this.cameraFrame = () => {
             const locuteur = this.village?.habitants.find(({ locuteur, sprite }) =>
                 locuteur !== undefined && locuteur === this.locuteurCadre && sprite.visible)?.sprite;
@@ -1031,12 +1072,13 @@ export class GameView extends Phaser.Scene {
             const haut = cadre ? Math.floor(this.sommetCarte) : 0;
             camera.setViewport(0, haut, width, height - haut);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
-            // À la borne sud, le bord de la carte remonte au-dessus de la garde basse.
+            // À la borne sud, la dernière rangée jouable remonte au-dessus de la garde basse (et du dialogue) : la caméra
+            // descend sous la carte de ce qu'il faut, et la forêt du sud remplit cette marge.
             const basDialogue = locuteur ? this.basDialogue : 0;
-            const margeSud = Math.ceil(Math.max((Math.max(gardeBas, basDialogue) + (locuteur ? 2 * camera.zoom : 0)) / camera.zoom,
+            const margeSud = Math.ceil(Math.max((Math.max(gardeBas, basDialogue) + (locuteur ? 2 * camera.zoom : 0)) / camera.zoom - fondSud,
                 camera.displayHeight - bounds.height, 0));
             camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height + margeSud);
-            lisiereSud.setSize(bounds.width, Math.max(1, margeSud)).setVisible(margeSud > 0);
+            boiser(margeSud);
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
             decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
             decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;
