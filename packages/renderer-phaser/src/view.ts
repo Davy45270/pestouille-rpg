@@ -1062,14 +1062,14 @@ export class GameView extends Phaser.Scene {
             const locuteur = this.village?.habitants.find(({ locuteur, sprite }) =>
                 locuteur !== undefined && locuteur === this.locuteurCadre && sprite.visible)?.sprite;
             const { width, height } = this.scale.gameSize;
-            // Sur écran étroit, le décor commence sous le HUD et se poursuit derrière les commandes.
+            // Sur écran étroit, le décor passe sous le HUD translucide (décision du 30/11) et derrière les commandes.
             // Le suivi de la file garde pour cible la zone entre les gardes.
             const court = width * this.cssParPixel() < bounds.width * ZOOM_VILLAGE_CSS || height < 600;
             const gardeHaut = Math.ceil(this.margesHud.haut);
             const gardeBas = Math.ceil(this.margesHud.bas);
             const hauteurUtile = height - gardeHaut - gardeBas;
             const cadre = court && hauteurUtile >= 64;
-            const haut = cadre ? Math.floor(this.sommetCarte) : 0;
+            const haut = 0;
             camera.setViewport(0, haut, width, height - haut);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
             // À la borne sud, la dernière rangée jouable remonte au-dessus de la garde basse (et du dialogue) : la caméra
