@@ -64,7 +64,9 @@ for (const [largeur, hauteur] of FORMATS) {
         const basRangee = grille.haut + (derniereJouable + 1) * grille.hauteurCase;
         const hauts = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('#journal, #ouvrir-journal, [data-tutoriel], #actions:not(:empty)'))
             .filter(e => e.checkVisibility({ visibilityProperty: true }))
-            .map(e => e.getBoundingClientRect()).filter(b => b.width > 0 && b.height > 0).map(b => b.top));
+            .map(e => e.getBoundingClientRect()).filter(b => b.width > 0 && b.height > 0)
+            // HUD allégé (#50) : le bouton Journal est posé en haut, sous le Menu ; seul le HUD du bas borne la rangée.
+            .filter(b => b.top > innerHeight / 2).map(b => b.top));
         const plafond = Math.min(vue.height, ...hauts);
         expect(Math.round(basRangee), `bas de la rangée ${derniereJouable} sous le haut du HUD (${Math.round(plafond)})`).toBeLessThanOrEqual(Math.round(plafond));
     });
