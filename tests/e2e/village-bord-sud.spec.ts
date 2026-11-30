@@ -55,6 +55,9 @@ for (const [largeur, hauteur] of FORMATS) {
             await expect(body).toHaveAttribute('data-x', String(x));
         }
         await page.waitForTimeout(1_500);
+        // HUD allégé (#50) : le journal s'ouvre sur un message puis se replie seul après 4 s, et la caméra ne le compte
+        // pas dans ses marges (sinon elle sauterait à chaque pliage, camera-stable). On mesure le bord sud replié.
+        await expect(page.locator('#journal')).toHaveAttribute('data-replie', /.*/u, { timeout: 6_000 });
         const grille = (await page.evaluate(() => window.__PESTOUILLE_RPG_TEST__!.grilleEcran()))!;
         expect(grille, 'grille relevée').not.toBeNull();
 
