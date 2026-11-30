@@ -880,10 +880,14 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
    un contraste de 5,74:1 même sur une case blanche. */
 body:is([data-mode="exploration"], [data-mode="enigme"]) {
     --voile-hud: rgb(0 0 0 / 60%);
+    /* Décision du 30/11 : chaque texte sur une pastille opaque à 88 %, au plus juste ; le bandeau reste à 60 %. */
+    --pastille-hud: rgb(0 0 0 / 88%);
     :is([data-bandeau-lieu], #ouvrir-menus, #ouvrir-journal, #hud .membre, #hud .bourse) {
         color: white;
         background: var(--voile-hud);
     }
+    :is([data-bandeau-lieu], #hud .bourse > span) { background: var(--pastille-hud); }
+    #hud .bourse > span { padding-inline: 3px; border-radius: 4px; }
     #ouvrir-menus, #ouvrir-journal {
         width: 44px;
         height: 44px;
@@ -920,10 +924,13 @@ body:is([data-mode="exploration"], [data-mode="enigme"]) {
         display: block;
         grid-area: 2 / 1 / auto / -1;
         position: relative;
+        justify-self: center;
+        width: fit-content;
+        max-width: 100%;
         color: white;
-        background: var(--voile-hud);
+        background: var(--pastille-hud);
         /* Couvre la boîte typographique de Nunito sans ajouter de hauteur à la carte. */
-        box-shadow: 0 0 0 2px var(--voile-hud);
+        box-shadow: 0 0 0 2px var(--pastille-hud);
         text-align: center;
     }
     @media (max-width: 439px) {
