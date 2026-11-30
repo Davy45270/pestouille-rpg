@@ -948,16 +948,43 @@ export class GameView extends Phaser.Scene {
             if (!this.reduced && this.anims.exists(animation)) sprite.play(animation);
             return { id: o.name, sprite, lieu: proprieteTiled(o, 'lieu'), locuteur: proprieteTiled(o, 'locuteur') };
         });
+        // Nord de la carte (30/11, carte sous le HUD) : même prolongement au-dessus de la première rangée, pour que la
+        // caméra puisse descendre les premières rangées jouables sous le HUD sans laisser de bande vide.
+        const gidsNord = Array.from({ length: tiled.width }, (_, x) =>
+            tiled.getTileAt(x, 0, true, 'sol')?.index ?? tableVillage.gids.lisiere);
+        const solNord = gidsNord.map((gid, x) => {
+            const cadre = gid === tableVillage.gids.lisiere ? LISIERE_VILLAGE : `sol-${gid}`;
+            if (!textureSol.has(cadre)) {
+                const coin = tileset.getTileTextureCoordinates(gid) as { x: number; y: number };
+                textureSol.add(cadre, 0, coin.x, coin.y, cw, ch);
+            }
+            return this.add.tileSprite(x * cw, 0, cw, ch, SOL_VILLAGE, cadre).setOrigin(0).setDepth(-2).setVisible(false);
+        });
+        const boiseeNord = (x: number) => gidsNord[x] === tableVillage.gids.lisiere && gidsNord[x + 1] === tableVillage.gids.lisiere;
+        const foretNord: Phaser.GameObjects.Sprite[][] = [];
+        // Rangée r au-dessus de la carte : un arbre (32 px, ancré en bas) dont le pied est sur le bord nord - r rangées.
+        const boiserNord = (hauteur: number) => {
+            const rangees = hauteur > 0 ? Math.ceil(hauteur / ch) + 1 : 0;
+            for (let r = foretNord.length; r < rangees; r++) {
+                const y = -r * ch;
+                const arbres = Array.from({ length: tiled.width }, (_, x) => x).filter(x => x % 2 === (r % 2 === 0 ? 1 : 0) && boiseeNord(x))
+                    .map(x => this.add.sprite(x * cw + 2, y, cleDecorVillage('arbre')).setOrigin(0, 1).setDepth(y));
+                foretNord.push(arbres);
+                objets.push(...arbres);
+            }
+            foretNord.forEach((rangee, r) => rangee.forEach(arbre => arbre.setVisible(r < rangees)));
+            for (const sprite of solNord) sprite.setPosition(sprite.x, -Math.max(1, hauteur)).setSize(cw, Math.max(1, hauteur)).setVisible(hauteur > 0);
+        };
         const basDessine = () => Math.max(tiled.heightInPixels, ...foretSud.flat().filter(a => a.visible).map(a => a.getBounds().bottom));
-        objets.push(sol, ...solSud, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite));
+        objets.push(sol, ...solSud, ...solNord, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite));
         return { objets,
-            sol, solSud, foretSud, boiser, basDessine, pleins, habitants, reduced: this.reduced };
+            sol, solSud, foretSud, boiser, boiserNord, basDessine, pleins, habitants, reduced: this.reduced };
     }
 
     private mondeVillage(s: GameState, map: NonNullable<GameData['maps']>[string], tiled: Phaser.Tilemaps.Tilemap,
         position: GridPosition, action?: GameAction): void {
         this.village ??= this.dessinerVillage(tiled);
-        const { boiser } = this.village;
+        const { boiser, boiserNord } = this.village;
         const projection = projectionVillage(tiled);
         this.projection = projection;
         const { bounds, point } = projection;
@@ -1058,18 +1085,20 @@ export class GameView extends Phaser.Scene {
         // Rangées boisées de la carte sous la dernière rangée jouable : elles passent déjà derrière la garde basse.
         const derniereJouable = map.terrain.reduce((d, ligne, y) => ligne.includes('.') ? y : d, map.terrain.length - 1);
         const fondSud = Math.max(0, bounds.height - (derniereJouable + 1) * projection.cellHeight);
+        // Rangées boisées au-dessus de la première rangée jouable : elles passent déjà sous le HUD.
+        const fondNord = Math.max(0, map.terrain.findIndex(ligne => ligne.includes('.'))) * projection.cellHeight;
         this.cameraFrame = () => {
             const locuteur = this.village?.habitants.find(({ locuteur, sprite }) =>
                 locuteur !== undefined && locuteur === this.locuteurCadre && sprite.visible)?.sprite;
             const { width, height } = this.scale.gameSize;
-            // Sur écran étroit, le décor commence sous le HUD et se poursuit derrière les commandes.
+            // Sur écran étroit, le décor passe sous le HUD translucide (décision du 30/11) et derrière les commandes.
             // Le suivi de la file garde pour cible la zone entre les gardes.
             const court = width * this.cssParPixel() < bounds.width * ZOOM_VILLAGE_CSS || height < 600;
             const gardeHaut = Math.ceil(this.margesHud.haut);
             const gardeBas = Math.ceil(this.margesHud.bas);
             const hauteurUtile = height - gardeHaut - gardeBas;
             const cadre = court && hauteurUtile >= 64;
-            const haut = cadre ? Math.floor(this.sommetCarte) : 0;
+            const haut = 0;
             camera.setViewport(0, haut, width, height - haut);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
             // À la borne sud, la dernière rangée jouable remonte au-dessus de la garde basse (et du dialogue) : la caméra
@@ -1077,8 +1106,12 @@ export class GameView extends Phaser.Scene {
             const basDialogue = locuteur ? this.basDialogue : 0;
             const margeSud = Math.ceil(Math.max((Math.max(gardeBas, basDialogue) + (locuteur ? 2 * camera.zoom : 0)) / camera.zoom - fondSud,
                 camera.displayHeight - bounds.height, 0));
-            camera.setBounds(bounds.left, bounds.top, bounds.width, bounds.height + margeSud);
+            // Sur téléphone, la carte passe sous le HUD (30/11) : à la borne nord, la caméra monte au-dessus de la carte de ce
+            // qu'il faut pour que la première rangée jouable sorte de la garde haute, et la forêt du nord remplit la marge.
+            const margeNord = cadre ? Math.ceil(Math.max(gardeHaut / camera.zoom - fondNord, 0)) : 0;
+            camera.setBounds(bounds.left, bounds.top - margeNord, bounds.width, bounds.height + margeSud + margeNord);
             boiser(margeSud);
+            boiserNord(margeNord);
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
             decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
             decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;
