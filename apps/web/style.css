@@ -175,7 +175,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 }
 .cadre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 :root[data-contraste="true"] .cadre { opacity: .25; }
-#journal:empty { display: none; }
+body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none; }
 #combattants {
     position: absolute;
     z-index: 2;
@@ -261,7 +261,7 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
 #hud[data-replie] .replier-groupe::after { content: '+'; }
 #hud[data-replie] { width: min(calc(var(--membres, 4) * 48px), 100% - var(--gauche) - var(--droite)); }
 #hud[data-replie] .membre { min-height: 44px; place-items: center; align-content: center; }
-#hud[data-replie] .membre > div { display: none; }
+#hud[data-replie] .membre > :is(strong, div) { display: none; }
 #hud[data-replie] .membre > .illustration:not(.cadre) { width: 30px; height: 30px; }
 .jauge {
     display: grid;
@@ -875,3 +875,106 @@ button:focus { box-shadow: inset 0 0 0 2px var(--or); }
    26/11, sha b6b7ae4 : texte minuscule en 1280×800), mais seulement pour ses paroles, ses choix et « Fermer ». Le
    portrait reste borné en hauteur d'écran (--hauteur-portrait), sinon le panneau dépasserait la moitié de l'écran. */
 .parchemin-dialogue, .choix-dialogue, #fiche[data-ecran="dialogue"] > button { zoom: var(--echelle-ui, 1); }
+
+/* Exploration : l'en-tête reste posé sur la carte. Blanc sur noir à 60 % garde
+   un contraste de 5,74:1 même sur une case blanche. */
+body:is([data-mode="exploration"], [data-mode="enigme"]) {
+    --voile-hud: rgb(0 0 0 / 60%);
+    /* Décision du 30/11 : chaque texte sur une pastille opaque à 88 %, au plus juste ; le bandeau reste à 60 %. */
+    --pastille-hud: rgb(0 0 0 / 88%);
+    :is([data-bandeau-lieu], #ouvrir-menus, #ouvrir-journal, #hud .membre, #hud .bourse) {
+        color: white;
+        background: var(--voile-hud);
+    }
+    :is([data-bandeau-lieu], #hud .bourse > span) { background: var(--pastille-hud); }
+    #hud .bourse > span { padding-inline: 3px; border-radius: 4px; }
+    #ouvrir-menus, #ouvrir-journal {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+    }
+    #ouvrir-menus { flex: none; border-radius: 50%; }
+    #ouvrir-menus > .libelle-menu { display: none; }
+    #ouvrir-menus .illustration { width: 24px; }
+    #ouvrir-journal { position: absolute; top: 48px; right: 0; font-size: 1.25rem; }
+    #hud {
+        top: calc(var(--haut) + 42px);
+        max-width: calc(100% - var(--gauche) - var(--droite) - 48px);
+    }
+    #hud .cadre { display: none; }
+    #hud[data-replie] { width: min(calc(var(--membres, 4) * 9rem), 100% - var(--gauche) - var(--droite)); }
+    #hud .membre {
+        min-height: 32px;
+        grid-template-columns: 12px minmax(0, 1fr);
+        align-content: center;
+        align-items: center;
+        justify-items: stretch;
+        /* 3 px entre jauges et nom : la boîte des glyphes (≈ 19 px pour 17 px de ligne) ne doit pas toucher la jauge. */
+        gap: 3px 3px;
+        padding: 0 2px;
+    }
+    #hud .membre > .illustration:not(.cadre) {
+        width: 12px;
+        height: 12px;
+        margin: 0;
+    }
+    #hud .membre > strong {
+        display: block;
+        grid-area: 2 / 1 / auto / -1;
+        position: relative;
+        justify-self: center;
+        width: fit-content;
+        max-width: 100%;
+        color: white;
+        background: var(--pastille-hud);
+        /* Couvre la boîte typographique de Nunito sans ajouter de hauteur à la carte. */
+        box-shadow: 0 0 0 2px var(--pastille-hud);
+        text-align: center;
+    }
+    @media (max-width: 439px) {
+        #hud .membre > strong { font-weight: normal; letter-spacing: -.03em; }
+    }
+    @media (max-width: 379px) {
+        #hud .membre > strong { letter-spacing: -.06em; }
+    }
+    #hud[data-replie] .membre > div {
+        display: grid;
+        grid-area: 1 / 2;
+        gap: 3px;
+        margin-right: 10px;
+    }
+    #hud[data-replie] .membre .jauge > span:first-child { display: none; }
+    #hud[data-replie] .jauge { grid-template-columns: minmax(0, 1fr); }
+    #hud:not([data-replie]) .membre > div {
+        position: absolute;
+        inset: calc(100% + 26px) 0 auto;
+        padding: 4px 2px;
+        border-radius: 6px;
+        background: var(--voile-hud);
+    }
+    #hud .replier-groupe { inset: 0 0 auto; min-height: max(44px, 100%); }
+    #hud .bourse {
+        top: calc(100% + 2px);
+        min-height: 22px;
+        padding-block: 0;
+        flex-wrap: nowrap;
+    }
+    #hud .bourse .illustration { max-height: 22px; object-fit: contain; }
+    #hud .bourse span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #journal:not([data-replie]) { min-height: 44px; }
+}
+/* Une boîte nulle et découpée préserve la région d'annonces et son historique. */
+body:not([data-mode="combat"], [data-mode="fin"]) #journal[data-replie] {
+    position: absolute;
+    max-width: 0;
+    height: 0;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+#jeu:has(#fiche:is([data-ecran="dialogue"], [data-ecran="carte"], [data-modale]):not([hidden])) #ouvrir-journal {
+    visibility: hidden;
+}

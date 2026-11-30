@@ -130,27 +130,39 @@ function poserGardes(): void {
         return new DOMRect(r.left, r.bottom - haut, r.width, haut);
     });
     const zone = gardes.getBoundingClientRect();
-    const rects: { left: number; right: number; top: number; bottom: number }[] = [];
+    // `journal` : le volet du journal, replié de lui-même après 4 s ; garde tactile tant qu'il est ouvert, mais jamais
+    // compté dans les marges de la caméra, qui sinon sauterait à chaque pliage (camera-stable, 28 px en 390×844).
+    const rects: { left: number; right: number; top: number; bottom: number; journal?: boolean }[] = [];
+    const margeCamera: { top: number; bottom: number }[] = [];
     let sommetCarte = 0;
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
-        const entete = union(boites('#entete')), hud = union(boites('#hud')), bas = union([...boites('#actions:not(:empty), [data-tutoriel]'), ...journalReserve()]);
+        const entete = union(boites('#entete')), hud = union(boites('#hud'));
+        const basSansJournal = union(boites('#actions:not(:empty), [data-tutoriel]'));
+        const bas = union([...boites('#actions:not(:empty), [data-tutoriel]'), ...journalReserve()]);
+        // Repliable seulement en exploration et en énigme, avec son bouton ; sinon il est permanent et la caméra l'évite.
+        const repliable = document.body.dataset.mode !== 'fin' && boites('#ouvrir-journal').length > 0;
         sommetCarte = Math.max(zone.top, entete?.bottom ?? zone.top, hud?.bottom ?? zone.top,
             ...boites('#hud .bourse').map(b => b.bottom)) - zone.top;
         if (entete) rects.push({ ...entete, top: zone.top });
         if (hud) rects.push({ ...hud, top: Math.min(hud.top, entete?.bottom ?? hud.top) });
-        if (bas) rects.push({ ...bas, bottom: zone.bottom });
+        // La garde du bas reste une bande pleine (journal compris) ; la caméra, elle, ne voit que la bande sans journal.
+        if (bas) rects.push({ ...bas, bottom: zone.bottom, journal: repliable });
+        if (repliable && basSansJournal) margeCamera.push({ ...basSansJournal, bottom: zone.bottom });
         // Le résumé du volet « Premiers pas » est un bouton : Chromium y attire un toucher voisin, comme vers les autres.
         // Le journal aussi (mesuré le 24/11 en 412×488, polices de la CI : un toucher 4 px au-dessus de son bord partait
         // au journal, et la case visée ne répondait pas).
-        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary, #journal')) {
+        for (const b of boites('#entete button, #hud button, #actions button, [data-tutoriel] summary')) {
             rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON });
+        }
+        for (const b of boites('#journal')) {
+            rects.push({ left: b.left - MARGE_BOUTON, right: b.right + MARGE_BOUTON, top: b.top - MARGE_BOUTON, bottom: b.bottom + MARGE_BOUTON, journal: repliable });
         }
     }
     const milieu = zone.top + zone.height / 2;
     const enHaut = rects.filter(r => r.top + r.bottom < 2 * milieu), enBas = rects.filter(r => r.top + r.bottom >= 2 * milieu);
     const haut = Math.max(0, ...enHaut.map(r => r.bottom - zone.top));
-    const bas = Math.max(0, ...enBas.map(r => zone.bottom - r.top));
+    const bas = Math.max(0, ...[...enBas.filter(r => !r.journal), ...margeCamera].map(r => zone.bottom - r.top));
     // Bornées à la zone de jeu : une garde qui déborderait agrandirait la page (défilement, bande vide).
     for (const r of rects) {
         r.left = Math.max(r.left, zone.left); r.right = Math.min(r.right, zone.right);

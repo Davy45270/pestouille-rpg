@@ -171,9 +171,24 @@ for (const [width, height, projet] of formats) {
             // E2 : le décor non couvert par le lieu, le menu, le groupe et les commandes.
             const couvert = await couverture(page, scene);
             expect(couvert, 'part de la scène couverte').toBeLessThanOrEqual(.30);
+            expect(new Set(fiches.map(fiche => fiche.y)).size, 'les quatre portraits sur une rangée').toBe(1);
+            const jauges = page.getByRole('progressbar', { name: / — (PV|PM)$/ });
+            await expect(jauges).toHaveCount(8);
+            for (const jauge of await jauges.all()) {
+                await expect(jauge).toBeVisible();
+                await expect(jauge).toHaveAttribute('aria-valuenow', /^\d+$/);
+                await expect(jauge).toHaveAttribute('aria-valuemax', /^[1-9]\d*$/);
+            }
+            const details = page.getByRole('button', { name: 'Détails du groupe' });
+            await expect(details).toHaveAttribute('aria-expanded', 'false');
+            await details.click();
+            await expect(details).toHaveAttribute('aria-expanded', 'true');
             const textes = await page.locator('#hud .membre :is(strong, .niveau, .jauge > span:first-child, .jauge-max):visible')
                 .evaluateAll(els => els.map(el => parseFloat(getComputedStyle(el).fontSize)));
+            expect(textes.length).toBeGreaterThanOrEqual(12);
             expect(Math.min(...textes)).toBeGreaterThanOrEqual(16);
+            await details.click();
+            await expect(details).toHaveAttribute('aria-expanded', 'false');
             const cibles = await Promise.all((await page.locator('#actions button:visible, #entete button:visible').all()).map(boite));
             expect(Math.min(...cibles.flatMap(cible => [cible.width, cible.height]))).toBeGreaterThanOrEqual(44);
             expect(heros).toHaveLength(4);

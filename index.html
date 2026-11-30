@@ -20,7 +20,8 @@
     <section id="jeu" aria-label="Partie">
       <header id="entete" hidden>
         <h1 data-bandeau-lieu></h1>
-        <button type="button" id="ouvrir-menus" aria-label="Menu" aria-controls="menus" aria-expanded="false">Menu</button>
+        <button type="button" id="ouvrir-menus" aria-label="Menu" aria-controls="menus" aria-expanded="false"><span class="libelle-menu">Menu</span></button>
+        <button type="button" id="ouvrir-journal" aria-label="Journal" aria-controls="journal" aria-expanded="false" hidden>▤</button>
         <nav id="menus" aria-label="Menu du jeu" hidden></nav>
       </header>
       <div id="panneau">
@@ -33,7 +34,7 @@
         </div>
         <div id="bas-interface">
           <div id="actions" hidden></div>
-          <div id="journal" role="log" aria-label="Journal de l’aventure" tabindex="0" aria-live="polite" hidden></div>
+          <div id="journal" role="log" aria-label="Journal de l’aventure" tabindex="-1" aria-live="polite" data-replie></div>
         </div>
         <div id="aide"></div>
         <p id="etat-sauvegarde" role="status" hidden></p>

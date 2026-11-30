@@ -205,10 +205,15 @@ test('[D7] Fermer reste à la taille de son contenu sur la fin de quête', async
 });
 
 test('[D8] seules des lignes entières sont visibles dans le journal d’exploration', async ({ page }) => {
+    await page.clock.install();
     for (const format of formats) {
         await page.setViewportSize(format);
         await ouvrir(page, ecran('foret'));
         const journal = page.locator('#journal');
+        await expect(journal.locator('p').first()).toBeAttached();
+        await page.clock.fastForward(4_100);
+        await expect(journal).toBeHidden();
+        await page.getByRole('button', { name: 'Journal', exact: true }).click();
         await expect(journal).toBeVisible();
         const lignes = await journal.evaluate(el => {
             const cadre = el.getBoundingClientRect();

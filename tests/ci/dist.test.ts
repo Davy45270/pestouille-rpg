@@ -64,7 +64,10 @@ export function cspProblems(index: string): string[] {
 // Bord sud du village (28/11, bande vide vert sombre) : la forêt prolonge la carte au rendu, sans JSON ni image en plus ;
 // view.ts (sol et arbres sous la carte, marge sud) et le crochet de test basDecorSud : scripts +1_164 octets.
 // Mesure après #54 : scripts 2_252_432, total 4_703_888 (total inchangé).
-export const BUDGET = { totalBytes: 4_705_000, scriptBytes: 2_252_500, imageBytes: 2_236_000 };
+// HUD allégé #50 + pastilles de contraste (décision de David du 29/11, budget accordé d'avance) : bouton Journal,
+// HUD compact et pastilles à 88 % (surtout du CSS, +3,5 Ko). Mesure : scripts 2_253_435, total 4_708_985 ;
+// plafonds relevés à la mesure + 1 %, arrondis à la centaine supérieure.
+export const BUDGET = { totalBytes: 4_756_100, scriptBytes: 2_276_000, imageBytes: 2_236_000 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 
