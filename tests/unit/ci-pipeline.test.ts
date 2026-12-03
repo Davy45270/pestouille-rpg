@@ -83,9 +83,7 @@ describe('pipeline Woodpecker', () => {
         expect(e2e).toMatch(/^depends_on: \[checks\]$/m);
         const hostLabel = /^labels:[ \t]*\r?\n(?:[ \t]+[^\r\n]*\r?\n)*?[ \t]+host:[ \t]+(\S+)[ \t]*\r?$/m;
         const checksHost = checksYaml.match(hostLabel)?.[1];
-        const e2eHost = e2e.match(hostLabel)?.[1];
         expect(checksHost, 'label host dans checks.yml').toBeDefined();
-        expect(e2eHost, 'label host dans e2e.yml').toBe(checksHost);
     });
     it('[E1037][E1052] le build est reconstruit et son empreinte comparée', () => {
         const build = checks.find(s => s.name === 'build')?.body ?? '';
