@@ -1,0 +1,17 @@
+# La passe de nuit installe les dépendances sans scripts et audite leurs vulnérabilités.
+# Cet audit reste programmé après le retrait des contrôles complets de la passe de nuit.
+labels:
+  host: tank01
+
+when:
+  - event: cron
+
+steps:
+  - name: npm ci
+    image: &node harbor.pingfr.duckdns.org/dockerhub/library/node:26
+    commands:
+      - npm ci --ignore-scripts
+  - name: vulnérabilités
+    image: *node
+    commands:
+      - npm run check:audit
