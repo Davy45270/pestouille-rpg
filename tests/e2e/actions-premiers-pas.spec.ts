@@ -1,4 +1,4 @@
-// Passe tank01 du 29/11 (bord sud du village, 360×569 au doigt) : à l'auberge, le résumé replié « Premiers pas »
+// Passe sur la CI du 29/11 (bord sud du village, 360×569 au doigt) : à l'auberge, le résumé replié « Premiers pas »
 // recouvrait le bouton « Parler » : le toucher tombait sur le résumé et le dialogue ne s'ouvrait jamais.
 // Exigence : aucun bouton de #actions n'est recouvert par le volet Premiers pas, et « Parler » ouvre le dialogue.
 import { expect, test } from '@playwright/test';

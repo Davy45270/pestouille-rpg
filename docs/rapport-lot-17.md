@@ -1,6 +1,6 @@
 # Lot 17 — Lisibilité et stabilité des écrans
 
-Les noms, niveaux, PV et PM ont une plaque opaque bleu nuit. Le HUD, les plaques de combat, la fiche et les commandes ont chacun leur espace. La scène passe aux dimensions de la partie dès la sortie du titre et la preuve de marche relève la pose au moment où la coordonnée change. Le rejeu visuel et la régénération des six références restent à faire sur tank01.
+Les noms, niveaux, PV et PM ont une plaque opaque bleu nuit. Le HUD, les plaques de combat, la fiche et les commandes ont chacun leur espace. La scène passe aux dimensions de la partie dès la sortie du titre et la preuve de marche relève la pose au moment où la coordonnée change. Le rejeu visuel et la régénération des six références restent à faire sur la machine de CI.
 
 ## Contraste
 
@@ -26,7 +26,7 @@ Pour chaque canal sRGB normalisé `c`, la conversion vaut `c/12,92` jusqu’à `
 | Alerte or sur panneau ou fond | `#fde39b` / `#0e2135` ou `#131f33` | 0,781874 / 0,014381 ou 0,013574 | **12,92 à 13,09:1** |
 | Option contraste renforcé, encre blanche ou or sur noir | `#ffffff` ou `#fde39b` / `#000000` | 1 ou 0,781874 / 0 | **16,64 à 21,00:1** |
 
-Les couples listés dépassent 4,5:1. Ces calculs qualifient les aplats CSS. La capture sur tank01 doit confirmer que les rectangles échantillonnés sont bien couverts sur les deux projets.
+Les couples listés dépassent 4,5:1. Ces calculs qualifient les aplats CSS. La capture sur la machine de CI doit confirmer que les rectangles échantillonnés sont bien couverts sur les deux projets.
 
 ## Image au repos
 
@@ -38,7 +38,7 @@ Le rendu resynchronise la taille de son parent avant de reconstruire la scène. 
 
 La preuve attend le village rejoué, les atlas et les polices, impose le mouvement réduit, joint la capture de la page entière et compare à 1 % de pixels divergents au maximum. Elle vérifie désormais aussi que la page tient dans le viewport. Le relevé indique des anciennes hauteurs de 1039, 1074 et 1127 px pour des captures actuelles de 844, 740 et 800 px. La comparaison pleine page reste adaptée aux trois formats, y compris au bureau.
 
-Les six fichiers suivants sont à régénérer sur tank01, dans `tests/e2e/preuves-rendu.spec.ts-snapshots/`.
+Les six fichiers suivants sont à régénérer sur la machine de CI, dans `tests/e2e/preuves-rendu.spec.ts-snapshots/`.
 
 | Taille | Clavier | Tactile |
 |---|---|---|
@@ -46,7 +46,7 @@ Les six fichiers suivants sont à régénérer sur tank01, dans `tests/e2e/preuv
 | 360 × 740 | `scene-test-360x740-clavier-linux.png` | `scene-test-360x740-tactile-linux.png` |
 | 1280 × 800 | `scene-test-1280x800-clavier-linux.png` | `scene-test-1280x800-tactile-linux.png` |
 
-Sur tank01, après le build, la mise à jour peut cibler ces six comparaisons avec `npx playwright test tests/e2e/preuves-rendu.spec.ts --grep 'capture archivée' --update-snapshots`. Inspecter les six images puis relancer la spec en comparaison ordinaire.
+Sur la machine de CI, après le build, la mise à jour peut cibler ces six comparaisons avec `npx playwright test tests/e2e/preuves-rendu.spec.ts --grep 'capture archivée' --update-snapshots`. Inspecter les six images puis relancer la spec en comparaison ordinaire.
 
 ## Marche de Pestouille
 
@@ -58,9 +58,9 @@ Le test arme désormais un observateur DOM avant d’envoyer la touche ou le tou
 
 - `npx vitest run tests/unit/brand-guard.test.ts tests/unit/docs.test.ts tests/unit/grid-exploration.test.ts tests/unit/lot13-regles.test.ts tests/unit/web-assets.test.ts` · 41 tests réussis.
 - `npm run typecheck`, `npm run lint`, `npm run build` et `git diff --check` réussis. Le build émet un avertissement de taille du bloc JavaScript.
-- Collecte Playwright avec `--list` · 168 cas dans six specs ciblées, sans ouvrir de navigateur. Les captures et le résultat des tests e2e restent à vérifier sur tank01.
+- Collecte Playwright avec `--list` · 168 cas dans six specs ciblées, sans ouvrir de navigateur. Les captures et le résultat des tests e2e restent à vérifier sur la machine de CI.
 
-À rejouer sur tank01, pour les projets clavier et tactile.
+À rejouer sur la machine de CI, pour les projets clavier et tactile.
 
 - `tests/e2e/accessibilite.spec.ts`, `tests/e2e/preuves-rendu.spec.ts`, `tests/e2e/pestouille-directions.spec.ts` pour les corrections demandées.
 - `tests/e2e/ecrans.spec.ts` et `tests/e2e/parcours.spec.ts` pour la place disponible, les fiches et le parcours.

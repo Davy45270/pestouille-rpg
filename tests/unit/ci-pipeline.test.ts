@@ -15,7 +15,8 @@ export function steps(yaml: string): Step[] {
         return { name: first.trim(), body, commands };
     });
 }
-const checks = steps(readFileSync('.woodpecker/checks.yml', 'utf8'));
+const checksYaml = readFileSync('.woodpecker/checks.yml', 'utf8');
+const checks = steps(checksYaml);
 const e2e = readFileSync('.woodpecker/e2e.yml', 'utf8');
 const scripts = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts;
 const index = (pattern: RegExp): number => checks.findIndex(s => s.commands.some(c => pattern.test(c)));
@@ -75,13 +76,16 @@ describe('pipeline Woodpecker', () => {
         for (const f of readdirSync('tests/e2e').filter(n => n.endsWith('.ts'))) expect(readFileSync(`tests/e2e/${f}`, 'utf8'), f).not.toMatch(/bypassCSP\s*:\s*true|addStyleTag|addScriptTag/);
     });
     it('[E910][E238] une porte rouge rend le pipeline rouge : aucun échec ignoré, les e2e attendent les contrôles', () => {
-        const all = readFileSync('.woodpecker/checks.yml', 'utf8');
-        expect(all).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e/);
+        expect(checksYaml).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e/);
         // Après npm ci, chaque étape tourne même si une précédente a échoué : le verdict de chaque porte reste visible.
         for (const s of checks.slice(1)) expect(s.body, s.name).toMatch(/when: \*toujours|when: &toujours/);
-        expect(all).toMatch(/when: &toujours\n\s+- status: \[success, failure\]/);
+        expect(checksYaml).toMatch(/when: &toujours\n\s+- status: \[success, failure\]/);
         expect(e2e).toMatch(/^depends_on: \[checks\]$/m);
-        expect(all).toMatch(/^labels:\n\s+host: tank01$/m);
+        const hostLabel = /^labels:[ \t]*\r?\n(?:[ \t]+[^\r\n]*\r?\n)*?[ \t]+host:[ \t]+(\S+)[ \t]*\r?$/m;
+        const checksHost = checksYaml.match(hostLabel)?.[1];
+        const e2eHost = e2e.match(hostLabel)?.[1];
+        expect(checksHost, 'label host dans checks.yml').toBeDefined();
+        expect(e2eHost, 'label host dans e2e.yml').toBe(checksHost);
     });
     it('[E1037][E1052] le build est reconstruit et son empreinte comparée', () => {
         const build = checks.find(s => s.name === 'build')?.body ?? '';
@@ -93,10 +97,15 @@ describe('pipeline Woodpecker', () => {
         expect(secrets).toMatch(/gitleaks dir sbom/);
         expect(secrets).toMatch(/gitleaks dir dist/);
         expect(secrets).toMatch(/cp "\$\(command -v gitleaks\)" \.tools\/gitleaks/);
-        expect(checks.find(s => s.name === 'secrets')?.body).toMatch(/image: harbor\.pingfr\.duckdns\.org\/dockerhub\/zricethezav\/gitleaks:v8\.30\.1/);
+        const nodeRegistry = checksYaml
+            .match(/^ {4}image: &node ([^/\s]+)\/dockerhub\/library\/node:26[ \t]*\r?$/m)?.[1];
+        expect(nodeRegistry, 'registre de l’image node').toBeDefined();
+        const secretsImage = checks.find(s => s.name === 'secrets')?.body
+            .match(/^ {4}image: (\S+)[ \t]*\r?$/m)?.[1];
+        expect(secretsImage).toBe(`${nodeRegistry}/dockerhub/zricethezav/gitleaks:v8.30.1`);
         expect(checks.find(s => s.name === 'secrets, contre-épreuve')?.commands).toEqual(['GITLEAKS_BIN=.tools/gitleaks npm run test:ci -- tests/ci/secrets.test.ts']);
         // La CI des jeux est locale : aucune étape ne télécharge depuis github.com.
-        expect(readFileSync('.woodpecker/checks.yml', 'utf8')).not.toMatch(/github\.com|gitleaks-install/);
+        expect(checksYaml).not.toMatch(/github\.com|gitleaks-install/);
         expect(scripts['hooks:install']).toBe('git config core.hooksPath .githooks');
         expect(readFileSync('.githooks/pre-commit', 'utf8')).toMatch(/git --pre-commit --staged --redact/);
     });
