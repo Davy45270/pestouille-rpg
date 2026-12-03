@@ -2,7 +2,7 @@
 
 ## Causes et corrections
 
-Les cinq fichiers en échec sur tank01 ont reproduit les six échecs en local à `2dd8a46`.
+Les cinq fichiers en échec sur la CI ont reproduit les six échecs en local à `2dd8a46`.
 
 | Échec | Cause | Correction |
 | --- | --- | --- |
