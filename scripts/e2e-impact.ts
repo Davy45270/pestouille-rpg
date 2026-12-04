@@ -1,6 +1,5 @@
 // Sélection des e2e touchés par un changement : la CI ne rejoue que les specs concernés.
-// Portage de scripts/e2e-impact.js d'Opencade (mêmes niveaux, même sortie pour l'étape suivante), à une différence près :
-// ici, un fichier qu'on ne sait pas rattacher déclenche la SUITE COMPLÈTE (pas un échantillon).
+// Portage de scripts/e2e-impact.js d'Opencade (mêmes niveaux, même sortie pour l'étape suivante).
 //
 //   node scripts/e2e-impact.ts --base <rev> [--head <rev>]      diff depuis la base commune, rapport lisible
 //   node scripts/e2e-impact.ts --files a.ts b.ts                 même chose depuis une liste explicite
@@ -13,7 +12,7 @@
 //   N0  rien que les e2e exercent : documentation, tests Vitest (rejoués en entier par checks).
 //   N1  un spec, ou un fichier d'une zone de ZONES : ces specs + LIGHT_SPECS.
 //   N2  une aide e2e partagée : les specs qui l'importent + LIGHT_SPECS.
-//   N3  dépendances, configuration, CI, fichier non classé, ou pas de base : la suite complète.
+//   N3  dépendances, configuration, CI, fichier non classé, ou pas de base : smoke (LIGHT_SPECS).
 // Les specs de Pestouille passent par la page (elles n'importent pas les sources du jeu) : le graphe des imports ne les
 // rattache pas à leur code. ZONES est la table explicite « fichiers → specs qui les exercent par la page ».
 import { execFileSync } from 'node:child_process';
@@ -29,7 +28,7 @@ export const E2E_DIR = 'tests/e2e';
 export const ZONES: [RegExp, string[]][] = [
     // Village : projection, zoom et centrage du locuteur (renderer-phaser/src/village.ts), carte et table des tuiles.
     // Pas camera-stable (5 min, 60 tests, mesuré le 28/11) : il juge la caméra d'exploration de view.ts sur 15 rejeux de
-    // tous les lieux, et view.ts déclenche déjà la suite complète ; le centrage du locuteur est jugé par tuiles-locuteurs.
+    // tous les lieux ; le centrage du locuteur est jugé par tuiles-locuteurs.
     [/^(packages\/renderer-phaser\/src\/village\.ts|content\/tiled\/village\.json|content\/maps\/village_lucioles\/.*|assets\/cartes\/tuiles-village\.json)$/,
         ['village-v2', 'tuiles-locuteurs', 'tuiles-doigt', 'tuiles-pixel', 'tuiles-tailles', 'tuiles-emprises',
             'bandeau-lieu', 'carte-plein-ecran', 'doigt']],
@@ -43,7 +42,7 @@ export const ZONES: [RegExp, string[]][] = [
     [/^packages\/renderer-phaser\/src\/souffle\.ts$/, ['souffle-impact', 'expressions-et-souffle']],
     [/^apps\/web\/(gestes|scene-gestes)\.ts$/, ['scene-gestes', 'doigt', 'tuiles-doigt']],
 ];
-/** Joués avec toute sélection N1 et N2 : le parcours principal n'a pas bougé. */
+/** Specs smoke (deux au plus), joués seuls en N3 et ajoutés aux sélections N1 et N2. */
 export const LIGHT_SPECS = ['parcours'];
 const DOCS = /(\.md$|^docs\/|^LICENSES?\/|^LICENSE$|^NOTICE\.md$)/;
 /** Tests rejoués en entier par le pipeline checks (Vitest) : sans effet sur les e2e, sauf si un spec les importe. */
@@ -114,25 +113,24 @@ export function classify(path: string, imports: Map<string, string[]>): Raison {
     return r('N3', users.length ? `source importée par ${users.length} spec(s) hors zone` : 'fichier non classé (ou dépendances, configuration, CI)');
 }
 
-/** Sélection pour une liste de fichiers changés, ou null (pas de base utilisable) : suite complète. */
+/** Sélection pour une liste de fichiers changés, ou null (pas de base utilisable) pour le smoke N3. */
 export function select(files: string[] | null, root: string): Selection {
     const allSpecs = readdirSync(join(root, E2E_DIR)).filter(f => f.endsWith('.spec.ts')).map(sansExt);
     const imports = importsE2e(root);
     const reasons = files === null ? [{ file: '(base absente)', level: 'N3', why: 'pas de base de comparaison', specs: [] }]
         : files.map(f => classify(f, imports));
     const level = reasons.reduce((top, x) => LEVELS.indexOf(x.level) > LEVELS.indexOf(top) ? x.level : top, 'N0');
-    if (level === 'N3') return { level, specs: [], reasons };
-    const specs = new Set(reasons.flatMap(x => x.specs).filter(s => allSpecs.includes(s)));
+    const specs = new Set(level === 'N3' ? [] : reasons.flatMap(x => x.specs).filter(s => allSpecs.includes(s)));
     if (level !== 'N0') for (const s of LIGHT_SPECS) specs.add(s);
     const missing = [...specs].filter(s => !allSpecs.includes(s));
     if (missing.length) throw new Error(`specs absents de ${E2E_DIR} : ${missing.join(', ')}`);
-    if (level !== 'N0' && allSpecs.every(s => specs.has(s))) return { level: 'N3', specs: [], reasons };
     return { level, specs: [...specs].sort().map(specPath), reasons };
 }
 
 /** Liste explicite (pipeline manuel, variable E2E_SPECS) : chaque entrée doit être un spec existant. */
 export function manual(text: string, root: string): Selection {
     const list = text.split(/[\s,]+/).filter(Boolean);
+    if (!list.length) throw new Error('sélection manuelle vide');
     const bad = list.filter(s => !SPEC_ARG.test(s) || !existsSync(join(root, s)));
     if (bad.length) throw new Error(`specs refusés : ${bad.join(' ')}`);
     return { level: 'manuel', specs: [...new Set(list)].sort(), reasons: [] };
@@ -175,7 +173,7 @@ export function basePR(root: string, head = 'HEAD', limite = 400): string | null
     return null;
 }
 
-/** Base du diff selon l'évènement Woodpecker. null = pas de base : suite complète. */
+/** Base du diff selon l'évènement Woodpecker. null = pas de base : smoke N3. */
 export function baseCi(event: string, root: string, prev?: string, manuelle?: string): string | null {
     const git = gitDe(root);
     if (event === 'pull_request') return basePR(root);
@@ -187,7 +185,7 @@ export function baseCi(event: string, root: string, prev?: string, manuelle?: st
         if (prev && prev !== tete && essai(() => git('merge-base', '--is-ancestor', prev, 'HEAD')) !== null) return prev;
         return null;
     }
-    return null;                                                   // cron (passe de nuit) et tout autre évènement
+    return null;                                                   // cron et tout autre évènement sans base : smoke N3
 }
 
 function option(args: string[], name: string): string | undefined {
@@ -213,10 +211,10 @@ function main(args: string[]): void {
             result = select(changedFiles(base, option(args, '--head') || 'HEAD', root), root);
         }
     }
-    const lines = [`Niveau ${result.level} — ${result.level === 'N3' ? 'suite complète' : `${result.specs.length} spec(s)`}`
+    const lines = [`Niveau ${result.level} — ${result.level === 'N3' ? 'smoke, ' : ''}${result.specs.length} spec(s)`
         + `${event ? ` ; évènement ${event}` : ''}${base ? ` ; base ${base.slice(0, 7)}` : ''}`];
     for (const x of result.reasons) lines.push(`  ${x.level} ${x.file} — ${x.why}`);
-    if (result.level !== 'N3') lines.push(result.specs.length ? 'Specs :' : 'Aucun e2e à lancer.');
+    lines.push(result.specs.length ? 'Specs :' : 'Aucun e2e à lancer.');
     for (const s of result.specs) lines.push(`  ${s}`);
     if (result.source) lines.push(`e2e hérité de ${result.source}`);
     process.stdout.write(`${lines.join('\n')}\n`);

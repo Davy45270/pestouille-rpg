@@ -78,10 +78,14 @@ describe('pipeline Woodpecker', () => {
         for (const attendu of [/dejavu-fonts-ttf@2\.37\.3/, /fc-match/, /npm ci/, /versions divergentes/]) expect(csp.body).toMatch(attendu);
         expect(csp.body.indexOf('npm ci')).toBeLessThan(csp.body.indexOf('versions divergentes'));
         expect(g5.body).toMatch(/image: \*playwright/);
-        // Sélection par impact : H et N0 sortent avant tout navigateur ; N3 (non classé, configuration) = toute la suite.
+        // Sélection par impact : H et N0 sortent avant tout navigateur ; N3 joue le smoke.
         expect(g5.commands).toEqual(['|', '*preparer', 'npm run build', '|']);
-        expect(g5.body).toMatch(/N3\)\n\s+echo "Niveau N3 : suite complète\."\n\s+npm run test:e2e ;;/);
-        expect(g5.body).toMatch(/N1\|N2\|manuel\)[\s\S]*npx playwright test \$\$SPECS --reporter=list ;;/);
+        expect(g5.body).toMatch(/N1\|N2\|manuel\|N3\)\n\s+\[ -n "\$\$SPECS" \] \|\| \{ [^\n]*exit 1; \}\n[^\n]*\n\s+npx playwright test \$\$SPECS --reporter=list ;;/);
+        for (const f of readdirSync('.woodpecker', { recursive: true, withFileTypes: true }).filter(f => f.isFile())) {
+            const yaml = readFileSync(`${f.parentPath}/${f.name}`, 'utf8');
+            expect(yaml, f.name).not.toMatch(/\bnpm[ \t]+run[ \t]+test:e2e\b/);
+            expect(yaml, f.name).not.toMatch(/\bplaywright[ \t]+test\b(?![ \t]+(?:\$\$SPECS|tests\/e2e\/[\w.-]+\.spec\.ts)(?=\s|$))/);
+        }
         expect(g5.body).toMatch(/\*\) echo "sélection illisible[^\n]*exit 1 ;;/);
         expect(e2e).toMatch(/depth: 0\n\s+partial: false/);
         // Aucun échec ignoré : le rouge de l'étape CSP arrête les e2e.

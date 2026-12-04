@@ -1,11 +1,11 @@
 // Sélection des e2e par impact (scripts/e2e-impact.ts) : un spec ou une zone connue rejoue ses specs, tout fichier non
-// classé ou de configuration rejoue la suite complète, une fusion à l'arbre de la tête de PR hérite de ses e2e.
+// classé ou de configuration lance le smoke, une fusion à l'arbre de la tête de PR hérite de ses e2e.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { basePR, baseCi, select, teteHeritee, ZONES } from '../../scripts/e2e-impact.ts';
+import { basePR, baseCi, manual, select, teteHeritee, LIGHT_SPECS, ZONES } from '../../scripts/e2e-impact.ts';
 
 const racine = process.cwd();
 const specs = readdirSync('tests/e2e').filter(f => f.endsWith('.spec.ts')).map(f => f.slice(0, -8));
@@ -21,12 +21,29 @@ describe('sélection par impact', () => {
         expect(r.specs).toContain('tests/e2e/parcours.spec.ts');
         expect(r.specs.length).toBeLessThan(specs.length);
     });
-    it('configuration globale, dépendances, CI et fichier non classé : suite complète', () => {
+    it('configuration globale, dépendances, CI, fichier non classé ou base absente : smoke N3', () => {
+        expect(LIGHT_SPECS.length).toBeGreaterThan(0);
+        expect(LIGHT_SPECS.length).toBeLessThanOrEqual(2);
+        const smoke = LIGHT_SPECS.map(s => `tests/e2e/${s}.spec.ts`).sort();
         for (const f of ['vite.config.ts', 'package.json', 'package-lock.json', 'playwright.config.ts', '.woodpecker/e2e.yml',
             'apps/web/main.ts', 'packages/renderer-phaser/src/view.ts', 'scripts/e2e-impact.ts', 'tests/e2e/rejeux-assets.json']) {
-            expect(select([f], racine).level, f).toBe('N3');
+            expect(select([f], racine), f).toMatchObject({ level: 'N3', specs: smoke });
         }
-        expect(select(null, racine).level).toBe('N3');
+        expect(select(null, racine)).toMatchObject({ level: 'N3', specs: smoke });
+        expect(select(['tests/e2e/options.spec.ts', 'package.json'], racine)).toMatchObject({ level: 'N3', specs: smoke });
+    });
+    it('une sélection qui couvre tous les specs conserve son niveau et sa liste', () => {
+        const fichiers = [...specs].sort().map(s => `tests/e2e/${s}.spec.ts`);
+        expect(select(fichiers, racine)).toMatchObject({ level: 'N1', specs: fichiers });
+        expect(select([...fichiers, 'tests/e2e/opacite-sprites.ts'], racine)).toMatchObject({ level: 'N2', specs: fichiers });
+    });
+    it('un spec supprimé laisse le smoke dans la sélection N1', () => {
+        expect(select(['tests/e2e/supprime.spec.ts'], racine)).toMatchObject({
+            level: 'N1', specs: LIGHT_SPECS.map(s => `tests/e2e/${s}.spec.ts`).sort(),
+        });
+    });
+    it('une sélection manuelle vide est refusée', () => {
+        expect(() => manual(' , ', racine)).toThrow('sélection manuelle vide');
     });
     it('un spec modifié est toujours rejoué ; sa référence de capture aussi', () => {
         expect(select(['tests/e2e/options.spec.ts'], racine).specs).toContain('tests/e2e/options.spec.ts');
@@ -68,7 +85,7 @@ describe('base du diff et héritage après fusion', () => {
         expect(teteHeritee(d)).toBeNull();
         expect(baseCi('push', d)).toBe(git('rev-parse', 'HEAD^1'));
     });
-    it('PR : base = dernière fusion de main dans son historique ; cron = suite complète', () => {
+    it('PR : base = dernière fusion de main dans son historique ; cron sans base = smoke N3', () => {
         git('checkout', '-qb', 'pr3', fusion); ecrire('d.txt', 'd'); git('commit', '-qm', 'travail 3');
         expect(basePR(d)).toBe(fusion);
         expect(baseCi('cron', d)).toBeNull();

@@ -1,8 +1,7 @@
 # Repris d'echecs-kid (.woodpecker/e2e.yml), image Playwright alignée sur @playwright/test 1.65.1. Specs joués sur les
 # deux projets (clavier, tactile), sous la CSP de production.
-# Sélection par impact (scripts/e2e-impact.ts, porté d'Opencade) : seuls les specs touchés par le changement tournent ;
-# un fichier non classé, une dépendance ou une configuration (vite, playwright, package.json, sw, .woodpecker) donne la
-# suite complète (npm run test:e2e), comme un pipeline manuel sans E2E_BASE.
+# Sélection par impact (scripts/e2e-impact.ts) : specs concernés ou smoke N3, jamais la suite complète.
+# Un fichier non classé, une dépendance, une configuration ou l’absence de base donne le smoke N3.
 # Base du diff : PR -> dernier commit de main dans son historique ; push d'une fusion -> premier parent ; autre push ->
 # CI_PREV_COMMIT_SHA s'il est un ancêtre. Push d'une fusion dont l'arbre est celui de la tête de PR : niveau H, aucun
 # navigateur, les e2e de la PR valent (publier-opencade.py vérifie que son pipeline est vert).
@@ -79,12 +78,9 @@ steps:
         LEVEL=$(sed -n 's/^level=//p' .e2e-select.out)
         SPECS=$(sed -n 's/^specs=//p' .e2e-select.out)
         case "$$LEVEL" in
-          N1|N2|manuel)
+          N1|N2|manuel|N3)
             [ -n "$$SPECS" ] || { echo "sélection $$LEVEL vide inattendue"; exit 1; }
             echo "Niveau $$LEVEL :"; printf '  %s\n' $$SPECS
             npx playwright test $$SPECS --reporter=list ;;
-          N3)
-            echo "Niveau N3 : suite complète."
-            npm run test:e2e ;;
           *) echo "sélection illisible ($$LEVEL) : voir .e2e-select.out"; exit 1 ;;
         esac

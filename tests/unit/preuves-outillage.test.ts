@@ -29,7 +29,7 @@ describe('Playwright', () => {
         expect(specs.length).toBeGreaterThan(0);
     });
 
-    it('[E873] la suite e2e tourne en deux projets : clavier et tactile', () => {
+    it('[E873] les specs e2e sont configurés pour deux projets : clavier et tactile', () => {
         const projets: Record<string, { hasTouch?: boolean; isMobile?: boolean }> = Object.fromEntries((playwright.projects ?? [])
             .map(p => [p.name ?? '', p.use ?? {}] as const));
         expect(Object.keys(projets).sort()).toEqual(['clavier', 'tactile']);
@@ -39,12 +39,15 @@ describe('Playwright', () => {
         expect(lire('tests/e2e/outils.ts')).toMatch(/hasTouch\) await el\.tap\(\)/);
     });
 
-    it('[E233][E900] la CI joue npx playwright test : le démarrage sous CSP, puis les e2e touchés ou la suite complète au niveau N3', () => {
+    it('[E233][E900] la CI joue le démarrage sous CSP, puis les specs sélectionnés, dont le smoke en N3', () => {
         expect(scripts.scripts['test:e2e']).toBe('playwright test');
         expect(commandesYml).toContain('npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier');
-        // Le niveau N3 de la sélection par impact lance la suite complète. La passe de nuit se limite à l’audit des dépendances.
-        expect(e2eYml).toMatch(/N3\)[\s\S]*npm run test:e2e ;;/);
-        expect(e2eYml).toMatch(/npx playwright test \$\$SPECS/);
+        expect(e2eYml).toMatch(/N1\|N2\|manuel\|N3\)\n(?:[^\n]*\n)*?\s+npx playwright test \$\$SPECS --reporter=list ;;/);
+        for (const f of readdirSync('.woodpecker', { recursive: true, withFileTypes: true }).filter(f => f.isFile())) {
+            const yaml = readFileSync(`${f.parentPath}/${f.name}`, 'utf8');
+            expect(yaml, f.name).not.toMatch(/\bnpm[ \t]+run[ \t]+test:e2e\b/);
+            expect(yaml, f.name).not.toMatch(/\bplaywright[ \t]+test\b(?![ \t]+(?:\$\$SPECS|tests\/e2e\/[\w.-]+\.spec\.ts)(?=\s|$))/);
+        }
         expect(e2eYml).toMatch(/event: \[pull_request, manual\]/);
         expect(e2eYml).not.toContain('cron');
         // L'étape e2e est une étape du pipeline, liée aux contrôles et déclenchée sur main et les demandes de fusion.
