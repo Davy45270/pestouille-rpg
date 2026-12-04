@@ -26,7 +26,7 @@
     "validate:content": "node scripts/generate-validators.mjs --check && node scripts/validate-content.ts",
     "sbom:check": "node scripts/sbom.ts --check",
     "test:suite": "node scripts/ci-suite.ts",
-    "test:coverage": "vitest --merge-reports .vitest-reports --coverage",
+    "test:coverage": "node scripts/ci-suite.ts --coverage",
     "test:ci": "vitest run --config vitest.ci.config.ts",
     "check:licenses": "node scripts/check-licenses.ts",
     "check:audit": "node scripts/audit.ts",

@@ -4,7 +4,7 @@
 // (ou « property » s'il importe fast-check) sans qu'on ait à le déclarer.
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 export const SUITES = ['schemas', 'unit', 'property', 'golden', 'acceptance', 'simulation', 'atlas'] as const;
 export type Suite = typeof SUITES[number];
@@ -35,24 +35,97 @@ export function suiteFiles(suite: Suite, dir = 'tests/unit', read = (f: string):
         .map(f => join(dir, f)).filter(f => classify(f, read(f)) === suite);
 }
 
-// Les suites qui comptent pour la couverture de branches du moteur (fusionnées par l'étape « couverture »).
+export const TEMOINS = {
+    schemas: 'source-content.test.ts', // Valide les deux jeux de données et leurs références.
+    unit: 'architecture.test.ts', // Contrôle les frontières des workspaces et la pureté du moteur.
+    property: 'rng.test.ts', // Vérifie les bornes, le déterminisme et l’immuabilité du hasard.
+    golden: 'golden.test.ts', // Rejoue chaque version de règles contre son empreinte versionnée.
+    acceptance: 'acceptance.test.ts', // Vérifie que chaque scénario prioritaire a une preuve automatisée.
+    simulation: 'slice.test.ts', // Joue le parcours complet, vérifie sa réussite et son déterminisme.
+    atlas: 'atlas-generation.test.ts' // Vérifie les manifestes, les cadres et les pixels livrés.
+} satisfies Record<Suite, string>;
+
+const OUTILLAGE = /^(?:(?:\.woodpecker|scripts|tools)\/|(?:package(?:-lock)?\.json|vitest[^/]*\.config\.[^/]+|vite\.config\.[^/]+|tsconfig[^/]*\.json)$)/;
+
+export interface SelectionVitest {
+    base: string | null;
+    files: string[];
+}
+
+export function sourcesLiees(selection: SelectionVitest): string[] {
+    if (!selection.base) throw new Error('pas de base : la CI ne joue jamais tout');
+    return selection.files.filter(file => !OUTILLAGE.test(file));
+}
+
+export function fichiersSelectionnes(
+    suite: Suite, files: readonly string[], selection: SelectionVitest, related: readonly string[]
+): string[] {
+    const changed = sourcesLiees(selection);
+    const selected = new Set([...changed, ...related]);
+    if (changed.length < selection.files.length) {
+        const temoin = `tests/unit/${TEMOINS[suite]}`;
+        if (!files.includes(temoin)) throw new Error(`témoin absent de la suite ${suite} : ${temoin}`);
+        selected.add(temoin);
+    }
+    const result = files.filter(file => selected.has(file));
+    if (files.length > 2 && result.length === files.length) {
+        throw new Error(`la suite ${suite} serait jouée en entier : refus`);
+    }
+    return result;
+}
+
+// L’API utilise le même graphe que « vitest related » et permet de lister les specs avant de les lancer.
+export async function specsLiees(sources: string[], files: string[]): Promise<string[]> {
+    if (!sources.length) return [];
+    const { createVitest } = await import('vitest/node');
+    const ctx = await createVitest({ run: true, watch: false, related: sources });
+    try {
+        return (await ctx.getRelevantTestSpecifications(files)).map(spec => relative(ctx.config.root, spec.moduleId));
+    } finally {
+        await ctx.close();
+    }
+}
+
+// Les suites qui comptent pour la couverture de branches du moteur en local.
 export const COVERED: readonly Suite[] = ['schemas', 'unit', 'property', 'golden'];
 
-if (import.meta.main) {
-    const suite = (process.argv[2] ?? '') as Suite;
+function vitest(args: string[]): number {
+    return spawnSync('npx', ['vitest', ...args], { stdio: 'inherit' }).status ?? 1;
+}
+
+async function main(suite: Suite | '--coverage', selectionPath: string | undefined): Promise<number> {
+    if (suite === '--coverage') {
+        if (selectionPath === undefined) return vitest(['--merge-reports', '.vitest-reports', '--coverage']);
+        console.log('couverture non mesurée : CI sélective');
+        return 0;
+    }
     if (!SUITES.includes(suite)) {
         console.error(`Suite inconnue : ${suite}. Attendu : ${SUITES.join(', ')}`);
-        process.exit(2);
+        return 2;
     }
-    const files = suiteFiles(suite);
-    if (files.length === 0) {
-        console.error(`Suite ${suite} vide : aucune étape de CI ne doit passer au vert sans test.`);
-        process.exit(1);
+    let files = suiteFiles(suite);
+    if (selectionPath !== undefined) {
+        const selection = JSON.parse(readFileSync(selectionPath, 'utf8')) as SelectionVitest;
+        const related = await specsLiees(sourcesLiees(selection), files);
+        files = fichiersSelectionnes(suite, files, selection, related);
+        if (!files.length) {
+            console.log(`suite ${suite} : aucun test concerné`);
+            return 0;
+        }
     }
+    if (!files.length) throw new Error(`Suite ${suite} vide : aucun test à lancer.`);
     console.log(`Suite ${suite} : ${files.join(' ')}`);
-    const blob = COVERED.includes(suite)
+    const blob = selectionPath === undefined && COVERED.includes(suite)
         ? ['--coverage', '--coverage.thresholds.branches=0', '--reporter=default', '--reporter=blob', `--outputFile.blob=.vitest-reports/blob-${suite}.json`]
         : [];
-    const run = spawnSync('npx', ['vitest', 'run', ...blob, ...files], { stdio: 'inherit' });
-    process.exit(run.status ?? 1);
+    return vitest(['run', ...blob, ...files]);
+}
+
+if (import.meta.main) {
+    try {
+        process.exitCode = await main((process.argv[2] ?? '') as Suite | '--coverage', process.env.VITEST_SELECTION);
+    } catch (error) {
+        console.error(error instanceof Error ? error.message : error);
+        process.exitCode = 1;
+    }
 }
