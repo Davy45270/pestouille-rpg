@@ -12,6 +12,13 @@ when:
     branch: main
   - event: [pull_request, manual]
 
+clone:
+  - name: clone
+    image: woodpeckerci/plugin-git:2.12.1
+    settings:
+      depth: 0
+      partial: false
+
 steps:
   - name: npm ci
     image: &node harbor.pingfr.duckdns.org/dockerhub/library/node:26
@@ -19,10 +26,15 @@ steps:
     commands:
       - node --version
       - npm ci
-  - name: lint
+  - name: sélection vitest
     image: *node
     when: &toujours
       - status: [success, failure]
+    commands:
+      - node scripts/vitest-base.ts
+  - name: lint
+    image: *node
+    when: *toujours
     commands:
       - npm run lint
   - name: typecheck
@@ -35,28 +47,28 @@ steps:
     when: *toujours
     commands:
       - npm run validate:content
-      - npm run test:suite -- schemas
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- schemas
   - name: unitaires
     image: *node
     when: *toujours
     commands:
-      - npm run test:suite -- unit
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- unit
   - name: propriétés
     image: *node
     when: *toujours
     commands:
-      - npm run test:suite -- property
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- property
   - name: replays golden
     image: *node
     when: *toujours
     commands:
-      - npm run test:suite -- golden
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- golden
   - name: G2 moteur et déterminisme
     image: *node
     when: *toujours
     commands:
-      - npm run test:coverage
-      - npm run test:suite -- acceptance
+      - VITEST_SELECTION=.vitest-select.out npm run test:coverage
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- acceptance
   # Étape « niveaux » du gabarit de l'usine : chaque carte générée est rejouée par le moteur du jeu.
   - name: niveaux
     image: *node
@@ -67,7 +79,7 @@ steps:
     image: *node
     when: *toujours
     commands:
-      - npm run test:suite -- simulation
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- simulation
   - name: build
     image: *node
     when: *toujours
@@ -87,7 +99,7 @@ steps:
     image: *node
     when: *toujours
     commands:
-      - npm run test:suite -- atlas
+      - VITEST_SELECTION=.vitest-select.out npm run test:suite -- atlas
   - name: ressources graphiques
     image: *node
     when: *toujours

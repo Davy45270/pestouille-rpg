@@ -27,7 +27,7 @@ Les sources des éléments redessinés sont dans `assets/redessine/`. Voir `LICE
 
 ## Tests : ciblés, jamais la suite complète
 
-En local : `npx vitest run tests/unit/<fichier>.test.ts` seulement. La CI joue tout.
+En local : `npx vitest run tests/unit/<fichier>.test.ts` seulement. La CI sélectionne les tests Vitest par impact.
 
 ## Commits
 

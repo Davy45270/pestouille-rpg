@@ -11,7 +11,8 @@ export function steps(yaml: string): Step[] {
     return section.split(/\n {2}- name: /).slice(1).map(chunk => {
         const [first = '', ...rest] = chunk.split('\n');
         const body = rest.join('\n');
-        const commands = body.split('\n').filter(l => /^ {6}- /.test(l)).map(l => l.replace(/^ {6}- /, '').trim());
+        const commandBlock = body.split('\n    commands:\n')[1] ?? '';
+        const commands = commandBlock.split('\n').filter(l => /^ {6}- /.test(l)).map(l => l.replace(/^ {6}- /, '').trim());
         return { name: first.trim(), body, commands };
     });
 }
@@ -19,6 +20,7 @@ const checksYaml = readFileSync('.woodpecker/checks.yml', 'utf8');
 const checks = steps(checksYaml);
 const e2e = readFileSync('.woodpecker/e2e.yml', 'utf8');
 const scripts = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts;
+const commandeSelective = 'VITEST_SELECTION=.vitest-select.out npm run';
 const index = (pattern: RegExp): number => checks.findIndex(s => s.commands.some(c => pattern.test(c)));
 
 describe('pipeline Woodpecker', () => {
@@ -40,8 +42,18 @@ describe('pipeline Woodpecker', () => {
         ]);
         expect(auditSteps.flatMap(s => s.commands).join('\n')).not.toMatch(/test|build|playwright|vitest|e2e/i);
     });
+    it('sélectionne les tests Vitest après npm ci avec le même historique que les e2e', () => {
+        const clone = (pipeline: string): string | undefined => pipeline.match(/^clone:\n([\s\S]*?)\nsteps:/m)?.[1];
+        expect(clone(checksYaml)).toBeDefined();
+        expect(clone(checksYaml)?.replace(/^ +#.*\n/gm, '')).toBe(clone(e2e)?.replace(/^ +#.*\n/gm, ''));
+        expect(checks.slice(0, 2).map(s => s.name)).toEqual(['npm ci', 'sélection vitest']);
+        expect(checks[1]?.commands).toEqual(['node scripts/vitest-base.ts']);
+        const commandes = checks.flatMap(s => s.commands).filter(c => c.includes('npm run test:suite'));
+        expect(commandes).toEqual(SUITES.map(suite => `${commandeSelective} test:suite -- ${suite}`));
+        expect(checks.flatMap(s => s.commands)).toContain('npm run --if-present test:levels');
+    });
     it('[E033][E104][E108][E461][E143][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
-        const order = [/^npm ci$/, /npm run lint$/, /npm run typecheck$/, /npm run validate:content/, /test:suite -- schemas/,
+        const order = [/^npm ci$/, /node scripts\/vitest-base\.ts$/, /npm run lint$/, /npm run typecheck$/, /npm run validate:content/, /test:suite -- schemas/,
             /test:suite -- unit$/, /test:suite -- property$/, /test:suite -- golden$/, /test:suite -- simulation$/, /npm run build$/,
             /npm run sbom:check/, /check:licenses/, /check:audit/, /gitleaks git/];
         const positions = order.map(index);
@@ -59,10 +71,10 @@ describe('pipeline Woodpecker', () => {
         expect(e2e).toMatch(/- name: G5 /);
         expect(checks.some(s => s.name.startsWith('G7'))).toBe(false);
         expect(checks.find(s => s.name.startsWith('G0'))?.commands).toContain('npm run check:licenses');
-        expect(checks.find(s => s.name.startsWith('G1'))?.commands).toEqual(['npm run validate:content', 'npm run test:suite -- schemas']);
-        expect(checks.find(s => s.name.startsWith('G2'))?.commands).toEqual(['npm run test:coverage', 'npm run test:suite -- acceptance']);
-        expect(checks.find(s => s.name.startsWith('G3'))?.commands).toEqual(['npm run test:suite -- atlas']);
-        expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual(['npm run test:suite -- simulation']);
+        expect(checks.find(s => s.name.startsWith('G1'))?.commands).toEqual(['npm run validate:content', `${commandeSelective} test:suite -- schemas`]);
+        expect(checks.find(s => s.name.startsWith('G2'))?.commands).toEqual([`${commandeSelective} test:coverage`, `${commandeSelective} test:suite -- acceptance`]);
+        expect(checks.find(s => s.name.startsWith('G3'))?.commands).toEqual([`${commandeSelective} test:suite -- atlas`]);
+        expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual([`${commandeSelective} test:suite -- simulation`]);
         expect(checks.find(s => s.name.startsWith('G6'))?.commands).toEqual(['npm run test:ci -- tests/ci/dist.test.ts']);
     });
     it('[E139] le démarrage sous la CSP de production a son étape, avant les autres e2e, sur la même image préparée', () => {
@@ -153,11 +165,11 @@ describe('suites de tests', () => {
         expect(classify('tests/unit/simulation.test.ts', "import fc from 'fast-check';")).toBe('simulation');
         expect(classify('tests/unit/golden.test.ts', '')).toBe('golden');
     });
-    it('[E239] couverture de branches cœur/combat/quêtes ≥ 95 %, appliquée à la fusion des suites', () => {
+    it('[E239] couverture de branches cœur/combat/quêtes ≥ 95 %, appliquée à la fusion locale des suites', () => {
         expect(config.test?.coverage).toMatchObject({ provider: 'v8', include: COVERAGE_TARGETS, thresholds: { branches: 95 } });
         for (const file of COVERAGE_TARGETS) expect(() => readFileSync(file)).not.toThrow();
         expect(COVERAGE_TARGETS.filter(f => /\/(?:combat|quests|rng)\.ts$/.test(f))).toHaveLength(3);
-        expect(scripts['test:coverage']).toBe('vitest --merge-reports .vitest-reports --coverage');
+        expect(scripts['test:coverage']).toBe('node scripts/ci-suite.ts --coverage');
         expect(COVERED).toEqual(['schemas', 'unit', 'property', 'golden']);
     });
 });

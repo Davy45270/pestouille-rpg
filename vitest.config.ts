@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 // Couverture de branches des règles critiques (cœur, combat, quêtes) : cible de la stratégie de tests, ≥ 95 %.
-// La CI fusionne les rapports des suites schémas, unitaires, propriétés et golden, puis applique ce seuil.
+// En local, test:coverage fusionne les rapports des suites schémas, unitaires, propriétés et golden.
 export const COVERAGE_TARGETS = [
     'packages/core/src/rng.ts', 'packages/core/src/hash.ts', 'packages/core/src/result.ts',
     'packages/combat/src/combat.ts', 'packages/combat/src/combat-api.ts', 'packages/combat/src/boss.ts', 'packages/combat/src/ai.ts',

@@ -9,7 +9,7 @@
 // Niveaux, du plus léger :
 //   H   push d'une fusion dont l'arbre est celui de la tête de PR fusionnée : les e2e de la PR valent pour ce commit
 //       (aucun navigateur) ; publier-opencade.py vérifie que le pipeline de cette PR est vert avant d'accepter.
-//   N0  rien que les e2e exercent : documentation, tests Vitest (rejoués en entier par checks).
+//   N0  rien que les e2e exercent : documentation, tests Vitest.
 //   N1  un spec, ou un fichier d'une zone de ZONES : ces specs + LIGHT_SPECS.
 //   N2  une aide e2e partagée : les specs qui l'importent + LIGHT_SPECS.
 //   N3  dépendances, configuration, CI, fichier non classé, ou pas de base : smoke (LIGHT_SPECS).
@@ -45,7 +45,7 @@ export const ZONES: [RegExp, string[]][] = [
 /** Specs smoke (deux au plus), joués seuls en N3 et ajoutés aux sélections N1 et N2. */
 export const LIGHT_SPECS = ['parcours'];
 const DOCS = /(\.md$|^docs\/|^LICENSES?\/|^LICENSE$|^NOTICE\.md$)/;
-/** Tests rejoués en entier par le pipeline checks (Vitest) : sans effet sur les e2e, sauf si un spec les importe. */
+/** Tests Vitest : sans effet sur les e2e, sauf si un spec les importe. */
 const VITEST = /^tests\/(unit|ci|integration)\//;
 const SPEC_ARG = /^tests\/e2e\/[A-Za-z0-9._-]+\.spec\.ts$/;
 const LEVELS = ['H', 'N0', 'N1', 'N2', 'N3'];
@@ -109,7 +109,7 @@ export function classify(path: string, imports: Map<string, string[]>): Raison {
         return r('N1', zones.length ? 'zone de la table ZONES' : 'importé par un spec', [...new Set([...zones, ...users])]);
     }
     if (DOCS.test(path)) return r('N0', 'documentation');
-    if (VITEST.test(path)) return r('N0', 'test Vitest (rejoué en entier par checks)');
+    if (VITEST.test(path)) return r('N0', 'test Vitest');
     return r('N3', users.length ? `source importée par ${users.length} spec(s) hors zone` : 'fichier non classé (ou dépendances, configuration, CI)');
 }
 
@@ -147,7 +147,9 @@ export function changedFiles(base: string | null | undefined, head: string, root
     try {
         git('cat-file', '-e', `${base}^{commit}`);
         const from = git('merge-base', base, head);
-        return git('diff', '--name-only', '--no-renames', from, head).split('\n').filter(Boolean);
+        return execFileSync('git', ['diff', '--name-only', '--no-renames', '-z', from, head], {
+            cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
+        }).split('\0').filter(Boolean);
     } catch {
         return null;
     }
