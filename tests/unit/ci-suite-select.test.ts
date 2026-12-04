@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fichiersSelectionnes, sourcesLiees, specsLiees, SUITES, suiteFiles, TEMOINS } from '../../scripts/ci-suite';
 
 const selection = (...files: string[]) => ({ base: 'base', files });
@@ -35,12 +35,22 @@ describe('sélection Vitest en CI', () => {
             .toEqual([test('a'), test('architecture')]);
     });
 
-    it('refuse une suite de plus de deux fichiers si le témoin complète la sélection', () => {
+    it('se replie sur le témoin avec un avertissement si les trois tests de simulation sont liés', () => {
+        const files = [test('simulation'), test('slice'), test('world')];
+        const warn = vi.fn();
+        expect(fichiersSelectionnes('simulation', files, selection('packages/core/src/rng.ts'), files, warn))
+            .toEqual([test('slice')]);
+        expect(warn).toHaveBeenCalledExactlyOnceWith(
+            `avertissement : la suite simulation serait jouée en entier ; repli sur le témoin ${test('slice')}`
+        );
+    });
+
+    it('se replie aussi quand le témoin complète la sélection ou que tous les tests sont modifiés', () => {
         const files = [test('architecture'), test('a'), test('b')];
-        expect(() => fichiersSelectionnes('unit', files, selection('package.json'), [test('a'), test('b')]))
-            .toThrow('la suite unit serait jouée en entier : refus');
-        expect(() => fichiersSelectionnes('unit', files, selection(...files), []))
-            .toThrow('la suite unit serait jouée en entier : refus');
+        const warn = vi.fn();
+        expect(fichiersSelectionnes('unit', files, selection('package.json'), [test('a'), test('b')], warn))
+            .toEqual([test('architecture')]);
+        expect(fichiersSelectionnes('unit', files, selection(...files), [], warn)).toEqual([test('architecture')]);
     });
 
     it('autorise tous les fichiers d’une suite de deux fichiers ou moins', () => {
@@ -57,6 +67,9 @@ describe('sélection Vitest en CI', () => {
 
     it('refuse un témoin absent de sa suite', () => {
         expect(() => fichiersSelectionnes('unit', [test('a')], selection('scripts/ci-suite.ts'), []))
+            .toThrow('témoin absent de la suite unit');
+        const files = [test('a'), test('b'), test('c')];
+        expect(() => fichiersSelectionnes('unit', files, selection(...files), []))
             .toThrow('témoin absent de la suite unit');
     });
 });
