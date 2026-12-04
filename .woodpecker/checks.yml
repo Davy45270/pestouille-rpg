@@ -3,13 +3,14 @@
 # Les portes automatiques G0 à G6 ont chacune leur étape (G5 : e2e.yml). Une porte rouge fait échouer le pipeline ;
 # les étapes suivantes tournent quand même (status success ou failure) pour que chaque porte rende son verdict.
 # Node : l'image officielle node:26 via le proxy Harbor. Les e2e sont dans e2e.yml.
+# La passe de nuit lance uniquement l'audit des dépendances dans audit-nuit.yml.
 labels:
   host: tank01
 
 when:
   - event: push
     branch: main
-  - event: [pull_request, manual, cron]
+  - event: [pull_request, manual]
 
 steps:
   - name: npm ci

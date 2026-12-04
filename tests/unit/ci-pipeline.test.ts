@@ -22,6 +22,24 @@ const scripts = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: 
 const index = (pattern: RegExp): number => checks.findIndex(s => s.commands.some(c => pattern.test(c)));
 
 describe('pipeline Woodpecker', () => {
+    it('la passe de nuit exécute uniquement l’audit des dépendances', () => {
+        const audit = readFileSync('.woodpecker/audit-nuit.yml', 'utf8');
+        const triggers = /^when:\n((?: +[^\n]*\n)+)/m;
+        expect(audit.match(triggers)?.[1]).toBe('  - event: cron\n');
+        for (const pipeline of [checksYaml, e2e]) {
+            const when = pipeline.match(triggers)?.[1];
+            expect(when).toContain('- event: [pull_request, manual]');
+            expect(when).not.toMatch(/\bcron\b/);
+        }
+        expect(audit).not.toMatch(/^depends_on:/m);
+        const auditSteps = steps(audit);
+        expect(auditSteps.map(s => s.name)).toEqual(['npm ci', 'vulnérabilités']);
+        expect(auditSteps.map(s => s.commands)).toEqual([
+            ['npm ci --ignore-scripts'],
+            ['npm run check:audit'],
+        ]);
+        expect(auditSteps.flatMap(s => s.commands).join('\n')).not.toMatch(/test|build|playwright|vitest|e2e/i);
+    });
     it('[E033][E104][E108][E461][E143][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
         const order = [/^npm ci$/, /npm run lint$/, /npm run typecheck$/, /npm run validate:content/, /test:suite -- schemas/,
             /test:suite -- unit$/, /test:suite -- property$/, /test:suite -- golden$/, /test:suite -- simulation$/, /npm run build$/,
@@ -60,12 +78,15 @@ describe('pipeline Woodpecker', () => {
         for (const attendu of [/dejavu-fonts-ttf@2\.37\.3/, /fc-match/, /npm ci/, /versions divergentes/]) expect(csp.body).toMatch(attendu);
         expect(csp.body.indexOf('npm ci')).toBeLessThan(csp.body.indexOf('versions divergentes'));
         expect(g5.body).toMatch(/image: \*playwright/);
-        // Sélection par impact : H et N0 sortent avant tout navigateur ; N3 (non classé, configuration, cron) = toute la suite.
+        // Sélection par impact : H et N0 sortent avant tout navigateur ; N3 joue le smoke.
         expect(g5.commands).toEqual(['|', '*preparer', 'npm run build', '|']);
-        expect(g5.body).toMatch(/N3\)\n\s+echo "Niveau N3 : suite complète\."\n\s+npm run test:e2e ;;/);
-        expect(g5.body).toMatch(/N1\|N2\|manuel\)[\s\S]*npx playwright test \$\$SPECS --reporter=list ;;/);
+        expect(g5.body).toMatch(/N1\|N2\|manuel\|N3\)\n\s+\[ -n "\$\$SPECS" \] \|\| \{ [^\n]*exit 1; \}\n[^\n]*\n\s+npx playwright test \$\$SPECS --reporter=list ;;/);
+        for (const f of readdirSync('.woodpecker', { recursive: true, withFileTypes: true }).filter(f => f.isFile())) {
+            const yaml = readFileSync(`${f.parentPath}/${f.name}`, 'utf8');
+            expect(yaml, f.name).not.toMatch(/\bnpm[ \t]+run[ \t]+test:e2e\b/);
+            expect(yaml, f.name).not.toMatch(/\bplaywright[ \t]+test\b(?![ \t]+(?:\$\$SPECS|tests\/e2e\/[\w.-]+\.spec\.ts)(?=\s|$))/);
+        }
         expect(g5.body).toMatch(/\*\) echo "sélection illisible[^\n]*exit 1 ;;/);
-        expect(e2e).toMatch(/- event: \[pull_request, manual, cron\]/);
         expect(e2e).toMatch(/depth: 0\n\s+partial: false/);
         // Aucun échec ignoré : le rouge de l'étape CSP arrête les e2e.
         expect(e2e).not.toMatch(/failure:\s*ignore|\|\|\s*true|set \+e|status: \[success, failure\]/);
