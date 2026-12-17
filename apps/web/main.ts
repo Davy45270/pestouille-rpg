@@ -17,7 +17,7 @@ import { Diagnostic } from './diagnostic';
 import { autoriserPartie, reprendre, saveAfter } from './sauvegarde';
 import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, lireEmplacement, writeSave } from './store';
 import { directionDominante } from './gestes';
-import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
+import { cibleCase, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel, portraitsDialogue } from './ui';
 import { suivreLesMisesAJour } from './mise-a-jour';
@@ -751,7 +751,7 @@ async function boot(): Promise<void> {
         const message = title.querySelector<HTMLElement>('[role="alert"]')!;
         const saved = await lireEmplacement(cleSauvegarde);
         resume.disabled = saved === null;
-        if (saved === undefined) message.textContent = reprendre(saved).message;
+        if (saved === undefined) message.textContent = reprendre(saved, data).message;
         title.hidden = false;
         start.addEventListener('click', () => {
             resume.disabled = start.disabled = true;
@@ -770,7 +770,7 @@ async function boot(): Promise<void> {
         resume.addEventListener('click', () => {
             resume.disabled = start.disabled = true;
             void lireEmplacement(cleSauvegarde).then(snapshot => {
-                const result = reprendre(snapshot);
+                const result = reprendre(snapshot, data);
                 if (!result.state) {
                     message.textContent = result.message;
                     resume.disabled = start.disabled = false;
@@ -778,7 +778,7 @@ async function boot(): Promise<void> {
                     return;
                 }
                 contenuAutorise = snapshot;
-                state = recalerSauvegardeVillage(result.state, data);
+                state = result.state;
                 if (state.puzzle?.kind === 'blocks') annonce.textContent = annonceBlocs(state.puzzle);
                 panel.log([result.message]);
                 title.hidden = true;

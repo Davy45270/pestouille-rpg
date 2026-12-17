@@ -69,9 +69,20 @@ it('une reprise impossible laisse le titre sans partie susceptible de sauvegarde
     const future = JSON.stringify({ format: 'pestouille-rpg', version: 99 });
     await writeSave(future);
     for (const saved of [await loadSave(), null, '']) {
-        const result = reprendre(saved);
+        const result = reprendre(saved, data);
         expect(result.state).toBeUndefined();
         expect(result.message).toMatch(/refusée|introuvable/);
     }
     expect(await loadSave()).toBe(future);
+});
+
+it('à la reprise, vérifie la carte et ses bornes avant de recaler les anciennes façades', () => {
+    const s = newGame(data, 'carte');
+    const village = data.maps!.village_lucioles_overworld!;
+    const charger = (mapId: string, x: number, y: number) =>
+        reprendre(serialize({ ...s, grid: { mapId, at: { x, y } } }), data);
+    expect.soft(charger('absente', 1, 1).state).toBeUndefined();
+    expect.soft(charger(village.id, village.width, 1).state).toBeUndefined();
+    expect.soft(charger(village.id, 1, village.height).state).toBeUndefined();
+    expect(charger(village.id, 16, 10).state?.grid?.at).toEqual({ x: 15, y: 12 });
 });

@@ -1,4 +1,5 @@
-import { deserialize, SaveError, serialize, type GameAction, type GameState } from '@pestouille/engine';
+import { deserialize, SaveError, serialize, type GameAction, type GameData, type GameState } from '@pestouille/engine';
+import { recalerSauvegardeVillage } from './pilotage';
 import { lireEmplacement, writeSave } from './store';
 
 export function saveAfter(previous: GameState, next: GameState, action: GameAction,
@@ -17,11 +18,19 @@ export async function autoriserPartie(cle: string, confirmer: (message: string) 
     return confirmer('Remplacer la sauvegarde par une nouvelle partie ?') ? contenu : undefined;
 }
 
-export function reprendre(saved: string | null | undefined): { state?: GameState; message: string } {
+export function reprendre(saved: string | null | undefined, data: GameData): { state?: GameState; message: string } {
     if (saved === null) return { message: 'Sauvegarde introuvable.' };
     if (saved === undefined) return { message: 'Lecture impossible. Réessaie avant de remplacer la sauvegarde.' };
     try {
-        return { state: deserialize(saved), message: 'Partie reprise.' };
+        const partie = deserialize(saved);
+        if (partie.grid) {
+            const { mapId, at } = partie.grid;
+            const carte = data.maps?.[mapId];
+            if (!carte || carte.id !== mapId || at.x >= carte.width || at.y >= carte.height) {
+                throw new SaveError('carte inconnue ou position hors carte');
+            }
+        }
+        return { state: recalerSauvegardeVillage(partie, data), message: 'Partie reprise.' };
     } catch (error) {
         return { message: error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.' };
     }
