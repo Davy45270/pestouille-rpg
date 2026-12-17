@@ -981,3 +981,4 @@ body:not([data-mode="combat"], [data-mode="fin"]) #journal[data-replie] {
 #jeu:has(#fiche:is([data-ecran="dialogue"], [data-ecran="carte"], [data-modale]):not([hidden])) #ouvrir-journal {
     visibility: hidden;
 }
+#annonce-blocs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

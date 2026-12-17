@@ -1,5 +1,5 @@
 // Traduit les événements de combat du moteur en phrases du journal.
-import type { BattleEvent, GameData } from '@pestouille/engine';
+import { solved, type BlocksState, type Dir, type BattleEvent, type GameData } from '@pestouille/engine';
 
 export function narrate(events: readonly BattleEvent[], d: GameData): string[] {
     const n = (id?: string): string => (id === undefined ? '?' : d.names[id] ?? d.names[id.replace(/-\d+$/, '')] ?? d.names[id.replace(/#\d+$/, '')] ?? id);
@@ -21,4 +21,18 @@ export function narrate(events: readonly BattleEvent[], d: GameData): string[] {
         }
     }
     return out;
+}
+
+export function annonceBlocs(p: BlocksState, avant?: BlocksState, dir?: Dir): string {
+    const position = ([x, y]: [number, number]) => `colonne ${x}, ligne ${y}`;
+    const sens = { up: 'vers le haut', down: 'vers le bas', left: 'à gauche', right: 'à droite' };
+    const lignes: string[] = [];
+    if (avant && dir) {
+        const pousse = position(p.block) !== position(avant.block);
+        if (avant.moves === p.moves) lignes.push(`Mouvement bloqué ${sens[dir]}.`);
+        else lignes.push(`${pousse ? 'Bloc poussé' : 'Pas'} ${sens[dir]}.`);
+    }
+    lignes.push(`Bloc ${position(p.block)}. Dalle ${position(p.plate)}. Vous êtes ${position(p.player)}.`);
+    if (solved(p)) lignes.push('Dalle activée.');
+    return lignes.join(' ');
 }

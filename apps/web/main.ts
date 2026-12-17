@@ -6,7 +6,7 @@ import { commandeDirection } from './commandes';
 import { carteJouee, carteRefusee, data, playableTiledMaps } from './content';
 import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
-import { narrate } from './narrate';
+import { annonceBlocs, narrate } from './narrate';
 import { calerJournal, policesPretes } from './police';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
 import { graineSlice, repliqueExpressive } from './rejeu';
@@ -70,6 +70,7 @@ const scene = document.querySelector<HTMLElement>('#scene')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 const difficulte = intro.querySelector('select')!;
+const annonce = document.querySelector<HTMLElement>('#annonce-blocs')!;
 
 const view = new GameView(data, playableTiledMaps, () => {
     ready = true;
@@ -455,6 +456,10 @@ function dispatch(action: GameAction): boolean {
     const r = step(state, data, action);
     state = r.state;
     const journal = [...narrate(r.events, data), ...r.lines];
+    if (state.puzzle?.kind === 'blocks' && (previous.puzzle?.kind !== 'blocks' || action.type === 'push' || action.type === 'reset_puzzle')) {
+        annonce.textContent = annonceBlocs(state.puzzle, previous.puzzle?.kind === 'blocks' ? previous.puzzle : undefined,
+            action.type === 'push' ? action.dir : undefined);
+    } else if (state.puzzle?.kind !== 'blocks') annonce.textContent = '';
     const narrationVillage = estDansVillage(state, data);
     const visible = narrationVillage ? (line: string): boolean => {
         const separateur = line.indexOf(':');
@@ -553,6 +558,7 @@ function restart(): void {
     if (ready) view.marquerCase();
     const choix = difficulte.value;
     state = startGame(true, choix === 'discovery' || choix === 'tactical' ? choix : 'story');
+    annonce.textContent = '';
     if (!etape) void queueSave(serialize(state));
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
@@ -736,6 +742,7 @@ async function boot(): Promise<void> {
                     return;
                 }
                 state = recalerSauvegardeVillage(result.state, data);
+                if (state.puzzle?.kind === 'blocks') annonce.textContent = annonceBlocs(state.puzzle);
                 panel.log([result.message]);
                 title.hidden = true;
                 draw();
