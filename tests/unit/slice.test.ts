@@ -254,3 +254,20 @@ it('une fausse annonce du joueur ne remplace ni sa commande ni la télégraphie 
     ] });
     expect(result).toEqual(expected);
 });
+
+it('une fausse annonce ne remplace pas la télégraphie déjà posée par le Roncier', () => {
+    const { actions } = playSlice('graine-1');
+    let s = newGame(data, 'graine-1');
+    for (const action of actions) {
+        s = step(s, data, action).state;
+        if (s.battle?.telegraph) break;
+    }
+    const boss = s.battle!.units.find(u => u.boss)!;
+    expect(s.battle!.telegraph).toEqual({ actorId: boss.id, skillId: 'bramble_storm' });
+    const defend = { type: 'defend', actorId: 'pestouille' } as const;
+    const attendu = step(s, data, { type: 'battle', commands: [defend] });
+    const tour = step(s, data, { type: 'battle', commands: [
+        { type: 'telegraph', actorId: 'pestouille', skillId: 'thorn_strike' }, defend
+    ] });
+    expect(tour).toEqual(attendu);
+});
