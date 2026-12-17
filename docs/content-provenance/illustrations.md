@@ -110,25 +110,13 @@ recettes. Les 110 fichiers publics et de référence des atlas du village figure
 dans `assets/liste-assets.json`. Les 72 cadres sont couverts par les relevés de
 couleur de `tests/assets/empreintes-planches.json`.
 
-L’herbe du village reprend trois verts de la tuile `village-sol` de
-`Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png` (x = 795, y = 573,
-16 × 16 px). Le filtre `G > R + 10`, `R > B + 10` et `85 < G < 220`
-retient 181 pixels, classés par luminance. Les moyennes RVB autour des
-10e, 30e et 50e centiles donnent l’ombre `#346f20`, la base `#538c28`
-et la lumière `#6ea32a`.
-
-La texture opaque `village-herbe` mesure 512 × 512 px. Un bruit de valeur
-périodique à trois octaves, lissé et généré par hachage entier avec la graine
-fixe `0x6d2b79f5`, module l’interpolation entre la base et les deux autres
-verts. Le motif se raccorde sur les bords et couvre le village et les marges
-à raison d’un texel par unité du monde.
-
-Les cases d’allée reprennent le cadre `sprite-dalle-carree` de l’atlas
-`v2-place-sol`, issu de `place_village.png`. La boîte de découpe de la
-planche figure dans `assets/provenance.json` et le cadre dans
-`public/assets/v2-place-sol.json`. Le rendu affiche le carré central opaque
-du cadre (x = 44, y = 72, côté = 46 px), ramené à 24 × 24 par case pour que
-les dalles se rejoignent. Le même rendu s’applique au village édité.
+Le village utilise les tuiles de 16 × 16 px produites par `tools/tuiles/village.py`.
+Le générateur classe par luminance les pixels des échantillons de `tools/tuiles/palettes`
+et retient les centiles 10, 35, 60 et 90. Les quatre variantes d’herbe reprennent
+les verts de la planche 02 (50 × 8 px en 1060, 560). Les pavés et leurs raccords
+reprennent les tons de la maquette 01 (24 × 40 px en 236, 500).
+Ces motifs sont générés. La dalle carrée découpée dans `place_village.png`
+est un décor franchissable distinct des pavés des allées.
 
 La vue de diagnostic des collisions utilise des sprites unis. WebGL teinte
 la texture blanche intégrée à Phaser (MIT). Pour Canvas, la scène génère les
