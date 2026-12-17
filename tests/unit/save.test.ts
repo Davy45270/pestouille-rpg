@@ -223,3 +223,21 @@ it('la fresque se déclenche à l’entrée, se réinitialise avec trois lantern
     expect(back.questEventsPlayed).toContain('fresque');
     expect(back.puzzle).toBeNull();
 });
+
+it.each(['groupe vide', 'chef absent', 'doublon', 'niveau', 'inventaire', 'difficulté', 'quête', 'combat', 'grille', 'énigme'])(
+    'refuse un état invalide malgré une empreinte recalculée (%s)', cas => {
+        const s = midBattle();
+        switch (cas) {
+            case 'groupe vide': s.party = []; break;
+            case 'chef absent': s.party.shift(); break;
+            case 'doublon': s.reserve.push(s.party[0]!); break;
+            case 'niveau': s.party[0]!.level = 0; break;
+            case 'inventaire': s.inventory.herbe = -1; break;
+            case 'difficulté': Object.assign(s, { difficulty: 'autre' }); break;
+            case 'quête': Object.assign(s.quest, { done: null }); break;
+            case 'combat': s.battle!.units = []; break;
+            case 'grille': s.grid = { mapId: 'village', at: { x: 0.5, y: 1 } }; break;
+            case 'énigme': Object.assign(s, { puzzle: { kind: 'blocks' } }); break;
+        }
+        expect(() => deserialize(serialize(s))).toThrow(SaveError);
+    });
