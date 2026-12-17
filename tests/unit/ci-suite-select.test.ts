@@ -15,6 +15,18 @@ describe('sélection Vitest en CI', () => {
             [test('a'), test('b'), test('rng')])).toEqual([test('a'), test('b')]);
     });
 
+    it('sélectionne les preuves des images lues sur disque hors du graphe des imports', () => {
+        const fichiers = [test('assets-lock'), test('sol-village-derogation')];
+        for (const chemin of ['assets/export/e03-portraits.png', 'public/assets/e03-portraits.webp']) {
+            expect(fichiersSelectionnes('unit', fichiers, selection(chemin), [])).toEqual([test('assets-lock')]);
+        }
+        expect(fichiersSelectionnes('unit', fichiers, selection('public/assets/cartes/tuiles-village.png'), []))
+            .toEqual([test('sol-village-derogation')]);
+        expect(fichiersSelectionnes('unit', [...fichiers, test('architecture')], selection('tools/tuiles/sol-village.txt'), []))
+            .toEqual([test('sol-village-derogation'), test('architecture')]);
+        expect(fichiersSelectionnes('unit', fichiers, selection('docs/guide.md'), [])).toEqual([]);
+    });
+
     it('laisse la sélection vide si aucun test de la suite n’est concerné', () => {
         expect(fichiersSelectionnes('unit', [test('a')], selection('docs/guide.md'), [test('rng')])).toEqual([]);
         expect(fichiersSelectionnes('unit', [test('a')], selection(), [])).toEqual([]);

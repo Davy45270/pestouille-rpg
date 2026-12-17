@@ -5,6 +5,7 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import lock from '../assets.lock.json' with { type: 'json' };
 
 export const SUITES = ['schemas', 'unit', 'property', 'golden', 'acceptance', 'simulation', 'atlas'] as const;
 export type Suite = typeof SUITES[number];
@@ -63,6 +64,13 @@ export function fichiersSelectionnes(
 ): string[] {
     const changed = sourcesLiees(selection);
     const selected = new Set([...changed, ...related]);
+    // Les lectures binaires et le plan texte échappent au graphe des imports Vitest.
+    if (suite === 'unit') {
+        if (lock.assets.some(asset => changed.includes(asset.path))) selected.add('tests/unit/assets-lock.test.ts');
+        if (changed.includes('public/assets/cartes/tuiles-village.png') || selection.files.includes('tools/tuiles/sol-village.txt')) {
+            selected.add('tests/unit/sol-village-derogation.test.ts');
+        }
+    }
     const temoin = `tests/unit/${TEMOINS[suite]}`;
     const outillage = changed.length < selection.files.length;
     if (outillage) selected.add(temoin);
