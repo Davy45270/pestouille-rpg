@@ -274,7 +274,7 @@ function completeSceneEvent(s: GameState, key: string): void {
     if (s.activeQuestEvent === key) {
         (s.questEventsPlayed ??= []).push(key);
         delete s.activeQuestEvent;
-    } else s.cleared.push(key);
+    } else if (!s.cleared.includes(key)) s.cleared.push(key);
 }
 
 function currentQuestEvent(s: GameState, data: GameData): QuestSceneEvent | undefined {
@@ -571,11 +571,24 @@ function changeEquipment(input: GameState, data: GameData, action: Extract<GameA
     return { state: { ...input, inventory: nextInventory.items, party }, lines: [], events: [] };
 }
 
+/** Le combat facultatif laisse libre le passage vers le village. */
+export function retryMossling(s: GameState, data: GameData): boolean {
+    const event = data.nodes[s.node]?.event;
+    return event?.kind === 'battle' && event.tutorialRecruit === true && s.cleared.includes(s.node)
+        && s.sideQuests?.quest_moussin?.phase === 'ACTIVE' && !s.bestiary.includes('mossling')
+        && !nextQuestEvent(s, data) && canInteract(s, data, 0);
+}
+
 function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
     if (a.type === 'interact') {
         if (!canInteract(input, data)) return { state: input, lines: [], events: [] };
         const state = structuredClone(input);
         const lines: string[] = [];
+        const event = data.nodes[state.node]?.event;
+        if (event && retryMossling(state, data)) {
+            playNodeEvent(state, data, event, state.node, lines);
+            return { state, lines, events: [] };
+        }
         playQuestEvents(state, data, lines, true);
         return { state: lines.length || state.activeQuestEvent !== input.activeQuestEvent
             || state.questEventsPlayed?.length !== input.questEventsPlayed?.length ? state : input, lines, events: [] };

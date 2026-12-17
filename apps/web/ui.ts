@@ -1,4 +1,4 @@
-import { apercuRecrutement, battleRules, canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { apercuRecrutement, battleRules, canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, retryMossling, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -394,6 +394,9 @@ export class Panel {
             const event = d.nodes[s.node]?.event;
             const pending = nextQuestEvent(s, d)?.event;
             if (canInteract(s, d)) {
+                if (retryMossling(s, d)) other.append(button('Retrouver le Moussin', () => {
+                    this.act({ type: 'interact' });
+                }, { 'data-interagir': 'affronter' }));
                 if (pending?.kind === 'battle' || pending?.kind === 'puzzle') {
                     const attrs = pending.kind === 'battle' ? { 'data-interagir': 'affronter' } : { 'data-interagir': 'examiner' };
                     if (pending.kind !== 'battle' || canInteract(s, d, 0)) {
