@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { apercuRecrutement, battleRules, deserialize, newGame, serialize, retryMossling, step } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
-it('après trois victoires sans Moussin, l’orée offre encore une tentative en campagne', () => {
+it.each(['graphe', 'grille'])('après trois victoires sans Moussin, l’orée offre encore une tentative en campagne (%s)', mode => {
     const { state } = playSlice('graine-1', data, 'v1.0', true, { sansRecrutement: true });
     expect(state.rewardedEncounters).toEqual(expect.arrayContaining(['forest_intro', 'forest_spring', 'blocs_racines']));
     expect(state.bestiary).not.toContain('mossling');
@@ -10,7 +10,9 @@ it('après trois victoires sans Moussin, l’orée offre encore une tentative en
     const gate = step(state, data, { type: 'move', to: 'village.forest_gate' }).state;
     const entry = step(gate, data, { type: 'move', to: 'forest.entry' }).state;
     expect(entry.node).toBe('forest.entry');
-    const retry = step(entry, data, { type: 'interact' }).state;
+    const position = mode === 'grille' ? { ...entry, grid: data.mapLocations![entry.node]! } : entry;
+    const retry = step(position, data, { type: 'interact' }).state;
+    expect(retry.battle).not.toBeNull();
     expect.soft(retry.battle!.units.filter(u => u.recruitable).map(u => u.definitionId)).toEqual(['mossling']);
     expect(retry.battle?.units.some(u => u.definitionId === 'mossling' && u.recruitable)).toBe(true);
     // Isoler la fin du combat du tirage et des dégâts des renforts.
