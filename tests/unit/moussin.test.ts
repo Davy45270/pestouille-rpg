@@ -110,8 +110,10 @@ it('deux relances sans capture puis reprise sur la grille et recrutement sans fo
         s = step(deserialize(serialize(s), data), data, { type: 'interact' }).state;
         expect(s.battle).not.toBeNull();
         for (let tour = 0; s.battle && tour < 30; tour++) {
-            const commands = partyCommands(s, data, { recruitMossling: essai === 2, useResources: true });
-            s = step(s, data, { type: 'battle', commands }).state;
+            const commands = partyCommands(s, data, { recruitMossling: tour === 0, useResources: true });
+            const round = step(s, data, { type: 'battle', commands });
+            if (tour === 0) expect(round.events.map(e => e.type)).toContain(essai < 2 ? 'soothe_failed' : 'recruited');
+            s = round.state;
         }
         expect(s.battle).toBeNull();
         expect(s.gold).toBe(or);

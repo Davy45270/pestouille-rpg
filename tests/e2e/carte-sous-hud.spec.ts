@@ -4,7 +4,9 @@
 // sous un bouton du HUD : au repos, en marchant vers le nord jusqu'au bord, à l'auberge et en dialogue. Si la caméra
 // doit garder le meneur sous le HUD, c'est une marge de caméra en haut, pas une bande vide.
 import { expect, test, type Page } from '@playwright/test';
-import { activer, allerA, demarrer, ouvrirMenu } from './outils';
+import { newGame, serialize, step } from '@pestouille/engine';
+import { data, playSlice } from '../unit/slice-bot';
+import { activer, allerA, demarrer, emplacement, lancer, ouvrirMenu } from './outils';
 import { feuilleE2e } from './ecrans-outils';
 
 const FORMATS = [[360, 569], [390, 844], [405, 720], [360, 740], [844, 390], [1280, 800]] as const;
@@ -135,5 +137,32 @@ for (const [largeur, hauteur] of FORMATS) {
             await page.waitForTimeout(1_500);
             await degages(page, ['pestouille', interlocuteur], "à l'auberge, après le dialogue");
         });
+    });
+}
+
+for (const [width, height] of [[390, 844], [360, 740], [844, 390], [1280, 800]] as const) {
+    test(`les quatre membres laissent la case nord (9,2) entièrement accessible en ${width}×${height}`, async ({ page }, info) => {
+        await page.setViewportSize({ width, height });
+        let s = newGame(data, 'graine-1');
+        for (const action of playSlice('graine-1').actions) {
+            s = step(s, data, action).state;
+            if (s.party.length === 4 && s.node === 'village.place') break;
+        }
+        s.grid = { mapId: data.mapLocations![s.node]!.mapId, at: { x: 9, y: 2 } };
+        s.tutorial = ['move'];
+        await page.goto('/pilote.html');
+        await emplacement(page, serialize(s));
+        await page.goto('/');
+        await lancer(page, info, true);
+        await expect(page.locator('#hud .membre')).toHaveCount(4);
+        await expect.poll(() => page.evaluate(() => {
+            const grille = window.__PESTOUILLE_RPG_TEST__!.grilleEcran();
+            if (!grille) return false;
+            const x = grille.gauche + 9 * grille.largeurCase, y = grille.haut + 2 * grille.hauteurCase;
+            return [1, grille.largeurCase - 1].every(dx => [1, grille.hauteurCase - 1].every(dy =>
+                Boolean(document.elementFromPoint(x + dx, y + dy)?.closest('#scene'))));
+        })).toBe(true);
+        await degages(page, ['pestouille'], 'groupe complet au nord');
+        expect(await bandeHaut(page)).toBe(0);
     });
 }

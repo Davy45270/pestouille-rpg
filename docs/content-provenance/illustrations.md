@@ -87,6 +87,7 @@ d’exécution du jeu.
 | `assets/manifests/*.json` | Le champ `atlas` désigne le WebP livré sous `public/assets/`. Manifestes produits par `tools/assets/decouper.py` à partir des tables (`CC-BY-SA-4.0`) |
 | `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`CC-BY-SA-4.0`) |
 | `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
+| `assets/cartes/creatures.json` | Index des identifiants de créatures et des cadres, écrit pour le jeu sous MIT. Les dessins restent attribués dans `assets/provenance.json`. |
 | `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `CC-BY-SA-4.0`. |
 | `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`CC-BY-SA-4.0`). |
 | `assets/cartes/tuiles-village.png`, `assets/cartes/tuiles-village.json` | Planche et table du village, produites par `tools/tuiles/village.py` depuis les palettes des planches de Davy45270 (`CC-BY-SA-4.0`). |

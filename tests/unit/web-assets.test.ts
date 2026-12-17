@@ -216,10 +216,19 @@ it('chaque espèce du manifeste possède son illustration de combat et son cadre
     const village = JSON.parse(readFileSync('public/assets/cartes/personnages-village.json', 'utf8')) as {
         frames: Record<string, { personnage: string; frame: { w: number; h: number } }>
     };
+    const origines = JSON.parse(readFileSync('assets/provenance.json', 'utf8')) as {
+        assets: { atlas: string; id: string; planche: string; boite: number[] }[]
+    };
     expect(Object.keys(arts).sort()).toEqual(Object.keys(data.species!).sort());
     for (const [id, art] of Object.entries(arts)) {
         expect(foeArt(id)).toBe(art);
-        expect(texture(art).key).toBeTruthy();
+        const { key, atlas, frame } = texture(art);
+        const source = origines.assets.find(a => a.atlas === 'public/assets/cartes/personnages-village.png' && a.id === `sprite-${id}`);
+        expect(source?.planche).toBe(`${key}.png`);
+        if (atlas && frame) {
+            const { x, y, w, h } = atlas.frames[frame]!.frame;
+            expect(source?.boite).toEqual([x, y, x + w, y + h]);
+        }
         const cadre = village.frames[`sprite-${id}`]!;
         expect(cadre.personnage).toBe(id);
         expect(Math.min(cadre.frame.w, cadre.frame.h)).toBeGreaterThan(0);

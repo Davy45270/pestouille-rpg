@@ -41,6 +41,11 @@ for (const id of ['foret', 'combat'] as const) {
                 document.documentElement.style.setProperty('--taille-texte', `${px}px`);
                 await document.fonts.ready;
             }, taille);
+            if (id === 'combat') {
+                const groupe = (await page.locator('#hud').boundingBox())!;
+                const ennemis = (await page.locator('#combattants').boundingBox())!;
+                expect(groupe.y + groupe.height).toBeLessThanOrEqual(ennemis.y);
+            }
             const noms = page.locator('#hud .membre > strong');
             await expect(noms).toHaveCount(4);
             for (const nom of await noms.all()) {

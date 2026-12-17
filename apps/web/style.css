@@ -237,7 +237,6 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
 .membre strong { display: block; overflow-wrap: normal; }
 /* Écran étroit : le nom le plus long (« Pestouille ») tient entier à 16 px, en graisse normale et approche serrée. */
 @media (max-width: 399px) {
-    .membre { padding-inline: 2px; }
     .membre strong { font-weight: normal; letter-spacing: -.02em; }
 }
 .membre .niveau { display: none; }
@@ -344,11 +343,31 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
     top: var(--haut);
     max-width: calc(100% - var(--gauche) - var(--droite) - 76px);
 }
-@media (max-width: 389px) {
-    #combattants { top: calc(var(--haut) + 5.75rem); }
+/* Le groupe donne sa hauteur à la première rangée. Les jauges ou les noms longs peuvent
+   prendre une ligne supplémentaire sans recouvrir les adversaires. */
+@media (max-width: 599px) {
+    #hud { display: flex; flex-wrap: wrap; }
+    #hud .membre { flex: 1 0 min-content; }
+    [data-ecran="combat"] .scene-habillee {
+        display: grid;
+        grid-template-rows: auto auto;
+        align-content: start;
+        row-gap: 5px;
+    }
+    [data-ecran="combat"] #hud {
+        position: relative;
+        inset: auto;
+        grid-row: 1;
+        margin: var(--haut) 0 0 var(--gauche);
+    }
+    [data-ecran="combat"] #combattants {
+        position: relative;
+        inset: auto;
+        grid-row: 2;
+        margin-inline: var(--gauche) var(--droite);
+    }
+    .combattants strong { overflow-wrap: anywhere; }
 }
-/* Téléphone sous 440 px : le menu partage la rangée du groupe ; « Pestouille », le nom le plus long, tient entier dans sa
-   carte à 16 px, en graisse normale et approche serrée (mesuré avec DejaVu, la police de la CI). */
 @media (max-width: 439px) {
     [data-ecran="combat"] .membre strong { font-weight: normal; letter-spacing: -.03em; }
 }
