@@ -25,7 +25,14 @@ export function brancherManette(move: (dir: Dir) => boolean): void {
             const next = index < 0 ? 0 : (index + offset + all.length) % all.length;
             all[next]?.focus();
         }
-        if (pressed.has(0) && !previous.has(0) && document.activeElement instanceof HTMLButtonElement) document.activeElement.click();
+        if (pressed.has(0) && !previous.has(0)) {
+            const cible = document.activeElement;
+            if (cible instanceof HTMLButtonElement) cible.click();
+            else if (cible instanceof HTMLSelectElement && cible.name === 'difficulte') {
+                cible.selectedIndex = (cible.selectedIndex + 1) % cible.options.length;
+                cible.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        }
         const x = pad.axes[0] ?? 0, y = pad.axes[1] ?? 0;
         const stick = Math.abs(x) > Math.abs(y) && Math.abs(x) > 0.55 ? (x < 0 ? 'left' : 'right')
             : Math.abs(y) > 0.55 ? (y < 0 ? 'up' : 'down') : undefined;

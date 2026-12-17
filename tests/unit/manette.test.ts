@@ -51,3 +51,36 @@ it('ne scrute que pendant une connexion, sans doubler la boucle', () => {
         vi.unstubAllGlobals();
     }
 });
+
+it('A fait défiler les trois difficultés une seule fois par appui', () => {
+    class Select extends EventTarget {
+        name = 'difficulte';
+        selectedIndex = 1;
+        options = ['discovery', 'story', 'tactical'];
+    }
+    const choix = new Select();
+    const changer = vi.fn();
+    choix.addEventListener('change', changer);
+    const fenetre = new EventTarget();
+    const frames: FrameRequestCallback[] = [];
+    const bouton = { pressed: false };
+    vi.stubGlobal('HTMLButtonElement', Event);
+    vi.stubGlobal('HTMLSelectElement', Select);
+    vi.stubGlobal('document', { activeElement: choix });
+    vi.stubGlobal('window', fenetre);
+    vi.stubGlobal('navigator', { getGamepads: () => [{ mapping: 'standard', axes: [], buttons: [bouton] }] });
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
+    try {
+        brancherManette(() => false);
+        fenetre.dispatchEvent(new Event('gamepadconnected'));
+        for (const attendu of ['tactical', 'discovery', 'story']) {
+            bouton.pressed = true;
+            frames.shift()!(0);
+            frames.shift()!(0);
+            expect(choix.options[choix.selectedIndex]).toBe(attendu);
+            bouton.pressed = false;
+            frames.shift()!(0);
+        }
+        expect(changer).toHaveBeenCalledTimes(3);
+    } finally { vi.unstubAllGlobals(); }
+});
