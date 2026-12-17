@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 6,
-  "nextobjectid": 458,
+  "nextobjectid": 459,
   "tilesets": [
     {
       "firstgid": 1,
@@ -31,7 +31,7 @@
       "tilewidth": 64,
       "tileheight": 64,
       "columns": 0,
-      "tilecount": 28,
+      "tilecount": 29,
       "margin": 0,
       "spacing": 0,
       "objectalignment": "bottomleft",
@@ -203,6 +203,12 @@
           "image": "../../public/assets/cartes/village/buisson.png",
           "imagewidth": 16,
           "imageheight": 8
+        },
+        {
+          "id": 28,
+          "image": "../../public/assets/cartes/village/dalle-ronde.png",
+          "imagewidth": 40,
+          "imageheight": 25
         }
       ]
     }
@@ -2197,7 +2203,7 @@
           "id": 23,
           "name": "medecin-zebre",
           "type": "pnj",
-          "x": 144,
+          "x": 128,
           "y": 176,
           "width": 0,
           "height": 0,
@@ -2264,8 +2270,8 @@
           "id": 28,
           "name": "paysan-zebre",
           "type": "pnj",
-          "x": 224,
-          "y": 352,
+          "x": 128,
+          "y": 288,
           "width": 0,
           "height": 0,
           "point": true,
@@ -4674,6 +4680,25 @@
           "visible": true,
           "gid": 129,
           "properties": []
+        },
+        {
+          "id": 458,
+          "name": "dalle-ronde",
+          "type": "decor",
+          "x": 252,
+          "y": 182,
+          "width": 40,
+          "height": 25,
+          "rotation": 0,
+          "visible": true,
+          "gid": 134,
+          "properties": [
+            {
+              "name": "plan",
+              "type": "string",
+              "value": "sol"
+            }
+          ]
         },
         {
           "id": 100,

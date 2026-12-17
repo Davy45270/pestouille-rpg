@@ -270,6 +270,7 @@ def decors():
     for nom, w, h in [('arbre', 32, 32), ('souche', 16, 16), ('barriere', 32, 16), ('dalle-grise', 16, 16)]:
         definitions[nom] = ('v2-arbre-village', w, h)
     definitions['dalle-carree'] = ('v2-place-sol', 16, 16)
+    definitions['dalle-ronde'] = ('v2-place-sol', 40, 26)
     for nom in OBJETS_BATIMENTS:
         definitions[nom] = ('e03-objets', 16, 16)
     definitions['buisson'] = ('v2-arbre-village', 16, 12)
@@ -420,6 +421,8 @@ def generer(palettes):
     livrees = cataloguer(fichiers, sol, planche, cadres_sol, provenances_sol, 'centre', False)
     fichiers[TABLE.with_suffix('.png')] = fichiers[sol]
     livrees.update({TABLE: palettes, TABLE.with_suffix('.png'): palettes})
+    # Index limité aux cadres entiers effectivement réduits, sans embarquer le registre de provenance.
+    sources = {}
     for nom, (atlas, largeur, hauteur) in decors().items():
         frame = f'sprite-{nom}'
         image, box = cadre(atlas, 'sprite-arbre' if nom == 'buisson' else frame)
@@ -427,6 +430,8 @@ def generer(palettes):
             # Le haut du houppier, avant le départ du tronc.
             image = image.crop((24, 3, 145, 62))
             box = (box[0] + 24, box[1] + 3, box[0] + 145, box[1] + 62)
+        else:
+            sources[f'village/{nom}'] = [atlas, frame]
         reduite = reduire(image, largeur, hauteur)
         path = DELIVERY / 'village' / f'{nom}.png'
         provenance = origine(frame, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
@@ -442,6 +447,9 @@ def generer(palettes):
     for (nom, _, _, _, _), provenance in zip(sprites, provenances, strict=True):
         if '/' in nom:
             provenance['cadre_source'] = nom
+            sources[f"personnages-village/{provenance['id']}"] = nom.split('/')
+    index = ',\n'.join(f'  {json.dumps(cle)}: {json.dumps(source_cadre)}' for cle, source_cadre in sources.items())
+    fichiers[Path('packages/renderer-phaser/src/sources-village.json')] = ('{\n' + index + '\n}\n').encode()
     liste.extend(provenances)
     livrees.update(cataloguer(fichiers, path, sheet, cadres, provenances, 'bas', True))
     source['terrain'], emprises = collisions(carte, table)

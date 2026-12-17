@@ -6143,6 +6143,60 @@
    "cadres": 1
   },
   {
+   "fichier": "assets/export/cartes/village/dalle-ronde.json",
+   "sha256": "017f387f8c7bdf80ed7b0784269b7ad84d5ccef52c2f7e5ec7d141c12fd92ac4",
+   "octets": 311,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-ronde.manifest.json",
+   "sha256": "167b36b4fc5815a8bc8899e29f13cceec6e8d458a45745f4bda865645daac803",
+   "octets": 511,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/export/cartes/village/dalle-ronde.png",
+   "sha256": "9c414e15f342a3465cae8ab5674b9ed1c2da6f8875956af40b54b88ac986003c",
+   "octets": 2558,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "assets/export/cartes/village/etal.json",
    "sha256": "6982196fd8b0dee16162fff816358275ef413338ca455e085a57ae4e019a64d8",
    "octets": 297,
@@ -7363,6 +7417,24 @@
    "cadres": 1
   },
   {
+   "fichier": "assets/manifests/cartes/village/dalle-ronde.json",
+   "sha256": "167b36b4fc5815a8bc8899e29f13cceec6e8d458a45745f4bda865645daac803",
+   "octets": 511,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
    "fichier": "assets/manifests/cartes/village/etal.json",
    "sha256": "a29cd7dead6e7645013ef308b96d6167fab9e0440d91ce6ff98d21fa20a533a7",
    "octets": 472,
@@ -8002,6 +8074,24 @@
     {
      "planche": "v2-arbre-village.png",
      "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "assets/source/cartes/village/dalle-ronde.decoupe.json",
+   "sha256": "812a901f067db880ce1a5ebe5d1c2179306268952f0de98ff463f192ead12aee",
+   "octets": 301,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
     }
    ],
    "cadres": 1
@@ -9002,6 +9092,42 @@
     {
      "planche": "v2-arbre-village.png",
      "sha256": "013b2696b1dbb092666a533d36abeed7ad3cb5d988f5416efd0cb25fc74a28a4"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/dalle-ronde.json",
+   "sha256": "017f387f8c7bdf80ed7b0784269b7ad84d5ccef52c2f7e5ec7d141c12fd92ac4",
+   "octets": 311,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
+    }
+   ],
+   "cadres": 1
+  },
+  {
+   "fichier": "public/assets/cartes/village/dalle-ronde.png",
+   "sha256": "9c414e15f342a3465cae8ab5674b9ed1c2da6f8875956af40b54b88ac986003c",
+   "octets": 2558,
+   "origine": [
+    "village en tuiles"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "planches": [
+    {
+     "planche": "v2-place-sol.png",
+     "sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd"
     }
    ],
    "cadres": 1

@@ -13395,6 +13395,30 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
+   "id": "sprite-dalle-ronde",
+   "origine": "village en tuiles",
+   "planche": "v2-place-sol.png",
+   "planche_sha256": "f05aad04bc3847685bf0c67e7efa89ec34241628ac09f8d167aa399bcdb7aabd",
+   "boite": [
+    0,
+    0,
+    136,
+    136
+   ],
+   "marge": 0,
+   "ancre": "pied",
+   "transformations": [
+    "crop",
+    "trim",
+    "Lanczos",
+    "alpha binaire seuil 128",
+    "palette de 40 couleurs au plus",
+    "PNG RGBA"
+   ],
+   "atlas": "public/assets/cartes/village/dalle-ronde.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
    "id": "sprite-tonneau",
    "origine": "village en tuiles",
    "planche": "e03-objets.png",

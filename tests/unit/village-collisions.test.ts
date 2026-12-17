@@ -56,9 +56,9 @@ it('un mur refuse le toucher et le pas, et une ancienne sauvegarde sur ce mur re
 
 it('les dalles restent franchissables et chaque bâtiment touche son accès pavé', () => {
     const plats = decors!.objects.filter(o => o.properties?.some(p => p.name === 'plan' && p.value === 'sol'));
-    expect(plats.map(o => o.name).sort()).toEqual(['dalle-carree', 'dalle-grise']);
+    expect(plats.map(o => o.name).sort()).toEqual(['dalle-carree', 'dalle-grise', 'dalle-ronde']);
     for (const o of plats) {
-        expect(collisions[cle(Math.floor(o.x / 16), (o.y / 16) - 1)], o.name).toBe(0);
+        expect(collisions[cle(Math.floor(o.x / 16), Math.floor((o.y - 1) / 16))], o.name).toBe(0);
     }
     const emprises = pieds!.objects;
     const pres = (objet: string, batiment: string) => {

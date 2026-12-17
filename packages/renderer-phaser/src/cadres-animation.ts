@@ -1,3 +1,7 @@
+import sourcesVillage from './sources-village.json';
+
+const sources = new Map(Object.entries(sourcesVillage).map(([local, source]) => [local, source.join('/')]));
+
 interface Cadre {
     readonly textureKey: string;
     readonly textureFrame: string | number;
@@ -19,7 +23,13 @@ export function cadresAnimation(sprite: SpriteAnime, images: readonly string[], 
     const cadres = !instantane && sprite.active && anims.isPlaying && !anims.isPaused && anims.currentAnim
         ? anims.currentAnim.frames : [{ textureKey: texture.key, textureFrame: frame.name }];
     return cadres.flatMap(({ textureKey, textureFrame }) => {
-        if (typeof textureFrame === 'string' && textureFrame.startsWith('sprite-')) return [`${textureKey}/${textureFrame}`];
+        if (typeof textureFrame === 'string' && textureFrame.startsWith('sprite-')) {
+            const local = `${textureKey}/${textureFrame}`;
+            const source = sources.get(local);
+            return source ? [local, source] : [local];
+        }
+        const decor = textureFrame === '__BASE' && sources.get(textureKey);
+        if (decor) return [textureKey, decor];
         return images.includes(textureKey) ? [`redessine/${textureKey}`] : [];
     });
 }

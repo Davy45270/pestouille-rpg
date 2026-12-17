@@ -1,0 +1,19 @@
+{
+  "planche": "v2-place-sol.png",
+  "licence": "CC-BY-SA-4.0",
+  "status": "provisoire",
+  "detoure": true,
+  "elements": [
+    {
+      "id": "dalle-ronde",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        136,
+        136
+      ],
+      "planche": "v2-place-sol.png"
+    }
+  ]
+}

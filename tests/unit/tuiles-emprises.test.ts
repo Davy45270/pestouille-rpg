@@ -37,7 +37,7 @@ test('le mobilier dressé bloque sous son sprite et les dalles restent libres', 
         }
     }
     for (const dalle of decors.filter(o => o.name.startsWith('dalle-'))) {
-        const i = (dalle.y / 16 - 1) * village.width + Math.floor(dalle.x / 16);
+        const i = Math.floor((dalle.y - 1) / 16) * village.width + Math.floor(dalle.x / 16);
         expect(village.layers[1]!.data![i], dalle.name).toBe(0);
     }
 });
