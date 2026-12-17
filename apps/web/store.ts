@@ -28,8 +28,15 @@ function run<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T
         }
     }));
 }
+// null indique une clé absente, undefined une lecture impossible.
+export async function lireEmplacement(cle = CLE_CAMPAGNE): Promise<string | null | undefined> {
+    try {
+        const v = await run<unknown>('readonly', s => s.get(cle));
+        return v === undefined ? null : typeof v === 'string' ? v : undefined;
+    } catch { return undefined; }
+}
 export async function loadSave(cle = CLE_CAMPAGNE): Promise<string | null> {
-    try { const v = await run<unknown>('readonly', s => s.get(cle)); return typeof v === 'string' ? v : null; } catch { return null; }
+    return await lireEmplacement(cle) ?? null;
 }
 export async function writeSave(text: string, cle = CLE_CAMPAGNE): Promise<boolean> {
     try { await run('readwrite', s => s.put(text, cle)); return true; } catch { return false; }

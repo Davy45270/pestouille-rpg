@@ -1,4 +1,4 @@
-import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
+import { currentDialogue, gridPosition, gridRoute, newGame, serialize, step, type BattleEvent, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
@@ -14,8 +14,8 @@ import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, portraitImage, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
-import { autoriserPartie, saveAfter } from './sauvegarde';
-import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, loadSave, writeSave } from './store';
+import { autoriserPartie, reprendre, saveAfter } from './sauvegarde';
+import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, lireEmplacement, writeSave } from './store';
 import { directionDominante } from './gestes';
 import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
@@ -712,7 +712,10 @@ async function boot(): Promise<void> {
             if (id === data.presentation?.leader) carte.append(spriteImage(`${id}-embleme`));
             return [carte];
         }));
-        resume.disabled = await loadSave() === null;
+        const message = title.querySelector<HTMLElement>('[role="alert"]')!;
+        const saved = await lireEmplacement(cleSauvegarde);
+        resume.disabled = saved === null;
+        if (saved === undefined) message.textContent = reprendre(saved).message;
         title.hidden = false;
         start.addEventListener('click', () => {
             if (!autoriserPartie(!resume.disabled, confirm)) return;
@@ -721,14 +724,16 @@ async function boot(): Promise<void> {
         });
         resume.addEventListener('click', () => {
             resume.disabled = start.disabled = true;
-            void loadSave().then(saved => {
-                try {
-                    state = saved ? recalerSauvegardeVillage(deserialize(saved), data) : startGame(true);
-                    panel.log([saved ? 'Partie reprise.' : 'Sauvegarde introuvable. Nouvelle partie.']);
-                } catch (error) {
-                    state = startGame();
-                    panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);
+            void lireEmplacement(cleSauvegarde).then(snapshot => {
+                const result = reprendre(snapshot);
+                if (!result.state) {
+                    message.textContent = result.message;
+                    resume.disabled = start.disabled = false;
+                    resume.focus();
+                    return;
                 }
+                state = recalerSauvegardeVillage(result.state, data);
+                panel.log([result.message]);
                 title.hidden = true;
                 draw();
                 document.querySelector<HTMLElement>('#actions button')?.focus();

@@ -1,6 +1,7 @@
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { deserialize, newGame, serialize, stateHash, step } from '@pestouille/engine';
+import { reprendre } from '../../apps/web/sauvegarde';
 import { loadSave, writeSave } from '../../apps/web/store';
 import { data, partyCommands } from './slice-bot';
 
@@ -62,4 +63,15 @@ it('[E338][E511] IndexedDB restitue l’état en plein combat et la version futu
     const unsupported = await loadSave();
     if (unsupported === null) throw new Error('Sauvegarde absente');
     expect(() => deserialize(unsupported)).toThrow('version 99, plus récente que le jeu');
+});
+
+it('une reprise impossible laisse le titre sans partie susceptible de sauvegarder', async () => {
+    const future = JSON.stringify({ format: 'pestouille-rpg', version: 99 });
+    await writeSave(future);
+    for (const saved of [await loadSave(), null, '']) {
+        const result = reprendre(saved);
+        expect(result.state).toBeUndefined();
+        expect(result.message).toMatch(/refusée|introuvable/);
+    }
+    expect(await loadSave()).toBe(future);
 });

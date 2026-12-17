@@ -1,4 +1,4 @@
-import { serialize, type GameAction, type GameState } from '@pestouille/engine';
+import { deserialize, SaveError, serialize, type GameAction, type GameState } from '@pestouille/engine';
 import { writeSave } from './store';
 
 export function saveAfter(previous: GameState, next: GameState, action: GameAction,
@@ -11,4 +11,14 @@ export function saveAfter(previous: GameState, next: GameState, action: GameActi
 
 export function autoriserPartie(existe: boolean, confirmer: (message: string) => boolean): boolean {
     return !existe || confirmer('Remplacer la sauvegarde par une nouvelle partie ?');
+}
+
+export function reprendre(saved: string | null | undefined): { state?: GameState; message: string } {
+    if (saved === null) return { message: 'Sauvegarde introuvable.' };
+    if (saved === undefined) return { message: 'Lecture impossible. Réessaie avant de remplacer la sauvegarde.' };
+    try {
+        return { state: deserialize(saved), message: 'Partie reprise.' };
+    } catch (error) {
+        return { message: error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.' };
+    }
 }
