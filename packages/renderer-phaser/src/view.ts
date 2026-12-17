@@ -8,7 +8,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 
 import tableVillage from '../../../assets/cartes/tuiles-village.json';
 import carteVillage from '../../../content/tiled/village.json';
-import { bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
+import { margeNordVillage, bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
@@ -1086,7 +1086,10 @@ export class GameView extends Phaser.Scene {
                 return debut <= fin ? Phaser.Math.Clamp(vise, debut, fin) : (min + max) / 2;
             };
             const x = axe(viseX, Math.min(...cadres.map(b => b.left)), Math.max(...cadres.map(b => b.right)), camera.displayWidth / 2);
-            const y = axe(viseY - decalageVisee, Math.min(...cadres.map(b => b.top)), Math.max(...cadres.map(b => b.bottom)), demiHauteurUtile) - decalageCadre;
+            const centre = axe(viseY - decalageVisee, Math.min(...cadres.map(b => b.top)), Math.max(...cadres.map(b => b.bottom)), demiHauteurUtile);
+            // Si la file dépasse la zone libre, priorité au meneur et à sa case entière.
+            const y = Phaser.Math.Clamp(centre, viseY + projection.cellHeight * .15 + 2 - demiHauteurUtile,
+                Math.min(cadres[0]!.top, viseY - projection.cellHeight * .85) + demiHauteurUtile - 2) - decalageCadre;
             if (rejeu) camera.centerOn(x, y);
             else camera.setFollowOffset(leader.x - x, leader.y - y);
         };
@@ -1122,13 +1125,10 @@ export class GameView extends Phaser.Scene {
             const locuteur = this.village?.habitants.find(({ locuteur, sprite }) =>
                 locuteur !== undefined && locuteur === this.locuteurCadre && sprite.visible)?.sprite;
             const { width, height } = this.scale.gameSize;
-            // Sur écran étroit, le décor passe sous le HUD translucide (décision du 30/11) et derrière les commandes.
-            // Le suivi de la file garde pour cible la zone entre les gardes.
-            const court = width * this.cssParPixel() < bounds.width * ZOOM_VILLAGE_CSS || height < 600;
             const gardeHaut = Math.ceil(this.margesHud.haut);
             const gardeBas = Math.ceil(this.margesHud.bas);
             const hauteurUtile = height - gardeHaut - gardeBas;
-            const cadre = court && hauteurUtile >= 64;
+            const cadre = hauteurUtile >= 64;
             const haut = 0;
             camera.setViewport(0, haut, width, height - haut);
             camera.setZoom(ZOOM_VILLAGE_CSS / this.cssParPixel()).setRoundPixels(true);
@@ -1137,9 +1137,9 @@ export class GameView extends Phaser.Scene {
             const basDialogue = locuteur ? this.basDialogue : 0;
             const margeSud = Math.ceil(Math.max((Math.max(gardeBas, basDialogue) + (locuteur ? 2 * camera.zoom : 0)) / camera.zoom - fondSud,
                 camera.displayHeight - bounds.height, 0));
-            // Sur téléphone, la carte passe sous le HUD (30/11) : à la borne nord, la caméra monte au-dessus de la carte de ce
+            // La carte passe sous le HUD (30/11) : à la borne nord, la caméra monte au-dessus de la carte de ce
             // qu'il faut pour que la première rangée jouable sorte de la garde haute, et la forêt du nord remplit la marge.
-            const margeNord = cadre ? Math.ceil(Math.max(gardeHaut / camera.zoom - fondNord, 0)) : 0;
+            const margeNord = margeNordVillage(gardeHaut, camera.zoom, fondNord);
             const zone = bornesCameraVillage(bounds, camera.displayWidth, margeNord, margeSud);
             camera.setBounds(zone.left, zone.top, zone.width, zone.height);
             boiser(margeSud);

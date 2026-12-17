@@ -2,6 +2,7 @@
 
 | Domaine | Composant du dépôt | Réutilisé | Fiche |
 |---|---|---|---|
+| visée tactile | `apps/web/scene-gestes.ts` | Dialogue HTML | [selection-tactile](selection-tactile.md) |
 | rendu, entrées | `apps/web/`, `packages/renderer-phaser/` | Phaser 4 | [rendu-et-interface](rendu-et-interface.md), [habillage-adaptatif](habillage-adaptatif.md) |
 | HUD et journal en exploration | `apps/web/ui.ts`, `apps/web/style.css`, `index.html` | Superposition HTML, portraits, jauges et gardes tactiles | [hud-exploration](hud-exploration.md) |
 | souffle de Pestouille en combat | `packages/renderer-phaser/src/souffle.ts`, `view.ts` | Phaser (sprites et tweens) | [rendu-du-souffle](rendu-du-souffle.md), [projectile-combat](projectile-combat.md) |

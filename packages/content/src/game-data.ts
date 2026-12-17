@@ -344,6 +344,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             } satisfies ItemDef])),
             summons
         },
+        species: Object.fromEntries(Object.values(creatures).map(c => [c.id, { baseStats: c.baseStats, growth: growthOf(c.baseStats) }])),
         heroes, startParty: scene.startParty, partyFlag: scene.partyFlag, nodes,
         encounters: Object.fromEntries(Object.values(encounters).map(e => [e.id, {
             foes: e.enemies.map(x => foe(x.creatureId, x.level)), ...encounterBalance(e.id),

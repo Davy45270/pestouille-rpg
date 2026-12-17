@@ -2,16 +2,17 @@ import type { Dir, TilePoint } from '@pestouille/engine';
 import { lireGeste } from './gestes';
 
 export function brancherGestes(scene: HTMLElement, peutToucher: () => boolean,
-    toucher: (point: TilePoint) => void, glisser: (direction?: Dir) => void): void {
-    let geste: { id: number; depart: TilePoint; glisse: boolean } | undefined;
+    toucher: (point: TilePoint, precis: boolean) => void, glisser: (direction?: Dir) => void): void {
+    let geste: { id: number; debut: number; depart: TilePoint; glisse: boolean } | undefined;
     const point = (event: PointerEvent): TilePoint => ({ x: event.clientX, y: event.clientY });
     const fin = (): void => { geste = undefined; delete document.body.dataset.geste; };
+    scene.addEventListener('contextmenu', event => { event.preventDefault(); });
     scene.addEventListener('pointerdown', event => {
         // Un nouveau doigt posé alors qu'un geste n'a jamais reçu son lever (lever perdu pendant l'ouverture d'une
         // fiche, par exemple) : l'ancien geste est abandonné, sinon plus aucun toucher ne passerait.
         if (geste && geste.id !== event.pointerId) { fin(); glisser(); }
         if (geste || event.button !== 0 || !peutToucher()) return;
-        geste = { id: event.pointerId, depart: point(event), glisse: false };
+        geste = { id: event.pointerId, debut: event.timeStamp, depart: point(event), glisse: false };
         document.body.dataset.geste = 'oui';
         scene.setPointerCapture(event.pointerId);
     });
@@ -24,9 +25,10 @@ export function brancherGestes(scene: HTMLElement, peutToucher: () => boolean,
     scene.addEventListener('pointerup', event => {
         if (geste?.id !== event.pointerId) return;
         const lecture = lireGeste(geste.depart, point(event), geste.glisse);
+        const precis = event.timeStamp - geste.debut >= 450;
         fin();
         glisser();
-        if (!lecture.glisse && peutToucher()) toucher(point(event));
+        if (!lecture.glisse && peutToucher()) toucher(point(event), precis);
     });
     const annuler = (event: PointerEvent): void => {
         if (geste?.id !== event.pointerId) return;

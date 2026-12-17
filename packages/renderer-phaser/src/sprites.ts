@@ -1,3 +1,4 @@
+import creatures from '../../../assets/cartes/creatures.json' with { type: 'json' };
 import type { DialogueTone, Facing } from '@pestouille/engine';
 
 interface Frame { frame: { x: number; y: number; w: number; h: number }; duration: number }
@@ -164,12 +165,7 @@ export const habitants: Readonly<Record<string, string>> = {
     aubepin: 'pnj-sage', brioche: 'pnj-boulanger', sauge: 'pnj-villageoise', mirabelle: 'pnj-fillette'
 };
 
-export const foes: Readonly<Record<string, string>> = {
-    sporillon: 'champignon-mignon', mossling: 'mossling', dewdrop: 'nenuphine', flameling: 'bete-ecarlate', gustling: 'plumir', roncier: 'roncier',
-    groveguard: 'golem-pierre', emberdrake: 'dragon-violet', riverwisp: 'nenuphine-lotus',
-    crystalimp: 'golem-glace', nightmoth: 'chauve-souris', moonmoth: 'lapin-aile',
-    prismite: 'golemice', stormwing: 'oiseau-dore'
-};
+export const foes: Readonly<Record<string, string>> = { ...creatures, roncier: 'roncier' };
 export const foeArt = (id: string, unitId = id): string => unitId.startsWith('rejeton') ? 'souche' : foes[id] ?? 'mossling';
 
 export const backgrounds = {

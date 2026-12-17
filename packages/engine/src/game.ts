@@ -48,6 +48,7 @@ export interface QuestSceneEvent {
 interface StartingJob { growth: Stats; skills: string[] }
 
 export interface GameData {
+    species?: Record<string, { baseStats: Stats; growth: Stats }>;
     equipment?: Record<string, EquipmentDef>;
     presentation?: {
         camp?: string; leader: string; basicAttack: string; breath: string; claw?: string; trophy: string; bossWarning: string; clinic: string;
@@ -132,7 +133,9 @@ function heroUnit(data: GameData, member: Member): Unit {
 }
 export const maxStats = (data: GameData, member: Member): Stats => {
     const hero = data.heroes[member.id];
+    const species = data.species?.[member.definitionId];
     const stats = hero ? statsAt(hero.baseStats, selectedJob(data, member)?.growth ?? hero.growth, member.level)
+        : species ? statsAt(species.baseStats, species.growth, member.level)
         : { ...(creatureDefinition(data, member)?.stats
             ?? { hp: member.hp, mp: member.mp, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 }) };
     for (const itemId of Object.values(member.equipment ?? {})) {

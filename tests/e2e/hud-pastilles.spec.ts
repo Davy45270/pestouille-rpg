@@ -31,3 +31,30 @@ for (const id of ['village', 'foret', 'temple'] as const) {
         });
     }
 }
+
+for (const id of ['foret', 'combat'] as const) {
+    for (const taille of [16, 19, 22]) {
+        test(`les noms du groupe tiennent dans leurs cartes à 360 px en ${taille} px (${id})`, async ({ page }) => {
+            await page.setViewportSize({ width: 360, height: 740 });
+            await ouvrir(page, ECRANS.find(e => e.id === id)!);
+            await page.evaluate(async px => {
+                document.documentElement.style.setProperty('--taille-texte', `${px}px`);
+                await document.fonts.ready;
+            }, taille);
+            const noms = page.locator('#hud .membre > strong');
+            await expect(noms).toHaveCount(4);
+            for (const nom of await noms.all()) {
+                const mesure = await nom.evaluate(el => {
+                    const plage = document.createRange();
+                    plage.selectNodeContents(el);
+                    const texte = plage.getBoundingClientRect(), carte = el.parentElement!.getBoundingClientRect();
+                    return { px: parseFloat(getComputedStyle(el).fontSize), largeur: texte.width, disponible: carte.width,
+                        marge: Math.min(texte.left - carte.left, carte.right - texte.right) };
+                });
+                expect(mesure.px).toBe(taille);
+                expect(mesure.largeur).toBeLessThanOrEqual(mesure.disponible);
+                expect(mesure.marge).toBeGreaterThanOrEqual(-.5);
+            }
+        });
+    }
+}

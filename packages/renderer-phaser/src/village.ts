@@ -29,3 +29,7 @@ export function centreLocuteurVillage(
     const dy = Math.max(sprite.bottom + marge - (champ.y + champ.height - bas), Math.min(0, sprite.top - marge - (champ.y + haut)));
     return { x: champ.x + champ.width / 2 + dx, y: champ.y + champ.height / 2 + dy };
 }
+
+export function margeNordVillage(garde: number, zoom: number, fond: number) {
+    return Math.ceil(Math.max(garde / zoom - fond, 0));
+}

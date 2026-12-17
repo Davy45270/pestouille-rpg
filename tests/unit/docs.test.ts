@@ -43,6 +43,7 @@ describe('documentation du dépôt', () => {
     });
     it('[E1044] le README suffit pour cloner, installer, tester et construire', () => {
         const readme = read('README.md');
+        expect(readme.split('\n')).toContain('git clone https://forgejo.pingfr.duckdns.org/david/pestouille-rpg.git pestouille-rpg');
         const order = ['git clone', 'npm ci', 'npm test', 'npm run build'].map(c => readme.indexOf(c));
         expect(order.every(i => i >= 0), String(order)).toBe(true);
         expect([...order].sort((a, b) => a - b)).toEqual(order);

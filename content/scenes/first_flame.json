@@ -161,8 +161,8 @@
     },
     "tutorial": {
       "move": {
-        "fr": "Déplace-toi avec les flèches ou les boutons de direction.",
-        "en": "Move using the arrow keys or direction buttons."
+        "fr": "Flèches ou toucher. Appui long pour viser.",
+        "en": "Arrow keys or tap. Hold to aim."
       },
       "talk": {
         "fr": "Choisis Parler près d’un habitant.",

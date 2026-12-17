@@ -7,7 +7,7 @@ import { gridPosition, newGame, step, type GameState } from '@pestouille/engine'
 import { HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { atlases, backgrounds, foeArt, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 import { data, playSlice } from './slice-bot';
-import { bornesCameraVillage, projectionVillage, ZOOM_VILLAGE_CSS } from '../../packages/renderer-phaser/src/village';
+import { margeNordVillage, bornesCameraVillage, projectionVillage, ZOOM_VILLAGE_CSS } from '../../packages/renderer-phaser/src/village';
 import { Panel } from '../../apps/web/ui';
 import { defaults } from '../../apps/web/options';
 
@@ -199,4 +199,29 @@ it('en 1280×800, la forêt complète les deux côtés du village sans déplacer
     expect(cell(zone.left + 144 / ZOOM_VILLAGE_CSS, 8)).toEqual({ x: 0, y: 0 });
     expect(bornesCameraVillage(bounds, 844 / ZOOM_VILLAGE_CSS, 12, 24))
         .toEqual({ ...bounds, top: -12, height: bounds.height + 36 });
+});
+
+it.each([[390, 844], [360, 740], [844, 390], [1280, 800]] as const)('dégage toute la première rangée jouable en %i×%i', (w, h) => {
+    const { cellHeight } = projectionVillage({ width: 32, height: 24 });
+    const terrain = data.maps![data.mapLocations!['village.place']!.mapId]!.terrain;
+    const nord = terrain.findIndex(ligne => ligne.includes('.')) * cellHeight;
+    const garde = w === 1280 ? 168 : 116;
+    expect(garde).toBeLessThan(h);
+    const marge = margeNordVillage(garde, ZOOM_VILLAGE_CSS, nord);
+    expect((nord + marge) * ZOOM_VILLAGE_CSS).toBeGreaterThanOrEqual(garde);
+});
+
+it('chaque espèce du manifeste possède son illustration de combat et son cadre au village', () => {
+    const arts = JSON.parse(readFileSync('assets/cartes/creatures.json', 'utf8')) as Record<string, string>;
+    const village = JSON.parse(readFileSync('public/assets/cartes/personnages-village.json', 'utf8')) as {
+        frames: Record<string, { personnage: string; frame: { w: number; h: number } }>
+    };
+    expect(Object.keys(arts).sort()).toEqual(Object.keys(data.species!).sort());
+    for (const [id, art] of Object.entries(arts)) {
+        expect(foeArt(id)).toBe(art);
+        expect(texture(art).key).toBeTruthy();
+        const cadre = village.frames[`sprite-${id}`]!;
+        expect(cadre.personnage).toBe(id);
+        expect(Math.min(cadre.frame.w, cadre.frame.h)).toBeGreaterThan(0);
+    }
 });

@@ -76,16 +76,17 @@ function damage(b: Battle, actor: Unit, target: Unit, skill: Pick<SkillDef, 'pow
     const defense = magic ? target.stats.resistance : target.stats.defense;
     const multiplier = elementalMultiplier[target.elements?.[skill.element] ?? 'neutral'];
     if (multiplier === 0) return 0;
+    const phase = phaseMultiplier(target, b.bossPhase, skill.element, !magic);
     if (b.rulesetVersion === 'slice-1.1') {
         const base = physicalDamage(attack, defense, skill.power);
-        return Math.max(1, Math.floor(base * multiplier * phaseMultiplier(target, b.bossPhase, skill.element, !magic) / 100000));
+        return Math.max(1, Math.floor(base * multiplier * phase / 100000));
     }
     const base = Math.max(1, Math.floor(skill.power * (attack + 20) / (defense + 20)));
     const [criticalRoll, afterCritical] = rollPercent(b.rng);
     const [varianceRoll, rng] = nextU32(afterCritical);
     b.rng = rng;
     const critical = criticalRoll < clamp(0, 100, actor.stats.luck) ? 1500 : 1000;
-    return clamp(1, 9999, Math.floor(base * multiplier * critical * (95 + varianceRoll % 11) / 100000000));
+    return clamp(1, 9999, Math.floor(base * multiplier * critical * (95 + varianceRoll % 11) * phase / 10_000_000_000));
 }
 
 function hit(b: Battle, target: Unit, raw: number, events: BattleEvent[], actorId: string, ongoing = false): void {

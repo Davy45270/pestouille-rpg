@@ -7,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { activer, allerA, demarrer, ouvrirMenu } from './outils';
 import { feuilleE2e } from './ecrans-outils';
 
-const FORMATS = [[360, 569], [390, 844], [405, 720], [360, 740]] as const;
+const FORMATS = [[360, 569], [390, 844], [405, 720], [360, 740], [844, 390], [1280, 800]] as const;
 /** Ce qui cache vraiment la carte : les pastilles des textes, les icônes et les boutons du HUD. */
 const OBSTACLES = '[data-bandeau-lieu], #ouvrir-menus, #ouvrir-journal, #hud button, #hud .membre > strong, '
     + '#hud .membre > .illustration, #hud .bourse > *';

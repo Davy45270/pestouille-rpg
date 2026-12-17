@@ -1,6 +1,6 @@
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { deserialize, newGame, serialize, stateHash, step } from '@pestouille/engine';
+import { deserialize, maxStats, newGame, serialize, stateHash, step } from '@pestouille/engine';
 import { reprendre } from '../../apps/web/sauvegarde';
 import { loadSave, writeSave } from '../../apps/web/store';
 import { data, partyCommands } from './slice-bot';
@@ -85,4 +85,27 @@ it('à la reprise, vérifie la carte et ses bornes avant de recaler les ancienne
     expect.soft(charger(village.id, village.width, 1).state).toBeUndefined();
     expect.soft(charger(village.id, 1, village.height).state).toBeUndefined();
     expect(charger(village.id, 16, 10).state?.grid?.at).toEqual({ x: 15, y: 12 });
+});
+
+it('recalcule le Moussin depuis sa base au niveau gagné et à la reprise d’un ancien combat', () => {
+    let s = newGame(data, 'croissance');
+    const foe = data.encounters.forest_intro!.foes[0]!;
+    s.party.push({ id: 'mossling#1', name: foe.name, definitionId: foe.definitionId, level: 3, xp: 100,
+        hp: 38, mp: 8, creature: { stats: foe.stats, element: foe.element } });
+    expect(maxStats(data, s.party[1]!)).toEqual(foe.stats);
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    const ancien = structuredClone(s);
+    for (const u of s.battle!.units) if (u.team === 'enemy') u.hp = 1;
+    const victoire = step(s, data, { type: 'battle', commands: [
+        { type: 'attack', actorId: 'pestouille', targetId: 'mossling-1' },
+        { type: 'attack', actorId: 'mossling#1', targetId: 'flameling-2' }
+    ] }).state;
+    expect(victoire.party[1]!.level).toBe(4);
+    const attendu = { hp: 52, mp: 13, attack: 17, defense: 13, magic: 15, resistance: 13, speed: 15, luck: 8 };
+    expect.soft(maxStats(data, victoire.party[1]!)).toEqual(attendu);
+    Object.assign(ancien.party[1]!, { level: 4, xp: 135 });
+    ancien.battle!.units.find(u => u.id === 'mossling#1')!.level = 4;
+    const reprise = reprendre(JSON.stringify({ format: 'pestouille-rpg', version: 2, hash: stateHash(ancien), state: ancien }), data).state!;
+    expect(reprise.battle!.units.find(u => u.id === 'mossling#1')).toMatchObject({ stats: attendu, hp: 38, mp: 8 });
+    expect(reprendre(serialize(reprise), data).state).toEqual(reprise);
 });

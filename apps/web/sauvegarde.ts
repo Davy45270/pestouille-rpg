@@ -22,7 +22,7 @@ export function reprendre(saved: string | null | undefined, data: GameData): { s
     if (saved === null) return { message: 'Sauvegarde introuvable.' };
     if (saved === undefined) return { message: 'Lecture impossible. Réessaie avant de remplacer la sauvegarde.' };
     try {
-        const partie = deserialize(saved);
+        const partie = deserialize(saved, data);
         if (partie.grid) {
             const { mapId, at } = partie.grid;
             const carte = data.maps?.[mapId];

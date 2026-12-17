@@ -2,7 +2,7 @@
 import { difficultyProfiles, MAX_LEVEL } from '@pestouille/characters';
 import { failure, isRuleset } from '@pestouille/core';
 import type { Failure, GameSave, Result } from '@pestouille/core';
-import { SAVE_VERSION, type GameState } from './game.ts';
+import { maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
 import { canonical, stateHash } from '@pestouille/core';
 import { sha256 } from '@pestouille/core';
 
@@ -32,7 +32,7 @@ export function serialize(state: GameState): string {
     return JSON.stringify(env);
 }
 
-export function deserialize(text: string): GameState {
+export function deserialize(text: string, data?: GameData): GameState {
     let env: Partial<SaveEnvelope> | null;
     try { env = JSON.parse(text) as Partial<SaveEnvelope> | null; } catch { throw new SaveError('sauvegarde illisible : JSON invalide'); }
     if (env?.format !== 'pestouille-rpg') throw new SaveError('ce fichier n\'est pas une sauvegarde de Pestouille RPG');
@@ -66,6 +66,19 @@ export function deserialize(text: string): GameState {
         throw new SaveError('version des règles inconnue ou incohérente');
     }
     if (!validGame(state)) throw new SaveError('état de partie invalide');
+    // Les anciennes instances conservaient les maxima de leur recrutement, même en combat.
+    if (data) for (const member of [...state.party, ...state.reserve]) {
+        if (!data.species?.[member.definitionId]) continue;
+        const stats = maxStats(data, member);
+        member.hp = Math.min(member.hp, stats.hp);
+        member.mp = Math.min(member.mp, stats.mp);
+        const unit = state.battle?.units.find(u => u.team === 'player' && u.id === member.id);
+        if (unit) {
+            unit.stats = stats;
+            unit.hp = Math.min(unit.hp, stats.hp);
+            unit.mp = Math.min(unit.mp, stats.mp);
+        }
+    }
     return state;
 }
 

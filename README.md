@@ -21,7 +21,7 @@ Prérequis : Node.js 26 (voir `.nvmrc`) et npm. Linux, macOS ou Windows ; aucune
 pour les tests ni pour le build.
 
 ```sh
-git clone <url-du-dépôt> pestouille-rpg
+git clone https://forgejo.pingfr.duckdns.org/david/pestouille-rpg.git pestouille-rpg
 cd pestouille-rpg
 npm ci            # dépendances exactes du package-lock.json
 npm test          # tests unitaires, propriétés, replays golden, schémas

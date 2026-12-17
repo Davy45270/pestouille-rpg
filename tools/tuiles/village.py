@@ -287,12 +287,7 @@ def personnages(tailles, variantes):
             if id_perso:
                 image, box = cadre(atlas, nom)
                 yield f'{atlas}/{nom}', id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / f'{atlas}.png', box
-    creatures = {
-        'sporillon': 'champignon-mignon', 'mossling': 'mossling', 'dewdrop': 'nenuphine',
-        'flameling': 'bete-ecarlate', 'gustling': 'plumir', 'groveguard': 'golem-pierre',
-        'emberdrake': 'dragon-violet', 'riverwisp': 'nenuphine-lotus', 'crystalimp': 'golem-glace',
-        'nightmoth': 'chauve-souris', 'moonmoth': 'lapin-aile', 'prismite': 'golemice', 'stormwing': 'oiseau-dore',
-    }
+    creatures = lire(ROOT / 'assets/cartes/creatures.json')
     for id_perso, art in creatures.items():
         nom = f'sprite-{art}'
         atlas = next((p.stem for p in sorted(EXPORT.glob('*.json')) if nom in lire(p).get('frames', {})), None)

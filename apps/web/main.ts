@@ -147,7 +147,7 @@ function poserGardes(): void {
     let sommetCarte = 0;
     // Partout où l'on touche des cases : exploration, énigme (pousser un bloc), et la carte après la victoire.
     if (['exploration', 'enigme', 'fin'].includes(document.body.dataset.mode ?? '') && zone.height > 0) {
-        const entete = union(boites('#entete')), hud = union(boites('#hud'));
+        const entete = union(boites('#entete')), hud = union(boites('#hud, #hud .bourse, #hud .membre > div'));
         const basSansJournal = union(boites('#actions:not(:empty), [data-tutoriel]'));
         const bas = union([...boites('#actions:not(:empty), [data-tutoriel]'), ...journalReserve()]);
         // Repliable seulement en exploration et en énigme, avec son bouton ; sinon il est permanent et la caméra l'évite.
@@ -307,8 +307,10 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
     }
 }
 
+const choixCase = document.querySelector<HTMLDialogElement>('#choix-case')!;
+
 function peutToucher(): boolean {
-    return Boolean(state && ready && !intro.open && !panel.ficheOuverte && !panel.menuOuvert && !souffleFige);
+    return Boolean(state && ready && !intro.open && !choixCase.open && !panel.ficheOuverte && !panel.menuOuvert && !souffleFige);
 }
 
 function glisser(direction?: Dir): void {
@@ -415,7 +417,7 @@ function ennemisEcran() {
         .map(unit => ({ id: unit.id, ...versClient(unit.affiche) }));
 }
 
-function toucher(point: TilePoint): void {
+function toucher(point: TilePoint, precis: boolean): void {
     if (!state) return;
     const plan = versCanevas(point);
     if (state.battle) {
@@ -438,10 +440,36 @@ function toucher(point: TilePoint): void {
     const ancre = at && view.ecranDeCase(at);
     const viseCase = ancre && Math.hypot(ancre.x - plan.x, ancre.y - plan.y) <= 4;
     const map = position && data.maps?.[position.mapId];
+    if (precis && at && map) {
+        arreterTrajet();
+        const grille = choixCase.querySelector('div')!;
+        grille.replaceChildren();
+        const fleches = ['↖', '↑', '↗', '←', '◎', '→', '↙', '↓', '↘'];
+        for (const [i, fleche] of fleches.entries()) {
+            const x = at.x + i % 3 - 1, y = at.y + Math.floor(i / 3) - 1;
+            const bouton = document.createElement('button');
+            bouton.textContent = fleche;
+            bouton.setAttribute('aria-label', `Case ${x}, ${y}`);
+            bouton.disabled = map.terrain[y]?.[x] !== '.';
+            bouton.onclick = () => {
+                choixCase.close();
+                if (peutToucher()) viserCase({ x, y });
+            };
+            grille.append(bouton);
+        }
+        view.marquerCase(at, Boolean(cibleCase(state, data, at)), false);
+        choixCase.showModal();
+        return;
+    }
     const murVillage = at && map?.id === repere('village.place')?.mapId && map?.terrain[at.y]?.[at.x] === '#';
     const repereTouche = !viseCase && !surMeneur && !murVillage ? view.repereSous(plan.x, plan.y) : undefined;
     const cible = surMeneur && !viseCase && !murVillage ? position?.at : repereTouche?.at ?? at;
-    const ordre = cible && cibleCase(state, data, cible, repereTouche?.sortie);
+    viserCase(cible, repereTouche?.sortie);
+}
+
+function viserCase(cible: TilePoint | null | undefined, sortie?: string): void {
+    if (!state) return;
+    const ordre = cible && cibleCase(state, data, cible, sortie);
     arreterTrajet();
     view.marquerCase(cible ?? undefined, Boolean(ordre), ordre?.type === 'trajet');
     document.body.dataset.cible = ordre ? 'ok' : 'bloquee';
@@ -822,6 +850,7 @@ function moveDirection(dir: Dir): boolean {
 }
 
 document.addEventListener('keydown', event => {
+    if (choixCase.open) return;
     if (event.key === 'Escape' && (panel.fermerFiche() || panel.fermerMenu())) { event.preventDefault(); return; }
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
     const dir = directionPour(options, event.key);

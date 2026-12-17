@@ -22,6 +22,16 @@ describe('gestes sur la scène', () => {
     const pointeur = (type: string, x: number, y: number, pointerId = 1): Event =>
         Object.assign(new Event(type), { pointerId, clientX: x, clientY: y, button: 0 });
 
+    it('un appui long demande une sélection précise au lieu de marcher immédiatement', () => {
+        vi.stubGlobal('document', { body: { dataset: {} } });
+        const scene = Object.assign(new EventTarget(), { setPointerCapture: vi.fn() }) as unknown as HTMLElement;
+        const toucher = vi.fn();
+        brancherGestes(scene, () => true, toucher, vi.fn());
+        scene.dispatchEvent(pointeur('pointerdown', 100, 100));
+        scene.dispatchEvent(Object.defineProperty(pointeur('pointerup', 100, 100), 'timeStamp', { value: 100000 }));
+        expect(toucher).toHaveBeenCalledWith({ x: 100, y: 100 }, true);
+    });
+
     it.each([
         ['une capture perdue', 'lostpointercapture'],
         ['une annulation du pointeur', 'pointercancel']

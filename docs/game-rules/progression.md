@@ -14,6 +14,8 @@ Une tentative vise une créature vivante, recrutable et hors boss. Un scénario 
 
 Le seuil d'XP cumulé par défaut est `10 × niveau × (niveau − 1)`, soit 0, 20, 60 et 120 XP aux niveaux 1 à 4. Une courbe peut être injectée. Le plafond général est 50. Une statistique vaut `base + croissance × (niveau − 1)`, bornée à 0–9 999 avec un minimum de 1 pour les PV. Une base de 50 PV et une croissance de 5 donnent 60 PV au niveau 3.
 
+Les créatures utilisent la base de leur espèce et la même croissance que les rencontres. Chaque niveau ajoute la partie entière du dixième de chaque statistique de base. Le Moussin passe ainsi de 48 à 52 PV maximum du niveau 3 au niveau 4. Le calcul repart de la base au niveau courant, y compris à la reprise des anciens combats. Les PV et PM courants sont conservés dans la limite des maxima, sans soin gratuit.
+
 Au sanctuaire, un compagnon peut changer de métier à partir du chapitre 2 si le métier est débloqué. Un passif maîtrisé reste acquis. Pestouille garde son archétype Dragon et une voie élémentaire peut débloquer des compétences. Exemple d'arbre valide. Une compétence de niveau 2 à 2 points laisse 2 points à un personnage qui en avait 4. Une compétence suivante à 3 points reste verrouillée tant que le solde ou son prérequis manque.
 
 L'évolution est une demande explicite. Niveau, affinité, drapeaux de quête et objet sont vérifiés avant la consommation. L'instance garde son niveau et son identifiant. Ses statistiques sont recalculées et les PV/PM courants sont plafonnés aux nouveaux maxima. Une évolution au niveau 4 avec 60 PV de base et 5 de croissance donne 75 PV maximum. Sur un stock de 1 pierre, elle en consomme 1 et ajoute une entrée d'historique.

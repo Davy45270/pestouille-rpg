@@ -79,3 +79,18 @@ it('refuse les divergences entre la fiche du Roncier, la scène, le combat et le
         expect.soft(() => assembler(source)).toThrow(/Roncier/);
     }
 });
+
+it('la campagne applique les phases annoncées à tirages identiques', () => {
+    const coup = (hp: number, feu: boolean) => {
+        const cible = boss(hp);
+        cible.stats.hp = 2000;
+        const b = battle([unit('p', 'player', { s: { luck: 0 } }), cible], { rulesetVersion: 'v1.0' });
+        const r = resolveRound(b, [feu ? { type: 'skill', actorId: 'p', skillId: 'fire_breath', targetId: 'roncier' }
+            : { type: 'attack', actorId: 'p', targetId: 'roncier' }], rules);
+        return r.events.find(e => e.type === 'damage')!.amount!;
+    };
+    expect.soft(coup(1000, false)).toBe(Math.floor(coup(2000, false) / 2));
+    expect.soft(coup(600, true)).toBe(235); // floor(160 × 0,98 × 1,5)
+    expect(coup(600, false)).toBe(coup(2000, false));
+    expect(coup(1000, true)).toBe(coup(2000, true));
+});
