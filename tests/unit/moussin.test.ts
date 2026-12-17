@@ -74,3 +74,24 @@ it.each(['v1.0', 'slice-1.1'] as const)('une réserve pleine de Flammèches lais
     if (campagne) expect(fin.sideQuests?.quest_moussin?.phase).toBe('READY');
     else expect(fin.achieved).toContain('recruit_mossling');
 });
+
+it.each(['flameling', 'mossling'])('les deux recrutements dans le même combat valident la quête en commençant par %s', premiere => {
+    let s = newGame(data, 'ordre');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    for (const espece of [premiere, premiere === 'flameling' ? 'mossling' : 'flameling']) {
+        const b = s.battle!;
+        const cible = b.units.find(u => u.definitionId === espece)!;
+        cible.hp = 1;
+        b.rng = [1, 0, 1, 1];
+        b.units.find(u => u.id === 'pestouille')!.stats.speed = 999;
+        const resultat = step(s, data, { type: 'battle', commands: [
+            { type: 'soothe', actorId: 'pestouille', targetId: cible.id }
+        ] });
+        expect(resultat.events).toContainEqual(expect.objectContaining({ type: 'soothed', targetId: cible.id }));
+        s = resultat.state;
+    }
+    expect(s.battle).toBeNull();
+    expect(s.bestiary).toEqual(expect.arrayContaining(['mossling', 'flameling']));
+    expect(s.achieved).toContain('recruit_mossling');
+    expect(s.cleared).toContain('forest.entry');
+});
