@@ -66,6 +66,12 @@ export function deserialize(text: string, data?: GameData): GameState {
         throw new SaveError('version des règles inconnue ou incohérente');
     }
     if (!validGame(state)) throw new SaveError('état de partie invalide');
+    if (data && (!Object.hasOwn(data.nodes, state.node)
+        || (state.quest.questId !== data.quest.id && state.quest.questId !== data.mvpQuest?.id)
+        || [...state.party, ...state.reserve].some(m => !(Object.hasOwn(data.heroes, m.id) && m.definitionId === m.id)
+            && !Object.hasOwn(data.species ?? {}, m.definitionId)))) {
+        throw new SaveError('lieu, quête ou membre inconnu');
+    }
     // Les anciennes instances conservaient les maxima de leur recrutement, même en combat.
     if (data) for (const member of [...state.party, ...state.reserve]) {
         if (!data.species?.[member.definitionId]) continue;

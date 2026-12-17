@@ -14,7 +14,7 @@ import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, portraitImage, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
-import { autoriserPartie, reprendre, saveAfter } from './sauvegarde';
+import { autoriserPartie, fileSauvegardes, reprendre, saveAfter } from './sauvegarde';
 import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, lireEmplacement, writeSave } from './store';
 import { directionDominante } from './gestes';
 import { cibleCase, routeVers } from './pilotage';
@@ -52,8 +52,7 @@ let options = { ...defaults, mouvementReduit: matchMedia('(prefers-reduced-motio
 if (!etape) {
     try { options = lireOptions(localStorage, options.mouvementReduit); } catch { /* Stockage bloqué par le navigateur. */ }
 }
-let pending = Promise.resolve();
-let saveVersion = 0;
+const sauvegardes = fileSauvegardes();
 let contenuAutorise: string | null | undefined;
 let walking = false;
 let travel = 0;
@@ -69,10 +68,9 @@ const scene = document.querySelector<HTMLElement>('#scene')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 const difficulte = intro.querySelector('select')!;
-let derniereSauvegarde: GameState | undefined;
 let verifierMiseAJour: (() => void) | undefined;
 void suivreLesMisesAJour(undefined, undefined, () =>
-    !intro.open && !state?.battle && state === derniereSauvegarde
+    sauvegardes.pointSur(state, intro.open)
 ).then(verifier => {
     verifierMiseAJour = verifier;
     verifier();
@@ -552,11 +550,9 @@ function terminerGeste(gesture: TutorialGesture): void {
 }
 
 function queueSave(snapshot: string, nouvellePartie = false): Promise<boolean> {
-    const version = ++saveVersion;
-    const partie = state;
-    derniereSauvegarde = undefined;
+    if (!state) return Promise.resolve(false);
     document.body.dataset.sauvegarde = 'en-cours';
-    const write = pending.then(async () => {
+    return sauvegardes.ajouter(state, async () => {
         if (carteJouee) return writeSave(snapshot, cleSauvegarde);
         if (contenuAutorise === undefined) return false;
         let ok = await writeSave(snapshot, cleSauvegarde, contenuAutorise);
@@ -569,17 +565,11 @@ function queueSave(snapshot: string, nouvellePartie = false): Promise<boolean> {
         }
         if (ok) contenuAutorise = snapshot;
         return ok;
-    });
-    pending = write.then(ok => {
-        if (version !== saveVersion) return;
+    }, ok => {
         document.body.dataset.sauvegarde = ok ? 'ok' : 'indisponible';
         panel.saveStatus(ok);
-        if (ok) {
-            derniereSauvegarde = partie;
-            verifierMiseAJour?.();
-        }
+        if (ok) verifierMiseAJour?.();
     });
-    return write;
 }
 
 function lancerIntroduction(): void {

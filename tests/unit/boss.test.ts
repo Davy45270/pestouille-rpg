@@ -71,6 +71,8 @@ it('refuse les divergences entre la fiche du Roncier, la scène, le combat et le
         (b: typeof roncier) => { b.phases[1]!.hpAbovePercent--; },
         (b: typeof roncier) => { b.phases[2]!.fireDamagePercent = 120; },
         (b: typeof roncier) => { b.phases.pop(); },
+        (b: typeof roncier) => { b.phases[1] = b.phases[0]!; },
+        (b: typeof roncier) => { b.rewards.items[0] = 'root_key'; },
         (b: typeof roncier) => { b.rewards.xp++; },
         (b: typeof roncier) => { b.rewards.items = []; }
     ]) {

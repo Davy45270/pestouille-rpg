@@ -35,3 +35,25 @@ export function reprendre(saved: string | null | undefined, data: GameData): { s
         return { message: error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.' };
     }
 }
+
+/** Seule la dernière écriture confirmée autorise le changement de version en cours de partie. */
+export function fileSauvegardes() {
+    let pending = Promise.resolve();
+    let version = 0;
+    let derniere: GameState | undefined;
+    return {
+        pointSur: (partie: GameState | undefined, introduction: boolean) =>
+            !introduction && !partie?.battle && partie === derniere,
+        ajouter(partie: GameState, ecrire: () => Promise<boolean>, terminer: (ok: boolean) => void): Promise<boolean> {
+            const rang = ++version;
+            derniere = undefined;
+            const write = pending.then(ecrire);
+            pending = write.then(ok => {
+                if (rang !== version) return;
+                if (ok) derniere = partie;
+                terminer(ok);
+            });
+            return write;
+        }
+    };
+}

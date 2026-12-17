@@ -256,3 +256,14 @@ it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'player', 'en
         }
         expect(() => deserialize(serialize(s))).toThrow(SaveError);
     });
+
+it.each(['compteur', 'phase', 'lieu', 'espèce', 'quête'])('après migration de version 1, refuse une référence ou une donnée invalide (%s)', cas => {
+    const s = midBattle();
+    if (cas === 'compteur') Reflect.deleteProperty(s.battle!, 'recruitCount');
+    if (cas === 'phase') Object.assign(s.battle!, { bossPhase: 'D' });
+    if (cas === 'lieu') { s.node = 'absent'; s.battle = null; s.battleNode = null; }
+    if (cas === 'espèce') s.reserve.push({ ...s.party[0]!, id: 'fantome#1', definitionId: 'fantome' });
+    if (cas === 'quête') s.quest.questId = 'absente';
+    const texte = JSON.stringify({ format: 'pestouille-rpg', version: 1, hash: stateHash(s), state: s });
+    expect(() => deserialize(texte, data)).toThrow(SaveError);
+});

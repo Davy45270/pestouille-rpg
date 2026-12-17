@@ -1,6 +1,6 @@
 // Bot de test : joue la tranche verticale de bout en bout avec une stratégie simple et déterministe.
 import { buildGameData, type Scene } from '@pestouille/content';
-import { collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, retryMossling, solved, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
+import { collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, solved, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
 import scene from '../../content/scenes/first_flame.json' with { type: 'json' };
 import world from '../../content/world/first_flame.json' with { type: 'json' };
 import { loadContent } from '../../scripts/load-content.ts';
@@ -164,7 +164,9 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
             if (pendingBattle && restBefore(s.node)) continue;
             const previous = s;
             const actionCount = actions.length, logCount = log.length;
-            if (retryMossling(s, d)) return;
+            // La stratégie sans capture ne rejoue pas le combat facultatif de l’orée.
+            if (s.node === 'forest.entry' && s.cleared.includes(s.node) && options.sansRecrutement
+                && !pendingBattle && s.sideQuests?.quest_moussin?.phase === 'ACTIVE') return;
             run({ type: 'interact' });
             if (s === previous) {
                 actions.length = actionCount;

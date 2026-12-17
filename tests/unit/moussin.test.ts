@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { apercuRecrutement, battleRules, deserialize, newGame, serialize, retryMossling, step } from '@pestouille/engine';
-import { data, playSlice } from './slice-bot';
+import { data, partyCommands, playSlice } from './slice-bot';
 
 it.each(['graphe', 'grille'])('après trois victoires sans Moussin, l’orée offre encore une tentative en campagne (%s)', mode => {
     const { state } = playSlice('graine-1', data, 'v1.0', true, { sansRecrutement: true });
@@ -96,4 +96,26 @@ it.each(['flameling', 'mossling'])('les deux recrutements dans le même combat v
     expect(s.bestiary).toEqual(expect.arrayContaining(['mossling', 'flameling']));
     expect(s.achieved).toContain('recruit_mossling');
     expect(s.cleared).toContain('forest.entry');
+});
+
+it('deux relances sans capture puis reprise sur la grille et recrutement sans forcer le combat', () => {
+    let s = playSlice('graine-1', data, 'v1.0', true, { sansRecrutement: true }).state;
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    const grille = data.mapLocations!['forest.entry']!;
+    s = { ...s, grid: grille };
+    const or = s.gold;
+    for (let essai = 0; essai < 3; essai++) {
+        expect(s.grid).toEqual(grille);
+        expect(s.sideQuests?.quest_moussin?.phase).toBe('ACTIVE');
+        s = step(deserialize(serialize(s), data), data, { type: 'interact' }).state;
+        expect(s.battle).not.toBeNull();
+        for (let tour = 0; s.battle && tour < 30; tour++) {
+            const commands = partyCommands(s, data, { recruitMossling: essai === 2, useResources: true });
+            s = step(s, data, { type: 'battle', commands }).state;
+        }
+        expect(s.battle).toBeNull();
+        expect(s.gold).toBe(or);
+    }
+    expect(s.bestiary).toContain('mossling');
+    expect(s.sideQuests?.quest_moussin?.phase).toBe('READY');
 });

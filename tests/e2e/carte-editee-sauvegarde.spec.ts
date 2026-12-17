@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { deserialize, newGame, serialize } from '@pestouille/engine';
-import { data } from '../unit/slice-bot';
-import { activer, demarrer, lancer } from './outils';
+import { deserialize, newGame, serialize, step } from '@pestouille/engine';
+import { data, playSlice } from '../unit/slice-bot';
+import { activer, demarrer, emplacement, lancer, ouvrirMenu } from './outils';
 
 const sauvegardeVillage = (x: number, y: number): string => serialize({
     ...newGame(data, 'village'), grid: { mapId: 'village_lucioles_overworld', at: { x, y } }
@@ -11,22 +11,6 @@ const sauvegardeVillage = (x: number, y: number): string => serialize({
 // Le 25/11, la relecture adverse a montré deux chemins qui l'atteignaient : la première ouverture de « Carte »
 // (geste du tutoriel, écrit dans l'entrée « auto ») et « Nouvelle partie » (qui l'effaçait).
 const TEMOIN = '{"temoin":"campagne de David, à garder"}';
-
-function emplacement(page: Page, ecrire?: string | null, cle = 'auto'): Promise<string | null> {
-    return page.evaluate(({ valeur, cle }) => new Promise<string | null>((resolve, reject) => {
-        const r = indexedDB.open('pestouille-rpg', 1);
-        r.onupgradeneeded = () => { r.result.createObjectStore('saves'); };
-        r.onerror = () => { reject(r.error ?? new Error('IndexedDB')); };
-        r.onsuccess = () => {
-            const tx = r.result.transaction('saves', valeur === undefined ? 'readonly' : 'readwrite');
-            const sauvegardes = tx.objectStore('saves');
-            const req = valeur === undefined ? sauvegardes.get(cle)
-                : valeur === null ? sauvegardes.delete(cle) : sauvegardes.put(valeur, cle);
-            tx.oncomplete = () => { r.result.close(); resolve(valeur ?? (typeof req.result === 'string' ? req.result : null)); };
-            tx.onerror = () => { reject(tx.error ?? new Error('transaction')); };
-        };
-    }), { valeur: ecrire, cle });
-}
 
 async function ouvrirCarteEtAttendreSauvegarde(page: Page): Promise<void> {
     await page.locator('#ouvrir-menus').click();
@@ -129,4 +113,70 @@ test('Reprendre reste au titre si la sauvegarde a disparu depuis l’ouverture d
     await expect(page.locator('#journal')).toContainText('Nouvelle partie.');
     await expect(page.locator('body')).toHaveAttribute('data-x', '16');
     await expect(page.locator('body')).toHaveAttribute('data-y', '12');
+});
+
+for (const cas of ['refus', 'lecture impossible', 'version future']) {
+    test(`le titre reste ouvert sans introduction ni écriture après ${cas}`, async ({ page }) => {
+        await page.goto('/pilote.html');
+        const avant = cas === 'version future' ? JSON.stringify({ format: 'pestouille-rpg', version: 99 }) : sauvegardeVillage(16, 12);
+        await emplacement(page, avant);
+        await page.goto('/');
+        await expect(page.locator('#continuer')).toBeEnabled();
+        await page.evaluate(impossible => {
+            const put = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'put')!.value as IDBObjectStore['put'];
+            document.body.dataset.ecritures = '0';
+            IDBObjectStore.prototype.put = function (...args) {
+                document.body.dataset.ecritures = '1';
+                return put.apply(this, args);
+            };
+            if (impossible) {
+                const get = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'get')!.value as IDBObjectStore['get'];
+                IDBObjectStore.prototype.get = function () {
+                    IDBObjectStore.prototype.get = get;
+                    throw new Error('Lecture interrompue');
+                };
+            }
+        }, cas === 'lecture impossible');
+        if (cas === 'refus') {
+            page.once('dialog', d => { void d.dismiss(); });
+            await page.locator('#jouer').click();
+        } else await page.locator('#continuer').click();
+        await expect(page.locator('#titre [role="alert"]')).toContainText(
+            cas === 'refus' ? 'non démarrée' : cas === 'lecture impossible' ? 'Lecture impossible' : 'refusée');
+        await expect(page.locator('#titre')).toBeVisible();
+        await expect(page.locator('[data-cinematique]')).toBeHidden();
+        await page.keyboard.press('ArrowRight');
+        expect(await emplacement(page)).toBe(avant);
+        await expect(page.locator('body')).toHaveAttribute('data-ecritures', '0');
+    });
+}
+
+test('la victoire de campagne rallume la flamme du HUD et de la fiche Quêtes sans objet', async ({ page }, info) => {
+    const { state } = playSlice('graine-1', data, 'v1.0');
+    expect(state.inventory.first_flame).toBeUndefined();
+    await page.goto('/pilote.html');
+    await emplacement(page, serialize(state));
+    await page.goto('/');
+    await lancer(page, info, true);
+    await expect(page.locator('#hud .bourse [data-sprite="flamme-orange"]')).toBeVisible();
+    await ouvrirMenu(page, info, 'Quêtes');
+    await expect(page.locator('#fiche [data-flamme="trouvee"]')).toHaveCount(1);
+    await expect(page.getByRole('img', { name: 'Flamme 1 retrouvée' })).toBeVisible();
+});
+
+test('la région accessible décrit la reprise des blocs et la poussée suivante', async ({ page }, info) => {
+    let s = newGame(data, 'graine-1');
+    for (const action of playSlice('graine-1').actions) {
+        s = step(s, data, action).state;
+        if (s.puzzle?.kind === 'blocks') break;
+    }
+    s = step(s, data, { type: 'push', dir: 'down' }).state;
+    await page.goto('/pilote.html');
+    await emplacement(page, serialize(s));
+    await page.goto('/');
+    await lancer(page, info, true);
+    const region = page.locator('#annonce-blocs[aria-live="polite"][aria-atomic="true"]');
+    await expect(region).toContainText('Bloc colonne 2, ligne 2. Dalle colonne 3, ligne 3. Vous êtes colonne 1, ligne 2.');
+    await page.keyboard.press('ArrowRight');
+    await expect(region).toContainText('Bloc poussé à droite. Bloc colonne 3, ligne 2.');
 });

@@ -1,3 +1,5 @@
+import { suivreLesMisesAJour } from '../../apps/web/mise-a-jour';
+import { fileSauvegardes } from '../../apps/web/sauvegarde';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { deserialize, maxStats, newGame, serialize, stateHash, step } from '@pestouille/engine';
@@ -108,4 +110,36 @@ it('recalcule le Moussin depuis sa base au niveau gagné et à la reprise d’un
     const reprise = reprendre(JSON.stringify({ format: 'pestouille-rpg', version: 2, hash: stateHash(ancien), state: ancien }), data).state!;
     expect(reprise.battle!.units.find(u => u.id === 'mossling#1')).toMatchObject({ stats: attendu, hp: 38, mp: 8 });
     expect(reprendre(serialize(reprise), data).state).toEqual(reprise);
+});
+
+it('la mise à jour attend la dernière transaction, y compris après un refus et pendant un combat', async () => {
+    const file = fileSauvegardes();
+    let s = newGame(data, 'mise à jour');
+    const sw = Object.assign(new EventTarget(), { controller: {}, register: () => Promise.resolve(new EventTarget()) });
+    const recharger = vi.fn();
+    const verifier = await suivreLesMisesAJour(sw as unknown as ServiceWorkerContainer, recharger, () => file.pointSur(s, false));
+    const debut = serialize(s);
+    const premiere = file.ajouter(s, () => writeSave(debut, 'auto', null), verifier);
+    const suite = step(s, data, { type: 'move', to: 'village.forest_gate' }).state;
+    const seconde = file.ajouter(suite, () => writeSave(serialize(suite), 'auto', null), verifier);
+    sw.dispatchEvent(new Event('controllerchange'));
+    expect(await premiere).toBe(true);
+    expect(recharger).not.toHaveBeenCalled();
+    s = suite;
+    expect(await seconde).toBe(false);
+    verifier();
+    expect(recharger).not.toHaveBeenCalled();
+    expect(await loadSave()).toBe(debut);
+    s = step(s, data, { type: 'move', to: 'forest.entry' }).state;
+    expect(s.battle).not.toBeNull();
+    // Même un instantané de combat explicitement conservé ne doit pas faire recharger la page.
+    expect(await file.ajouter(s, () => writeSave(serialize(s)), verifier)).toBe(true);
+    expect(recharger).not.toHaveBeenCalled();
+    for (let i = 0; i < 30 && s.battle; i++) {
+        s = step(s, data, { type: 'battle', commands: partyCommands(s, data) }).state;
+    }
+    expect(s.battle).toBeNull();
+    expect(await file.ajouter(s, () => writeSave(serialize(s)), verifier)).toBe(true);
+    expect(await loadSave()).toBe(serialize(s));
+    expect(recharger).toHaveBeenCalledOnce();
 });

@@ -11,6 +11,8 @@
 // - Sur `/?rejeu=village` : le stick gauche (axes 0 et 1) fait un pas dans sa direction (il n'y a plus de liste de lieux
 //   à parcourir à la croix depuis le lot 1 de la v2).
 import { expect, test, type Page } from '@playwright/test';
+import { deserialize } from '@pestouille/engine';
+import { emplacement } from './outils';
 import { DELAI_REJEU, ecran, ouvrir } from './ecrans-outils';
 
 declare global { interface Window { __manette?: { appuyer(i: number, bas: boolean): void; incliner(x: number, y: number): void; brancher(): void } } }
@@ -72,8 +74,17 @@ test('[E528][E086][E525][E230] manette : la croix déplace le focus et A lance l
     await expect(page.locator('#jouer')).toBeHidden({ timeout: DELAI_REJEU });
     const passer = page.locator('[data-cinematique]').getByRole('button', { name: 'Passer' });
     await expect(passer).toBeFocused();
+    await appui(page, HAUT);
+    const choix = page.locator('select[name="difficulte"]');
+    await expect(choix).toBeFocused();
+    await appui(page, A);
+    await expect(choix).toHaveValue('tactical');
+    await appui(page, BAS);
+    await expect(passer).toBeFocused();
     await appui(page, A);
     await expect(passer).toBeHidden();
+    await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
+    expect(deserialize((await emplacement(page))!).difficulty).toBe('tactical');
     await expect(page.locator('[data-lieu]').first()).toBeVisible({ timeout: DELAI_REJEU });
 });
 

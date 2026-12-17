@@ -220,3 +220,19 @@ export async function jouerCommande(page: Page, info: TestInfo, action: GameActi
         default: throw new Error(`Action de rejeu sans bouton : ${action.type}`);
     }
 }
+
+export function emplacement(page: Page, ecrire?: string | null, cle = 'auto'): Promise<string | null> {
+    return page.evaluate(({ valeur, cle }) => new Promise<string | null>((resolve, reject) => {
+        const r = indexedDB.open('pestouille-rpg', 1);
+        r.onupgradeneeded = () => { r.result.createObjectStore('saves'); };
+        r.onerror = () => { reject(r.error ?? new Error('IndexedDB')); };
+        r.onsuccess = () => {
+            const tx = r.result.transaction('saves', valeur === undefined ? 'readonly' : 'readwrite');
+            const sauvegardes = tx.objectStore('saves');
+            const req = valeur === undefined ? sauvegardes.get(cle)
+                : valeur === null ? sauvegardes.delete(cle) : sauvegardes.put(valeur, cle);
+            tx.oncomplete = () => { r.result.close(); resolve(valeur ?? (typeof req.result === 'string' ? req.result : null)); };
+            tx.onerror = () => { reject(tx.error ?? new Error('transaction')); };
+        };
+    }), { valeur: ecrire, cle });
+}
