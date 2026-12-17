@@ -165,13 +165,17 @@ function validBattle(s: GameState): boolean {
     if (b === null) return s.battleNode === null;
     const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId)
         && (u.team === 'player' || u.team === 'enemy') && count(u.hp) && count(u.mp) && stats(u.stats)
+        && object(u.stats) && count(u.stats.hp) && u.hp <= u.stats.hp
         && (u.skills === undefined || strings(u.skills))
         && (u.statuses === undefined || array(u.statuses, status => object(status) && id(status.id) && count(status.turns)));
     return s.battleNode === s.node && b.outcome === 'ongoing' && string(b.seed) && count(b.round)
+        && (b.bossPhase === null || ['A', 'B', 'C'].includes(b.bossPhase))
+        && count(b.recruitCount) && count(b.summonCount) && typeof b.tutorialRecruitDone === 'boolean'
         && Array.isArray(b.rng) && size(b.rng, 4) && b.rng.every(n => count(n) && n <= 0xffffffff) && b.rng.some(Boolean)
         && counts(b.inventory) && strings(b.defending) && array(b.recruited, unit) && array(b.units, unit)
         && new Set(b.units.map(u => u.id)).size === b.units.length
-        && b.units.some(u => u.team === 'enemy') && b.units.some(u => u.team === 'player' && s.party.some(m => m.id === u.id))
+        && b.units.some(u => u.team === 'enemy' && u.hp > 0)
+        && b.units.some(u => u.team === 'player' && u.hp > 0 && s.party.some(m => m.id === u.id))
         && (b.telegraph === null || object(b.telegraph) && id(b.telegraph.actorId) && id(b.telegraph.skillId));
 }
 

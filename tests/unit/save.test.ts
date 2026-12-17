@@ -241,3 +241,18 @@ it.each(['groupe vide', 'chef absent', 'doublon', 'niveau', 'inventaire', 'diffi
         }
         expect(() => deserialize(serialize(s))).toThrow(SaveError);
     });
+
+it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'player', 'enemy'])(
+    'refuse un combat incohérent après vérification de l’empreinte (%s)', cas => {
+        const s = midBattle();
+        const b = s.battle!;
+        switch (cas) {
+            case 'phase': Object.assign(b, { bossPhase: 'D' }); break;
+            case 'recrutements': Reflect.deleteProperty(b, 'recruitCount'); break;
+            case 'invocations': b.summonCount = 0.5; break;
+            case 'tutoriel': Reflect.deleteProperty(b, 'tutorialRecruitDone'); break;
+            case 'PV': b.units[0]!.hp = b.units[0]!.stats.hp + 1; break;
+            default: for (const u of b.units) if (u.team === cas) u.hp = 0;
+        }
+        expect(() => deserialize(serialize(s))).toThrow(SaveError);
+    });
