@@ -14,8 +14,8 @@ import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, portraitImage, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
-import { saveAfter } from './sauvegarde';
-import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, clearSave, loadSave, writeSave } from './store';
+import { autoriserPartie, saveAfter } from './sauvegarde';
+import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, loadSave, writeSave } from './store';
 import { directionDominante } from './gestes';
 import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
@@ -546,16 +546,11 @@ intro.addEventListener('close', () => {
 
 function restart(): void {
     if (walking) return;
-    if (!etape) {
-        saveVersion++;
-        delete document.body.dataset.sauvegarde;
-        panel.saveStatus(true);
-        pending = pending.then(() => clearSave(cleSauvegarde));
-    }
     panel.resetDraft();
     delete document.body.dataset.cible;
     if (ready) view.marquerCase();
     state = startGame(true);
+    if (!etape) void queueSave(serialize(state));
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
 }
@@ -719,7 +714,11 @@ async function boot(): Promise<void> {
         }));
         resume.disabled = await loadSave() === null;
         title.hidden = false;
-        start.addEventListener('click', () => { title.hidden = true; lancerIntroduction(); });
+        start.addEventListener('click', () => {
+            if (!autoriserPartie(!resume.disabled, confirm)) return;
+            title.hidden = true;
+            lancerIntroduction();
+        });
         resume.addEventListener('click', () => {
             resume.disabled = start.disabled = true;
             void loadSave().then(saved => {

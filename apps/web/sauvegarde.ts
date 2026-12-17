@@ -8,3 +8,7 @@ export function saveAfter(previous: GameState, next: GameState, action: GameActi
     if (action.type === 'walk' && next.node === previous.node && next.tutorial?.length === previous.tutorial?.length) return undefined;
     return write(serialize(next));
 }
+
+export function autoriserPartie(existe: boolean, confirmer: (message: string) => boolean): boolean {
+    return !existe || confirmer('Remplacer la sauvegarde par une nouvelle partie ?');
+}
