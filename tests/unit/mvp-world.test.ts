@@ -1,3 +1,4 @@
+import { premiereFlamme } from '../../apps/web/campaign';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { currentDialogue, deserialize, mapExitAt, maxStats, newGame, replayGame, serialize, solveMap, solveWorldRoute, startReplayLog, stateHash, step, type GameAction, type GameState } from '@pestouille/engine';
@@ -58,7 +59,11 @@ it('[E209] la première flamme est obtenue, les six suivantes sont annoncées', 
     const { state, log } = playSlice('graine-1');
     expect(state.inventory.first_flame).toBe(1);
     expect(state.flags.filter(flag => flag.startsWith('flame_'))).toEqual(['flame_1']);
-    expect(playSlice('graine-1', data, 'v1.0').state.flags).toContain('flame_1');
+    const campagne = deserialize(serialize(playSlice('graine-1', data, 'v1.0').state));
+    expect(campagne.flags).toContain('flame_1');
+    expect(premiereFlamme(campagne)).toBe(true);
+    expect(premiereFlamme(state)).toBe(true);
+    expect(premiereFlamme(newGame(data, 'début'))).toBe(false);
     expect(log).toContain('La première flamme est revenue. Il en reste six à rallumer.');
     expect(Object.keys(data.maps ?? {})).toHaveLength(4);
 });
