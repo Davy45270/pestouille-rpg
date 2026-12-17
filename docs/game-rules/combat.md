@@ -2,7 +2,7 @@
 
 ## Versions et ordre
 
-Le combat et la sauvegarde stockent `slice-1.1` ou `v1.0`. La campagne de la première flamme utilise `slice-1.1` par défaut. Les deux versions passent par `resolveRound`. L'API `applyCombatAction` met la commande en file et résout le round quand chaque acteur vivant a soumis une action. Les commandes et les événements portent des identifiants. Le round de résolution est atomique et le résultat revient en planification, victoire, défaite ou fuite.
+Le combat et la sauvegarde stockent `slice-1.1` ou `v1.0`. La campagne de la première flamme utilise `v1.0` par défaut. Le paramètre `?graine=slice` lance la tranche de démonstration avec les règles `slice-1.1`. Les deux versions passent par `resolveRound`. L'API `applyCombatAction` met la commande en file et résout le round quand chaque acteur vivant a soumis une action. Les commandes et les événements portent des identifiants. Le round de résolution est atomique et le résultat revient en planification, victoire, défaite ou fuite.
 
 Les autres actions se résolvent par vitesse décroissante, puis par identifiant comparé lexicographiquement. Avec des vitesses `nox=17, borin=9, lila=9`, l'ordre est Nox, Borin, Lila. `Défendre` prépare une garde au début du round, y compris pour un défenseur plus lent. Un acteur KO avant son action est ignoré. Une compétence qui coûte 5 PM garde ces 5 PM si sa cible vivante a été mise KO entre la saisie et la résolution. Les ressources et l'équipe des cibles sont vérifiées à la résolution. Les PV restent de 0 au maximum et une guérison de 30 sur 90/100 rend 10 PV. Une victoire attend le dernier ennemi KO ou retiré. La défaite survient si les 4 actifs sont tous KO.
 

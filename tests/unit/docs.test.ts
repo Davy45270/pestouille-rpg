@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { campaignRuleset } from '../../apps/web/campaign';
 import { manifest } from '../../pwa-manifest';
 
 const read = (file: string): string => readFileSync(file, 'utf8');
@@ -97,4 +98,9 @@ describe('documentation du dépôt', () => {
         expect(read('CONTRIBUTING.md')).toMatch(/npm run hooks:install/);
         for (const gate of ['G0', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6']) expect(read('docs/architecture.md'), gate).toContain(`| ${gate} |`);
     });
+});
+
+it('la règle de campagne annoncée correspond au démarrage du jeu', () => {
+    const texte = read('docs/game-rules/combat.md');
+    expect(texte).toContain(`La campagne de la première flamme utilise \`${campaignRuleset}\` par défaut`);
 });
