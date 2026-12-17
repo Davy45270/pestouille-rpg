@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { apercuRecrutement, battleRules, newGame, retryMossling, step } from '@pestouille/engine';
+import { apercuRecrutement, battleRules, deserialize, newGame, serialize, retryMossling, step } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
 it('après trois victoires sans Moussin, l’orée offre encore une tentative en campagne', () => {
@@ -11,6 +11,7 @@ it('après trois victoires sans Moussin, l’orée offre encore une tentative en
     const entry = step(gate, data, { type: 'move', to: 'forest.entry' }).state;
     expect(entry.node).toBe('forest.entry');
     const retry = step(entry, data, { type: 'interact' }).state;
+    expect.soft(retry.battle!.units.filter(u => u.recruitable).map(u => u.definitionId)).toEqual(['mossling']);
     expect(retry.battle?.units.some(u => u.definitionId === 'mossling' && u.recruitable)).toBe(true);
     // Isoler la fin du combat du tirage et des dégâts des renforts.
     const combat = retry.battle!;
@@ -46,4 +47,30 @@ it('la garantie du tutoriel reste réservée au Moussin', () => {
     expect(win.bestiary).toContain('flameling');
     expect(win.achieved).not.toContain('recruit_mossling');
     expect(win.cleared).not.toContain('forest.entry');
+});
+
+it.each(['v1.0', 'slice-1.1'] as const)('une réserve pleine de Flammèches laisse une place au Moussin indispensable en %s', version => {
+    const campagne = version === 'v1.0';
+    let s = campagne ? playSlice('graine-1', data, version, true, { sansRecrutement: true }).state : newGame(data, 'quête');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    if (campagne) s = step(s, data, { type: 'interact' }).state;
+    const feu = s.battle!.units.find(u => u.definitionId === 'flameling')!;
+    s.reserve = Array.from({ length: 30 }, (_, i) => ({
+        id: `flameling#${i + 1}`, definitionId: feu.definitionId, name: 'Flammèche', level: feu.level,
+        xp: 0, hp: feu.hp, mp: feu.mp, creature: { stats: feu.stats, element: feu.element }
+    }));
+    s.bestiary = ['flameling'];
+    s = deserialize(serialize(s));
+    const b = s.battle!;
+    const cible = b.units.find(u => u.definitionId === 'mossling')!;
+    cible.hp = 1;
+    const acteur = b.units.find(u => u.id === 'pestouille')!;
+    expect(apercuRecrutement(b, acteur, cible.id, battleRules(s, data, b)).issue).toBe(campagne ? 'tirage' : 'garantie');
+    for (const u of b.units) if (u.team === 'enemy' && u !== cible) u.hp = 0;
+    b.rng = [1, 0, 1, 1];
+    acteur.stats.speed = 999;
+    const fin = step(s, data, { type: 'battle', commands: [{ type: 'soothe', actorId: acteur.id, targetId: cible.id }] }).state;
+    expect(fin.bestiary).toContain('mossling');
+    if (campagne) expect(fin.sideQuests?.quest_moussin?.phase).toBe('READY');
+    else expect(fin.achieved).toContain('recruit_mossling');
 });

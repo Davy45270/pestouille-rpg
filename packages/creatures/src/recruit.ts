@@ -52,7 +52,11 @@ function evaluerRecrutement(input: Battle, actor: Unit, targetId: string, rules:
     const slice = input.rulesetVersion === 'slice-1.1';
     const check = canSoothe(target, slice);
     if (!check.ok) return refus(check.reason);
-    if ((rules.reserveIds?.length ?? 0) + input.recruited.length >= (rules.reserveCapacity ?? 30)) {
+    const objectif = rules.requiredRecruit;
+    if (objectif?.exclusive && target.definitionId !== objectif.species) return refus('not_recruitable');
+    // Une seule place supplémentaire pour la quête, même sur une ancienne sauvegarde déjà pleine.
+    const indispensable = objectif?.species === target.definitionId && !input.recruited.some(u => u.definitionId === target.definitionId);
+    if (!indispensable && (rules.reserveIds?.length ?? 0) + input.recruited.length >= (rules.reserveCapacity ?? 30)) {
         return refus('reserve_full');
     }
     const item = itemId !== undefined && Object.hasOwn(rules.items, itemId) ? rules.items[itemId] : undefined;

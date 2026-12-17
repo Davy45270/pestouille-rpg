@@ -302,9 +302,13 @@ function talkLines(s: GameState, data: GameData, event: Extract<NodeEvent, { kin
 /** Règles du round et des aperçus de commande sur l’état courant. */
 export function battleRules(s: GameState, data: GameData, battle: Battle): Rules {
     const { event } = currentDialogue(s, data);
+    const queteMoussin = s.sideQuests?.quest_moussin?.phase === 'ACTIVE' && !s.bestiary.includes('mossling');
     const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
     return {
         ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !battle.tutorialRecruitDone,
+        ...(!battle.tutorialRecruitDone || queteMoussin ? {
+            requiredRecruit: { species: 'mossling', exclusive: queteMoussin && s.cleared.includes(s.node) && event?.kind === 'battle' && event.tutorialRecruit === true }
+        } : {}),
         ...(recruitment === undefined ? {} : {
             recruitment: { minMastery: recruitment.minMastery, allowed: s.flags.includes(recruitment.flag) }
         })
@@ -587,6 +591,7 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
         const event = data.nodes[state.node]?.event;
         if (event && retryMossling(state, data)) {
             playNodeEvent(state, data, event, state.node, lines);
+            for (const u of state.battle?.units ?? []) if (u.definitionId !== 'mossling') u.recruitable = false;
             return { state, lines, events: [] };
         }
         playQuestEvents(state, data, lines, true);
