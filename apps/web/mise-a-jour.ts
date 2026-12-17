@@ -1,25 +1,25 @@
-// Mise à jour du jeu sur le téléphone : une nouvelle version s'affiche dès le premier rechargement.
-//
-// Avant, le service worker (registerType 'autoUpdate', registerSW.js injecté) s'activait seul pendant que l'ancienne
-// version était déjà affichée, servie par l'ancien précache : il fallait recharger une deuxième fois. Désormais la page
-// enregistre elle-même le service worker (injectRegister: false, registerType 'prompt') : la nouvelle version attend
-// (« waiting ») tant que la page ne l'a pas vue, ce qui supprime toute course ; la page lui demande alors de prendre la
-// main (SKIP_WAITING) et se recharge une fois, quand elle change de contrôleur, sur la nouvelle version.
-// Premier chargement (aucun contrôleur) : le service worker s'installe et prend la main sans recharger la page.
-
+// Le changement de contrôleur peut aussi venir d’un autre onglet.
+// On attend le titre ou la confirmation de la dernière écriture hors combat.
 type Conteneur = Pick<ServiceWorkerContainer, 'controller' | 'register' | 'addEventListener'>;
 
 export async function suivreLesMisesAJour(
     sw: Conteneur | undefined = typeof navigator === 'undefined' ? undefined : navigator.serviceWorker,
-    recharger: () => void = () => { location.reload(); }
-): Promise<void> {
-    if (!sw) return;
-    const avaitUnControleur = Boolean(sw.controller);
+    recharger: () => void = () => { location.reload(); },
+    pointSur: () => boolean = () => false
+): Promise<() => void> {
+    let miseAJour = false;
     let recharge = false;
-    sw.addEventListener('controllerchange', () => {
-        if (!avaitUnControleur || recharge) return;
+    const verifier = (): void => {
+        if (!miseAJour || recharge || !pointSur()) return;
         recharge = true;
         recharger();
+    };
+    if (!sw) return verifier;
+    const avaitUnControleur = Boolean(sw.controller);
+    sw.addEventListener('controllerchange', () => {
+        if (!avaitUnControleur) return;
+        miseAJour = true;
+        verifier();
     });
     const reg = await sw.register('./sw.js', { scope: './' });
     const activer = (w: ServiceWorker | null): void => {
@@ -29,4 +29,5 @@ export async function suivreLesMisesAJour(
     };
     activer(reg.waiting ?? reg.installing);
     reg.addEventListener('updatefound', () => { activer(reg.installing); });
+    return verifier;
 }

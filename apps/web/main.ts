@@ -27,8 +27,6 @@ import './style.css';
 // Une carte jouée depuis l'éditeur a sa propre entrée de sauvegarde : la campagne n'est jamais touchée (E348).
 const cleSauvegarde = carteJouee ? CLE_ESSAI_CARTE : CLE_CAMPAGNE;
 
-void suivreLesMisesAJour().catch(() => { /* Service worker refusé (navigation privée, navigateur ancien). */ });
-
 const diagnostic = new Diagnostic();
 const bootStart = performance.now();
 window.addEventListener('error', () => { diagnostic.capture(); });
@@ -70,6 +68,15 @@ const scene = document.querySelector<HTMLElement>('#scene')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
 const difficulte = intro.querySelector('select')!;
+let derniereSauvegarde: GameState | undefined;
+let verifierMiseAJour: (() => void) | undefined;
+void suivreLesMisesAJour(undefined, undefined, () =>
+    !intro.open && !state?.battle && state === derniereSauvegarde
+).then(verifier => {
+    verifierMiseAJour = verifier;
+    verifier();
+}).catch(() => { /* Service worker indisponible. */ });
+
 const annonce = document.querySelector<HTMLElement>('#annonce-blocs')!;
 
 const view = new GameView(data, playableTiledMaps, () => {
@@ -517,12 +524,18 @@ function terminerGeste(gesture: TutorialGesture): void {
 
 function queueSave(snapshot: string): Promise<boolean> {
     const version = ++saveVersion;
+    const partie = state;
+    derniereSauvegarde = undefined;
     document.body.dataset.sauvegarde = 'en-cours';
     const write = pending.then(() => writeSave(snapshot, cleSauvegarde));
     pending = write.then(ok => {
         if (version !== saveVersion) return;
         document.body.dataset.sauvegarde = ok ? 'ok' : 'indisponible';
         panel.saveStatus(ok);
+        if (ok) {
+            derniereSauvegarde = partie;
+            verifierMiseAJour?.();
+        }
     });
     return write;
 }
