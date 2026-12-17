@@ -29,3 +29,13 @@ Un identifiant de rencontre ne paie qu'une fois. Une rencontre attribuant 15 XP,
 Les profils version 1 appliquent 80 %, 100 % et 120 % de l'attaque et de la magie ennemies avant le combat, respectivement en Découverte, Histoire et Tactique. Un ennemi à 30 d'attaque joue à 24, 30 ou 36. Les taux de victoire des compositions de référence sont mesurés séparément. Voir [la simulation](rejeu.md).
 
 Voir [les tests de réserve](../../tests/unit/slice.test.ts), [d'évolution](../../tests/unit/evolution.test.ts), [de métier](../../tests/unit/jobs.test.ts) et [d'économie](../../tests/unit/inventory.test.ts).
+
+## Services de la première flamme
+
+Au dispensaire, Commerce ouvre les échanges dans le sac. Chaque achat ou vente porte sur un consommable au prix de sa fiche. L’herbe vaut 15 cristaux dans les deux sens. La transaction échoue sans débit si le solde ou le stock manque, si la pile est pleine, en combat ou loin du dispensaire. Les objets de quête et l’équipement restent exclus.
+
+L’affinité d’une recrue commence à zéro, y compris pour les anciennes sauvegardes. Une créature active gagne 5 points par première récompense de rencontre ordinaire, dans la limite de 100. Ce barème est un choix de jeu. Le bonus de capture de la cible sauvage garde son calcul propre.
+
+Au camp, chaque créature active ou en réserve présente ses branches et leurs seuils. Une demande explicite applique les conditions et les coûts de la branche, conserve l’identité et le niveau, puis inscrit la transformation dans l’historique et le bestiaire. Le Moussin demande le niveau 13 et 55 d’affinité. La première région ne garantit pas ces seuils.
+
+Le premier enseignement de métier reste inclus dans la première victoire à l’orée. La tranche ne définit ni grille de coût en points ni recette de fabrication.

@@ -180,3 +180,24 @@ test('la région accessible décrit la reprise des blocs et la poussée suivante
     await page.keyboard.press('ArrowRight');
     await expect(region).toContainText('Bloc poussé à droite. Bloc colonne 3, ligne 2.');
 });
+
+test('au dispensaire, la vente et le rachat survivent à la reprise', async ({ page }, info) => {
+    const s = step(newGame(data, 'commerce'), data, { type: 'move', to: 'village.clinic' }).state;
+    await page.goto('/pilote.html');
+    await emplacement(page, serialize(s));
+    await page.goto('/');
+    await lancer(page, info, true);
+    const ouvrir = () => activer(page, info, page.locator('[data-commerce]'));
+    await ouvrir();
+    const achat = page.locator('[data-achat="healing_herb"]');
+    await expect(achat).toBeDisabled();
+    await activer(page, info, page.locator('[data-vente="healing_herb"]'));
+    await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
+    await page.reload();
+    await lancer(page, info, true);
+    await ouvrir();
+    await expect(achat).toBeEnabled();
+    await activer(page, info, achat);
+    await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
+    expect(deserialize((await emplacement(page))!)).toMatchObject({ gold: 0, inventory: { healing_herb: 3 } });
+});

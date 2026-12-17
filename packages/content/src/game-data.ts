@@ -30,7 +30,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { feuRoncier, seuilsRoncier, solveMap, statsAt, walkingRoute, type BossDef, type DialogueCondition, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { feuRoncier, seuilsRoncier, solveMap, statsAt, walkingRoute, type BossDef, type DialogueCondition, type DialogueTone, type EncounterBalance, type EvolutionBranch, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
@@ -39,9 +39,9 @@ import { resolveBossId } from './aliases.ts';
 import mvpAttack from '../../../content/v1.0/skills/basic_attack.json' with { type: 'json' };
 import localisation from '../../../content/v1.0/localisation.json' with { type: 'json' };
 
-interface Creature extends Pick<FoeDef, 'elements' | 'statusImmunities' | 'skills'> { id: string; name: string; element: FoeDef['element']; recruitable: boolean; baseChance: number; baseStats: Stats }
+interface Creature extends Pick<FoeDef, 'elements' | 'statusImmunities' | 'skills'> { evolutions: EvolutionBranch[]; id: string; name: string; element: FoeDef['element']; recruitable: boolean; baseChance: number; baseStats: Stats }
 interface Job { id: string; name: string; skills: string[]; growth: Stats }
-interface Item { id: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number; slot?: EquipmentDef['slot']; bonus?: EquipmentDef['bonus'] }
+interface Item { id: string; kind: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number; slot?: EquipmentDef['slot']; bonus?: EquipmentDef['bonus'] }
 interface Skill extends SkillDef { name: string }
 interface Encounter { id: string; enemies: { creatureId: string; level: number }[]; rewards: { xp: number; gold: number; loot?: Record<string, number> }; lesson?: { hero: string; skill: string; line: Record<Locale, string> } }
 interface Boss {
@@ -344,7 +344,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             } satisfies ItemDef])),
             summons
         },
-        species: Object.fromEntries(Object.values(creatures).map(c => [c.id, { baseStats: c.baseStats, growth: growthOf(c.baseStats) }])),
+        species: Object.fromEntries(Object.values(creatures).map(c => [c.id, { ...c, growth: growthOf(c.baseStats) }])),
         heroes, startParty: scene.startParty, partyFlag: scene.partyFlag, nodes,
         encounters: Object.fromEntries(Object.values(encounters).map(e => [e.id, {
             foes: e.enemies.map(x => foe(x.creatureId, x.level)), ...encounterBalance(e.id),
@@ -365,7 +365,7 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
             ...Object.fromEntries(Object.values(personnages).map(p => [p.nom, `${p.nom}, ${p.fonction[locale]}`])),
             Églantine: localisation[locale].eglantine
         },
-        names, shopItems: Object.fromEntries(Object.values(items).map(i => [i.id, { id: i.id, price: i.price, stackMax: i.stackMax }]))
+        names, shopItems: Object.fromEntries(Object.values(items).map(i => [i.id, { id: i.id, price: i.price, stackMax: i.stackMax, kind: i.kind }]))
     };
     return freezeData(structuredClone(data));
 }

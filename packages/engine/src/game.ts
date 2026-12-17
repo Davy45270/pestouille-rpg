@@ -2,7 +2,8 @@
 // step(état, données, action) rend un nouvel état et les lignes à afficher. L'interface ne fait qu'appeler step.
 import { enemyCommands, type BossDef } from '@pestouille/combat';
 import { createBattle, resolveRound, type EncounterBalance } from '@pestouille/combat';
-import { awardEncounter, changeInventory, equip, type EquipmentSlot, type EncounterReward, type ShopItem } from '@pestouille/inventory';
+import { evolveCreature, type EvolutionSpecies, type EvolutionState } from '@pestouille/creatures';
+import { buy, sell, awardEncounter, changeInventory, equip, type EquipmentSlot, type EncounterReward, type ShopItem } from '@pestouille/inventory';
 import { gainXp, statsAt, xpForLevel, type DifficultyId } from '@pestouille/characters';
 import { blockTile, newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from '@pestouille/world';
 import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from '@pestouille/quests';
@@ -48,7 +49,7 @@ export interface QuestSceneEvent {
 interface StartingJob { growth: Stats; skills: string[] }
 
 export interface GameData {
-    species?: Record<string, { baseStats: Stats; growth: Stats }>;
+    species?: Record<string, EvolutionSpecies & Omit<CreatureTraits, 'stats'>>;
     equipment?: Record<string, EquipmentDef>;
     presentation?: {
         camp?: string; leader: string; basicAttack: string; breath: string; claw?: string; trophy: string; bossWarning: string; clinic: string;
@@ -71,9 +72,11 @@ export interface GameData {
     mvpEncounters?: Record<string, MvpEncounter>;
     boss: { unit: Unit; def: BossDef; name: string; balance?: EncounterBalance };
     speakerTitles?: Readonly<Record<string, string>>;
-    names: Record<string, string>; shopItems?: Record<string, ShopItem>;
+    names: Record<string, string>; shopItems?: Record<string, ShopItem & { kind?: string }>;
 }
 export interface Member {
+    affinity?: number;
+    history?: EvolutionState['history'];
     learned?: string[];
     equipment?: Partial<Record<EquipmentDef['slot'], string>>;
     id: string; definitionId: string; name: string; level: number; xp: number; hp: number; mp: number; job?: string; creature?: CreatureTraits }
@@ -97,6 +100,9 @@ export type GameAction = GridAction
     | { type: 'interact' }
     | { type: 'equip'; memberId: string; itemId: string }
     | { type: 'unequip'; memberId: string; slot: EquipmentDef['slot'] }
+    | { type: 'buy'; itemId: string }
+    | { type: 'sell'; itemId: string }
+    | { type: 'evolve'; memberId: string; targetId: string }
     | { type: 'rest' }
     | { type: 'collect_quest_item'; itemId?: string }
     | { type: 'claim_quest'; questId: string }
@@ -129,7 +135,7 @@ function heroUnit(data: GameData, member: Member): Unit {
     return { id: member.id, definitionId: member.definitionId, team: 'player', level: member.level, stats: maxStats(data, member),
         ...traits(creature), skills: memberSkills(data, member),
         ...(hero?.recruitmentMastery === undefined ? {} : { recruitmentMastery: hero.recruitmentMastery }),
-        hp: member.hp, mp: member.mp, element, recruitable: false, boss: false, affinity: 0 };
+        hp: member.hp, mp: member.mp, element, recruitable: false, boss: false, affinity: member.affinity ?? 0 };
 }
 export const maxStats = (data: GameData, member: Member): Stats => {
     const hero = data.heroes[member.id];
@@ -151,7 +157,7 @@ function newMember(data: GameData, id: string): Member {
     const s = statsAt(h.baseStats, h.growth, h.level);
     return { id, definitionId: id, name: h.name, level: h.level, xp: xpForLevel(h.level), hp: s.hp, mp: s.mp };
 }
-const traits = (definition: CreatureTraits | undefined): Pick<Unit, 'statusImmunities' | 'elements'> => ({
+const traits = (definition: Pick<CreatureTraits, 'elements' | 'statusImmunities'> | undefined): Pick<Unit, 'statusImmunities' | 'elements'> => ({
     ...(definition?.statusImmunities === undefined ? {} : { statusImmunities: [...definition.statusImmunities] }),
     ...(definition?.elements === undefined ? {} : { elements: { ...definition.elements } })
 });
@@ -455,6 +461,9 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
             s.inventory = reward.value.inventory.items;
             s.rewardedEncounters = reward.value.claimed;
             if (reward.events.length > 0) {
+                for (const m of s.party) {
+                    if (m.creature) m.affinity = Math.min(100, (m.affinity ?? 0) + 5);
+                }
                 lines.push(`${enc.xp} XP, ${enc.gold} pièces.`);
                 for (const itemId of Object.keys(enc.loot ?? {})) lines.push(`Objet obtenu : ${data.names[itemId] ?? itemId}.`);
                 const lesson = enc.lesson;
@@ -549,6 +558,51 @@ export function canInteract(state: GameState, data: GameData, range = 1): boolea
     return Math.abs(at.x - state.grid.at.x) + Math.abs(at.y - state.grid.at.y) <= range;
 }
 
+export function canTrade(s: GameState, data: GameData): boolean {
+    return s.node === data.presentation?.clinic && canInteract(s, data);
+}
+
+function trade(s: GameState, data: GameData, action: Extract<GameAction, { type: 'buy' | 'sell' }>): StepResult {
+    const item = data.shopItems?.[action.itemId];
+    if (!canTrade(s, data) || item?.kind !== 'consumable') return { state: s, lines: [], events: [] };
+    const purse = { gold: s.gold, items: s.inventory };
+    const result = action.type === 'buy' ? buy(purse, item, 1) : sell(purse, { ...item, kind: item.kind }, 1);
+    if (!result.ok) {
+        const refus = result.reason === 'no_gold' ? 'Solde insuffisant.' : result.reason === 'stack_full' ? 'Pile pleine.' : 'Vente impossible.';
+        return { state: s, lines: [refus], events: [] };
+    }
+    const nom = data.names[item.id] ?? item.id;
+    return { state: { ...s, gold: result.inv.gold, inventory: result.inv.items },
+        lines: [`${nom} · ${action.type === 'buy' ? '−' : '+'}${item.price} ${data.presentation?.currency ?? 'or'}`], events: [] };
+}
+
+function evolveAtCamp(s: GameState, data: GameData, memberId: string, targetId: string): StepResult {
+    const m = [...s.party, ...s.reserve].find(member => member.id === memberId);
+    const target = data.species?.[targetId];
+    if (!canManageCamp(s, data) || !m?.creature || !target || !data.species || !Object.hasOwn(data.species, targetId)) {
+        return { state: s, lines: [], events: [] };
+    }
+    const result = evolveCreature({
+        actor: { instanceId: m.id, definitionId: m.definitionId, level: m.level, team: 'player',
+            stats: maxStats(data, m), currentHp: m.hp, currentMp: m.mp, statuses: [] },
+        flags: s.flags, inventory: s.inventory, history: m.history ?? [], affinity: m.affinity ?? 0
+    }, targetId, data.species);
+    if (!result.ok) return { state: s, lines: [result.error.message], events: [] };
+    const { actor, history, inventory } = result.value;
+    const state = structuredClone(s);
+    const membre = [...state.party, ...state.reserve].find(entry => entry.id === memberId)!;
+    membre.definitionId = targetId;
+    membre.name = data.names[targetId] ?? targetId;
+    membre.hp = actor.currentHp;
+    membre.mp = actor.currentMp;
+    membre.history = history;
+    membre.creature = { ...traits(target), stats: actor.stats, element: target.element,
+        ...(target.skills ? { skills: [...target.skills] } : {}) };
+    state.inventory = inventory;
+    if (!state.bestiary.includes(targetId)) state.bestiary.push(targetId);
+    return { state, lines: [`${m.name} évolue en ${membre.name} !`], events: [] };
+}
+
 function changeEquipment(input: GameState, data: GameData, action: Extract<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
     const unchanged = { state: input, lines: [], events: [] };
     const index = input.party.findIndex(member => member.id === action.memberId);
@@ -586,7 +640,7 @@ export function retryMossling(s: GameState, data: GameData): boolean {
         && !nextQuestEvent(s, data) && canInteract(s, data, 0);
 }
 
-function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
+function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { type: 'equip' | 'unequip' | 'buy' | 'sell' | 'evolve' }>): StepResult {
     if (a.type === 'interact') {
         if (!canInteract(input, data)) return { state: input, lines: [], events: [] };
         const state = structuredClone(input);
@@ -735,6 +789,8 @@ function claimSideQuest(input: GameState, data: GameData, id: string): StepResul
 }
 
 export function step(input: GameState, data: GameData, action: GameAction): StepResult {
+    if (action.type === 'buy' || action.type === 'sell') return trade(input, data, action);
+    if (action.type === 'evolve') return evolveAtCamp(input, data, action.memberId, action.targetId);
     if (action.type === 'equip' || action.type === 'unequip') return changeEquipment(input, data, action);
     const result = playAction(input, data, action);
     const position = gridPosition(result.state, data);

@@ -36,3 +36,13 @@ export function annonceBlocs(p: BlocksState, avant?: BlocksState, dir?: Dir): st
     if (solved(p)) lignes.push('Dalle activée.');
     return lignes.join(' ');
 }
+
+export const services = {
+    comptoir: 'Commerce',
+    solde: (or: number, devise: string) => `Solde · ${or} ${devise}`,
+    achat: (prix: number) => `Acheter · ${prix}`,
+    vente: (prix: number) => `Vendre · ${prix}`,
+    lien: (niveau: number, affinite: number) => `Niveau ${niveau} · Affinité ${affinite}/100`,
+    evolution: (nom: string) => `Évoluer en ${nom}`,
+    seuil: (niveau: number, affinite: number) => `Requis · Niveau ${niveau} et affinité ${affinite}`
+};

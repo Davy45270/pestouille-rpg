@@ -994,3 +994,7 @@ body:not([data-mode="combat"], [data-mode="fin"]) #journal[data-replie] {
 #choix-case div { display: grid; grid-template-columns: repeat(3, 52px); gap: 5px; justify-content: center; margin-bottom: 10px; }
 #choix-case div button { height: 52px; font-size: 1.3rem; padding: 0; }
 #choix-case div button:nth-child(5) { border-color: var(--or); background: var(--selection-combat); }
+
+#fiche .comptoir { color: white; border-block: 1px solid var(--bord); padding-block: .5rem; }
+#fiche .comptoir strong { flex-basis: 100%; }
+#fiche [data-evolution] .illustration { width: 2rem; }

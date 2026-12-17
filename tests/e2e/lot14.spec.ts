@@ -26,6 +26,7 @@ test('[E053] le camp permet d’échanger une créature recrutée et un compagno
     const camp = page.locator('[data-ecran="camp"]');
     await expect(camp.locator('[data-sprite="fond-campement"]')).toBeVisible();
     await expect(camp.locator('[data-reserve]')).toContainText('Moussin');
+    await expect(camp.locator('[data-reserve] [data-evolution=groveguard]')).toBeDisabled();
     await activer(page, info, camp.getByRole('button', { name: 'Échanger Lila avec Moussin' }));
     await expect(camp.locator('[data-reserve]')).toContainText('Lila');
     await expect(camp.locator('[data-actifs]')).toContainText('Moussin');

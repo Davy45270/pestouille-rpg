@@ -1,0 +1,70 @@
+import { expect, it } from 'vitest';
+import { deserialize, maxStats, newGame, serialize, step, xpForLevel } from '@pestouille/engine';
+import { data, playSlice } from './slice-bot';
+import { saveAfter } from '../../apps/web/sauvegarde';
+
+it.each(['slice-1.1', 'v1.0'] as const)('le dispensaire échange une herbe et persiste le solde en %s', async version => {
+    const depart = newGame(data, 'marché', version);
+    const achat = { type: 'buy', itemId: 'healing_herb' } as const;
+    const vente = { type: 'sell', itemId: achat.itemId } as const;
+    expect(step(depart, data, vente).state).toBe(depart);
+    const s = step(depart, data, { type: 'move', to: 'village.clinic' }).state;
+    expect(s.node).toBe('village.clinic');
+    expect(step(s, data, achat).state).toBe(s);
+    expect(step(s, data, { ...achat, itemId: 'root_key' }).state).toBe(s);
+    const avant = serialize(s);
+    const vendu = step(s, data, vente).state;
+    expect(vendu).toMatchObject({ gold: 15, inventory: { healing_herb: 2 } });
+    expect(serialize(s)).toBe(avant);
+    let texte = '';
+    await saveAfter(s, vendu, vente, snapshot => { texte = snapshot; return Promise.resolve(true); });
+    const reprise = deserialize(texte, data);
+    expect(step(reprise, data, achat).state).toEqual(s);
+    const plein = { ...reprise, inventory: { healing_herb: 99 } };
+    expect(step(plein, data, achat).state).toBe(plein);
+    const loin = { ...reprise, grid: data.mapLocations!['village.place']! };
+    expect(step(loin, data, achat).state).toBe(loin);
+});
+
+it('au camp le Moussin évolue sur demande, garde son identité et conserve son historique', () => {
+    const { state } = playSlice('graine-1');
+    const m = state.reserve.find(r => r.definitionId === 'mossling')!;
+    const pret = { ...m, level: 13, xp: xpForLevel(13), affinity: 55, hp: 19, mp: 4 };
+    const action = { type: 'evolve', memberId: m.id, targetId: 'groveguard' } as const;
+    const camp = { ...state, node: 'forest.camp', grid: data.mapLocations!['forest.camp']!, reserve: [pret] };
+    for (const refuse of [
+        { ...camp, node: 'village.place' },
+        { ...camp, reserve: [{ ...pret, affinity: 54 }] },
+        { ...camp, reserve: [{ ...pret, level: 12 }] }
+    ]) expect(step(refuse, data, action).state).toBe(refuse);
+    const apres = step(camp, data, action).state;
+    expect(camp.reserve[0]!.definitionId).toBe('mossling');
+    const reprise = deserialize(serialize(apres), data);
+    expect(reprise.reserve[0]).toMatchObject({ id: m.id, definitionId: action.targetId, hp: 19, mp: 4, affinity: 55,
+        history: [{ from: 'mossling', to: 'groveguard', level: 13 }] });
+    expect(maxStats(data, reprise.reserve[0]!).hp).toBe(88);
+    expect(reprise.bestiary).toEqual(expect.arrayContaining(['mossling', 'groveguard']));
+    expect(step(reprise, data, action).state).toBe(reprise);
+});
+
+it('la victoire créditée donne de l’affinité à la créature active et la sauvegarde la conserve', () => {
+    const s = newGame(data, 'affinité');
+    const { state } = playSlice('graine-1');
+    const m = state.reserve.find(r => r.definitionId === 'mossling')!;
+    s.party.push({ ...m, affinity: 50 });
+    let partie = s;
+    for (const to of ['village.forest_gate', 'forest.entry']) partie = step(partie, data, { type: 'move', to }).state;
+    for (const u of partie.battle!.units) if (u.team === 'enemy') u.hp = 1;
+    const suite = step(partie, data, { type: 'battle', commands: [
+        { type: 'attack', actorId: 'pestouille', targetId: 'mossling-1' },
+        { type: 'attack', actorId: m.id, targetId: 'flameling-2' }
+    ] }).state;
+    expect(suite.rewardedEncounters).toContain('forest_intro');
+    expect(deserialize(serialize(suite), data).party[1]).toMatchObject({ affinity: 55 });
+});
+
+it.each([{ affinity: 101 }, { affinity: -1 }, { history: [{}] }])('refuse une progression de créature incohérente %j', erreur => {
+    const { state } = playSlice('graine-1');
+    Object.assign(state.reserve[0]!, erreur);
+    expect(() => deserialize(serialize(state), data)).toThrow('invalide');
+});

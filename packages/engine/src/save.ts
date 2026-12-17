@@ -173,6 +173,9 @@ const stats = (v: unknown): boolean => object(v) && statKeys.every(key => count(
 function validMember(m: unknown): boolean {
     return object(m) && id(m.id) && id(m.definitionId) && string(m.name)
         && count(m.level) && m.level > 0 && m.level <= MAX_LEVEL && count(m.xp) && count(m.hp) && count(m.mp)
+        && (m.affinity === undefined || count(m.affinity) && m.affinity <= 100)
+        && (m.history === undefined || array(m.history, e => object(e) && id(e.from) && id(e.to)
+            && count(e.level) && e.level > 0 && e.level <= MAX_LEVEL))
         && (m.learned === undefined || strings(m.learned))
         && (m.equipment === undefined || object(m.equipment) && Object.values(m.equipment).every(string))
         && (m.creature === undefined || object(m.creature) && stats(m.creature.stats)

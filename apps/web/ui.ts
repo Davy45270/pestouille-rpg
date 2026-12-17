@@ -1,5 +1,6 @@
+import { services } from './narrate';
 import { premiereFlamme } from './campaign';
-import { apercuRecrutement, battleRules, canManageCamp, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, retryMossling, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { apercuRecrutement, battleRules, canManageCamp, canTrade, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, retryMossling, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -290,7 +291,7 @@ export class Panel {
         this.target = target;
         this.onRecruit = onRecruit;
         this.renderFiche(s, d);
-        this.root.querySelector<HTMLElement>('#fiche button, #fiche select')?.focus({ preventScroll: true });
+        this.root.querySelector<HTMLElement>('#fiche button:not(:disabled), #fiche select')?.focus({ preventScroll: true });
     }
 
     get menuOuvert(): boolean { return !this.menu.hidden; }
@@ -363,7 +364,7 @@ export class Panel {
         this.renderTutoriel(s, d);
         const focusedFiche = this.root.querySelector('#fiche')?.contains(document.activeElement);
         this.renderFiche(s, d);
-        if (focusedFiche && this.fiche) this.root.querySelector<HTMLElement>('#fiche button')?.focus({ preventScroll: true });
+        if (focusedFiche && this.fiche) this.root.querySelector<HTMLElement>('#fiche button:not(:disabled)')?.focus({ preventScroll: true });
     }
 
     private renderActions(s: GameState, d: GameData): void {
@@ -417,6 +418,14 @@ export class Panel {
                         this.act({ type: 'interact' });
                     }, { 'data-interagir': 'parler' });
                     other.append(dialogue);
+                }
+                if (canTrade(s, d)) {
+                    const commerce = button(services.comptoir, () => {
+                        this.opener = commerce;
+                        this.ouvrir('inventaire', s, d);
+                        this.geste?.('inventory');
+                    }, { 'data-commerce': '' });
+                    other.append(commerce);
                 }
                 if (event?.kind === 'rest') {
                     other.append(button('Se reposer', () => { this.act({ type: 'rest' }); }, { 'data-rest': '' }));
@@ -649,12 +658,28 @@ export class Panel {
         camp.classList.add('fond-campement');
         const active = node('ul');
         active.dataset.actifs = '';
-        for (const member of s.party) active.append(node('li', member.name));
+        const compagnon = (member: GameState['party'][number]) => {
+            const row = node('li', member.name);
+            if (!member.creature) return row;
+            const affinite = member.affinity ?? 0;
+            row.append(node('p', services.lien(member.level, affinite)));
+            for (const branche of d.species?.[member.definitionId]?.evolutions ?? []) {
+                const { targetId, minLevel, minAffinity } = branche;
+                const choix = button(services.evolution(d.names[targetId] ?? targetId), () => {
+                    this.act({ type: 'evolve', memberId: member.id, targetId });
+                }, { 'data-evolution': targetId });
+                choix.disabled = member.level < minLevel || affinite < minAffinity;
+                choix.prepend(spriteImage(foeArt(targetId)));
+                row.append(node('p', services.seuil(minLevel, minAffinity)), choix);
+            }
+            return row;
+        };
+        for (const member of s.party) active.append(compagnon(member));
         const reserve = node('ul');
         reserve.dataset.reserve = '';
         if (!s.reserve.length) reserve.append(node('li', 'Réserve vide'));
         for (const member of s.reserve) {
-            const row = node('li', member.name);
+            const row = compagnon(member);
             for (const choice of s.party.filter(entry => entry.id !== d.presentation?.leader)) {
                 row.append(button(`Échanger ${choice.name} avec ${member.name}`, () => {
                     this.act({ type: 'swap', activeId: choice.id, reserveId: member.id });
@@ -851,7 +876,20 @@ export class Panel {
             empty.append(spriteImage('case-inventaire'));
             grid.append(empty);
         }
-        if (s.gold > 0) {
+        if (canTrade(s, d)) {
+            p.append(node('p', services.solde(s.gold, d.presentation!.currency)));
+            for (const item of Object.values(d.shopItems ?? {})) {
+                if (item.kind !== 'consumable') continue;
+                const itemId = item.id, stock = s.inventory[itemId] ?? 0;
+                const ligne = node('div', undefined, 'rangee comptoir');
+                const achat = button(services.achat(item.price), () => { this.act({ type: 'buy', itemId }); }, { 'data-achat': itemId });
+                const vente = button(services.vente(item.price), () => { this.act({ type: 'sell', itemId }); }, { 'data-vente': itemId });
+                achat.disabled = s.gold < item.price || stock >= item.stackMax;
+                vente.disabled = !stock;
+                ligne.append(node('strong', `${d.names[itemId] ?? itemId} × ${stock}`), achat, vente);
+                p.append(ligne);
+            }
+        } else if (s.gold > 0) {
             const bourse = node('p');
             bourse.append(spriteImage('bourse'), ` ${s.gold} ${d.presentation?.currency ?? 'or'}`);
             p.append(bourse);
