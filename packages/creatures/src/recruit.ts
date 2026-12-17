@@ -59,7 +59,7 @@ function evaluerRecrutement(input: Battle, actor: Unit, targetId: string, rules:
     if (!slice && itemId !== undefined && (!item || (input.inventory[itemId] ?? 0) <= 0)) {
         return refus('no_item');
     }
-    if (slice && rules.tutorialRecruit === true && !input.tutorialRecruitDone) {
+    if (slice && target.definitionId === 'mossling' && rules.tutorialRecruit === true && !input.tutorialRecruitDone) {
         return { target, apercu: { issue: 'garantie' } };
     }
     const chance = chanceRecrutement(input.rulesetVersion, actor, target, item?.recruitBonus ?? 0);

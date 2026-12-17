@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { step } from '@pestouille/engine';
+import { apercuRecrutement, battleRules, newGame, retryMossling, step } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
 it('après trois victoires sans Moussin, l’orée offre encore une tentative en campagne', () => {
@@ -12,4 +12,38 @@ it('après trois victoires sans Moussin, l’orée offre encore une tentative en
     expect(entry.node).toBe('forest.entry');
     const retry = step(entry, data, { type: 'interact' }).state;
     expect(retry.battle?.units.some(u => u.definitionId === 'mossling' && u.recruitable)).toBe(true);
+    // Isoler la fin du combat du tirage et des dégâts des renforts.
+    const combat = retry.battle!;
+    const cible = combat.units.find(u => u.definitionId === 'mossling')!;
+    for (const u of combat.units) if (u.team === 'enemy' && u !== cible) u.hp = 0;
+    combat.rng = [1, 0, 1, 1];
+    combat.units.find(u => u.id === 'pestouille')!.stats.speed = 999;
+    const suite = step(retry, data, { type: 'battle', commands: [
+        { type: 'soothe', actorId: 'pestouille', targetId: cible.id }
+    ] }).state;
+    expect(suite.bestiary).toContain('mossling');
+    expect(suite.sideQuests?.quest_moussin?.phase).toBe('READY');
+    expect(retryMossling(suite, data)).toBe(false);
+    expect(suite.gold).toBe(entry.gold);
+    expect(suite.party.map(m => m.xp)).toEqual(entry.party.map(m => m.xp));
+});
+
+it('la garantie du tutoriel reste réservée au Moussin', () => {
+    let s = newGame(data, 'espèce');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    const b = s.battle!;
+    const flame = b.units.find(u => u.definitionId === 'flameling')!;
+    const moss = b.units.find(u => u.definitionId === 'mossling')!;
+    flame.hp = moss.hp = 1;
+    const actor = b.units.find(u => u.id === 'pestouille')!;
+    const rules = battleRules(s, data, b);
+    expect(apercuRecrutement(b, actor, moss.id, rules).issue).toBe('garantie');
+    expect.soft(apercuRecrutement(b, actor, flame.id, rules).issue).toBe('tirage');
+    moss.hp = 0;
+    b.rng = [1, 0, 1, 1];
+    actor.stats.speed = 999;
+    const win = step(s, data, { type: 'battle', commands: [{ type: 'soothe', actorId: actor.id, targetId: flame.id }] }).state;
+    expect(win.bestiary).toContain('flameling');
+    expect(win.achieved).not.toContain('recruit_mossling');
+    expect(win.cleared).not.toContain('forest.entry');
 });

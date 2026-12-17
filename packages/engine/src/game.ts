@@ -464,7 +464,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
         }
     }
     const needsRecruit = data.mvpQuest?.id !== s.quest.questId && ev?.kind === 'battle' && ev.tutorialRecruit === true;
-    if (needsRecruit && b.recruited.length === 0) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
+    if (needsRecruit && !b.recruited.some(unit => unit.definitionId === 'mossling')) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
     if (needsRecruit) achieve(s, data, 'recruit_mossling', lines);
     completeSceneEvent(s, key);
 }
