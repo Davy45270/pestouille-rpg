@@ -49,12 +49,14 @@ Le bot joue le parcours principal v1.0 depuis le village avec quatre héros. Il 
 
 | Rencontre | Normal, Mage | Normal, Guérisseur | Tactique, Mage | Tactique, Guérisseur |
 | --- | ---: | ---: | ---: | ---: |
-| Orée | 88,5 % | 85,5 % | 67,8 % | 66,1 % |
-| Clairière | 86,9 % | 86,9 % | 64,9 % | 65,0 % |
-| Source | 85,0 % | 85,8 % | 66,2 % | 65,1 % |
-| Roncier | 82,4 % | 85,1 % | 64,9 % | 60,3 % |
+| Orée | 88,5 % | 85,8 % | 67,8 % | 67,5 % |
+| Clairière | 89,0 % | 88,0 % | 64,9 % | 65,0 % |
+| Source | 88,5 % | 87,5 % | 66,2 % | 65,1 % |
+| Roncier | 75,5 % | 93,1 % | 64,9 % | 60,3 % |
 
 Les seize cas respectent les plages de 75 à 95 % en normal et de 50 à 80 % en tactique. Les 16 000 essais se terminent en victoire ou en défaite. Les profils de la tranche verticale restent disponibles pour rejouer son journal historique.
+
+Avec les résistances de phase, la rencontre du Roncier en groupe complet utilise en Histoire une correction offensive de −45 à −23. Le parcours avec quêtes secondaires reste à équilibrer sur la graine `graine-3`. Le combat dure quatre tours pour les six à huit attendus par [le test de durée](../../tests/unit/equilibrage-premiere-aventure.test.ts).
 
 ### Mesure antérieure sur groupes assemblés pour la simulation
 
