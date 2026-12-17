@@ -11,7 +11,8 @@ test('[E093][E140][E543][E375][E353][E529] T22 : hors ligne, le jeu se recharge 
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-pret', 'oui');
-    await lancer(page, info);
+    await lancer(page, info, true);
+    await expect(page.locator('#journal')).toContainText('Partie reprise.');
     await allerA(page, info, 'village.inn');
     await expect(page.locator('body')).toHaveAttribute('data-node', 'village.inn');
     await expect(page.locator('#hud .membre')).toHaveCount(2);

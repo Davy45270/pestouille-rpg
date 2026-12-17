@@ -2,7 +2,7 @@
 // (projet clavier) par les flèches et les boutons focalisés. Aucune liste de lieux ni croix de directions (lot 1 de la v2).
 import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { Dir, GameAction } from '@pestouille/engine';
-import './ecrans-outils';
+import { ouvrirIntroduction } from './ecrans-outils';
 
 export async function activer(page: Page, info: TestInfo, el: Locator): Promise<void> {
     if (info.project.use.hasTouch) await el.tap();
@@ -31,8 +31,12 @@ export async function lancer(page: Page, info: TestInfo, continuer = false): Pro
     const start = page.locator(continuer ? '#continuer' : '#jouer');
     await expect(start).toBeVisible();
     await expect(start).toBeEnabled();
-    await activer(page, info, start);
-    if (!continuer) await activer(page, info, page.locator('[data-cinematique]').getByRole('button', { name: 'Passer' }));
+    if (continuer) await activer(page, info, start);
+    else {
+        await ouvrirIntroduction(page, () => activer(page, info, start));
+        await activer(page, info, page.locator('[data-cinematique]').getByRole('button', { name: 'Passer', exact: true }));
+        await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
+    }
     await expect(page.locator('[data-lieu]')).toBeVisible();
 }
 

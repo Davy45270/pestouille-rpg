@@ -23,7 +23,25 @@
 //     }
 // - Toute image d'atlas affichée en HTML (`<img>` ou fond CSS `url(...)`) porte `data-sprite="<id>"`, l'id de
 //   l'élément sans le préfixe « sprite- » (ex. `eglantine-portrait`, `mini-lila`, `pnj-sage`).
-import { expect, type Page } from '@playwright/test';
+import { expect, type Dialog, type Page } from '@playwright/test';
+
+export async function ouvrirIntroduction(page: Page, jouer: () => Promise<void>): Promise<void> {
+    const sauvegarde = await page.locator('#continuer').isEnabled();
+    let confirme = false;
+    const accepter = (dialogue: Dialog): void => {
+        confirme = dialogue.type() === 'confirm' && dialogue.message() === 'Remplacer la sauvegarde par une nouvelle partie ?';
+        if (confirme) void dialogue.accept();
+        else void dialogue.dismiss();
+    };
+    page.on('dialog', accepter);
+    try {
+        await jouer();
+        await expect(page.locator('dialog[data-cinematique]')).toBeVisible();
+        if (sauvegarde) expect(confirme, 'remplacement confirmé avant l’introduction').toBe(true);
+    } finally {
+        page.off('dialog', accepter);
+    }
+}
 
 export interface Ecran { id: string; chemin: string; attendre: string }
 
