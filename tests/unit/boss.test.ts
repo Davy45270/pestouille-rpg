@@ -1,3 +1,7 @@
+import { buildGameData, type Scene } from '@pestouille/content';
+import scene from '../../content/scenes/first_flame.json';
+import world from '../../content/world/first_flame.json';
+import { loadContent } from '../../scripts/load-content';
 import { describe, expect, it } from 'vitest';
 import { bossPhaseFor, resolveRound } from '@pestouille/engine';
 import roncier from '../../content/bosses/roncier.json';
@@ -54,4 +58,24 @@ it('une compétence physique élémentaire rencontre la résistance de phase B',
         fire_breath: { ...rules.skills.fire_breath!, damageType: 'physical' as const } } };
     const result = resolveRound(b, [{ type: 'skill', actorId: 'p', targetId: 'roncier', skillId: 'fire_breath' }], physical);
     expect(result.events.find(e => e.type === 'damage')?.amount).toBe(15);
+});
+
+it('refuse les divergences entre la fiche du Roncier, la scène, le combat et les récompenses', () => {
+    const bundle = loadContent('content');
+    const assembler = (source: typeof roncier) => buildGameData({ ...bundle, bosses: [source] }, scene as unknown as Scene, world);
+    expect(assembler(roncier).boss.unit.hp).toBe(420);
+    for (const modifier of [
+        (b: typeof roncier) => { b.hp++; },
+        (b: typeof roncier) => { b.recruitable = true; },
+        (b: typeof roncier) => { b.phases[0]!.hpAbovePercent++; },
+        (b: typeof roncier) => { b.phases[1]!.hpAbovePercent--; },
+        (b: typeof roncier) => { b.phases[2]!.fireDamagePercent = 120; },
+        (b: typeof roncier) => { b.phases.pop(); },
+        (b: typeof roncier) => { b.rewards.xp++; },
+        (b: typeof roncier) => { b.rewards.items = []; }
+    ]) {
+        const source = structuredClone(roncier);
+        modifier(source);
+        expect.soft(() => assembler(source)).toThrow(/Roncier/);
+    }
 });

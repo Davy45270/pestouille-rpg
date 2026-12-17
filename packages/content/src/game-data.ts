@@ -30,7 +30,7 @@ import quest_reunion from '../../../content/v1.0/quests/quest_reunion.json' with
 import quest_sanctuaire from '../../../content/v1.0/quests/quest_sanctuaire.json' with { type: 'json' };
 import quest_source from '../../../content/v1.0/quests/quest_source.json' with { type: 'json' };
 import quest_vigie from '../../../content/v1.0/quests/quest_vigie.json' with { type: 'json' };
-import { solveMap, statsAt, walkingRoute, type BossDef, type DialogueCondition, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
+import { feuRoncier, seuilsRoncier, solveMap, statsAt, walkingRoute, type BossDef, type DialogueCondition, type DialogueTone, type EncounterBalance, type EquipmentDef, type EncounterDef, type FoeDef, type GameData, type HeroDef, type ItemDef, type MvpEncounter, type NodeEvent, type QuestSceneEvent, type SkillDef, type Stats, type TutorialGesture, type Unit, type WorldGraph, type MapLocation } from '@pestouille/engine';
 import type { ContentBundle } from './validate.ts';
 import personnages from '../../../content/dialogues/personnages.json' with { type: 'json' };
 import dialogues from '../../../content/dialogues/first_flame.json' with { type: 'json' };
@@ -44,7 +44,10 @@ interface Job { id: string; name: string; skills: string[]; growth: Stats }
 interface Item { id: string; name: string; heal?: number; recruitBonus?: number; price: number; stackMax: number; slot?: EquipmentDef['slot']; bonus?: EquipmentDef['bonus'] }
 interface Skill extends SkillDef { name: string }
 interface Encounter { id: string; enemies: { creatureId: string; level: number }[]; rewards: { xp: number; gold: number; loot?: Record<string, number> }; lesson?: { hero: string; skill: string; line: Record<Locale, string> } }
-interface Boss { id: string; phases: { id: 'A' | 'B' | 'C'; skills: string[] }[] }
+interface Boss {
+    id: string; hp: number; recruitable: boolean; rewards: Quest['rewards'];
+    phases: { id: 'A' | 'B' | 'C'; skills: string[]; hpAbovePercent: number; fireDamagePercent?: number }[];
+}
 interface Quest { id: string; steps: string[]; rewards: { xp: number; items: string[] } }
 interface HeroScene { recruitmentMastery?: number; name: string; job: string; level: number; element: FoeDef['element']; baseStats: Stats }
 export interface Scene {
@@ -209,6 +212,16 @@ export function buildGameData(bundle: ContentBundle, scene: Scene, world: WorldF
     const quest = byId<Quest>(bundle.quests)[scene.quest];
     const boss = bosses[scene.boss];
     if (!quest || !boss) throw new Error('scène : quête ou boss inconnu');
+    // Les récompenses du boss passent par la quête de la tranche, une seule fois.
+    const phases = boss.phases;
+    if (boss.hp !== scene.bossStats.hp || boss.recruitable || phases.length !== 3
+        || new Set(phases.map(p => p.id)).size !== 3
+        || phases.some(p => p.hpAbovePercent !== seuilsRoncier[p.id]
+            || p.fireDamagePercent !== (p.id === 'C' ? feuRoncier : undefined))
+        || boss.rewards.xp !== quest.rewards.xp || boss.rewards.items.length !== quest.rewards.items.length
+        || boss.rewards.items.some((item, i) => item !== quest.rewards.items[i])) {
+        throw new Error('Roncier : paramètres de combat ou récompenses incohérents');
+    }
     const foe = (creatureId: string, level: number): FoeDef => {
         const c = creatures[creatureId];
         if (!c) throw new Error(`créature inconnue : ${creatureId}`);
