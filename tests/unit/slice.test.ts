@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { difficultyProfiles, enemyStatsForDifficulty, recordStep, replayGame, startReplayLog, stateHash, step, newGame, validateWorld, type BattleEvent, type DifficultyId, type GameState, type ReplayLog } from '@pestouille/engine';
+import { difficultyProfiles, enemyStatsForDifficulty, recordStep, replayGame, startReplayLog, stateHash, step, newGame, gridExits, type BattleEvent, type DifficultyId, type GameState, type ReplayLog } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
 describe('tranche verticale jouée par le bot', () => {
@@ -18,12 +18,23 @@ describe('tranche verticale jouée par le bot', () => {
     it('plusieurs graines : le slice reste gagnable', () => {
         for (const seed of ['a', 'b', 'c', 'd', 'e']) expect(playSlice(seed).state.quest.status).toBe('completed');
     });
-    it('rencontre au village avant d\'avoir tout le monde : la porte du temple reste fermée', () => {
-        let s = newGame(data, 'x');
-        for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
-        expect(s.battle).not.toBeNull();
-        expect(step(s, data, { type: 'move', to: 'forest.glade' }).lines).toEqual(['Impossible : un combat est en cours.']);
-        expect(validateWorld(data.world)).toEqual([]);
+    it('sur le parvis, la porte refuse trois membres puis laisse entrer les quatre compagnons', () => {
+        let village = newGame(data, 'porte');
+        for (const to of ['village.inn', 'village.place', 'village.forge', 'village.place']) {
+            village = step(village, data, { type: 'move', to }).state;
+        }
+        const entrer = (groupe: GameState) => {
+            let parvis: GameState = { ...groupe, node: 'temple.parvis', grid: { mapId: 'foret_murmures_parvis', at: { x: 17, y: 12 } } };
+            for (const y of [11, 10, 9, 8]) parvis = step(parvis, data, { type: 'walk', to: { x: 17, y } }).state;
+            parvis = step(parvis, data, { type: 'walk', to: { x: 16, y: 8 } }).state;
+            expect(gridExits(parvis, data).map(exit => exit.id)).toContain('porte_arbre');
+            return step(parvis, data, { type: 'use_exit', id: 'porte_arbre' });
+        };
+        expect(village.party).toHaveLength(3);
+        expect(entrer(village)).toMatchObject({ state: { node: 'temple.parvis' }, lines: ['Passage fermé.'] });
+        const complet = step(village, data, { type: 'move', to: 'village.home' }).state;
+        expect(complet.party).toHaveLength(4);
+        expect(entrer(complet).state).toMatchObject({ node: 'temple.hall', grid: { mapId: 'foret_murmures_dungeon' } });
     });
 });
 
