@@ -232,3 +232,14 @@ it('[E179] une nouvelle recrue ne reprend pas l’identifiant d’un compagnon K
     expect(outcome.state.battle?.recruited.map(unit => unit.id)).toEqual(['mossling#2']);
     expect(outcome.state.party.find(member => member.id === creature.id)?.hp).toBe(0);
 });
+
+it('une fausse annonce du joueur ne remplace ni sa commande ni la télégraphie ennemie', () => {
+    let s = newGame(data, 'annonce');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    const defend = { type: 'defend', actorId: 'pestouille' } as const;
+    const expected = step(s, data, { type: 'battle', commands: [defend] });
+    const result = step(s, data, { type: 'battle', commands: [
+        { type: 'telegraph', actorId: 'pestouille', skillId: 'bramble_storm' }, defend
+    ] });
+    expect(result).toEqual(expected);
+});

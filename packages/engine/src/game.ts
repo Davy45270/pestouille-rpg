@@ -645,7 +645,7 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
             boss.skills = [...new Set(Object.values(bossDef.phases).flat())];
         }
         const rules = battleRules(s, data, b);
-        const players = a.commands.filter(c => b.units.find(u => u.id === c.actorId)?.team === 'player');
+        const players = a.commands.filter(c => c.type !== 'telegraph' && b.units.find(u => u.id === c.actorId)?.team === 'player');
         const r = resolveRound(b, [...players, ...enemyCommands(b, rules, bossDef)], rules);
         s.battle = r.battle;
         const lines = r.events.flatMap(event => event.type === 'boss_phase' ? data.bossPhaseLines?.[event.reason ?? ''] ?? [] : []);
