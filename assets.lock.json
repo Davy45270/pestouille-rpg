@@ -278,7 +278,7 @@
       "path": "assets/export/e03-portraits.png",
       "role": "atlas",
       "scene": "assets/export/e03-portraits.json",
-      "sha256": "42e804220e8bdb77afaf21e862e8906bc33e2e829d1aa0934ba191fb43b26956"
+      "sha256": "573d4b89ffa0ce9e8ef1ce73714e74e7bf9e928210383896be24293c8973d3af"
     },
     {
       "assetId": "asset-image-e04-boss-0001",
@@ -550,7 +550,7 @@
       "path": "public/assets/e03-portraits.webp",
       "role": "atlas",
       "scene": "public/assets/e03-portraits.json",
-      "sha256": "cbf7e99bc6c8a5e3157c84742948b7ec5aafe94986adede65db140e3b9db5d7c"
+      "sha256": "0d2ca61a0da0f07fe2f1353becb1230152d7c0bd7739fc828e602f8d8d83b4e3"
     },
     {
       "assetId": "asset-image-e04-boss-0002",
