@@ -15,9 +15,11 @@ export async function suivreLesMisesAJour(
         recharger();
     };
     if (!sw) return verifier;
-    const avaitUnControleur = Boolean(sw.controller);
+    let avaitUnControleur = Boolean(sw.controller);
     sw.addEventListener('controllerchange', () => {
-        if (!avaitUnControleur) return;
+        const premiereInstallation = !avaitUnControleur;
+        avaitUnControleur = Boolean(sw.controller);
+        if (premiereInstallation || !avaitUnControleur) return;
         miseAJour = true;
         verifier();
     });

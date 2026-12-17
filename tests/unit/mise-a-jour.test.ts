@@ -30,3 +30,23 @@ it('sans point sûr déclaré, l’éditeur ne perd pas la carte en cours', asyn
     verifier();
     expect(recharger).not.toHaveBeenCalled();
 });
+
+it('après la première prise de contrôle, traite la mise à jour dans la même session', async () => {
+    const reg = Object.assign(new EventTarget(), { installing: { state: 'installed', postMessage: vi.fn() } });
+    const sw = Object.assign(new EventTarget(), {
+        controller: null as object | null,
+        register: () => Promise.resolve(reg)
+    });
+    const recharger = vi.fn();
+    await suivreLesMisesAJour(sw as unknown as ServiceWorkerContainer, recharger, () => true);
+    expect(reg.installing.postMessage).not.toHaveBeenCalled();
+    sw.controller = {};
+    sw.dispatchEvent(new Event('controllerchange'));
+    expect(recharger).not.toHaveBeenCalled();
+    reg.installing = { state: 'installed', postMessage: vi.fn() };
+    reg.dispatchEvent(new Event('updatefound'));
+    expect.soft(reg.installing.postMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' });
+    sw.controller = {};
+    sw.dispatchEvent(new Event('controllerchange'));
+    expect(recharger).toHaveBeenCalledOnce();
+});
