@@ -37,10 +37,10 @@ window.addEventListener('unhandledrejection', () => { diagnostic.capture(); });
 const params = new URLSearchParams(location.search);
 const variante = lireRejeuVisuel(params.get('rejeu'));
 const etape = variante?.etape;
-function startGame(auDepart = false): GameState {
+function startGame(auDepart = false, difficulty: GameState['difficulty'] = 'story'): GameState {
     const partie = params.get('graine') === 'slice'
-        ? newGame(data, graineSlice, 'slice-1.1')
-        : newCampaign(data, `partie-${Date.now().toString(36)}`);
+        ? newGame(data, graineSlice, 'slice-1.1', difficulty)
+        : newCampaign(data, `partie-${Date.now().toString(36)}`, difficulty);
     const position = auDepart && gridPosition(partie, data);
     const map = position && data.maps?.[position.mapId];
     if (map) partie.grid = { mapId: map.id, at: { ...map.spawn } };
@@ -69,6 +69,7 @@ const panneau = document.querySelector<HTMLElement>('#panneau')!;
 const scene = document.querySelector<HTMLElement>('#scene')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
+const difficulte = intro.querySelector('select')!;
 
 const view = new GameView(data, playableTiledMaps, () => {
     ready = true;
@@ -534,6 +535,7 @@ function lancerIntroduction(): void {
     }));
     const passer = intro.querySelector('button')!;
     passer.textContent = skip;
+    difficulte.value = 'story';
     intro.showModal();
     passer.focus();
 }
@@ -549,7 +551,8 @@ function restart(): void {
     panel.resetDraft();
     delete document.body.dataset.cible;
     if (ready) view.marquerCase();
-    state = startGame(true);
+    const choix = difficulte.value;
+    state = startGame(true, choix === 'discovery' || choix === 'tactical' ? choix : 'story');
     if (!etape) void queueSave(serialize(state));
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
