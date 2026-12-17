@@ -395,9 +395,13 @@ export class Panel {
             const event = d.nodes[s.node]?.event;
             const pending = nextQuestEvent(s, d)?.event;
             if (canInteract(s, d)) {
-                if (retryMossling(s, d)) other.append(button('Retrouver le Moussin', () => {
-                    this.act({ type: 'interact' });
-                }, { 'data-interagir': 'affronter' }));
+                if (retryMossling(s, d)) {
+                    const target = d.mapLocations?.[s.node]?.objectives.find(goal => goal.kind === 'recruit')?.targetId;
+                    const name = target && d.names[target];
+                    other.append(button(name ? `Retrouver le ${name}` : 'Affronter', () => {
+                        this.act({ type: 'interact' });
+                    }, { 'data-interagir': 'affronter' }));
+                }
                 if (pending?.kind === 'battle' || pending?.kind === 'puzzle') {
                     const attrs = pending.kind === 'battle' ? { 'data-interagir': 'affronter' } : { 'data-interagir': 'examiner' };
                     if (pending.kind !== 'battle' || canInteract(s, d, 0)) {
@@ -520,7 +524,10 @@ export class Panel {
         const purse = node('div', undefined, 'bourse');
         purse.append(spriteImage('cristal-luciole', d.presentation?.currency ?? 'Or'), node('span', String(s.gold)));
         const trophy = d.presentation?.trophy;
-        if (trophy && (trophy === 'first_flame' ? premiereFlamme(s) : s.inventory[trophy])) purse.append(spriteImage(itemArt(trophy), (d.names[trophy] ?? trophy).toLowerCase()));
+        if (trophy) {
+            const obtained = d.quest.rewards.items.includes(trophy) ? premiereFlamme(s) : s.inventory[trophy];
+            if (obtained) purse.append(spriteImage(itemArt(trophy), (d.names[trophy] ?? trophy).toLowerCase()));
+        }
         if (s.reserve.length) purse.append(node('span', `Réserve : ${s.reserve.map(r => r.name).join(', ')}`));
         if (!s.battle) purse.append(spriteImage('minicarte', 'Mini-carte'));
         const exploration = !s.battle && !s.finished;
