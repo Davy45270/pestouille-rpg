@@ -50,3 +50,29 @@ it('après la première prise de contrôle, traite la mise à jour dans la même
     sw.dispatchEvent(new Event('controllerchange'));
     expect(recharger).toHaveBeenCalledOnce();
 });
+
+it.each(['installed', 'installing'])('diffère aussi l’activation du worker %s jusqu’au point sûr', async etat => {
+    const worker = Object.assign(new EventTarget(), { state: etat, postMessage: vi.fn() });
+    const reg = Object.assign(new EventTarget(), etat === 'installed' ? { waiting: worker } : { installing: worker });
+    const sw = Object.assign(new EventTarget(), { controller: {}, register: () => Promise.resolve(reg) });
+    let sur = false;
+    const recharger = vi.fn();
+    const verifier = await suivreLesMisesAJour(sw as unknown as ServiceWorkerContainer, recharger, () => sur);
+    if (etat === 'installing') {
+        worker.state = 'installed';
+        worker.dispatchEvent(new Event('statechange'));
+    }
+    verifier();
+    expect(worker.postMessage).not.toHaveBeenCalled();
+    sur = true;
+    verifier();
+    verifier();
+    expect(worker.postMessage).toHaveBeenCalledExactlyOnceWith({ type: 'SKIP_WAITING' });
+    expect(recharger).not.toHaveBeenCalled();
+    sur = false;
+    sw.dispatchEvent(new Event('controllerchange'));
+    expect(recharger).not.toHaveBeenCalled();
+    sur = true;
+    verifier();
+    expect(recharger).toHaveBeenCalledOnce();
+});

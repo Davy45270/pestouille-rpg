@@ -9,10 +9,17 @@ export async function suivreLesMisesAJour(
 ): Promise<() => void> {
     let miseAJour = false;
     let recharge = false;
+    let enAttente: ServiceWorker | undefined;
     const verifier = (): void => {
-        if (!miseAJour || recharge || !pointSur()) return;
-        recharge = true;
-        recharger();
+        if (recharge || !pointSur()) return;
+        if (miseAJour) {
+            recharge = true;
+            recharger();
+        } else if (enAttente?.state === 'installed' && sw?.controller) {
+            const worker = enAttente;
+            enAttente = undefined;
+            worker.postMessage({ type: 'SKIP_WAITING' });
+        }
     };
     if (!sw) return verifier;
     let avaitUnControleur = Boolean(sw.controller);
@@ -26,8 +33,13 @@ export async function suivreLesMisesAJour(
     const reg = await sw.register('./sw.js', { scope: './' });
     const activer = (w: ServiceWorker | null): void => {
         if (!w || !avaitUnControleur) return;
-        if (w.state === 'installed') { w.postMessage({ type: 'SKIP_WAITING' }); return; }
-        w.addEventListener('statechange', () => { if (w.state === 'installed') w.postMessage({ type: 'SKIP_WAITING' }); });
+        const installer = (): void => {
+            if (w.state !== 'installed') return;
+            enAttente = w;
+            verifier();
+        };
+        if (w.state === 'installed') installer();
+        else w.addEventListener('statechange', installer);
     };
     activer(reg.waiting ?? reg.installing);
     reg.addEventListener('updatefound', () => { activer(reg.installing); });
