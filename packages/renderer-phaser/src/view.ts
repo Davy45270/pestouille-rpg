@@ -8,7 +8,7 @@ import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBa
 
 import tableVillage from '../../../assets/cartes/tuiles-village.json';
 import carteVillage from '../../../content/tiled/village.json';
-import { centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
+import { bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
@@ -975,16 +975,47 @@ export class GameView extends Phaser.Scene {
             foretNord.forEach((rangee, r) => rangee.forEach(arbre => arbre.setVisible(r < rangees)));
             for (const sprite of solNord) sprite.setPosition(sprite.x, -Math.max(1, hauteur)).setSize(cw, Math.max(1, hauteur)).setVisible(hauteur > 0);
         };
+        // Les deux colonnes extérieures du village sont de la lisière. Continuer ce sol jusque dans les
+        // coins des prolongements nord et sud, sans ajouter de cases à la carte jouable.
+        const solsLateraux = [-1, 1].map(sens => this.add.tileSprite(sens < 0 ? 0 : tiled.widthInPixels, 0,
+            cw, ch, SOL_VILLAGE, LISIERE_VILLAGE).setOrigin(sens < 0 ? 1 : 0, 0).setDepth(-2).setVisible(false));
+        objets.push(...solsLateraux);
+        const arbresLateraux: Phaser.GameObjects.Sprite[] = [];
+        const boiserCotes = (zone: ReturnType<typeof bornesCameraVillage>) => {
+            const largeur = Math.ceil((zone.width - tiled.widthInPixels) / 2);
+            for (const sol of solsLateraux) {
+                sol.setVisible(largeur > 0);
+                if (largeur > 0) sol.setY(zone.top).setSize(largeur, zone.height);
+            }
+            // Réutiliser les arbres au redimensionnement. Le quinconce part du bord et reste hors carte.
+            let n = 0;
+            const bas = zone.top + zone.height;
+            for (let r = Math.floor(zone.top / ch); largeur > 0 && r * ch < bas + ch; r++) {
+                const y = (r + 1) * ch;
+                for (let dx = (r % 2 === 0 ? 2 : cw); dx < largeur; dx += 2 * cw) {
+                    for (const sens of [-1, 1]) {
+                        let arbre = arbresLateraux[n++];
+                        if (!arbre) {
+                            arbre = this.add.sprite(0, 0, cleDecorVillage('arbre')).setOrigin(sens < 0 ? 1 : 0, 1);
+                            arbresLateraux.push(arbre);
+                            objets.push(arbre);
+                        }
+                        arbre.setPosition(sens < 0 ? -dx : tiled.widthInPixels + dx, y).setDepth(y).setVisible(true);
+                    }
+                }
+            }
+            for (; n < arbresLateraux.length; n++) arbresLateraux[n]!.setVisible(false);
+        };
         const basDessine = () => Math.max(tiled.heightInPixels, ...foretSud.flat().filter(a => a.visible).map(a => a.getBounds().bottom));
         objets.push(sol, ...solSud, ...solNord, ...pleins.map(p => p.sprite), ...habitants.map(p => p.sprite));
         return { objets,
-            sol, solSud, foretSud, boiser, boiserNord, basDessine, pleins, habitants, reduced: this.reduced };
+            sol, solSud, foretSud, boiser, boiserNord, boiserCotes, basDessine, pleins, habitants, reduced: this.reduced };
     }
 
     private mondeVillage(s: GameState, map: NonNullable<GameData['maps']>[string], tiled: Phaser.Tilemaps.Tilemap,
         position: GridPosition, action?: GameAction): void {
         this.village ??= this.dessinerVillage(tiled);
-        const { boiser, boiserNord } = this.village;
+        const { boiser, boiserNord, boiserCotes } = this.village;
         const projection = projectionVillage(tiled);
         this.projection = projection;
         const { bounds, point } = projection;
@@ -1109,9 +1140,11 @@ export class GameView extends Phaser.Scene {
             // Sur téléphone, la carte passe sous le HUD (30/11) : à la borne nord, la caméra monte au-dessus de la carte de ce
             // qu'il faut pour que la première rangée jouable sorte de la garde haute, et la forêt du nord remplit la marge.
             const margeNord = cadre ? Math.ceil(Math.max(gardeHaut / camera.zoom - fondNord, 0)) : 0;
-            camera.setBounds(bounds.left, bounds.top - margeNord, bounds.width, bounds.height + margeSud + margeNord);
+            const zone = bornesCameraVillage(bounds, camera.displayWidth, margeNord, margeSud);
+            camera.setBounds(zone.left, zone.top, zone.width, zone.height);
             boiser(margeSud);
             boiserNord(margeNord);
+            boiserCotes(zone);
             demiHauteurUtile = cadre ? hauteurUtile / (2 * camera.zoom) : camera.displayHeight / 2;
             decalageVisee = cadre ? 0 : Math.round((this.margesHud.haut - this.margesHud.bas) / (2 * camera.zoom));
             decalageCadre = cadre ? Math.round((gardeHaut - gardeBas - haut) / (2 * camera.zoom)) : 0;

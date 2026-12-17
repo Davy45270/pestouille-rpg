@@ -274,7 +274,7 @@ function completeSceneEvent(s: GameState, key: string): void {
     if (s.activeQuestEvent === key) {
         (s.questEventsPlayed ??= []).push(key);
         delete s.activeQuestEvent;
-    } else s.cleared.push(key);
+    } else if (!s.cleared.includes(key)) s.cleared.push(key);
 }
 
 function currentQuestEvent(s: GameState, data: GameData): QuestSceneEvent | undefined {
@@ -302,9 +302,13 @@ function talkLines(s: GameState, data: GameData, event: Extract<NodeEvent, { kin
 /** Règles du round et des aperçus de commande sur l’état courant. */
 export function battleRules(s: GameState, data: GameData, battle: Battle): Rules {
     const { event } = currentDialogue(s, data);
+    const queteMoussin = s.sideQuests?.quest_moussin?.phase === 'ACTIVE' && !s.bestiary.includes('mossling');
     const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
     return {
         ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !battle.tutorialRecruitDone,
+        ...(!battle.tutorialRecruitDone || queteMoussin ? {
+            requiredRecruit: { species: 'mossling', exclusive: queteMoussin && s.cleared.includes(s.node) && event?.kind === 'battle' && event.tutorialRecruit === true }
+        } : {}),
         ...(recruitment === undefined ? {} : {
             recruitment: { minMastery: recruitment.minMastery, allowed: s.flags.includes(recruitment.flag) }
         })
@@ -464,7 +468,7 @@ function endBattle(s: GameState, data: GameData, lines: string[]): void {
         }
     }
     const needsRecruit = data.mvpQuest?.id !== s.quest.questId && ev?.kind === 'battle' && ev.tutorialRecruit === true;
-    if (needsRecruit && b.recruited.length === 0) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
+    if (needsRecruit && !b.recruited.some(unit => unit.definitionId === 'mossling')) { lines.push('Le Moussin s\'est enfui : reviens l\'apaiser.'); return; }
     if (needsRecruit) achieve(s, data, 'recruit_mossling', lines);
     completeSceneEvent(s, key);
 }
@@ -571,11 +575,25 @@ function changeEquipment(input: GameState, data: GameData, action: Extract<GameA
     return { state: { ...input, inventory: nextInventory.items, party }, lines: [], events: [] };
 }
 
+/** Le combat facultatif laisse libre le passage vers le village. */
+export function retryMossling(s: GameState, data: GameData): boolean {
+    const event = data.nodes[s.node]?.event;
+    return event?.kind === 'battle' && event.tutorialRecruit === true && s.cleared.includes(s.node)
+        && s.sideQuests?.quest_moussin?.phase === 'ACTIVE' && !s.bestiary.includes('mossling')
+        && !nextQuestEvent(s, data) && canInteract(s, data, 0);
+}
+
 function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { type: 'equip' | 'unequip' }>): StepResult {
     if (a.type === 'interact') {
         if (!canInteract(input, data)) return { state: input, lines: [], events: [] };
         const state = structuredClone(input);
         const lines: string[] = [];
+        const event = data.nodes[state.node]?.event;
+        if (event && retryMossling(state, data)) {
+            playNodeEvent(state, data, event, state.node, lines);
+            for (const u of state.battle?.units ?? []) if (u.definitionId !== 'mossling') u.recruitable = false;
+            return { state, lines, events: [] };
+        }
         playQuestEvents(state, data, lines, true);
         return { state: lines.length || state.activeQuestEvent !== input.activeQuestEvent
             || state.questEventsPlayed?.length !== input.questEventsPlayed?.length ? state : input, lines, events: [] };
@@ -632,7 +650,7 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
             boss.skills = [...new Set(Object.values(bossDef.phases).flat())];
         }
         const rules = battleRules(s, data, b);
-        const players = a.commands.filter(c => b.units.find(u => u.id === c.actorId)?.team === 'player');
+        const players = a.commands.filter(c => c.type !== 'telegraph' && b.units.find(u => u.id === c.actorId)?.team === 'player');
         const r = resolveRound(b, [...players, ...enemyCommands(b, rules, bossDef)], rules);
         s.battle = r.battle;
         const lines = r.events.flatMap(event => event.type === 'boss_phase' ? data.bossPhaseLines?.[event.reason ?? ''] ?? [] : []);

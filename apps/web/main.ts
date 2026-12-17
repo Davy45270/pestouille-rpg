@@ -1,4 +1,4 @@
-import { currentDialogue, deserialize, gridPosition, gridRoute, newGame, SaveError, serialize, step, type BattleEvent, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
+import { currentDialogue, gridPosition, gridRoute, newGame, serialize, step, type BattleEvent, type Dir, type GameAction, type GameData, type GameState, type TutorialGesture, type TilePoint, solved } from '@pestouille/engine';
 import { verifierAnimations, type AnimationChecks } from '@pestouille/renderer-phaser/animation-check';
 import { cadresVisibles, visibleDansLaFenetre } from './cadres-visibles';
 import { newCampaign } from './campaign';
@@ -6,7 +6,7 @@ import { commandeDirection } from './commandes';
 import { carteJouee, carteRefusee, data, playableTiledMaps } from './content';
 import { regionOf, STEP_MS, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { brancherManette } from './manette';
-import { narrate } from './narrate';
+import { annonceBlocs, narrate } from './narrate';
 import { calerJournal, policesPretes } from './police';
 import { defaults, directionPour, lireOptions, sauverOptions, type Options } from './options';
 import { graineSlice, repliqueExpressive } from './rejeu';
@@ -14,10 +14,10 @@ import { lireRejeuVisuel, preparerRejeuVisuel } from './rejeu-visuel';
 import { ciblesSouffle } from '@pestouille/renderer-phaser/souffle';
 import { heroArt, portraitImage, spriteImage } from '@pestouille/renderer-phaser/sprites';
 import { Diagnostic } from './diagnostic';
-import { saveAfter } from './sauvegarde';
-import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, clearSave, loadSave, writeSave } from './store';
+import { autoriserPartie, reprendre, saveAfter } from './sauvegarde';
+import { CLE_CAMPAGNE, CLE_ESSAI_CARTE, lireEmplacement, writeSave } from './store';
 import { directionDominante } from './gestes';
-import { cibleCase, recalerSauvegardeVillage, routeVers } from './pilotage';
+import { cibleCase, routeVers } from './pilotage';
 import { brancherGestes } from './scene-gestes';
 import { Panel, portraitsDialogue } from './ui';
 import { suivreLesMisesAJour } from './mise-a-jour';
@@ -27,8 +27,6 @@ import './style.css';
 // Une carte jouée depuis l'éditeur a sa propre entrée de sauvegarde : la campagne n'est jamais touchée (E348).
 const cleSauvegarde = carteJouee ? CLE_ESSAI_CARTE : CLE_CAMPAGNE;
 
-void suivreLesMisesAJour().catch(() => { /* Service worker refusé (navigation privée, navigateur ancien). */ });
-
 const diagnostic = new Diagnostic();
 const bootStart = performance.now();
 window.addEventListener('error', () => { diagnostic.capture(); });
@@ -37,10 +35,10 @@ window.addEventListener('unhandledrejection', () => { diagnostic.capture(); });
 const params = new URLSearchParams(location.search);
 const variante = lireRejeuVisuel(params.get('rejeu'));
 const etape = variante?.etape;
-function startGame(auDepart = false): GameState {
+function startGame(auDepart = false, difficulty: GameState['difficulty'] = 'story'): GameState {
     const partie = params.get('graine') === 'slice'
-        ? newGame(data, graineSlice, 'slice-1.1')
-        : newCampaign(data, `partie-${Date.now().toString(36)}`);
+        ? newGame(data, graineSlice, 'slice-1.1', difficulty)
+        : newCampaign(data, `partie-${Date.now().toString(36)}`, difficulty);
     const position = auDepart && gridPosition(partie, data);
     const map = position && data.maps?.[position.mapId];
     if (map) partie.grid = { mapId: map.id, at: { ...map.spawn } };
@@ -56,6 +54,7 @@ if (!etape) {
 }
 let pending = Promise.resolve();
 let saveVersion = 0;
+let contenuAutorise: string | null | undefined;
 let walking = false;
 let travel = 0;
 let joystick: Dir | undefined;
@@ -69,6 +68,17 @@ const panneau = document.querySelector<HTMLElement>('#panneau')!;
 const scene = document.querySelector<HTMLElement>('#scene')!;
 const actions = panneau.querySelector<HTMLElement>('#actions')!;
 const intro = document.querySelector<HTMLDialogElement>('[data-cinematique]')!;
+const difficulte = intro.querySelector('select')!;
+let derniereSauvegarde: GameState | undefined;
+let verifierMiseAJour: (() => void) | undefined;
+void suivreLesMisesAJour(undefined, undefined, () =>
+    !intro.open && !state?.battle && state === derniereSauvegarde
+).then(verifier => {
+    verifierMiseAJour = verifier;
+    verifier();
+}).catch(() => { /* Service worker indisponible. */ });
+
+const annonce = document.querySelector<HTMLElement>('#annonce-blocs')!;
 
 const view = new GameView(data, playableTiledMaps, () => {
     ready = true;
@@ -454,6 +464,10 @@ function dispatch(action: GameAction): boolean {
     const r = step(state, data, action);
     state = r.state;
     const journal = [...narrate(r.events, data), ...r.lines];
+    if (state.puzzle?.kind === 'blocks' && (previous.puzzle?.kind !== 'blocks' || action.type === 'push' || action.type === 'reset_puzzle')) {
+        annonce.textContent = annonceBlocs(state.puzzle, previous.puzzle?.kind === 'blocks' ? previous.puzzle : undefined,
+            action.type === 'push' ? action.dir : undefined);
+    } else if (state.puzzle?.kind !== 'blocks') annonce.textContent = '';
     const narrationVillage = estDansVillage(state, data);
     const visible = narrationVillage ? (line: string): boolean => {
         const separateur = line.indexOf(':');
@@ -509,14 +523,33 @@ function terminerGeste(gesture: TutorialGesture): void {
     void queueSave(serialize(state));
 }
 
-function queueSave(snapshot: string): Promise<boolean> {
+function queueSave(snapshot: string, nouvellePartie = false): Promise<boolean> {
     const version = ++saveVersion;
+    const partie = state;
+    derniereSauvegarde = undefined;
     document.body.dataset.sauvegarde = 'en-cours';
-    const write = pending.then(() => writeSave(snapshot, cleSauvegarde));
+    const write = pending.then(async () => {
+        if (carteJouee) return writeSave(snapshot, cleSauvegarde);
+        if (contenuAutorise === undefined) return false;
+        let ok = await writeSave(snapshot, cleSauvegarde, contenuAutorise);
+        if (!ok && nouvellePartie) {
+            const actuel = await lireEmplacement(cleSauvegarde);
+            if (actuel !== undefined && actuel !== contenuAutorise &&
+                (actuel === null || confirm('La sauvegarde a changé. La remplacer par la nouvelle partie ?'))) {
+                ok = await writeSave(snapshot, cleSauvegarde, actuel);
+            }
+        }
+        if (ok) contenuAutorise = snapshot;
+        return ok;
+    });
     pending = write.then(ok => {
         if (version !== saveVersion) return;
         document.body.dataset.sauvegarde = ok ? 'ok' : 'indisponible';
         panel.saveStatus(ok);
+        if (ok) {
+            derniereSauvegarde = partie;
+            verifierMiseAJour?.();
+        }
     });
     return write;
 }
@@ -534,6 +567,7 @@ function lancerIntroduction(): void {
     }));
     const passer = intro.querySelector('button')!;
     passer.textContent = skip;
+    difficulte.value = 'story';
     intro.showModal();
     passer.focus();
 }
@@ -546,16 +580,13 @@ intro.addEventListener('close', () => {
 
 function restart(): void {
     if (walking) return;
-    if (!etape) {
-        saveVersion++;
-        delete document.body.dataset.sauvegarde;
-        panel.saveStatus(true);
-        pending = pending.then(() => clearSave(cleSauvegarde));
-    }
     panel.resetDraft();
     delete document.body.dataset.cible;
     if (ready) view.marquerCase();
-    state = startGame(true);
+    const choix = difficulte.value;
+    state = startGame(true, choix === 'discovery' || choix === 'tactical' ? choix : 'story');
+    annonce.textContent = '';
+    if (!etape) void queueSave(serialize(state), true);
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
 }
@@ -717,19 +748,39 @@ async function boot(): Promise<void> {
             if (id === data.presentation?.leader) carte.append(spriteImage(`${id}-embleme`));
             return [carte];
         }));
-        resume.disabled = await loadSave() === null;
+        const message = title.querySelector<HTMLElement>('[role="alert"]')!;
+        const saved = await lireEmplacement(cleSauvegarde);
+        resume.disabled = saved === null;
+        if (saved === undefined) message.textContent = reprendre(saved, data).message;
         title.hidden = false;
-        start.addEventListener('click', () => { title.hidden = true; lancerIntroduction(); });
+        start.addEventListener('click', () => {
+            resume.disabled = start.disabled = true;
+            void autoriserPartie(cleSauvegarde, confirm).then(contenu => {
+                resume.disabled = start.disabled = false;
+                if (contenu === undefined) {
+                    message.textContent = 'Partie non démarrée. Vérifie la sauvegarde avant de recommencer.';
+                    start.focus();
+                    return;
+                }
+                contenuAutorise = contenu;
+                title.hidden = true;
+                lancerIntroduction();
+            });
+        });
         resume.addEventListener('click', () => {
             resume.disabled = start.disabled = true;
-            void loadSave().then(saved => {
-                try {
-                    state = saved ? recalerSauvegardeVillage(deserialize(saved), data) : startGame(true);
-                    panel.log([saved ? 'Partie reprise.' : 'Sauvegarde introuvable. Nouvelle partie.']);
-                } catch (error) {
-                    state = startGame();
-                    panel.log([error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.']);
+            void lireEmplacement(cleSauvegarde).then(snapshot => {
+                const result = reprendre(snapshot, data);
+                if (!result.state) {
+                    message.textContent = result.message;
+                    resume.disabled = start.disabled = false;
+                    resume.focus();
+                    return;
                 }
+                contenuAutorise = snapshot;
+                state = result.state;
+                if (state.puzzle?.kind === 'blocks') annonce.textContent = annonceBlocs(state.puzzle);
+                panel.log([result.message]);
                 title.hidden = true;
                 draw();
                 document.querySelector<HTMLElement>('#actions button')?.focus();

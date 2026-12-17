@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { difficultyProfiles, enemyStatsForDifficulty, recordStep, replayGame, startReplayLog, stateHash, step, newGame, validateWorld, type BattleEvent, type DifficultyId, type GameState, type ReplayLog } from '@pestouille/engine';
+import { difficultyProfiles, enemyStatsForDifficulty, recordStep, replayGame, startReplayLog, stateHash, step, newGame, gridExits, type BattleEvent, type DifficultyId, type GameState, type ReplayLog } from '@pestouille/engine';
 import { data, playSlice } from './slice-bot';
 
 describe('tranche verticale jouée par le bot', () => {
@@ -18,12 +18,23 @@ describe('tranche verticale jouée par le bot', () => {
     it('plusieurs graines : le slice reste gagnable', () => {
         for (const seed of ['a', 'b', 'c', 'd', 'e']) expect(playSlice(seed).state.quest.status).toBe('completed');
     });
-    it('rencontre au village avant d\'avoir tout le monde : la porte du temple reste fermée', () => {
-        let s = newGame(data, 'x');
-        for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
-        expect(s.battle).not.toBeNull();
-        expect(step(s, data, { type: 'move', to: 'forest.glade' }).lines).toEqual(['Impossible : un combat est en cours.']);
-        expect(validateWorld(data.world)).toEqual([]);
+    it('sur le parvis, la porte refuse trois membres puis laisse entrer les quatre compagnons', () => {
+        let village = newGame(data, 'porte');
+        for (const to of ['village.inn', 'village.place', 'village.forge', 'village.place']) {
+            village = step(village, data, { type: 'move', to }).state;
+        }
+        const entrer = (groupe: GameState) => {
+            let parvis: GameState = { ...groupe, node: 'temple.parvis', grid: { mapId: 'foret_murmures_parvis', at: { x: 17, y: 12 } } };
+            for (const y of [11, 10, 9, 8]) parvis = step(parvis, data, { type: 'walk', to: { x: 17, y } }).state;
+            parvis = step(parvis, data, { type: 'walk', to: { x: 16, y: 8 } }).state;
+            expect(gridExits(parvis, data).map(exit => exit.id)).toContain('porte_arbre');
+            return step(parvis, data, { type: 'use_exit', id: 'porte_arbre' });
+        };
+        expect(village.party).toHaveLength(3);
+        expect(entrer(village)).toMatchObject({ state: { node: 'temple.parvis' }, lines: ['Passage fermé.'] });
+        const complet = step(village, data, { type: 'move', to: 'village.home' }).state;
+        expect(complet.party).toHaveLength(4);
+        expect(entrer(complet).state).toMatchObject({ node: 'temple.hall', grid: { mapId: 'foret_murmures_dungeon' } });
     });
 });
 
@@ -231,4 +242,32 @@ it('[E179] une nouvelle recrue ne reprend pas l’identifiant d’un compagnon K
     const outcome = step(fight, data, { type: 'battle', commands: [{ type: 'soothe', actorId: 'pestouille', targetId: target.id }] });
     expect(outcome.state.battle?.recruited.map(unit => unit.id)).toEqual(['mossling#2']);
     expect(outcome.state.party.find(member => member.id === creature.id)?.hp).toBe(0);
+});
+
+it('une fausse annonce du joueur ne remplace ni sa commande ni la télégraphie ennemie', () => {
+    let s = newGame(data, 'annonce');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    const defend = { type: 'defend', actorId: 'pestouille' } as const;
+    const expected = step(s, data, { type: 'battle', commands: [defend] });
+    const result = step(s, data, { type: 'battle', commands: [
+        { type: 'telegraph', actorId: 'pestouille', skillId: 'bramble_storm' }, defend
+    ] });
+    expect(result).toEqual(expected);
+});
+
+it('une fausse annonce ne remplace pas la télégraphie déjà posée par le Roncier', () => {
+    const { actions } = playSlice('graine-1');
+    let s = newGame(data, 'graine-1');
+    for (const action of actions) {
+        s = step(s, data, action).state;
+        if (s.battle?.telegraph) break;
+    }
+    const boss = s.battle!.units.find(u => u.boss)!;
+    expect(s.battle!.telegraph).toEqual({ actorId: boss.id, skillId: 'bramble_storm' });
+    const defend = { type: 'defend', actorId: 'pestouille' } as const;
+    const attendu = step(s, data, { type: 'battle', commands: [defend] });
+    const tour = step(s, data, { type: 'battle', commands: [
+        { type: 'telegraph', actorId: 'pestouille', skillId: 'thorn_strike' }, defend
+    ] });
+    expect(tour).toEqual(attendu);
 });

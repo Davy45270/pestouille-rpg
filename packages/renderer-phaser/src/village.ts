@@ -8,6 +8,14 @@ export function projectionVillage(map: { width: number; height: number; tileWidt
     return gridProjection(map, { left: 0, top: 0, width: map.width * cote, height: map.height * cote });
 }
 
+export function bornesCameraVillage(
+    carte: ReturnType<typeof projectionVillage>['bounds'], largeurVue: number, nord: number, sud: number
+) {
+    // Quand toute la carte tient, la largeur exacte du champ bloque le suivi horizontal au centre.
+    const width = Math.max(carte.width, largeurVue);
+    return { left: carte.left - (width - carte.width) / 2, top: carte.top - nord, width, height: carte.height + nord + sud };
+}
+
 /** Déplace le centre de la caméra juste assez pour garder le sprite entier dans la zone dégagée. */
 export function centreLocuteurVillage(
     champ: { x: number; y: number; width: number; height: number },

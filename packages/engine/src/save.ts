@@ -1,4 +1,5 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
+import { difficultyProfiles, MAX_LEVEL } from '@pestouille/characters';
 import { failure, isRuleset } from '@pestouille/core';
 import type { Failure, GameSave, Result } from '@pestouille/core';
 import { SAVE_VERSION, type GameState } from './game.ts';
@@ -46,6 +47,9 @@ export function deserialize(text: string): GameState {
     const expected = env.version === SAVE_VERSION ? checksum({ schemaVersion, rulesetVersion, contentVersion, state: saved }) : stateHash(saved);
     if (env.hash !== expected) throw new SaveError('sauvegarde altérée : empreinte différente');
     const state = env.state;
+    if (!object(state) || !array(state.reserve, object) || (state.battle !== null && !object(state.battle))) {
+        throw new SaveError('structure de sauvegarde invalide');
+    }
     if (env.version === 1) {
         state.rulesetVersion = 'slice-1.1';
         state.difficulty = 'story';
@@ -61,6 +65,7 @@ export function deserialize(text: string): GameState {
     if (!isRuleset(state.rulesetVersion) || (state.battle && state.battle.rulesetVersion !== state.rulesetVersion)) {
         throw new SaveError('version des règles inconnue ou incohérente');
     }
+    if (!validGame(state)) throw new SaveError('état de partie invalide');
     return state;
 }
 
@@ -138,4 +143,69 @@ export function loadSnapshot(text: string): Result<GameSave> | Failure {
     } catch {
         return failure('invalid_save', 'Sauvegarde illisible');
     }
+}
+
+const size = (v: readonly unknown[], n: number): boolean => v.length === n;
+const strings = (v: unknown): boolean => array(v, string);
+const counts = (v: unknown): boolean => object(v) && Object.values(v).every(count);
+const id = (v: unknown): boolean => string(v) && v.length > 0;
+const stats = (v: unknown): boolean => object(v) && statKeys.every(key => count(v[key])) && v.hp !== 0;
+
+function validMember(m: unknown): boolean {
+    return object(m) && id(m.id) && id(m.definitionId) && string(m.name)
+        && count(m.level) && m.level > 0 && m.level <= MAX_LEVEL && count(m.xp) && count(m.hp) && count(m.mp)
+        && (m.learned === undefined || strings(m.learned))
+        && (m.equipment === undefined || object(m.equipment) && Object.values(m.equipment).every(string))
+        && (m.creature === undefined || object(m.creature) && stats(m.creature.stats)
+            && (m.creature.skills === undefined || strings(m.creature.skills)));
+}
+
+function validBattle(s: GameState): boolean {
+    const b = s.battle;
+    if (b === null) return s.battleNode === null;
+    const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId)
+        && (u.team === 'player' || u.team === 'enemy') && count(u.hp) && count(u.mp) && stats(u.stats)
+        && object(u.stats) && count(u.stats.hp) && u.hp <= u.stats.hp
+        && (u.skills === undefined || strings(u.skills))
+        && (u.statuses === undefined || array(u.statuses, status => object(status) && id(status.id) && count(status.turns)));
+    return s.battleNode === s.node && b.outcome === 'ongoing' && string(b.seed) && count(b.round)
+        && (b.bossPhase === null || ['A', 'B', 'C'].includes(b.bossPhase))
+        && count(b.recruitCount) && count(b.summonCount) && typeof b.tutorialRecruitDone === 'boolean'
+        && Array.isArray(b.rng) && size(b.rng, 4) && b.rng.every(n => count(n) && n <= 0xffffffff) && b.rng.some(Boolean)
+        && counts(b.inventory) && strings(b.defending) && array(b.recruited, unit) && array(b.units, unit)
+        && new Set(b.units.map(u => u.id)).size === b.units.length
+        && b.units.some(u => u.team === 'enemy' && u.hp > 0)
+        && b.units.some(u => u.team === 'player' && u.hp > 0 && s.party.some(m => m.id === u.id))
+        && (b.telegraph === null || object(b.telegraph) && id(b.telegraph.actorId) && id(b.telegraph.skillId));
+}
+
+function validPuzzle(p: GameState['puzzle']): boolean {
+    if (p === null) return true;
+    if (!object(p)) return false;
+    const bool = (v: unknown) => typeof v === 'boolean';
+    if (p.kind === 'switches') return count(p.presses) && array(p.on, bool) && p.on.length > 0
+        && (p.target === undefined || array(p.target, bool) && p.target.length === p.on.length);
+    return Object.is(p.kind, 'blocks') && count(p.moves) && strings(p.map)
+        && [p.player, p.block, p.plate].every(at => Array.isArray(at) && size(at, 2)
+            && at.every(count) && p.map[at[1]]?.[at[0]] === '.');
+}
+
+function validGame(s: GameState): boolean {
+    if (!Object.is(s.version, 1) || !string(s.seed) || !id(s.node) || !string(s.difficulty) || !Object.hasOwn(difficultyProfiles, s.difficulty)
+        || !array(s.party, validMember) || !array(s.reserve, validMember) || s.party.length > 4
+        || !s.party.some(m => m.id === 'pestouille' && m.definitionId === 'pestouille')) return false;
+    const members = [...s.party, ...s.reserve];
+    const q = s.quest;
+    return new Set(members.map(m => m.id)).size === members.length
+        && [s.flags, s.visited, s.cleared, s.bestiary, s.achieved, s.rewardedEncounters].every(strings)
+        && [s.encountered, s.tutorial, s.questEventsPlayed].every(v => v === undefined || strings(v))
+        && counts(s.inventory) && count(s.gold) && count(s.battles) && typeof s.finished === 'boolean'
+        && object(s.dialogueChoices) && Object.values(s.dialogueChoices).every(string)
+        && object(q) && id(q.questId) && strings(q.done) && strings(q.seenEvents) && typeof q.rewarded === 'boolean'
+        && ['active', 'completed'].includes(q.status)
+        && (s.sideQuests === undefined || object(s.sideQuests) && Object.entries(s.sideQuests).every(([key, quest]) =>
+            object(quest) && quest.questId === key && counts(quest.progress) && strings(quest.seenEvents)
+            && ['LOCKED', 'AVAILABLE', 'ACTIVE', 'READY', 'COMPLETED', 'FAILED'].includes(quest.phase)))
+        && (s.grid === undefined || object(s.grid) && id(s.grid.mapId) && object(s.grid.at) && count(s.grid.at.x) && count(s.grid.at.y))
+        && validBattle(s) && validPuzzle(s.puzzle);
 }

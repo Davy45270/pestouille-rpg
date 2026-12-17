@@ -41,7 +41,7 @@ export function pushMove(s: BlocksState, dir: Dir): BlocksState {
 }
 
 export function press(s: SwitchesState, i: number): SwitchesState {
-    if (i < 0 || i >= s.on.length || solved(s)) return s;
+    if (!Number.isSafeInteger(i) || i < 0 || i >= s.on.length || solved(s)) return s;
     return { ...s, on: s.on.map((v, j) => (Math.abs(i - j) <= 1 ? !v : v)), presses: s.presses + 1 };
 }
 

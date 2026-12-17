@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { startReplayLog, replayGame, step } from '@pestouille/engine';
+import { deserialize, serialize, startReplayLog, replayGame, step } from '@pestouille/engine';
 import { campaignRuleset, newCampaign } from '../../apps/web/campaign';
 import { data, playSlice } from './slice-bot';
 
@@ -37,4 +37,10 @@ it('[E224] un seul journal du parcours joué termine la quête principale et ré
     expect(completed.sort()).toEqual(['quest_blocs', 'quest_camp', 'quest_clairiere', 'quest_lanternes', 'quest_moussin',
         'quest_oree', 'quest_potager', 'quest_provisions', 'quest_relais', 'quest_retour', 'quest_reunion',
         'quest_sanctuaire', 'quest_source', 'quest_vigie']);
+});
+
+it.each(['discovery', 'story', 'tactical'] as const)('la difficulté %s est choisie à la création et conservée', difficulty => {
+    expect(newCampaign(data, 'défaut').difficulty).toBe('story');
+    const chosen = newCampaign(data, 'choix', difficulty);
+    expect(deserialize(serialize(chosen)).difficulty).toBe(difficulty);
 });

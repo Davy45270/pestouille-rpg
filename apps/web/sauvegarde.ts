@@ -1,5 +1,6 @@
-import { serialize, type GameAction, type GameState } from '@pestouille/engine';
-import { writeSave } from './store';
+import { deserialize, SaveError, serialize, type GameAction, type GameData, type GameState } from '@pestouille/engine';
+import { recalerSauvegardeVillage } from './pilotage';
+import { lireEmplacement, writeSave } from './store';
 
 export function saveAfter(previous: GameState, next: GameState, action: GameAction,
     write: (text: string) => Promise<boolean> = writeSave): Promise<boolean> | undefined {
@@ -7,4 +8,30 @@ export function saveAfter(previous: GameState, next: GameState, action: GameActi
     // Un pas libre ne réécrit pas la sauvegarde. Un nouveau lieu ou une action sûre conserve la progression.
     if (action.type === 'walk' && next.node === previous.node && next.tutorial?.length === previous.tutorial?.length) return undefined;
     return write(serialize(next));
+}
+
+export async function autoriserPartie(cle: string, confirmer: (message: string) => boolean): Promise<string | null | undefined> {
+    const contenu = await lireEmplacement(cle);
+    if (contenu === null) return null;
+    // Si le stockage revient, seule une création dans un emplacement vide est autorisée.
+    if (contenu === undefined) return confirmer('Lecture impossible. Jouer sans garantie de sauvegarde ?') ? null : undefined;
+    return confirmer('Remplacer la sauvegarde par une nouvelle partie ?') ? contenu : undefined;
+}
+
+export function reprendre(saved: string | null | undefined, data: GameData): { state?: GameState; message: string } {
+    if (saved === null) return { message: 'Sauvegarde introuvable.' };
+    if (saved === undefined) return { message: 'Lecture impossible. Réessaie avant de remplacer la sauvegarde.' };
+    try {
+        const partie = deserialize(saved);
+        if (partie.grid) {
+            const { mapId, at } = partie.grid;
+            const carte = data.maps?.[mapId];
+            if (!carte || carte.id !== mapId || at.x >= carte.width || at.y >= carte.height) {
+                throw new SaveError('carte inconnue ou position hors carte');
+            }
+        }
+        return { state: recalerSauvegardeVillage(partie, data), message: 'Partie reprise.' };
+    } catch (error) {
+        return { message: error instanceof SaveError ? `Sauvegarde refusée : ${error.message}.` : 'Sauvegarde illisible.' };
+    }
 }

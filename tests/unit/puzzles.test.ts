@@ -26,3 +26,8 @@ describe('énigmes du temple', () => {
         expect(press(s, 1)).toBe(s);
     });
 });
+
+it('un indice fractionnaire ou non numérique ne bascule aucun interrupteur', () => {
+    const s = newSwitches();
+    for (const index of [0.5, NaN, Infinity]) expect(press(s, index)).toBe(s);
+});
