@@ -1,5 +1,5 @@
 import { deserialize, SaveError, serialize, type GameAction, type GameState } from '@pestouille/engine';
-import { writeSave } from './store';
+import { lireEmplacement, writeSave } from './store';
 
 export function saveAfter(previous: GameState, next: GameState, action: GameAction,
     write: (text: string) => Promise<boolean> = writeSave): Promise<boolean> | undefined {
@@ -9,8 +9,12 @@ export function saveAfter(previous: GameState, next: GameState, action: GameActi
     return write(serialize(next));
 }
 
-export function autoriserPartie(existe: boolean, confirmer: (message: string) => boolean): boolean {
-    return !existe || confirmer('Remplacer la sauvegarde par une nouvelle partie ?');
+export async function autoriserPartie(cle: string, confirmer: (message: string) => boolean): Promise<string | null | undefined> {
+    const contenu = await lireEmplacement(cle);
+    if (contenu === null) return null;
+    // Si le stockage revient, seule une création dans un emplacement vide est autorisée.
+    if (contenu === undefined) return confirmer('Lecture impossible. Jouer sans garantie de sauvegarde ?') ? null : undefined;
+    return confirmer('Remplacer la sauvegarde par une nouvelle partie ?') ? contenu : undefined;
 }
 
 export function reprendre(saved: string | null | undefined): { state?: GameState; message: string } {

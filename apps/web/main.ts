@@ -54,6 +54,7 @@ if (!etape) {
 }
 let pending = Promise.resolve();
 let saveVersion = 0;
+let contenuAutorise: string | null | undefined;
 let walking = false;
 let travel = 0;
 let joystick: Dir | undefined;
@@ -522,12 +523,25 @@ function terminerGeste(gesture: TutorialGesture): void {
     void queueSave(serialize(state));
 }
 
-function queueSave(snapshot: string): Promise<boolean> {
+function queueSave(snapshot: string, nouvellePartie = false): Promise<boolean> {
     const version = ++saveVersion;
     const partie = state;
     derniereSauvegarde = undefined;
     document.body.dataset.sauvegarde = 'en-cours';
-    const write = pending.then(() => writeSave(snapshot, cleSauvegarde));
+    const write = pending.then(async () => {
+        if (carteJouee) return writeSave(snapshot, cleSauvegarde);
+        if (contenuAutorise === undefined) return false;
+        let ok = await writeSave(snapshot, cleSauvegarde, contenuAutorise);
+        if (!ok && nouvellePartie) {
+            const actuel = await lireEmplacement(cleSauvegarde);
+            if (actuel !== undefined && actuel !== contenuAutorise &&
+                (actuel === null || confirm('La sauvegarde a changé. La remplacer par la nouvelle partie ?'))) {
+                ok = await writeSave(snapshot, cleSauvegarde, actuel);
+            }
+        }
+        if (ok) contenuAutorise = snapshot;
+        return ok;
+    });
     pending = write.then(ok => {
         if (version !== saveVersion) return;
         document.body.dataset.sauvegarde = ok ? 'ok' : 'indisponible';
@@ -572,7 +586,7 @@ function restart(): void {
     const choix = difficulte.value;
     state = startGame(true, choix === 'discovery' || choix === 'tactical' ? choix : 'story');
     annonce.textContent = '';
-    if (!etape) void queueSave(serialize(state));
+    if (!etape) void queueSave(serialize(state), true);
     panel.log(['Nouvelle partie.', data.nodes[state.node]?.name ?? state.node]);
     draw();
 }
@@ -740,9 +754,18 @@ async function boot(): Promise<void> {
         if (saved === undefined) message.textContent = reprendre(saved).message;
         title.hidden = false;
         start.addEventListener('click', () => {
-            if (!autoriserPartie(!resume.disabled, confirm)) return;
-            title.hidden = true;
-            lancerIntroduction();
+            resume.disabled = start.disabled = true;
+            void autoriserPartie(cleSauvegarde, confirm).then(contenu => {
+                resume.disabled = start.disabled = false;
+                if (contenu === undefined) {
+                    message.textContent = 'Partie non démarrée. Vérifie la sauvegarde avant de recommencer.';
+                    start.focus();
+                    return;
+                }
+                contenuAutorise = contenu;
+                title.hidden = true;
+                lancerIntroduction();
+            });
         });
         resume.addEventListener('click', () => {
             resume.disabled = start.disabled = true;
@@ -754,6 +777,7 @@ async function boot(): Promise<void> {
                     resume.focus();
                     return;
                 }
+                contenuAutorise = snapshot;
                 state = recalerSauvegardeVillage(result.state, data);
                 if (state.puzzle?.kind === 'blocks') annonce.textContent = annonceBlocs(state.puzzle);
                 panel.log([result.message]);

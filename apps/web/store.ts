@@ -38,8 +38,20 @@ export async function lireEmplacement(cle = CLE_CAMPAGNE): Promise<string | null
 export async function loadSave(cle = CLE_CAMPAGNE): Promise<string | null> {
     return await lireEmplacement(cle) ?? null;
 }
-export async function writeSave(text: string, cle = CLE_CAMPAGNE): Promise<boolean> {
-    try { await run('readwrite', s => s.put(text, cle)); return true; } catch { return false; }
+export async function writeSave(text: string, cle = CLE_CAMPAGNE, attendu?: string | null): Promise<boolean> {
+    try {
+        await run<unknown>('readwrite', s => {
+            if (attendu === undefined) return s.put(text, cle) as IDBRequest<unknown>;
+            // La comparaison et le remplacement partagent le verrou de la transaction.
+            const lecture: IDBRequest<unknown> = s.get(cle);
+            lecture.onsuccess = () => {
+                if (lecture.result !== (attendu ?? undefined)) s.transaction.abort();
+                else s.put(text, cle);
+            };
+            return lecture;
+        });
+        return true;
+    } catch { return false; }
 }
 export async function clearSave(cle = CLE_CAMPAGNE): Promise<void> {
     try { await run('readwrite', s => s.delete(cle)); } catch { /* rien à effacer */ }
