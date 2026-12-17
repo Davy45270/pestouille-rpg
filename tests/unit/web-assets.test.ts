@@ -7,7 +7,7 @@ import { gridPosition, newGame, step, type GameState } from '@pestouille/engine'
 import { HEIGHT, mapProjection, WIDTH } from '@pestouille/renderer-phaser/layout';
 import { atlases, backgrounds, foeArt, heroArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 import { data, playSlice } from './slice-bot';
-import { projectionVillage, ZOOM_VILLAGE_CSS } from '../../packages/renderer-phaser/src/village';
+import { bornesCameraVillage, projectionVillage, ZOOM_VILLAGE_CSS } from '../../packages/renderer-phaser/src/village';
 import { Panel } from '../../apps/web/ui';
 import { defaults } from '../../apps/web/options';
 
@@ -186,4 +186,17 @@ it('[E505][E507] la projection du village avance de quatre cases au zoom de jeu'
         if (width < bounds.width * ZOOM_VILLAGE_CSS) expect(cadrer(endX)).toBeGreaterThan(cadrer(startX));
         else expect(cadrer(endX)).toBe(cadrer(startX));
     }
+});
+
+it('en 1280×800, la forêt complète les deux côtés du village sans déplacer les cases', () => {
+    const { bounds, cell } = projectionVillage({ width: 32, height: 24 });
+    const largeur = 1280 / ZOOM_VILLAGE_CSS, hauteur = 800 / ZOOM_VILLAGE_CSS;
+    const zone = bornesCameraVillage(bounds, largeur, 0, hauteur - bounds.height);
+    expect(zone.width * ZOOM_VILLAGE_CSS).toBe(1280);
+    expect(zone.height * ZOOM_VILLAGE_CSS).toBe(800);
+    expect((bounds.left - zone.left) * ZOOM_VILLAGE_CSS).toBe(128);
+    expect((zone.left + zone.width - bounds.left - bounds.width) * ZOOM_VILLAGE_CSS).toBe(128);
+    expect(cell(zone.left + 144 / ZOOM_VILLAGE_CSS, 8)).toEqual({ x: 0, y: 0 });
+    expect(bornesCameraVillage(bounds, 844 / ZOOM_VILLAGE_CSS, 12, 24))
+        .toEqual({ ...bounds, top: -12, height: bounds.height + 36 });
 });
