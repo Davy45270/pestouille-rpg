@@ -1,13 +1,15 @@
 import type { Dir } from '@pestouille/engine';
 
 export function brancherManette(move: (dir: Dir) => boolean): void {
+    if (typeof navigator.getGamepads !== 'function') return;
+    const lire = () => navigator.getGamepads().find(g => g?.mapping === 'standard');
     let active = false;
     let previous = new Set<number>();
     let previousStick: Dir | undefined;
     const poll = (): void => {
         let pad: Gamepad | null | undefined;
-        try { pad = navigator.getGamepads().find(g => g?.mapping === 'standard'); }
-        catch { /* Le navigateur peut refuser temporairement l’accès à la manette. */ }
+        try { pad = lire(); }
+        catch { requestAnimationFrame(poll); return; }
         if (!pad) {
             active = false;
             previous.clear();
@@ -41,9 +43,12 @@ export function brancherManette(move: (dir: Dir) => boolean): void {
         previous = pressed;
         requestAnimationFrame(poll);
     };
-    window.addEventListener('gamepadconnected', () => {
+    const demarrer = (): void => {
         if (active) return;
         active = true;
         requestAnimationFrame(poll);
-    });
+    };
+    window.addEventListener('gamepadconnected', demarrer);
+    try { if (lire()) demarrer(); }
+    catch { demarrer(); }
 }
