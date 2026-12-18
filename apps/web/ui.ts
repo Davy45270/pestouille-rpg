@@ -85,11 +85,40 @@ function button(text: string, onClick: () => void, attrs: Record<string, string>
     return b;
 }
 
-function planche(titre: string, cadres: readonly string[]): HTMLDetailsElement {
+type CadrePlanche = typeof iconesEquipement[number] | typeof iconesObjets[number]
+    | typeof portraitsMetiers[keyof typeof portraitsMetiers];
+
+const libellesPlanches: Record<CadrePlanche, string> = {
+    epee: 'Épée', // docs/rapport-lot-22.md, pictogramme d’équipement
+    bouclier: 'Bouclier', // content/skills/shield_bash.json, « Coup de bouclier »
+    armure: 'Armure', // Identifiant seul
+    anneau: 'Anneau', // Identifiant seul
+    bottes: 'Bottes', // content/dialogues/first_flame.json, lacet de Borin
+    'anneau-argent': 'Anneau argent', // Identifiant seul
+    'potion-rouge': 'Potion rouge', // Identifiant seul
+    'potion-bleue': 'Potion bleue', // Identifiant seul
+    livre: 'Livre', // Identifiant seul
+    grimoire: 'Grimoire', // Identifiant seul
+    plume: 'Plume', // content/dialogues/first_flame.json, traces dans la terre
+    'eclat-givre': 'Éclat givre', // Identifiant seul
+    'graine-petard': 'Graine pétard', // Identifiant seul
+
+    // portraitsMetiers associe chaque cadre au métier affiché sur la fiche du groupe.
+    'metier-guerrier': 'Gardien', // content/v1.0/localisation.json, fr.guardian
+    'metier-mage': 'Mage', // content/v1.0/localisation.json, fr.mage
+    'metier-eclaireur': 'Éclaireur', // content/v1.0/localisation.json, fr.scout
+    'metier-sage': 'Dragon', // content/jobs/dragon.json, name
+    'metier-pretre': 'Guérisseur', // content/v1.0/localisation.json, fr.healer
+    'metier-artisan': 'Artisan', // Identifiant seul
+    'metier-alchimiste': 'Alchimiste', // content/v1.0/localisation.json, fr.alchemist
+    'metier-barde': 'Barde' // content/v1.0/localisation.json, fr.bard
+};
+
+export function planche(titre: string, cadres: readonly CadrePlanche[]): HTMLDetailsElement {
     const details = node('details');
     const liste = node('ul', undefined, 'index-illustre');
     for (const cadre of cadres) {
-        const nom = cadre.replace(/^metier-/u, '').replaceAll('-', ' ');
+        const nom = libellesPlanches[cadre];
         const item = node('li');
         item.append(spriteImage(cadre), node('span', nom));
         liste.append(item);
