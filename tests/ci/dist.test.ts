@@ -67,7 +67,13 @@ export function cspProblems(index: string): string[] {
 // HUD allégé #50 + pastilles de contraste (décision de David du 29/11, budget accordé d'avance) : bouton Journal,
 // HUD compact et pastilles à 88 % (surtout du CSS, +3,5 Ko). Mesure : scripts 2_253_435, total 4_708_985 ;
 // plafonds relevés à la mesure + 1 %, arrondis à la centaine supérieure.
-export const BUDGET = { totalBytes: 4_756_100, scriptBytes: 2_276_000, imageBytes: 2_236_000 };
+// Village (432 cadres PNJ supplémentaires en quatre directions, Phalène et pavés).
+// « téléphones récents : qualité et hors-ligne d'abord, débit non limitant ».
+// Scripts de 2_440_028 à 2_247_111 (−192_917, correspondances et cycles déduits, manifestes ciblés).
+// Images de 2_647_525 à 2_334_418 (−313_107, rangées compactes et PNG sans perte). JSON d’atlas −87_508.
+// Total de 5_439_338 à 4_845_806 (−593_532). Total et images à la mesure + 1 % arrondie à la centaine
+// supérieure. Le plafond des scripts reste inchangé.
+export const BUDGET = { totalBytes: 4_894_300, scriptBytes: 2_276_000, imageBytes: 2_357_800 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
 
