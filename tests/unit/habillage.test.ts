@@ -212,3 +212,10 @@ it('un tour additionne les coups par cible sans masquer le soin ni son objet', (
     ], { type: 'battle', commands: [{ type: 'item', actorId: 'b', itemId: 'healing_herb', targetId: 'a' }] });
     expect([...bilans]).toEqual([['a', { degats: 16, soin: 5, objet: 'healing_herb' }], ['b', { soin: 0 }]]);
 });
+
+it('la jauge de combat réserve au moins six pixels au rail sur écran étroit', () => {
+    const grille = regles('[data-ecran="combat"] .membre .jauge')[0]!;
+    const colonnes = valeur(grille, 'grid-template-columns');
+    const minimum = /^max-content\s+minmax\((\d+)px,\s*1fr\)$/.exec(colonnes);
+    expect(Number(minimum?.[1])).toBeGreaterThanOrEqual(6);
+});

@@ -64,34 +64,44 @@ for (const id of ['foret', 'combat'] as const) {
     }
 }
 
-for (const [largeur, hauteur] of [[360, 740], [390, 844], [1280, 800]] as const) {
+for (const [largeur, hauteur] of [[360, 740], [390, 844], [599, 844], [600, 844], [1280, 800]] as const) {
     test(`combat en ${largeur}×${hauteur} : chaque libellé PV et PM tient sur une ligne dans sa carte`, async ({ page }) => {
         await page.setViewportSize({ width: largeur, height: hauteur });
         await ouvrir(page, ECRANS.find(e => e.id === 'combat')!);
         await page.evaluate(async () => { await document.fonts.ready; });
         const cartes = page.locator('#hud .membre');
         await expect(cartes).toHaveCount(4);
-        for (const carte of await cartes.all()) {
-            for (const type of ['pv', 'pm']) {
-                const label = carte.locator(`[data-jauge="${type}"] > span:first-child`);
-                await expect(label).toBeVisible();
-                const mesure = await label.evaluate(el => {
-                    const cadre = el.closest('.membre')!.getBoundingClientRect();
-                    const plage = document.createRange();
-                    plage.selectNodeContents(el);
-                    const texte = plage.getBoundingClientRect();
-                    return {
-                        lignes: new Set([...plage.getClientRects()].map(r => r.top)).size,
-                        marge: Math.min(texte.left - cadre.left, cadre.right - texte.right,
-                            texte.top - cadre.top, cadre.bottom - texte.bottom),
-                        px: parseFloat(getComputedStyle(el).fontSize),
-                        libelle: el.textContent
-                    };
-                });
-                expect(mesure.libelle).toMatch(new RegExp(`^${type.toUpperCase()} \\d+`));
-                expect(mesure.lignes, mesure.libelle).toBe(1);
-                expect(mesure.marge, mesure.libelle).toBeGreaterThanOrEqual(0);
-                expect(mesure.px).toBeGreaterThanOrEqual(16);
+        for (const troisChiffres of [false, true]) {
+            // Conserver les mesures du rejeu avant de modifier uniquement le texte visible.
+            if (troisChiffres) await cartes.locator('[data-jauge="pv"] > span:first-child').evaluateAll(labels => {
+                for (const label of labels) label.firstChild!.nodeValue = 'PV 888';
+            });
+            for (const carte of await cartes.all()) {
+                for (const type of ['pv', 'pm']) {
+                    const label = carte.locator(`[data-jauge="${type}"] > span:first-child`);
+                    await expect(label).toBeVisible();
+                    const rail = carte.locator(`[data-jauge="${type}"] > .rail`);
+                    await expect(rail).toBeVisible();
+                    expect((await rail.boundingBox())!.width, `rail ${type} à ${largeur} px`).toBeGreaterThanOrEqual(6);
+                    if (troisChiffres && type === 'pv') await expect(label).toHaveText(/^PV 888/);
+                    const mesure = await label.evaluate(el => {
+                        const cadre = el.closest('.membre')!.getBoundingClientRect();
+                        const plage = document.createRange();
+                        plage.selectNodeContents(el);
+                        const texte = plage.getBoundingClientRect();
+                        return {
+                            lignes: new Set([...plage.getClientRects()].map(r => r.top)).size,
+                            marge: Math.min(texte.left - cadre.left, cadre.right - texte.right,
+                                texte.top - cadre.top, cadre.bottom - texte.bottom),
+                            px: parseFloat(getComputedStyle(el).fontSize),
+                            libelle: el.textContent
+                        };
+                    });
+                    expect(mesure.libelle).toMatch(new RegExp(`^${type.toUpperCase()} \\d+`));
+                    expect(mesure.lignes, mesure.libelle).toBe(1);
+                    expect(mesure.marge, mesure.libelle).toBeGreaterThanOrEqual(0);
+                    expect(mesure.px).toBeGreaterThanOrEqual(16);
+                }
             }
         }
     });
