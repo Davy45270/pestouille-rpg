@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { newGame, serialize, step } from '@pestouille/engine';
 import { data, playSlice } from '../unit/slice-bot';
-import { activer, emplacement } from './outils';
+import { activer, emplacement, lancer, pas } from './outils';
 
 async function verifierPixels(jauge: Locator, chance: number): Promise<void> {
     const piste = jauge.locator('.piste');
@@ -113,20 +113,25 @@ test('[recrutement] la réserve pleine indique le camp dès le choix du Moussin'
     let s = newGame(data, 'graine-1', 'v1.0');
     for (const action of playSlice('graine-1', data, 'v1.0', true).actions) {
         s = step(s, data, action).state;
-        if (s.battle) break;
+        if (s.node === 'village.forest_gate') break;
     }
     expect(s.party).toHaveLength(4);
-    const feu = s.battle!.units.find(u => u.definitionId === 'flameling')!;
-    s.reserve = Array.from({ length: 30 }, (_, i) => ({
+    const oree = step(s, data, { type: 'use_exit', id: 'exit_next' }).state;
+    expect(oree.node).toBe('forest.entry');
+    expect(oree.battle).toBeNull();
+    const rencontre = step(s, data, { type: 'move', to: 'forest.entry' }).state;
+    const feu = rencontre.battle!.units.find(u => u.definitionId === 'flameling')!;
+    const reserve = Array.from({ length: 30 }, (_, i) => ({
         id: `flameling#${i + 1}`, definitionId: feu.definitionId, name: 'Flammèche', level: feu.level,
         xp: 0, hp: 1, mp: 0, creature: { stats: feu.stats, element: feu.element }
     }));
     await page.goto('/pilote.html');
-    await emplacement(page, serialize(s));
+    await emplacement(page, serialize({ ...oree, reserve }));
     await page.goto('/');
-    const continuer = page.locator('#continuer');
-    await expect(continuer).toBeEnabled();
-    await activer(page, info, continuer);
+    await lancer(page, info, true);
+    await expect(page.locator('body')).toHaveAttribute('data-mode', 'exploration');
+    await pas(page, info, 'up');
+    await expect(page.locator('body')).toHaveAttribute('data-mode', 'combat');
     await activer(page, info, page.locator('#actions [data-cmd="soothe"]'));
     await activer(page, info, page.locator('#actions [data-target="mossling-1"]'));
     const fiche = page.locator('#fiche[data-ecran="recrutement"]');

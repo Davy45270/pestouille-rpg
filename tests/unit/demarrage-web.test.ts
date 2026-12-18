@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { deserialize, serialize, type GameState } from '@pestouille/engine';
+import { deserialize, serialize, step, type GameState } from '@pestouille/engine';
 import { itemArt } from '@pestouille/renderer-phaser/sprites';
 import { rejeu } from '../../apps/web/rejeu';
 import { data, playSlice } from './slice-bot';
@@ -116,8 +116,12 @@ it('un changement de contrôleur recharge la page au titre', async () => {
 });
 
 it('un changement de contrôleur ne recharge pas la page en combat', async () => {
-    const { element, body, serviceWorker, reload } = await demarrer(rejeu('combat', data).state);
+    const lisiere = rejeu('lisiere', data, undefined, true).state;
+    const oree = step(lisiere, data, { type: 'use_exit', id: 'exit_next' }).state;
+    const { element, page, body, serviceWorker, reload } = await demarrer(oree);
     element('#continuer').click();
+    await vi.waitFor(() => expect(body.dataset.mode).toBe('exploration'));
+    page.dispatchEvent(Object.assign(new Event('keydown'), { key: 'ArrowUp' }));
     await vi.waitFor(() => expect(body.dataset.mode).toBe('combat'));
     serviceWorker.dispatchEvent(new Event('controllerchange'));
     expect(reload).not.toHaveBeenCalled();
