@@ -45,16 +45,28 @@ Voir [les vecteurs RNG](../../tests/unit/rng.test.ts), [les données de sauvegar
 
 ## Mesure des rencontres
 
-Le bot joue le parcours principal v1.0 depuis le village avec quatre héros. Il choisit Mage ou Guérisseur pour Lila, passe par les lieux de repos et utilise les compétences apprises et les objets de son sac. Les quêtes secondaires restent facultatives pour ces deux groupes de référence. La simulation reprend les états des héros et l’inventaire au premier engagement de chaque rencontre, puis rejoue cette rencontre sur 1 000 graines.
+Le bot joue le parcours principal v1.0 depuis le village avec quatre héros. Il choisit Mage ou Guérisseur pour Lila, passe par les lieux de repos et utilise les compétences apprises et les objets de son sac. Les quêtes secondaires restent facultatives pour ces deux groupes de référence. Pour les trois combats obligatoires et le Roncier, le bot reprend les héros et l’inventaire au premier engagement. Pour les neuf combats de quête et la mare, il reprend le même groupe à l’entrée de la clairière, après le tutoriel et avant les récompenses facultatives. Cela permet de comparer les détours dans les mêmes conditions.
+
+La [vérification de G4](../../tests/ci/rencontres.test.ts) joue 1 000 combats par rencontre et par groupe. Le simulateur associe le numéro d’essai à la graine `v1.0:rencontre:difficulté:métier`. La commande `npm run test:ci -- tests/ci/rencontres.test.ts --silent=false` affiche les victoires, défaites, fuites et combats inachevés.
 
 | Rencontre | Histoire, Mage | Histoire, Guérisseur | Tactique, Mage | Tactique, Guérisseur |
 | --- | ---: | ---: | ---: | ---: |
 | Orée | 88,5 % | 85,8 % | 67,8 % | 67,5 % |
 | Clairière | 89,0 % | 88,0 % | 64,9 % | 65,0 % |
 | Source | 88,5 % | 87,5 % | 66,2 % | 65,1 % |
+| `blocs_racines` | 94,4 % | 94,4 % | 72,5 % | 70,9 % |
+| `camp_braises` | 83,7 % | 81,1 % | 67,5 % | 67,5 % |
+| `clairiere_phalenes` | 81,6 % | 79,1 % | 68,7 % | 70,6 % |
+| `lanternes_ombres` | 89,8 % | 91,7 % | 66,9 % | 68,7 % |
+| `moussin_givre` | 87,2 % | 89,5 % | 70,6 % | 68,1 % |
+| `oree_sentier` | 87,7 % | 87,3 % | 75,0 % | 74,1 % |
+| `potager_gouttes` | 84,3 % | 80,0 % | 66,9 % | 67,9 % |
+| `relais_gardiens` | 87,3 % | 88,4 % | 64,9 % | 65,9 % |
+| `source_rafales` | 85,1 % | 79,1 % | 68,5 % | 68,7 % |
+| `veille_des_spores` | 90,1 % | 91,8 % | 70,6 % | 71,2 % |
 | Roncier | 79,0 % | 93,4 % | 64,9 % | 60,3 % |
 
-Les seize cas respectent les plages de 75 à 95 % en Histoire et de 50 à 80 % en tactique. Les 16 000 essais se terminent en victoire ou en défaite. Les profils de la tranche verticale restent disponibles pour rejouer son journal historique.
+Les 56 cas respectent les plages de 75 à 95 % en Histoire et de 50 à 80 % en tactique. Les 56 000 essais se terminent en victoire ou en défaite. Les profils de la tranche verticale restent disponibles pour rejouer son journal historique.
 
 En Histoire avec le groupe complet, la correction offensive du Roncier et de ses renforts va de −108 à −20. Après application du plancher à zéro, la magie du Roncier vaut zéro dans 83 cas sur 89 et varie de 1 à 6 dans les six autres. La formule de dégâts ajoute 20 à la magie, donc la frappe de ronces reste efficace même à zéro.
 

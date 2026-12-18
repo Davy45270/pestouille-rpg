@@ -93,7 +93,7 @@ Les tests de forme TypeScript font foi au typage. Les tests des règles du slice
 | E189 | [inventory.test.ts](../tests/unit/inventory.test.ts#L18) |
 | E190 | [quests.test.ts](../tests/unit/quests.test.ts#L43) |
 | E191 | [quests.test.ts](../tests/unit/quests.test.ts#L43) |
-| E198 | [simulation.test.ts](../tests/unit/simulation.test.ts#L19) |
+| E198 | [rencontres.test.ts](../tests/ci/rencontres.test.ts#L10) |
 | E228 | [inventory.test.ts](../tests/unit/inventory.test.ts#L23) |
 | E244 | [combat-api.test.ts](../tests/unit/combat-api.test.ts#L67) |
 | E245 | [rulesets.test.ts](../tests/unit/rulesets.test.ts#L201) |
@@ -321,8 +321,8 @@ Le catalogue comprend les deux quêtes principales jouables, une par version. Le
 | E154 | [save.test.ts](../tests/unit/save.test.ts#L58) |
 | E155 | [save.test.ts](../tests/unit/save.test.ts#L58) |
 | E192 | [source-content.test.ts](../tests/unit/source-content.test.ts#L73) |
-| E199 | [simulation.test.ts](../tests/unit/simulation.test.ts#L20) |
-| E200 | [simulation.test.ts](../tests/unit/simulation.test.ts#L20) |
+| E199 | [rencontres.test.ts](../tests/ci/rencontres.test.ts#L10) |
+| E200 | [rencontres.test.ts](../tests/ci/rencontres.test.ts#L10) |
 | E218 | [source-content.test.ts](../tests/unit/source-content.test.ts#L327) |
 | E221 | [source-content.test.ts](../tests/unit/source-content.test.ts#L107) |
 | E222 | [played-content.test.ts](../tests/unit/played-content.test.ts) |
@@ -686,7 +686,7 @@ Pipeline (`.woodpecker/checks.yml`) : npm ci → lint → typecheck → G1 contr
 | E231 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L78) |
 | E232 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L78) · [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L84) |
 | E235 | [golden.test.ts](../tests/unit/golden.test.ts#L36) · [golden.test.ts](../tests/unit/golden.test.ts#L43) · [golden.test.ts](../tests/unit/golden.test.ts#L51) |
-| E237 | étape G4 de [checks.yml](../.woodpecker/checks.yml), [simulation.test.ts](../tests/unit/simulation.test.ts), résultats dans [rejeu.md](game-rules/rejeu.md#mesure-des-rencontres) |
+| E237 | étape G4 de [checks.yml](../.woodpecker/checks.yml), [rencontres.test.ts](../tests/ci/rencontres.test.ts#L10), résultats dans [rejeu.md](game-rules/rejeu.md#mesure-des-rencontres) |
 | E238 | [ci-pipeline.test.ts](../tests/unit/ci-pipeline.test.ts#L43) |
 | E243 | [acceptance.test.ts](../tests/unit/acceptance.test.ts#L33) · [acceptance.test.ts](../tests/unit/acceptance.test.ts#L42) |
 | E460 | [tsconfig.json](../tsconfig.json) |
@@ -929,7 +929,7 @@ applique le seuil de 95 % à chaque domaine.
 | E145 | Ouverte | Le moteur calcule le hash de rejeu. Les mesures de chargement et de crash et l’export manuel demandent une instrumentation et une interface supplémentaires. |
 | E146 | Ouverte | Le moteur calcule le hash de rejeu. Les mesures de chargement et de crash et l’export manuel demandent une instrumentation et une interface supplémentaires. |
 | E212 | Prouvée | [sorties-conditionnelles.test.ts](../tests/unit/sorties-conditionnelles.test.ts#L63) · [world.test.ts](../tests/unit/world.test.ts#L48) · [commande-locale.ts](../tests/integration/commande-locale.ts#L95) |
-| E237 | Prouvée | [simulation.test.ts](../tests/unit/simulation.test.ts#L25) [Résultats pour 16 000 combats](game-rules/rejeu.md#mesure-des-rencontres). |
+| E237 | Prouvée | [rencontres.test.ts](../tests/ci/rencontres.test.ts#L10) [Résultats pour 56 000 combats](game-rules/rejeu.md#mesure-des-rencontres). |
 | E250 | Prouvée | [Périmètre dans le README](../README.md#état). |
 | E251 | Prouvée | [grid-exploration.test.ts](../tests/unit/grid-exploration.test.ts#L20) |
 | E334 | Prouvée | [architecture.test.ts](../tests/unit/architecture.test.ts#L110) |
@@ -972,7 +972,7 @@ applique le seuil de 95 % à chaque domaine.
 | E916 | Ouverte | Le pipeline combine ImageMagick, Pillow et rembg. La régénération avec les planches et sa preuve CI relèvent du lot d’assets. |
 | E917 | Ouverte | Le script appelle Aseprite en batch et livre le JSON d’atlas. La régénération CI à partir des planches relève du lot d’assets. |
 | E918 | Prouvée | [atlas-generation.test.ts](../tests/unit/atlas-generation.test.ts#L94) |
-| E921 | Prouvée | [simulation.test.ts](../tests/unit/simulation.test.ts#L25) |
+| E921 | Prouvée | [rencontres.test.ts](../tests/ci/rencontres.test.ts#L10) |
 | E922 | Ouverte | Le [parcours Playwright](../tests/e2e/parcours.spec.ts) prévoit des captures. Leur production reste à vérifier en CI sur ces commits. |
 | E923 | Ouverte | L’analyse visuelle, les captures fixes de la Factory et le rapport d’anomalies relèvent du projet externe. |
 | E925 | Ouverte | Le build produit le service worker et le manifeste PWA. Il reste à prouver l’archivage des artefacts en CI. |
