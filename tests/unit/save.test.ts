@@ -243,7 +243,7 @@ it.each(['groupe vide', 'chef absent', 'doublon', 'niveau', 'inventaire', 'diffi
         expect(() => deserialize(serialize(s))).toThrow(SaveError);
     });
 
-it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'player', 'enemy'])(
+it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'PV ennemi', 'PM', 'doublon', 'player', 'enemy'])(
     'refuse un combat incohérent après vérification de l’empreinte (%s)', cas => {
         const s = midBattle();
         const b = s.battle!;
@@ -252,6 +252,13 @@ it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'player', 'en
             case 'recrutements': Reflect.deleteProperty(b, 'recruitCount'); break;
             case 'invocations': b.summonCount = 0.5; break;
             case 'tutoriel': Reflect.deleteProperty(b, 'tutorialRecruitDone'); break;
+            case 'PM': b.units[0]!.mp = b.units[0]!.stats.mp + 1; break;
+            case 'doublon': b.units.push(structuredClone(b.units[0]!)); break;
+            case 'PV ennemi': {
+                const ennemi = b.units.find(u => u.team === 'enemy')!;
+                ennemi.hp = ennemi.stats.hp + 1;
+                break;
+            }
             case 'PV': b.units[0]!.hp = b.units[0]!.stats.hp + 1; break;
             default: for (const u of b.units) if (u.team === cas) u.hp = 0;
         }

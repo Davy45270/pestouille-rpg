@@ -210,3 +210,69 @@ it('le tutoriel remplit la place active disponible sans dépasser les trente en 
     expect(fin.party[1]?.definitionId).toBe('mossling');
     expect(fin.reserve).toHaveLength(30);
 });
+
+it('[E073] relâcher la créature choisie rend son talisman au sac, même après reprise', () => {
+    const { state } = playSlice('graine-1');
+    const moussin = state.reserve[0]!;
+    const camp = { ...state, node: 'forest.camp', reserve: [
+        { ...moussin, id: 'mossling#2' }, moussin, { ...moussin, id: 'mossling#3' }
+    ] };
+    const actif = step(camp, data, { type: 'swap', activeId: 'nox', reserveId: moussin.id }).state;
+    const equipe = step(actif, data, { type: 'equip', memberId: moussin.id, itemId: 'bark_charm' }).state;
+    const retour = step(equipe, data, { type: 'swap', activeId: moussin.id, reserveId: 'nox' }).state;
+    expect(retour.reserve[1]?.equipment?.accessory).toBe('bark_charm');
+    const action = { type: 'release', reserveId: moussin.id } as const;
+    const resultat = step(retour, data, action);
+    const reprise = deserialize(serialize(resultat.state), data);
+    expect(reprise.reserve.map(m => m.id)).toEqual(['mossling#2', 'mossling#3']);
+    expect(reprise.inventory.bark_charm).toBe(1);
+    expect(resultat.lines).toContain('Talisman d’écorce rejoint le sac.');
+    const plein = { ...retour, inventory: { ...retour.inventory, bark_charm: 1 } };
+    const refus = step(plein, data, action);
+    expect(refus.state).toBe(plein);
+    expect(refus.lines.join(' ')).toContain('Libération annulée');
+});
+
+it('[E245][E439] Nox attend une place sans valider la quête et rejoint la réserve après reprise', () => {
+    let s = newGame(data, 'arrivée');
+    for (const to of ['village.inn', 'village.place', 'village.forge', 'village.place']) s = step(s, data, { type: 'move', to }).state;
+    s.reserve = reservePleine().reserve;
+    s.party.push({ ...s.reserve[0]!, id: 'flameling#31' });
+    s.bestiary = ['flameling'];
+    const visite = { type: 'move', to: 'village.home' } as const;
+    const refus = step(deserialize(serialize(s), data), data, visite);
+    expect(refus.state.node).toBe(visite.to);
+    expect(refus.state.reserve).toEqual(s.reserve);
+    expect(refus.lines.join(' ')).toContain('Réserve pleine');
+    expect(refus.state.cleared).not.toContain(visite.to);
+    expect(refus.state.achieved).toEqual(s.achieved);
+    expect(refus.state.quest).toEqual(s.quest);
+    const reprise = deserialize(serialize(refus.state), data);
+    const camp = { ...reprise, node: 'forest.camp' };
+    const libre = step(camp, data, { type: 'release', reserveId: 'flameling#1' }).state;
+    const retour = step({ ...libre, node: 'village.place' }, data, visite);
+    const fin = deserialize(serialize(retour.state), data);
+    expect(fin.reserve).toHaveLength(30);
+    expect(fin.reserve.at(-1)?.id).toBe('nox');
+    expect(fin.cleared).toContain(visite.to);
+});
+
+it.each(['réserve', 'équipe', 'recrue'])('[E179] refuse une recrue avec un identifiant déjà utilisé (%s)', origine => {
+    const s = reservePleine();
+    s.reserve.splice(28);
+    const b = s.battle!;
+    const cible = b.units.find(u => u.definitionId === 'mossling')!;
+    b.recruited.push({ ...cible, id: 'mossling#1' }, { ...cible, id: 'mossling#2' });
+    expect(deserialize(serialize(s), data)).toEqual(s);
+    b.recruited[1]!.id = origine === 'réserve' ? s.reserve[0]!.id : origine === 'équipe' ? s.party[0]!.id : b.recruited[0]!.id;
+    expect(() => deserialize(serialize(s), data)).toThrow('invalide');
+});
+
+it('deux captures en attente ne tiennent pas dans la dernière place', () => {
+    const s = reservePleine();
+    s.reserve.pop();
+    const b = s.battle!;
+    const cible = b.units.find(u => u.definitionId === 'mossling')!;
+    b.recruited.push({ ...cible, id: 'mossling#1' }, { ...cible, id: 'mossling#2' });
+    expect(() => deserialize(serialize(s), data)).toThrow('invalide');
+});

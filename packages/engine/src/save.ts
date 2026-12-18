@@ -191,7 +191,7 @@ function validBattle(s: GameState, capacity: number): boolean {
     if (b === null) return s.battleNode === null;
     const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId)
         && (u.team === 'player' || u.team === 'enemy') && count(u.hp) && count(u.mp) && stats(u.stats)
-        && object(u.stats) && count(u.stats.hp) && u.hp <= u.stats.hp
+        && object(u.stats) && count(u.stats.hp) && u.hp <= u.stats.hp && count(u.stats.mp) && u.mp <= u.stats.mp
         && (u.skills === undefined || strings(u.skills))
         && (u.statuses === undefined || array(u.statuses, status => object(status) && id(status.id) && count(status.turns)));
     return s.battleNode === s.node && b.outcome === 'ongoing' && string(b.seed) && count(b.round)
@@ -200,6 +200,7 @@ function validBattle(s: GameState, capacity: number): boolean {
         && Array.isArray(b.rng) && size(b.rng, 4) && b.rng.every(n => count(n) && n <= 0xffffffff) && b.rng.some(Boolean)
         && counts(b.inventory) && strings(b.defending) && array(b.recruited, unit) && array(b.units, unit)
         && s.party.length + s.reserve.length + b.recruited.length <= capacity + 4
+        && new Set([...s.party, ...s.reserve, ...b.recruited].map(m => m.id)).size === s.party.length + s.reserve.length + b.recruited.length
         && new Set(b.units.map(u => u.id)).size === b.units.length
         && b.units.some(u => u.team === 'enemy' && u.hp > 0)
         && b.units.some(u => u.team === 'player' && u.hp > 0 && s.party.some(m => m.id === u.id))

@@ -331,6 +331,7 @@ export function battleRules(s: GameState, data: GameData, battle: Battle): Rules
 
 export function nextQuestEvent(s: GameState, data: GameData): QuestSceneEvent | undefined {
     if (s.battle || s.activeQuestEvent || s.puzzle && !solved(s.puzzle)) return undefined;
+    if (data.nodes[s.node]?.event?.kind === 'join' && !s.cleared.includes(s.node)) return undefined;
     return data.nodes[s.node]?.questEvents?.find(candidate => {
         const progress = s.sideQuests?.[candidate.questId];
         const phase = progress?.phase;
@@ -369,7 +370,7 @@ function playNodeEvent(s: GameState, data: GameData, ev: NodeEvent, key: string,
     const mvpQuest = data.mvpQuest?.id === s.quest.questId ? data.mvpQuest : undefined;
     const said = ev.kind === 'talk' ? talkLines(s, data, ev) : ev.lines;
     const checkpoint = ev.kind === 'rest' && s.rulesetVersion === 'v1.0' && s.node !== 'village.clinic';
-    if (said && !checkpoint) lines.push(...said);
+    if (said && ev.kind !== 'join' && !checkpoint) lines.push(...said);
     switch (ev.kind) {
         case 'talk':
             if (ev.conditions && s.activeQuestEvent === undefined && s.cleared.includes(key)) break;
@@ -381,9 +382,14 @@ function playNodeEvent(s: GameState, data: GameData, ev: NodeEvent, key: string,
             break;
         case 'join':
             if (![...s.party, ...s.reserve].some(member => member.id === ev.hero)) {
+                if (s.party.length >= 4 && s.reserve.length >= (data.rules.reserveCapacity ?? DEFAULT_RESERVE_CAPACITY)) {
+                    lines.push(`Réserve pleine : libère une place au camp, puis reviens voir ${data.heroes[ev.hero]!.name}.`);
+                    return;
+                }
                 const member = newMember(data, ev.hero);
                 (s.party.length < 4 ? s.party : s.reserve).push(member);
             }
+            lines.push(...ev.lines);
             completeSceneEvent(s, key);
             achieve(s, data, ev.step, lines);
             if (data.partyFlag.members.every(id => [...s.party, ...s.reserve].some(m => m.id === id))) { setFlag(s, data.partyFlag.flag); lines.push('Le groupe est au complet.'); }
@@ -688,9 +694,15 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
         if (!canManageCamp(input, data) || !member?.creature || data.heroes[member.id]) {
             return { state: input, lines: [], events: [] };
         }
+        const objets = Object.values(member.equipment ?? {});
+        const retour = changeInventory({ gold: input.gold, items: input.inventory },
+            objets.map(itemId => ({ itemId, quantity: 1 })), data.shopItems ?? {});
+        if (!retour.ok) return { state: input, lines: ['Libération annulée : le sac ne peut pas recevoir l’équipement.'], events: [] };
         const state = structuredClone(input);
+        state.inventory = retour.value.items;
         state.reserve = state.reserve.filter(m => m.id !== member.id);
-        return { state, lines: [`${member.name} retrouve sa liberté.`], events: [] };
+        const lines = [`${member.name} retrouve sa liberté.`, ...objets.map(id => `${data.names[id] ?? id} rejoint le sac.`)];
+        return { state, lines, events: [] };
     }
     if (a.type === 'swap') {
         const active = input.party.findIndex(member => member.id === a.activeId);

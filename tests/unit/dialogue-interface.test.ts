@@ -464,3 +464,18 @@ it.each(['case-inventaire', 'panneau-dialogue'] as const)('le cadre %s garde ses
     expect(new Set(morceaux.map(m => m.style.backgroundPosition)).size).toBe(8);
     for (const m of morceaux) expect(m.style.backgroundImage).toContain(nom === 'case-inventaire' ? 'e03-interface.webp' : 'm01-fonds.webp');
 });
+
+it('au camp, annuler préserve la créature et confirmer transmet son identifiant', () => {
+    const { state } = playSlice('graine-1');
+    const moussin = state.reserve[0]!;
+    const { panel, fiche, act } = interfaceTemoin();
+    const confirmer = vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true);
+    vi.stubGlobal('confirm', confirmer);
+    panel.ouvrir('camp', { ...state, node: 'forest.camp' }, data);
+    const bouton = fiche.descendants().find(e => e.tag === 'button' && e.textContent === `Relâcher ${moussin.name}`)!;
+    bouton.click();
+    expect(confirmer).toHaveBeenCalledWith(`Relâcher définitivement ${moussin.name} (niveau ${moussin.level}) ?`);
+    expect(act).not.toHaveBeenCalled();
+    bouton.click();
+    expect(act).toHaveBeenCalledExactlyOnceWith({ type: 'release', reserveId: moussin.id });
+});
