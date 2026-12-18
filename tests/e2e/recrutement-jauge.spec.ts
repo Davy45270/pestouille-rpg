@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { newGame, serialize, step } from '@pestouille/engine';
 import { data, playSlice } from '../unit/slice-bot';
-import { activer, emplacement, lancer } from './outils';
+import { activer, emplacement } from './outils';
 
 async function verifierPixels(jauge: Locator, chance: number): Promise<void> {
     const piste = jauge.locator('.piste');
@@ -124,7 +124,9 @@ test('[recrutement] la réserve pleine indique le camp dès le choix du Moussin'
     await page.goto('/pilote.html');
     await emplacement(page, serialize(s));
     await page.goto('/');
-    await lancer(page, info, true);
+    const continuer = page.locator('#continuer');
+    await expect(continuer).toBeEnabled();
+    await activer(page, info, continuer);
     await activer(page, info, page.locator('#actions [data-cmd="soothe"]'));
     await activer(page, info, page.locator('#actions [data-target="mossling-1"]'));
     const fiche = page.locator('#fiche[data-ecran="recrutement"]');
