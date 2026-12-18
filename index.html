@@ -8,15 +8,16 @@
   <meta name="theme-color" content="#131f33">
   <title>Pestouille RPG — Les Chroniques des Sept Flammes</title>
   <link rel="icon" href="icons/pestouille-192.png">
-  <script type="module" crossorigin src="./assets/index-cB654lY5.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/mise-a-jour-CdDHWswf.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DLabSjIK.css">
+  <script type="module" crossorigin src="./assets/index-BApJFci4.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/mise-a-jour-CRXrPW9R.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BhTjG7CO.css">
 <link rel="manifest" href="./manifest.webmanifest"></head>
 <body>
   <main>
     <section id="titre" aria-label="Pestouille RPG — Les Chroniques des Sept Flammes" hidden>
       <div id="embleme"></div>
       <div id="portraits"></div>
+      <div role="alert"></div>
       <div class="rangee">
         <button type="button" id="jouer">Jouer</button>
         <button type="button" id="continuer" disabled>Continuer</button>
@@ -40,14 +41,28 @@
         <div id="bas-interface">
           <div id="actions" hidden></div>
           <div id="journal" role="log" aria-label="Journal de l’aventure" tabindex="-1" aria-live="polite" data-replie></div>
+          <div id="annonce-blocs" aria-live="polite" aria-atomic="true"></div>
         </div>
         <div id="aide"></div>
         <p id="etat-sauvegarde" role="status" hidden></p>
       </div>
     </section>
+    <dialog id="choix-case" aria-label="Choisir une case">
+      <p>Vise le centre ou une case voisine.</p>
+      <div></div>
+      <button type="button" id="annuler-case">Annuler</button>
+    </dialog>
     <dialog data-cinematique aria-labelledby="titre-intro">
       <h2 id="titre-intro"></h2>
       <div data-intro-texte></div>
+      <label>Difficulté
+        <select name="difficulte" aria-describedby="aide-difficulte">
+          <option value="discovery">Découverte</option>
+          <option value="story" selected>Histoire</option>
+          <option value="tactical">Tactique</option>
+        </select>
+      </label>
+      <p id="aide-difficulte">À la manette, sélectionne la difficulté puis appuie sur A pour la changer.</p>
       <button type="button" autofocus></button>
     </dialog>
   </main>
