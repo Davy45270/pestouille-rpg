@@ -23,8 +23,9 @@ Le village utilise la seconde solution et reprend le déplacement du moteur et l
 | --- | --- | --- |
 | Superposer les cadres `dalle-carree` de l’atlas existant | CC-BY-SA-4.0 de Davy45270 | Le détourage en losange demande des recouvrements pour couvrir la grille carrée. |
 | Reprendre la génération de texture du champ d’herbe avec la palette de `dalle-carree` | MIT pour le code, CC-BY-SA-4.0 de Davy45270 pour le dessin dérivé | Un sprite opaque par case couvre la grille, avec des joints périodiques qui se raccordent. |
+| Découper la rue au nord de la fontaine dans Maquette_01 | Même licence que la planche de David | Quatre rangées dégagées entre les marches et le passant. |
 
-Le pavage reprend la génération en scène et utilise des sprites à la taille native de la case.
+Le village en tuiles reprend la rue en (207, 396), sur 32 × 30 pixels. La réduction au plus proche voisin conserve les couleurs originales. Deux miroirs varient les allées avant application du masque de bordure. Le test du sol compare chaque pixel hors herbe à la découpe.
 
 ## Grain de l’herbe
 

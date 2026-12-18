@@ -20,7 +20,7 @@ DECOR = Path('content/world/mvp-decor.json')
 LICENCE = 'CC-BY-SA-4.0'
 SAMPLES = {
     'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
-    'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (236, 500, 260, 540)),
+    'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (207, 396, 239, 426)),
     'terre': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (482, 541, 490, 548)),
     'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 528, 545, 547)),
     'eau-foret': ('Pestouille_RPG_Elements_03_Monde_Interface.png', (996, 450, 1007, 458)),
@@ -103,22 +103,7 @@ def motif(nom, couleurs, variante):
     image = Image.new('RGBA', (CELL, CELL), (*b, 255))
     dessin = ImageDraw.Draw(image)
     graine = 31 + variante
-    if nom == 'pave':
-        dessin.rectangle((0, 0, 15, 15), fill=(*a, 255))
-        y = -3 + variante
-        rang = 0
-        while y < CELL:
-            h = 6 + (rang + variante) % 3
-            x = -5 + (3 * rang + variante) % 6
-            while x < CELL:
-                w = 6 + int(3 * hasard(x, rang, graine))
-                teinte = c if hasard(x, y, graine) > .45 else b
-                dessin.rounded_rectangle((x, y, x + w - 2, y + h - 2), radius=1, fill=(*teinte, 255))
-                dessin.line((x + 2, y, x + w - 3, y), fill=(*d, 255))
-                x += w
-            y += h
-            rang += 1
-    elif nom == 'eau':
+    if nom == 'eau':
         for y in range(CELL):
             for x in range(CELL):
                 teinte = b if hasard(x // 4, y // 2, graine) > .72 else a
@@ -189,12 +174,21 @@ def transition(base, herbe, masque, berge, eau, variante):
 def tuiles(echantillons, lignes):
     eau = palette_eau(echantillons['eau'], echantillons['eau-foret'])
     couleurs = {nom: eau if nom == 'eau' else centiles(echantillons[nom].get_flattened_data(), (.10, .35, .60, .90))
-                for nom in SAMPLES if nom != 'eau-foret'}
+                for nom in SAMPLES if nom not in ('eau-foret', 'pave')}
     couleurs['lisiere'] = couleurs['herbe']
-    images = {nom: motif(nom, pal, 0) for nom, pal in couleurs.items()}
+    pave = echantillons['pave'].resize((CELL, CELL), Image.Resampling.NEAREST)
+
+    def decoupe(nom, indice):
+        if nom != 'pave':
+            return motif(nom, couleurs[nom], indice)
+        if indice == 0:
+            return pave
+        return pave.transpose(Image.Transpose.FLIP_LEFT_RIGHT if indice == 1 else Image.Transpose.FLIP_TOP_BOTTOM)
+
+    images = {nom: decoupe(nom, 0) for nom in (*SAMPLES, 'lisiere') if nom != 'eau-foret'}
     for nom, nombre in VARIANTES.items():
         for i in range(1, nombre):
-            images[f'{nom}-v{i}'] = motif(nom, couleurs[nom], i)
+            images[f'{nom}-v{i}'] = decoupe(nom, i)
     cles = []
     variantes_bord = set()
     masques = {nom: {1 << i for i in range(8)} |
@@ -404,6 +398,14 @@ def generer(palettes):
                        for nom in table['gids']]
     for provenance in provenances_sol:
         provenance.pop('element')
+        if provenance['id'].startswith('sprite-pave'):
+            recettes = list(provenance['transformations'])
+            for suffixe, miroir in (('-v1', 'horizontal'), ('-v2', 'vertical')):
+                if provenance['id'].endswith(suffixe):
+                    recettes.append(f'miroir {miroir}')
+            if '-bord-' in provenance['id']:
+                recettes.append('raccord avec herbe')
+            provenance['transformations'] = recettes
         if provenance['id'].startswith('sprite-eau'):
             foret = par_motif['eau-foret']
             provenance['transformations'] = [*provenance['transformations'],
@@ -496,12 +498,14 @@ def main():
                       else args.planches / 'planches') / planche
             dest = Path(f'tools/tuiles/palettes/{nom}.png')
             with Image.open(source) as image:
-                (ROOT / dest).write_bytes(png(image.convert('RGB').crop(box)))
+                (ROOT / dest).write_bytes(png(image.convert('RGBA' if nom == 'pave' else 'RGB').crop(box)))
             transformations = ['centiles de luminance 10, 39, 68, 92 sur les deux échantillons d’eau',
                                'rééquilibrage bleu-vert et désaturation'] if nom.startswith('eau') else [
                                    'centiles de luminance 10, 35, 60, 90']
             e = origine(f'palette-village-{nom}', source, box, DELIVERY / 'tuiles-village.png',
                         [*transformations, 'motif périodique à graine fixe'])
+            if nom == 'pave':
+                e['transformations'] = ['crop', '16 × 16 au plus proche voisin']
             e['element'] = str(dest)
             e['echantillon_sha256'] = empreinte(ROOT / dest)
             palettes.append(e)
