@@ -684,7 +684,17 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
 .coeurs { display: flex; gap: 2px; margin: 0; }
 #fiche .coeurs .illustration { width: clamp(18px, 5vw, 28px); }
 #fiche .coeurs .vide { opacity: .3; }
-.libelle-recrutement { margin: 0; text-align: center; }
+.libelle-recrutement { margin: 0; text-align: center; overflow-wrap: normal; }
+@media (max-width: 599px) {
+    /* Sous le portrait et la jauge, le libellé dispose des deux colonnes sans réduire la créature. */
+    #fiche[data-ecran="recrutement"] .portrait-creature:has(.libelle-recrutement) {
+        grid-template-areas: "creature coeurs" "creature jauge" "nom ." "libelle libelle";
+    }
+    .etat-creature:has(.libelle-recrutement) { display: contents; }
+    .etat-creature:has(.libelle-recrutement) .coeurs { grid-area: coeurs; }
+    .etat-creature:has(.libelle-recrutement) .jauge-affinite { grid-area: jauge; }
+    .libelle-recrutement { grid-area: libelle; }
+}
 .jauge-affinite { position: relative; margin: 0; width: 100%; max-width: 110px; }
 .jauge-affinite > [data-sprite="jauge"] { display: block; width: 100%; }
 .jauge-affinite .piste { position: absolute; inset: 20% auto auto 5%; width: 90%; height: 60%; }
