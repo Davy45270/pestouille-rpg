@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { campaignEncounter, simulateEncounter, type GameState } from '@pestouille/engine';
+import { type GameState } from '@pestouille/engine';
 import { campaignRuleset } from '../../apps/web/campaign';
-import { data, partyCommands, playSlice } from '../unit/slice-bot';
+import { data, partyCommands, playSlice, simulerRencontre } from '../unit/slice-bot';
 
 const referenceBuilds = [
     ['story', 'mage'], ['story', 'healer'], ['tactical', 'mage'], ['tactical', 'healer']
@@ -18,15 +18,7 @@ it.each(referenceBuilds)('[E876][E237][E921][E198][E199][E200] mille combats par
         expect(players.map(unit => unit.id).sort()).toEqual(['borin', 'lila', 'nox', 'pestouille']);
         expect(players.find(unit => unit.id === 'lila')?.skills).toEqual(data.startingJobs?.['lila']?.[job]?.skills);
         expect(battle.inventory).toEqual(game.inventory);
-        const { enemies, balance, boss } = campaignEncounter(data, id, game.rulesetVersion, players.length === 4, difficulty);
-        const totals = simulateEncounter({
-            seed: `${game.rulesetVersion}:${id}:${difficulty}:${job}`, rulesetVersion: game.rulesetVersion, units: [...players, ...enemies],
-            inventory: battle.inventory, tutorialRecruitDone: battle.tutorialRecruitDone, difficulty,
-            ...(balance === undefined ? {} : { balance })
-        }, { ...data.rules, tutorialRecruit: !battle.tutorialRecruitDone, reserveIds: game.reserve.map(member => member.id) }, {
-            ...(boss === undefined ? {} : { boss }),
-            player: current => partyCommands({ ...game, battle: current }, data, strategy)
-        });
+        const totals = simulerRencontre(game, strategy, id, job);
         expect(totals.unfinished).toBe(0);
         expect(Object.values(totals).reduce((a, b) => a + b, 0)).toBe(1000);
         const [min, max] = difficulty === 'story' ? [750, 950] : [500, 800];

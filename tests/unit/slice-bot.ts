@@ -1,6 +1,6 @@
 // Bot de test : joue la tranche verticale de bout en bout avec une stratégie simple et déterministe.
 import { buildGameData, type Scene } from '@pestouille/content';
-import { collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, solved, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
+import { campaignEncounter, simulateEncounter, collectibleQuestItems, currentDialogue, maxStats, newGame, physicalDamage, solved, solveWorldRoute, step, type Command, type DifficultyId, type Dir, type GameAction, type GameData, type GameState, type RulesetVersion } from '@pestouille/engine';
 import scene from '../../content/scenes/first_flame.json' with { type: 'json' };
 import world from '../../content/world/first_flame.json' with { type: 'json' };
 import { loadContent } from '../../scripts/load-content.ts';
@@ -64,6 +64,7 @@ export function partyCommands(s: GameState, d: GameData, strategy: Strategy = {}
 
 interface CampaignOptions {
     sansRecrutement?: boolean;
+    recruitMossling?: boolean;
     difficulty?: DifficultyId;
     job?: 'mage' | 'healer';
     useResources?: boolean;
@@ -192,7 +193,7 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
         }
         if (fighting) {
             const strategy: Strategy = {
-                recruitMossling: to === 'forest.entry' && withSideQuests && !options.sansRecrutement,
+                recruitMossling: to === 'forest.entry' && (withSideQuests || options.recruitMossling === true) && !options.sansRecrutement,
                 useResources: options.useResources ?? ruleset === 'v1.0'
             };
             for (let attempt = 0; attempt < 8; attempt++) {
@@ -219,4 +220,20 @@ export function playSlice(seed: string, d: GameData = data, ruleset: RulesetVers
     }
     for (const m of s.party) if (m.hp > maxStats(d, m).hp) throw new Error(`PV au-delà du max : ${m.id}`);
     return { state: s, log, actions };
+}
+
+/** Même tirage et mêmes commandes pour la mesure unitaire et la porte G4. */
+export function simulerRencontre(game: GameState, strategy: Strategy | undefined, id: string, job: 'mage' | 'healer') {
+    const battle = game.battle!;
+    const difficulty = game.difficulty;
+    const players = battle.units.filter(unit => unit.team === 'player');
+    const { enemies, balance, boss } = campaignEncounter(data, id, game.rulesetVersion, players.length === 4, difficulty);
+    return simulateEncounter({
+        seed: `${game.rulesetVersion}:${id}:${difficulty}:${job}`, rulesetVersion: game.rulesetVersion, units: [...players, ...enemies],
+        inventory: battle.inventory, tutorialRecruitDone: battle.tutorialRecruitDone, difficulty,
+        ...(balance === undefined ? {} : { balance })
+    }, { ...data.rules, tutorialRecruit: !battle.tutorialRecruitDone, reserveIds: game.reserve.map(member => member.id) }, {
+        ...(boss === undefined ? {} : { boss }),
+        player: current => partyCommands({ ...game, battle: current }, data, strategy)
+    });
 }
