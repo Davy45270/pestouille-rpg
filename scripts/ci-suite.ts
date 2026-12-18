@@ -55,7 +55,7 @@ export interface SelectionVitest {
 
 export function sourcesLiees(selection: SelectionVitest): string[] {
     if (!selection.base) throw new Error('pas de base : la CI ne joue jamais tout');
-    return selection.files.filter(file => !OUTILLAGE.test(file));
+    return selection.files.filter(file => !file.startsWith('.woodpecker/'));
 }
 
 export function fichiersSelectionnes(
@@ -65,13 +65,16 @@ export function fichiersSelectionnes(
     const selected = new Set([...changed, ...related]);
     // Les lectures binaires et le plan texte échappent au graphe des imports Vitest.
     if (suite === 'unit') {
+        if (changed.includes('tools/assets/phalene.py') || changed.includes('tools/assets/chaine.json')) {
+            selected.add('tests/unit/assets-planches.test.ts');
+        }
         if (lock.assets.some(asset => changed.includes(asset.path))) selected.add('tests/unit/assets-lock.test.ts');
         if (changed.includes('public/assets/cartes/tuiles-village.png') || selection.files.includes('tools/tuiles/sol-village.txt')) {
             selected.add('tests/unit/sol-village-derogation.test.ts');
         }
     }
     const temoin = `tests/unit/${TEMOINS[suite]}`;
-    const outillage = changed.length < selection.files.length;
+    const outillage = selection.files.some(file => OUTILLAGE.test(file));
     if (outillage) {
         if (!files.includes(temoin)) throw new Error(`témoin absent de la suite ${suite} : ${temoin}`);
         selected.add(temoin);

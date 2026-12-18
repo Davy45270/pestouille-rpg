@@ -43,9 +43,23 @@ describe('sélection Vitest en CI', () => {
         const change = selection('.woodpecker/checks.yml', 'scripts/ci-suite.ts', 'tools/assets/generate.ts',
             'package.json', 'package-lock.json', 'vitest.ci.config.ts', 'vitest.config.ts', 'vite.config.mts',
             'tsconfig.json', 'tsconfig.build.json', 'packages/core/src/rng.ts');
-        expect(sourcesLiees(change)).toEqual(['packages/core/src/rng.ts']);
+        expect(sourcesLiees(change)).toEqual(change.files.slice(1));
         expect(fichiersSelectionnes('unit', [test('a'), test('architecture'), test('b')], change, [test('a')]))
             .toEqual([test('a'), test('architecture')]);
+    });
+
+    it('recherche aussi les tests qui importent directement un script modifié', async () => {
+        const change = selection('scripts/ci-suite.ts');
+        const files = [test('architecture'), test('ci-pipeline'), test('ci-suite-select')];
+        const related = await specsLiees(sourcesLiees(change), files);
+        expect(fichiersSelectionnes('unit', files, change, related)).toEqual(files);
+    });
+
+    it('sélectionne le contrôle de la Phalène quand son générateur ou sa chaîne change', () => {
+        const files = [test('architecture'), test('assets-planches')];
+        for (const path of ['tools/assets/phalene.py', 'tools/assets/chaine.json']) {
+            expect(fichiersSelectionnes('unit', files, selection(path), [])).toEqual(files);
+        }
     });
 
     it('conserve les trois tests de simulation liés', () => {
