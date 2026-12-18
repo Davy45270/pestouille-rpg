@@ -14,10 +14,10 @@ function midBattle(): GameState {
 }
 
 describe('sauvegarde', () => {
-    it('[E098][E348][E368] T15 reprise : état RNG, inventaire et combat en cours conservés ; la suite est identique', () => {
+    it('[E098][E348][E368] T15 reprise sans catalogue : état RNG, inventaire et combat en cours conservés ; la suite est identique', () => {
         const s = midBattle();
         expect(s.battle).not.toBeNull();
-        const back = deserialize(serialize(s), data);
+        const back = deserialize(serialize(s));
         expect(back.battle?.rng).toEqual(s.battle?.rng);
         expect(back.inventory).toEqual(s.inventory);
         expect(stateHash(back)).toBe(stateHash(s));
@@ -317,7 +317,10 @@ it.each(['compteur', 'phase', 'lieu', 'espèce', 'quête'])('après migration de
     if (cas === 'espèce') s.reserve.push({ ...s.party[0]!, id: 'fantome#1', definitionId: 'fantome' });
     if (cas === 'quête') s.quest.questId = 'absente';
     const texte = JSON.stringify({ format: 'pestouille-rpg', version: 1, hash: stateHash(s), state: s });
-    expect(() => deserialize(texte, data)).toThrow(SaveError);
+    if (cas === 'compteur' || cas === 'phase') {
+        expect(() => deserialize(texte)).toThrow(SaveError);
+        expect(deserialize(texte, data).battle).toBeNull();
+    } else expect(() => deserialize(texte, data)).toThrow(SaveError);
 });
 
 it('refuse cinq actifs distincts', () => {
@@ -351,4 +354,24 @@ it('reprend à l’identique la sauvegarde avec Moussin antérieure au déplacem
     const reprise = deserialize(texte, data);
     expect(reprise.reserve.some(m => m.definitionId === 'mossling')).toBe(true);
     expect(serialize(reprise)).toBe(texte);
+});
+
+it('la campagne quitte un combat ordinaire sans valider le lieu ni perdre les PV et PM du groupe', () => {
+    const s = midBattle();
+    expect(s.battle).not.toBeNull();
+    const reprise = deserialize(serialize(s), data);
+    expect(reprise.battle).toBeNull();
+    expect(reprise.battleNode).toBeNull();
+    expect(reprise.cleared).not.toContain(s.node);
+    expect(reprise).toEqual({ ...s, battle: null, battleNode: null });
+});
+
+it('la campagne ignore même un combat illisible mais contrôle toujours le groupe et le sac', () => {
+    const s = midBattle();
+    Object.assign(s, { battle: 1 });
+    expect(() => deserialize(serialize(s))).toThrow(SaveError);
+    expect(deserialize(serialize(s), data).battle).toBeNull();
+    expect(() => deserialize(serialize({ ...s, inventory: { herbe: -1 } }), data)).toThrow(SaveError);
+    s.party[0]!.hp = -1;
+    expect(() => deserialize(serialize(s), data)).toThrow(SaveError);
 });

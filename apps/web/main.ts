@@ -544,7 +544,7 @@ function noterGeste(gesture: TutorialGesture): boolean {
 }
 
 function terminerGeste(gesture: TutorialGesture): void {
-    if (!state || regionOf(state.node) !== regionOf(data.world.start) || !noterGeste(gesture)) return;
+    if (!state || state.battle || regionOf(state.node) !== regionOf(data.world.start) || !noterGeste(gesture)) return;
     const check = document.querySelector<HTMLInputElement>(`[data-tutoriel] [data-geste="${gesture}"] input`);
     if (check) check.checked = true;
     void queueSave(serialize(state));

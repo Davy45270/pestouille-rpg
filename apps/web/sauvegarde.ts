@@ -45,6 +45,8 @@ export function fileSauvegardes() {
         pointSur: (partie: GameState | undefined, introduction: boolean) =>
             !introduction && !partie?.battle && partie === derniere,
         ajouter(partie: GameState, ecrire: () => Promise<boolean>, terminer: (ok: boolean) => void): Promise<boolean> {
+            // Les gestes du tutoriel peuvent arriver directement dans la file.
+            if (partie.battle) return Promise.resolve(false);
             const rang = ++version;
             derniere = undefined;
             const write = pending.then(ecrire);

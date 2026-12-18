@@ -2,7 +2,7 @@ import { suivreLesMisesAJour } from '../../apps/web/mise-a-jour';
 import { fileSauvegardes } from '../../apps/web/sauvegarde';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { deserialize, maxStats, newGame, serialize, stateHash, step } from '@pestouille/engine';
+import { type GameState, deserialize, maxStats, newGame, serialize, stateHash, step } from '@pestouille/engine';
 import { reprendre } from '../../apps/web/sauvegarde';
 import { loadSave, writeSave } from '../../apps/web/store';
 import { data, partyCommands } from './slice-bot';
@@ -108,7 +108,9 @@ it('recalcule le Moussin depuis sa base au niveau gagné et à la reprise d’un
     Object.assign(ancien.party[1]!, { level: 4, xp: 135 });
     ancien.battle!.units.find(u => u.id === 'mossling#1')!.level = 4;
     const reprise = reprendre(JSON.stringify({ format: 'pestouille-rpg', version: 2, hash: stateHash(ancien), state: ancien }), data).state!;
-    expect(reprise.battle!.units.find(u => u.id === 'mossling#1')).toMatchObject({ stats: attendu, hp: 38, mp: 8 });
+    expect(reprise.battle).toBeNull();
+    expect(reprise.party[1]).toMatchObject({ id: 'mossling#1', hp: 38, mp: 8 });
+    expect(maxStats(data, reprise.party[1]!)).toEqual(attendu);
     expect(reprendre(serialize(reprise), data).state).toEqual(reprise);
 });
 
@@ -132,8 +134,10 @@ it('la mise à jour attend la dernière transaction, y compris après un refus e
     expect(await loadSave()).toBe(debut);
     s = step(s, data, { type: 'move', to: 'forest.entry' }).state;
     expect(s.battle).not.toBeNull();
-    // Même un instantané de combat explicitement conservé ne doit pas faire recharger la page.
-    expect(await file.ajouter(s, () => writeSave(serialize(s)), verifier)).toBe(true);
+    // Un geste de tutoriel passe directement par la file, sans passer par saveAfter.
+    const geste: GameState = { ...s, tutorial: ['map'] };
+    expect(await file.ajouter(geste, () => writeSave(serialize(geste)), verifier)).toBe(false);
+    expect(await loadSave()).toBe(debut);
     expect(recharger).not.toHaveBeenCalled();
     for (let i = 0; i < 30 && s.battle; i++) {
         s = step(s, data, { type: 'battle', commands: partyCommands(s, data) }).state;

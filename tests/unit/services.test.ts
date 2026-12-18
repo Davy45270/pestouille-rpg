@@ -115,6 +115,13 @@ it('un Moussin recruté franchit les deux seuils par les victoires sans injectio
     for (let i = 1; i <= nombre; i++) {
         expect(step(s, jeu, evolution).state).toBe(s);
         s = step(s, jeu, { type: 'interact' }).state;
+        if (i === 1) {
+            expect(s.activeQuestEvent).toBe('entrainement_0');
+            const reprise = deserialize(serialize(s), jeu);
+            expect(reprise.activeQuestEvent).toBeUndefined();
+            s = step(reprise, jeu, { type: 'interact' }).state;
+            expect(s.battle).not.toBeNull();
+        }
         for (let tour = 0; s.battle && tour < 10; tour++) {
             s = step(s, jeu, { type: 'battle', commands: partyCommands(s, jeu) }).state;
         }
@@ -123,4 +130,30 @@ it('un Moussin recruté franchit les deux seuils par les victoires sans injectio
     }
     const reprise = deserialize(serialize(s), jeu);
     expect(step(reprise, jeu, evolution).state.party.find(a => a.id === m.id)).toMatchObject({ definitionId: 'groveguard', level: 13 });
+});
+
+it('à la sortie du combat, plafonne les PV et PM des actifs et de la réserve au catalogue', () => {
+    const { state } = playSlice('graine-1');
+    let s = newGame(data, 'plafonds');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    s.reserve = state.reserve;
+    const membres = [s.party[0]!, s.reserve[0]!];
+    for (const m of membres) m.hp = m.mp = 9999;
+    const reprise = deserialize(serialize(s), data);
+    for (const m of [reprise.party[0]!, reprise.reserve[0]!]) {
+        const { hp, mp } = maxStats(data, m);
+        expect(m).toMatchObject({ hp, mp });
+    }
+    expect(deserialize(serialize(reprise), data)).toEqual(reprise);
+});
+
+it.each([0, 3])('ne relève Pestouille que si tous les actifs sont KO (allié à %i PV)', hp => {
+    const { state } = playSlice('graine-1');
+    let s = newGame(data, 'secours');
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    s.party[0]!.hp = 0;
+    s.party.unshift({ ...state.party[1]!, hp });
+    s.reserve = state.reserve;
+    const reprise = deserialize(serialize(s), data);
+    expect(reprise.party.map(m => m.hp)).toEqual([hp, hp === 0 ? 1 : 0]);
 });

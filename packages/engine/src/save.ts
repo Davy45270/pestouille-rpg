@@ -1,9 +1,8 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
-import { difficultyProfiles, MAX_LEVEL, statsAt } from '@pestouille/characters';
-import { createBattle } from '@pestouille/combat';
+import { difficultyProfiles, MAX_LEVEL } from '@pestouille/characters';
 import { DEFAULT_RESERVE_CAPACITY, failure, isRuleset } from '@pestouille/core';
-import type { Actor, Element, Failure, GameSave, Result, Stats } from '@pestouille/core';
-import { battleRules, campaignEncounter, currentDialogue, maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
+import type { Actor, Element, Failure, GameSave, Result } from '@pestouille/core';
+import { maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
 import { canonical, stateHash } from '@pestouille/core';
 import { sha256 } from '@pestouille/core';
 
@@ -48,7 +47,16 @@ export function deserialize(text: string, data?: GameData): GameState {
     const expected = env.version === SAVE_VERSION ? checksum({ schemaVersion, rulesetVersion, contentVersion, state: saved }) : stateHash(saved);
     if (env.hash !== expected) throw new SaveError('sauvegarde altérée : empreinte différente');
     const state = env.state;
-    if (!object(state) || !array(state.reserve, object) || (state.battle !== null && !object(state.battle))) {
+    if (!object(state) || !array(state.reserve, object) || !Object.hasOwn(state, 'battle')) {
+        throw new SaveError('structure de sauvegarde invalide');
+    }
+    // La campagne repart des membres persistants, sans lire les unités ni les captures.
+    const interrupted = data !== undefined && state.battle !== null;
+    if (interrupted) {
+        state.battle = null;
+        state.battleNode = null;
+        delete state.activeQuestEvent;
+    } else if (state.battle !== null && !object(state.battle)) {
         throw new SaveError('structure de sauvegarde invalide');
     }
     if (env.version === 1) {
@@ -66,20 +74,11 @@ export function deserialize(text: string, data?: GameData): GameState {
     if (!isRuleset(state.rulesetVersion) || (state.battle && state.battle.rulesetVersion !== state.rulesetVersion)) {
         throw new SaveError('version des règles inconnue ou incohérente');
     }
-    const legacy = env.version < SAVE_VERSION;
-    if (!validGame(state, data, legacy)) throw new SaveError('état de partie invalide');
-    // Les anciennes instances conservaient les maxima de leur recrutement, même en combat.
-    if (legacy && data) for (const member of [...state.party, ...state.reserve]) {
-        if (!member.creature) continue;
-        const stats = maxStats(data, member);
-        member.hp = Math.min(member.hp, stats.hp);
-        member.mp = Math.min(member.mp, stats.mp);
-        const unit = state.battle?.units.find(u => u.team === 'player' && u.id === member.id);
-        if (unit) {
-            unit.stats = stats;
-            unit.hp = Math.min(unit.hp, stats.hp);
-            unit.mp = Math.min(unit.mp, stats.mp);
-        }
+    const mode = interrupted ? 'interrupted' : env.version < SAVE_VERSION ? 'legacy' : 'current';
+    if (!validGame(state, data?.rules.reserveCapacity ?? DEFAULT_RESERVE_CAPACITY)
+        || (data && !validateCampaign(state, data, mode))) throw new SaveError('état de partie invalide');
+    if (interrupted && !state.party.some(m => m.hp > 0)) {
+        state.party.find(m => m.id === 'pestouille')!.hp = 1;
     }
     return state;
 }
@@ -235,7 +234,7 @@ function validPuzzle(p: GameState['puzzle']): boolean {
             && at.every(count) && p.map[at[1]]?.[at[0]] === '.');
 }
 
-function validCatalog(s: GameState, data: GameData, legacy: boolean): boolean {
+function validateCampaign(s: GameState, data: GameData, mode: 'interrupted' | 'legacy' | 'current'): boolean {
     if (!Object.hasOwn(data.nodes, s.node)
         || (s.quest.questId !== data.quest.id && s.quest.questId !== data.mvpQuest?.id)) return false;
     for (const m of [...s.party, ...s.reserve]) {
@@ -244,43 +243,17 @@ function validCatalog(s: GameState, data: GameData, legacy: boolean): boolean {
         } else if (!m.creature || !Object.hasOwn(data.species ?? {}, m.definitionId)
             || m.creature.element !== data.species?.[m.definitionId]?.element) return false;
         const stats = maxStats(data, m);
-        const previous = legacy ? m.creature?.stats : undefined;
-        const hp = Math.max(stats.hp, previous?.hp ?? 0);
-        const mp = Math.max(stats.mp, previous?.mp ?? 0);
-        if (m.hp > hp || m.mp > mp) return false;
-        const unit = s.battle?.units.find(u => u.id === m.id);
-        if (unit && (unit.hp > hp || unit.mp > mp || unit.element !== (m.creature ?? data.heroes[m.id])?.element)) return false;
+        // Hors combat, seules les anciennes créatures pouvaient conserver les maxima de leur recrutement.
+        const previous = mode === 'legacy' ? m.creature?.stats : undefined;
+        if (mode !== 'interrupted' && (m.hp > Math.max(stats.hp, previous?.hp ?? 0)
+            || m.mp > Math.max(stats.mp, previous?.mp ?? 0))) return false;
+        m.hp = Math.min(m.hp, stats.hp);
+        m.mp = Math.min(m.mp, stats.mp);
     }
-
-    const b = s.battle;
-    if (!b?.recruited.length) return true;
-    const { event } = currentDialogue(s, data);
-    if (event?.kind !== 'battle' && event?.kind !== 'boss') return false;
-    const { requiredRecruit, recruitment } = battleRules(s, data, b);
-    if (recruitment && (!recruitment.allowed || !s.party.some(m =>
-        (data.heroes[m.id]?.recruitmentMastery ?? 0) >= recruitment.minMastery))) return false;
-    const encounter = event.kind === 'battle' ? event.encounter : data.boss.unit.definitionId;
-    // La capture conserve les bonus de combat. À la victoire, le groupe reçoit les
-    // statistiques de base de la rencontre, sans variation ni bonus de difficulté.
-    const { enemies, balance } = campaignEncounter(data, encounter, s.rulesetVersion, s.party.length === MAX_ACTIVE, s.difficulty);
-    const targets = createBattle({ seed: b.seed, units: enemies, difficulty: s.difficulty, ...(balance && { balance }) })
-        .units.map((unit, i) => ({ unit, original: enemies[i]!.stats }));
-    const sameStats = (a: Stats, b: Stats) => statKeys.every(key => a[key] === b[key]);
-    return b.recruited.every(r => {
-        if (requiredRecruit?.exclusive && r.definitionId !== requiredRecruit.species) return false;
-        if (Object.hasOwn(data.heroes, r.id) || !Object.hasOwn(data.species ?? {}, r.definitionId)) return false;
-        const species = data.species?.[r.definitionId];
-        if (!species?.recruitable || species.element !== r.element) return false;
-        const index = targets.findIndex(({ unit: u }) => u.recruitable && !u.boss && u.definitionId === r.definitionId
-            && u.level === r.level && u.element === r.element && sameStats(u.stats, r.stats));
-        if (index < 0) return false;
-        const [target] = targets.splice(index, 1);
-        return sameStats(target!.original, statsAt(species.baseStats, species.growth, r.level));
-    });
+    return true;
 }
 
-function validGame(s: GameState, data: GameData | undefined, legacy: boolean): boolean {
-    const capacity = data?.rules.reserveCapacity ?? DEFAULT_RESERVE_CAPACITY;
+function validGame(s: GameState, capacity: number): boolean {
     if (!Object.is(s.version, 1) || !string(s.seed) || !id(s.node) || !string(s.difficulty) || !Object.hasOwn(difficultyProfiles, s.difficulty)
         || !array(s.party, validMember) || !array(s.reserve, validMember)
         || !validGroup(s.party, s.reserve, capacity)) return false;
@@ -295,5 +268,5 @@ function validGame(s: GameState, data: GameData | undefined, legacy: boolean): b
             object(quest) && quest.questId === key && counts(quest.progress) && strings(quest.seenEvents)
             && ['LOCKED', 'AVAILABLE', 'ACTIVE', 'READY', 'COMPLETED', 'FAILED'].includes(quest.phase)))
         && (s.grid === undefined || object(s.grid) && id(s.grid.mapId) && object(s.grid.at) && count(s.grid.at.x) && count(s.grid.at.y))
-        && validBattle(s, capacity) && validPuzzle(s.puzzle) && (!data || validCatalog(s, data, legacy));
+        && validBattle(s, capacity) && validPuzzle(s.puzzle);
 }
