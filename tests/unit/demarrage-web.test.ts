@@ -63,7 +63,7 @@ async function demarrer(partie?: GameState) {
     const page = new ElementTest();
     const elements = new Map(['#panneau', '#scene', '#gardes', '#hud', '#menus', '#ouvrir-menus',
         '#titre', '#jouer', '#continuer', '[role="alert"]', '[data-cinematique]', 'select', 'h2',
-        '[data-intro-texte]', 'button', '#annonce-blocs', '#choix-case', '#fiche'].map(id => [id, new ElementTest()]));
+        '[data-intro-texte]', 'button', '#annonce-blocs', '#choix-case', '#annuler-case', '#fiche'].map(id => [id, new ElementTest()]));
     const element = (id: string) => elements.get(id)!;
     for (const el of [page, ...elements.values()]) el.querySelector = id => elements.get(id) ?? null;
     const body = new ElementTest();

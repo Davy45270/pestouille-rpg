@@ -306,6 +306,7 @@ async function follow(next: (index: number) => GameAction | undefined, continu =
 }
 
 const choixCase = document.querySelector<HTMLDialogElement>('#choix-case')!;
+document.querySelector('#annuler-case')!.addEventListener('click', () => choixCase.close());
 
 function peutToucher(): boolean {
     return Boolean(state && ready && !intro.open && !choixCase.open && !panel.ficheOuverte && !panel.menuOuvert && !souffleFige);
