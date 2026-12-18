@@ -374,7 +374,11 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
         margin-inline: var(--gauche) var(--droite);
     }
     .combattants li { padding-inline: 2px; }
-    .combattants strong { overflow-wrap: anywhere; }
+    /* Un nom ne se coupe jamais au milieu d'un mot (« Flammèc / he ») : l'approche se resserre d'abord. */
+    .combattants strong { overflow-wrap: normal; letter-spacing: -.03em; }
+}
+@media (max-width: 379px) {
+    .combattants strong { font-size: .9375rem; }
 }
 @media (max-width: 439px) {
     [data-ecran="combat"] .membre strong { font-weight: normal; letter-spacing: -.03em; }

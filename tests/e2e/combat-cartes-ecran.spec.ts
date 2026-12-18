@@ -20,6 +20,14 @@ for (const [width, height] of [[390, 844], [360, 740], [1280, 800]] as const) {
                         erreurs.push(`${nom.textContent} hors écran (${r.left}–${r.right})`);
                     if (r.left < menu.right && menu.left < r.right && r.top < menu.bottom && menu.top < r.bottom)
                         erreurs.push(`Menu sur ${nom.textContent}`);
+                    // Chaque mot du nom tient sur une seule ligne : aucune coupure à l'intérieur d'un mot.
+                    const texteNom = nom.firstChild;
+                    if (texteNom) for (const mot of texteNom.textContent!.matchAll(/[^\s-]+/gu)) {
+                        const plage = document.createRange();
+                        plage.setStart(texteNom, mot.index);
+                        plage.setEnd(texteNom, mot.index + mot[0].length);
+                        if (plage.getClientRects().length !== 1) erreurs.push(`${nom.textContent} : « ${mot[0]} » coupé`);
+                    }
                     for (const texte of [nom, carte.querySelector('[data-jauge="pv"] > span:first-child')!]) {
                         const t = texte.getBoundingClientRect();
                         if (!texte.clientWidth || texte.scrollWidth > texte.clientWidth || t.left < r.left || t.right > r.right)
