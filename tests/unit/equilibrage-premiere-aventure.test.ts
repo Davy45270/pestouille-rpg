@@ -27,6 +27,7 @@ it.each(['graine-1', 'graine-3', 'alpha', 'beta-7'])(
             }
             if (!next.battle && (expected.has(id) || id === 'roncier')) {
                 expect(events.some(event => event.type === 'victory'), id).toBe(true);
+                if (id === 'roncier') expect(state.battle.summonCount, 'invocation du rejeton en phase B').toBeGreaterThan(0);
                 expect(seen.has(id), id).toBe(false);
                 seen.set(id, state.battle.round);
             }

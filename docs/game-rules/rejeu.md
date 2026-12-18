@@ -47,16 +47,18 @@ Voir [les vecteurs RNG](../../tests/unit/rng.test.ts), [les données de sauvegar
 
 Le bot joue le parcours principal v1.0 depuis le village avec quatre héros. Il choisit Mage ou Guérisseur pour Lila, passe par les lieux de repos et utilise les compétences apprises et les objets de son sac. Les quêtes secondaires restent facultatives pour ces deux groupes de référence. La simulation reprend les états des héros et l’inventaire au premier engagement de chaque rencontre, puis rejoue cette rencontre sur 1 000 graines.
 
-| Rencontre | Normal, Mage | Normal, Guérisseur | Tactique, Mage | Tactique, Guérisseur |
+| Rencontre | Histoire, Mage | Histoire, Guérisseur | Tactique, Mage | Tactique, Guérisseur |
 | --- | ---: | ---: | ---: | ---: |
 | Orée | 88,5 % | 85,8 % | 67,8 % | 67,5 % |
 | Clairière | 89,0 % | 88,0 % | 64,9 % | 65,0 % |
 | Source | 88,5 % | 87,5 % | 66,2 % | 65,1 % |
-| Roncier | 75,5 % | 93,1 % | 64,9 % | 60,3 % |
+| Roncier | 79,0 % | 93,4 % | 64,9 % | 60,3 % |
 
-Les seize cas respectent les plages de 75 à 95 % en normal et de 50 à 80 % en tactique. Les 16 000 essais se terminent en victoire ou en défaite. Les profils de la tranche verticale restent disponibles pour rejouer son journal historique.
+Les seize cas respectent les plages de 75 à 95 % en Histoire et de 50 à 80 % en tactique. Les 16 000 essais se terminent en victoire ou en défaite. Les profils de la tranche verticale restent disponibles pour rejouer son journal historique.
 
-Avec les résistances de phase, la rencontre du Roncier en groupe complet utilise en Histoire une correction offensive de −45 à −23. Le parcours avec quêtes secondaires reste à équilibrer sur la graine `graine-3`. Le combat dure quatre tours pour les six à huit attendus par [le test de durée](../../tests/unit/equilibrage-premiere-aventure.test.ts).
+En Histoire avec le groupe complet, la correction offensive du Roncier et de ses renforts va de −108 à −20. Après application du plancher à zéro, la magie du Roncier vaut zéro dans 83 cas sur 89 et varie de 1 à 6 dans les six autres. La formule de dégâts ajoute 20 à la magie, donc la frappe de ronces reste efficace même à zéro.
+
+Avec les quêtes secondaires, [le test de durée](../../tests/unit/equilibrage-premiere-aventure.test.ts) mesure six tours et les trois phases du Roncier sur chacune des graines `graine-1`, `graine-3`, `alpha` et `beta-7`. Les douze autres rencontres durent de deux à quatre tours.
 
 ### Mesure antérieure sur groupes assemblés pour la simulation
 
