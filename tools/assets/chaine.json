@@ -1,0 +1,17 @@
+{
+  "chaine": [
+    {
+      "origine": "dessin original",
+      "source": "tools/assets/phalene.py",
+      "source_sha256": "2a5ade41a4a63655e164f8ca3dfd01c8d9b3c0dd79c8a4969f912ee59de262d2",
+      "dessin": "assets/redessine/phalene-lunaire.svg",
+      "decoupe": "assets/source/phalene.decoupe.json",
+      "manifeste": "assets/manifests/phalene.json",
+      "atlas": "assets/export/phalene.png",
+      "atlas_json": "assets/export/phalene.json",
+      "livre": "public/assets/phalene.webp",
+      "livre_json": "public/assets/phalene.json",
+      "controle": "tests/unit/assets-planches.test.ts"
+    }
+  ]
+}

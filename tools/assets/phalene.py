@@ -31,8 +31,17 @@ def generer():
     run([sys.executable, 'tools/assets/decouper.py', '--planches', 'assets/redessine', 'phalene'], cwd=ROOT, check=True)
     reference = 'public/assets/phalene.png'
     origine = 'dessin original'
+    generateur = 'tools/assets/phalene.py'
+    empreinte = sha(generateur)
+    chaine = dict(origine=origine, source=generateur, source_sha256=empreinte,
+                  dessin=source, decoupe=TABLE, manifeste='assets/manifests/phalene.json',
+                  atlas=PNG, atlas_json='assets/export/phalene.json',
+                  livre=WEBP, livre_json='public/assets/phalene.json',
+                  controle='tests/unit/assets-planches.test.ts')
+    ecrire('tools/assets/chaine.json', dict(chaine=[chaine]), 2)
     provenance = lire('assets/provenance.json')
     cadre = dict(id='sprite-' + element['id'], origine=origine, type=origine, auteur='Codex',
+                 generateur=generateur, generateur_sha256=empreinte,
                  source=source, planche=source, planche_sha256=sha(source), boite=element['boite'],
                  marge=table['marge'], ancre=element['ancre'],
                  transformations=['rsvg-convert', 'palette de la table', 'atlas json-hash'],

@@ -21934,6 +21934,8 @@
    "origine": "dessin original",
    "type": "dessin original",
    "auteur": "Codex",
+   "generateur": "tools/assets/phalene.py",
+   "generateur_sha256": "2a5ade41a4a63655e164f8ca3dfd01c8d9b3c0dd79c8a4969f912ee59de262d2",
    "source": "assets/redessine/phalene-lunaire.svg",
    "planche": "assets/redessine/phalene-lunaire.svg",
    "planche_sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212",

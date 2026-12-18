@@ -87,7 +87,7 @@ d’exécution du jeu.
 | `assets/manifests/*.json` | Le champ `atlas` désigne le WebP livré sous `public/assets/`. Manifestes produits par `tools/assets/decouper.py` à partir des tables (`CC-BY-SA-4.0`) |
 | `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`CC-BY-SA-4.0`) |
 | `assets/redessine/*.svg` | Sources du dessin original de la Phalène lunaire et des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
-| `assets/cartes/creatures.json` | Index des identifiants de créatures et des cadres, écrit pour le jeu sous MIT. Les dessins restent attribués dans `assets/provenance.json`. |
+| `packages/renderer-phaser/src/creatures.json` | Index des identifiants de créatures et des cadres, écrit pour le jeu sous MIT. Les dessins restent attribués dans `assets/provenance.json`. |
 | `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `CC-BY-SA-4.0`. |
 | `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`CC-BY-SA-4.0`). |
 | `assets/cartes/tuiles-village.png`, `assets/cartes/tuiles-village.json` | Planche et table du village, produites par `tools/tuiles/village.py` depuis les palettes des planches de Davy45270 (`CC-BY-SA-4.0`). |
@@ -133,6 +133,8 @@ Les 37 couleurs de `assets/source/phalene.decoupe.json` sont des échantillons
 RVB exacts des PNG du lapin ailé, de la chauve-souris, de l’oiseau doré et du
 dragon violet. La table décrit aussi les retouches de la miniature de carte,
 en coordonnées de la moitié gauche, reproduites en miroir.
+
+L’entrée de `tools/assets/chaine.json` associe le générateur et son empreinte au dessin, au manifeste, au PNG de référence et au WebP livré. Le contrôle automatisé compare les pixels du cadre, la palette et les empreintes des fichiers. Le champ historique `planche` de la table de découpe désigne ici le SVG du jeu.
 
 Depuis la racine, `python3 tools/assets/phalene.py` reconstruit les deux cadres,
 les manifestes, la provenance, les empreintes et le verrou. Le plafond de poids

@@ -296,3 +296,26 @@ describe('Phalène lunaire', () => {
         }
     });
 });
+
+it('la chaîne de la Phalène relie le générateur original, le manifeste et les deux images contrôlées', () => {
+    const { chaine } = json('tools/assets/chaine.json') as { chaine: Record<string, string>[] };
+    const entree = chaine.find(c => c.atlas === 'assets/export/phalene.png')!;
+    expect(entree).toMatchObject({
+        source: 'tools/assets/phalene.py', origine: 'dessin original', decoupe: 'assets/source/phalene.decoupe.json',
+        manifeste: 'assets/manifests/phalene.json', atlas_json: 'assets/export/phalene.json',
+        livre: 'public/assets/phalene.webp', livre_json: 'public/assets/phalene.json'
+    });
+    expect(entree).not.toHaveProperty('planche');
+    const digest = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
+    expect(entree.source_sha256).toBe(digest(entree.source!));
+    expect(json(entree.manifeste!)).toMatchObject({ source: entree.decoupe, atlas: entree.livre, frames: entree.livre_json,
+        cadres: ['sprite-phalene-lunaire'] });
+    const provenance = json('assets/provenance.json') as { assets: Provenance[] };
+    expect(provenance.assets.find(a => a.id === 'sprite-phalene-lunaire')).toMatchObject({
+        origine: entree.origine, generateur: entree.source, generateur_sha256: entree.source_sha256
+    });
+    const lock = json('assets.lock.json') as { assets: { path: string; sha256: string }[] };
+    for (const path of [entree.atlas!, entree.livre!]) {
+        expect(lock.assets.find(a => a.path === path)?.sha256).toBe(digest(path));
+    }
+});
