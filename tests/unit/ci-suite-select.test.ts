@@ -20,8 +20,9 @@ describe('sélection Vitest en CI', () => {
         for (const chemin of ['assets/export/e03-portraits.png', 'public/assets/e03-portraits.webp']) {
             expect(fichiersSelectionnes('unit', fichiers, selection(chemin), [])).toEqual([test('assets-lock')]);
         }
+        // Les tuiles figurent aussi dans assets.lock.json. Les deux preuves doivent tourner.
         expect(fichiersSelectionnes('unit', fichiers, selection('public/assets/cartes/tuiles-village.png'), []))
-            .toEqual([test('sol-village-derogation')]);
+            .toEqual(fichiers);
         expect(fichiersSelectionnes('unit', [...fichiers, test('architecture')], selection('tools/tuiles/sol-village.txt'), []))
             .toEqual([test('sol-village-derogation'), test('architecture')]);
         expect(fichiersSelectionnes('unit', fichiers, selection('docs/guide.md'), [])).toEqual([]);

@@ -4,7 +4,7 @@
 |---|---|---|---|
 | commerce et évolution | `packages/engine/src/game.ts` | Inventaire et créatures | [services-du-groupe](services-du-groupe.md) |
 | visée tactile | `apps/web/scene-gestes.ts` | Dialogue HTML | [selection-tactile](selection-tactile.md) |
-| rendu, entrées | `apps/web/`, `packages/renderer-phaser/` | Phaser 4 | [rendu-et-interface](rendu-et-interface.md), [habillage-adaptatif](habillage-adaptatif.md) |
+| rendu, entrées | `apps/web/`, `packages/renderer-phaser/` | Phaser 4 | [rendu-et-interface](rendu-et-interface.md), [habillage-adaptatif](habillage-adaptatif.md), [effets-de-scene](effets-de-scene.md) |
 | HUD et journal en exploration | `apps/web/ui.ts`, `apps/web/style.css`, `index.html` | Superposition HTML, portraits, jauges et gardes tactiles | [hud-exploration](hud-exploration.md) |
 | souffle de Pestouille en combat | `packages/renderer-phaser/src/souffle.ts`, `view.ts` | Phaser (sprites et tweens) | [rendu-du-souffle](rendu-du-souffle.md), [projectile-combat](projectile-combat.md) |
 | échelle de Pestouille | `packages/renderer-phaser/src/echelle-pestouille.ts` | Phaser, Canvas 2D | [echelle-visible-pestouille](echelle-visible-pestouille.md) |

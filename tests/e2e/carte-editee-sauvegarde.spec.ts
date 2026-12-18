@@ -184,10 +184,15 @@ test('la région accessible décrit la reprise des blocs et la poussée suivante
 test('au dispensaire, la vente et le rachat survivent à la reprise', async ({ page }, info) => {
     const s = step(newGame(data, 'commerce'), data, { type: 'move', to: 'village.clinic' }).state;
     await page.goto('/pilote.html');
-    await emplacement(page, serialize(s));
+    // Le déplacement direct du moteur saute le premier pas enregistré par l’interface.
+    // Comme après une marche jusqu’au dispensaire, « Premiers pas » doit rester replié à chaque reprise.
+    await emplacement(page, serialize({ ...s, tutorial: ['move'] }));
     await page.goto('/');
     await lancer(page, info, true);
-    const ouvrir = () => activer(page, info, page.locator('[data-commerce]'));
+    const ouvrir = async () => {
+        await expect(page.locator('[data-tutoriel]:not([open]) summary')).toBeVisible();
+        await activer(page, info, page.locator('[data-commerce]'));
+    };
     await ouvrir();
     const achat = page.locator('[data-achat="healing_herb"]');
     const comptoir = page.locator('#fiche[data-ecran="inventaire"]');
@@ -196,6 +201,7 @@ test('au dispensaire, la vente et le rachat survivent à la reprise', async ({ p
     await expect(comptoir).toContainText('Solde · 0 Cristaux de luciole');
     await expect(achat).toBeDisabled();
     await activer(page, info, page.locator('[data-vente="healing_herb"]'));
+    await expect(stock).toHaveText('Herbe soignante × 2');
     await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
     await page.reload();
     await lancer(page, info, true);
