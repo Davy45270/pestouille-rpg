@@ -35,6 +35,11 @@ export const ZONES: [RegExp, string[]][] = [
     // Éditeur de cartes (pilote.html) et cartes éditées.
     [/^(pilote\.html|apps\/web\/pilote\.(ts|css)|apps\/web\/pilote-cartes\.json|apps\/web\/carte-(import|url)\.ts)$/,
         ['editeur-cartes', 'editeur-export-import', 'carte-editee-murs', 'carte-editee-sauvegarde']],
+    // Choix du doyen et résolution des branches. Le dialogue contient aussi la réplique d’Églantine.
+    [/^(packages\/content\/src\/game-data\.ts|content\/(scenes|dialogues)\/first_flame\.json)$/, ['choix-dialogue']],
+    // Portraits et miniatures, réplique d’Églantine et calcul des PV maximaux des héros.
+    [/^(packages\/renderer-phaser\/src\/sprites\.ts|content\/dialogues\/first_flame\.json|packages\/characters\/src\/progression\.ts)$/,
+        ['personnages-et-jauges']],
     [/^apps\/web\/mise-a-jour\.ts$/, ['mise-a-jour', 'hors-ligne']],
     [/^apps\/web\/manette\.ts$/, ['manette']],
     [/^apps\/web\/options\.ts$/, ['options', 'accessibilite']],

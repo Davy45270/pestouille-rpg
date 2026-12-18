@@ -1,7 +1,7 @@
 // Sélection des e2e par impact (scripts/e2e-impact.ts) : un spec ou une zone connue rejoue ses specs, tout fichier non
 // classé ou de configuration lance le smoke, une fusion à l'arbre de la tête de PR hérite de ses e2e.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -13,6 +13,21 @@ const specs = readdirSync('tests/e2e').filter(f => f.endsWith('.spec.ts')).map(f
 describe('sélection par impact', () => {
     it('chaque spec de ZONES existe', () => {
         for (const [motif, liste] of ZONES) for (const s of liste) expect(specs, `${String(motif)} → ${s}`).toContain(s);
+    });
+    it.each([
+        ['packages/content/src/game-data.ts', ['choix-dialogue']],
+        ['content/scenes/first_flame.json', ['choix-dialogue']],
+        ['content/dialogues/first_flame.json', ['choix-dialogue', 'personnages-et-jauges']],
+        ['packages/characters/src/progression.ts', ['personnages-et-jauges']],
+        ['packages/renderer-phaser/src/sprites.ts', ['personnages-et-jauges']],
+        ['apps/web/mise-a-jour.ts', ['hors-ligne']],
+        ['apps/web/options.ts', ['options', 'accessibilite', 'parcours']],
+    ] as const)('--files %s sélectionne les specs exercées par la page', (source, attendues) => {
+        expect(existsSync(source)).toBe(true);
+        const sortie = execFileSync(process.execPath, ['scripts/e2e-impact.ts', '--files', source], { encoding: 'utf8' });
+        const selection = sortie.trim().split('\n').map(l => l.trim()).filter(l => l.endsWith('.spec.ts'));
+        for (const nom of attendues) expect(selection).toContain(`tests/e2e/${nom}.spec.ts`);
+        expect(selection.length).toBeLessThanOrEqual(specs.length * 0.30);
     });
     it('un fichier de vue du village rejoue les specs du village, pas la suite', () => {
         const r = select(['packages/renderer-phaser/src/village.ts'], racine);
