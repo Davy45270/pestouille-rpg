@@ -66,14 +66,21 @@ describe('pipeline Woodpecker', () => {
         expect(readFileSync('eslint.config.mjs', 'utf8')).toMatch(/typescript-eslint/);
         expect(scripts.lint).toMatch(/^oxlint --max-warnings=0 && eslint --max-warnings=0 \.$/);
     });
-    it('[E143] les licences conditionnent le smoke Playwright', () => {
+    it('[E143] ordre du pipeline du lint au contrôle des licences et de la taille après le smoke Playwright', () => {
         expect(e2e).toMatch(/^depends_on: \[checks\]$/m);
         const licences = checks.find(s => s.name.startsWith('G0 '))!;
         expect(licences.commands).toContain('npm run check:licenses');
         expect(licences.body).toContain('when: *toujours');
         expect(checksYaml).not.toMatch(/npx playwright test/);
-        const smoke = steps(e2e).find(s => s.body.includes('npx playwright test'));
-        expect(smoke?.commands).toContain('npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier');
+        const commandes = checks.flatMap(s => s.commands);
+        const ordre = ['npm run lint', 'npm run typecheck', 'npm run validate:content',
+            ...['schemas', 'unit', 'property', 'golden'].map(suite => `${commandeSelective} test:suite -- ${suite}`),
+            'npm run build'];
+        expect(commandes.filter(c => ordre.includes(c))).toEqual(ordre);
+        const etapes = steps(e2e);
+        const smoke = etapes.findIndex(s => s.commands.includes('npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier'));
+        expect(smoke).toBeGreaterThanOrEqual(0);
+        expect(etapes[smoke + 1]?.commands).toEqual(['npm run check:licenses', 'npm run assets:check']);
     });
     it('[E901][E902][E903][E904][E905][E906][E907][E909] une étape nommée par porte automatique G0–G6, aucune pour G7 (manuelle)', () => {
         for (const gate of ['G0', 'G1', 'G2', 'G3', 'G4', 'G6']) expect(checks.filter(s => s.name.startsWith(`${gate} `)), gate).toHaveLength(1);
@@ -89,8 +96,9 @@ describe('pipeline Woodpecker', () => {
     });
     it('[E139] le démarrage sous la CSP de production a son étape, avant les autres e2e, sur la même image préparée', () => {
         const e2eSteps = steps(e2e);
-        expect(e2eSteps.map(s => s.name)).toEqual(['G5 sélection par impact', 'G5 démarrage sous CSP', 'G5 e2e et captures']);
-        const [selection, csp, g5] = e2eSteps as [Step, Step, Step];
+        expect(e2eSteps.map(s => s.name)).toEqual(['G5 sélection par impact', 'G5 démarrage sous CSP',
+            'Licences et taille des assets', 'G5 e2e et captures']);
+        const [selection, csp, , g5] = e2eSteps as [Step, Step, Step, Step];
         expect(selection.commands).toEqual([expect.stringMatching(/^node scripts\/e2e-impact\.ts --event "\$\$\{CI_PIPELINE_EVENT\}" .*--out \.e2e-select\.out$/)]);
         expect(csp.commands.slice(1)).toEqual(['npm run build', 'npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier']);
         expect(csp.body).toMatch(/image: &playwright mcr\.microsoft\.com\/playwright:v\d+\.\d+\.\d+-noble\n/);

@@ -7,7 +7,7 @@
 # navigateur, les e2e de la PR valent (publier-opencade.py vérifie que son pipeline est vert).
 # Avant elles, une étape à part joue le seul démarrage sous la CSP de production (demarrage-csp.spec.ts, clavier) :
 # un jeu qui ne démarre pas dans un navigateur rougit tout de suite, sous son nom, et les autres e2e ne tournent pas.
-# G0 vérifie les licences dans checks avant le premier smoke Playwright.
+# Après le smoke, on revérifie les licences et le budget des assets avec les dépendances installées par G5.
 depends_on: [checks]
 
 when:
@@ -25,7 +25,7 @@ clone:
 
 steps:
   - name: G5 sélection par impact
-    image: harbor.pingfr.duckdns.org/dockerhub/library/node:26
+    image: &node harbor.pingfr.duckdns.org/dockerhub/library/node:26
     commands:
       - node scripts/e2e-impact.ts --event "$${CI_PIPELINE_EVENT}" --prev "$${CI_PREV_COMMIT_SHA:-}" --base "$${E2E_BASE:-}" --specs "$${E2E_SPECS:-}" --out .e2e-select.out
 
@@ -61,6 +61,12 @@ steps:
         [ -n "$$WANT" ] && [ "$$WANT" = "$$GOT" ] || { echo "versions divergentes : changer l'image de .woodpecker/e2e.yml"; exit 1; }
       - npm run build
       - npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier
+
+  - name: Licences et taille des assets
+    image: *node
+    commands:
+      - npm run check:licenses
+      - npm run assets:check
 
   - name: G5 e2e et captures
     image: *playwright

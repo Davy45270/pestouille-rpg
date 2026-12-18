@@ -14,11 +14,15 @@ licences) à G7 (validation humaine).
 - L'ordre de la stratégie de tests prime ; chaque porte est une étape nommée à sa place : G1 avec les schémas,
   G2 après les replays golden (couverture fusionnée et scénarios P0), G4 avec la simulation, G3 et G6 après le
   build, G0 avec les scans, G5 dans `e2e.yml`.
-- Après `npm ci`, chaque étape tourne même si une précédente a échoué, pour que chaque porte rende son verdict ;
-  le pipeline reste rouge. Les e2e dépendent des contrôles.
+- Dans `checks.yml`, après `npm ci`, chaque étape tourne même si une précédente a échoué.
+  G0 détecte les problèmes de licence avant de lancer un navigateur.
+- `e2e.yml` dépend du succès de `checks.yml`. Juste après le smoke G5 sous CSP, une seule étape rejoue
+  `npm run check:licenses` et `npm run assets:check` (dont le budget de taille) avant les e2e sélectionnés.
+  Elle réutilise les dépendances installées pour le smoke.
 - La couverture est mesurée sur les suites schémas, unitaires, propriétés et golden, fusionnées, avec un seuil de
   95 % de branches sur le cœur, le combat et les quêtes.
 
 ## Conséquences
 
-Un pipeline rouge montre toutes les portes en échec d'un coup au lieu de la première seulement.
+Le pipeline affiche les échecs de toutes les portes de `checks.yml`. Dans `e2e.yml`, un échec du smoke
+ou des contrôles qui le suivent arrête le pipeline avant les captures.
