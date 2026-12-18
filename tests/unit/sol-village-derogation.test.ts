@@ -136,8 +136,31 @@ it.each(['pestouille', 'lila', 'borin', 'nox'])('préserve le contraste de chaqu
     }
 });
 
-it('[E1589] conserve la dalle carrée sur une case libre du calque de sol', () => {
+it('conserve la dalle carrée décorative sur une case libre du calque de sol', () => {
     const dalle = decors!.objects.find(o => o.name === 'dalle-carree')!;
     expect(dalle.properties).toContainEqual(expect.objectContaining({ name: 'plan', value: 'sol' }));
     expect(relief.data[(dalle.y / 16 - 1) * carte.width + dalle.x / 16]).toBe(0);
+});
+
+it('[E1589] les 143 cases d’allée pointent dans l’atlas livré vers des découpes de la maquette', () => {
+    const source = 'Pestouille_RPG_Maquette_01_Exploration_Combat.png';
+    const { assets } = JSON.parse(readFileSync('assets/provenance.json', 'utf8')) as { assets: { id: string; atlas: string; transformations: string[] }[] };
+    const { frames } = JSON.parse(readFileSync('public/assets/cartes/tuiles-village.json', 'utf8')) as {
+        frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }>
+    };
+    const tuiles = carte.tilesets[0]!;
+    expect(tuiles.image).toBe('../../assets/cartes/tuiles-village.png');
+    const allees = sol.data.filter((_, i) => terrain[Math.floor(i / carte.width)]![i % carte.width] === '+');
+    expect(allees).toHaveLength(143);
+    for (const gid of new Set(allees)) {
+        const x = (gid - tuiles.firstgid) * tuiles.tilewidth;
+        const ids = Object.keys(frames).filter(id => frames[id]!.frame.x === x);
+        expect(ids, String(gid)).toHaveLength(1);
+        const id = ids[0]!;
+        expect(id).toMatch(/^sprite-pave(?:-|$)/);
+        expect(frames[id]!.frame).toEqual({ x, y: 0, w: 16, h: 16 });
+        const origine = assets.find(a => a.id === id && a.atlas === 'public/assets/cartes/tuiles-village.png');
+        expect(origine).toMatchObject({ planche: source, boite: [838, 725, 870, 748], echantillon_sha256: sha(pave) });
+        expect(origine?.transformations).toEqual(expect.arrayContaining(['crop', 'Lanczos 16 × 16']));
+    }
 });
