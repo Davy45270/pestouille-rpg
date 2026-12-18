@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { deserialize, newGame, serialize, step } from '@pestouille/engine';
+import { deserialize, newGame, serialize, step, xpForLevel } from '@pestouille/engine';
 import { data, playSlice } from '../unit/slice-bot';
 import { activer, demarrer, emplacement, lancer, ouvrirMenu } from './outils';
 
@@ -190,14 +190,53 @@ test('au dispensaire, la vente et le rachat survivent à la reprise', async ({ p
     const ouvrir = () => activer(page, info, page.locator('[data-commerce]'));
     await ouvrir();
     const achat = page.locator('[data-achat="healing_herb"]');
+    const comptoir = page.locator('#fiche[data-ecran="inventaire"]');
+    const stock = comptoir.locator('.comptoir strong').filter({ hasText: 'Herbe soignante' });
+    await expect(stock).toHaveText('Herbe soignante × 3');
+    await expect(comptoir).toContainText('Solde · 0 Cristaux de luciole');
     await expect(achat).toBeDisabled();
     await activer(page, info, page.locator('[data-vente="healing_herb"]'));
     await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
     await page.reload();
     await lancer(page, info, true);
     await ouvrir();
+    await expect(stock).toHaveText('Herbe soignante × 2');
+    await expect(comptoir).toContainText('Solde · 15 Cristaux de luciole');
     await expect(achat).toBeEnabled();
     await activer(page, info, achat);
+    await expect(stock).toHaveText('Herbe soignante × 3');
+    await expect(comptoir).toContainText('Solde · 0 Cristaux de luciole');
+    await expect(achat).toBeDisabled();
     await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
     expect(deserialize((await emplacement(page))!)).toMatchObject({ gold: 0, inventory: { healing_herb: 3 } });
+});
+
+test('au camp, faire évoluer le Moussin de la réserve conserve son identité à la reprise', async ({ page }, info) => {
+    let s = newGame(data, 'graine-1');
+    for (const action of playSlice('graine-1').actions) {
+        s = step(s, data, action).state;
+        if (s.node === 'forest.camp' && !s.battle) break;
+    }
+    expect(s.node).toBe('forest.camp');
+    const moussin = s.reserve.find(m => m.definitionId === 'mossling')!;
+    const pret = { ...moussin, level: 13, xp: xpForLevel(13), affinity: 55 };
+    await page.goto('/pilote.html');
+    await emplacement(page, serialize({ ...s, reserve: [pret] }));
+    await page.goto('/');
+    await lancer(page, info, true);
+    await ouvrirMenu(page, info, 'Camp');
+    const reserve = page.locator('#fiche [data-reserve]');
+    await expect(reserve).toContainText('Moussin');
+    await activer(page, info, reserve.locator('[data-evolution="groveguard"]'));
+    await expect(reserve).toContainText('Garde-bosquet');
+    await expect(reserve.locator('[data-evolution="groveguard"]')).toHaveCount(0);
+    await expect(page.locator('body')).toHaveAttribute('data-sauvegarde', 'ok');
+    expect(deserialize((await emplacement(page))!, data).reserve).toMatchObject([{
+        id: moussin.id, definitionId: 'groveguard', history: [{ from: 'mossling', to: 'groveguard', level: 13 }]
+    }]);
+    await page.reload();
+    await lancer(page, info, true);
+    await ouvrirMenu(page, info, 'Camp');
+    await expect(reserve).toContainText('Garde-bosquet');
+    await expect(reserve).not.toContainText('Moussin');
 });
