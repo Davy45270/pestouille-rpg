@@ -391,11 +391,18 @@ def personnages(tailles, variantes):
 def atlas_personnages(tailles, variantes):
     sprites = list(personnages(tailles, variantes))
     frames = {}
-    sheet = Image.new('RGBA', (512, 26 * ((len(sprites) + 11) // 12)))
-    for i, (nom, personnage, image, _, _) in enumerate(sprites):
-        x, y = (i % 12) * 42, (i // 12) * 26
-        if image.width > 41:
-            raise ValueError(f'Cadre trop large : {nom}')
+    # Rangées de même hauteur, sans recadrer les silhouettes ni changer l'ordre du manifeste.
+    positions = {}
+    x = y = hauteur = largeur = 0
+    for nom, _, image, _, _ in sorted(sprites, key=lambda sprite: -sprite[2].height):
+        if image.height != hauteur or x + image.width > 512:
+            x, y, hauteur = 0, y + hauteur, image.height
+        positions[nom] = x, y
+        x += image.width
+        largeur = max(largeur, x)
+    sheet = Image.new('RGBA', (largeur, y + hauteur))
+    for nom, personnage, image, _, _ in sprites:
+        x, y = positions[nom]
         sheet.paste(image, (x, y))
         frames[id_personnage(nom)] = {'frame': rectangle(x, y, image.width, image.height),
                                        'pivot': {'x': .5, 'y': 1}, 'personnage': personnage}
@@ -426,10 +433,10 @@ def cataloguer(fichiers, path, image, cadres, provenances, ancre, detoure):
                  'palette': palette_source, 'status': 'provisoire', 'pixelScale': 1, 'pivot': pivot,
                  'directions': [], 'animations': [], 'tags': {}, 'cadres': list(cadres)}
     sheet = {'frames': {nom: {**cadre, 'duration': 100} for nom, cadre in cadres.items()},
-             'meta': {'image': path.name, 'format': 'RGBA8888', 'scale': '1',
-                      'size': {'w': image.width, 'h': image.height}}}
+             'meta': {'size': {'w': image.width, 'h': image.height}}}
     fichiers[path] = fichiers[reference.with_suffix('.png')] = png(image)
-    fichiers[path.with_suffix('.json')] = fichiers[reference.with_suffix('.json')] = json_bytes(sheet)
+    fichiers[reference.with_suffix('.json')] = json_bytes(sheet)
+    fichiers[path.with_suffix('.json')] = json.dumps(sheet, separators=(',', ':')).encode()
     fichiers[Path(f'assets/manifests/{cle}.json')] = fichiers[reference.with_suffix('.manifest.json')] = json_bytes(manifeste)
     fichiers[source] = json_bytes(table)
     return {fichier: provenances for fichier in (path, path.with_suffix('.json'), reference.with_suffix('.png'),
@@ -458,7 +465,7 @@ def collisions(carte, table):
             for y in range(hauteur)], emprises
 
 
-def generer(palettes):
+def generer(palettes, optimiser=False):
     variantes = {'eglantine': '', 'aubepin': 'sprite-pnj-sage', 'sauge': 'sprite-pnj-villageoise',
                  'mirabelle': 'sprite-pnj-fillette', 'brioche': 'sprite-pnj-boulanger'}
     echantillons = {nom: Image.open(ROOT / f'tools/tuiles/palettes/{nom}.png') for nom in SAMPLES}
@@ -553,7 +560,28 @@ def generer(palettes):
         '    ' + json.dumps(emprise).replace('{', '{ ').replace('}', ' }') for emprise in empreintes) + '\n  ]'
         for id_carte, empreintes in decor.items()]
     fichiers[DECOR] = ('{\n' + ',\n'.join(sections) + '\n}\n').encode()
-    stabiliser_png(fichiers)
+    if optimiser:
+        # Un même PNG alimente la référence, la livraison et parfois la carte Tiled.
+        optimises = {}
+        for path, data in fichiers.items():
+            if path.suffix != '.png':
+                continue
+            if data not in optimises:
+                resultat = run(['oxipng', '-q', '-o', 'max', '--strip', 'safe', '--nc', '--stdout', '-'],
+                               input=data, stdout=PIPE, check=True).stdout
+                if not memes_pixels(data, resultat):
+                    raise ValueError(f'Pixels modifiés par oxipng : {path}')
+                optimises[data] = min(data, resultat, key=len)
+            fichiers[path] = optimises[data]
+    else:
+        stabiliser_png(fichiers)
+    lock = Path('assets.lock.json')
+    verrou = lire(lock)
+    for entree in verrou['assets']:
+        path = Path(entree['path'])
+        if path in livrees:
+            entree['sha256'] = hashlib.sha256(fichiers[path]).hexdigest()
+    fichiers[lock] = json_bytes(verrou)
     inventaire = Path('assets/liste-assets.json')
     stock = lire(inventaire)
     stock['assets'] = [e for e in stock['assets'] if Path(e['fichier']) not in livrees]
@@ -578,7 +606,9 @@ def generer(palettes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true')
+    mode.add_argument('--optimiser', action='store_true', help='Recompresser les PNG sans perte avec oxipng')
     parser.add_argument('--planches', type=Path, help='Racine des planches pour actualiser les échantillons et leur provenance')
     args = parser.parse_args()
     if args.check and args.planches:
@@ -612,7 +642,7 @@ def main():
             raise SystemExit(f'Échantillon divergent : {entry["element"]}')
     if len(palettes) != len(SAMPLES):
         raise SystemExit('Les provenances des échantillons sont incomplètes')
-    fichiers, liste = generer(palettes)
+    fichiers, liste = generer(palettes, args.optimiser)
     attendues = palettes + liste
     if args.check and entrees != attendues:
         raise SystemExit('Provenance des tuiles divergente')

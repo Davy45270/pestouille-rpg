@@ -11,9 +11,6 @@
     }
   },
   "meta": {
-    "image": "panneau-indicateur.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 8,
       "h": 16

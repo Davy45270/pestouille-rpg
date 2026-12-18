@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Les cadres livrés viennent-ils de la zone de planche que nomme chaque exigence, avec les éventuelles retouches déclarées ? Les éléments de marque
 // sont-ils redessinés dans la palette de la planche, et non recopiés ?
 // Les planches restent hors du dépôt : tests/assets/generer-empreintes.py les a relues une fois et a relevé, pour chaque
@@ -14,7 +15,7 @@ import { foeArt, heroes, texture, usedTextures } from '@pestouille/renderer-phas
 interface Rect { x: number; y: number; w: number; h: number }
 interface Cadre { atlas: string; id: string; planche: string; boite: number[]; alpha_min: number; points: number[][] }
 interface Marque { id: string; planche: string; boite: string; element: string; palette: number[][]; luminance: number[] }
-interface Empreintes { points: number; planches: Record<string, string>; cadres: Cadre[]; marques: Marque[] }
+interface Empreintes { personnages: string; points: number; planches: Record<string, string>; cadres: Cadre[]; marques: Marque[] }
 interface Exigence { exigence: string; id: string; atlas?: string; planche: string; zone: string; motif?: string }
 type Taille = number | string | [number, number];
 interface Element { id: string; boite: number[]; effacements?: unknown[]; derive?: string; taille?: Taille; livre?: false }
@@ -98,6 +99,23 @@ beforeAll(async () => {
             references.set(key, { frames, image: decodePng(readFileSync(`assets/export/${key}.png`)) });
         }
     }
+});
+
+it('les pixels RGBA de chaque personnage restent identiques après réorganisation de l’atlas', () => {
+    const base = 'public/assets/cartes/personnages-village';
+    const { frames } = json(base + '.json') as { frames: Record<string, { frame: Rect }> };
+    const { width, data } = decodePng(readFileSync(base + '.png'));
+    const pixels = Buffer.from(data);
+    const hash = createHash('sha256');
+    for (const nom of Object.keys(frames).sort()) {
+        const { x, y, w, h } = frames[nom]!.frame;
+        hash.update(`${nom}:${w}x${h}\n`);
+        for (let ligne = y; ligne < y + h; ligne++) {
+            const debut = 4 * (ligne * width + x);
+            hash.update(pixels.subarray(debut, debut + 4 * w));
+        }
+    }
+    expect(hash.digest('hex')).toBe(empreintes.personnages);
 });
 
 describe('éléments de planche découpés et employés tels quels', () => {

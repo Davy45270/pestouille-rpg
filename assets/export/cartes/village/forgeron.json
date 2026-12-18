@@ -11,9 +11,6 @@
     }
   },
   "meta": {
-    "image": "forgeron.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 56,
       "h": 64

@@ -798,7 +798,7 @@
       "path": "public/assets/cartes/tuiles-village.png",
       "role": "image",
       "scene": "public/assets/cartes/tuiles-village.png",
-      "sha256": "5e36e11bc6bd4592a01d4d6bb16ad8918c646069b70c73016934471263272c62"
+      "sha256": "0a44e08520d1fde1c3cc66137c832c4990f4fe055e2cad4f6f84bccc4418ebfe"
     },
     {
       "assetId": "asset-image-pestouille-rpg-personnages-village-0001",
@@ -806,7 +806,7 @@
       "path": "public/assets/cartes/personnages-village.png",
       "role": "image",
       "scene": "public/assets/cartes/personnages-village.png",
-      "sha256": "13dc47e678d4a921e2516752c25840ec10a7b0d3a04380fc56086bca5b7d3561"
+      "sha256": "b3b5e8efbe0875f699f80f77bddae44b4283ae7e3c6ad53077e620b276ae5074"
     },
     {
       "assetId": "asset-svg-phalene-lunaire-0001",

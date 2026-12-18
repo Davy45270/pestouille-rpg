@@ -5136,8 +5136,8 @@
   },
   {
    "fichier": "assets/cartes/tuiles-village.png",
-   "sha256": "5e36e11bc6bd4592a01d4d6bb16ad8918c646069b70c73016934471263272c62",
-   "octets": 5771,
+   "sha256": "0a44e08520d1fde1c3cc66137c832c4990f4fe055e2cad4f6f84bccc4418ebfe",
+   "octets": 3819,
    "origine": [
     "village en tuiles"
    ],
@@ -5166,8 +5166,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.json",
-   "sha256": "d623ae7b6a220acb9b048653900d4ec69aa7f16768f54f1cc1a49561821b7575",
-   "octets": 179301,
+   "sha256": "fac8fd7ff3eb04a029ae8a57957ef2b6d231f397bcefe77aee1b310e40f926de",
+   "octets": 178996,
    "origine": [
     "village en tuiles"
    ],
@@ -5402,8 +5402,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.png",
-   "sha256": "13dc47e678d4a921e2516752c25840ec10a7b0d3a04380fc56086bca5b7d3561",
-   "octets": 629298,
+   "sha256": "b3b5e8efbe0875f699f80f77bddae44b4283ae7e3c6ad53077e620b276ae5074",
+   "octets": 352924,
    "origine": [
     "village en tuiles"
    ],
@@ -5520,8 +5520,8 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.json",
-   "sha256": "45c815b42d5d53e52d913e5111ba9ac28d63118341883105148e07818b171081",
-   "octets": 16052,
+   "sha256": "efa5cccdd9fe756f7f101710dd6c947eb769f6f54bf74d211bdce8d501b9e0b9",
+   "octets": 15973,
    "origine": [
     "village en tuiles"
    ],
@@ -5572,8 +5572,8 @@
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.png",
-   "sha256": "5e36e11bc6bd4592a01d4d6bb16ad8918c646069b70c73016934471263272c62",
-   "octets": 5771,
+   "sha256": "0a44e08520d1fde1c3cc66137c832c4990f4fe055e2cad4f6f84bccc4418ebfe",
+   "octets": 3819,
    "origine": [
     "village en tuiles"
    ],
@@ -5598,8 +5598,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/arbre.json",
-   "sha256": "874075062d0ae252e2e9ec4ffd346e6d29b3defe50fbfb250675a5f42d33ac46",
-   "octets": 299,
+   "sha256": "c6d3fdfd8265af89486325119ff945300244a0b48f6051773c4a0584aa85470e",
+   "octets": 229,
    "origine": [
     "village en tuiles"
    ],
@@ -5634,8 +5634,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/arbre.png",
-   "sha256": "ad0591fda5bafa6ea823764aaadbb78c9e8632463314d8bbe3348b93735ea47e",
-   "octets": 1830,
+   "sha256": "01b84aaec5674cac48114838a6b6a6d2d35fc57ca859d2f83849d99aa0fc867b",
+   "octets": 888,
    "origine": [
     "village en tuiles"
    ],
@@ -5652,8 +5652,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/armurier.json",
-   "sha256": "d91eb3b667d52d91b444beb62c2b5c7fe82c100ba553f1ea423fbb4c784717d4",
-   "octets": 305,
+   "sha256": "b6846672e8181c022094093b4d73be2b59add49e6c019f3586ec00349a5d26f3",
+   "octets": 232,
    "origine": [
     "village en tuiles"
    ],
@@ -5688,8 +5688,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/armurier.png",
-   "sha256": "a351ecbf19c901a5e088ced5adb4f765858ea64b881a184fbbb5c2dfa6d5f7dc",
-   "octets": 7613,
+   "sha256": "48c5d887c012e23c237cd766b24c83e2831910ba43049e97354f74d642777def",
+   "octets": 3151,
    "origine": [
     "village en tuiles"
    ],
@@ -5706,8 +5706,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/auberge.json",
-   "sha256": "85905a355c905eeabb1248684505a4559b7ab4bf64fd30eab0ab74900e7e344b",
-   "octets": 303,
+   "sha256": "e84e1dedf5b2f01fe1e382070b40ba1f5ae900ebd9684ae1173a8721b51b6571",
+   "octets": 231,
    "origine": [
     "village en tuiles"
    ],
@@ -5742,8 +5742,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/auberge.png",
-   "sha256": "6a7129f311c8e619182f5009d344eef0bb0323b5c2f6bece804d038a18426f9d",
-   "octets": 8020,
+   "sha256": "7baeb6bfd6869295a7997a9b7b4fafe5754e38a14298398662b56d1c3834baa2",
+   "octets": 3344,
    "origine": [
     "village en tuiles"
    ],
@@ -5760,8 +5760,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/banc.json",
-   "sha256": "20f051ef7f56c9702d6f896cf5edbf54bba9e0c6628f979b19fb8d715e56b2dd",
-   "octets": 297,
+   "sha256": "9652e44b2f5f60b31c2f83b5d56ac9f9c2d507a842d2903bca7eb72c0b090d8c",
+   "octets": 228,
    "origine": [
     "village en tuiles"
    ],
@@ -5796,8 +5796,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/banc.png",
-   "sha256": "2c4530519c55c32c561852eadcec3624f26a91a276a791d82363e821a2a9dba3",
-   "octets": 627,
+   "sha256": "8cef7a7da76076ee9ff081e00d52b84d7f26e763678076d2031a733a7a883ea9",
+   "octets": 410,
    "origine": [
     "village en tuiles"
    ],
@@ -5814,8 +5814,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/banniere-bleue.json",
-   "sha256": "b2acb44b5c6f17085c9c5fd23c9e71c309b661686a1fd9879e1fa2ed4f61ebe1",
-   "octets": 317,
+   "sha256": "102229c4946311777e5daac4d101cee55014ab1870f0040176e03225d20ce6ef",
+   "octets": 238,
    "origine": [
     "village en tuiles"
    ],
@@ -5850,8 +5850,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/banniere-bleue.png",
-   "sha256": "22cf2d80b087174c2d5251bea28667f01eb5e903edfc00be8f611647d831b299",
-   "octets": 561,
+   "sha256": "f681b5257c3c6f6c5ca63d5b775044155503563b4c815593e214f3cdb08845ed",
+   "octets": 393,
    "origine": [
     "village en tuiles"
    ],
@@ -5868,8 +5868,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/banniere-rouge.json",
-   "sha256": "399d7b58f917c86cba7fbde3d1ebd9d0871c16eeac5d942b50121cb888fa875c",
-   "octets": 315,
+   "sha256": "7a77246272ea9853de32eda2408a992baaab52204ff32ee45e80fa3090342907",
+   "octets": 236,
    "origine": [
     "village en tuiles"
    ],
@@ -5904,8 +5904,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/banniere-rouge.png",
-   "sha256": "beb200603e5e860241a7d8385e45ba512f035920eb3d6ace081869338cdb8957",
-   "octets": 483,
+   "sha256": "4d853904a7d4fad833db1365d83a4cd45a3923a1b509edb27c1584606613372b",
+   "octets": 354,
    "origine": [
     "village en tuiles"
    ],
@@ -5922,8 +5922,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/barriere.json",
-   "sha256": "fb8cf461da2067dd4fa5eb023fb28275856af81a5668bb69b9d0d5991f3cc846",
-   "octets": 305,
+   "sha256": "d8744068c377ae386830bed02d1cb6d1dea75c825d9968625da8cfebff780e8a",
+   "octets": 232,
    "origine": [
     "village en tuiles"
    ],
@@ -5958,8 +5958,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/barriere.png",
-   "sha256": "533338df4cb5bfb8be12830bcf5272b477dff24e4480b97b17501ef119c8914d",
-   "octets": 885,
+   "sha256": "acf54260120c8370d40d4fceb54dea0d2a718bb2d7395f2795bdffb861c084cd",
+   "octets": 526,
    "origine": [
     "village en tuiles"
    ],
@@ -5976,8 +5976,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/buisson.json",
-   "sha256": "fc5c0efa7e6dab18a7f9b52d2f545d1373384fb33ddac91790ca79b3e5e68f21",
-   "octets": 301,
+   "sha256": "d9d7609ca1b0c795faf80e425de034a2380d9540fcf95bdb2c6153aea29c1393",
+   "octets": 229,
    "origine": [
     "village en tuiles"
    ],
@@ -6012,8 +6012,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/buisson.png",
-   "sha256": "12625cae228abcf1eb09f622d97a06eff16c0c8889626b07d9c9dd39b3d5c392",
-   "octets": 492,
+   "sha256": "26b4d4da4212974b2ec6bc5dbdad3bf945aaf2c635fc3bf4d1b03d61c2b009d0",
+   "octets": 344,
    "origine": [
     "village en tuiles"
    ],
@@ -6030,8 +6030,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/caisses.json",
-   "sha256": "c181d10344a07e7f55cc9f6498e72273cd1d58a0521b92cdc52ae1091a79178c",
-   "octets": 303,
+   "sha256": "df2be839464f9723e8f58724e000526a91cd09a21436bc01a78ae6351a0b664e",
+   "octets": 231,
    "origine": [
     "village en tuiles"
    ],
@@ -6066,8 +6066,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/caisses.png",
-   "sha256": "7d59fcf887ea04af50edc5f2bb0536b4eeb6f490b543d3b440d69a1c1334ea10",
-   "octets": 605,
+   "sha256": "8ecc47c4be0d424cf0b5f4f3208fd61bb91a2ab32b563a2c4c0811f9e6eda497",
+   "octets": 406,
    "origine": [
     "village en tuiles"
    ],
@@ -6084,8 +6084,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/chaudron.json",
-   "sha256": "ba3ab235bdc43458f0ef68f36a1390e910c4c759061dc26c6ce8186a6ea1da37",
-   "octets": 305,
+   "sha256": "d38c0b82be3af3df00ab443a03a4c49021e3ab0567920596e6a6288f2ce83bda",
+   "octets": 232,
    "origine": [
     "village en tuiles"
    ],
@@ -6120,8 +6120,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/chaudron.png",
-   "sha256": "7972638b741008673084f89cbf0bb330fde0b2ce87e12f9bd5089b53bae3b18b",
-   "octets": 744,
+   "sha256": "0712043b2221e886dbdfae213461f66decc02700480de15a05db0b95e25bc2c0",
+   "octets": 467,
    "origine": [
     "village en tuiles"
    ],
@@ -6138,8 +6138,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/dalle-carree.json",
-   "sha256": "eefef1f5d9e6eb6187f9296ee92023789d6f8eefa2e82374bbf639305f107f41",
-   "octets": 313,
+   "sha256": "87ca9c7ef3ff4a0aacec9cfc3d1b773150e185e63d5cf9c09e5e05cb09c3873f",
+   "octets": 236,
    "origine": [
     "village en tuiles"
    ],
@@ -6174,8 +6174,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/dalle-carree.png",
-   "sha256": "f5df42138406fbf201adfb73ead7217601acf49081360b8b01b367a3754a7d03",
-   "octets": 590,
+   "sha256": "e12c5366f3cdbd6993f2f538a67963f847f995c7f984fc63c32028495f5f0e65",
+   "octets": 383,
    "origine": [
     "village en tuiles"
    ],
@@ -6192,8 +6192,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/dalle-grise.json",
-   "sha256": "2f5660428b6a74ca24bdb7e96b00bac5ede593e66cfff9c8c88d577edcb81d04",
-   "octets": 309,
+   "sha256": "4b41019b4e77679821d1a652c02efdbd0a4cca9b449f7057b09b65e564107675",
+   "octets": 233,
    "origine": [
     "village en tuiles"
    ],
@@ -6228,8 +6228,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/dalle-grise.png",
-   "sha256": "6cb73f4baf4344d54583a8292d8ee13297385b005bd7da7616f03f99541d52ae",
-   "octets": 530,
+   "sha256": "a7dada99e74cbde515aa53b3698f9044c010ed2b012c094b13240c045f7467e6",
+   "octets": 371,
    "origine": [
     "village en tuiles"
    ],
@@ -6246,8 +6246,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/dalle-ronde.json",
-   "sha256": "017f387f8c7bdf80ed7b0784269b7ad84d5ccef52c2f7e5ec7d141c12fd92ac4",
-   "octets": 311,
+   "sha256": "4f430f5e00076c02debffefe81861029b96b49a3bdab42399977a48692500aa9",
+   "octets": 235,
    "origine": [
     "village en tuiles"
    ],
@@ -6282,8 +6282,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/dalle-ronde.png",
-   "sha256": "9c414e15f342a3465cae8ab5674b9ed1c2da6f8875956af40b54b88ac986003c",
-   "octets": 2558,
+   "sha256": "6ed173d80f7de19e5975004807a9b0a27c5e31de949d3e1f7568ebbb1e7f5b44",
+   "octets": 1172,
    "origine": [
     "village en tuiles"
    ],
@@ -6300,8 +6300,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/etal.json",
-   "sha256": "6982196fd8b0dee16162fff816358275ef413338ca455e085a57ae4e019a64d8",
-   "octets": 297,
+   "sha256": "58c1a2b236540adadd14fae63b156fe255526e50b880a0054d670c839f2b25d1",
+   "octets": 228,
    "origine": [
     "village en tuiles"
    ],
@@ -6336,8 +6336,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/etal.png",
-   "sha256": "573888c872d9bd070bc0af9838a49b28ea3300cde760bd030dbc9b27574edf59",
-   "octets": 750,
+   "sha256": "96a5e05dea38ff9184003334ebe813ad7eb65075be42fe8a4b4d5e0d1e173823",
+   "octets": 472,
    "origine": [
     "village en tuiles"
    ],
@@ -6354,8 +6354,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/fleur-bleue.json",
-   "sha256": "84e4d106ea9a83d613ee81829e923003544f495d5482a9e3af956c2d39ee79b6",
-   "octets": 311,
+   "sha256": "aced04f4c0f2a24065c40a690513b61a9d9f519b663adb34cc9d69a8655dba71",
+   "octets": 235,
    "origine": [
     "village en tuiles"
    ],
@@ -6390,8 +6390,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/fleur-bleue.png",
-   "sha256": "428f21d6614001d2ce85338a58903400589a07f536598675671a0a807c5895ae",
-   "octets": 523,
+   "sha256": "c8a6a132950210e6e37f2c4eb1d7c4866457cb8a71247aa04f9e8c59bc280c93",
+   "octets": 358,
    "origine": [
     "village en tuiles"
    ],
@@ -6408,8 +6408,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/fontaine.json",
-   "sha256": "e5f3ee83f7e0ce530eee71a51ab3080313f74933d62d4eb7c994a002cf1f5325",
-   "octets": 305,
+   "sha256": "56ce71340bf5bf4af50f238b7b4bfa4b956dab6fb1448d1208f1c0f8708b89b0",
+   "octets": 232,
    "origine": [
     "village en tuiles"
    ],
@@ -6444,8 +6444,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/fontaine.png",
-   "sha256": "d3714664cc9f71ed631efcc65db6d6fd4186225429f7e4e4fea16afca7085316",
-   "octets": 1875,
+   "sha256": "95d14ae4f977f341622a7ccf4bdcbd2611173f4f777aa071f75a84965bbfa0a4",
+   "octets": 935,
    "origine": [
     "village en tuiles"
    ],
@@ -6462,8 +6462,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/forgeron.json",
-   "sha256": "cbb322c0e994171c377934d4c929fee763adef8dd2f71150b17f1ab9209c84e8",
-   "octets": 305,
+   "sha256": "3b3202b7fd54422aeebac2b34706bdef11e006d0116f001892981dfb3e396505",
+   "octets": 232,
    "origine": [
     "village en tuiles"
    ],
@@ -6498,8 +6498,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/forgeron.png",
-   "sha256": "7bcc6e71be6f265a1f55f278a4fd81680d0cd67ec56166cc7641f0e00f85a600",
-   "octets": 7201,
+   "sha256": "6a32bb46d0cff6585206dcaa2231cb7f747a53a94e33a92221ca4b1f7c6b1eea",
+   "octets": 3027,
    "origine": [
     "village en tuiles"
    ],
@@ -6516,8 +6516,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/herboriste.json",
-   "sha256": "57ddacdb2a92a054fe498f2c0f8ffe3cd885217967be989b04071a4d5368e522",
-   "octets": 309,
+   "sha256": "040a54688c897d16bb1916653a1e334fee9d4c89d87961177d6678ff149b78fe",
+   "octets": 234,
    "origine": [
     "village en tuiles"
    ],
@@ -6552,8 +6552,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/herboriste.png",
-   "sha256": "2b21dbec789ae87605830effe5795b21f871cb5a7035419eaf26c754b2c6be3d",
-   "octets": 7841,
+   "sha256": "bb44eaaa8334be7b9372e741375ff6de2234d5d98d011955c299db7d983217bc",
+   "octets": 3257,
    "origine": [
     "village en tuiles"
    ],
@@ -6570,8 +6570,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/lanterne.json",
-   "sha256": "59f45114cdeddd998037ca54dde1cff14fea726d05df618ad52223d62a035f52",
-   "octets": 305,
+   "sha256": "3b1a08f24a872ce996e81ed3d4d20175ca4d40c57482876f505da950f81b0a3e",
+   "octets": 232,
    "origine": [
     "village en tuiles"
    ],
@@ -6606,8 +6606,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/lanterne.png",
-   "sha256": "9b04617493ea6742efc0b1612fc6e9cb76b3feab68681dce4c00a3dbd5a0a696",
-   "octets": 901,
+   "sha256": "bb648c03b36cb618ea3b7b9ec7a5e51009d9f30b66bf8da96550f7e8a33f98d5",
+   "octets": 553,
    "origine": [
     "village en tuiles"
    ],
@@ -6624,8 +6624,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/maison-paysan.json",
-   "sha256": "4a89b7412a38874390fc033537582056e0dc2a2f9c00be5f18b61194a9df82e1",
-   "octets": 315,
+   "sha256": "3c58f8e10271a456d722abfe29c2ea9902a1aa5d50fa40383d70c7390da4c695",
+   "octets": 237,
    "origine": [
     "village en tuiles"
    ],
@@ -6660,8 +6660,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/maison-paysan.png",
-   "sha256": "f192ee8d8e4fe7158007790d272a2586be39c74c75f49291a8c7ea9caee8d085",
-   "octets": 7285,
+   "sha256": "2f5829f35b09ca8b464a483ff75091d56b6a58869271e9495cabec5010362d08",
+   "octets": 3003,
    "origine": [
     "village en tuiles"
    ],
@@ -6678,8 +6678,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/panneau-affichage.json",
-   "sha256": "3c5bcc06d8c8a47ef3e28de04ac7e34911625021557c33efa19529b7d74dde2e",
-   "octets": 323,
+   "sha256": "81a6b24664ea3a201d10f24f4f9b5e09e1ca7d4f9e58b1f84517797b8c5472d1",
+   "octets": 241,
    "origine": [
     "village en tuiles"
    ],
@@ -6714,8 +6714,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/panneau-affichage.png",
-   "sha256": "cd06f99bdf9ee36ab10a7f8ffb68a62ef3ee9591f347fb3fa2827a3ab177bc3e",
-   "octets": 723,
+   "sha256": "cd7a54996d4e059d3ed34821072d414864fd994417d5099920e8909bc62cf65b",
+   "octets": 459,
    "origine": [
     "village en tuiles"
    ],
@@ -6732,8 +6732,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/panneau-indicateur.json",
-   "sha256": "c36cd961400e7bf16bd4265b516162c75b6a571c82354c518027d749c63594ed",
-   "octets": 323,
+   "sha256": "ab91bdabe443f54cd6414e892d8cb8c779f5b64f010796804816a0c22ee19104",
+   "octets": 240,
    "origine": [
     "village en tuiles"
    ],
@@ -6768,8 +6768,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/panneau-indicateur.png",
-   "sha256": "04908ae3c00c84f706b35c1948710a28b106178a6307d059fe08db686539e961",
-   "octets": 489,
+   "sha256": "0a6831c06041f9dab352f9366ccd6452c5df1cd7516a5987cd9021b0a55407f9",
+   "octets": 362,
    "origine": [
     "village en tuiles"
    ],
@@ -6786,8 +6786,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/pot-fleurs-blanc.json",
-   "sha256": "cd2566ba4a51329e66385e7f7160b8dd09c0fbb088bfb9a52a238eda3158d4ee",
-   "octets": 321,
+   "sha256": "0d73dc074f62d8056aae72a54f52b5dcf93095a28aa1e9ecd1e9d145ef5fa072",
+   "octets": 240,
    "origine": [
     "village en tuiles"
    ],
@@ -6822,8 +6822,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/pot-fleurs-blanc.png",
-   "sha256": "ae6ca90a240ff85d9f2f70a08d9cc057f93d66a0d7fd566ab07464728b81ce19",
-   "octets": 803,
+   "sha256": "ada179f28077da46df6182c5ff596d173a27ed936468c436cd996e3e4d83f194",
+   "octets": 479,
    "origine": [
     "village en tuiles"
    ],
@@ -6840,8 +6840,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/pot-fleurs-rose.json",
-   "sha256": "9cbd105491e39c763be77ea0ab3f829a4ae9edeeee0e3e41af30186428aca0b6",
-   "octets": 319,
+   "sha256": "a8c2c3ab4e0046c2ac430d14b70579b171eafda6f29912c0ba21d8f717eb126b",
+   "octets": 239,
    "origine": [
     "village en tuiles"
    ],
@@ -6876,8 +6876,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/pot-fleurs-rose.png",
-   "sha256": "1aae750e96115c1deba6c1b86652d724eb8b38fdc362600bd003402430597d77",
-   "octets": 778,
+   "sha256": "79e6d962ea203cb505234f2a8e482e08f6211e77394be87e12ddbbab7a9c5fa1",
+   "octets": 468,
    "origine": [
     "village en tuiles"
    ],
@@ -6894,8 +6894,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/pot.json",
-   "sha256": "c523233cbb75273cc420186d744a51bef6d7f4e8c897431b401e016f5025be08",
-   "octets": 295,
+   "sha256": "f8c8155c049c4e4a4638430963ac39da4a7f657b81269d35702bcaaebfa96a77",
+   "octets": 227,
    "origine": [
     "village en tuiles"
    ],
@@ -6930,8 +6930,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/pot.png",
-   "sha256": "9439576da6a4de37f4ad63225c0f92f20cc2fc2afa645ec6767f6741ef7993a9",
-   "octets": 753,
+   "sha256": "e6309565f2482daf480e66f84c6c37572445513cd1fbab06cb1ef367b148eaf0",
+   "octets": 476,
    "origine": [
     "village en tuiles"
    ],
@@ -6948,8 +6948,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/puits.json",
-   "sha256": "dde8f6a2ef9ff0015a8ce05d85f19535626205e6cea976c48975e916468b51a7",
-   "octets": 299,
+   "sha256": "c3c2f692a33fe9e40143341922ba4adf056eee17e0352976bb4ab67da3a19687",
+   "octets": 229,
    "origine": [
     "village en tuiles"
    ],
@@ -6984,8 +6984,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/puits.png",
-   "sha256": "67512ff1588fc7e4c70aab9085a4ed992afb457fcda9af70a544a0ac8720d122",
-   "octets": 2230,
+   "sha256": "2bf774c25e1703421064f9068b55c2273404f3ad41e7953c7aef34cbc4c932ba",
+   "octets": 1048,
    "origine": [
     "village en tuiles"
    ],
@@ -7002,8 +7002,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/souche.json",
-   "sha256": "ae9c39895f3f7d4b8a2d5d4468ade247c4846ffb52ab1f3d71b19216b25073ce",
-   "octets": 301,
+   "sha256": "ec6cfaebaace53a7880925a3c10dfa0ee25f3cc2574c4b7929b737ddc1ef5bcd",
+   "octets": 230,
    "origine": [
     "village en tuiles"
    ],
@@ -7038,8 +7038,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/souche.png",
-   "sha256": "2e7e18b1683f06426c26f9e9218b2d4cab6a120aa6829b6bb582c075575bab2a",
-   "octets": 608,
+   "sha256": "6e5ad4d3047682e4f6451f6db8a3ab0eba6225783c7906ead36bad288d28da91",
+   "octets": 419,
    "origine": [
     "village en tuiles"
    ],
@@ -7056,8 +7056,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/temple-soigneur.json",
-   "sha256": "59cb08a784089d199e1a2e572f4e245c47bb87b289ae08bc08b574f3b0a711bc",
-   "octets": 319,
+   "sha256": "3b88ea9460d4f9dcfedf2330cc84342836686edccdbed831ef525eba1a4a8909",
+   "octets": 239,
    "origine": [
     "village en tuiles"
    ],
@@ -7092,8 +7092,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/temple-soigneur.png",
-   "sha256": "b8180f5b6dba3d3d735fc98d9839ef65f91988aa29de395a70703fdcb0aa071d",
-   "octets": 6595,
+   "sha256": "fedc3a06c662ccb518b1fc310be96ca9cd5936c0b3a06df13e44674bdc12654a",
+   "octets": 2832,
    "origine": [
     "village en tuiles"
    ],
@@ -7110,8 +7110,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/tonneau.json",
-   "sha256": "6e248fa5b1e2aa7e235bc0518a8bb1df777a16e4defd530adf344c22aed3648c",
-   "octets": 303,
+   "sha256": "08cb3bfa9201b5b6fe89e794f46a9f07ca44247aaaab515107f2e3df8fb9bb3e",
+   "octets": 231,
    "origine": [
     "village en tuiles"
    ],
@@ -7146,8 +7146,8 @@
   },
   {
    "fichier": "assets/export/cartes/village/tonneau.png",
-   "sha256": "c06694377a3278b10683cbe28aaf11ecdcc6339db66d0468b68b651207bf1ccc",
-   "octets": 695,
+   "sha256": "478623379b500d8a97b37673cff2a5a22edc8f1352e45152ac424568b783aca7",
+   "octets": 450,
    "origine": [
     "village en tuiles"
    ],
@@ -8496,8 +8496,8 @@
   },
   {
    "fichier": "public/assets/cartes/personnages-village.json",
-   "sha256": "d623ae7b6a220acb9b048653900d4ec69aa7f16768f54f1cc1a49561821b7575",
-   "octets": 179301,
+   "sha256": "53cd2a169f8e44b985bfd9bc699dbd9e153e6aca869a1ca9a893b39294aa6c75",
+   "octets": 105243,
    "origine": [
     "village en tuiles"
    ],
@@ -8614,8 +8614,8 @@
   },
   {
    "fichier": "public/assets/cartes/personnages-village.png",
-   "sha256": "13dc47e678d4a921e2516752c25840ec10a7b0d3a04380fc56086bca5b7d3561",
-   "octets": 629298,
+   "sha256": "b3b5e8efbe0875f699f80f77bddae44b4283ae7e3c6ad53077e620b276ae5074",
+   "octets": 352924,
    "origine": [
     "village en tuiles"
    ],
@@ -8732,8 +8732,8 @@
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.json",
-   "sha256": "45c815b42d5d53e52d913e5111ba9ac28d63118341883105148e07818b171081",
-   "octets": 16052,
+   "sha256": "dd3fdb986be1a1212e57c499c18f84e92a3d6126887846545a522c31daa650f5",
+   "octets": 8160,
    "origine": [
     "village en tuiles"
    ],
@@ -8758,8 +8758,8 @@
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.png",
-   "sha256": "5e36e11bc6bd4592a01d4d6bb16ad8918c646069b70c73016934471263272c62",
-   "octets": 5771,
+   "sha256": "0a44e08520d1fde1c3cc66137c832c4990f4fe055e2cad4f6f84bccc4418ebfe",
+   "octets": 3819,
    "origine": [
     "village en tuiles"
    ],
@@ -8784,8 +8784,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/arbre.json",
-   "sha256": "874075062d0ae252e2e9ec4ffd346e6d29b3defe50fbfb250675a5f42d33ac46",
-   "octets": 299,
+   "sha256": "b14aec2e511600c36571a791da407aef036b8ccdcc0a00641adb0e63a8697f90",
+   "octets": 112,
    "origine": [
     "village en tuiles"
    ],
@@ -8802,8 +8802,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/arbre.png",
-   "sha256": "ad0591fda5bafa6ea823764aaadbb78c9e8632463314d8bbe3348b93735ea47e",
-   "octets": 1830,
+   "sha256": "01b84aaec5674cac48114838a6b6a6d2d35fc57ca859d2f83849d99aa0fc867b",
+   "octets": 888,
    "origine": [
     "village en tuiles"
    ],
@@ -8820,8 +8820,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/armurier.json",
-   "sha256": "d91eb3b667d52d91b444beb62c2b5c7fe82c100ba553f1ea423fbb4c784717d4",
-   "octets": 305,
+   "sha256": "06aef747e68cc664343a425be4ffbe00c4a21c45a8da61ea6910f05820f5b0b5",
+   "octets": 115,
    "origine": [
     "village en tuiles"
    ],
@@ -8838,8 +8838,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/armurier.png",
-   "sha256": "a351ecbf19c901a5e088ced5adb4f765858ea64b881a184fbbb5c2dfa6d5f7dc",
-   "octets": 7613,
+   "sha256": "48c5d887c012e23c237cd766b24c83e2831910ba43049e97354f74d642777def",
+   "octets": 3151,
    "origine": [
     "village en tuiles"
    ],
@@ -8856,8 +8856,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/auberge.json",
-   "sha256": "85905a355c905eeabb1248684505a4559b7ab4bf64fd30eab0ab74900e7e344b",
-   "octets": 303,
+   "sha256": "a3f021d2eab31d14af2b271cf0a937bb1ebef0e3886e80086e2dc6cb654c2f6c",
+   "octets": 114,
    "origine": [
     "village en tuiles"
    ],
@@ -8874,8 +8874,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/auberge.png",
-   "sha256": "6a7129f311c8e619182f5009d344eef0bb0323b5c2f6bece804d038a18426f9d",
-   "octets": 8020,
+   "sha256": "7baeb6bfd6869295a7997a9b7b4fafe5754e38a14298398662b56d1c3834baa2",
+   "octets": 3344,
    "origine": [
     "village en tuiles"
    ],
@@ -8892,8 +8892,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/banc.json",
-   "sha256": "20f051ef7f56c9702d6f896cf5edbf54bba9e0c6628f979b19fb8d715e56b2dd",
-   "octets": 297,
+   "sha256": "081b26449f6a90ceed52712c46d7d32c4a913e4ad0fcce365b9a5c6f785b2638",
+   "octets": 111,
    "origine": [
     "village en tuiles"
    ],
@@ -8910,8 +8910,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/banc.png",
-   "sha256": "2c4530519c55c32c561852eadcec3624f26a91a276a791d82363e821a2a9dba3",
-   "octets": 627,
+   "sha256": "8cef7a7da76076ee9ff081e00d52b84d7f26e763678076d2031a733a7a883ea9",
+   "octets": 410,
    "origine": [
     "village en tuiles"
    ],
@@ -8928,8 +8928,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/banniere-bleue.json",
-   "sha256": "b2acb44b5c6f17085c9c5fd23c9e71c309b661686a1fd9879e1fa2ed4f61ebe1",
-   "octets": 317,
+   "sha256": "317616809f73644fe8bb250b9b5da4dc6f7cbca48b3f923977d3b2450e3acedf",
+   "octets": 121,
    "origine": [
     "village en tuiles"
    ],
@@ -8946,8 +8946,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/banniere-bleue.png",
-   "sha256": "22cf2d80b087174c2d5251bea28667f01eb5e903edfc00be8f611647d831b299",
-   "octets": 561,
+   "sha256": "f681b5257c3c6f6c5ca63d5b775044155503563b4c815593e214f3cdb08845ed",
+   "octets": 393,
    "origine": [
     "village en tuiles"
    ],
@@ -8964,8 +8964,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/banniere-rouge.json",
-   "sha256": "399d7b58f917c86cba7fbde3d1ebd9d0871c16eeac5d942b50121cb888fa875c",
-   "octets": 315,
+   "sha256": "13c950aa088261e00874774910d1e37191e8104ba41eb7dcc2db479482047dc9",
+   "octets": 119,
    "origine": [
     "village en tuiles"
    ],
@@ -8982,8 +8982,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/banniere-rouge.png",
-   "sha256": "beb200603e5e860241a7d8385e45ba512f035920eb3d6ace081869338cdb8957",
-   "octets": 483,
+   "sha256": "4d853904a7d4fad833db1365d83a4cd45a3923a1b509edb27c1584606613372b",
+   "octets": 354,
    "origine": [
     "village en tuiles"
    ],
@@ -9000,8 +9000,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/barriere.json",
-   "sha256": "fb8cf461da2067dd4fa5eb023fb28275856af81a5668bb69b9d0d5991f3cc846",
-   "octets": 305,
+   "sha256": "de42eefb9f979ddb8bc8e4bb9d0e0a4c9010fd6f1562d49606dbc0b3fdf70a6a",
+   "octets": 115,
    "origine": [
     "village en tuiles"
    ],
@@ -9018,8 +9018,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/barriere.png",
-   "sha256": "533338df4cb5bfb8be12830bcf5272b477dff24e4480b97b17501ef119c8914d",
-   "octets": 885,
+   "sha256": "acf54260120c8370d40d4fceb54dea0d2a718bb2d7395f2795bdffb861c084cd",
+   "octets": 526,
    "origine": [
     "village en tuiles"
    ],
@@ -9036,8 +9036,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/buisson.json",
-   "sha256": "fc5c0efa7e6dab18a7f9b52d2f545d1373384fb33ddac91790ca79b3e5e68f21",
-   "octets": 301,
+   "sha256": "3ffb527a25f79eb51700b641d9af747902d67740469869801c3d87a962685710",
+   "octets": 112,
    "origine": [
     "village en tuiles"
    ],
@@ -9054,8 +9054,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/buisson.png",
-   "sha256": "12625cae228abcf1eb09f622d97a06eff16c0c8889626b07d9c9dd39b3d5c392",
-   "octets": 492,
+   "sha256": "26b4d4da4212974b2ec6bc5dbdad3bf945aaf2c635fc3bf4d1b03d61c2b009d0",
+   "octets": 344,
    "origine": [
     "village en tuiles"
    ],
@@ -9072,8 +9072,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/caisses.json",
-   "sha256": "c181d10344a07e7f55cc9f6498e72273cd1d58a0521b92cdc52ae1091a79178c",
-   "octets": 303,
+   "sha256": "930e18ac3b3f2519ee35362365a1972d3a57a703d6a3c502f2297dd83b049bbc",
+   "octets": 114,
    "origine": [
     "village en tuiles"
    ],
@@ -9090,8 +9090,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/caisses.png",
-   "sha256": "7d59fcf887ea04af50edc5f2bb0536b4eeb6f490b543d3b440d69a1c1334ea10",
-   "octets": 605,
+   "sha256": "8ecc47c4be0d424cf0b5f4f3208fd61bb91a2ab32b563a2c4c0811f9e6eda497",
+   "octets": 406,
    "origine": [
     "village en tuiles"
    ],
@@ -9108,8 +9108,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/chaudron.json",
-   "sha256": "ba3ab235bdc43458f0ef68f36a1390e910c4c759061dc26c6ce8186a6ea1da37",
-   "octets": 305,
+   "sha256": "810dde3c8b32934041b6cc56c9e6edd4c4722668b9d91df9c28f10c1898ae4aa",
+   "octets": 115,
    "origine": [
     "village en tuiles"
    ],
@@ -9126,8 +9126,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/chaudron.png",
-   "sha256": "7972638b741008673084f89cbf0bb330fde0b2ce87e12f9bd5089b53bae3b18b",
-   "octets": 744,
+   "sha256": "0712043b2221e886dbdfae213461f66decc02700480de15a05db0b95e25bc2c0",
+   "octets": 467,
    "origine": [
     "village en tuiles"
    ],
@@ -9144,8 +9144,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/dalle-carree.json",
-   "sha256": "eefef1f5d9e6eb6187f9296ee92023789d6f8eefa2e82374bbf639305f107f41",
-   "octets": 313,
+   "sha256": "7be2994868770ac9d4fc36586f03dab3754d6312ce0f1bdd26bc60ec3647d6d8",
+   "octets": 119,
    "origine": [
     "village en tuiles"
    ],
@@ -9162,8 +9162,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/dalle-carree.png",
-   "sha256": "f5df42138406fbf201adfb73ead7217601acf49081360b8b01b367a3754a7d03",
-   "octets": 590,
+   "sha256": "e12c5366f3cdbd6993f2f538a67963f847f995c7f984fc63c32028495f5f0e65",
+   "octets": 383,
    "origine": [
     "village en tuiles"
    ],
@@ -9180,8 +9180,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/dalle-grise.json",
-   "sha256": "2f5660428b6a74ca24bdb7e96b00bac5ede593e66cfff9c8c88d577edcb81d04",
-   "octets": 309,
+   "sha256": "5ac6800a6634454e9125b10e580f3b6a715a10db71f93a4cf4c8d4fb1af4543e",
+   "octets": 116,
    "origine": [
     "village en tuiles"
    ],
@@ -9198,8 +9198,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/dalle-grise.png",
-   "sha256": "6cb73f4baf4344d54583a8292d8ee13297385b005bd7da7616f03f99541d52ae",
-   "octets": 530,
+   "sha256": "a7dada99e74cbde515aa53b3698f9044c010ed2b012c094b13240c045f7467e6",
+   "octets": 371,
    "origine": [
     "village en tuiles"
    ],
@@ -9216,8 +9216,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/dalle-ronde.json",
-   "sha256": "017f387f8c7bdf80ed7b0784269b7ad84d5ccef52c2f7e5ec7d141c12fd92ac4",
-   "octets": 311,
+   "sha256": "2ce86104399480c788b92b7d3977868eea0bf38fa43b08d75696149b7e842bb6",
+   "octets": 118,
    "origine": [
     "village en tuiles"
    ],
@@ -9234,8 +9234,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/dalle-ronde.png",
-   "sha256": "9c414e15f342a3465cae8ab5674b9ed1c2da6f8875956af40b54b88ac986003c",
-   "octets": 2558,
+   "sha256": "6ed173d80f7de19e5975004807a9b0a27c5e31de949d3e1f7568ebbb1e7f5b44",
+   "octets": 1172,
    "origine": [
     "village en tuiles"
    ],
@@ -9252,8 +9252,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/etal.json",
-   "sha256": "6982196fd8b0dee16162fff816358275ef413338ca455e085a57ae4e019a64d8",
-   "octets": 297,
+   "sha256": "34f3323611e315c96a9f2317d06898bd9e85527f88332b608de3ae46fe2d3b23",
+   "octets": 111,
    "origine": [
     "village en tuiles"
    ],
@@ -9270,8 +9270,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/etal.png",
-   "sha256": "573888c872d9bd070bc0af9838a49b28ea3300cde760bd030dbc9b27574edf59",
-   "octets": 750,
+   "sha256": "96a5e05dea38ff9184003334ebe813ad7eb65075be42fe8a4b4d5e0d1e173823",
+   "octets": 472,
    "origine": [
     "village en tuiles"
    ],
@@ -9288,8 +9288,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/fleur-bleue.json",
-   "sha256": "84e4d106ea9a83d613ee81829e923003544f495d5482a9e3af956c2d39ee79b6",
-   "octets": 311,
+   "sha256": "b04310d7a0023199396b03e40d01dad9e201526b8d749ab96a7356fe8feada76",
+   "octets": 118,
    "origine": [
     "village en tuiles"
    ],
@@ -9306,8 +9306,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/fleur-bleue.png",
-   "sha256": "428f21d6614001d2ce85338a58903400589a07f536598675671a0a807c5895ae",
-   "octets": 523,
+   "sha256": "c8a6a132950210e6e37f2c4eb1d7c4866457cb8a71247aa04f9e8c59bc280c93",
+   "octets": 358,
    "origine": [
     "village en tuiles"
    ],
@@ -9324,8 +9324,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/fontaine.json",
-   "sha256": "e5f3ee83f7e0ce530eee71a51ab3080313f74933d62d4eb7c994a002cf1f5325",
-   "octets": 305,
+   "sha256": "86c4a093e3b883280af0bcdd10c45e1bc8f40f9e661bc7207b8b7846c89a5ca4",
+   "octets": 115,
    "origine": [
     "village en tuiles"
    ],
@@ -9342,8 +9342,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/fontaine.png",
-   "sha256": "d3714664cc9f71ed631efcc65db6d6fd4186225429f7e4e4fea16afca7085316",
-   "octets": 1875,
+   "sha256": "95d14ae4f977f341622a7ccf4bdcbd2611173f4f777aa071f75a84965bbfa0a4",
+   "octets": 935,
    "origine": [
     "village en tuiles"
    ],
@@ -9360,8 +9360,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/forgeron.json",
-   "sha256": "cbb322c0e994171c377934d4c929fee763adef8dd2f71150b17f1ab9209c84e8",
-   "octets": 305,
+   "sha256": "6e2219f4fc0d50ccd6e77df1562d984f670f489428ebfe59148b2b721f977283",
+   "octets": 115,
    "origine": [
     "village en tuiles"
    ],
@@ -9378,8 +9378,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/forgeron.png",
-   "sha256": "7bcc6e71be6f265a1f55f278a4fd81680d0cd67ec56166cc7641f0e00f85a600",
-   "octets": 7201,
+   "sha256": "6a32bb46d0cff6585206dcaa2231cb7f747a53a94e33a92221ca4b1f7c6b1eea",
+   "octets": 3027,
    "origine": [
     "village en tuiles"
    ],
@@ -9396,8 +9396,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/herboriste.json",
-   "sha256": "57ddacdb2a92a054fe498f2c0f8ffe3cd885217967be989b04071a4d5368e522",
-   "octets": 309,
+   "sha256": "29efb2d09ee36ccea531974bf0f7c717c6a18cc49012ad33844ffe902b63622c",
+   "octets": 117,
    "origine": [
     "village en tuiles"
    ],
@@ -9414,8 +9414,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/herboriste.png",
-   "sha256": "2b21dbec789ae87605830effe5795b21f871cb5a7035419eaf26c754b2c6be3d",
-   "octets": 7841,
+   "sha256": "bb44eaaa8334be7b9372e741375ff6de2234d5d98d011955c299db7d983217bc",
+   "octets": 3257,
    "origine": [
     "village en tuiles"
    ],
@@ -9432,8 +9432,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/lanterne.json",
-   "sha256": "59f45114cdeddd998037ca54dde1cff14fea726d05df618ad52223d62a035f52",
-   "octets": 305,
+   "sha256": "197cfa7a69b88b1058e37dbf8424109ea932dfa72a2c04eaed0f04737b58c684",
+   "octets": 115,
    "origine": [
     "village en tuiles"
    ],
@@ -9450,8 +9450,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/lanterne.png",
-   "sha256": "9b04617493ea6742efc0b1612fc6e9cb76b3feab68681dce4c00a3dbd5a0a696",
-   "octets": 901,
+   "sha256": "bb648c03b36cb618ea3b7b9ec7a5e51009d9f30b66bf8da96550f7e8a33f98d5",
+   "octets": 553,
    "origine": [
     "village en tuiles"
    ],
@@ -9468,8 +9468,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/maison-paysan.json",
-   "sha256": "4a89b7412a38874390fc033537582056e0dc2a2f9c00be5f18b61194a9df82e1",
-   "octets": 315,
+   "sha256": "32261a505c505d759c5a4806c962fb858cb040c4facb49fe5a1a62c498e501f3",
+   "octets": 120,
    "origine": [
     "village en tuiles"
    ],
@@ -9486,8 +9486,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/maison-paysan.png",
-   "sha256": "f192ee8d8e4fe7158007790d272a2586be39c74c75f49291a8c7ea9caee8d085",
-   "octets": 7285,
+   "sha256": "2f5829f35b09ca8b464a483ff75091d56b6a58869271e9495cabec5010362d08",
+   "octets": 3003,
    "origine": [
     "village en tuiles"
    ],
@@ -9504,8 +9504,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/panneau-affichage.json",
-   "sha256": "3c5bcc06d8c8a47ef3e28de04ac7e34911625021557c33efa19529b7d74dde2e",
-   "octets": 323,
+   "sha256": "777a9b3b08e4978e4607e72b68b9c16e2d869b08f73f42291867b609a5a4e1e7",
+   "octets": 124,
    "origine": [
     "village en tuiles"
    ],
@@ -9522,8 +9522,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/panneau-affichage.png",
-   "sha256": "cd06f99bdf9ee36ab10a7f8ffb68a62ef3ee9591f347fb3fa2827a3ab177bc3e",
-   "octets": 723,
+   "sha256": "cd7a54996d4e059d3ed34821072d414864fd994417d5099920e8909bc62cf65b",
+   "octets": 459,
    "origine": [
     "village en tuiles"
    ],
@@ -9540,8 +9540,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/panneau-indicateur.json",
-   "sha256": "c36cd961400e7bf16bd4265b516162c75b6a571c82354c518027d749c63594ed",
-   "octets": 323,
+   "sha256": "bff9388bd40cf92dcef2caec14f6ac910af6074b6fbd918aaa53ffa17b1c96b8",
+   "octets": 123,
    "origine": [
     "village en tuiles"
    ],
@@ -9558,8 +9558,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/panneau-indicateur.png",
-   "sha256": "04908ae3c00c84f706b35c1948710a28b106178a6307d059fe08db686539e961",
-   "octets": 489,
+   "sha256": "0a6831c06041f9dab352f9366ccd6452c5df1cd7516a5987cd9021b0a55407f9",
+   "octets": 362,
    "origine": [
     "village en tuiles"
    ],
@@ -9576,8 +9576,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/pot-fleurs-blanc.json",
-   "sha256": "cd2566ba4a51329e66385e7f7160b8dd09c0fbb088bfb9a52a238eda3158d4ee",
-   "octets": 321,
+   "sha256": "7d39e395cf4f49f08bcf5ae9b16dc9add336e403f68144252ed803a413a9786f",
+   "octets": 123,
    "origine": [
     "village en tuiles"
    ],
@@ -9594,8 +9594,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/pot-fleurs-blanc.png",
-   "sha256": "ae6ca90a240ff85d9f2f70a08d9cc057f93d66a0d7fd566ab07464728b81ce19",
-   "octets": 803,
+   "sha256": "ada179f28077da46df6182c5ff596d173a27ed936468c436cd996e3e4d83f194",
+   "octets": 479,
    "origine": [
     "village en tuiles"
    ],
@@ -9612,8 +9612,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/pot-fleurs-rose.json",
-   "sha256": "9cbd105491e39c763be77ea0ab3f829a4ae9edeeee0e3e41af30186428aca0b6",
-   "octets": 319,
+   "sha256": "f3024d33a4408f57493039d7b26934736c804ee5e230f131b8a904deb894dd40",
+   "octets": 122,
    "origine": [
     "village en tuiles"
    ],
@@ -9630,8 +9630,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/pot-fleurs-rose.png",
-   "sha256": "1aae750e96115c1deba6c1b86652d724eb8b38fdc362600bd003402430597d77",
-   "octets": 778,
+   "sha256": "79e6d962ea203cb505234f2a8e482e08f6211e77394be87e12ddbbab7a9c5fa1",
+   "octets": 468,
    "origine": [
     "village en tuiles"
    ],
@@ -9648,8 +9648,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/pot.json",
-   "sha256": "c523233cbb75273cc420186d744a51bef6d7f4e8c897431b401e016f5025be08",
-   "octets": 295,
+   "sha256": "3c50750e92c04d68a8112682ce91a827a20c5497cc9d4c35c90c989c82154fb6",
+   "octets": 110,
    "origine": [
     "village en tuiles"
    ],
@@ -9666,8 +9666,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/pot.png",
-   "sha256": "9439576da6a4de37f4ad63225c0f92f20cc2fc2afa645ec6767f6741ef7993a9",
-   "octets": 753,
+   "sha256": "e6309565f2482daf480e66f84c6c37572445513cd1fbab06cb1ef367b148eaf0",
+   "octets": 476,
    "origine": [
     "village en tuiles"
    ],
@@ -9684,8 +9684,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/puits.json",
-   "sha256": "dde8f6a2ef9ff0015a8ce05d85f19535626205e6cea976c48975e916468b51a7",
-   "octets": 299,
+   "sha256": "0b6fc53877c9a6a273e5f311f41adde54e141307d13d93d077a954af2a5ab935",
+   "octets": 112,
    "origine": [
     "village en tuiles"
    ],
@@ -9702,8 +9702,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/puits.png",
-   "sha256": "67512ff1588fc7e4c70aab9085a4ed992afb457fcda9af70a544a0ac8720d122",
-   "octets": 2230,
+   "sha256": "2bf774c25e1703421064f9068b55c2273404f3ad41e7953c7aef34cbc4c932ba",
+   "octets": 1048,
    "origine": [
     "village en tuiles"
    ],
@@ -9720,8 +9720,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/souche.json",
-   "sha256": "ae9c39895f3f7d4b8a2d5d4468ade247c4846ffb52ab1f3d71b19216b25073ce",
-   "octets": 301,
+   "sha256": "c6e6e8397173ce53fafba0aa053564b57c2d5b5e64cf0c067d34896ce54c4796",
+   "octets": 113,
    "origine": [
     "village en tuiles"
    ],
@@ -9738,8 +9738,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/souche.png",
-   "sha256": "2e7e18b1683f06426c26f9e9218b2d4cab6a120aa6829b6bb582c075575bab2a",
-   "octets": 608,
+   "sha256": "6e5ad4d3047682e4f6451f6db8a3ab0eba6225783c7906ead36bad288d28da91",
+   "octets": 419,
    "origine": [
     "village en tuiles"
    ],
@@ -9756,8 +9756,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/temple-soigneur.json",
-   "sha256": "59cb08a784089d199e1a2e572f4e245c47bb87b289ae08bc08b574f3b0a711bc",
-   "octets": 319,
+   "sha256": "5334f90ac33750a5b824289fe8b4615632db59d341470807d717c795eb4e437d",
+   "octets": 122,
    "origine": [
     "village en tuiles"
    ],
@@ -9774,8 +9774,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/temple-soigneur.png",
-   "sha256": "b8180f5b6dba3d3d735fc98d9839ef65f91988aa29de395a70703fdcb0aa071d",
-   "octets": 6595,
+   "sha256": "fedc3a06c662ccb518b1fc310be96ca9cd5936c0b3a06df13e44674bdc12654a",
+   "octets": 2832,
    "origine": [
     "village en tuiles"
    ],
@@ -9792,8 +9792,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/tonneau.json",
-   "sha256": "6e248fa5b1e2aa7e235bc0518a8bb1df777a16e4defd530adf344c22aed3648c",
-   "octets": 303,
+   "sha256": "b5bc0805b7386122e151c68345680275ef42c477bf7f126d0dae8504fbced50e",
+   "octets": 114,
    "origine": [
     "village en tuiles"
    ],
@@ -9810,8 +9810,8 @@
   },
   {
    "fichier": "public/assets/cartes/village/tonneau.png",
-   "sha256": "c06694377a3278b10683cbe28aaf11ecdcc6339db66d0468b68b651207bf1ccc",
-   "octets": 695,
+   "sha256": "478623379b500d8a97b37673cff2a5a22edc8f1352e45152ac424568b783aca7",
+   "octets": 450,
    "origine": [
     "village en tuiles"
    ],

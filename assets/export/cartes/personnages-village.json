@@ -16,7 +16,7 @@
     },
     "sprite-e04-heros-borin-face": {
       "frame": {
-        "x": 42,
+        "x": 19,
         "y": 0,
         "w": 21,
         "h": 24
@@ -30,7 +30,7 @@
     },
     "sprite-e04-heros-lila-dos": {
       "frame": {
-        "x": 84,
+        "x": 40,
         "y": 0,
         "w": 19,
         "h": 24
@@ -44,7 +44,7 @@
     },
     "sprite-e04-heros-lila-face": {
       "frame": {
-        "x": 126,
+        "x": 59,
         "y": 0,
         "w": 17,
         "h": 24
@@ -58,7 +58,7 @@
     },
     "sprite-e04-heros-nox-dos": {
       "frame": {
-        "x": 168,
+        "x": 76,
         "y": 0,
         "w": 17,
         "h": 24
@@ -72,7 +72,7 @@
     },
     "sprite-e04-heros-nox-face": {
       "frame": {
-        "x": 210,
+        "x": 93,
         "y": 0,
         "w": 18,
         "h": 24
@@ -86,8 +86,8 @@
     },
     "sprite-e04-heros-pestouille-attaque-a": {
       "frame": {
-        "x": 252,
-        "y": 0,
+        "x": 0,
+        "y": 312,
         "w": 22,
         "h": 20
       },
@@ -100,8 +100,8 @@
     },
     "sprite-e04-heros-pestouille-attaque-b": {
       "frame": {
-        "x": 294,
-        "y": 0,
+        "x": 22,
+        "y": 312,
         "w": 22,
         "h": 20
       },
@@ -114,8 +114,8 @@
     },
     "sprite-e04-heros-pestouille-attaque-c": {
       "frame": {
-        "x": 336,
-        "y": 0,
+        "x": 44,
+        "y": 312,
         "w": 23,
         "h": 20
       },
@@ -128,8 +128,8 @@
     },
     "sprite-e04-heros-pestouille-course-a": {
       "frame": {
-        "x": 378,
-        "y": 0,
+        "x": 67,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -142,8 +142,8 @@
     },
     "sprite-e04-heros-pestouille-course-b": {
       "frame": {
-        "x": 420,
-        "y": 0,
+        "x": 88,
+        "y": 312,
         "w": 20,
         "h": 20
       },
@@ -156,8 +156,8 @@
     },
     "sprite-e04-heros-pestouille-course-c": {
       "frame": {
-        "x": 462,
-        "y": 0,
+        "x": 108,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -170,8 +170,8 @@
     },
     "sprite-e04-heros-pestouille-course-d": {
       "frame": {
-        "x": 0,
-        "y": 26,
+        "x": 129,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -184,8 +184,8 @@
     },
     "sprite-e04-heros-pestouille-course-e": {
       "frame": {
-        "x": 42,
-        "y": 26,
+        "x": 150,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -198,8 +198,8 @@
     },
     "sprite-e04-heros-pestouille-dos": {
       "frame": {
-        "x": 84,
-        "y": 26,
+        "x": 171,
+        "y": 312,
         "w": 15,
         "h": 20
       },
@@ -212,8 +212,8 @@
     },
     "sprite-e04-heros-pestouille-face": {
       "frame": {
-        "x": 126,
-        "y": 26,
+        "x": 186,
+        "y": 312,
         "w": 19,
         "h": 20
       },
@@ -226,8 +226,8 @@
     },
     "sprite-e04-heros-pestouille-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 26,
+        "x": 205,
+        "y": 312,
         "w": 22,
         "h": 20
       },
@@ -240,8 +240,8 @@
     },
     "sprite-e04-heros-pestouille-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 26,
+        "x": 227,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -254,8 +254,8 @@
     },
     "sprite-e04-heros-pestouille-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 26,
+        "x": 248,
+        "y": 312,
         "w": 22,
         "h": 20
       },
@@ -268,8 +268,8 @@
     },
     "sprite-e04-heros-pestouille-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 26,
+        "x": 270,
+        "y": 312,
         "w": 22,
         "h": 20
       },
@@ -282,8 +282,8 @@
     },
     "sprite-e04-heros-pestouille-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 26,
+        "x": 292,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -296,8 +296,8 @@
     },
     "sprite-e04-heros-pestouille-pose-cote": {
       "frame": {
-        "x": 378,
-        "y": 26,
+        "x": 313,
+        "y": 312,
         "w": 23,
         "h": 20
       },
@@ -310,8 +310,8 @@
     },
     "sprite-e04-heros-pestouille-sommeil": {
       "frame": {
-        "x": 420,
-        "y": 26,
+        "x": 336,
+        "y": 312,
         "w": 38,
         "h": 20
       },
@@ -324,8 +324,8 @@
     },
     "sprite-e04-heros-pestouille-vol-a": {
       "frame": {
-        "x": 462,
-        "y": 26,
+        "x": 374,
+        "y": 312,
         "w": 29,
         "h": 20
       },
@@ -338,8 +338,8 @@
     },
     "sprite-e04-heros-pestouille-vol-b": {
       "frame": {
-        "x": 0,
-        "y": 52,
+        "x": 403,
+        "y": 312,
         "w": 23,
         "h": 20
       },
@@ -352,8 +352,8 @@
     },
     "sprite-m01-heros-borin-cote-a": {
       "frame": {
-        "x": 42,
-        "y": 52,
+        "x": 111,
+        "y": 0,
         "w": 25,
         "h": 24
       },
@@ -366,8 +366,8 @@
     },
     "sprite-m01-heros-borin-cote-b": {
       "frame": {
-        "x": 84,
-        "y": 52,
+        "x": 136,
+        "y": 0,
         "w": 21,
         "h": 24
       },
@@ -380,8 +380,8 @@
     },
     "sprite-m01-heros-borin-cote-c": {
       "frame": {
-        "x": 126,
-        "y": 52,
+        "x": 157,
+        "y": 0,
         "w": 32,
         "h": 24
       },
@@ -394,8 +394,8 @@
     },
     "sprite-m01-heros-borin-cote-d": {
       "frame": {
-        "x": 168,
-        "y": 52,
+        "x": 189,
+        "y": 0,
         "w": 21,
         "h": 24
       },
@@ -409,7 +409,7 @@
     "sprite-m01-heros-borin-cote-e": {
       "frame": {
         "x": 210,
-        "y": 52,
+        "y": 0,
         "w": 22,
         "h": 24
       },
@@ -422,8 +422,8 @@
     },
     "sprite-m01-heros-lila-cote-a": {
       "frame": {
-        "x": 252,
-        "y": 52,
+        "x": 232,
+        "y": 0,
         "w": 24,
         "h": 24
       },
@@ -436,8 +436,8 @@
     },
     "sprite-m01-heros-lila-cote-b": {
       "frame": {
-        "x": 294,
-        "y": 52,
+        "x": 256,
+        "y": 0,
         "w": 22,
         "h": 24
       },
@@ -450,8 +450,8 @@
     },
     "sprite-m01-heros-lila-cote-c": {
       "frame": {
-        "x": 336,
-        "y": 52,
+        "x": 278,
+        "y": 0,
         "w": 24,
         "h": 24
       },
@@ -464,8 +464,8 @@
     },
     "sprite-m01-heros-lila-cote-d": {
       "frame": {
-        "x": 378,
-        "y": 52,
+        "x": 302,
+        "y": 0,
         "w": 22,
         "h": 24
       },
@@ -478,8 +478,8 @@
     },
     "sprite-m01-heros-lila-cote-e": {
       "frame": {
-        "x": 420,
-        "y": 52,
+        "x": 324,
+        "y": 0,
         "w": 24,
         "h": 24
       },
@@ -492,8 +492,8 @@
     },
     "sprite-m01-heros-lila-cote-f": {
       "frame": {
-        "x": 462,
-        "y": 52,
+        "x": 348,
+        "y": 0,
         "w": 21,
         "h": 24
       },
@@ -506,8 +506,8 @@
     },
     "sprite-m01-heros-nox-cote-a": {
       "frame": {
-        "x": 0,
-        "y": 78,
+        "x": 369,
+        "y": 0,
         "w": 27,
         "h": 24
       },
@@ -520,8 +520,8 @@
     },
     "sprite-m01-heros-nox-cote-b": {
       "frame": {
-        "x": 42,
-        "y": 78,
+        "x": 396,
+        "y": 0,
         "w": 25,
         "h": 24
       },
@@ -534,8 +534,8 @@
     },
     "sprite-m01-heros-nox-cote-c": {
       "frame": {
-        "x": 84,
-        "y": 78,
+        "x": 421,
+        "y": 0,
         "w": 25,
         "h": 24
       },
@@ -548,8 +548,8 @@
     },
     "sprite-m01-heros-nox-cote-d": {
       "frame": {
-        "x": 126,
-        "y": 78,
+        "x": 446,
+        "y": 0,
         "w": 29,
         "h": 24
       },
@@ -562,8 +562,8 @@
     },
     "sprite-m01-heros-nox-cote-e": {
       "frame": {
-        "x": 168,
-        "y": 78,
+        "x": 475,
+        "y": 0,
         "w": 28,
         "h": 24
       },
@@ -576,8 +576,8 @@
     },
     "sprite-m01-heros-nox-cote-f": {
       "frame": {
-        "x": 210,
-        "y": 78,
+        "x": 0,
+        "y": 24,
         "w": 27,
         "h": 24
       },
@@ -590,8 +590,8 @@
     },
     "sprite-m01-heros-pestouille-cote-a": {
       "frame": {
-        "x": 252,
-        "y": 78,
+        "x": 426,
+        "y": 312,
         "w": 24,
         "h": 20
       },
@@ -604,8 +604,8 @@
     },
     "sprite-m01-heros-pestouille-cote-b": {
       "frame": {
-        "x": 294,
-        "y": 78,
+        "x": 450,
+        "y": 312,
         "w": 22,
         "h": 20
       },
@@ -618,8 +618,8 @@
     },
     "sprite-m01-heros-pestouille-cote-c": {
       "frame": {
-        "x": 336,
-        "y": 78,
+        "x": 472,
+        "y": 312,
         "w": 21,
         "h": 20
       },
@@ -632,8 +632,8 @@
     },
     "sprite-m01-heros-pestouille-cote-d": {
       "frame": {
-        "x": 378,
-        "y": 78,
+        "x": 0,
+        "y": 332,
         "w": 21,
         "h": 20
       },
@@ -646,8 +646,8 @@
     },
     "sprite-m01-heros-pestouille-cote-e": {
       "frame": {
-        "x": 420,
-        "y": 78,
+        "x": 21,
+        "y": 332,
         "w": 21,
         "h": 20
       },
@@ -660,8 +660,8 @@
     },
     "sprite-m01-heros-pestouille-cote-f": {
       "frame": {
-        "x": 462,
-        "y": 78,
+        "x": 42,
+        "y": 332,
         "w": 22,
         "h": 20
       },
@@ -674,8 +674,8 @@
     },
     "sprite-p02-pestouille-pestouille-attaque-a": {
       "frame": {
-        "x": 0,
-        "y": 104,
+        "x": 64,
+        "y": 332,
         "w": 18,
         "h": 20
       },
@@ -688,8 +688,8 @@
     },
     "sprite-p02-pestouille-pestouille-attaque-b": {
       "frame": {
-        "x": 42,
-        "y": 104,
+        "x": 82,
+        "y": 332,
         "w": 19,
         "h": 20
       },
@@ -702,8 +702,8 @@
     },
     "sprite-p02-pestouille-pestouille-attaque-c": {
       "frame": {
-        "x": 84,
-        "y": 104,
+        "x": 101,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -716,8 +716,8 @@
     },
     "sprite-p02-pestouille-pestouille-course-a": {
       "frame": {
-        "x": 126,
-        "y": 104,
+        "x": 121,
+        "y": 332,
         "w": 21,
         "h": 20
       },
@@ -730,8 +730,8 @@
     },
     "sprite-p02-pestouille-pestouille-course-b": {
       "frame": {
-        "x": 168,
-        "y": 104,
+        "x": 142,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -744,8 +744,8 @@
     },
     "sprite-p02-pestouille-pestouille-course-c": {
       "frame": {
-        "x": 210,
-        "y": 104,
+        "x": 162,
+        "y": 332,
         "w": 19,
         "h": 20
       },
@@ -758,8 +758,8 @@
     },
     "sprite-p02-pestouille-pestouille-course-d": {
       "frame": {
-        "x": 252,
-        "y": 104,
+        "x": 181,
+        "y": 332,
         "w": 21,
         "h": 20
       },
@@ -772,8 +772,8 @@
     },
     "sprite-p02-pestouille-pestouille-degats-a": {
       "frame": {
-        "x": 294,
-        "y": 104,
+        "x": 202,
+        "y": 332,
         "w": 16,
         "h": 20
       },
@@ -786,8 +786,8 @@
     },
     "sprite-p02-pestouille-pestouille-degats-b": {
       "frame": {
-        "x": 336,
-        "y": 104,
+        "x": 218,
+        "y": 332,
         "w": 17,
         "h": 20
       },
@@ -800,8 +800,8 @@
     },
     "sprite-p02-pestouille-pestouille-expression-bouderie": {
       "frame": {
-        "x": 378,
-        "y": 104,
+        "x": 235,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -814,8 +814,8 @@
     },
     "sprite-p02-pestouille-pestouille-expression-colere": {
       "frame": {
-        "x": 420,
-        "y": 104,
+        "x": 255,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -828,8 +828,8 @@
     },
     "sprite-p02-pestouille-pestouille-expression-joie": {
       "frame": {
-        "x": 462,
-        "y": 104,
+        "x": 275,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -842,8 +842,8 @@
     },
     "sprite-p02-pestouille-pestouille-expression-mefiance": {
       "frame": {
-        "x": 0,
-        "y": 130,
+        "x": 295,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -856,8 +856,8 @@
     },
     "sprite-p02-pestouille-pestouille-expression-sommeil": {
       "frame": {
-        "x": 42,
-        "y": 130,
+        "x": 315,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -870,8 +870,8 @@
     },
     "sprite-p02-pestouille-pestouille-expression-surprise": {
       "frame": {
-        "x": 84,
-        "y": 130,
+        "x": 335,
+        "y": 332,
         "w": 20,
         "h": 20
       },
@@ -884,8 +884,8 @@
     },
     "sprite-p02-pestouille-pestouille-marche-a": {
       "frame": {
-        "x": 126,
-        "y": 130,
+        "x": 355,
+        "y": 332,
         "w": 17,
         "h": 20
       },
@@ -898,8 +898,8 @@
     },
     "sprite-p02-pestouille-pestouille-marche-b": {
       "frame": {
-        "x": 168,
-        "y": 130,
+        "x": 372,
+        "y": 332,
         "w": 17,
         "h": 20
       },
@@ -912,8 +912,8 @@
     },
     "sprite-p02-pestouille-pestouille-marche-c": {
       "frame": {
-        "x": 210,
-        "y": 130,
+        "x": 389,
+        "y": 332,
         "w": 16,
         "h": 20
       },
@@ -926,8 +926,8 @@
     },
     "sprite-p02-pestouille-pestouille-marche-d": {
       "frame": {
-        "x": 252,
-        "y": 130,
+        "x": 405,
+        "y": 332,
         "w": 17,
         "h": 20
       },
@@ -940,8 +940,8 @@
     },
     "sprite-p02-pestouille-pestouille-repos-a": {
       "frame": {
-        "x": 294,
-        "y": 130,
+        "x": 422,
+        "y": 332,
         "w": 30,
         "h": 20
       },
@@ -954,8 +954,8 @@
     },
     "sprite-p02-pestouille-pestouille-repos-b": {
       "frame": {
-        "x": 336,
-        "y": 130,
+        "x": 452,
+        "y": 332,
         "w": 35,
         "h": 20
       },
@@ -968,8 +968,8 @@
     },
     "sprite-p02-pestouille-pestouille-souffle": {
       "frame": {
-        "x": 378,
-        "y": 130,
+        "x": 487,
+        "y": 332,
         "w": 21,
         "h": 20
       },
@@ -982,8 +982,8 @@
     },
     "sprite-p02-pestouille-pestouille-victoire-a": {
       "frame": {
-        "x": 420,
-        "y": 130,
+        "x": 0,
+        "y": 352,
         "w": 20,
         "h": 20
       },
@@ -996,8 +996,8 @@
     },
     "sprite-p02-pestouille-pestouille-victoire-b": {
       "frame": {
-        "x": 462,
-        "y": 130,
+        "x": 20,
+        "y": 352,
         "w": 17,
         "h": 20
       },
@@ -1010,8 +1010,8 @@
     },
     "sprite-p02-pestouille-pestouille-vol-a": {
       "frame": {
-        "x": 0,
-        "y": 156,
+        "x": 37,
+        "y": 352,
         "w": 23,
         "h": 20
       },
@@ -1024,8 +1024,8 @@
     },
     "sprite-p02-pestouille-pestouille-vol-b": {
       "frame": {
-        "x": 42,
-        "y": 156,
+        "x": 60,
+        "y": 352,
         "w": 20,
         "h": 20
       },
@@ -1038,8 +1038,8 @@
     },
     "sprite-p02-pestouille-pestouille-vol-c": {
       "frame": {
-        "x": 84,
-        "y": 156,
+        "x": 80,
+        "y": 352,
         "w": 25,
         "h": 20
       },
@@ -1052,8 +1052,8 @@
     },
     "sprite-pestouille-east-pestouille-east-attack-a": {
       "frame": {
-        "x": 126,
-        "y": 156,
+        "x": 105,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1066,8 +1066,8 @@
     },
     "sprite-pestouille-east-pestouille-east-attack-b": {
       "frame": {
-        "x": 168,
-        "y": 156,
+        "x": 127,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1080,8 +1080,8 @@
     },
     "sprite-pestouille-east-pestouille-east-attack-c": {
       "frame": {
-        "x": 210,
-        "y": 156,
+        "x": 149,
+        "y": 352,
         "w": 23,
         "h": 20
       },
@@ -1094,8 +1094,8 @@
     },
     "sprite-pestouille-east-pestouille-east-attack-d": {
       "frame": {
-        "x": 252,
-        "y": 156,
+        "x": 172,
+        "y": 352,
         "w": 26,
         "h": 20
       },
@@ -1108,8 +1108,8 @@
     },
     "sprite-pestouille-east-pestouille-east-attack-e": {
       "frame": {
-        "x": 294,
-        "y": 156,
+        "x": 198,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1122,8 +1122,8 @@
     },
     "sprite-pestouille-east-pestouille-east-attack-f": {
       "frame": {
-        "x": 336,
-        "y": 156,
+        "x": 220,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1136,8 +1136,8 @@
     },
     "sprite-pestouille-east-pestouille-east-hurt-a": {
       "frame": {
-        "x": 378,
-        "y": 156,
+        "x": 242,
+        "y": 352,
         "w": 23,
         "h": 20
       },
@@ -1150,8 +1150,8 @@
     },
     "sprite-pestouille-east-pestouille-east-hurt-b": {
       "frame": {
-        "x": 420,
-        "y": 156,
+        "x": 265,
+        "y": 352,
         "w": 21,
         "h": 20
       },
@@ -1164,8 +1164,8 @@
     },
     "sprite-pestouille-east-pestouille-east-hurt-c": {
       "frame": {
-        "x": 462,
-        "y": 156,
+        "x": 286,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1178,8 +1178,8 @@
     },
     "sprite-pestouille-east-pestouille-east-idle-a": {
       "frame": {
-        "x": 0,
-        "y": 182,
+        "x": 308,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1192,8 +1192,8 @@
     },
     "sprite-pestouille-east-pestouille-east-idle-b": {
       "frame": {
-        "x": 42,
-        "y": 182,
+        "x": 330,
+        "y": 352,
         "w": 21,
         "h": 20
       },
@@ -1206,8 +1206,8 @@
     },
     "sprite-pestouille-east-pestouille-east-idle-c": {
       "frame": {
-        "x": 84,
-        "y": 182,
+        "x": 351,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1220,8 +1220,8 @@
     },
     "sprite-pestouille-east-pestouille-east-idle-d": {
       "frame": {
-        "x": 126,
-        "y": 182,
+        "x": 373,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1234,8 +1234,8 @@
     },
     "sprite-pestouille-east-pestouille-east-walk-a": {
       "frame": {
-        "x": 168,
-        "y": 182,
+        "x": 395,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1248,8 +1248,8 @@
     },
     "sprite-pestouille-east-pestouille-east-walk-b": {
       "frame": {
-        "x": 210,
-        "y": 182,
+        "x": 417,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1262,8 +1262,8 @@
     },
     "sprite-pestouille-east-pestouille-east-walk-c": {
       "frame": {
-        "x": 252,
-        "y": 182,
+        "x": 439,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1276,8 +1276,8 @@
     },
     "sprite-pestouille-east-pestouille-east-walk-d": {
       "frame": {
-        "x": 294,
-        "y": 182,
+        "x": 461,
+        "y": 352,
         "w": 22,
         "h": 20
       },
@@ -1290,8 +1290,8 @@
     },
     "sprite-pestouille-east-pestouille-east-walk-e": {
       "frame": {
-        "x": 336,
-        "y": 182,
+        "x": 483,
+        "y": 352,
         "w": 21,
         "h": 20
       },
@@ -1304,8 +1304,8 @@
     },
     "sprite-pestouille-east-pestouille-east-walk-f": {
       "frame": {
-        "x": 378,
-        "y": 182,
+        "x": 0,
+        "y": 372,
         "w": 21,
         "h": 20
       },
@@ -1318,8 +1318,8 @@
     },
     "sprite-pestouille-north-pestouille-north-attack-a": {
       "frame": {
-        "x": 420,
-        "y": 182,
+        "x": 21,
+        "y": 372,
         "w": 17,
         "h": 20
       },
@@ -1332,8 +1332,8 @@
     },
     "sprite-pestouille-north-pestouille-north-attack-b": {
       "frame": {
-        "x": 462,
-        "y": 182,
+        "x": 38,
+        "y": 372,
         "w": 19,
         "h": 20
       },
@@ -1346,8 +1346,8 @@
     },
     "sprite-pestouille-north-pestouille-north-attack-c": {
       "frame": {
-        "x": 0,
-        "y": 208,
+        "x": 57,
+        "y": 372,
         "w": 21,
         "h": 20
       },
@@ -1360,8 +1360,8 @@
     },
     "sprite-pestouille-north-pestouille-north-attack-d": {
       "frame": {
-        "x": 42,
-        "y": 208,
+        "x": 78,
+        "y": 372,
         "w": 18,
         "h": 20
       },
@@ -1374,8 +1374,8 @@
     },
     "sprite-pestouille-north-pestouille-north-attack-e": {
       "frame": {
-        "x": 84,
-        "y": 208,
+        "x": 96,
+        "y": 372,
         "w": 17,
         "h": 20
       },
@@ -1388,8 +1388,8 @@
     },
     "sprite-pestouille-north-pestouille-north-attack-f": {
       "frame": {
-        "x": 126,
-        "y": 208,
+        "x": 113,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1402,8 +1402,8 @@
     },
     "sprite-pestouille-north-pestouille-north-hurt-a": {
       "frame": {
-        "x": 168,
-        "y": 208,
+        "x": 129,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1416,8 +1416,8 @@
     },
     "sprite-pestouille-north-pestouille-north-hurt-b": {
       "frame": {
-        "x": 210,
-        "y": 208,
+        "x": 145,
+        "y": 372,
         "w": 18,
         "h": 20
       },
@@ -1430,8 +1430,8 @@
     },
     "sprite-pestouille-north-pestouille-north-hurt-c": {
       "frame": {
-        "x": 252,
-        "y": 208,
+        "x": 163,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1444,8 +1444,8 @@
     },
     "sprite-pestouille-north-pestouille-north-idle-a": {
       "frame": {
-        "x": 294,
-        "y": 208,
+        "x": 179,
+        "y": 372,
         "w": 17,
         "h": 20
       },
@@ -1458,8 +1458,8 @@
     },
     "sprite-pestouille-north-pestouille-north-idle-b": {
       "frame": {
-        "x": 336,
-        "y": 208,
+        "x": 196,
+        "y": 372,
         "w": 15,
         "h": 20
       },
@@ -1472,8 +1472,8 @@
     },
     "sprite-pestouille-north-pestouille-north-idle-c": {
       "frame": {
-        "x": 378,
-        "y": 208,
+        "x": 211,
+        "y": 372,
         "w": 17,
         "h": 20
       },
@@ -1486,8 +1486,8 @@
     },
     "sprite-pestouille-north-pestouille-north-idle-d": {
       "frame": {
-        "x": 420,
-        "y": 208,
+        "x": 228,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1500,8 +1500,8 @@
     },
     "sprite-pestouille-north-pestouille-north-walk-a": {
       "frame": {
-        "x": 462,
-        "y": 208,
+        "x": 244,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1514,8 +1514,8 @@
     },
     "sprite-pestouille-north-pestouille-north-walk-b": {
       "frame": {
-        "x": 0,
-        "y": 234,
+        "x": 260,
+        "y": 372,
         "w": 17,
         "h": 20
       },
@@ -1528,8 +1528,8 @@
     },
     "sprite-pestouille-north-pestouille-north-walk-c": {
       "frame": {
-        "x": 42,
-        "y": 234,
+        "x": 277,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1542,8 +1542,8 @@
     },
     "sprite-pestouille-north-pestouille-north-walk-d": {
       "frame": {
-        "x": 84,
-        "y": 234,
+        "x": 293,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1556,8 +1556,8 @@
     },
     "sprite-pestouille-north-pestouille-north-walk-e": {
       "frame": {
-        "x": 126,
-        "y": 234,
+        "x": 309,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1570,8 +1570,8 @@
     },
     "sprite-pestouille-north-pestouille-north-walk-f": {
       "frame": {
-        "x": 168,
-        "y": 234,
+        "x": 325,
+        "y": 372,
         "w": 16,
         "h": 20
       },
@@ -1584,8 +1584,8 @@
     },
     "sprite-pestouille-south-pestouille-south-attack-a": {
       "frame": {
-        "x": 210,
-        "y": 234,
+        "x": 341,
+        "y": 372,
         "w": 18,
         "h": 20
       },
@@ -1598,8 +1598,8 @@
     },
     "sprite-pestouille-south-pestouille-south-attack-b": {
       "frame": {
-        "x": 252,
-        "y": 234,
+        "x": 359,
+        "y": 372,
         "w": 20,
         "h": 20
       },
@@ -1612,8 +1612,8 @@
     },
     "sprite-pestouille-south-pestouille-south-attack-c": {
       "frame": {
-        "x": 294,
-        "y": 234,
+        "x": 379,
+        "y": 372,
         "w": 20,
         "h": 20
       },
@@ -1626,8 +1626,8 @@
     },
     "sprite-pestouille-south-pestouille-south-attack-d": {
       "frame": {
-        "x": 336,
-        "y": 234,
+        "x": 399,
+        "y": 372,
         "w": 21,
         "h": 20
       },
@@ -1640,8 +1640,8 @@
     },
     "sprite-pestouille-south-pestouille-south-attack-e": {
       "frame": {
-        "x": 378,
-        "y": 234,
+        "x": 420,
+        "y": 372,
         "w": 18,
         "h": 20
       },
@@ -1654,8 +1654,8 @@
     },
     "sprite-pestouille-south-pestouille-south-attack-f": {
       "frame": {
-        "x": 420,
-        "y": 234,
+        "x": 438,
+        "y": 372,
         "w": 18,
         "h": 20
       },
@@ -1668,8 +1668,8 @@
     },
     "sprite-pestouille-south-pestouille-south-hurt-a": {
       "frame": {
-        "x": 462,
-        "y": 234,
+        "x": 456,
+        "y": 372,
         "w": 20,
         "h": 20
       },
@@ -1682,8 +1682,8 @@
     },
     "sprite-pestouille-south-pestouille-south-hurt-b": {
       "frame": {
-        "x": 0,
-        "y": 260,
+        "x": 476,
+        "y": 372,
         "w": 23,
         "h": 20
       },
@@ -1696,8 +1696,8 @@
     },
     "sprite-pestouille-south-pestouille-south-hurt-c": {
       "frame": {
-        "x": 42,
-        "y": 260,
+        "x": 0,
+        "y": 392,
         "w": 19,
         "h": 20
       },
@@ -1710,8 +1710,8 @@
     },
     "sprite-pestouille-south-pestouille-south-idle-a": {
       "frame": {
-        "x": 84,
-        "y": 260,
+        "x": 19,
+        "y": 392,
         "w": 19,
         "h": 20
       },
@@ -1724,8 +1724,8 @@
     },
     "sprite-pestouille-south-pestouille-south-idle-b": {
       "frame": {
-        "x": 126,
-        "y": 260,
+        "x": 38,
+        "y": 392,
         "w": 19,
         "h": 20
       },
@@ -1738,8 +1738,8 @@
     },
     "sprite-pestouille-south-pestouille-south-idle-c": {
       "frame": {
-        "x": 168,
-        "y": 260,
+        "x": 57,
+        "y": 392,
         "w": 19,
         "h": 20
       },
@@ -1752,8 +1752,8 @@
     },
     "sprite-pestouille-south-pestouille-south-idle-d": {
       "frame": {
-        "x": 210,
-        "y": 260,
+        "x": 76,
+        "y": 392,
         "w": 19,
         "h": 20
       },
@@ -1766,8 +1766,8 @@
     },
     "sprite-pestouille-south-pestouille-south-walk-a": {
       "frame": {
-        "x": 252,
-        "y": 260,
+        "x": 95,
+        "y": 392,
         "w": 17,
         "h": 20
       },
@@ -1780,8 +1780,8 @@
     },
     "sprite-pestouille-south-pestouille-south-walk-b": {
       "frame": {
-        "x": 294,
-        "y": 260,
+        "x": 112,
+        "y": 392,
         "w": 17,
         "h": 20
       },
@@ -1794,8 +1794,8 @@
     },
     "sprite-pestouille-south-pestouille-south-walk-c": {
       "frame": {
-        "x": 336,
-        "y": 260,
+        "x": 129,
+        "y": 392,
         "w": 17,
         "h": 20
       },
@@ -1808,8 +1808,8 @@
     },
     "sprite-pestouille-south-pestouille-south-walk-d": {
       "frame": {
-        "x": 378,
-        "y": 260,
+        "x": 146,
+        "y": 392,
         "w": 17,
         "h": 20
       },
@@ -1822,8 +1822,8 @@
     },
     "sprite-pestouille-south-pestouille-south-walk-e": {
       "frame": {
-        "x": 420,
-        "y": 260,
+        "x": 163,
+        "y": 392,
         "w": 18,
         "h": 20
       },
@@ -1836,8 +1836,8 @@
     },
     "sprite-pestouille-south-pestouille-south-walk-f": {
       "frame": {
-        "x": 462,
-        "y": 260,
+        "x": 181,
+        "y": 392,
         "w": 17,
         "h": 20
       },
@@ -1850,8 +1850,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 286,
+        "x": 27,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -1864,8 +1864,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 286,
+        "x": 45,
+        "y": 24,
         "w": 16,
         "h": 24
       },
@@ -1878,8 +1878,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 286,
+        "x": 61,
+        "y": 24,
         "w": 16,
         "h": 24
       },
@@ -1892,8 +1892,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 286,
+        "x": 77,
+        "y": 24,
         "w": 16,
         "h": 24
       },
@@ -1906,8 +1906,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 286,
+        "x": 93,
+        "y": 24,
         "w": 17,
         "h": 24
       },
@@ -1920,8 +1920,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 286,
+        "x": 110,
+        "y": 24,
         "w": 16,
         "h": 24
       },
@@ -1934,8 +1934,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 286,
+        "x": 126,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -1948,8 +1948,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 286,
+        "x": 144,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -1962,8 +1962,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 286,
+        "x": 162,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -1976,8 +1976,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 286,
+        "x": 180,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -1990,8 +1990,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 286,
+        "x": 198,
+        "y": 24,
         "w": 20,
         "h": 24
       },
@@ -2004,8 +2004,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 286,
+        "x": 218,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2018,8 +2018,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 312,
+        "x": 237,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -2032,8 +2032,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 312,
+        "x": 255,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2046,8 +2046,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 312,
+        "x": 274,
+        "y": 24,
         "w": 18,
         "h": 24
       },
@@ -2060,8 +2060,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 312,
+        "x": 292,
+        "y": 24,
         "w": 17,
         "h": 24
       },
@@ -2074,8 +2074,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 312,
+        "x": 309,
+        "y": 24,
         "w": 20,
         "h": 24
       },
@@ -2088,8 +2088,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 312,
+        "x": 329,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2102,8 +2102,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 312,
+        "x": 348,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2116,8 +2116,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 312,
+        "x": 367,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2130,8 +2130,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 312,
+        "x": 386,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2144,8 +2144,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 312,
+        "x": 405,
+        "y": 24,
         "w": 16,
         "h": 24
       },
@@ -2158,8 +2158,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 312,
+        "x": 421,
+        "y": 24,
         "w": 17,
         "h": 24
       },
@@ -2172,8 +2172,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 312,
+        "x": 438,
+        "y": 24,
         "w": 17,
         "h": 24
       },
@@ -2186,8 +2186,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 338,
+        "x": 455,
+        "y": 24,
         "w": 17,
         "h": 24
       },
@@ -2200,8 +2200,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 338,
+        "x": 472,
+        "y": 24,
         "w": 20,
         "h": 24
       },
@@ -2214,8 +2214,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 338,
+        "x": 492,
+        "y": 24,
         "w": 19,
         "h": 24
       },
@@ -2228,8 +2228,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 338,
+        "x": 0,
+        "y": 48,
         "w": 19,
         "h": 24
       },
@@ -2242,8 +2242,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 338,
+        "x": 19,
+        "y": 48,
         "w": 18,
         "h": 24
       },
@@ -2256,8 +2256,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 338,
+        "x": 37,
+        "y": 48,
         "w": 19,
         "h": 24
       },
@@ -2270,8 +2270,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 338,
+        "x": 56,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2284,8 +2284,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 338,
+        "x": 72,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2298,8 +2298,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 338,
+        "x": 88,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2312,8 +2312,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 338,
+        "x": 104,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2326,8 +2326,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 338,
+        "x": 120,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2340,8 +2340,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 338,
+        "x": 136,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2354,8 +2354,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 364,
+        "x": 152,
+        "y": 48,
         "w": 18,
         "h": 24
       },
@@ -2368,8 +2368,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 364,
+        "x": 170,
+        "y": 48,
         "w": 17,
         "h": 24
       },
@@ -2382,8 +2382,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 364,
+        "x": 187,
+        "y": 48,
         "w": 17,
         "h": 24
       },
@@ -2396,8 +2396,8 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 364,
+        "x": 204,
+        "y": 48,
         "w": 17,
         "h": 24
       },
@@ -2410,8 +2410,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 364,
+        "x": 221,
+        "y": 48,
         "w": 19,
         "h": 24
       },
@@ -2424,8 +2424,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 364,
+        "x": 240,
+        "y": 48,
         "w": 15,
         "h": 24
       },
@@ -2438,8 +2438,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 364,
+        "x": 255,
+        "y": 48,
         "w": 15,
         "h": 24
       },
@@ -2452,8 +2452,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 364,
+        "x": 270,
+        "y": 48,
         "w": 15,
         "h": 24
       },
@@ -2466,8 +2466,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 364,
+        "x": 285,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2480,8 +2480,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 364,
+        "x": 301,
+        "y": 48,
         "w": 19,
         "h": 24
       },
@@ -2494,8 +2494,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 364,
+        "x": 320,
+        "y": 48,
         "w": 20,
         "h": 24
       },
@@ -2508,8 +2508,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 364,
+        "x": 340,
+        "y": 48,
         "w": 19,
         "h": 24
       },
@@ -2522,8 +2522,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 390,
+        "x": 359,
+        "y": 48,
         "w": 19,
         "h": 24
       },
@@ -2536,8 +2536,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 390,
+        "x": 378,
+        "y": 48,
         "w": 20,
         "h": 24
       },
@@ -2550,8 +2550,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 390,
+        "x": 398,
+        "y": 48,
         "w": 18,
         "h": 24
       },
@@ -2564,8 +2564,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 390,
+        "x": 416,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2578,8 +2578,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 390,
+        "x": 432,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2592,8 +2592,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 390,
+        "x": 448,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2606,8 +2606,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 390,
+        "x": 464,
+        "y": 48,
         "w": 16,
         "h": 24
       },
@@ -2620,8 +2620,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 390,
+        "x": 480,
+        "y": 48,
         "w": 18,
         "h": 24
       },
@@ -2634,8 +2634,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 390,
+        "x": 0,
+        "y": 72,
         "w": 20,
         "h": 24
       },
@@ -2648,8 +2648,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 390,
+        "x": 20,
+        "y": 72,
         "w": 21,
         "h": 24
       },
@@ -2662,8 +2662,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 390,
+        "x": 41,
+        "y": 72,
         "w": 17,
         "h": 24
       },
@@ -2676,8 +2676,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 390,
+        "x": 58,
+        "y": 72,
         "w": 20,
         "h": 24
       },
@@ -2690,8 +2690,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 416,
+        "x": 78,
+        "y": 72,
         "w": 18,
         "h": 24
       },
@@ -2704,8 +2704,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 416,
+        "x": 96,
+        "y": 72,
         "w": 16,
         "h": 24
       },
@@ -2718,8 +2718,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 416,
+        "x": 112,
+        "y": 72,
         "w": 16,
         "h": 24
       },
@@ -2732,8 +2732,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 416,
+        "x": 128,
+        "y": 72,
         "w": 16,
         "h": 24
       },
@@ -2746,8 +2746,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 416,
+        "x": 144,
+        "y": 72,
         "w": 16,
         "h": 24
       },
@@ -2760,8 +2760,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 416,
+        "x": 160,
+        "y": 72,
         "w": 17,
         "h": 24
       },
@@ -2774,8 +2774,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 416,
+        "x": 177,
+        "y": 72,
         "w": 20,
         "h": 24
       },
@@ -2788,8 +2788,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 416,
+        "x": 197,
+        "y": 72,
         "w": 19,
         "h": 24
       },
@@ -2802,8 +2802,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 416,
+        "x": 216,
+        "y": 72,
         "w": 18,
         "h": 24
       },
@@ -2816,8 +2816,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 416,
+        "x": 234,
+        "y": 72,
         "w": 20,
         "h": 24
       },
@@ -2830,8 +2830,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 416,
+        "x": 254,
+        "y": 72,
         "w": 15,
         "h": 24
       },
@@ -2844,8 +2844,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 416,
+        "x": 269,
+        "y": 72,
         "w": 20,
         "h": 24
       },
@@ -2858,8 +2858,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 442,
+        "x": 289,
+        "y": 72,
         "w": 15,
         "h": 24
       },
@@ -2872,8 +2872,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 442,
+        "x": 304,
+        "y": 72,
         "w": 18,
         "h": 24
       },
@@ -2886,8 +2886,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 442,
+        "x": 322,
+        "y": 72,
         "w": 18,
         "h": 24
       },
@@ -2900,8 +2900,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 442,
+        "x": 340,
+        "y": 72,
         "w": 16,
         "h": 24
       },
@@ -2914,8 +2914,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 442,
+        "x": 356,
+        "y": 72,
         "w": 17,
         "h": 24
       },
@@ -2928,8 +2928,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 442,
+        "x": 373,
+        "y": 72,
         "w": 19,
         "h": 24
       },
@@ -2942,8 +2942,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 442,
+        "x": 392,
+        "y": 72,
         "w": 19,
         "h": 24
       },
@@ -2956,8 +2956,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 442,
+        "x": 411,
+        "y": 72,
         "w": 20,
         "h": 24
       },
@@ -2970,8 +2970,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 442,
+        "x": 198,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -2984,8 +2984,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 442,
+        "x": 208,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -2998,8 +2998,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 442,
+        "x": 218,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3012,8 +3012,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 442,
+        "x": 228,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3026,8 +3026,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 468,
+        "x": 238,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3040,8 +3040,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 468,
+        "x": 248,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3054,8 +3054,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 468,
+        "x": 258,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3068,8 +3068,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 468,
+        "x": 268,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3082,8 +3082,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 468,
+        "x": 278,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3096,8 +3096,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 468,
+        "x": 289,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3110,8 +3110,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 468,
+        "x": 299,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3124,8 +3124,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 468,
+        "x": 310,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3138,8 +3138,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 468,
+        "x": 321,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3152,8 +3152,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 468,
+        "x": 332,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3166,8 +3166,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 468,
+        "x": 342,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3180,8 +3180,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 468,
+        "x": 353,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3194,8 +3194,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 494,
+        "x": 363,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3208,8 +3208,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 494,
+        "x": 374,
+        "y": 392,
         "w": 10,
         "h": 20
       },
@@ -3222,8 +3222,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 494,
+        "x": 384,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3236,8 +3236,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 494,
+        "x": 395,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3250,8 +3250,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 494,
+        "x": 406,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3264,8 +3264,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 494,
+        "x": 417,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3278,8 +3278,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 494,
+        "x": 428,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3292,8 +3292,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 494,
+        "x": 439,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3306,8 +3306,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 494,
+        "x": 450,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3320,8 +3320,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 494,
+        "x": 461,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3334,8 +3334,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 494,
+        "x": 472,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3348,8 +3348,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 494,
+        "x": 483,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3362,8 +3362,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 520,
+        "x": 494,
+        "y": 392,
         "w": 11,
         "h": 20
       },
@@ -3376,8 +3376,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 520,
+        "x": 0,
+        "y": 412,
         "w": 11,
         "h": 20
       },
@@ -3390,8 +3390,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 520,
+        "x": 11,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3404,8 +3404,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 520,
+        "x": 21,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3418,8 +3418,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 520,
+        "x": 31,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3432,8 +3432,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 520,
+        "x": 41,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3446,8 +3446,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 520,
+        "x": 51,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3460,8 +3460,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 520,
+        "x": 61,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3474,8 +3474,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 520,
+        "x": 71,
+        "y": 412,
         "w": 11,
         "h": 20
       },
@@ -3488,8 +3488,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 520,
+        "x": 82,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3502,8 +3502,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 520,
+        "x": 92,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3516,8 +3516,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 520,
+        "x": 102,
+        "y": 412,
         "w": 10,
         "h": 20
       },
@@ -3530,8 +3530,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 546,
+        "x": 431,
+        "y": 72,
         "w": 11,
         "h": 24
       },
@@ -3544,8 +3544,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 546,
+        "x": 442,
+        "y": 72,
         "w": 11,
         "h": 24
       },
@@ -3558,8 +3558,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 546,
+        "x": 453,
+        "y": 72,
         "w": 11,
         "h": 24
       },
@@ -3572,8 +3572,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 546,
+        "x": 464,
+        "y": 72,
         "w": 10,
         "h": 24
       },
@@ -3586,8 +3586,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 546,
+        "x": 474,
+        "y": 72,
         "w": 11,
         "h": 24
       },
@@ -3600,8 +3600,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 546,
+        "x": 485,
+        "y": 72,
         "w": 11,
         "h": 24
       },
@@ -3614,8 +3614,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 546,
+        "x": 496,
+        "y": 72,
         "w": 12,
         "h": 24
       },
@@ -3628,8 +3628,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 546,
+        "x": 0,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -3642,8 +3642,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 546,
+        "x": 11,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -3656,8 +3656,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 546,
+        "x": 22,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -3670,8 +3670,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 546,
+        "x": 33,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3684,8 +3684,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 546,
+        "x": 46,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3698,8 +3698,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 572,
+        "x": 59,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -3712,8 +3712,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 572,
+        "x": 71,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3727,7 +3727,7 @@
     "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-e": {
       "frame": {
         "x": 84,
-        "y": 572,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3740,8 +3740,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 572,
+        "x": 97,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3754,8 +3754,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 572,
+        "x": 110,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3768,8 +3768,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 572,
+        "x": 123,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3782,8 +3782,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 572,
+        "x": 136,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3796,8 +3796,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 572,
+        "x": 149,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3810,8 +3810,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 572,
+        "x": 162,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3824,8 +3824,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 572,
+        "x": 175,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3838,8 +3838,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 572,
+        "x": 188,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -3852,8 +3852,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 572,
+        "x": 200,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3866,8 +3866,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 598,
+        "x": 213,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3880,8 +3880,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 598,
+        "x": 226,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3894,8 +3894,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 598,
+        "x": 239,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3908,8 +3908,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 598,
+        "x": 252,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3922,8 +3922,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 598,
+        "x": 265,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3936,8 +3936,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 598,
+        "x": 278,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -3950,8 +3950,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 598,
+        "x": 291,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -3964,8 +3964,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 598,
+        "x": 302,
+        "y": 96,
         "w": 10,
         "h": 24
       },
@@ -3978,8 +3978,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 598,
+        "x": 312,
+        "y": 96,
         "w": 10,
         "h": 24
       },
@@ -3992,8 +3992,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 598,
+        "x": 322,
+        "y": 96,
         "w": 10,
         "h": 24
       },
@@ -4006,8 +4006,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 598,
+        "x": 332,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -4020,8 +4020,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 598,
+        "x": 343,
+        "y": 96,
         "w": 10,
         "h": 24
       },
@@ -4034,8 +4034,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 624,
+        "x": 353,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -4048,8 +4048,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 624,
+        "x": 364,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -4062,8 +4062,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 624,
+        "x": 375,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -4076,8 +4076,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 624,
+        "x": 386,
+        "y": 96,
         "w": 11,
         "h": 24
       },
@@ -4090,8 +4090,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 624,
+        "x": 397,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -4104,8 +4104,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 624,
+        "x": 409,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -4118,8 +4118,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 624,
+        "x": 422,
+        "y": 96,
         "w": 14,
         "h": 24
       },
@@ -4132,8 +4132,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 624,
+        "x": 436,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -4146,8 +4146,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 624,
+        "x": 448,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -4160,8 +4160,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 624,
+        "x": 460,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -4174,8 +4174,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 624,
+        "x": 472,
+        "y": 96,
         "w": 13,
         "h": 24
       },
@@ -4188,8 +4188,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 624,
+        "x": 485,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -4202,8 +4202,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 650,
+        "x": 497,
+        "y": 96,
         "w": 12,
         "h": 24
       },
@@ -4216,8 +4216,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 650,
+        "x": 0,
+        "y": 120,
         "w": 12,
         "h": 24
       },
@@ -4230,8 +4230,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 650,
+        "x": 12,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4244,8 +4244,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 650,
+        "x": 25,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4258,8 +4258,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 650,
+        "x": 39,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4272,8 +4272,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 650,
+        "x": 54,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4286,8 +4286,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 650,
+        "x": 69,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4300,8 +4300,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 650,
+        "x": 83,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4314,8 +4314,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 650,
+        "x": 96,
+        "y": 120,
         "w": 16,
         "h": 24
       },
@@ -4328,8 +4328,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 650,
+        "x": 112,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4342,8 +4342,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 650,
+        "x": 127,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4356,8 +4356,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 650,
+        "x": 142,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4370,8 +4370,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 676,
+        "x": 156,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4384,8 +4384,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 676,
+        "x": 170,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4398,8 +4398,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 676,
+        "x": 184,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4412,8 +4412,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 676,
+        "x": 199,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4426,8 +4426,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 676,
+        "x": 214,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4440,8 +4440,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 676,
+        "x": 229,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4454,8 +4454,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 676,
+        "x": 244,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4468,8 +4468,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 676,
+        "x": 258,
+        "y": 120,
         "w": 16,
         "h": 24
       },
@@ -4482,8 +4482,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 676,
+        "x": 274,
+        "y": 120,
         "w": 15,
         "h": 24
       },
@@ -4496,8 +4496,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 676,
+        "x": 289,
+        "y": 120,
         "w": 14,
         "h": 24
       },
@@ -4510,8 +4510,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 676,
+        "x": 303,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4524,8 +4524,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 676,
+        "x": 316,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4538,8 +4538,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 702,
+        "x": 329,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4552,8 +4552,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 702,
+        "x": 342,
+        "y": 120,
         "w": 11,
         "h": 24
       },
@@ -4566,8 +4566,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 702,
+        "x": 353,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4580,8 +4580,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 702,
+        "x": 366,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4594,8 +4594,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 702,
+        "x": 379,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4608,8 +4608,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 702,
+        "x": 392,
+        "y": 120,
         "w": 12,
         "h": 24
       },
@@ -4622,8 +4622,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 702,
+        "x": 404,
+        "y": 120,
         "w": 12,
         "h": 24
       },
@@ -4636,8 +4636,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 702,
+        "x": 416,
+        "y": 120,
         "w": 12,
         "h": 24
       },
@@ -4650,8 +4650,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 702,
+        "x": 428,
+        "y": 120,
         "w": 12,
         "h": 24
       },
@@ -4664,8 +4664,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 702,
+        "x": 440,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4678,8 +4678,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 702,
+        "x": 453,
+        "y": 120,
         "w": 12,
         "h": 24
       },
@@ -4692,8 +4692,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 702,
+        "x": 465,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4706,8 +4706,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 728,
+        "x": 478,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4720,8 +4720,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 728,
+        "x": 491,
+        "y": 120,
         "w": 13,
         "h": 24
       },
@@ -4734,8 +4734,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 728,
+        "x": 0,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4748,8 +4748,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 728,
+        "x": 13,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4762,8 +4762,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 728,
+        "x": 26,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4776,8 +4776,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 728,
+        "x": 39,
+        "y": 144,
         "w": 12,
         "h": 24
       },
@@ -4790,8 +4790,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 728,
+        "x": 51,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4804,8 +4804,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 728,
+        "x": 64,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4818,8 +4818,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 728,
+        "x": 77,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4832,8 +4832,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 728,
+        "x": 90,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4846,8 +4846,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 728,
+        "x": 103,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4860,8 +4860,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 728,
+        "x": 116,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4874,8 +4874,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 754,
+        "x": 129,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4888,8 +4888,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 754,
+        "x": 142,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4902,8 +4902,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 754,
+        "x": 155,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -4916,8 +4916,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 754,
+        "x": 169,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -4930,8 +4930,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 754,
+        "x": 183,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4944,8 +4944,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 754,
+        "x": 196,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4958,8 +4958,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 754,
+        "x": 209,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4972,8 +4972,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 754,
+        "x": 222,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -4986,8 +4986,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 754,
+        "x": 235,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5000,8 +5000,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 754,
+        "x": 248,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5014,8 +5014,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 754,
+        "x": 261,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -5028,8 +5028,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 754,
+        "x": 275,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -5042,8 +5042,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 780,
+        "x": 289,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -5056,8 +5056,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 780,
+        "x": 303,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -5070,8 +5070,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 780,
+        "x": 317,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5084,8 +5084,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 780,
+        "x": 330,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5098,8 +5098,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 780,
+        "x": 343,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5112,8 +5112,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 780,
+        "x": 356,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5126,8 +5126,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 780,
+        "x": 369,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5140,8 +5140,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 780,
+        "x": 382,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5154,8 +5154,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 780,
+        "x": 395,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5168,8 +5168,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 780,
+        "x": 408,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5182,8 +5182,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 780,
+        "x": 421,
+        "y": 144,
         "w": 13,
         "h": 24
       },
@@ -5196,8 +5196,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 780,
+        "x": 434,
+        "y": 144,
         "w": 14,
         "h": 24
       },
@@ -5210,8 +5210,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 806,
+        "x": 448,
+        "y": 144,
         "w": 12,
         "h": 24
       },
@@ -5224,8 +5224,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 806,
+        "x": 460,
+        "y": 144,
         "w": 12,
         "h": 24
       },
@@ -5238,8 +5238,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 806,
+        "x": 472,
+        "y": 144,
         "w": 12,
         "h": 24
       },
@@ -5252,8 +5252,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 806,
+        "x": 484,
+        "y": 144,
         "w": 12,
         "h": 24
       },
@@ -5266,8 +5266,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 806,
+        "x": 496,
+        "y": 144,
         "w": 11,
         "h": 24
       },
@@ -5280,8 +5280,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 806,
+        "x": 0,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5294,8 +5294,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 806,
+        "x": 12,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5308,8 +5308,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 806,
+        "x": 24,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5322,8 +5322,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 806,
+        "x": 36,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5336,8 +5336,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 806,
+        "x": 48,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5350,8 +5350,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 806,
+        "x": 60,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5364,8 +5364,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 806,
+        "x": 74,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5378,8 +5378,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 832,
+        "x": 88,
+        "y": 168,
         "w": 11,
         "h": 24
       },
@@ -5392,8 +5392,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 832,
+        "x": 99,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5406,8 +5406,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 832,
+        "x": 112,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5420,8 +5420,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 832,
+        "x": 125,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5434,8 +5434,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 832,
+        "x": 139,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5448,8 +5448,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 832,
+        "x": 152,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5462,8 +5462,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 832,
+        "x": 165,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5476,8 +5476,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 832,
+        "x": 179,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5490,8 +5490,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 832,
+        "x": 193,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5504,8 +5504,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 832,
+        "x": 206,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5518,8 +5518,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 832,
+        "x": 219,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5532,8 +5532,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 832,
+        "x": 233,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5546,8 +5546,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 858,
+        "x": 246,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5560,8 +5560,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 858,
+        "x": 259,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5574,8 +5574,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 858,
+        "x": 272,
+        "y": 168,
         "w": 15,
         "h": 24
       },
@@ -5588,8 +5588,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 858,
+        "x": 287,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5602,8 +5602,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 858,
+        "x": 301,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5616,8 +5616,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 858,
+        "x": 315,
+        "y": 168,
         "w": 14,
         "h": 24
       },
@@ -5630,8 +5630,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 858,
+        "x": 329,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5644,8 +5644,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 858,
+        "x": 341,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5658,8 +5658,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 858,
+        "x": 353,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5672,8 +5672,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 858,
+        "x": 365,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5686,8 +5686,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 858,
+        "x": 377,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5700,8 +5700,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 858,
+        "x": 389,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5714,8 +5714,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 884,
+        "x": 401,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5728,8 +5728,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 884,
+        "x": 414,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5742,8 +5742,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 884,
+        "x": 427,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5756,8 +5756,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 884,
+        "x": 440,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5770,8 +5770,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 884,
+        "x": 453,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5784,8 +5784,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 884,
+        "x": 465,
+        "y": 168,
         "w": 12,
         "h": 24
       },
@@ -5798,8 +5798,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 884,
+        "x": 477,
+        "y": 168,
         "w": 11,
         "h": 24
       },
@@ -5812,8 +5812,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 884,
+        "x": 488,
+        "y": 168,
         "w": 13,
         "h": 24
       },
@@ -5826,8 +5826,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 884,
+        "x": 0,
+        "y": 192,
         "w": 12,
         "h": 24
       },
@@ -5840,8 +5840,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 884,
+        "x": 12,
+        "y": 192,
         "w": 12,
         "h": 24
       },
@@ -5854,8 +5854,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 884,
+        "x": 24,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -5868,8 +5868,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 884,
+        "x": 38,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -5882,8 +5882,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 910,
+        "x": 52,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -5896,8 +5896,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 910,
+        "x": 66,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -5910,8 +5910,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 910,
+        "x": 79,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -5924,8 +5924,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 910,
+        "x": 93,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -5938,8 +5938,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 910,
+        "x": 106,
+        "y": 192,
         "w": 11,
         "h": 24
       },
@@ -5952,8 +5952,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 910,
+        "x": 117,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -5966,8 +5966,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 910,
+        "x": 130,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -5980,8 +5980,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 910,
+        "x": 143,
+        "y": 192,
         "w": 11,
         "h": 24
       },
@@ -5994,8 +5994,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 910,
+        "x": 154,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6008,8 +6008,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 910,
+        "x": 167,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6022,8 +6022,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 910,
+        "x": 180,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6036,8 +6036,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 910,
+        "x": 193,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6050,8 +6050,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 936,
+        "x": 206,
+        "y": 192,
         "w": 12,
         "h": 24
       },
@@ -6064,8 +6064,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 936,
+        "x": 218,
+        "y": 192,
         "w": 12,
         "h": 24
       },
@@ -6078,8 +6078,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 936,
+        "x": 230,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6092,8 +6092,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 936,
+        "x": 243,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6106,8 +6106,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 936,
+        "x": 256,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6120,8 +6120,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 936,
+        "x": 269,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6134,8 +6134,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 936,
+        "x": 282,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6148,8 +6148,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 936,
+        "x": 295,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6162,8 +6162,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 936,
+        "x": 308,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6176,8 +6176,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 936,
+        "x": 321,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -6190,8 +6190,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 936,
+        "x": 335,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6204,8 +6204,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 936,
+        "x": 348,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6218,8 +6218,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 962,
+        "x": 361,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6232,8 +6232,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 962,
+        "x": 374,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6246,8 +6246,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 962,
+        "x": 387,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6260,8 +6260,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 962,
+        "x": 400,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6274,8 +6274,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 962,
+        "x": 413,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -6288,8 +6288,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 962,
+        "x": 427,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6302,8 +6302,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 962,
+        "x": 440,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6316,8 +6316,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 962,
+        "x": 453,
+        "y": 192,
         "w": 14,
         "h": 24
       },
@@ -6330,8 +6330,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 962,
+        "x": 467,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6344,8 +6344,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 962,
+        "x": 480,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6358,8 +6358,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 962,
+        "x": 493,
+        "y": 192,
         "w": 13,
         "h": 24
       },
@@ -6372,8 +6372,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 962,
+        "x": 0,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6386,8 +6386,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 988,
+        "x": 13,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6400,8 +6400,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 988,
+        "x": 26,
+        "y": 216,
         "w": 12,
         "h": 24
       },
@@ -6414,8 +6414,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 988,
+        "x": 38,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6428,8 +6428,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 988,
+        "x": 51,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6442,8 +6442,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 988,
+        "x": 64,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6456,8 +6456,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 988,
+        "x": 77,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6470,8 +6470,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 988,
+        "x": 90,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6484,8 +6484,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 988,
+        "x": 103,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6498,8 +6498,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 988,
+        "x": 116,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6512,8 +6512,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 988,
+        "x": 129,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6526,8 +6526,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 988,
+        "x": 142,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6540,8 +6540,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 988,
+        "x": 155,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6554,8 +6554,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 1014,
+        "x": 168,
+        "y": 216,
         "w": 14,
         "h": 24
       },
@@ -6568,8 +6568,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 1014,
+        "x": 182,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6582,8 +6582,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 1014,
+        "x": 195,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6596,8 +6596,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 1014,
+        "x": 208,
+        "y": 216,
         "w": 14,
         "h": 24
       },
@@ -6610,8 +6610,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 1014,
+        "x": 222,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6624,8 +6624,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 1014,
+        "x": 235,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6638,8 +6638,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 1014,
+        "x": 248,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6652,8 +6652,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 1014,
+        "x": 261,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6666,8 +6666,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 1014,
+        "x": 274,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6680,8 +6680,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 1014,
+        "x": 287,
+        "y": 216,
         "w": 14,
         "h": 24
       },
@@ -6694,8 +6694,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 1014,
+        "x": 301,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6708,8 +6708,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 1014,
+        "x": 314,
+        "y": 216,
         "w": 14,
         "h": 24
       },
@@ -6722,8 +6722,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 1040,
+        "x": 328,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6736,8 +6736,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 1040,
+        "x": 341,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6750,8 +6750,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 1040,
+        "x": 354,
+        "y": 216,
         "w": 12,
         "h": 24
       },
@@ -6764,8 +6764,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 1040,
+        "x": 366,
+        "y": 216,
         "w": 12,
         "h": 24
       },
@@ -6778,8 +6778,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 1040,
+        "x": 378,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6792,8 +6792,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 1040,
+        "x": 391,
+        "y": 216,
         "w": 12,
         "h": 24
       },
@@ -6806,8 +6806,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 1040,
+        "x": 403,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6820,8 +6820,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 1040,
+        "x": 416,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6834,8 +6834,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 1040,
+        "x": 429,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6848,8 +6848,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 1040,
+        "x": 442,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6862,8 +6862,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 1040,
+        "x": 455,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6876,8 +6876,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 1040,
+        "x": 468,
+        "y": 216,
         "w": 13,
         "h": 24
       },
@@ -6890,8 +6890,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 1066,
+        "x": 481,
+        "y": 216,
         "w": 12,
         "h": 24
       },
@@ -6904,8 +6904,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 1066,
+        "x": 493,
+        "y": 216,
         "w": 11,
         "h": 24
       },
@@ -6918,8 +6918,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 1066,
+        "x": 0,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -6932,8 +6932,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 1066,
+        "x": 11,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -6946,8 +6946,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 1066,
+        "x": 23,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -6960,8 +6960,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 1066,
+        "x": 34,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -6974,8 +6974,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 1066,
+        "x": 46,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -6988,8 +6988,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 1066,
+        "x": 58,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7002,8 +7002,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 1066,
+        "x": 69,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7016,8 +7016,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 1066,
+        "x": 80,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7030,8 +7030,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 1066,
+        "x": 91,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7044,8 +7044,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 1066,
+        "x": 103,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7058,8 +7058,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 1092,
+        "x": 115,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7072,8 +7072,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 1092,
+        "x": 128,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7086,8 +7086,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 1092,
+        "x": 140,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7100,8 +7100,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 1092,
+        "x": 153,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7114,8 +7114,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 1092,
+        "x": 165,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7128,8 +7128,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 1092,
+        "x": 178,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7142,8 +7142,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 1092,
+        "x": 190,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7156,8 +7156,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 1092,
+        "x": 202,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7170,8 +7170,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 1092,
+        "x": 215,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7184,8 +7184,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 1092,
+        "x": 228,
+        "y": 240,
         "w": 12,
         "h": 24
       },
@@ -7198,8 +7198,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 1092,
+        "x": 240,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7212,8 +7212,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 1092,
+        "x": 253,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7226,8 +7226,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 1118,
+        "x": 266,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7240,8 +7240,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 1118,
+        "x": 279,
+        "y": 240,
         "w": 14,
         "h": 24
       },
@@ -7254,8 +7254,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 1118,
+        "x": 293,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7268,8 +7268,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 1118,
+        "x": 306,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7282,8 +7282,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 1118,
+        "x": 319,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7296,8 +7296,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 1118,
+        "x": 332,
+        "y": 240,
         "w": 13,
         "h": 24
       },
@@ -7310,8 +7310,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 1118,
+        "x": 345,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7324,8 +7324,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 1118,
+        "x": 356,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7338,8 +7338,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 1118,
+        "x": 367,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7353,7 +7353,7 @@
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-d": {
       "frame": {
         "x": 378,
-        "y": 1118,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7366,8 +7366,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 1118,
+        "x": 389,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7380,8 +7380,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 1118,
+        "x": 400,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7394,8 +7394,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 1144,
+        "x": 411,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7408,8 +7408,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 1144,
+        "x": 422,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7422,8 +7422,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 1144,
+        "x": 433,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7436,8 +7436,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 1144,
+        "x": 444,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7450,8 +7450,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 1144,
+        "x": 455,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7464,8 +7464,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 1144,
+        "x": 466,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7478,8 +7478,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 1144,
+        "x": 477,
+        "y": 240,
         "w": 11,
         "h": 24
       },
@@ -7492,8 +7492,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 1144,
+        "x": 488,
+        "y": 240,
         "w": 10,
         "h": 24
       },
@@ -7506,8 +7506,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 1144,
+        "x": 498,
+        "y": 240,
         "w": 10,
         "h": 24
       },
@@ -7520,8 +7520,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 1144,
+        "x": 0,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7534,8 +7534,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 1144,
+        "x": 10,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7548,8 +7548,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 1144,
+        "x": 21,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -7562,8 +7562,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 1170,
+        "x": 33,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -7576,8 +7576,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 1170,
+        "x": 45,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7590,8 +7590,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 1170,
+        "x": 56,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7604,8 +7604,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 1170,
+        "x": 67,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7618,8 +7618,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 1170,
+        "x": 78,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -7632,8 +7632,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 1170,
+        "x": 90,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7646,8 +7646,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 1170,
+        "x": 101,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7660,8 +7660,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 1170,
+        "x": 112,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7674,8 +7674,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 1170,
+        "x": 123,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7688,8 +7688,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 1170,
+        "x": 134,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7702,8 +7702,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 1170,
+        "x": 145,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7716,8 +7716,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 1170,
+        "x": 156,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7730,8 +7730,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-a": {
       "frame": {
-        "x": 0,
-        "y": 1196,
+        "x": 167,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7744,8 +7744,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-b": {
       "frame": {
-        "x": 42,
-        "y": 1196,
+        "x": 178,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7758,8 +7758,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-c": {
       "frame": {
-        "x": 84,
-        "y": 1196,
+        "x": 189,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7772,8 +7772,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-d": {
       "frame": {
-        "x": 126,
-        "y": 1196,
+        "x": 200,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7786,8 +7786,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-e": {
       "frame": {
-        "x": 168,
-        "y": 1196,
+        "x": 211,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7800,8 +7800,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-f": {
       "frame": {
-        "x": 210,
-        "y": 1196,
+        "x": 222,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7814,8 +7814,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-a": {
       "frame": {
-        "x": 252,
-        "y": 1196,
+        "x": 232,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7828,8 +7828,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-b": {
       "frame": {
-        "x": 294,
-        "y": 1196,
+        "x": 243,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7842,8 +7842,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-c": {
       "frame": {
-        "x": 336,
-        "y": 1196,
+        "x": 254,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7856,8 +7856,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-d": {
       "frame": {
-        "x": 378,
-        "y": 1196,
+        "x": 265,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -7870,8 +7870,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-a": {
       "frame": {
-        "x": 420,
-        "y": 1196,
+        "x": 276,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7884,8 +7884,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-b": {
       "frame": {
-        "x": 462,
-        "y": 1196,
+        "x": 286,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7898,8 +7898,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-c": {
       "frame": {
-        "x": 0,
-        "y": 1222,
+        "x": 296,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7912,8 +7912,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-d": {
       "frame": {
-        "x": 42,
-        "y": 1222,
+        "x": 306,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7926,8 +7926,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-e": {
       "frame": {
-        "x": 84,
-        "y": 1222,
+        "x": 316,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7940,8 +7940,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-f": {
       "frame": {
-        "x": 126,
-        "y": 1222,
+        "x": 326,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7954,8 +7954,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-a": {
       "frame": {
-        "x": 168,
-        "y": 1222,
+        "x": 336,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7968,8 +7968,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 1222,
+        "x": 346,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7982,8 +7982,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 1222,
+        "x": 356,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -7996,8 +7996,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 1222,
+        "x": 366,
+        "y": 264,
         "w": 10,
         "h": 24
       },
@@ -8010,8 +8010,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-a": {
       "frame": {
-        "x": 336,
-        "y": 1222,
+        "x": 376,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -8024,8 +8024,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-b": {
       "frame": {
-        "x": 378,
-        "y": 1222,
+        "x": 388,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -8038,8 +8038,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-c": {
       "frame": {
-        "x": 420,
-        "y": 1222,
+        "x": 399,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -8052,8 +8052,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-d": {
       "frame": {
-        "x": 462,
-        "y": 1222,
+        "x": 410,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -8066,8 +8066,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-e": {
       "frame": {
-        "x": 0,
-        "y": 1248,
+        "x": 421,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -8080,8 +8080,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-f": {
       "frame": {
-        "x": 42,
-        "y": 1248,
+        "x": 432,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -8094,8 +8094,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a": {
       "frame": {
-        "x": 84,
-        "y": 1248,
+        "x": 443,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -8108,8 +8108,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b": {
       "frame": {
-        "x": 126,
-        "y": 1248,
+        "x": 455,
+        "y": 264,
         "w": 11,
         "h": 24
       },
@@ -8122,8 +8122,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c": {
       "frame": {
-        "x": 168,
-        "y": 1248,
+        "x": 466,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -8136,8 +8136,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d": {
       "frame": {
-        "x": 210,
-        "y": 1248,
+        "x": 478,
+        "y": 264,
         "w": 12,
         "h": 24
       },
@@ -8150,8 +8150,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-a": {
       "frame": {
-        "x": 252,
-        "y": 1248,
+        "x": 490,
+        "y": 264,
         "w": 13,
         "h": 24
       },
@@ -8164,8 +8164,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-b": {
       "frame": {
-        "x": 294,
-        "y": 1248,
+        "x": 0,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8178,8 +8178,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-c": {
       "frame": {
-        "x": 336,
-        "y": 1248,
+        "x": 13,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8192,8 +8192,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-d": {
       "frame": {
-        "x": 378,
-        "y": 1248,
+        "x": 26,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8206,8 +8206,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-e": {
       "frame": {
-        "x": 420,
-        "y": 1248,
+        "x": 39,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8220,8 +8220,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-f": {
       "frame": {
-        "x": 462,
-        "y": 1248,
+        "x": 52,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8234,8 +8234,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-a": {
       "frame": {
-        "x": 0,
-        "y": 1274,
+        "x": 66,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8248,8 +8248,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 1274,
+        "x": 79,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8262,8 +8262,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 1274,
+        "x": 92,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8276,8 +8276,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 1274,
+        "x": 105,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8290,8 +8290,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-a": {
       "frame": {
-        "x": 168,
-        "y": 1274,
+        "x": 118,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8304,8 +8304,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-b": {
       "frame": {
-        "x": 210,
-        "y": 1274,
+        "x": 132,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8318,8 +8318,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-c": {
       "frame": {
-        "x": 252,
-        "y": 1274,
+        "x": 145,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8332,8 +8332,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-d": {
       "frame": {
-        "x": 294,
-        "y": 1274,
+        "x": 158,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8346,8 +8346,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-e": {
       "frame": {
-        "x": 336,
-        "y": 1274,
+        "x": 172,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8360,8 +8360,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-f": {
       "frame": {
-        "x": 378,
-        "y": 1274,
+        "x": 185,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8374,8 +8374,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-a": {
       "frame": {
-        "x": 420,
-        "y": 1274,
+        "x": 199,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8388,8 +8388,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-b": {
       "frame": {
-        "x": 462,
-        "y": 1274,
+        "x": 213,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8402,8 +8402,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-c": {
       "frame": {
-        "x": 0,
-        "y": 1300,
+        "x": 227,
+        "y": 288,
         "w": 13,
         "h": 24
       },
@@ -8416,8 +8416,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-d": {
       "frame": {
-        "x": 42,
-        "y": 1300,
+        "x": 240,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8430,8 +8430,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-a": {
       "frame": {
-        "x": 84,
-        "y": 1300,
+        "x": 254,
+        "y": 288,
         "w": 12,
         "h": 24
       },
@@ -8444,8 +8444,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-b": {
       "frame": {
-        "x": 126,
-        "y": 1300,
+        "x": 266,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8458,8 +8458,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-c": {
       "frame": {
-        "x": 168,
-        "y": 1300,
+        "x": 277,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8472,8 +8472,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-d": {
       "frame": {
-        "x": 210,
-        "y": 1300,
+        "x": 288,
+        "y": 288,
         "w": 12,
         "h": 24
       },
@@ -8486,8 +8486,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-e": {
       "frame": {
-        "x": 252,
-        "y": 1300,
+        "x": 300,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8500,8 +8500,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-f": {
       "frame": {
-        "x": 294,
-        "y": 1300,
+        "x": 311,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8514,8 +8514,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-a": {
       "frame": {
-        "x": 336,
-        "y": 1300,
+        "x": 322,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8528,8 +8528,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 1300,
+        "x": 333,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8542,8 +8542,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 1300,
+        "x": 344,
+        "y": 288,
         "w": 11,
         "h": 24
       },
@@ -8556,8 +8556,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 1300,
+        "x": 355,
+        "y": 288,
         "w": 12,
         "h": 24
       },
@@ -8570,8 +8570,8 @@
     },
     "sprite-sporillon": {
       "frame": {
-        "x": 0,
-        "y": 1326,
+        "x": 112,
+        "y": 412,
         "w": 23,
         "h": 20
       },
@@ -8584,8 +8584,8 @@
     },
     "sprite-mossling": {
       "frame": {
-        "x": 42,
-        "y": 1326,
+        "x": 135,
+        "y": 412,
         "w": 22,
         "h": 20
       },
@@ -8598,8 +8598,8 @@
     },
     "sprite-dewdrop": {
       "frame": {
-        "x": 84,
-        "y": 1326,
+        "x": 157,
+        "y": 412,
         "w": 22,
         "h": 20
       },
@@ -8612,8 +8612,8 @@
     },
     "sprite-flameling": {
       "frame": {
-        "x": 126,
-        "y": 1326,
+        "x": 179,
+        "y": 412,
         "w": 21,
         "h": 20
       },
@@ -8626,8 +8626,8 @@
     },
     "sprite-gustling": {
       "frame": {
-        "x": 168,
-        "y": 1326,
+        "x": 200,
+        "y": 412,
         "w": 22,
         "h": 20
       },
@@ -8640,8 +8640,8 @@
     },
     "sprite-groveguard": {
       "frame": {
-        "x": 210,
-        "y": 1326,
+        "x": 222,
+        "y": 412,
         "w": 21,
         "h": 20
       },
@@ -8654,8 +8654,8 @@
     },
     "sprite-emberdrake": {
       "frame": {
-        "x": 252,
-        "y": 1326,
+        "x": 243,
+        "y": 412,
         "w": 14,
         "h": 20
       },
@@ -8668,8 +8668,8 @@
     },
     "sprite-riverwisp": {
       "frame": {
-        "x": 294,
-        "y": 1326,
+        "x": 257,
+        "y": 412,
         "w": 19,
         "h": 20
       },
@@ -8682,8 +8682,8 @@
     },
     "sprite-crystalimp": {
       "frame": {
-        "x": 336,
-        "y": 1326,
+        "x": 276,
+        "y": 412,
         "w": 15,
         "h": 20
       },
@@ -8696,8 +8696,8 @@
     },
     "sprite-nightmoth": {
       "frame": {
-        "x": 378,
-        "y": 1326,
+        "x": 291,
+        "y": 412,
         "w": 35,
         "h": 20
       },
@@ -8710,8 +8710,8 @@
     },
     "sprite-moonmoth": {
       "frame": {
-        "x": 420,
-        "y": 1326,
+        "x": 326,
+        "y": 412,
         "w": 20,
         "h": 20
       },
@@ -8724,8 +8724,8 @@
     },
     "sprite-prismite": {
       "frame": {
-        "x": 462,
-        "y": 1326,
+        "x": 346,
+        "y": 412,
         "w": 30,
         "h": 20
       },
@@ -8738,8 +8738,8 @@
     },
     "sprite-stormwing": {
       "frame": {
-        "x": 0,
-        "y": 1352,
+        "x": 376,
+        "y": 412,
         "w": 19,
         "h": 20
       },
@@ -8752,8 +8752,8 @@
     },
     "sprite-eglantine-terrain": {
       "frame": {
-        "x": 42,
-        "y": 1352,
+        "x": 367,
+        "y": 288,
         "w": 19,
         "h": 24
       },
@@ -8766,8 +8766,8 @@
     },
     "sprite-aubepin": {
       "frame": {
-        "x": 84,
-        "y": 1352,
+        "x": 386,
+        "y": 288,
         "w": 19,
         "h": 24
       },
@@ -8780,8 +8780,8 @@
     },
     "sprite-sauge": {
       "frame": {
-        "x": 126,
-        "y": 1352,
+        "x": 405,
+        "y": 288,
         "w": 14,
         "h": 24
       },
@@ -8794,8 +8794,8 @@
     },
     "sprite-mirabelle": {
       "frame": {
-        "x": 168,
-        "y": 1352,
+        "x": 395,
+        "y": 412,
         "w": 11,
         "h": 20
       },
@@ -8808,8 +8808,8 @@
     },
     "sprite-brioche": {
       "frame": {
-        "x": 210,
-        "y": 1352,
+        "x": 419,
+        "y": 288,
         "w": 16,
         "h": 24
       },
@@ -8822,12 +8822,9 @@
     }
   },
   "meta": {
-    "image": "personnages-village.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
-      "w": 512,
-      "h": 1378
+      "w": 511,
+      "h": 432
     }
   }
 }

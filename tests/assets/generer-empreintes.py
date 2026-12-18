@@ -3,6 +3,7 @@
 
   PLANCHES=<dossier des planches> python3 tests/assets/generer-empreintes.py
   python3 tests/assets/generer-empreintes.py --atlas phalene
+  python3 tests/assets/generer-empreintes.py --atlas cartes/personnages-village
   PLANCHES=<dossier des planches> python3 tests/assets/generer-empreintes.py --atlas cartes/tuiles-village
 
 Les planches restent hors du dépôt (AGENTS.md). Ce script les relit une fois, refait pour chaque élément des tables
@@ -61,6 +62,20 @@ def empreintes_pave(planches, prov):
                        for i in range(village.VARIANTES["pave"])]}
 
 
+def empreinte_personnages():
+    # Identité des cadres indépendante de leur placement et de la compression de l'atlas.
+    base = os.path.join(RACINE, "public/assets/cartes/personnages-village")
+    cadres = json.load(open(base + ".json"))["frames"]
+    h = hashlib.sha256()
+    with Image.open(base + ".png") as image:
+        for nom, cadre in sorted(cadres.items()):
+            f = cadre["frame"]
+            x, y, w, hauteur = (f[k] for k in ("x", "y", "w", "h"))
+            h.update(f"{nom}:{w}x{hauteur}\n".encode())
+            h.update(image.crop((x, y, x + w, y + hauteur)).convert("RGBA").tobytes())
+    return h.hexdigest()
+
+
 def main():
     # Un seul atlas peut être reconstruit quand les autres planches sont hors dépôt.
     import argparse
@@ -75,8 +90,11 @@ def main():
     attendues = {p["planche"]: p["planche_sha256"] for p in prov if p.get("planche")}
     if cible:
         ancienne = json.load(open(fichier))
-        if cible == "cartes/tuiles-village":
-            ancienne["pave"] = empreintes_pave(planches, prov)
+        if cible in ("cartes/tuiles-village", "cartes/personnages-village"):
+            if cible == "cartes/tuiles-village":
+                ancienne["pave"] = empreintes_pave(planches, prov)
+            else:
+                ancienne["personnages"] = empreinte_personnages()
             json.dump(ancienne, open(fichier, "w"), ensure_ascii=False, separators=(",", ":"))
             return
         attendues_village = {p["planche"]: p["planche_sha256"] for p in prov if p["origine"] == "village en tuiles"}
@@ -153,6 +171,7 @@ def main():
                                       "element": p["element"], "palette": coupe_mediane(opaques), "luminance": grille(zone)})
     if not cible:
         sortie["pave"] = empreintes_pave(planches, prov)
+        sortie["personnages"] = empreinte_personnages()
     json.dump(sortie, open(fichier, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(sortie['cadres'])} cadres, {len(sortie['marques'])} éléments de marque")
 

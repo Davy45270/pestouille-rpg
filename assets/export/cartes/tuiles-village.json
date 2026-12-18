@@ -947,9 +947,6 @@
     }
   },
   "meta": {
-    "image": "tuiles-village.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 1680,
       "h": 16

@@ -11,9 +11,6 @@
     }
   },
   "meta": {
-    "image": "armurier.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 59,
       "h": 64

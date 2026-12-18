@@ -2,6 +2,10 @@
 
 Installer la version de Pillow de `requirements.txt` dans l’environnement Python utilisé. Depuis la racine du dépôt, `python3 -I tools/tuiles/village.py` régénère les PNG à partir des échantillons et des atlas de référence, synchronise le relief et met à jour les empreintes et la provenance. `python3 -I tools/tuiles/village.py --check` compare les octets en mémoire. La CI lance ce contrôle via `npm run assets:check`.
 
+Pour recompresser les PNG, lancer `python3 -I tools/tuiles/village.py --optimiser` avec oxipng installé. Le générateur vérifie les pixels décodés avant de mettre à jour les références, les fichiers publics, l’inventaire et le verrou. Les exécutions ordinaires conservent les PNG optimisés à pixels identiques.
+
+L’empreinte des personnages couvre le nom, les dimensions et tous les pixels RGBA de chaque cadre. Réorganiser l’atlas ou recomprimer le PNG la laisse intacte. Après une modification volontaire des dessins, la régénérer avec `python3 tests/assets/generer-empreintes.py --atlas cartes/personnages-village`.
+
 Le générateur utilise aussi le Node du projet pour produire les empreintes de la carte moteur et de son aperçu textuel dans `tests/fixtures/village-empreintes.json`, à partir de la carte régénérée.
 
 L’option `--planches <racine>` réextrait les échantillons et leurs empreintes depuis le dossier des sources. Les boîtes sont exprimées en `[gauche, haut, droite, bas]`, bord droit et bas exclus. Les sources des personnages et des objets sont les cadres déjà détourés des atlas de référence. Les cadres sont réduits au Lanczos, leur alpha est ramené à 0 ou 255 au seuil 128 et leur palette ne dépasse pas 40 couleurs. Les pivots sont au milieu du pied.

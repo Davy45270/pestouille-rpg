@@ -11,9 +11,6 @@
     }
   },
   "meta": {
-    "image": "banniere-rouge.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 9,
       "h": 16

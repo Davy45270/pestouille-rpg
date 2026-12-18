@@ -11,9 +11,6 @@
     }
   },
   "meta": {
-    "image": "banniere-bleue.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 10,
       "h": 16

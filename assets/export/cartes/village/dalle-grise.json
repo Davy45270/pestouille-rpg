@@ -11,9 +11,6 @@
     }
   },
   "meta": {
-    "image": "dalle-grise.png",
-    "format": "RGBA8888",
-    "scale": "1",
     "size": {
       "w": 16,
       "h": 9
