@@ -50,18 +50,18 @@ export const cadrePersonnageVillage = (id: string | number, atlas?: string): str
     atlas ? `sprite-${atlas}-${String(id).replace(/^sprite-/u, '')}` : `sprite-${id}`;
 
 // Les douze planches partagent le même cycle. Les tests comparent chaque pose et durée aux manifestes.
-function cycleHabitant(atlas: string) {
+function cycleHabitant(atlas: string, repos: string[]) {
     const nom = atlas.slice('v2-pnj-'.length);
     const tags: Record<string, { frames: string[]; durations: number[] }> = {};
     for (const sens of ['droite', 'gauche', 'bas', 'haut']) {
         for (const [action, tag, lettres, duree] of [['repos', 'idle', 'abcd', 250], ['marche', 'walk', 'abcdef', 100]] as const) {
             const suffixe = tag === 'idle' && sens === 'bas' ? '' : `-${sens}`;
-            const frames = lettres.split('').map(l => `sprite-${nom}-${sens}-${action}-${l}`);
+            const frames = suffixe === '' ? repos : lettres.split('').map(l => `sprite-${nom}-${sens}-${action}-${l}`);
             tags[`${nom}/${tag}${suffixe}`] = { frames, durations: frames.map(() => duree) };
         }
     }
     return tags;
 }
 
-const cycles = new Map(sources.pnj.map(key => [key, cycleHabitant(key)]));
+const cycles = new Map(Object.entries(sources.pnj).map(([key, repos]) => [key, cycleHabitant(key, repos)]));
 export const animationsHabitant = (key: string) => cycles.get(key);

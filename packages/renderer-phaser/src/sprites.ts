@@ -1,5 +1,5 @@
 import { variantes } from '../../../assets/manifests/p02-pestouille.json';
-import creatures from '../../../assets/cartes/creatures.json' with { type: 'json' };
+import creatures from './creatures.json' with { type: 'json' };
 import type { DialogueTone, Facing } from '@pestouille/engine';
 
 interface Frame { frame: { x: number; y: number; w: number; h: number }; duration: number }

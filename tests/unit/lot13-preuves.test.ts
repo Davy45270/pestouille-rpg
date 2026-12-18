@@ -152,7 +152,7 @@ it('[E972] chaque fichier sous assets est attribué, licencié et couvert par la
         const docLine = doc.split('\n').find(line => line.split('|')[1]?.includes(`\`${pattern}\``));
         const plan = origins.filter(entry => entry.atlas === `public/assets/${key}.png`);
         const lock = lockedByPath.get(file);
-        const valid = file === 'assets/cartes/creatures.json' || file === 'assets/provenance.json' || file === 'assets/liste-assets.json'
+        const valid = file === 'assets/provenance.json' || file === 'assets/liste-assets.json'
             ? docLine?.includes('MIT')
             : file === `assets/source/${key}.decoupe.json` || file === `assets/manifests/${key}.json` ? plan.length > 0
                 : dir === 'redessine' ? origins.some(entry => entry.source === file && entry.licence === 'CC-BY-SA-4.0')

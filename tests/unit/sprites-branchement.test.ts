@@ -22,6 +22,9 @@ describe('icônes des menus et des commandes branchées sur les atlas fusionnés
 
 it('chaque habitant des planches a ses propres cadres réduits et sa propre case', () => {
     const atlas = JSON.parse(readFileSync('public/assets/cartes/personnages-village.json', 'utf8')) as { frames: Record<string, unknown> };
+    const sources = JSON.parse(readFileSync('packages/renderer-phaser/src/sources-village.json', 'utf8')) as {
+        pnj: Record<string, string[]>
+    };
     const habitants = village.layers.find(l => l.name === 'reperes')!.objects!.filter(o => o.type === 'pnj');
     expect(new Set(habitants.map(o => `${o.x},${o.y}`)).size).toBe(habitants.length);
     const v2 = habitants.filter(o => Object.hasOwn(atlas.frames, `sprite-v2-pnj-${o.name}-${o.name}-bas-repos-a`));
@@ -31,6 +34,7 @@ it('chaque habitant des planches a ses propres cadres réduits et sa propre case
         const tags = animationsHabitant(key)!;
         const reference = JSON.parse(readFileSync(`assets/export/${key}.manifest.json`, 'utf8')) as { tags: unknown };
         expect(tags).toEqual(reference.tags);
+        expect(sources.pnj[key]).toEqual(tags[`${name}/idle`]!.frames);
         for (const [dx, dy] of [[16, 0], [-16, 0], [0, -16], [0, 16]] as const) {
             const { repos, pas } = poseHabitant(dx, dy, false, false);
             for (const [tag, n] of [[repos, 4], [pas, 6]] as const) {

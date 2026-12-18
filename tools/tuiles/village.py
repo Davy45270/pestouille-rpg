@@ -358,7 +358,7 @@ def personnages(tailles, variantes):
             if id_perso:
                 image, box = cadre(atlas, nom)
                 yield f'{atlas}/{nom}', id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / f'{atlas}.png', box
-    creatures = lire(ROOT / 'assets/cartes/creatures.json')
+    creatures = lire(ROOT / 'packages/renderer-phaser/src/creatures.json')
     for id_perso, art in creatures.items():
         nom = f'sprite-{art}'
         atlas = next((p.stem for p in sorted(EXPORT.glob('*.json')) if nom in lire(p).get('frames', {})), None)
@@ -515,7 +515,7 @@ def generer(palettes, optimiser=False):
     fichiers[TABLE.with_suffix('.png')] = fichiers[sol]
     livrees.update({TABLE: palettes, TABLE.with_suffix('.png'): palettes})
     # Index limité aux cadres entiers effectivement réduits, sans embarquer le registre de provenance.
-    sources = {'decors': {}, 'heros': {}, 'pnj': [], 'fixes': []}
+    sources = {'decors': {}, 'heros': {}, 'pnj': {}, 'fixes': []}
     for nom, (atlas, largeur, hauteur) in decors().items():
         frame = f'sprite-{nom}'
         image, box = cadre(atlas, 'sprite-arbre' if nom == 'buisson' else frame)
@@ -545,7 +545,8 @@ def generer(palettes, optimiser=False):
             atlas, cadre_source = nom.split('/')
             if atlas.startswith('v2-pnj-'):
                 if atlas not in sources['pnj']:
-                    sources['pnj'].append(atlas)
+                    tags = lire(EXPORT / f'{atlas}.manifest.json')['tags']
+                    sources['pnj'][atlas] = tags[atlas.removeprefix('v2-pnj-') + '/idle']['frames']
             elif atlas != 'redessine':
                 sources['heros'].setdefault(atlas, []).append(cadre_source.removeprefix('sprite-'))
         if '/' not in nom or nom.startswith('redessine/'):

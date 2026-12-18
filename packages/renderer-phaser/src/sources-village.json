@@ -175,20 +175,80 @@
       "pestouille-south-walk-f"
     ]
   },
-  "pnj": [
-    "v2-pnj-cochon-moine-soigneur",
-    "v2-pnj-corbeau-saltimbanque",
-    "v2-pnj-enfant-renard",
-    "v2-pnj-garde-renard",
-    "v2-pnj-garde-zebre",
-    "v2-pnj-girafe-barde",
-    "v2-pnj-medecin-zebre",
-    "v2-pnj-paysan-renard",
-    "v2-pnj-paysan-zebre",
-    "v2-pnj-paysanne-renard",
-    "v2-pnj-villageoise-lemurienne",
-    "v2-pnj-zebre-cuisinier"
-  ],
+  "pnj": {
+    "v2-pnj-cochon-moine-soigneur": [
+      "sprite-cochon-moine-soigneur-bas-repos-a",
+      "sprite-cochon-moine-soigneur-bas-repos-b",
+      "sprite-cochon-moine-soigneur-bas-repos-c",
+      "sprite-cochon-moine-soigneur-bas-repos-d"
+    ],
+    "v2-pnj-corbeau-saltimbanque": [
+      "sprite-corbeau-saltimbanque-bas-repos-a",
+      "sprite-corbeau-saltimbanque-bas-repos-b",
+      "sprite-corbeau-saltimbanque-bas-repos-c",
+      "sprite-corbeau-saltimbanque-bas-repos-d"
+    ],
+    "v2-pnj-enfant-renard": [
+      "sprite-enfant-renard-bas-repos-a",
+      "sprite-enfant-renard-bas-repos-b",
+      "sprite-enfant-renard-bas-repos-c",
+      "sprite-enfant-renard-bas-repos-d"
+    ],
+    "v2-pnj-garde-renard": [
+      "sprite-garde-renard-bas-repos-a",
+      "sprite-garde-renard-bas-repos-b",
+      "sprite-garde-renard-bas-repos-c",
+      "sprite-garde-renard-bas-repos-d"
+    ],
+    "v2-pnj-garde-zebre": [
+      "sprite-garde-zebre-bas-repos-a",
+      "sprite-garde-zebre-bas-repos-b",
+      "sprite-garde-zebre-bas-repos-c",
+      "sprite-garde-zebre-bas-repos-d"
+    ],
+    "v2-pnj-girafe-barde": [
+      "sprite-girafe-barde-bas-repos-a",
+      "sprite-girafe-barde-bas-repos-b",
+      "sprite-girafe-barde-bas-repos-c",
+      "sprite-girafe-barde-bas-repos-d"
+    ],
+    "v2-pnj-medecin-zebre": [
+      "sprite-medecin-zebre-bas-repos-a",
+      "sprite-medecin-zebre-bas-repos-b",
+      "sprite-medecin-zebre-bas-repos-c",
+      "sprite-medecin-zebre-bas-repos-d"
+    ],
+    "v2-pnj-paysan-renard": [
+      "sprite-paysan-renard-bas-repos-a",
+      "sprite-paysan-renard-bas-repos-b",
+      "sprite-paysan-renard-bas-repos-c",
+      "sprite-paysan-renard-bas-repos-d"
+    ],
+    "v2-pnj-paysan-zebre": [
+      "sprite-paysan-zebre-bas-repos-a",
+      "sprite-paysan-zebre-bas-repos-b",
+      "sprite-paysan-zebre-bas-repos-c",
+      "sprite-paysan-zebre-bas-repos-d"
+    ],
+    "v2-pnj-paysanne-renard": [
+      "sprite-paysanne-renard-bas-repos-a",
+      "sprite-paysanne-renard-bas-repos-b",
+      "sprite-paysanne-renard-bas-repos-c",
+      "sprite-paysanne-renard-bas-repos-d"
+    ],
+    "v2-pnj-villageoise-lemurienne": [
+      "sprite-villageoise-lemurienne-bas-repos-a",
+      "sprite-villageoise-lemurienne-bas-repos-b",
+      "sprite-villageoise-lemurienne-bas-repos-c",
+      "sprite-villageoise-lemurienne-bas-repos-d"
+    ],
+    "v2-pnj-zebre-cuisinier": [
+      "sprite-zebre-cuisinier-bas-repos-a",
+      "sprite-zebre-cuisinier-bas-repos-b",
+      "sprite-zebre-cuisinier-bas-repos-c",
+      "sprite-zebre-cuisinier-bas-repos-d"
+    ]
+  },
   "fixes": [
     "sprite-sporillon",
     "sprite-mossling",

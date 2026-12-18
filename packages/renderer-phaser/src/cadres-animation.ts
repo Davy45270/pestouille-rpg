@@ -6,7 +6,7 @@ const personnages = new Map<string, string>();
 for (const [atlas, noms] of Object.entries(sources.heros)) {
     for (const nom of noms) personnages.set(cadrePersonnageVillage(nom, atlas), `${atlas}/sprite-${nom}`);
 }
-for (const atlas of sources.pnj) {
+for (const atlas of Object.keys(sources.pnj)) {
     for (const { frames } of Object.values(animationsHabitant(atlas)!)) {
         for (const frame of frames) personnages.set(cadrePersonnageVillage(frame, atlas), `${atlas}/${frame}`);
     }

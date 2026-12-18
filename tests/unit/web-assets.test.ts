@@ -212,7 +212,7 @@ it.each([[390, 844], [360, 740], [844, 390], [1280, 800]] as const)('dégage tou
 });
 
 it('chaque espèce du manifeste possède son illustration de combat et son cadre au village', () => {
-    const arts = JSON.parse(readFileSync('assets/cartes/creatures.json', 'utf8')) as Record<string, string>;
+    const arts = JSON.parse(readFileSync('packages/renderer-phaser/src/creatures.json', 'utf8')) as Record<string, string>;
     const village = JSON.parse(readFileSync('public/assets/cartes/personnages-village.json', 'utf8')) as {
         frames: Record<string, { personnage: string; frame: { w: number; h: number } }>
     };
