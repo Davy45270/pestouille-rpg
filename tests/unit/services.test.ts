@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { deserialize, maxStats, newGame, serialize, step, xpForLevel } from '@pestouille/engine';
-import { data, playSlice } from './slice-bot';
+import { data, partyCommands, playSlice } from './slice-bot';
 import { saveAfter } from '../../apps/web/sauvegarde';
 
 it.each(['slice-1.1', 'v1.0'] as const)('le dispensaire échange une herbe et persiste le solde en %s', async version => {
@@ -94,4 +94,33 @@ it.each(['hp', 'mp'] as const)('refuse une réserve au-delà des maxima de recru
     const m = state.reserve[0]!;
     m[key] = Math.max(maxStats(data, m)[key], m.creature!.stats[key]) + 1;
     expect(() => deserialize(serialize(state), data)).toThrow('invalide');
+});
+
+// La campagne publiée ne fournit pas encore assez d’XP. Prolonger le camp uniquement
+// dans cette fixture avec des rencontres distinctes, chacune au barème de la mare.
+it('un Moussin recruté franchit les deux seuils par les victoires sans injection de niveau ni d’affinité', () => {
+    const { state } = playSlice('graine-1');
+    const m = state.reserve.find(r => r.definitionId === 'mossling')!;
+    const jeu = structuredClone(data);
+    const camp = 'forest.camp';
+    const combat = jeu.encounters.veille_des_spores!;
+    const nombre = Math.ceil((xpForLevel(13) - m.xp) / combat.xp);
+    jeu.nodes[camp]!.questEvents = Array.from({ length: nombre }, (_, i) => {
+        const id = `entrainement_${i}`;
+        jeu.encounters[id] = combat;
+        return { id, questId: state.quest.questId, requiresInteraction: true, event: { kind: 'battle', encounter: id } };
+    });
+    let s = step({ ...state, node: camp }, jeu, { type: 'swap', activeId: 'nox', reserveId: m.id }).state;
+    const evolution = { type: 'evolve', memberId: m.id, targetId: 'groveguard' } as const;
+    for (let i = 1; i <= nombre; i++) {
+        expect(step(s, jeu, evolution).state).toBe(s);
+        s = step(s, jeu, { type: 'interact' }).state;
+        for (let tour = 0; s.battle && tour < 10; tour++) {
+            s = step(s, jeu, { type: 'battle', commands: partyCommands(s, jeu) }).state;
+        }
+        expect(s.rewardedEncounters).toContain(`entrainement_${i - 1}`);
+        expect(s.party.find(a => a.id === m.id)).toMatchObject({ xp: m.xp + i * combat.xp, affinity: Math.min(100, i * 5) });
+    }
+    const reprise = deserialize(serialize(s), jeu);
+    expect(step(reprise, jeu, evolution).state.party.find(a => a.id === m.id)).toMatchObject({ definitionId: 'groveguard', level: 13 });
 });

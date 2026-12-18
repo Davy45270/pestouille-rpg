@@ -1,5 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
-import { activer } from './outils';
+import { newGame, serialize, step } from '@pestouille/engine';
+import { data, playSlice } from '../unit/slice-bot';
+import { activer, emplacement, lancer } from './outils';
 
 async function verifierPixels(jauge: Locator, chance: number): Promise<void> {
     const piste = jauge.locator('.piste');
@@ -105,4 +107,28 @@ test('[recrutement] recrutement en campagne : la jauge annonce 40 % pour le Mous
     await expect(jauge).toHaveAttribute('aria-valuenow', '40');
     await expect(jauge).toHaveAttribute('data-issue', 'tirage');
     await verifierPixels(jauge, 40);
+});
+
+test('[recrutement] la réserve pleine indique le camp dès le choix du Moussin', async ({ page }, info) => {
+    let s = newGame(data, 'graine-1', 'v1.0');
+    for (const action of playSlice('graine-1', data, 'v1.0', true).actions) {
+        s = step(s, data, action).state;
+        if (s.battle) break;
+    }
+    expect(s.party).toHaveLength(4);
+    const feu = s.battle!.units.find(u => u.definitionId === 'flameling')!;
+    s.reserve = Array.from({ length: 30 }, (_, i) => ({
+        id: `flameling#${i + 1}`, definitionId: feu.definitionId, name: 'Flammèche', level: feu.level,
+        xp: 0, hp: 1, mp: 0, creature: { stats: feu.stats, element: feu.element }
+    }));
+    await page.goto('/pilote.html');
+    await emplacement(page, serialize(s));
+    await page.goto('/');
+    await lancer(page, info, true);
+    await activer(page, info, page.locator('#actions [data-cmd="soothe"]'));
+    await activer(page, info, page.locator('#actions [data-target="mossling-1"]'));
+    const fiche = page.locator('#fiche[data-ecran="recrutement"]');
+    const message = 'Réserve pleine : libère une place au camp';
+    await expect(fiche.getByRole('meter', { name: message })).toHaveAttribute('data-issue', 'refusee');
+    await expect(fiche.getByText(message, { exact: true })).toBeVisible();
 });

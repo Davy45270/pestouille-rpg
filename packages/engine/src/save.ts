@@ -186,7 +186,7 @@ function validMember(m: unknown): boolean {
             && (m.creature.skills === undefined || strings(m.creature.skills)));
 }
 
-function validBattle(s: GameState): boolean {
+function validBattle(s: GameState, capacity: number): boolean {
     const b = s.battle;
     if (b === null) return s.battleNode === null;
     const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId)
@@ -199,6 +199,7 @@ function validBattle(s: GameState): boolean {
         && count(b.recruitCount) && count(b.summonCount) && typeof b.tutorialRecruitDone === 'boolean'
         && Array.isArray(b.rng) && size(b.rng, 4) && b.rng.every(n => count(n) && n <= 0xffffffff) && b.rng.some(Boolean)
         && counts(b.inventory) && strings(b.defending) && array(b.recruited, unit) && array(b.units, unit)
+        && s.party.length + s.reserve.length + b.recruited.length <= capacity + 4
         && new Set(b.units.map(u => u.id)).size === b.units.length
         && b.units.some(u => u.team === 'enemy' && u.hp > 0)
         && b.units.some(u => u.team === 'player' && u.hp > 0 && s.party.some(m => m.id === u.id))
@@ -221,7 +222,7 @@ function validGame(s: GameState, capacity = DEFAULT_RESERVE_CAPACITY): boolean {
         || !array(s.party, validMember) || !array(s.reserve, validMember) || s.party.length > 4
         || !s.party.some(m => m.id === 'pestouille' && m.definitionId === 'pestouille')) return false;
     const members = [...s.party, ...s.reserve];
-    if (s.reserve.length > capacity || members.length + (s.battle?.recruited?.length ?? 0) > capacity + 4) return false;
+    if (s.reserve.length > capacity) return false;
     const q = s.quest;
     return new Set(members.map(m => m.id)).size === members.length
         && [s.flags, s.visited, s.cleared, s.bestiary, s.achieved, s.rewardedEncounters].every(strings)
@@ -234,5 +235,5 @@ function validGame(s: GameState, capacity = DEFAULT_RESERVE_CAPACITY): boolean {
             object(quest) && quest.questId === key && counts(quest.progress) && strings(quest.seenEvents)
             && ['LOCKED', 'AVAILABLE', 'ACTIVE', 'READY', 'COMPLETED', 'FAILED'].includes(quest.phase)))
         && (s.grid === undefined || object(s.grid) && id(s.grid.mapId) && object(s.grid.at) && count(s.grid.at.x) && count(s.grid.at.y))
-        && validBattle(s) && validPuzzle(s.puzzle);
+        && validBattle(s, capacity) && validPuzzle(s.puzzle);
 }
