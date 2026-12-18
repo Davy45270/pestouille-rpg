@@ -4,7 +4,7 @@ import { apercuRecrutement, battleRules, canManageCamp, canTrade, canInteract, c
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
-import { commands, croquisBestiaire, flammes, foeArt, foes, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
+import { cadreFenetre, commands, croquisBestiaire, flammes, foeArt, foes, habitants, heroArt, iconesEquipement, iconesObjets, itemArt, menuArt,
     pestouilleExpressions, portraitImage, portraitsMetiers, skills as skillArt, spriteImage } from '@pestouille/renderer-phaser/sprites';
 
 const raisonsRefusRecrutement: Record<RaisonRefusRecrutement, string> = {
@@ -588,9 +588,7 @@ export class Panel {
         titleElement.hidden = this.fiche === 'dialogue';
         if (!modale) p.append(titleElement);
         if (!modale && this.fiche !== 'dialogue') {
-            const frame = spriteImage('case-inventaire');
-            frame.classList.add('cadre');
-            p.append(frame);
+            p.append(cadreFenetre('case-inventaire'));
         }
         if (modale) {
             const contenu = node('div', undefined, 'contenu-modale');
@@ -728,8 +726,7 @@ export class Panel {
         const narration = event?.kind === 'talk' && speaker === undefined;
         const card = node('div', undefined, 'dialogue');
         const paper = node('div', undefined, 'parchemin-dialogue');
-        const frame = spriteImage('panneau-dialogue');
-        frame.classList.add('cadre');
+        const frame = cadreFenetre('panneau-dialogue');
         const words = node('div', undefined, 'paroles');
         paper.append(frame, words);
         const name = speaker ?? (village ? undefined : guide);

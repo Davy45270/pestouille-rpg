@@ -1,4 +1,4 @@
-import type { BattleEvent, TilePoint } from '@pestouille/engine';
+import type { BattleEvent, GameAction, TilePoint } from '@pestouille/engine';
 
 export const WIDTH = 960, HEIGHT = 540, STEP_MS = 105;
 export const regionOf = (node: string): string => node.split('.')[0] ?? node;
@@ -215,4 +215,30 @@ export function avanceRangee(hero: { bottom: number; size: number }, ennemis: re
     if (!ennemis.length) return 0;
     const vide = hero.bottom - hero.size - Math.max(...ennemis.map(ennemi => ennemi.bottom));
     return Math.max(0, vide * .30);
+}
+
+export function dureeFondu(avant: string | undefined, apres: string | undefined, reduit: boolean) {
+    if (!avant || !apres || avant === apres || reduit) return 0;
+    return apres === 'combat' ? 320 : 220;
+}
+
+export function ombreAuSol(largeur: number, hauteur: number) {
+    const rayon = Math.min(largeur, hauteur) * .35;
+    return { largeur: rayon * 2, hauteur: Math.max(2, rayon * .44) };
+}
+
+export function impacts(events: readonly BattleEvent[], action?: GameAction) {
+    const totaux = new Map<string, { degats?: number; soin?: number; objet?: string }>();
+    for (const { type, targetId, actorId, amount } of events) {
+        if (!targetId || amount === undefined || (type !== 'damage' && type !== 'heal')) continue;
+        const bilan = totaux.get(targetId) ?? {};
+        if (type === 'damage') bilan.degats = (bilan.degats ?? 0) + amount;
+        else {
+            bilan.soin = (bilan.soin ?? 0) + amount;
+            const commande = action?.type === 'battle' && action.commands.find(c => c.actorId === actorId);
+            if (commande && commande.type === 'item') bilan.objet = commande.itemId;
+        }
+        totaux.set(targetId, bilan);
+    }
+    return totaux;
 }

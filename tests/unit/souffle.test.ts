@@ -38,6 +38,7 @@ class SpriteTemoin {
     once() { return this; }
     play() { return this; }
     stop() { return this; }
+    getCenter() { const b = this.getBounds(); return { x: b.centerX, y: b.centerY }; }
     getBounds() {
         const width = this.width * this.scale, height = this.height * this.scale;
         const left = this.x - this.originX * width, top = this.y - this.originY * height;
@@ -115,4 +116,40 @@ it.each([
     [{ x: -20, y: -8 }, 'west']
 ] as const)('le vecteur %o tourne Pestouille de profil vers %s', (cible, orientation) => {
     expect(directionSouffle({ x: 0, y: 0 }, cible)).toBe(orientation);
+});
+
+it.each([true, false])('affiche les nombres et la feuille sur les cibles du tour, mouvement réduit %s', reduit => {
+    const { state } = rejeu('combat', data);
+    const cible = state.battle!.units.find(u => u.team === 'enemy')!.id;
+    const vue = new GameView(data, {}, () => {});
+    const ajouter = vi.fn(), minuter = vi.fn();
+    const dessins: string[] = [], chiffres: string[] = [];
+    const camera = {
+        width: 390, height: 844, zoom: 1, preRender: () => {}, fadeEffect: { reset: vi.fn() },
+        setZoom: () => camera, centerOn: () => camera, stopFollow: () => camera, removeBounds: () => camera
+    };
+    Object.assign(vue, {
+        reduced: reduit, scale: { getParentBounds: () => false }, cameras: { main: camera }, children: { list: [] },
+        add: {
+            sprite: (x: number, y: number, key: string, frame: string) => {
+                dessins.push(frame);
+                return new SpriteTemoin(key, frame, x, y);
+            },
+            text: (x: number, y: number, texte: string) => {
+                chiffres.push(texte);
+                return new SpriteTemoin('', texte, x, y);
+            }
+        },
+        time: { delayedCall: minuter }, tweens: { killAll: () => {}, add: ajouter }
+    });
+    vue.render(state, { type: 'battle', commands: [
+        { type: 'item', actorId: 'lila', targetId: 'borin', itemId: 'healing_herb' }
+    ] }, [
+        { type: 'damage', actorId: 'nox', targetId: cible, amount: 12 },
+        { type: 'heal', actorId: 'lila', targetId: 'borin', amount: 7 }
+    ]);
+    expect(chiffres).toEqual(['−12', '+7']);
+    expect(dessins).toContain('sprite-feuille');
+    expect(ajouter).toHaveBeenCalledTimes(reduit ? 0 : 2);
+    expect(minuter).toHaveBeenCalledTimes(reduit ? 2 : 0);
 });

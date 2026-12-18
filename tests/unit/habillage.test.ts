@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import decode, { init } from '@jsquash/webp/decode.js';
 import { expect, it } from 'vitest';
-import { battleFormation, explorationFormation, explorationZoom, HEIGHT, WIDTH, WORLD_HERO_SIZE } from '@pestouille/renderer-phaser/layout';
+import { dureeFondu, impacts, ombreAuSol, battleFormation, explorationFormation, explorationZoom, HEIGHT, WIDTH, WORLD_HERO_SIZE } from '@pestouille/renderer-phaser/layout';
 
 const css = readFileSync('apps/web/style.css', 'utf8');
 const html = readFileSync('index.html', 'utf8');
@@ -183,4 +183,32 @@ it('[combat] au bureau, la rangée ennemie occupe toute la largeur, plafonnée a
     // Contre-épreuve : un plafond sous la taille minimale d'un ennemi garde la colonne étroite.
     const bas = battleFormation(1280, 800, { ...insets, actionsTop: insets.top + insets.minEnemySize });
     expect(Math.max(...[0, 1, 2].map(i => bas.enemy(i, i === 0, 3).x))).toBeLessThan(1280 * .54);
+});
+
+it('le fondu distingue la rencontre du trajet et reste absent en mouvement réduit ou sur place', () => {
+    expect(dureeFondu('village', 'foret', false)).toBe(220);
+    expect(dureeFondu('foret', 'combat', false)).toBe(320);
+    expect(dureeFondu('combat', 'combat', false)).toBe(0);
+    expect(dureeFondu('foret', 'foret', false)).toBe(0);
+    expect(dureeFondu('foret', 'combat', true)).toBe(0);
+    expect(dureeFondu('combat', 'foret', true)).toBe(0);
+    expect(dureeFondu(undefined, 'village', false)).toBe(0);
+});
+
+it('les ombres de contact restent plus étroites que les pieds et suivent la taille du sprite', () => {
+    for (const taille of [16, 20, 52, 115]) {
+        const { largeur, hauteur } = ombreAuSol(taille, taille * 1.2);
+        expect(largeur).toBeCloseTo(taille * .7);
+        expect(hauteur).toBeGreaterThanOrEqual(2);
+        expect(hauteur).toBeLessThan(largeur / 3);
+    }
+});
+
+it('un tour additionne les coups par cible sans masquer le soin ni son objet', () => {
+    const bilans = impacts([
+        { type: 'damage', targetId: 'a', amount: 4 }, { type: 'damage', targetId: 'a', amount: 12 },
+        { type: 'heal', actorId: 'b', targetId: 'a', amount: 5 }, { type: 'heal', actorId: 'a', targetId: 'b', amount: 0 },
+        { type: 'skipped', actorId: 'c' }
+    ], { type: 'battle', commands: [{ type: 'item', actorId: 'b', itemId: 'healing_herb', targetId: 'a' }] });
+    expect([...bilans]).toEqual([['a', { degats: 16, soin: 5, objet: 'healing_herb' }], ['b', { soin: 0 }]]);
 });

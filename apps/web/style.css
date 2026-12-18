@@ -438,10 +438,10 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
 }
 #fiche button, #fiche label, #fiche select { max-width: 100%; }
 #fiche .cadre {
-    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        8px 8px, 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
-        calc(100% - 8px) 8px, 8px 8px);
+    display: grid;
+    grid-template: 8px minmax(0, 1fr) 8px / 8px minmax(0, 1fr) 8px;
 }
+#fiche .cadre > span { background-repeat: no-repeat; }
 #fiche > h2 {
     justify-self: stretch;
     padding: 5px 10px;
@@ -519,6 +519,7 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
 }
 .decoupe-portrait img { position: absolute; height: auto; max-width: none; }
 .parchemin-dialogue {
+    background: var(--parchemin);
     position: relative;
     isolation: isolate;
     display: grid;
@@ -531,8 +532,8 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    margin: 4px 2px;
-    padding: 4px 2px;
+    margin: 4px;
+    padding: 4px 0;
     color: var(--sur-or);
     background: var(--parchemin);
     font: max(16px, 1rem)/1.4 var(--police);

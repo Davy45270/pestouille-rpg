@@ -523,7 +523,7 @@ function dispatch(action: GameAction): boolean {
         view.render(previous, action, r.events, { fige: false, survivants, impact: () => {
             if (panneau.dataset.souffle !== numero) return;
             delete panneau.dataset.souffle;
-            view.render(state, undefined, r.events);
+            view.render(state, action, r.events);
         } });
     } else delete panneau.dataset.souffle;
     const humeur = action.type === 'rest' ? 'sommeil' : r.events.some(event => event.type === 'defeat') ? 'bouderie' : undefined;

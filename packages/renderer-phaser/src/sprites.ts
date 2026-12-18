@@ -72,6 +72,32 @@ export function spriteImage(name: string, label = '', sheet?: string): HTMLEleme
     return el;
 }
 
+/** Les huit morceaux de bordure gardent les coins à taille native. Le centre laisse passer le fond du texte. */
+export function cadreFenetre(nom: 'case-inventaire' | 'panneau-dialogue'): HTMLElement {
+    const cadre = spriteImage(nom);
+    const { frame, atlas } = texture(nom);
+    const { x, y, w, h } = atlas!.frames[frame!]!.frame;
+    const taille = atlas!.meta.size;
+    const image = cadre.style.backgroundImage;
+    cadre.classList.add('cadre');
+    cadre.style.backgroundImage = 'none';
+    cadre.style.aspectRatio = 'auto';
+    // Un filet central de seize pixels évite la flèche déjà peinte en bas à droite du parchemin.
+    const bandes = (n: number) => [[0, 8], [Math.floor(n / 2) - 8, 16], [n - 8, 8]] as const;
+    for (const [j, [dy, hauteur]] of bandes(h).entries()) {
+        for (const [i, [dx, largeur]] of bandes(w).entries()) {
+            if (i === 1 && j === 1) continue;
+            const bord = document.createElement('span');
+            bord.style.gridArea = `${j + 1} / ${i + 1}`;
+            bord.style.backgroundImage = image;
+            bord.style.backgroundSize = `${100 * taille.w / largeur}% ${100 * taille.h / hauteur}%`;
+            bord.style.backgroundPosition = `${100 * (x + dx) / (taille.w - largeur)}% ${100 * (y + dy) / (taille.h - hauteur)}%`;
+            cadre.append(bord);
+        }
+    }
+    return cadre;
+}
+
 /** Une vraie image pour contrôler le chargement, y compris quand le portrait est dans un atlas. */
 export function portraitImage(name: string, label: string): HTMLElement {
     const { key, frame, atlas } = texture(name);

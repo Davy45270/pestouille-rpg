@@ -1,3 +1,4 @@
+import { cadreFenetre } from '@pestouille/renderer-phaser/sprites';
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { canEnter, currentDialogue, gridRoute, newGame, step, type GameAction, type GameState, type ReplayLog } from '@pestouille/engine';
@@ -453,4 +454,13 @@ it('les tons des répliques sont contrôlés par le schéma et visent bien une r
         .toContainEqual(expect.stringContaining('dialogues/appel_eglantine/tons/1'));
     expect(sceneContentErrors(scene, { ...dialogues, appel_eglantine: { ...dialogues.appel_eglantine, tons: { '0': 'surprise' } } }))
         .toContain('dialogues/appel_eglantine/tons/0: réplique de Pestouille absente (fr)');
+});
+
+it.each(['case-inventaire', 'panneau-dialogue'] as const)('le cadre %s garde ses angles et ses quatre filets sans étirer la planche entière', nom => {
+    interfaceTemoin();
+    const cadre = cadreFenetre(nom);
+    const morceaux = Array.from(cadre.children) as HTMLElement[];
+    expect(morceaux.map(m => m.style.gridArea)).toEqual(['1 / 1', '1 / 2', '1 / 3', '2 / 1', '2 / 3', '3 / 1', '3 / 2', '3 / 3']);
+    expect(new Set(morceaux.map(m => m.style.backgroundPosition)).size).toBe(8);
+    for (const m of morceaux) expect(m.style.backgroundImage).toContain(nom === 'case-inventaire' ? 'e03-interface.webp' : 'm01-fonds.webp');
 });

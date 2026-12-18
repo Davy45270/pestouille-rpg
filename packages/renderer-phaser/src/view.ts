@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, facingAfterStep, gridNode, gridPosition, samePoint,
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
-import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, gridProjection, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
+import { dureeFondu, impacts, ombreAuSol, avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, gridProjection, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
 import { animationsHabitant, assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, itemArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
 import tableVillage from '../../../assets/cartes/tuiles-village.json';
@@ -213,6 +213,7 @@ export class GameView extends Phaser.Scene {
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
             this.scale.off(Phaser.Scale.Events.RESIZE, resize);
         });
+        this.events.on(Phaser.Scenes.Events.POST_UPDATE, () => this.placerOmbres());
         this.ready();
     }
 
@@ -446,11 +447,72 @@ export class GameView extends Phaser.Scene {
         return image.setScale(coverZoom(WIDTH, HEIGHT, image.width, image.height));
     }
 
+    private readonly ombres = new Map<Phaser.GameObjects.Sprite, Phaser.GameObjects.Ellipse>();
+
+    private placerOmbres(): void {
+        const poser = (sprite: Phaser.GameObjects.Sprite) => {
+            let ombre = this.ombres.get(sprite);
+            if (!ombre) {
+                ombre = this.add.ellipse(0, 0, 32, 8, 0x24182a, .32);
+                this.ombres.set(sprite, ombre);
+            }
+            const taille = ombreAuSol(sprite.displayWidth, sprite.displayHeight);
+            // Sur la carte la profondeur suit le sol, même au sommet du pas.
+            const pied = this.battleSprites.length === 0 ? sprite.depth
+                : sprite.originY >= .9 ? sprite.y : sprite.y + sprite.displayHeight * (1 - sprite.originY);
+            ombre.setVisible(sprite.visible).setPosition(sprite.x, pied - taille.hauteur / 4)
+                .setDisplaySize(taille.largeur, taille.hauteur);
+            if (ombre.depth !== sprite.depth - .1) ombre.setDepth(sprite.depth - .1);
+        };
+        for (const sprite of this.partySprites.values()) poser(sprite);
+        for (const { sprite } of this.village?.habitants ?? []) poser(sprite);
+        for (const { sprite } of this.battleSprites) poser(sprite);
+    }
+
+    private afficherImpacts(bilans: ReturnType<typeof impacts>, avant: Map<string, { x: number; y: number }>): void {
+        const camera = this.cameras.main;
+        const pixel = 1 / (camera.zoom * this.cssParPixel());
+        for (const [id, { degats, soin, objet }] of bilans) {
+            const cible = this.battleSprites.find(unite => unite.id === id)?.sprite;
+            const ancien = avant.get(id);
+            const centre = cible?.getCenter() ?? (ancien && camera.getWorldPoint(ancien.x, ancien.y));
+            if (!centre) continue;
+            const lignes = [
+                ...(degats !== undefined ? [{ texte: `−${degats}`, couleur: '#fff0c8', icone: undefined }] : []),
+                ...(soin !== undefined ? [{ texte: `+${soin}`, couleur: '#8affaa', icone: objet }] : [])
+            ];
+            lignes.forEach(({ texte, couleur, icone }, i) => {
+                const x = centre.x + (icone ? 10 * pixel : 0);
+                const y = centre.y + (i - (lignes.length - 1) / 2) * 24 * pixel;
+                const nombre = this.add.text(x, y, texte, {
+                    fontFamily: 'Nunito, sans-serif', fontStyle: 'bold', fontSize: '40px',
+                    color: couleur, stroke: '#131f33', strokeThickness: 8
+                }).setOrigin(.5).setScale(pixel / 2).setDepth(5);
+                const signes = [nombre, ...(icone ? [this.sprite(itemArt(icone),
+                    x - nombre.displayWidth / 2 - 11 * pixel, y, 20 * pixel).setOrigin(.5).setDepth(5)] : [])];
+                const retirer = () => { for (const signe of signes) signe.destroy(); };
+                if (this.reduced) this.time.delayedCall(1000, retirer);
+                else this.tweens.add({ targets: signes, y: y - 16 * pixel, duration: 900, ease: 'Sine.Out',
+                    alpha: { from: 1, to: 0, delay: 600, duration: 300 }, onComplete: retirer });
+            });
+        }
+    }
+
     render(s: GameState | undefined, action?: GameAction, events: readonly BattleEvent[] = [], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         // La sortie du titre change la hauteur du parent sans événement de redimensionnement de la fenêtre.
         this.cameraFrame = undefined;
         this.projection = undefined;
         this.surViseur?.(undefined);
+        const sceneAvant = this.battleSprites.length ? 'combat' : this.previousPosition?.mapId;
+        const bilans = impacts(vol ? [] : events, action);
+        // Un adversaire vaincu disparaît de la formation. Conserver son dernier centre à l’écran.
+        const centres = new Map<string, { x: number; y: number }>();
+        for (const { id, sprite } of this.battleSprites) {
+            if (!bilans.has(id)) continue;
+            const { x, y } = sprite.getCenter();
+            centres.set(id, this.cameras.main.matrixCombined.transformPoint(x, y));
+        }
+        this.ombres.clear();
         this.battleSprites = [];
         this.projectiles = [];
         this.tirs = [];
@@ -499,10 +561,19 @@ export class GameView extends Phaser.Scene {
                 this.fondEntier(fond, camera.zoom);
             };
         }
-        else if (s.battle) this.battle(s, action, events, vol);
+        else if (s.battle) {
+            // Le tour a déjà été animé pendant le vol. Conserver les commandes pour identifier les objets.
+            const p = this.gameData.presentation;
+            const apresSouffle = !vol && p && ciblesSouffle(action, events, p.leader, p.breath).length > 0;
+            this.battle(s, apresSouffle ? undefined : action, events, vol);
+        }
         else if (position) this.world(s, position, action);
         this.cameraFrame?.();
         this.cameras.main.preRender();
+        const fondu = dureeFondu(sceneAvant, s?.battle ? 'combat' : position?.mapId, this.reduced);
+        if (this.reduced) camera.fadeEffect.reset();
+        else if (fondu) camera.fadeIn(fondu, 19, 31, 51);
+        if (bilans.size) this.afficherImpacts(bilans, centres);
         if (!sameMap) this.marquerCase();
         else this.dessinerCible();
         this.previousPosition = position;
@@ -1193,7 +1264,7 @@ export class GameView extends Phaser.Scene {
     private battle(s: GameState, action: GameAction | undefined, events: readonly BattleEvent[], vol?: { fige: boolean; impact: () => void; survivants?: readonly string[] }): void {
         const battle = s.battle;
         if (!battle) return;
-        const fond = this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle);
+        const fond = this.backdrop(battle.units.some(u => u.boss) ? backgrounds.boss : backgrounds.battle).setDepth(-1);
         const players = battle.units.filter(u => u.team === 'player');
         const heroes = players.map(u => {
             const art = heroArt(u.id);
