@@ -11,6 +11,16 @@
     "roncier": { "offense": [-12, 27], "health": [] }
   },
   "mvpEncounters": {
+    "blocs_racines": {"balance":{"offense":[-181,177],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,177],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"groveguard","level":3}]},
+    "camp_braises": {"balance":{"offense":[-12,302],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,248],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"flameling","level":3},{"creatureId":"emberdrake","level":3}]},
+    "clairiere_phalenes": {"balance":{"offense":[-25,213],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,133],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"nightmoth","level":3},{"creatureId":"moonmoth","level":3}]},
+    "lanternes_ombres": {"balance":{"offense":[-4,176],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,125],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"crystalimp","level":3},{"creatureId":"nightmoth","level":3}]},
+    "moussin_givre": {"balance":{"offense":[-33,196],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,165],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"prismite","level":3},{"creatureId":"crystalimp","level":3}]},
+    "oree_sentier": {"balance":{"offense":[-106,318],"health":[285,285,285]},"tacticalBalance":{"offense":[10,290],"health":[285,285,285]},"reinforcements":[{"creatureId":"gustling","level":3}]},
+    "potager_gouttes": {"balance":{"offense":[-26,313],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,206],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"riverwisp","level":3},{"creatureId":"dewdrop","level":3}]},
+    "relais_gardiens": {"balance":{"offense":[-193,314],"health":[245,245,245]},"tacticalBalance":{"offense":[10,327],"health":[245,245,245]},"reinforcements":[{"creatureId":"prismite","level":3}]},
+    "source_rafales": {"balance":{"offense":[-39,215],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,202],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"stormwing","level":3}]},
+    "veille_des_spores": {"balance":{"offense":[-187,291],"health":[65,65,65,65]},"tacticalBalance":{"offense":[10,246],"health":[90,90,90,90]},"reinforcements":[{"creatureId":"mossling","level":3},{"creatureId":"dewdrop","level":3},{"creatureId":"groveguard","level":3}]},
     "forest_glade": { "balance": { "offense": [31, 191], "health": [85, 85, 85, 85] }, "tacticalBalance": { "offense": [40, 110], "health": [165, 165, 165, 165] }, "reinforcements": [{ "creatureId": "crystalimp", "level": 3 }, { "creatureId": "emberdrake", "level": 3 }] },
     "forest_intro": { "balance": { "offense": [51, 75], "health": [245, 245, 245, 100] }, "tacticalBalance": { "offense": [45, 69], "health": [245, 245, 245, 100] }, "reinforcements": [{ "creatureId": "groveguard", "level": 3 }, { "creatureId": "nightmoth", "level": 3 }] },
     "forest_spring": { "balance": { "offense": [13, 132], "health": [120, 120, 120, 120] }, "tacticalBalance": { "offense": [36, 106], "health": [165, 165, 165, 165] }, "reinforcements": [{ "creatureId": "stormwing", "level": 3 }, { "creatureId": "moonmoth", "level": 3 }] },

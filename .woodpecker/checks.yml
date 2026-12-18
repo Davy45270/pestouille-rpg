@@ -80,6 +80,7 @@ steps:
     when: *toujours
     commands:
       - VITEST_SELECTION=.vitest-select.out npm run test:suite -- simulation
+      - npm run test:ci -- tests/ci/rencontres.test.ts --silent=false
   - name: build
     image: *node
     when: *toujours

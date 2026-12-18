@@ -74,7 +74,8 @@ describe('pipeline Woodpecker', () => {
         expect(checks.find(s => s.name.startsWith('G1'))?.commands).toEqual(['npm run validate:content', `${commandeSelective} test:suite -- schemas`]);
         expect(checks.find(s => s.name.startsWith('G2'))?.commands).toEqual([`${commandeSelective} test:coverage`, `${commandeSelective} test:suite -- acceptance`]);
         expect(checks.find(s => s.name.startsWith('G3'))?.commands).toEqual([`${commandeSelective} test:suite -- atlas`]);
-        expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual([`${commandeSelective} test:suite -- simulation`]);
+        expect(checks.find(s => s.name.startsWith('G4'))?.commands).toEqual([`${commandeSelective} test:suite -- simulation`,
+            'npm run test:ci -- tests/ci/rencontres.test.ts --silent=false']);
         expect(checks.find(s => s.name.startsWith('G6'))?.commands).toEqual(['npm run test:ci -- tests/ci/dist.test.ts']);
     });
     it('[E139] le démarrage sous la CSP de production a son étape, avant les autres e2e, sur la même image préparée', () => {
