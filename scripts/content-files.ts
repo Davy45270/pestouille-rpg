@@ -5,7 +5,7 @@ import * as schemas from '../packages/content/src/generated/validators.mjs';
 import { readContent } from './load-content.ts';
 
 const collections = {
-    creatures: schemas.creature, encounters: schemas.encounter, items: schemas.item, jobs: schemas.job,
+    monsters: schemas.creature, encounters: schemas.encounter, items: schemas.item, jobs: schemas.job,
     quests: schemas.quest, skills: schemas.skill, bosses: schemas.boss
 };
 const source = {

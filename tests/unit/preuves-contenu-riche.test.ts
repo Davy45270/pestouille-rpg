@@ -112,7 +112,7 @@ export function erreursEnnemis(s: Scene, liste: Rencontre[], creatures: string[]
     const erreurs: string[] = [];
     const hors = (ou: string, id: string): void => { if (!MVP.has(id)) erreurs.push(`${ou} : ennemi hors du MVP ${id}`); };
     const detour = (s.nodes['forest.pond']?.event?.kind === 'battle' ? s.nodes['forest.pond'].event.encounter : undefined);
-    for (const id of creatures) if (id !== 'sporillon') hors('content/creatures', id);
+    for (const id of creatures) if (id !== 'sporillon') hors('content/monsters', id);
     for (const r of liste) for (const e of r.enemies) {
         if (r.id !== detour || r.id !== 'veille_des_spores' || e.creatureId !== 'sporillon') hors(`rencontre ${r.id}`, e.creatureId);
     }

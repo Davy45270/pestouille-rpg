@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { MAX_CONTENT_FILE_BYTES } from '../packages/content/src/content-limits.ts';
 import type { ContentBundle, SourceContent } from '@pestouille/content';
 
-const kinds = ['creatures', 'skills', 'items', 'jobs', 'encounters', 'quests', 'bosses'] as const;
+const kinds = ['monsters', 'skills', 'items', 'jobs', 'encounters', 'quests', 'bosses'] as const;
 
 export function readContent(path: string): unknown {
     if (statSync(path).size > MAX_CONTENT_FILE_BYTES) throw new Error(`${path} : fichier de contenu trop volumineux (limite ${MAX_CONTENT_FILE_BYTES / 1024} Kio)`);
@@ -19,7 +19,8 @@ function loadCollections<const K extends readonly string[]>(root: string, collec
 }
 
 export function loadContent(root: string): ContentBundle {
-    return loadCollections(root, kinds);
+    const { monsters, ...rest } = loadCollections(root, kinds);
+    return { creatures: monsters, ...rest };
 }
 
 export function loadSourceContent(root: string): SourceContent {

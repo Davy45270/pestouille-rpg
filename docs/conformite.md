@@ -649,7 +649,7 @@ La spécification originale (`docs/04_narration_et_regions.md.txt`) indique « M
 | E498 | Cartes, collisions et déclencheurs testés localement. La validation CI reste à produire. |
 | E502 | Transitions et checkpoints testés localement. La validation CI reste à produire. |
 | E871 | Parcours en largeur prouvés. La qualification avec preuve E2E reste à produire. |
-| E999 | Le catalogue existe sous content/creatures. Le chemin content/monsters nommé dans l’addendum reste absent. |
+| E999 | Le catalogue de jeu est dans `content/monsters/`. Les données sources restent dans `content/v1.0/creatures/`. |
 
 ### Antériorité et arbitrages
 

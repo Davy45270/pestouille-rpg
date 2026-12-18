@@ -21,7 +21,7 @@ describe('contenu du slice', () => {
     it('[E934] évolution vers une cible absente, compétence de métier absente, objet de récompense absent', () => {
         const creatures = bundle.creatures.map(c => (c as { id: string }).id === 'mossling'
             ? { ...(c as object), evolutions: [{ targetId: 'nothing', minLevel: 13, minAffinity: 55 }] } : c);
-        expect(contentErrors(withPatch({ creatures }))).toContain('creatures/mossling: évolution vers nothing inconnue');
+        expect(contentErrors(withPatch({ creatures }))).toContain('monsters/mossling: évolution vers nothing inconnue');
         const jobs = [{ id: 'bard', name: 'Barde', skills: ['lullaby'], growth: { hp: 1, mp: 1, attack: 1, defense: 1, magic: 1, resistance: 1, speed: 1, luck: 1 } }];
         expect(contentErrors(withPatch({ jobs }))).toContain('jobs/bard: compétence inconnue lullaby');
         const quests = [{ schemaVersion: 1, id: 'q', title: 'Q', steps: ['a'], rewards: { xp: 1, items: ['gold_crown'] } }];

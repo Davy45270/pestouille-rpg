@@ -6,7 +6,7 @@ pas à changer tant que les règles restent celles du réducteur.
 
 ## Ajouter une créature
 
-1. Créer `content/creatures/<id>.json` selon `packages/content/src/schemas/creature.schema.json`
+1. Créer `content/monsters/<id>.json` selon `packages/content/src/schemas/creature.schema.json`
    (identifiant en minuscules, statistiques, élément, compétences existantes, recrutement).
 2. La placer dans une rencontre de `content/encounters/`.
 3. Lancer `npm run validate:content` : schéma, identifiants référencés, graphe atteignable. Un identifiant

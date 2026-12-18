@@ -74,7 +74,7 @@ it('[E004][E1002] les rubriques du dépôt donnent accès aux contrats, cartes, 
     for (const [folder, pattern] of [
         ['contracts', /\.schema\.json$/],
         ['content/maps', /\.json$/],
-        ['content/creatures', /\.json$/],
+        ['content/monsters', /\.json$/],
         ['tests/unit', /\.test\.ts$/]
     ] as const) {
         expect(readdirSync(folder, { recursive: true, encoding: 'utf8' }).some(file => pattern.test(file)), folder).toBe(true);

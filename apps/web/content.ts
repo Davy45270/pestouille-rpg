@@ -7,13 +7,13 @@ import scene from '../../content/scenes/first_flame.json';
 import world from '../../content/world/first_flame.json';
 
 const files = import.meta.glob<unknown>(
-    '../../content/{creatures,skills,items,jobs,encounters,quests,bosses}/*.json',
+    '../../content/{monsters,skills,items,jobs,encounters,quests,bosses}/*.json',
     { eager: true, import: 'default' }
 );
 const kind = (k: string): unknown[] => Object.keys(files).filter(p => p.startsWith(`../../content/${k}/`)).sort().map(p => files[p]);
 
 export const bundle: ContentBundle = {
-    creatures: kind('creatures'), skills: kind('skills'), items: kind('items'), jobs: kind('jobs'),
+    creatures: kind('monsters'), skills: kind('skills'), items: kind('items'), jobs: kind('jobs'),
     encounters: kind('encounters'), quests: kind('quests'), bosses: kind('bosses')
 };
 const origine: GameData = buildGameData(bundle, scene as unknown as Scene, world);

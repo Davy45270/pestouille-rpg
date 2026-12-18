@@ -24,26 +24,27 @@ const field = (x: unknown, key: string): unknown => (typeof x === 'object' && x 
 export function contentErrors(bundle: ContentBundle): string[] {
     const errors: string[] = [];
     for (const kind of Object.keys(validators) as (keyof ContentBundle)[]) {
+        const directory = kind === 'creatures' ? 'monsters' : kind;
         const seen = new Set<string>();
         for (const entry of bundle[kind]) {
             const id = idOf(entry);
-            if (seen.has(id)) errors.push(`${kind}/${id}: identifiant en double`);
+            if (seen.has(id)) errors.push(`${directory}/${id}: identifiant en double`);
             seen.add(id);
             const check = validators[kind];
-            if (!check(entry)) for (const e of check.errors ?? []) errors.push(`${kind}/${id}: ${e.instancePath || '/'} ${e.message ?? ''}`.trim());
+            if (!check(entry)) for (const e of check.errors ?? []) errors.push(`${directory}/${id}: ${e.instancePath || '/'} ${e.message ?? ''}`.trim());
         }
     }
     const ids = (kind: keyof ContentBundle): Set<string> => new Set(bundle[kind].map(idOf));
     const creatures = ids('creatures'), skills = ids('skills'), items = ids('items');
     for (const c of bundle.creatures) {
         for (const skillId of strings(field(c, 'skills'))) {
-            if (!skills.has(skillId)) errors.push(`creatures/${idOf(c)}: compétence inconnue ${skillId}`);
+            if (!skills.has(skillId)) errors.push(`monsters/${idOf(c)}: compétence inconnue ${skillId}`);
         }
         for (const ev of records(field(c, 'evolutions'))) {
             const target = String(ev.targetId);
-            if (!creatures.has(target)) errors.push(`creatures/${idOf(c)}: évolution vers ${target} inconnue`);
+            if (!creatures.has(target)) errors.push(`monsters/${idOf(c)}: évolution vers ${target} inconnue`);
             if (typeof ev.requiredItem === 'string' && !items.has(ev.requiredItem)) {
-                errors.push(`creatures/${idOf(c)}: objet d’évolution inconnu ${ev.requiredItem}`);
+                errors.push(`monsters/${idOf(c)}: objet d’évolution inconnu ${ev.requiredItem}`);
             }
         }
     }

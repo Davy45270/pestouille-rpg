@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import fc from 'fast-check';
 import { canonical } from '@pestouille/core';
@@ -270,7 +271,7 @@ it.each(['compteur', 'phase', 'lieu', 'espèce', 'quête'])('après migration de
 
 it('refuse cinq actifs distincts', () => {
     const s = newGame(data, 'groupe');
-    while (s.party.length < 5) s.party.push({ ...s.party[0]!, id: 'mossling#' + s.party.length, definitionId: 'mossling' });
+    while (s.party.length < 5) s.party.push({ ...s.party[0]!, id: `mossling#${s.party.length}`, definitionId: 'mossling' });
     expect(() => deserialize(serialize(s))).toThrow(SaveError);
 });
 
@@ -292,4 +293,11 @@ it('refuse une réserve au-delà de sa capacité même si le groupe actif est in
     const s = newGame(data, 'réserve');
     s.reserve = [{ ...s.party[0]!, id: 'mossling#1', definitionId: 'mossling', hp: 1, mp: 0 }];
     expect(() => deserialize(serialize(s), { ...data, rules: { ...data.rules, reserveCapacity: 0 } })).toThrow(SaveError);
+});
+
+it('reprend à l’identique la sauvegarde avec Moussin antérieure au déplacement du catalogue', () => {
+    const texte = readFileSync('tests/fixtures/avant-monsters.json', 'utf8');
+    const reprise = deserialize(texte, data);
+    expect(reprise.reserve.some(m => m.definitionId === 'mossling')).toBe(true);
+    expect(serialize(reprise)).toBe(texte);
 });

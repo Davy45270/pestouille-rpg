@@ -1,7 +1,4 @@
-// Oracles des exigences du MVP que le jeu ne réalise pas encore. Chaque test décrit ce qui prouverait l'exigence ;
-// il est marqué `it.fails` tant qu'elle n'est pas codée. Le jour où elle l'est, l'oracle passe, `it.fails` rougit :
-// retirer alors `.fails` et remplacer « [Exxx à coder] » par « [Exxx] » dans le titre.
-// Le marqueur « [Exxx à coder] » n'est volontairement pas « [Exxx] » : un oracle ne doit pas compter comme preuve.
+// Contrôles de structure et de séparation entre contenu et interface.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -27,7 +24,7 @@ describe('architecture attendue', () => {
 describe('contenu attendu', () => {
     it('[E019] les composants d’interface ne codent en dur aucune donnée de jeu', () => {
         // Identifiants et noms du contenu : objets, compétences, créatures, héros, boss.
-        const donnees = new Set([...ids('content/items'), ...ids('content/skills'), ...ids('content/creatures'), ...ids('content/bosses'),
+        const donnees = new Set([...ids('content/items'), ...ids('content/skills'), ...ids('content/monsters'), ...ids('content/bosses'),
             ...Object.keys((json('content/scenes/first_flame.json') as { heroes: Record<string, unknown> }).heroes)]);
         const noms = ['Roncier', 'Églantine', 'Moussin', 'Lila', 'Borin', 'Nox'];
         const fautes: string[] = [];
@@ -44,7 +41,7 @@ describe('contenu attendu', () => {
     // tests/unit/lot13-preuves.test.ts « [E039] … », qui parcourt le disque, exige un schéma pour chaque JSON de
     // contenu et porte sa contre-épreuve (JSON sans schéma ou invalide → refusé).
 
-    it.fails('[E999 à coder] le contenu suit content/{maps,monsters,skills,quests,dialogues}', () => {
+    it('[E999] le contenu suit content/{maps,monsters,skills,quests,dialogues}', () => {
         for (const d of ['maps', 'monsters', 'skills', 'quests', 'dialogues']) {
             expect(existsSync(join('content', d)) && readdirSync(join('content', d)).length > 0, `content/${d}`).toBe(true);
         }

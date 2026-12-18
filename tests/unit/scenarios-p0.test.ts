@@ -370,7 +370,7 @@ describe('RECRUIT', () => {
 
 describe('EVOLVE', () => {
     // L'espèce et sa branche viennent du contenu : Moussin → Gardebosquet, niveau 13 et affinité 55.
-    const creature = (id: string) => JSON.parse(readFileSync(`content/creatures/${id}.json`, 'utf8')) as
+    const creature = (id: string) => JSON.parse(readFileSync(`content/monsters/${id}.json`, 'utf8')) as
         { baseStats: Stats; evolutions: { targetId: string; minLevel: number; minAffinity: number }[] };
     const growth = (s: Stats): Stats => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Math.floor(v / 10)])) as unknown as Stats;
     const species: Record<string, EvolutionSpecies> = Object.fromEntries(['mossling', 'groveguard'].map(id => {
