@@ -5,6 +5,25 @@ import { saveAfter } from '../../apps/web/sauvegarde';
 import { loadSave } from '../../apps/web/store';
 import { data, playSlice } from './slice-bot';
 
+it.each(['slice-1.1', 'v1.0'] as const)('Sauvegarde hors combat ⇒ reprise identique avec catalogue (%s)', async regles => {
+    const { actions, state } = playSlice('graine-1', data, regles);
+    expect(state.quest.status).toBe('completed');
+    let partie = newGame(data, 'graine-1', regles);
+    let derniere: typeof partie | undefined;
+    for (const action of actions) {
+        const avant = partie;
+        partie = step(avant, data, action).state;
+        await saveAfter(avant, partie, action, texte => {
+            expect(partie.battle).toBeNull();
+            derniere = deserialize(texte, data);
+            expect(derniere).toEqual(partie);
+            return Promise.resolve(true);
+        });
+    }
+    expect(derniere).toEqual(state);
+    if (regles === 'slice-1.1') expect(state.reserve.some(m => m.creature)).toBe(true);
+});
+
 it('[E053] le recrutement excédentaire entre en réserve et le camp échange les membres', () => {
     const initial = newGame(data, 'graine-1', 'slice-1.1');
     let state = initial;
