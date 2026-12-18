@@ -301,11 +301,13 @@ it('la chaîne de la Phalène relie le générateur original, le manifeste et le
     const { chaine } = json('tools/assets/chaine.json') as { chaine: Record<string, string>[] };
     const entree = chaine.find(c => c.atlas === 'assets/export/phalene.png')!;
     expect(entree).toMatchObject({
+        dessin: 'assets/redessine/phalene-lunaire.svg',
         source: 'tools/assets/phalene.py', origine: 'dessin original', decoupe: 'assets/source/phalene.decoupe.json',
         manifeste: 'assets/manifests/phalene.json', atlas_json: 'assets/export/phalene.json',
         livre: 'public/assets/phalene.webp', livre_json: 'public/assets/phalene.json'
     });
     expect(entree).not.toHaveProperty('planche');
+    expect(readFileSync(entree.dessin!, 'utf8')).toContain('<svg');
     const digest = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
     expect(entree.source_sha256).toBe(digest(entree.source!));
     expect(json(entree.manifeste!)).toMatchObject({ source: entree.decoupe, atlas: entree.livre, frames: entree.livre_json,
