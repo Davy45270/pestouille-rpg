@@ -348,6 +348,10 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
 @media (max-width: 599px) {
     #hud { display: flex; flex-wrap: wrap; }
     #hud .membre { flex: 1 0 min-content; }
+    /* La carte réserve tout le libellé et un rail visible avant de partager l’espace libre. */
+    [data-ecran="combat"] .membre > div { min-width: min-content; }
+    [data-ecran="combat"] .membre .jauge { grid-template-columns: max-content minmax(6px, 1fr); }
+    [data-ecran="combat"] .membre .jauge > span:first-child { white-space: nowrap; }
     [data-ecran="combat"] .scene-habillee {
         display: grid;
         grid-template-rows: auto auto;
