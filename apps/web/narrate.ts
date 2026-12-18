@@ -1,6 +1,8 @@
 // Traduit les événements de combat du moteur en phrases du journal.
 import { solved, type BlocksState, type Dir, type BattleEvent, type GameData } from '@pestouille/engine';
 
+export const reservePleine = 'Réserve pleine : libère une place au camp';
+
 export function narrate(events: readonly BattleEvent[], d: GameData): string[] {
     const n = (id?: string): string => (id === undefined ? '?' : d.names[id] ?? d.names[id.replace(/-\d+$/, '')] ?? d.names[id.replace(/#\d+$/, '')] ?? id);
     const out: string[] = [];
@@ -16,7 +18,7 @@ export function narrate(events: readonly BattleEvent[], d: GameData): string[] {
             case 'recruited': out.push(`${n(e.targetId)} rejoint la réserve.`); break;
             case 'soothe_failed': out.push(`${n(e.targetId)} ne se laisse pas apaiser.`); break;
             case 'flee_failed': out.push('La fuite échoue !'); break;
-            case 'rejected': out.push(`${n(e.actorId)} ne peut pas faire ça (${e.reason ?? ''}).`); break;
+            case 'rejected': out.push(e.reason === 'reserve_full' ? reservePleine : `${n(e.actorId)} ne peut pas faire ça (${e.reason ?? ''}).`); break;
             default: break;
         }
     }

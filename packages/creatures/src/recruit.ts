@@ -1,4 +1,4 @@
-import { rollPercent } from '@pestouille/core';
+import { DEFAULT_RESERVE_CAPACITY, rollPercent } from '@pestouille/core';
 import type { Battle, BattleEvent, Rules, RulesetVersion, Unit } from '@pestouille/core';
 
 export type SootheCheck = { ok: true } | { ok: false; reason: 'boss' | 'not_recruitable' | 'too_healthy' | 'ko' };
@@ -54,9 +54,7 @@ function evaluerRecrutement(input: Battle, actor: Unit, targetId: string, rules:
     if (!check.ok) return refus(check.reason);
     const objectif = rules.requiredRecruit;
     if (objectif?.exclusive && target.definitionId !== objectif.species) return refus('not_recruitable');
-    // Une seule place supplémentaire pour la quête, même sur une ancienne sauvegarde déjà pleine.
-    const indispensable = objectif?.species === target.definitionId && !input.recruited.some(u => u.definitionId === target.definitionId);
-    if (!indispensable && (rules.reserveIds?.length ?? 0) + input.recruited.length >= (rules.reserveCapacity ?? 30)) {
+    if ((rules.reserveIds?.length ?? 0) + input.recruited.length >= (rules.reserveCapacity ?? DEFAULT_RESERVE_CAPACITY)) {
         return refus('reserve_full');
     }
     const item = itemId !== undefined && Object.hasOwn(rules.items, itemId) ? rules.items[itemId] : undefined;

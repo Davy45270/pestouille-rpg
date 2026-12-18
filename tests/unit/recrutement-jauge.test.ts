@@ -134,3 +134,8 @@ describe('concordance entre l’aperçu et la résolution', () => {
         }), { numRuns: 500 });
     });
 });
+
+it('la jauge indique où libérer une place en cas de refus', async () => {
+    const { libelleRecrutement } = await import('../../apps/web/ui');
+    expect(libelleRecrutement({ issue: 'refusee', raison: 'reserve_full' })).toBe('Réserve pleine : libère une place au camp');
+});

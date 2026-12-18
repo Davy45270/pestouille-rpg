@@ -1,6 +1,6 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
 import { difficultyProfiles, MAX_LEVEL } from '@pestouille/characters';
-import { failure, isRuleset } from '@pestouille/core';
+import { DEFAULT_RESERVE_CAPACITY, failure, isRuleset } from '@pestouille/core';
 import type { Failure, GameSave, Result } from '@pestouille/core';
 import { maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
 import { canonical, stateHash } from '@pestouille/core';
@@ -65,7 +65,7 @@ export function deserialize(text: string, data?: GameData): GameState {
     if (!isRuleset(state.rulesetVersion) || (state.battle && state.battle.rulesetVersion !== state.rulesetVersion)) {
         throw new SaveError('version des règles inconnue ou incohérente');
     }
-    if (!validGame(state)) throw new SaveError('état de partie invalide');
+    if (!validGame(state, data?.rules.reserveCapacity)) throw new SaveError('état de partie invalide');
     if (data && (!Object.hasOwn(data.nodes, state.node)
         || (state.quest.questId !== data.quest.id && state.quest.questId !== data.mvpQuest?.id)
         || [...state.party, ...state.reserve].some(m => !(Object.hasOwn(data.heroes, m.id) && m.definitionId === m.id)
@@ -74,8 +74,12 @@ export function deserialize(text: string, data?: GameData): GameState {
     }
     // Les anciennes instances conservaient les maxima de leur recrutement, même en combat.
     if (data) for (const member of [...state.party, ...state.reserve]) {
-        if (!data.species?.[member.definitionId]) continue;
         const stats = maxStats(data, member);
+        const anciens = data.species?.[member.definitionId] ? member.creature?.stats : undefined;
+        if (member.hp > Math.max(stats.hp, anciens?.hp ?? 0) || member.mp > Math.max(stats.mp, anciens?.mp ?? 0)) {
+            throw new SaveError('état de partie invalide');
+        }
+        if (!data.species?.[member.definitionId]) continue;
         member.hp = Math.min(member.hp, stats.hp);
         member.mp = Math.min(member.mp, stats.mp);
         const unit = state.battle?.units.find(u => u.team === 'player' && u.id === member.id);
@@ -212,11 +216,12 @@ function validPuzzle(p: GameState['puzzle']): boolean {
             && at.every(count) && p.map[at[1]]?.[at[0]] === '.');
 }
 
-function validGame(s: GameState): boolean {
+function validGame(s: GameState, capacity = DEFAULT_RESERVE_CAPACITY): boolean {
     if (!Object.is(s.version, 1) || !string(s.seed) || !id(s.node) || !string(s.difficulty) || !Object.hasOwn(difficultyProfiles, s.difficulty)
         || !array(s.party, validMember) || !array(s.reserve, validMember) || s.party.length > 4
         || !s.party.some(m => m.id === 'pestouille' && m.definitionId === 'pestouille')) return false;
     const members = [...s.party, ...s.reserve];
+    if (s.reserve.length > capacity || members.length + (s.battle?.recruited?.length ?? 0) > capacity + 4) return false;
     const q = s.quest;
     return new Set(members.map(m => m.id)).size === members.length
         && [s.flags, s.visited, s.cleared, s.bestiary, s.achieved, s.rewardedEncounters].every(strings)

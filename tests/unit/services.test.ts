@@ -47,11 +47,11 @@ it('au camp le Moussin évolue sur demande, garde son identité et conserve son 
     expect(step(reprise, data, action).state).toBe(reprise);
 });
 
-it('la victoire créditée donne de l’affinité à la créature active et la sauvegarde la conserve', () => {
+it.each([[50, 55], [55, 60], [98, 100]] as const)('la victoire fait progresser l’affinité de %i à %i', (avant, apres) => {
     const s = newGame(data, 'affinité');
     const { state } = playSlice('graine-1');
     const m = state.reserve.find(r => r.definitionId === 'mossling')!;
-    s.party.push({ ...m, affinity: 50 });
+    s.party.push({ ...m, affinity: avant });
     let partie = s;
     for (const to of ['village.forest_gate', 'forest.entry']) partie = step(partie, data, { type: 'move', to }).state;
     for (const u of partie.battle!.units) if (u.team === 'enemy') u.hp = 1;
@@ -60,11 +60,38 @@ it('la victoire créditée donne de l’affinité à la créature active et la s
         { type: 'attack', actorId: m.id, targetId: 'flameling-2' }
     ] }).state;
     expect(suite.rewardedEncounters).toContain('forest_intro');
-    expect(deserialize(serialize(suite), data).party[1]).toMatchObject({ affinity: 55 });
+    expect(deserialize(serialize(suite), data).party[1]).toMatchObject({ affinity: apres });
 });
 
 it.each([{ affinity: 101 }, { affinity: -1 }, { history: [{}] }])('refuse une progression de créature incohérente %j', erreur => {
     const { state } = playSlice('graine-1');
     Object.assign(state.reserve[0]!, erreur);
+    expect(() => deserialize(serialize(state), data)).toThrow('invalide');
+});
+
+it('au camp un actif évolue après acquisition du drapeau et consomme l’objet requis', () => {
+    const { state } = playSlice('graine-1');
+    const m = state.reserve.find(r => r.definitionId === 'mossling')!;
+    const camp = { ...state, node: 'forest.camp', reserve: [{ ...m, level: 13, xp: xpForLevel(13), affinity: 55 }] };
+    const actif = step(camp, data, { type: 'swap', activeId: 'nox', reserveId: m.id }).state;
+    const source = data.species!.mossling!;
+    const branche = { ...source.evolutions[0]!, questFlag: 'accord', requiredItem: 'healing_herb' };
+    const jeu = { ...data, species: { ...data.species, mossling: { ...source, evolutions: [branche] } } };
+    const action = { type: 'evolve', memberId: m.id, targetId: branche.targetId } as const;
+    const pret = { ...actif, inventory: { healing_herb: 2 }, flags: [...actif.flags, 'accord'] };
+    for (const refuse of [{ ...pret, flags: actif.flags }, { ...pret, inventory: {} }]) {
+        expect(step(refuse, jeu, action).state).toBe(refuse);
+    }
+    const suite = deserialize(serialize(step(pret, jeu, action).state), jeu);
+    expect(suite.party.find(a => a.id === m.id)).toMatchObject({ definitionId: 'groveguard',
+        history: [{ from: 'mossling', to: 'groveguard', level: 13 }] });
+    expect(suite.inventory.healing_herb).toBe(1);
+    expect(pret.inventory.healing_herb).toBe(2);
+});
+
+it.each(['hp', 'mp'] as const)('refuse une réserve au-delà des maxima de recrutement et de progression (%s)', key => {
+    const { state } = playSlice('graine-1');
+    const m = state.reserve[0]!;
+    m[key] = Math.max(maxStats(data, m)[key], m.creature!.stats[key]) + 1;
     expect(() => deserialize(serialize(state), data)).toThrow('invalide');
 });

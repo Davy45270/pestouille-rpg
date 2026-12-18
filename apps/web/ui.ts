@@ -1,6 +1,6 @@
-import { services } from './narrate';
+import { reservePleine, services } from './narrate';
 import { premiereFlamme } from './campaign';
-import { apercuRecrutement, battleRules, canManageCamp, canTrade, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, retryMossling, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
+import { apercuRecrutement, battleRules, canManageCamp, canTrade, canInteract, collectibleQuestItems, currentDialogue, gridExits, gridPosition, maxStats, memberSkills, nextQuestEvent, retryMossling, solved, type Command, type Dir, type DialogueTone, type GameAction, type GameData, type GameState, type ApercuRecrutement, type RaisonRefusRecrutement, type TutorialGesture, type Unit } from '@pestouille/engine';
 import { regionOf } from '@pestouille/renderer-phaser/layout';
 import { Diagnostic } from './diagnostic';
 import { directions, remapper, type Options } from './options';
@@ -16,9 +16,15 @@ const raisonsRefusRecrutement: Record<RaisonRefusRecrutement, string> = {
     actor_ko: 'aucun héros en état d’agir',
     recruitment_locked: 'le recrutement est verrouillé',
     not_enemy: 'la cible n’est pas un ennemi',
-    reserve_full: 'la réserve est pleine',
+    reserve_full: reservePleine,
     no_item: 'l’objet de recrutement est indisponible'
 };
+
+export function libelleRecrutement(apercu: ApercuRecrutement): string {
+    if (apercu.issue === 'garantie') return 'Recrutement garanti';
+    if (apercu.issue === 'tirage') return `Chance de recruter : ${apercu.chance} %`;
+    return apercu.raison === 'reserve_full' ? reservePleine : `Recrutement impossible : ${raisonsRefusRecrutement[apercu.raison]}`;
+}
 
 /** Portrait de dialogue d'un interlocuteur autre que Pestouille, dont le portrait suit l'expression de la réplique. */
 export function artInterlocuteur(d: GameData, locuteur: string, guide: string | undefined): string {
@@ -683,6 +689,11 @@ export class Panel {
                     this.act({ type: 'swap', activeId: choice.id, reserveId: member.id });
                 }));
             }
+            if (member.creature) row.append(button(`Relâcher ${member.name}`, () => {
+                if (confirm(`Relâcher définitivement ${member.name} (niveau ${member.level}) ?`)) {
+                    this.act({ type: 'release', reserveId: member.id });
+                }
+            }));
             reserve.append(row);
         }
         const bestiaire = node('details');
@@ -918,8 +929,7 @@ export class Panel {
             ? apercuRecrutement(combat, recruteur, target.id, battleRules(s, d, combat))
             : { issue: 'refusee', raison: 'actor_ko' } as const;
         const niveau = apercu.issue === 'tirage' ? apercu.chance : apercu.issue === 'garantie' ? 100 : 0;
-        const libelle = apercu.issue === 'refusee' ? `Recrutement impossible : ${raisonsRefusRecrutement[apercu.raison]}`
-            : apercu.issue === 'garantie' ? 'Recrutement garanti' : `Chance de recruter : ${niveau} %`;
+        const libelle = libelleRecrutement(apercu);
         jauge.dataset.issue = apercu.issue;
         jauge.style.setProperty('--niveau', `${niveau}%`);
         jauge.setAttribute('role', 'meter');

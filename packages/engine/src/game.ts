@@ -7,6 +7,7 @@ import { buy, sell, awardEncounter, changeInventory, equip, type EquipmentSlot, 
 import { gainXp, statsAt, xpForLevel, type DifficultyId } from '@pestouille/characters';
 import { blockTile, newPuzzle, press, pushMove, solved, type Dir, type PuzzleState } from '@pestouille/world';
 import { advanceQuest, applyQuestEvent, startQuest, type QuestDef, type QuestPlan, type QuestProgress, type QuestRewards, type QuestState } from '@pestouille/quests';
+import { DEFAULT_RESERVE_CAPACITY } from '@pestouille/core';
 import type { Battle, BattleEvent, Command, Element, Rules, RulesetVersion, Stats, Unit } from '@pestouille/core';
 import { gridExits, gridNode, gridPosition, type GridPosition } from './exploration.ts';
 import { canUseMapExit, samePoint, moveOnMap, solveMap, type MapLocation, type TileMap, type TilePoint, type TilePosition } from '@pestouille/world';
@@ -108,6 +109,7 @@ export type GameAction = GridAction
     | { type: 'claim_quest'; questId: string }
     | { type: 'choose_starting_job'; heroId: string; job: string }
     | { type: 'choose_dialogue'; choiceId: string }
+    | { type: 'release'; reserveId: string }
     | { type: 'swap'; activeId: string; reserveId: string }
     | { type: 'battle'; commands: Command[] }
     | { type: 'push'; dir: Dir }
@@ -314,7 +316,10 @@ export function battleRules(s: GameState, data: GameData, battle: Battle): Rules
     const queteMoussin = s.sideQuests?.quest_moussin?.phase === 'ACTIVE' && !s.bestiary.includes('mossling');
     const recruitment = event?.kind === 'battle' ? event.recruitment : undefined;
     return {
-        ...data.rules, reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !battle.tutorialRecruitDone,
+        ...data.rules,
+        // Les recrues en attente rejoignent d’abord les emplacements actifs libres.
+        reserveCapacity: (data.rules.reserveCapacity ?? DEFAULT_RESERVE_CAPACITY) + 4 - s.party.length,
+        reserveIds: s.reserve.map(member => member.id), tutorialRecruit: !battle.tutorialRecruitDone,
         ...(!battle.tutorialRecruitDone || queteMoussin ? {
             requiredRecruit: { species: 'mossling', exclusive: queteMoussin && s.cleared.includes(s.node) && event?.kind === 'battle' && event.tutorialRecruit === true }
         } : {}),
@@ -677,6 +682,15 @@ function playAction(input: GameState, data: GameData, a: Exclude<GameAction, { t
         setFlag(state, choice.flag);
         if (choice.step !== undefined) achieve(state, data, choice.step, lines);
         return { state, lines, events: [{ type: 'dialogue_choice', targetId: choice.id }] };
+    }
+    if (a.type === 'release') {
+        const member = input.reserve.find(m => m.id === a.reserveId);
+        if (!canManageCamp(input, data) || !member?.creature || data.heroes[member.id]) {
+            return { state: input, lines: [], events: [] };
+        }
+        const state = structuredClone(input);
+        state.reserve = state.reserve.filter(m => m.id !== member.id);
+        return { state, lines: [`${member.name} retrouve sa liberté.`], events: [] };
     }
     if (a.type === 'swap') {
         const active = input.party.findIndex(member => member.id === a.activeId);

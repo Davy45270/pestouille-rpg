@@ -267,3 +267,29 @@ it.each(['compteur', 'phase', 'lieu', 'espèce', 'quête'])('après migration de
     const texte = JSON.stringify({ format: 'pestouille-rpg', version: 1, hash: stateHash(s), state: s });
     expect(() => deserialize(texte, data)).toThrow(SaveError);
 });
+
+it('refuse cinq actifs distincts', () => {
+    const s = newGame(data, 'groupe');
+    while (s.party.length < 5) s.party.push({ ...s.party[0]!, id: 'mossling#' + s.party.length, definitionId: 'mossling' });
+    expect(() => deserialize(serialize(s))).toThrow(SaveError);
+});
+
+it.each([0, 1, 2, 3])('borne le mot RNG %i sur 32 bits non signés', index => {
+    const s = midBattle();
+    for (const valeur of [-1, 0x100000000]) {
+        Object.assign(s.battle!.rng, { [index]: valeur });
+        expect(() => deserialize(serialize(s))).toThrow(SaveError);
+    }
+});
+
+it.each(['hp', 'mp'] as const)('refuse le dépassement du maximum %s hors combat', key => {
+    const s = newGame(data, 'maximum');
+    s.party[0]![key]++;
+    expect(() => deserialize(serialize(s), data)).toThrow(SaveError);
+});
+
+it('refuse une réserve au-delà de sa capacité même si le groupe actif est incomplet', () => {
+    const s = newGame(data, 'réserve');
+    s.reserve = [{ ...s.party[0]!, id: 'mossling#1', definitionId: 'mossling', hp: 1, mp: 0 }];
+    expect(() => deserialize(serialize(s), { ...data, rules: { ...data.rules, reserveCapacity: 0 } })).toThrow(SaveError);
+});
