@@ -86,7 +86,7 @@ d’exécution du jeu.
 | `assets/source/*.decoupe.json` | Tables du projet, écrites pour les planches de Davy45270 (MIT pour les instructions de découpe, illustrations sous `CC-BY-SA-4.0`) |
 | `assets/manifests/*.json` | Le champ `atlas` désigne le WebP livré sous `public/assets/`. Manifestes produits par `tools/assets/decouper.py` à partir des tables (`CC-BY-SA-4.0`) |
 | `assets/export/*`, `assets/cutouts/*`, `assets/aseprite/*` | Découpes et projets dérivés, références individuelles dans `assets/liste-assets.json` et `assets/provenance.json` (`CC-BY-SA-4.0`) |
-| `assets/redessine/*.svg` | Sources des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
+| `assets/redessine/*.svg` | Sources du dessin original de la Phalène lunaire et des adaptations attribuées dans `assets/provenance.json` (`CC-BY-SA-4.0`) |
 | `assets/cartes/creatures.json` | Index des identifiants de créatures et des cadres, écrit pour le jeu sous MIT. Les dessins restent attribués dans `assets/provenance.json`. |
 | `assets/cartes/decoupe.json` | Coordonnées des tuiles de la planche 02. Instruction de découpe sous MIT et planche sous `CC-BY-SA-4.0`. |
 | `assets/cartes/tuiles.png` | Assemblage des coupes 16 × 16 de la planche 02 par `tools/cartes/decouper.ts` (`CC-BY-SA-4.0`). |
@@ -123,3 +123,19 @@ La vue de diagnostic des collisions utilise des sprites unis. WebGL teinte
 la texture blanche intégrée à Phaser (MIT). Pour Canvas, la scène génère les
 deux équivalents opaques de 1 × 1 pixel, en rouge (255, 0, 0) et en vert
 (0, 255, 0). Les sprites appliquent respectivement 35 % et 50 % d’opacité.
+
+## Phalène lunaire
+
+Codex a dessiné `assets/redessine/phalene-lunaire.svg` pour ce jeu à la demande
+de David. Le lapin ailé n’a qu’une pose. Son cadre reste disponible dans
+`m02-creatures`. La phalène reprend le pivot bas et le cadre de 96 × 96 pixels.
+Les 37 couleurs de `assets/source/phalene.decoupe.json` sont des échantillons
+RVB exacts des PNG du lapin ailé, de la chauve-souris, de l’oiseau doré et du
+dragon violet. La table décrit aussi les retouches de la miniature de carte,
+en coordonnées de la moitié gauche, reproduites en miroir.
+
+Depuis la racine, `python3 tools/assets/phalene.py` reconstruit les deux cadres,
+les manifestes, la provenance, les empreintes et le verrou. Le plafond de poids
+reste contrôlé séparément par `npm run assets:check`. Pour comparer les deux
+rendus aux planches originales, définir `PLANCHES` et lancer
+`python3 tools/assets/phalene.py --controle /tmp/phalene-controle.png`.

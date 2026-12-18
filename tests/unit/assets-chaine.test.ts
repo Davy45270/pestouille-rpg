@@ -1,4 +1,5 @@
 // Chaîne d'assets : contrat des manifestes, export Aseprite, validateur et détourage, mesurés sur les fichiers livrés.
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -171,9 +172,17 @@ describe('contrat minimal des manifestes', () => {
         for (const key of keys) for (const id of referenceManifest(key).cadres) {
             const p = provenance.assets.find(e => e.id === id && e.atlas === `public/assets/${key}.png`);
             expect(p, `${key}/${id}`).toBeDefined();
-            expect(['planche', 'dérivé'], `${key}/${id}`).toContain(p!.origine);
             expect(p!.transformations, `${key}/${id}`).toContain('atlas json-hash');
-            expect([p!.licence, planches.has(p!.planche_sha256)], `${key}/${id}`).toEqual(['CC-BY-SA-4.0', true]);
+            expect(p!.licence).toBe('CC-BY-SA-4.0');
+            if (p!.origine === 'dessin original') {
+                const source = table(key).planche;
+                expect(source).toMatch(/^assets\/redessine\/[a-z-]+\.svg$/);
+                expect(p).toMatchObject({ type: 'dessin original', auteur: 'Codex', source, planche: source,
+                    planche_sha256: createHash('sha256').update(readFileSync(source)).digest('hex') });
+            } else {
+                expect(['planche', 'dérivé']).toContain(p!.origine);
+                expect(planches.has(p!.planche_sha256)).toBe(true);
+            }
         }
         for (const p of provenance.assets.filter(e => e.origine.startsWith('redessiné'))) expect(p.licence).toBe('CC-BY-SA-4.0');
         expect(readFileSync('LICENSES/CC-BY-SA-4.0.txt', 'utf8')).toMatch(/^Attribution-ShareAlike 4\.0 International\n/);

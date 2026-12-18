@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "id": "pestouille.phalene",
+ "source": "assets/source/phalene.decoupe.json",
+ "atlas": "public/assets/phalene.webp",
+ "frames": "public/assets/phalene.json",
+ "pixelScale": 1,
+ "palette": "assets/redessine/phalene-lunaire.svg",
+ "status": "provisoire",
+ "directions": [],
+ "animations": [],
+ "tags": {},
+ "pivot": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "cadres": [
+  "sprite-phalene-lunaire"
+ ],
+ "license": "CC-BY-SA-4.0"
+}

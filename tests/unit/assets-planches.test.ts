@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { decodePng, type Rgba } from './png';
 import decode, { init } from '@jsquash/webp/decode.js';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
+import { foeArt, heroes, texture, usedTextures } from '@pestouille/renderer-phaser/sprites';
 
 interface Rect { x: number; y: number; w: number; h: number }
 interface Cadre { atlas: string; id: string; planche: string; boite: number[]; alpha_min: number; points: number[][] }
@@ -233,4 +233,48 @@ it('[E259] les PNG individuels de Pestouille retrouvent leurs cadres dans l’at
             expect(ligne.every((v, i) => (i % 4 !== 3 && sujet[i - (i % 4) + 3] === 0) || v === sujet[i]), `${id}, ligne ${y}`).toBe(true);
         }
     }
+});
+
+function pixelsOpaques(image: Rgba, { x, y, w, h }: Rect): number[] {
+    const pixels: number[] = [];
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) {
+        const p = 4 * (j * image.width + i);
+        if (image.data[p + 3]! >= 242) pixels.push(image.data[p]! * 65536 + image.data[p + 1]! * 256 + image.data[p + 2]!);
+    }
+    return pixels;
+}
+
+describe('Phalène lunaire', () => {
+    const voisins = ['lapin-aile', 'chauve-souris', 'oiseau-dore', 'dragon-violet'];
+    function reference(nom: string) {
+        const { key, frame, atlas } = texture(nom);
+        return pixelsOpaques(decodePng(readFileSync(`assets/export/${key}.png`)), atlas!.frames[frame!]!.frame);
+    }
+    it('a son propre dessin au même format et au même pivot que le lapin ailé', () => {
+        const lapin = texture('lapin-aile'), phalene = texture(foeArt('moonmoth'));
+        expect(phalene.frame).toBe('sprite-phalene-lunaire');
+        const rect = phalene.atlas!.frames[phalene.frame!]!.frame;
+        const { w, h } = lapin.atlas!.frames[lapin.frame!]!.frame;
+        expect(rect).toMatchObject({ w, h });
+        expect(phalene.atlas!.pivot).toEqual(lapin.atlas!.pivot);
+        expect(reference('phalene-lunaire')).not.toEqual(reference('lapin-aile'));
+        expect(pixelsOpaques(atlases.get(phalene.key)!.image, rect)).toEqual(reference('phalene-lunaire'));
+    });
+    it('conserve les couleurs exactes des voisins sur le WebP et la miniature de carte', () => {
+        const releve = new Set(voisins.flatMap(reference));
+        const source = json('assets/source/phalene.decoupe.json') as { couleurs: string[] };
+        const palette = new Set(source.couleurs.map(c => Number.parseInt(c.slice(1), 16)));
+        expect([...palette].filter(c => !releve.has(c))).toEqual([]);
+        const { key, frame, atlas } = texture(foeArt('moonmoth'));
+        const village = 'public/assets/cartes/personnages-village';
+        const carte = json(village + '.json') as { frames: Record<string, { frame: Rect }> };
+        const rect = carte.frames['sprite-moonmoth']!.frame;
+        expect(rect).toMatchObject({ w: 20, h: 20 });
+        for (const couleurs of [
+            pixelsOpaques(atlases.get(key)!.image, atlas!.frames[frame!]!.frame),
+            pixelsOpaques(decodePng(readFileSync(village + '.png')), rect)
+        ]) {
+            expect(couleurs.filter(c => palette.has(c)).length / couleurs.length).toBeGreaterThanOrEqual(0.9);
+        }
+    });
 });

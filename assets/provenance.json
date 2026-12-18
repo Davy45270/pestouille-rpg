@@ -21930,6 +21930,30 @@
    "licence": "CC-BY-SA-4.0"
   },
   {
+   "id": "sprite-phalene-lunaire",
+   "origine": "dessin original",
+   "type": "dessin original",
+   "auteur": "Codex",
+   "source": "assets/redessine/phalene-lunaire.svg",
+   "planche": "assets/redessine/phalene-lunaire.svg",
+   "planche_sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212",
+   "boite": [
+    96,
+    96,
+    0,
+    0
+   ],
+   "marge": 0,
+   "ancre": "bas",
+   "transformations": [
+    "rsvg-convert",
+    "palette de la table",
+    "atlas json-hash"
+   ],
+   "atlas": "public/assets/phalene.png",
+   "licence": "CC-BY-SA-4.0"
+  },
+  {
    "id": "palette-village-herbe",
    "origine": "village en tuiles",
    "planche": "Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png",
@@ -41383,12 +41407,12 @@
   {
    "id": "sprite-moonmoth",
    "origine": "village en tuiles",
-   "planche": "m02-creatures.png",
-   "planche_sha256": "e81c069d749ebc1e677b81acfea7885d117ff4f8eff33185f20e5ee82396f2e3",
+   "planche": "phalene.png",
+   "planche_sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699",
    "boite": [
-    192,
     0,
-    288,
+    0,
+    96,
     96
    ],
    "marge": 0,
@@ -41399,6 +41423,7 @@
     "Lanczos",
     "alpha binaire seuil 128",
     "palette de 40 couleurs au plus",
+    "retouches symétriques de phalene.decoupe.json",
     "PNG RGBA",
     "atlas json-hash"
    ],

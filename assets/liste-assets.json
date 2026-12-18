@@ -5015,6 +5015,96 @@
    "cadres": 1
   },
   {
+   "fichier": "public/assets/phalene.json",
+   "sha256": "8948ea54256604926020372ae2133afff73f1c390f7db3b6705c32abea0a51da",
+   "octets": 450,
+   "origine": [
+    "dessin original"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "cadres": 1,
+   "planches": [
+    {
+     "planche": "assets/redessine/phalene-lunaire.svg",
+     "sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212"
+    }
+   ]
+  },
+  {
+   "fichier": "public/assets/phalene.png",
+   "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699",
+   "octets": 5106,
+   "origine": [
+    "dessin original"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "cadres": 1,
+   "planches": [
+    {
+     "planche": "assets/redessine/phalene-lunaire.svg",
+     "sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212"
+    }
+   ]
+  },
+  {
+   "fichier": "public/assets/phalene.webp",
+   "sha256": "bb9d2439b79a86c1c394a345c101e9ceff09710d219802071fba511098f41aaf",
+   "octets": 3824,
+   "origine": [
+    "dessin original"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "cadres": 1,
+   "planches": [
+    {
+     "planche": "assets/redessine/phalene-lunaire.svg",
+     "sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212"
+    }
+   ]
+  },
+  {
+   "fichier": "assets/export/phalene.json",
+   "sha256": "8948ea54256604926020372ae2133afff73f1c390f7db3b6705c32abea0a51da",
+   "octets": 450,
+   "origine": [
+    "dessin original"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "cadres": 1,
+   "planches": [
+    {
+     "planche": "assets/redessine/phalene-lunaire.svg",
+     "sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212"
+    }
+   ]
+  },
+  {
+   "fichier": "assets/export/phalene.manifest.json",
+   "sha256": "4ae44da7c2f9b89589f23840233e58633325ba0e5ffe2025569e668f81eddc84",
+   "octets": 439,
+   "origine": [
+    "dessin original"
+   ],
+   "licence": [
+    "CC-BY-SA-4.0"
+   ],
+   "cadres": 1,
+   "planches": [
+    {
+     "planche": "assets/redessine/phalene-lunaire.svg",
+     "sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212"
+    }
+   ]
+  },
+  {
    "fichier": "assets/cartes/tuiles-village.json",
    "sha256": "4542226367402ae21ffae6de1c7b1be23f33b83401335c8cf8aefd0af9187c7f",
    "octets": 3255,
@@ -5138,6 +5228,10 @@
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
     },
     {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
+    },
+    {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
      "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
@@ -5190,8 +5284,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.manifest.json",
-   "sha256": "f947bacfcf1a6245d75ef5991e91c9754d3d0e553fca431148c125311c30f279",
-   "octets": 40123,
+   "sha256": "92d7c3cc040bd101a83d0b15e4aaa6f58bb35244ce766956957f09d0eba59c9c",
+   "octets": 40136,
    "origine": [
     "village en tuiles"
    ],
@@ -5250,6 +5344,10 @@
     {
      "planche": "pestouille-south.png",
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
@@ -5304,8 +5402,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.png",
-   "sha256": "444dd677bcb34233a4e20c43eba1434e80cc7f6ce01211de18c49656373e895c",
-   "octets": 629491,
+   "sha256": "13dc47e678d4a921e2516752c25840ec10a7b0d3a04380fc56086bca5b7d3561",
+   "octets": 629298,
    "origine": [
     "village en tuiles"
    ],
@@ -5364,6 +5462,10 @@
     {
      "planche": "pestouille-south.png",
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
@@ -7062,8 +7164,8 @@
   },
   {
    "fichier": "assets/manifests/cartes/personnages-village.json",
-   "sha256": "f947bacfcf1a6245d75ef5991e91c9754d3d0e553fca431148c125311c30f279",
-   "octets": 40123,
+   "sha256": "92d7c3cc040bd101a83d0b15e4aaa6f58bb35244ce766956957f09d0eba59c9c",
+   "octets": 40136,
    "origine": [
     "village en tuiles"
    ],
@@ -7122,6 +7224,10 @@
     {
      "planche": "pestouille-south.png",
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
@@ -7724,8 +7830,8 @@
   },
   {
    "fichier": "assets/source/cartes/personnages-village.decoupe.json",
-   "sha256": "42855a3d7284f66c0e1ab2bf3c017783958a2cd7e5eee05aa608ead7f5c2ed79",
-   "octets": 137626,
+   "sha256": "c57d79ec4214f9c4f6086c661cbfe832bd5a7f190093c20f5cec43c173fc1a83",
+   "octets": 137630,
    "origine": [
     "village en tuiles"
    ],
@@ -7784,6 +7890,10 @@
     {
      "planche": "pestouille-south.png",
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
@@ -8448,6 +8558,10 @@
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
     },
     {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
+    },
+    {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
      "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
@@ -8500,8 +8614,8 @@
   },
   {
    "fichier": "public/assets/cartes/personnages-village.png",
-   "sha256": "444dd677bcb34233a4e20c43eba1434e80cc7f6ce01211de18c49656373e895c",
-   "octets": 629491,
+   "sha256": "13dc47e678d4a921e2516752c25840ec10a7b0d3a04380fc56086bca5b7d3561",
+   "octets": 629298,
    "origine": [
     "village en tuiles"
    ],
@@ -8560,6 +8674,10 @@
     {
      "planche": "pestouille-south.png",
      "sha256": "92223c52d59ecb4496112b8e544d9abd888098ac7c9f2bb047256736258c3c77"
+    },
+    {
+     "planche": "phalene.png",
+     "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",

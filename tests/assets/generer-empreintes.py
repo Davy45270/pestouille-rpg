@@ -2,6 +2,7 @@
 """Empreintes des planches pour tests/unit/assets-planches.test.ts.
 
   PLANCHES=<dossier des planches> python3 tests/assets/generer-empreintes.py
+  python3 tests/assets/generer-empreintes.py --atlas phalene
 
 Les planches restent hors du dépôt (AGENTS.md). Ce script les relit une fois, refait pour chaque élément des tables
 `assets/source/*.decoupe.json` le recadrage de la chaîne (`normaliser` et `effacer` de tools/assets/decouper.py, sans
@@ -44,15 +45,33 @@ def grille(im, n=8):
 
 
 def main():
-    planches = os.environ.get("PLANCHES") or sys.exit(__doc__)
+    # Un seul atlas peut être reconstruit quand les autres planches sont hors dépôt.
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--atlas", help="Actualiser uniquement les cadres de cet atlas")
+    cible = parser.parse_args().atlas
+    planches = os.environ.get("PLANCHES", "")
+    if not cible and not planches:
+        sys.exit(__doc__)
+    fichier = os.path.join(RACINE, "tests/assets/empreintes-planches.json")
     prov = json.load(open(os.path.join(RACINE, "assets/provenance.json")))["assets"]
     attendues = {p["planche"]: p["planche_sha256"] for p in prov if p.get("planche")}
+    if cible:
+        ancienne = json.load(open(fichier))
+        attendues_village = {p["planche"]: p["planche_sha256"] for p in prov if p["origine"] == "village en tuiles"}
+        noms = {p["planche"] for p in prov if p["atlas"] == f"public/assets/{cible}.png"}
+        if not noms:
+            sys.exit(f"atlas inconnu : {cible}")
+        attendues = {nom: h for nom, h in attendues.items() if nom in noms}
     for nom, h in attendues.items():
-        if sha(os.path.join(planches, nom)) != h:
+        if sha(decouper.chemin_planche(planches, nom)) != h:
             sys.exit(f"planche {nom} : empreinte différente de la provenance")
     sortie = {"schema": "empreintes-planches/1", "points": POINTS, "planches": attendues, "cadres": [], "marques": []}
     for t in sorted(glob.glob(os.path.join(RACINE, "assets/source/*.decoupe.json"))):
-        cle = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
+        cle = os.path.basename(t).split(".")[0]
+        if cible and cle != cible:
+            continue
+        d = json.load(open(t)); P = decouper.chemin_planche(planches, d["planche"])
         sheet = json.load(open(os.path.join(RACINE, f"public/assets/{cle}.json")))["frames"]
         atlas = Image.open(os.path.join(RACINE, f"public/assets/{cle}.webp")).convert("RGBA")
         reserves = any(e.get("livre") is False for e in d["elements"])
@@ -93,14 +112,25 @@ def main():
                 choisis = [pos[int(i * pas + pas / 2)] for i in range(POINTS)] if len(pos) >= POINTS else pos
                 sortie["cadres"].append({"atlas": cle, "id": e["id"], "planche": d["planche"], "boite": e["boite"],
                                          "alpha_min": seuil, "points": [[x, y, *r[x, y][:3]] for x, y in choisis], **mesure})
-    for p in prov:
+    if cible:
+        if not sortie["cadres"]:
+            sys.exit(f"aucun cadre pour {cible}")
+        # Le village référence le PNG exporté. Trier comme les noms de fichiers du glob.
+        ancienne["planches"].update(attendues)
+        png = f"{cible}.png"
+        if png in attendues_village:
+            ancienne["planches"][png] = attendues_village[png]
+        ancienne["cadres"] = sorted([c for c in ancienne["cadres"] if c["atlas"] != cible] + sortie["cadres"],
+                                    key=lambda c: c["atlas"] + ".decoupe.json")
+        sortie = ancienne
+    for p in ([] if cible else prov):
         if p["origine"].startswith("redessiné"):
             w, h, x, y = (int(v) for v in p["boite"].replace("x", "+").split("+"))
             zone = Image.open(os.path.join(planches, p["planche"])).convert("RGBA").crop((x, y, x + w, y + h))
             opaques = [px[:3] for px in getattr(zone, "get_flattened_data", zone.getdata)() if px[3] >= 243]
             sortie["marques"].append({"id": p["id"].removeprefix("sprite-redessine-"), "planche": p["planche"], "boite": p["boite"],
                                       "element": p["element"], "palette": coupe_mediane(opaques), "luminance": grille(zone)})
-    json.dump(sortie, open(os.path.join(RACINE, "tests/assets/empreintes-planches.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(sortie, open(fichier, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(sortie['cadres'])} cadres, {len(sortie['marques'])} éléments de marque")
 
 

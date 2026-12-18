@@ -254,7 +254,7 @@
     "attendre": "#panneau[data-ecran=\"combat\"]",
     "elements": [
       "e04-monstres/sprite-oiseau-dore",
-      "m02-creatures/sprite-lapin-aile"
+      "phalene/sprite-phalene-lunaire"
     ]
   },
   {

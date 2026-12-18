@@ -806,7 +806,31 @@
       "path": "public/assets/cartes/personnages-village.png",
       "role": "image",
       "scene": "public/assets/cartes/personnages-village.png",
-      "sha256": "444dd677bcb34233a4e20c43eba1434e80cc7f6ce01211de18c49656373e895c"
+      "sha256": "13dc47e678d4a921e2516752c25840ec10a7b0d3a04380fc56086bca5b7d3561"
+    },
+    {
+      "assetId": "asset-svg-phalene-lunaire-0001",
+      "assetVersion": "1",
+      "path": "assets/redessine/phalene-lunaire.svg",
+      "role": "image",
+      "scene": "assets/redessine/phalene-lunaire.svg",
+      "sha256": "06392c3c418c4d20fe5552db71facedec3cbd0f0c3471f622990c79fb0794212"
+    },
+    {
+      "assetId": "asset-image-phalene-0001",
+      "assetVersion": "1",
+      "path": "assets/export/phalene.png",
+      "role": "image",
+      "scene": "assets/export/phalene.json",
+      "sha256": "e23cd48a2b87675b1fe5f8a4d2dc07af1e76109c023bcc5a3c857dcb51e4d699"
+    },
+    {
+      "assetId": "asset-image-phalene-0002",
+      "assetVersion": "1",
+      "path": "public/assets/phalene.webp",
+      "role": "image",
+      "scene": "public/assets/phalene.json",
+      "sha256": "bb9d2439b79a86c1c394a345c101e9ceff09710d219802071fba511098f41aaf"
     }
   ],
   "game": "pestouille-rpg",

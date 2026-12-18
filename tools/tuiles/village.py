@@ -234,12 +234,17 @@ def cadre(atlas, nom):
         return image.convert('RGBA').crop(box), box
 
 
-def reduire(image, largeur, hauteur, fixer_hauteur=False):
+def reduire(image, largeur, hauteur, fixer_hauteur=False, couleurs=None):
     image = image.crop(image.getbbox())
     facteur = hauteur / image.height if fixer_hauteur else min(largeur / image.width, hauteur / image.height)
     image = image.resize((max(1, round(image.width * facteur)), max(1, round(image.height * facteur))), Image.Resampling.LANCZOS)
     alpha = image.getchannel('A').point(lambda v: 255 if v >= 128 else 0)
-    rgb = image.convert('RGB').quantize(40, method=Image.Quantize.MEDIANCUT).convert('RGB')
+    if couleurs:
+        palette = Image.new('P', (1, 1))
+        palette.putpalette(bytes.fromhex(''.join(c[1:] for c in couleurs)))
+        rgb = image.convert('RGB').quantize(palette=palette, dither=Image.Dither.NONE).convert('RGB')
+    else:
+        rgb = image.convert('RGB').quantize(40, method=Image.Quantize.MEDIANCUT).convert('RGB')
     rgb.putalpha(alpha)
     return rgb
 
@@ -287,7 +292,16 @@ def personnages(tailles, variantes):
         atlas = next((p.stem for p in sorted(EXPORT.glob('*.json')) if nom in lire(p).get('frames', {})), None)
         if atlas is not None:
             image, box = cadre(atlas, nom)
-            yield id_perso, id_perso, reduire(image, 0, tailles[id_perso], True), EXPORT / f'{atlas}.png', box
+            table = lire(ROOT / f'assets/source/{atlas}.decoupe.json')
+            miniature = reduire(image, 0, tailles[id_perso], True, table.get('couleurs'))
+            if 'retouches_20px' in table:
+                if miniature.size != (20, 20):
+                    raise ValueError(f'Retouches prévues pour un cadre de 20 × 20 px : {nom}')
+                dessin = ImageDraw.Draw(miniature)
+                for couleur, points in table['retouches_20px'].items():
+                    for x, y in points:
+                        dessin.point([(x, y), (19 - x, y)], fill=couleur)
+            yield id_perso, id_perso, miniature, EXPORT / f'{atlas}.png', box
         else:
             path = ROOT / f'public/assets/redessine/{art}.png'
             with Image.open(path) as image:
@@ -441,7 +455,9 @@ def generer(palettes):
     path = DELIVERY / 'personnages-village.png'
     provenances = [origine(id_personnage(nom), source, box, path, TRANSFORMATIONS + ['atlas json-hash'])
                    for nom, _, _, source, box in sprites]
-    for (nom, _, _, _, _), provenance in zip(sprites, provenances, strict=True):
+    for (nom, _, _, source_image, _), provenance in zip(sprites, provenances, strict=True):
+        if source_image.stem == 'phalene':
+            provenance['transformations'].insert(-2, 'retouches symétriques de phalene.decoupe.json')
         if '/' in nom:
             provenance['cadre_source'] = nom
             sources[f"personnages-village/{provenance['id']}"] = nom.split('/')

@@ -1,5 +1,5 @@
 {
-  "planche": "e03-personnages.png, e04-boss.png, e04-heros.png, e04-monstres.png, eglantine-terrain.png, m01-heros.png, m02-creatures.png, nenuphine-lotus.png, nenuphine.png, p02-pestouille.png, pestouille-east.png, pestouille-north.png, pestouille-south.png, v2-pnj-cochon-moine-soigneur.png, v2-pnj-corbeau-saltimbanque.png, v2-pnj-enfant-renard.png, v2-pnj-garde-renard.png, v2-pnj-garde-zebre.png, v2-pnj-girafe-barde.png, v2-pnj-medecin-zebre.png, v2-pnj-paysan-renard.png, v2-pnj-paysan-zebre.png, v2-pnj-paysanne-renard.png, v2-pnj-villageoise-lemurienne.png, v2-pnj-zebre-cuisinier.png",
+  "planche": "e03-personnages.png, e04-boss.png, e04-heros.png, e04-monstres.png, eglantine-terrain.png, m01-heros.png, m02-creatures.png, nenuphine-lotus.png, nenuphine.png, p02-pestouille.png, pestouille-east.png, pestouille-north.png, pestouille-south.png, phalene.png, v2-pnj-cochon-moine-soigneur.png, v2-pnj-corbeau-saltimbanque.png, v2-pnj-enfant-renard.png, v2-pnj-garde-renard.png, v2-pnj-garde-zebre.png, v2-pnj-girafe-barde.png, v2-pnj-medecin-zebre.png, v2-pnj-paysan-renard.png, v2-pnj-paysan-zebre.png, v2-pnj-paysanne-renard.png, v2-pnj-villageoise-lemurienne.png, v2-pnj-zebre-cuisinier.png",
   "licence": "CC-BY-SA-4.0",
   "status": "provisoire",
   "detoure": true,
@@ -6850,12 +6850,12 @@
       "id": "moonmoth",
       "ancre": "bas",
       "boite": [
-        192,
         0,
-        288,
+        0,
+        96,
         96
       ],
-      "planche": "m02-creatures.png"
+      "planche": "phalene.png"
     },
     {
       "id": "prismite",

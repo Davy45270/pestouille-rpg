@@ -31,6 +31,7 @@
 | village en tuiles | `tools/tuiles/`, `content/tiled/village.json` | Phaser Tilemaps, Tiled, Pillow | [village-en-tuiles](village-en-tuiles.md) |
 | atlas, planches | `assets/`, `public/assets/` | Aseprite, Phaser | [atlas-des-planches](atlas-des-planches.md), [encodage-fonds](encodage-fonds.md) |
 | projectile de combat | `packages/renderer-phaser/src/` | Phaser | [projectile-combat](projectile-combat.md) |
+| Phalène lunaire | `tools/assets/phalene.py` | librsvg, Pillow, Aseprite | [phalene-lunaire](phalene-lunaire.md) |
 | projet éditable | `assets/aseprite/` | Aseprite en mode batch | [projet-animation](projet-animation.md) |
 
 Le jeu d'action de Pestouille vit dans un autre dépôt et ne partage aucun code avec ce RPG : pas de doublon à

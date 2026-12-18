@@ -190,7 +190,26 @@ def effacer(planche, effacements, dst):
     subprocess.run([*cmd, dst], check=True)
 
 
+def chemin_planche(planches, nom):
+    return os.path.join(RACINE if nom.startswith("assets/redessine/") else planches, nom)
+
+
+def dessin_original(planche, couleurs, dst):
+    """Conserve le cadre du SVG et ramène l'anticrénelage aux couleurs du tracé."""
+    from PIL import Image
+
+    palette = Image.new("P", (1, 1))
+    palette.putpalette(bytes.fromhex("".join(c[1:] for c in couleurs)))
+    subprocess.run(["rsvg-convert", planche, "-o", dst], check=True)
+    with Image.open(dst) as image:
+        rgb = image.convert("RGB").quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB")
+        rgb.putalpha(image.getchannel("A"))
+    rgb.save(dst)
+
+
 def normaliser(planche, e, d, dst):
+    if planche.endswith(".svg"):
+        return dessin_original(planche, d["couleurs"], dst)
     # PNG32 imposé : un PNG à palette (peu de couleurs) est lu par Aseprite avec l'index 0 transparent, ce qui
     # effaçait un pixel visible du cadre (tiret de e04-recrutement, RMSE 0,0325, 25/11).
     if d.get("modele") == "noir-jpeg":
@@ -511,7 +530,7 @@ def main(args):
         tables = [t for t in tables if os.path.basename(t).split(".")[0] in args]
     py = None
     for t in tables:
-        nom = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = os.path.join(planches, d["planche"])
+        nom = os.path.basename(t).split(".")[0]; d = json.load(open(t)); P = chemin_planche(planches, d["planche"])
         verifier_licence(d)
         if "alpha_plein" in d:
             recette_alpha_plein(d)
@@ -556,7 +575,8 @@ def main(args):
                 fichier.write("\n")
         png = os.path.join(EXPORT, f"{nom}.png")
         if os.environ.get("OXIPNG", "1") != "0":
-            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", png], check=True)
+            options = ["--nc"] if P.endswith(".svg") else []
+            subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "safe", *options, png], check=True)
         frames = donnees["frames"]
         if set(frames) != {"sprite-" + e["id"] for e in d["elements"]}:
             sys.exit(f"{nom}: les cadres de référence ne correspondent pas à la table")

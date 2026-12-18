@@ -1,6 +1,7 @@
 {
-  "totalWebpOctets": 2770000,
+  "totalWebpOctets": 2773824,
   "maxWebpOctets": {
+    "phalene.webp": 3824,
     "e03-interface.webp": 22136,
     "e03-menu.webp": 4656,
     "e03-objets.webp": 57340,
@@ -49,6 +50,7 @@
     "v2-place-sol.webp": 19580
   },
   "raisons": {
+    "phalene.webp": "Pose originale de la Phalène lunaire, encodée sans perte pour conserver sa palette.",
     "totalWebpOctets": "Somme des WebP livrés, dont 891994 octets pour les vingt-deux atlas du village.",
     "m02-fonds.webp": "Le niveau 40 est le premier réglage uniforme conforme. Le poids passe de 101 580 à 120 636 o. SSIM min. sur blanc et noir de 0,98416 à 0,99400, et de 0,97954 à 0,99239 avec la méthode de la barrière.",
     "pestouille-east.webp": "Détourage et projection depuis le PNG original, WebP quasi sans perte au niveau 80. Poids livré de 54378 à 54990 octets.",
