@@ -86,6 +86,7 @@ export function cadreFenetre(nom: 'case-inventaire' | 'panneau-dialogue'): HTMLE
         for (const [i, [dx, largeur]] of bandes(w).entries()) {
             if (i === 1 && j === 1) continue;
             const bord = document.createElement('span');
+            bord.dataset.sprite = nom;
             bord.style.gridArea = `${j + 1} / ${i + 1}`;
             bord.style.backgroundImage = image;
             bord.style.backgroundSize = `${100 * taille.w / largeur}% ${100 * taille.h / hauteur}%`;

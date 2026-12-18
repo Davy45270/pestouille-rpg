@@ -302,7 +302,7 @@ it.each([
     const contenu = fiche.descendants();
     expect(contenu.filter(element => element.tag === 'p')).toHaveLength(1);
     expect(contenu.some(element => element.tag === 'strong')).toBe(false);
-    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(['panneau-dialogue']);
+    expect(contenu.flatMap(element => element.dataset.sprite ?? [])).toEqual(Array.from({ length: 9 }, () => 'panneau-dialogue'));
     expect(fiche.dataset).not.toHaveProperty('interlocuteur');
 });
 
@@ -462,6 +462,7 @@ it.each(['case-inventaire', 'panneau-dialogue'] as const)('le cadre %s garde ses
     const morceaux = Array.from(cadre.children) as HTMLElement[];
     expect(morceaux.map(m => m.style.gridArea)).toEqual(['1 / 1', '1 / 2', '1 / 3', '2 / 1', '2 / 3', '3 / 1', '3 / 2', '3 / 3']);
     expect(new Set(morceaux.map(m => m.style.backgroundPosition)).size).toBe(8);
+    for (const m of morceaux) expect(m.dataset.sprite).toBe(nom);
     for (const m of morceaux) expect(m.style.backgroundImage).toContain(nom === 'case-inventaire' ? 'e03-interface.webp' : 'm01-fonds.webp');
 });
 
