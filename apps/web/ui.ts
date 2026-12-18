@@ -103,15 +103,16 @@ const libellesPlanches: Record<CadrePlanche, string> = {
     'eclat-givre': 'Éclat givre', // Identifiant seul
     'graine-petard': 'Graine pétard', // Identifiant seul
 
-    // portraitsMetiers associe chaque cadre au métier affiché sur la fiche du groupe.
-    'metier-guerrier': 'Gardien', // content/v1.0/localisation.json, fr.guardian
-    'metier-mage': 'Mage', // content/v1.0/localisation.json, fr.mage
-    'metier-eclaireur': 'Éclaireur', // content/v1.0/localisation.json, fr.scout
-    'metier-sage': 'Dragon', // content/jobs/dragon.json, name
-    'metier-pretre': 'Guérisseur', // content/v1.0/localisation.json, fr.healer
-    'metier-artisan': 'Artisan', // Identifiant seul
-    'metier-alchimiste': 'Alchimiste', // content/v1.0/localisation.json, fr.alchemist
-    'metier-barde': 'Barde' // content/v1.0/localisation.json, fr.bard
+    // Planche « Illustrations des métiers » : les libellés écrits par David sous chaque dessin,
+    // Pestouille_RPG_Elements_03_Monde_Interface.png, encadré « Métiers (exemples) ».
+    'metier-guerrier': 'Guerrier',
+    'metier-mage': 'Mage',
+    'metier-eclaireur': 'Éclaireur',
+    'metier-sage': 'Sage',
+    'metier-pretre': 'Prêtre',
+    'metier-artisan': 'Artisan',
+    'metier-alchimiste': 'Alchimiste',
+    'metier-barde': 'Barde'
 };
 
 export function planche(titre: string, cadres: readonly CadrePlanche[]): HTMLDetailsElement {

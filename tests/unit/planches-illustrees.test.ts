@@ -27,6 +27,6 @@ it('affiche les noms français des illustrations dans les trois planches', () =>
         'Potion rouge', 'Potion bleue', 'Livre', 'Grimoire', 'Plume', 'Éclat givre', 'Graine pétard'
     ]);
     expect.soft(libelles(Object.values(portraitsMetiers))).toEqual([
-        'Gardien', 'Mage', 'Éclaireur', 'Dragon', 'Guérisseur', 'Artisan', 'Alchimiste', 'Barde'
+        'Guerrier', 'Mage', 'Éclaireur', 'Sage', 'Prêtre', 'Artisan', 'Alchimiste', 'Barde'
     ]);
 });
