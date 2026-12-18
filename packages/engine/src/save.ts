@@ -1,8 +1,9 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
-import { difficultyProfiles, MAX_LEVEL } from '@pestouille/characters';
+import { difficultyProfiles, MAX_LEVEL, statsAt } from '@pestouille/characters';
+import { createBattle } from '@pestouille/combat';
 import { DEFAULT_RESERVE_CAPACITY, failure, isRuleset } from '@pestouille/core';
-import type { Actor, Failure, GameSave, Result } from '@pestouille/core';
-import { maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
+import type { Actor, Element, Failure, GameSave, Result, Stats } from '@pestouille/core';
+import { battleRules, campaignEncounter, currentDialogue, maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
 import { canonical, stateHash } from '@pestouille/core';
 import { sha256 } from '@pestouille/core';
 
@@ -65,22 +66,12 @@ export function deserialize(text: string, data?: GameData): GameState {
     if (!isRuleset(state.rulesetVersion) || (state.battle && state.battle.rulesetVersion !== state.rulesetVersion)) {
         throw new SaveError('version des règles inconnue ou incohérente');
     }
-    if (!validGame(state, data?.rules.reserveCapacity)) throw new SaveError('état de partie invalide');
-    if (data && (!Object.hasOwn(data.nodes, state.node)
-        || (state.quest.questId !== data.quest.id && state.quest.questId !== data.mvpQuest?.id)
-        || state.battle?.recruited.some(r => !Object.hasOwn(data.species ?? {}, r.definitionId))
-        || [...state.party, ...state.reserve].some(m => !(Object.hasOwn(data.heroes, m.id) && m.definitionId === m.id)
-            && !Object.hasOwn(data.species ?? {}, m.definitionId)))) {
-        throw new SaveError('lieu, quête ou membre inconnu');
-    }
+    const legacy = env.version < SAVE_VERSION;
+    if (!validGame(state, data, legacy)) throw new SaveError('état de partie invalide');
     // Les anciennes instances conservaient les maxima de leur recrutement, même en combat.
-    if (data) for (const member of [...state.party, ...state.reserve]) {
+    if (legacy && data) for (const member of [...state.party, ...state.reserve]) {
+        if (!member.creature) continue;
         const stats = maxStats(data, member);
-        const anciens = data.species?.[member.definitionId] ? member.creature?.stats : undefined;
-        if (member.hp > Math.max(stats.hp, anciens?.hp ?? 0) || member.mp > Math.max(stats.mp, anciens?.mp ?? 0)) {
-            throw new SaveError('état de partie invalide');
-        }
-        if (!data.species?.[member.definitionId]) continue;
         member.hp = Math.min(member.hp, stats.hp);
         member.mp = Math.min(member.mp, stats.mp);
         const unit = state.battle?.units.find(u => u.team === 'player' && u.id === member.id);
@@ -95,26 +86,41 @@ export function deserialize(text: string, data?: GameData): GameState {
 
 type RecordValue = Record<string, unknown>;
 const object = (value: unknown): value is RecordValue => typeof value === 'object' && value !== null && !Array.isArray(value);
-const keys = (value: RecordValue, required: string[], optional: string[] = []): boolean =>
+const keys = (value: RecordValue, required: readonly string[], optional: string[] = []): boolean =>
     required.every(key => Object.hasOwn(value, key)) && Object.keys(value).every(key => required.includes(key) || optional.includes(key));
 const integer = (value: unknown): value is number =>
     typeof value === 'number' && Number.isSafeInteger(value) && !Object.is(value, -0);
 const count = (value: unknown): value is number => integer(value) && value >= 0;
 const string = (value: unknown): value is string => typeof value === 'string';
 const array = (value: unknown, entry: (value: unknown) => boolean): boolean => Array.isArray(value) && Array.from(value).every(entry);
-const statKeys = ['hp', 'mp', 'attack', 'defense', 'magic', 'resistance', 'speed', 'luck'];
+const statKeys = ['hp', 'mp', 'attack', 'defense', 'magic', 'resistance', 'speed', 'luck'] as const;
+const elements: Record<Element, true> = {
+    neutral: true, fire: true, water: true, earth: true, wind: true, ice: true, light: true, shadow: true
+};
+const validElement = (v: unknown): boolean => string(v) && Object.hasOwn(elements, v);
 const jobIds = ['warrior', 'guardian', 'mage', 'healer', 'scout', 'alchemist', 'bard', 'druid'];
 
 const validLevel = (value: unknown): boolean => count(value) && value > 0 && value <= MAX_LEVEL;
 const unique = (ids: string[]): boolean => new Set(ids).size === ids.length;
 
+const MAX_ACTIVE = 4;
+type Identity = { id: string; definitionId: string };
+
+function validGroup(party: Identity[], reserve: Identity[], capacity = DEFAULT_RESERVE_CAPACITY): boolean {
+    const all = [...party, ...reserve];
+    return party.length <= MAX_ACTIVE && reserve.length <= capacity
+        && party.some(m => m.id === 'pestouille' && m.definitionId === 'pestouille')
+        && unique(all.map(m => m.id));
+}
+
+const identity = (a: Actor): Identity => ({ id: a.instanceId, definitionId: a.definitionId });
 const actors = (value: unknown): value is Actor[] => array(value, actor);
 
 function actor(value: unknown): boolean {
     if (!object(value) || !keys(value, ['instanceId', 'definitionId', 'team', 'level', 'stats', 'currentHp', 'currentMp', 'statuses'], ['jobId'])) return false;
     const { instanceId, definitionId, team, level, jobId, stats, currentHp, currentMp, statuses } = value;
-    return string(instanceId) && string(definitionId) && (team === 'player' || team === 'enemy')
-        && count(level) && level > 0 && (!Object.hasOwn(value, 'jobId') || (string(jobId) && jobIds.includes(jobId)))
+    return id(instanceId) && id(definitionId) && team === 'player'
+        && validLevel(level) && (!Object.hasOwn(value, 'jobId') || (string(jobId) && jobIds.includes(jobId)))
         && object(stats) && keys(stats, statKeys) && Object.values(stats).every(count)
         && count(currentHp) && count(stats.hp) && currentHp <= stats.hp && count(currentMp) && count(stats.mp) && currentMp <= stats.mp
         && array(statuses, status => object(status) && keys(status, ['id', 'turns']) && string(status.id) && count(status.turns));
@@ -136,7 +142,7 @@ function snapshotError(value: unknown): Failure | undefined {
         && rngWords.some(word => word !== '0')
         && object(world) && keys(world, ['mapId', 'x', 'y', 'flags']) && string(world.mapId)
         && integer(world.x) && integer(world.y) && array(world.flags, string)
-        && actors(party) && actors(reserve) && unique([...party, ...reserve].map(a => a.instanceId))
+        && actors(party) && actors(reserve) && validGroup(party.map(identity), reserve.map(identity))
         && array(inventory, item => object(item) && keys(item, ['itemId', 'quantity']) && string(item.itemId) && count(item.quantity))
         && array(quests, quest => object(quest) && keys(quest, ['questId', 'state', 'progress']) && string(quest.questId)
             && string(quest.state) && object(quest.progress) && Object.values(quest.progress).every(count))
@@ -188,7 +194,7 @@ function validMember(m: unknown): boolean {
             && validLevel(e.level)))
         && (m.learned === undefined || strings(m.learned))
         && (m.equipment === undefined || object(m.equipment) && Object.values(m.equipment).every(string))
-        && (m.creature === undefined || object(m.creature) && stats(m.creature.stats)
+        && (m.creature === undefined || object(m.creature) && validElement(m.creature.element) && stats(m.creature.stats)
             && (m.creature.skills === undefined || strings(m.creature.skills)));
 }
 
@@ -196,7 +202,7 @@ function validBattle(s: GameState, capacity: number): boolean {
     const b = s.battle;
     if (b === null) return s.battleNode === null;
     const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId) && validLevel(u.level)
-        && (u.team === 'player' || u.team === 'enemy') && count(u.hp) && count(u.mp) && stats(u.stats)
+        && validElement(u.element) && (u.team === 'player' || u.team === 'enemy') && count(u.hp) && count(u.mp) && stats(u.stats)
         && object(u.stats) && count(u.stats.hp) && u.hp <= u.stats.hp && count(u.stats.mp) && u.mp <= u.stats.mp
         && (u.skills === undefined || strings(u.skills))
         && (u.statuses === undefined || array(u.statuses, status => object(status) && id(status.id) && count(status.turns)));
@@ -205,11 +211,13 @@ function validBattle(s: GameState, capacity: number): boolean {
         && count(b.recruitCount) && count(b.summonCount) && typeof b.tutorialRecruitDone === 'boolean'
         && Array.isArray(b.rng) && size(b.rng, 4) && b.rng.every(n => count(n) && n <= 0xffffffff) && b.rng.some(Boolean)
         && counts(b.inventory) && strings(b.defending) && array(b.recruited, unit) && array(b.units, unit)
-        && s.party.length + s.reserve.length + b.recruited.length <= capacity + 4
+        && s.party.length + s.reserve.length + b.recruited.length <= capacity + MAX_ACTIVE
         && b.recruited.every(r => r.team === 'player')
+        && b.recruited.every(r => r.hp > 0 && Object.is(r.recruitable, true) && Object.is(r.boss, false))
         && unique(b.units.map(u => u.id))
         // Seule la représentation en combat d’un actif reprend son identifiant.
-        && b.units.every(u => u.team !== 'player' || s.party.some(m => m.id === u.id && m.definitionId === u.definitionId))
+        && b.units.filter(u => u.team === 'player').length === s.party.length
+        && b.units.every(u => u.team !== 'player' || s.party.some(m => m.id === u.id && m.definitionId === u.definitionId && m.level === u.level))
         && unique([...s.party, ...s.reserve, ...b.recruited, ...b.units.filter(u => u.team === 'enemy')].map(m => m.id))
         && b.units.some(u => u.team === 'enemy' && u.hp > 0)
         && b.units.some(u => u.team === 'player' && u.hp > 0)
@@ -227,15 +235,57 @@ function validPuzzle(p: GameState['puzzle']): boolean {
             && at.every(count) && p.map[at[1]]?.[at[0]] === '.');
 }
 
-function validGame(s: GameState, capacity = DEFAULT_RESERVE_CAPACITY): boolean {
+function validCatalog(s: GameState, data: GameData, legacy: boolean): boolean {
+    if (!Object.hasOwn(data.nodes, s.node)
+        || (s.quest.questId !== data.quest.id && s.quest.questId !== data.mvpQuest?.id)) return false;
+    for (const m of [...s.party, ...s.reserve]) {
+        if (Object.hasOwn(data.heroes, m.id)) {
+            if (m.definitionId !== m.id || m.creature !== undefined) return false;
+        } else if (!m.creature || !Object.hasOwn(data.species ?? {}, m.definitionId)
+            || m.creature.element !== data.species?.[m.definitionId]?.element) return false;
+        const stats = maxStats(data, m);
+        const previous = legacy ? m.creature?.stats : undefined;
+        const hp = Math.max(stats.hp, previous?.hp ?? 0);
+        const mp = Math.max(stats.mp, previous?.mp ?? 0);
+        if (m.hp > hp || m.mp > mp) return false;
+        const unit = s.battle?.units.find(u => u.id === m.id);
+        if (unit && (unit.hp > hp || unit.mp > mp || unit.element !== (m.creature ?? data.heroes[m.id])?.element)) return false;
+    }
+
+    const b = s.battle;
+    if (!b?.recruited.length) return true;
+    const { event } = currentDialogue(s, data);
+    if (event?.kind !== 'battle' && event?.kind !== 'boss') return false;
+    const { requiredRecruit, recruitment } = battleRules(s, data, b);
+    if (recruitment && (!recruitment.allowed || !s.party.some(m =>
+        (data.heroes[m.id]?.recruitmentMastery ?? 0) >= recruitment.minMastery))) return false;
+    const encounter = event.kind === 'battle' ? event.encounter : data.boss.unit.definitionId;
+    // La capture conserve les bonus de combat. À la victoire, le groupe reçoit les
+    // statistiques de base de la rencontre, sans variation ni bonus de difficulté.
+    const { enemies, balance } = campaignEncounter(data, encounter, s.rulesetVersion, s.party.length === MAX_ACTIVE, s.difficulty);
+    const targets = createBattle({ seed: b.seed, units: enemies, difficulty: s.difficulty, ...(balance && { balance }) })
+        .units.map((unit, i) => ({ unit, original: enemies[i]!.stats }));
+    const sameStats = (a: Stats, b: Stats) => statKeys.every(key => a[key] === b[key]);
+    return b.recruited.every(r => {
+        if (requiredRecruit?.exclusive && r.definitionId !== requiredRecruit.species) return false;
+        if (Object.hasOwn(data.heroes, r.id) || !Object.hasOwn(data.species ?? {}, r.definitionId)) return false;
+        const species = data.species?.[r.definitionId];
+        if (!species?.recruitable || species.element !== r.element) return false;
+        const index = targets.findIndex(({ unit: u }) => u.recruitable && !u.boss && u.definitionId === r.definitionId
+            && u.level === r.level && u.element === r.element && sameStats(u.stats, r.stats));
+        if (index < 0) return false;
+        const [target] = targets.splice(index, 1);
+        return sameStats(target!.original, statsAt(species.baseStats, species.growth, r.level));
+    });
+}
+
+function validGame(s: GameState, data: GameData | undefined, legacy: boolean): boolean {
+    const capacity = data?.rules.reserveCapacity ?? DEFAULT_RESERVE_CAPACITY;
     if (!Object.is(s.version, 1) || !string(s.seed) || !id(s.node) || !string(s.difficulty) || !Object.hasOwn(difficultyProfiles, s.difficulty)
-        || !array(s.party, validMember) || !array(s.reserve, validMember) || s.party.length > 4
-        || !s.party.some(m => m.id === 'pestouille' && m.definitionId === 'pestouille')) return false;
-    const members = [...s.party, ...s.reserve];
-    if (s.reserve.length > capacity) return false;
+        || !array(s.party, validMember) || !array(s.reserve, validMember)
+        || !validGroup(s.party, s.reserve, capacity)) return false;
     const q = s.quest;
-    return unique(members.map(m => m.id))
-        && [s.flags, s.visited, s.cleared, s.bestiary, s.achieved, s.rewardedEncounters].every(strings)
+    return [s.flags, s.visited, s.cleared, s.bestiary, s.achieved, s.rewardedEncounters].every(strings)
         && [s.encountered, s.tutorial, s.questEventsPlayed].every(v => v === undefined || strings(v))
         && counts(s.inventory) && count(s.gold) && count(s.battles) && typeof s.finished === 'boolean'
         && object(s.dialogueChoices) && Object.values(s.dialogueChoices).every(string)
@@ -245,5 +295,5 @@ function validGame(s: GameState, capacity = DEFAULT_RESERVE_CAPACITY): boolean {
             object(quest) && quest.questId === key && counts(quest.progress) && strings(quest.seenEvents)
             && ['LOCKED', 'AVAILABLE', 'ACTIVE', 'READY', 'COMPLETED', 'FAILED'].includes(quest.phase)))
         && (s.grid === undefined || object(s.grid) && id(s.grid.mapId) && object(s.grid.at) && count(s.grid.at.x) && count(s.grid.at.y))
-        && validBattle(s, capacity) && validPuzzle(s.puzzle);
+        && validBattle(s, capacity) && validPuzzle(s.puzzle) && (!data || validCatalog(s, data, legacy));
 }

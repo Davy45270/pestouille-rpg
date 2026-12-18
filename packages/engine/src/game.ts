@@ -50,7 +50,7 @@ export interface QuestSceneEvent {
 interface StartingJob { growth: Stats; skills: string[] }
 
 export interface GameData {
-    species?: Record<string, EvolutionSpecies & Omit<CreatureTraits, 'stats'>>;
+    species?: Record<string, EvolutionSpecies & Omit<CreatureTraits, 'stats'> & { recruitable: boolean }>;
     equipment?: Record<string, EquipmentDef>;
     presentation?: {
         camp?: string; leader: string; basicAttack: string; breath: string; claw?: string; trophy: string; bossWarning: string; clinic: string;

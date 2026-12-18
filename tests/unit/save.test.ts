@@ -57,45 +57,66 @@ it('[E133][E391][E513] ancienne enveloppe migrée après contrôle, en conservan
 });
 
 it('[E129][E154][E155][E242][E570][E571][E572] propriété d’aller-retour du contrat GameSave dans les deux règles', () => {
-    fc.assert(fc.property(fc.string(), fc.constantFrom('v1.0', 'slice-1.1'), fc.nat(1000), (seed, rulesetVersion, quantity) => {
-        const stats = { hp: 25, mp: 12, attack: 13, defense: 7, magic: 10, resistance: 7, speed: 9, luck: 6 };
-        const moss: GameSave['party'][number] = { instanceId: 'mossling#1', definitionId: 'mossling', team: 'player',
-            level: 2, stats, currentHp: 3, currentMp: 7, statuses: [{ id: 'poison', turns: 2 }] };
-        const save: GameSave = {
-            schemaVersion: 1, rulesetVersion, contentVersion: '1', seed, rngState: seedRng(seed).join(','),
-            world: { mapId: 'village', x: 1, y: 2, flags: ['first_flame'] }, party: [{ ...moss, instanceId: 'borin', definitionId: 'borin', jobId: 'guardian' }], reserve: [moss],
-            inventory: [{ itemId: 'healing_herb', quantity }], quests: [{ questId: 'first_flame', state: 'ACTIVE', progress: { reach_forest: 1 } }], playtimeTicks: 10 + quantity
-        };
-        const before = structuredClone(save);
-        const snapshot = saveSnapshot(save);
-        if (!snapshot.ok) throw new Error(snapshot.error.message);
-        expect(loadSnapshot(snapshot.value)).toEqual({ ok: true, value: save, events: [] });
-        const env = JSON.parse(snapshot.value) as { envelopeVersion: number; hash: string; state: unknown };
-        expect(env.envelopeVersion).toBe(2);
-        expect(env.hash).toBe(createHash('sha256').update(canonical(save)).digest('hex'));
-        expect(loadSnapshot(JSON.stringify({ hash: stateHash(save), state: save }))).toEqual({ ok: true, value: save, events: [] });
-        expect(save).toEqual(before);
-        const altered = JSON.parse(snapshot.value) as { state: GameSave };
-        altered.state.playtimeTicks++;
-        expect(loadSnapshot(JSON.stringify(altered))).toMatchObject({ ok: false, error: { code: 'invalid_checksum' } });
+    fc.assert(fc.property(fc.string(), fc.constantFrom('v1.0', 'slice-1.1'), fc.nat(1000),
+        fc.integer({ min: 1, max: 50 }), fc.subarray(['lila', 'borin', 'nox']), (seed, rulesetVersion, quantity, level, allies) => {
+            const stats = { hp: 25, mp: 12, attack: 13, defense: 7, magic: 10, resistance: 7, speed: 9, luck: 6 };
+            const moss: GameSave['party'][number] = { instanceId: 'mossling#1', definitionId: 'mossling', team: 'player',
+                level: 2, stats, currentHp: 3, currentMp: 7, statuses: [{ id: 'poison', turns: 2 }] };
+            const save: GameSave = {
+                schemaVersion: 1, rulesetVersion, contentVersion: '1', seed, rngState: seedRng(seed).join(','),
+                world: { mapId: 'village', x: 1, y: 2, flags: ['first_flame'] },
+                party: ['pestouille', ...allies].map(id => ({ ...moss, instanceId: id, definitionId: id, level })), reserve: [moss],
+                inventory: [{ itemId: 'healing_herb', quantity }], quests: [{ questId: 'first_flame', state: 'ACTIVE', progress: { reach_forest: 1 } }], playtimeTicks: 10 + quantity
+            };
+            const before = structuredClone(save);
+            const snapshot = saveSnapshot(save);
+            if (!snapshot.ok) throw new Error(snapshot.error.message);
+            expect(loadSnapshot(snapshot.value)).toEqual({ ok: true, value: save, events: [] });
+            const env = JSON.parse(snapshot.value) as { envelopeVersion: number; hash: string; state: unknown };
+            expect(env.envelopeVersion).toBe(2);
+            expect(env.hash).toBe(createHash('sha256').update(canonical(save)).digest('hex'));
+            expect(loadSnapshot(JSON.stringify({ hash: stateHash(save), state: save }))).toEqual({ ok: true, value: save, events: [] });
+            expect(save).toEqual(before);
+            const altered = JSON.parse(snapshot.value) as { state: GameSave };
+            altered.state.playtimeTicks++;
+            expect(loadSnapshot(JSON.stringify(altered))).toMatchObject({ ok: false, error: { code: 'invalid_checksum' } });
     }));
 });
 
-it('[E179] GameSave refuse le même identifiant dans les deux groupes en écriture et en lecture', () => {
+function groupePublic(): GameSave {
     const actor: Actor = {
         instanceId: 'mossling#1', definitionId: 'mossling', team: 'player', level: 2,
         stats: { hp: 25, mp: 12, attack: 13, defense: 7, magic: 10, resistance: 7, speed: 9, luck: 6 },
         currentHp: 3, currentMp: 7, statuses: []
     };
-    const state: GameSave = {
+    return {
         schemaVersion: 1, rulesetVersion: 'v1.0', contentVersion: '1', seed: 'save', rngState: '1,2,3,4',
-        world: { mapId: 'village', x: 1, y: 2, flags: [] }, party: [actor], reserve: [{ ...actor }],
+        world: { mapId: 'village', x: 1, y: 2, flags: [] }, party: [{ ...actor, instanceId: 'pestouille', definitionId: 'pestouille', level: 50 }], reserve: [actor],
         quests: [], inventory: [], playtimeTicks: 3
     };
-    const invalid = { ok: false, error: { code: 'invalid_save' } };
-    expect.soft(saveSnapshot(state)).toMatchObject(invalid);
-    expect(loadSnapshot(JSON.stringify({ envelopeVersion: 2, hash: sha256(canonical(state)), state }))).toMatchObject(invalid);
-});
+}
+
+it.each(['doublon', 'chef absent', 'cinq actifs', 'ennemi', 'réserve ennemie', 'niveau actif', 'niveau réserve'])(
+    '[E179] GameSave refuse un groupe invalide en écriture et en lecture (%s)', cas => {
+        const state = groupePublic();
+        expect(saveSnapshot(state).ok).toBe(true);
+        const chef = state.party[0]!;
+        const recrue = state.reserve[0]!;
+        switch (cas) {
+            case 'doublon': state.party.push({ ...recrue }); break;
+            case 'chef absent': chef.instanceId = chef.definitionId = 'borin'; break;
+            case 'cinq actifs':
+                for (let i = 2; i <= 5; i++) state.party.push({ ...recrue, instanceId: `mossling#${i}` });
+                break;
+            case 'ennemi': chef.team = 'enemy'; break;
+            case 'réserve ennemie': recrue.team = 'enemy'; break;
+            case 'niveau actif': chef.level = 51; break;
+            case 'niveau réserve': recrue.level = 51; break;
+        }
+        const invalid = { ok: false, error: { code: 'invalid_save' } };
+        expect.soft(saveSnapshot(state)).toMatchObject(invalid);
+        expect(loadSnapshot(JSON.stringify({ envelopeVersion: 2, hash: sha256(canonical(state)), state }))).toMatchObject(invalid);
+    });
 
 it('[E075] les statistiques restent bornées et la version des formules survit à la sauvegarde', () => {
     const game = newGame(data, 'v1', 'v1.0');
@@ -140,7 +161,7 @@ it('[E369] le contrat GameSave refuse une version future avec une instruction ex
 it('des champs hors contrat et les pertes de précision JSON sont refusés avant écriture', () => {
     const base: GameSave = {
         schemaVersion: 1, rulesetVersion: 'slice-1.1', contentVersion: '1', seed: 'save', rngState: '1,2,3,4',
-        world: { mapId: 'village', x: 1, y: 2, flags: ['test'] }, party: [], reserve: [], quests: [], inventory: [], playtimeTicks: 3
+        world: { mapId: 'village', x: 1, y: 2, flags: ['test'] }, party: groupePublic().party, reserve: [], quests: [], inventory: [], playtimeTicks: 3
     };
     const invalid = [
         { ...base, world: { ...base.world, x: -0 } },
