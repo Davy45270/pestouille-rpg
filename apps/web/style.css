@@ -205,8 +205,9 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
     column-gap: 4px;
 }
 .combattants strong { overflow-wrap: normal; }
-.combattants .jauge { display: block; }
-.combattants .jauge > span:first-child { white-space: nowrap; }
+/* En cas de manque de place, seul le maximum passe à la ligne, avec sa barre oblique. */
+.combattants .jauge { min-width: 0; display: block; }
+.combattants .jauge > span:first-child { display: flex; flex-wrap: wrap; white-space: nowrap; }
 .combattants .rail { display: block; height: 4px; }
 #hud {
     position: absolute;
@@ -354,6 +355,8 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
     [data-ecran="combat"] .membre .jauge > span:first-child { white-space: nowrap; }
     [data-ecran="combat"] .scene-habillee {
         display: grid;
+        /* La largeur intrinsèque des jauges ne doit pas élargir les deux rangées au-delà de la scène. */
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto;
         align-content: start;
         row-gap: 5px;
@@ -370,6 +373,7 @@ body:is([data-mode="combat"], [data-mode="fin"]) #journal:empty { display: none;
         grid-row: 2;
         margin-inline: var(--gauche) var(--droite);
     }
+    .combattants li { padding-inline: 2px; }
     .combattants strong { overflow-wrap: anywhere; }
 }
 @media (max-width: 439px) {
