@@ -3756,8 +3756,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.json",
-   "sha256": "3f2c1373363c24f197914c64371eccae80e765414215a66ad7528f2f0bf6acfd",
-   "octets": 1311,
+   "sha256": "3194ea8526c25a6cd4a83a4b090ef799cdedc43ea5e781de3fe7165a9a949eb7",
+   "octets": 11314,
    "origine": [
     "planche"
    ],
@@ -3770,12 +3770,12 @@
      "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.manifest.json",
-   "sha256": "feb18b96ab3f24430b6362af230aab1a890b40d313889cf36b7a98b2b805b35b",
-   "octets": 1019,
+   "sha256": "94d1740a814e51aef9475fa3d2fc4cf176817f35255956c9bad5bc3db526b987",
+   "octets": 5862,
    "origine": [
     "planche"
    ],
@@ -3788,12 +3788,12 @@
      "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-cochon-moine-soigneur.png",
-   "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729",
-   "octets": 55811,
+   "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c",
+   "octets": 250745,
    "origine": [
     "planche"
    ],
@@ -3806,7 +3806,7 @@
      "sha256": "a95066d1fbc75cad96a4b6dbca5338e6c8db9b13c7f1d529bd6e4b99ddccc98e"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-cochon-moine-soigneur.json",
@@ -3846,8 +3846,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.json",
-   "sha256": "c4cf4b3abb18a7a5eb4c19df2ba2269de4fb8e52ce0508c324b210458bca83ac",
-   "octets": 1306,
+   "sha256": "ecad873ddcb2879904de01f9ee114f51c4635642462dc1f3dce7c530ffae4c39",
+   "octets": 11273,
    "origine": [
     "planche"
    ],
@@ -3860,12 +3860,12 @@
      "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.manifest.json",
-   "sha256": "edba1f5a87358858fafcc8e986740f3f5f3b4323c1f853bdc78c0f261feb2250",
-   "octets": 1004,
+   "sha256": "eaf2ed4014f58fcedf75e2138fba5ef81376d1143cbb8634a7d5ea42ca9c4454",
+   "octets": 5761,
    "origine": [
     "planche"
    ],
@@ -3878,12 +3878,12 @@
      "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-corbeau-saltimbanque.png",
-   "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8",
-   "octets": 54325,
+   "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5",
+   "octets": 252967,
    "origine": [
     "planche"
    ],
@@ -3896,7 +3896,7 @@
      "sha256": "e2c5fe18e1cc2a173f418cc2b308888e94283b60e604d07b7014be969c03ac0a"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-corbeau-saltimbanque.json",
@@ -3936,8 +3936,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-enfant-renard.json",
-   "sha256": "747cf2716bd006f0dd55729b70ba13b6011c78c53a62a236e634fc530debb855",
-   "octets": 1271,
+   "sha256": "b3f8c4f2be25bb255d55ae009ea86ab713d5743089046227e6b70ec972177904",
+   "octets": 10986,
    "origine": [
     "planche"
    ],
@@ -3950,12 +3950,12 @@
      "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-enfant-renard.manifest.json",
-   "sha256": "1f54314be651d172fdf17c357934120c7e54a5a3b068ddc28c20cd4b0d9fdde0",
-   "octets": 899,
+   "sha256": "10995c6976fb5f76dc6f9406eb27511656df7515247ade52002f49562ec5e7cc",
+   "octets": 5054,
    "origine": [
     "planche"
    ],
@@ -3968,12 +3968,12 @@
      "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-enfant-renard.png",
-   "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2",
-   "octets": 49590,
+   "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b",
+   "octets": 291615,
    "origine": [
     "planche"
    ],
@@ -3986,7 +3986,7 @@
      "sha256": "8aca3d8b306464ad9cb0dbd20f554e3bcea431ad22af997e533abe812fc82496"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-enfant-renard.json",
@@ -4026,8 +4026,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-garde-renard.json",
-   "sha256": "766af4176502af1d3551b72ba532129afd46c4364f19b147c6a59b36f098e3bb",
-   "octets": 1266,
+   "sha256": "7a7995cb73a3900b28dd3cf883b420015a180649c364a1ddf1d112778b0b0bc8",
+   "octets": 10945,
    "origine": [
     "planche"
    ],
@@ -4040,12 +4040,12 @@
      "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-garde-renard.manifest.json",
-   "sha256": "7ac514fe9088aba5b0ce0652f6d4d90a8af299ec6d19e84ef86c75f564850e3b",
-   "octets": 884,
+   "sha256": "8d05d6844a4411ce7dfa09244c2208bfd2bb522a9707c51ab35aca4d3d53fb6e",
+   "octets": 4953,
    "origine": [
     "planche"
    ],
@@ -4058,12 +4058,12 @@
      "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-garde-renard.png",
-   "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc",
-   "octets": 43318,
+   "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f",
+   "octets": 294462,
    "origine": [
     "planche"
    ],
@@ -4076,7 +4076,7 @@
      "sha256": "1538861865abfc324ff938e01219f37f8564cc1500a80a316f735356f3ab5ec7"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-garde-renard.json",
@@ -4116,8 +4116,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-garde-zebre.json",
-   "sha256": "908eb110bda5742b7e1f55b86adbafd0067c48d05d27c0b4587a53111e483a38",
-   "octets": 1261,
+   "sha256": "bbdb2a2fff30365db1dc6c6fc5fe4ae05894b34017f08a404d9aaf28edf49dac",
+   "octets": 10904,
    "origine": [
     "planche"
    ],
@@ -4130,12 +4130,12 @@
      "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-garde-zebre.manifest.json",
-   "sha256": "70341782e055d1cbce14d4382be0ce319b192f8d7a14aaed7d8ce34c880b5e89",
-   "octets": 869,
+   "sha256": "d345021efbdd5e5ce5410e9bafbc571f22a517a9da146817fd254fbd4bda5e43",
+   "octets": 4852,
    "origine": [
     "planche"
    ],
@@ -4148,12 +4148,12 @@
      "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-garde-zebre.png",
-   "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358",
-   "octets": 46006,
+   "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6",
+   "octets": 269437,
    "origine": [
     "planche"
    ],
@@ -4166,7 +4166,7 @@
      "sha256": "18b2c45efc15e2d536b789f2619540579f84ebeb48019d1712dbb931345d821c"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-garde-zebre.json",
@@ -4206,8 +4206,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-girafe-barde.json",
-   "sha256": "821caf4b2f6ec201e2c8b3993fc360875a769c3989d50f27e9c7cd6ef5f66cbc",
-   "octets": 1266,
+   "sha256": "c6e46a3aedc567fb534519564f56664073c8f83f70d5e47e0b94bd9950f2d57e",
+   "octets": 10945,
    "origine": [
     "planche"
    ],
@@ -4220,12 +4220,12 @@
      "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-girafe-barde.manifest.json",
-   "sha256": "63b2c72b194880344379242b50d6fa6cf5f665d19556c81f152962ee0442858d",
-   "octets": 884,
+   "sha256": "d682545af7def70b70f79473587eb453f667d6e619478f78e266f64ee1f81082",
+   "octets": 4953,
    "origine": [
     "planche"
    ],
@@ -4238,12 +4238,12 @@
      "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-girafe-barde.png",
-   "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45",
-   "octets": 44130,
+   "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa",
+   "octets": 270337,
    "origine": [
     "planche"
    ],
@@ -4256,7 +4256,7 @@
      "sha256": "72cb04db3eca2ecf8fc8ed6b177a64530c1be325f37f2ff777d727ec4667bcd4"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-girafe-barde.json",
@@ -4296,8 +4296,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-medecin-zebre.json",
-   "sha256": "e371eb3772006e39dbd8c137f15a710318b4cb10e19359c4657b0f9e1cdc90df",
-   "octets": 1271,
+   "sha256": "8ade20ae12838b3c81c7fe437bfd8c5a31c5c5400a2bcc613f6788ce0cda9bcc",
+   "octets": 10986,
    "origine": [
     "planche"
    ],
@@ -4310,12 +4310,12 @@
      "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-medecin-zebre.manifest.json",
-   "sha256": "e1ff835d628f9c538d01936ec3e4cfb1f229cad2ff6acd5fd5cfced15461870c",
-   "octets": 899,
+   "sha256": "e6434c32437566b1a8d26fff2c6f9519c6c89b185c05d109ba2f9323f2c20b29",
+   "octets": 5054,
    "origine": [
     "planche"
    ],
@@ -4328,12 +4328,12 @@
      "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-medecin-zebre.png",
-   "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59",
-   "octets": 48084,
+   "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4",
+   "octets": 298322,
    "origine": [
     "planche"
    ],
@@ -4346,7 +4346,7 @@
      "sha256": "5f0e62fad9a4b6de7341e60dcccf64d88ebaa60575dd16b4ad1d1b5900d1ce34"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-medecin-zebre.json",
@@ -4386,8 +4386,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-renard.json",
-   "sha256": "6a159ad8286160f5f60b059e49e2049b3de322b407ab643279b3b471bf24231a",
-   "octets": 1271,
+   "sha256": "9cab1f7fc1e5e42e0c48fa482ce6fe19240d4108582723aebdf54df9e6994d86",
+   "octets": 10986,
    "origine": [
     "planche"
    ],
@@ -4400,12 +4400,12 @@
      "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-renard.manifest.json",
-   "sha256": "6fcb66d686376a5ccad96d479be14570e26b5a905b36765b99e6f5419585b213",
-   "octets": 899,
+   "sha256": "61a1a4c2d7aee27cb4e4015082d746b8c2bebf0a3c79082c6890b76a4dee3271",
+   "octets": 5054,
    "origine": [
     "planche"
    ],
@@ -4418,12 +4418,12 @@
      "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-renard.png",
-   "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68",
-   "octets": 46322,
+   "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881",
+   "octets": 304991,
    "origine": [
     "planche"
    ],
@@ -4436,7 +4436,7 @@
      "sha256": "02a19abeca5d82c28d7b224f81f493c9ca376d7fee7cabd2b8e08df681c6a767"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-paysan-renard.json",
@@ -4476,8 +4476,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-zebre.json",
-   "sha256": "4e186e6667cdeeaf682171804704854cc5b04e3c3f2d8f4f1320c39e40bfc71f",
-   "octets": 1266,
+   "sha256": "703023ce7166ce488a49165fee01265b8c592afcb31ed54f1c4ea6366bd004cd",
+   "octets": 10945,
    "origine": [
     "planche"
    ],
@@ -4490,12 +4490,12 @@
      "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-zebre.manifest.json",
-   "sha256": "3bfc81e85d8b3aee12a867c14a9246993507fa2837b7fa5369b32ae2792b7bdb",
-   "octets": 884,
+   "sha256": "ad97a5954cca86cee2444177a794044b00f2e0f009b12bc183a58dc567593aac",
+   "octets": 4953,
    "origine": [
     "planche"
    ],
@@ -4508,12 +4508,12 @@
      "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-paysan-zebre.png",
-   "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a",
-   "octets": 48619,
+   "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22",
+   "octets": 290481,
    "origine": [
     "planche"
    ],
@@ -4526,7 +4526,7 @@
      "sha256": "ecb854656a3dd4775b7e17d69634dcd6f009d0b51620464ef66f0f1e59302845"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-paysan-zebre.json",
@@ -4566,8 +4566,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-paysanne-renard.json",
-   "sha256": "e279102c0a83f206657219a2db640c8c0b80961892552a0ad118c056ab6833ba",
-   "octets": 1281,
+   "sha256": "e24e5dc75686eee72c264bf4745cefd88c66779a6f5dd4b119b5dff800b228e5",
+   "octets": 11068,
    "origine": [
     "planche"
    ],
@@ -4580,12 +4580,12 @@
      "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-paysanne-renard.manifest.json",
-   "sha256": "8af1e22420fbf8a40f6e0ad070771dd9f886a6ab3c946da6754c3563345e8386",
-   "octets": 929,
+   "sha256": "ad583febfb73422ac6399c302c6451e9a051ae0366760b1d4b3b57922b551b29",
+   "octets": 5256,
    "origine": [
     "planche"
    ],
@@ -4598,12 +4598,12 @@
      "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-paysanne-renard.png",
-   "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888",
-   "octets": 46234,
+   "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9",
+   "octets": 304361,
    "origine": [
     "planche"
    ],
@@ -4616,7 +4616,7 @@
      "sha256": "ffcd78df2815fd43e5c3d3ba55fd22aaca16a48645987d36a32e94203ca264c0"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-paysanne-renard.json",
@@ -4656,8 +4656,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-villageoise-lemurienne.json",
-   "sha256": "75747497bb3ee76c013fe5ff5f7b4ecb5c331c5d2f5a9ecb9cbf2b316f7ffb03",
-   "octets": 1316,
+   "sha256": "d62b75f9e4780eaf7b32e42510f1772a81860c9012cac68bbf8553ecc1131818",
+   "octets": 11355,
    "origine": [
     "planche"
    ],
@@ -4670,12 +4670,12 @@
      "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-villageoise-lemurienne.manifest.json",
-   "sha256": "49f7c216a91105efc8dcfb799cb0d36b0cb1ebec6849dcb4ceeafbc7103b147d",
-   "octets": 1034,
+   "sha256": "f44a3a97ed7daf1ae53d29028243ab2405c232da61aca946d1a6aa485008156c",
+   "octets": 5963,
    "origine": [
     "planche"
    ],
@@ -4688,12 +4688,12 @@
      "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-villageoise-lemurienne.png",
-   "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d",
-   "octets": 44328,
+   "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c",
+   "octets": 353652,
    "origine": [
     "planche"
    ],
@@ -4706,7 +4706,7 @@
      "sha256": "8e74a82fad9cb14329b2e82fb9ef95ba8aa424edd46fa385cd4b5c0216e318c9"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-villageoise-lemurienne.json",
@@ -4746,8 +4746,8 @@
   },
   {
    "fichier": "assets/export/v2-pnj-zebre-cuisinier.json",
-   "sha256": "99c3bc7ba5953c96453778d22fddd12c340f0b590f9c22aa6f4b4ccf5d6d29a4",
-   "octets": 1281,
+   "sha256": "0597e791a5c452bd53f0eb52a9cd20c592f0f319a88804e486db46dae79845c0",
+   "octets": 11068,
    "origine": [
     "planche"
    ],
@@ -4760,12 +4760,12 @@
      "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-zebre-cuisinier.manifest.json",
-   "sha256": "ba6385bb1cb1f6dd2858272131d74c6e3e3454a19104f083c226cfd03c1521a3",
-   "octets": 929,
+   "sha256": "4c7b562964eb1768144af185c7939c15a119b04f71bc00772d379ebe2a604035",
+   "octets": 5256,
    "origine": [
     "planche"
    ],
@@ -4778,12 +4778,12 @@
      "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "assets/export/v2-pnj-zebre-cuisinier.png",
-   "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368",
-   "octets": 44843,
+   "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b",
+   "octets": 280389,
    "origine": [
     "planche"
    ],
@@ -4796,7 +4796,7 @@
      "sha256": "96c834106a7c2a6f71c22d77c94f4d7032951b2a84ebc528b03efccf05e63f5c"
     }
    ],
-   "cadres": 4
+   "cadres": 40
   },
   {
    "fichier": "public/assets/v2-pnj-zebre-cuisinier.json",
@@ -5076,8 +5076,8 @@
   },
   {
    "fichier": "assets/export/cartes/personnages-village.json",
-   "sha256": "d7a672a0f7ec7877d4ab8cbea2638a98d13ab184225ede1645fcc830761165c4",
-   "octets": 53414,
+   "sha256": "d623ae7b6a220acb9b048653900d4ec69aa7f16768f54f1cc1a49561821b7575",
+   "octets": 179301,
    "origine": [
     "village en tuiles"
    ],
@@ -5139,59 +5139,59 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "assets/export/cartes/personnages-village.manifest.json",
-   "sha256": "f6d8223ab8de82869479d9afd4296467bfc0dfbf35c097ad6ed33cf78a7594cd",
-   "octets": 10987,
+   "sha256": "f947bacfcf1a6245d75ef5991e91c9754d3d0e553fca431148c125311c30f279",
+   "octets": 40123,
    "origine": [
     "village en tuiles"
    ],
@@ -5253,59 +5253,59 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "assets/export/cartes/personnages-village.png",
-   "sha256": "5eb4302ea0112ca6d0cd8c45bf94567bd17c15c5a7c5dff5c9dd6d943dd57a65",
-   "octets": 221373,
+   "sha256": "444dd677bcb34233a4e20c43eba1434e80cc7f6ce01211de18c49656373e895c",
+   "octets": 629491,
    "origine": [
     "village en tuiles"
    ],
@@ -5367,54 +5367,54 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "assets/export/cartes/tuiles-village.json",
@@ -7062,8 +7062,8 @@
   },
   {
    "fichier": "assets/manifests/cartes/personnages-village.json",
-   "sha256": "f6d8223ab8de82869479d9afd4296467bfc0dfbf35c097ad6ed33cf78a7594cd",
-   "octets": 10987,
+   "sha256": "f947bacfcf1a6245d75ef5991e91c9754d3d0e553fca431148c125311c30f279",
+   "octets": 40123,
    "origine": [
     "village en tuiles"
    ],
@@ -7125,54 +7125,54 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "assets/manifests/cartes/tuiles-village.json",
@@ -7724,8 +7724,8 @@
   },
   {
    "fichier": "assets/source/cartes/personnages-village.decoupe.json",
-   "sha256": "98912d540f0abdadf3135db1e1d2e7806c9382bc4d475edfe0305650e727ad84",
-   "octets": 40270,
+   "sha256": "42855a3d7284f66c0e1ab2bf3c017783958a2cd7e5eee05aa608ead7f5c2ed79",
+   "octets": 137626,
    "origine": [
     "village en tuiles"
    ],
@@ -7787,54 +7787,54 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "assets/source/cartes/tuiles-village.decoupe.json",
@@ -8386,8 +8386,8 @@
   },
   {
    "fichier": "public/assets/cartes/personnages-village.json",
-   "sha256": "d7a672a0f7ec7877d4ab8cbea2638a98d13ab184225ede1645fcc830761165c4",
-   "octets": 53414,
+   "sha256": "d623ae7b6a220acb9b048653900d4ec69aa7f16768f54f1cc1a49561821b7575",
+   "octets": 179301,
    "origine": [
     "village en tuiles"
    ],
@@ -8449,59 +8449,59 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "public/assets/cartes/personnages-village.png",
-   "sha256": "5eb4302ea0112ca6d0cd8c45bf94567bd17c15c5a7c5dff5c9dd6d943dd57a65",
-   "octets": 221373,
+   "sha256": "444dd677bcb34233a4e20c43eba1434e80cc7f6ce01211de18c49656373e895c",
+   "octets": 629491,
    "origine": [
     "village en tuiles"
    ],
@@ -8563,54 +8563,54 @@
     },
     {
      "planche": "v2-pnj-cochon-moine-soigneur.png",
-     "sha256": "14ba2d57b6350c25338d68e12d5e1dcc55fce3702a3d615db9e079ef3f3fa729"
+     "sha256": "f075bf8a6c3120bba3f9993b764428d2b2e4f272ba61ed8cd0b76c5d29546c3c"
     },
     {
      "planche": "v2-pnj-corbeau-saltimbanque.png",
-     "sha256": "9aacafb8fdbc3b64e46062efdd9b785b6375b34faf7e935a8b9fb762e955c2e8"
+     "sha256": "c65585df6c1446a2623d7449102f3ec4633ba2566d0c9f4890c7e34bb15267c5"
     },
     {
      "planche": "v2-pnj-enfant-renard.png",
-     "sha256": "773752b718de65e25b8822086cc6c096c7c5120d1667562dec22b338c3d646e2"
+     "sha256": "9782da7742541aeb565e7cc68771b4e8cf3352be94334a323a6cb0ce7114992b"
     },
     {
      "planche": "v2-pnj-garde-renard.png",
-     "sha256": "68a66b4c4d9c16e5163157eb81ee5d4253f564464f6e6ae92834284786a839cc"
+     "sha256": "71182650c51b263b7b089836c6012b65722d2a9c92f374994b937ea369aaab4f"
     },
     {
      "planche": "v2-pnj-garde-zebre.png",
-     "sha256": "e26ea957a99d7360c16d14be54175854431810f4ec11487b7dd326df956d4358"
+     "sha256": "c782e105f3624c431aff2f62bbfac79059e730830dbf6f0102986f3b38b295f6"
     },
     {
      "planche": "v2-pnj-girafe-barde.png",
-     "sha256": "3fbee71e0a24cb0b694c0945a5ff68ffaaf32f9ffa0b9313da0232394e174d45"
+     "sha256": "a44a7fad126370bf63a7e6e5cb8f20671875c8fc92e5eb28390a4144757310aa"
     },
     {
      "planche": "v2-pnj-medecin-zebre.png",
-     "sha256": "2872f376cdb52c7dc8f394f22827aac4ded4f146c2c8ee482c902c0fa0807e59"
+     "sha256": "6615a280a9d354ed1c3ea72c114884f5783412434e284a372fffbd6580ed27d4"
     },
     {
      "planche": "v2-pnj-paysan-renard.png",
-     "sha256": "22d6aa9c1a031712cd4786e0e6e92aad809f0cd2253f14900a507b3379210c68"
+     "sha256": "29c6c42e316a90e04c1b55bf56db71c96b09c6e754518b587163ae3ef233f881"
     },
     {
      "planche": "v2-pnj-paysan-zebre.png",
-     "sha256": "2f32448915d13490c71e23045af57c3315534bb12059da69f9026a7e11c4e72a"
+     "sha256": "b599a9d7b4e2ee85d27ef6afcf6257fe0a4c1069415fac0362930d164afffa22"
     },
     {
      "planche": "v2-pnj-paysanne-renard.png",
-     "sha256": "4a22c07fe442093b58c7d1b7a60849cd8aba26646616a75b2e878450f8559888"
+     "sha256": "f24a27116bbedbe2b1624f1d9c9a24607ea8763b1a1a72e8e06c41385e9deab9"
     },
     {
      "planche": "v2-pnj-villageoise-lemurienne.png",
-     "sha256": "848aff80e7b89a9977b7732ac12bde0ceab98d7e636f3c09c9a734008ecb354d"
+     "sha256": "d728498db66fa0767cb820a19875b76ee19153007655232c3c1df080f9bfcd7c"
     },
     {
      "planche": "v2-pnj-zebre-cuisinier.png",
-     "sha256": "13957ce532d13eccaa43612b64a258ec389408ea6317d72e1eb819409a8ab368"
+     "sha256": "7324ed371ae640b7daaaa92cd49dc773986c8777701bb1261a94d11f842a105b"
     }
    ],
-   "cadres": 198
+   "cadres": 630
   },
   {
    "fichier": "public/assets/cartes/tuiles-village.json",

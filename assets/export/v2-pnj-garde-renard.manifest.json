@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "garde-renard/idle"
+  "garde-renard/idle",
+  "garde-renard/idle-droite",
+  "garde-renard/idle-gauche",
+  "garde-renard/idle-haut",
+  "garde-renard/walk-bas",
+  "garde-renard/walk-droite",
+  "garde-renard/walk-gauche",
+  "garde-renard/walk-haut"
  ],
  "tags": {
   "garde-renard/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "garde-renard/idle-droite": {
+   "frames": [
+    "sprite-garde-renard-droite-repos-a",
+    "sprite-garde-renard-droite-repos-b",
+    "sprite-garde-renard-droite-repos-c",
+    "sprite-garde-renard-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "garde-renard/walk-droite": {
+   "frames": [
+    "sprite-garde-renard-droite-marche-a",
+    "sprite-garde-renard-droite-marche-b",
+    "sprite-garde-renard-droite-marche-c",
+    "sprite-garde-renard-droite-marche-d",
+    "sprite-garde-renard-droite-marche-e",
+    "sprite-garde-renard-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "garde-renard/idle-gauche": {
+   "frames": [
+    "sprite-garde-renard-gauche-repos-a",
+    "sprite-garde-renard-gauche-repos-b",
+    "sprite-garde-renard-gauche-repos-c",
+    "sprite-garde-renard-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "garde-renard/walk-gauche": {
+   "frames": [
+    "sprite-garde-renard-gauche-marche-a",
+    "sprite-garde-renard-gauche-marche-b",
+    "sprite-garde-renard-gauche-marche-c",
+    "sprite-garde-renard-gauche-marche-d",
+    "sprite-garde-renard-gauche-marche-e",
+    "sprite-garde-renard-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "garde-renard/walk-bas": {
+   "frames": [
+    "sprite-garde-renard-bas-marche-a",
+    "sprite-garde-renard-bas-marche-b",
+    "sprite-garde-renard-bas-marche-c",
+    "sprite-garde-renard-bas-marche-d",
+    "sprite-garde-renard-bas-marche-e",
+    "sprite-garde-renard-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "garde-renard/idle-haut": {
+   "frames": [
+    "sprite-garde-renard-haut-repos-a",
+    "sprite-garde-renard-haut-repos-b",
+    "sprite-garde-renard-haut-repos-c",
+    "sprite-garde-renard-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "garde-renard/walk-haut": {
+   "frames": [
+    "sprite-garde-renard-haut-marche-a",
+    "sprite-garde-renard-haut-marche-b",
+    "sprite-garde-renard-haut-marche-c",
+    "sprite-garde-renard-haut-marche-d",
+    "sprite-garde-renard-haut-marche-e",
+    "sprite-garde-renard-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-garde-renard-bas-marche-a",
+  "sprite-garde-renard-bas-marche-b",
+  "sprite-garde-renard-bas-marche-c",
+  "sprite-garde-renard-bas-marche-d",
+  "sprite-garde-renard-bas-marche-e",
+  "sprite-garde-renard-bas-marche-f",
   "sprite-garde-renard-bas-repos-a",
   "sprite-garde-renard-bas-repos-b",
   "sprite-garde-renard-bas-repos-c",
-  "sprite-garde-renard-bas-repos-d"
+  "sprite-garde-renard-bas-repos-d",
+  "sprite-garde-renard-droite-marche-a",
+  "sprite-garde-renard-droite-marche-b",
+  "sprite-garde-renard-droite-marche-c",
+  "sprite-garde-renard-droite-marche-d",
+  "sprite-garde-renard-droite-marche-e",
+  "sprite-garde-renard-droite-marche-f",
+  "sprite-garde-renard-droite-repos-a",
+  "sprite-garde-renard-droite-repos-b",
+  "sprite-garde-renard-droite-repos-c",
+  "sprite-garde-renard-droite-repos-d",
+  "sprite-garde-renard-gauche-marche-a",
+  "sprite-garde-renard-gauche-marche-b",
+  "sprite-garde-renard-gauche-marche-c",
+  "sprite-garde-renard-gauche-marche-d",
+  "sprite-garde-renard-gauche-marche-e",
+  "sprite-garde-renard-gauche-marche-f",
+  "sprite-garde-renard-gauche-repos-a",
+  "sprite-garde-renard-gauche-repos-b",
+  "sprite-garde-renard-gauche-repos-c",
+  "sprite-garde-renard-gauche-repos-d",
+  "sprite-garde-renard-haut-marche-a",
+  "sprite-garde-renard-haut-marche-b",
+  "sprite-garde-renard-haut-marche-c",
+  "sprite-garde-renard-haut-marche-d",
+  "sprite-garde-renard-haut-marche-e",
+  "sprite-garde-renard-haut-marche-f",
+  "sprite-garde-renard-haut-repos-a",
+  "sprite-garde-renard-haut-repos-b",
+  "sprite-garde-renard-haut-repos-c",
+  "sprite-garde-renard-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

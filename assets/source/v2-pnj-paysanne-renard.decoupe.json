@@ -16,6 +16,77 @@
     "paysanne-renard-bas-repos-d"
    ],
    "fps": 4
+  },
+  "paysanne-renard/idle-droite": {
+   "frames": [
+    "paysanne-renard-droite-repos-a",
+    "paysanne-renard-droite-repos-b",
+    "paysanne-renard-droite-repos-c",
+    "paysanne-renard-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "paysanne-renard/walk-droite": {
+   "frames": [
+    "paysanne-renard-droite-marche-a",
+    "paysanne-renard-droite-marche-b",
+    "paysanne-renard-droite-marche-c",
+    "paysanne-renard-droite-marche-d",
+    "paysanne-renard-droite-marche-e",
+    "paysanne-renard-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "paysanne-renard/idle-gauche": {
+   "frames": [
+    "paysanne-renard-gauche-repos-a",
+    "paysanne-renard-gauche-repos-b",
+    "paysanne-renard-gauche-repos-c",
+    "paysanne-renard-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "paysanne-renard/walk-gauche": {
+   "frames": [
+    "paysanne-renard-gauche-marche-a",
+    "paysanne-renard-gauche-marche-b",
+    "paysanne-renard-gauche-marche-c",
+    "paysanne-renard-gauche-marche-d",
+    "paysanne-renard-gauche-marche-e",
+    "paysanne-renard-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "paysanne-renard/walk-bas": {
+   "frames": [
+    "paysanne-renard-bas-marche-a",
+    "paysanne-renard-bas-marche-b",
+    "paysanne-renard-bas-marche-c",
+    "paysanne-renard-bas-marche-d",
+    "paysanne-renard-bas-marche-e",
+    "paysanne-renard-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "paysanne-renard/idle-haut": {
+   "frames": [
+    "paysanne-renard-haut-repos-a",
+    "paysanne-renard-haut-repos-b",
+    "paysanne-renard-haut-repos-c",
+    "paysanne-renard-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "paysanne-renard/walk-haut": {
+   "frames": [
+    "paysanne-renard-haut-marche-a",
+    "paysanne-renard-haut-marche-b",
+    "paysanne-renard-haut-marche-c",
+    "paysanne-renard-haut-marche-d",
+    "paysanne-renard-haut-marche-e",
+    "paysanne-renard-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     602
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "paysanne-renard-droite-repos-a",
+   "boite": [
+    66,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-repos-b",
+   "boite": [
+    64,
+    168,
+    230,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-repos-c",
+   "boite": [
+    63,
+    168,
+    298,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-repos-d",
+   "boite": [
+    68,
+    168,
+    365,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-marche-a",
+   "boite": [
+    61,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-marche-b",
+   "boite": [
+    62,
+    168,
+    515,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-marche-c",
+   "boite": [
+    58,
+    168,
+    581,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-marche-d",
+   "boite": [
+    57,
+    168,
+    643,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-marche-e",
+   "boite": [
+    63,
+    168,
+    704,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-droite-marche-f",
+   "boite": [
+    60,
+    168,
+    771,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-repos-a",
+   "boite": [
+    67,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-repos-b",
+   "boite": [
+    62,
+    170,
+    231,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-repos-c",
+   "boite": [
+    64,
+    170,
+    297,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-repos-d",
+   "boite": [
+    68,
+    170,
+    365,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-marche-a",
+   "boite": [
+    60,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-marche-b",
+   "boite": [
+    61,
+    170,
+    514,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-marche-c",
+   "boite": [
+    60,
+    170,
+    579,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-marche-d",
+   "boite": [
+    59,
+    170,
+    643,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-marche-e",
+   "boite": [
+    60,
+    170,
+    706,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-gauche-marche-f",
+   "boite": [
+    61,
+    170,
+    770,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-bas-marche-a",
+   "boite": [
+    59,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-bas-marche-b",
+   "boite": [
+    60,
+    171,
+    513,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-bas-marche-c",
+   "boite": [
+    60,
+    171,
+    577,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-bas-marche-d",
+   "boite": [
+    62,
+    171,
+    641,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-bas-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-bas-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-repos-a",
+   "boite": [
+    65,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-repos-b",
+   "boite": [
+    65,
+    171,
+    229,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-repos-c",
+   "boite": [
+    65,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-repos-d",
+   "boite": [
+    66,
+    171,
+    367,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-marche-a",
+   "boite": [
+    59,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-marche-b",
+   "boite": [
+    59,
+    171,
+    513,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-marche-c",
+   "boite": [
+    62,
+    171,
+    576,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-marche-d",
+   "boite": [
+    61,
+    171,
+    642,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysanne-renard-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

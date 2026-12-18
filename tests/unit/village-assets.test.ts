@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import provenance from '../../assets/provenance.json';
+import { provenance } from './provenance';
 import carte from '../../content/tiled/village.json';
 import { readTiledMap } from '../../packages/content/src/tiled-map';
 import { cadresAnimation } from '../../packages/renderer-phaser/src/cadres-animation';

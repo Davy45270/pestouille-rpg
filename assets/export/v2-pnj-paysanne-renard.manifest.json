@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "paysanne-renard/idle"
+  "paysanne-renard/idle",
+  "paysanne-renard/idle-droite",
+  "paysanne-renard/idle-gauche",
+  "paysanne-renard/idle-haut",
+  "paysanne-renard/walk-bas",
+  "paysanne-renard/walk-droite",
+  "paysanne-renard/walk-gauche",
+  "paysanne-renard/walk-haut"
  ],
  "tags": {
   "paysanne-renard/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "paysanne-renard/idle-droite": {
+   "frames": [
+    "sprite-paysanne-renard-droite-repos-a",
+    "sprite-paysanne-renard-droite-repos-b",
+    "sprite-paysanne-renard-droite-repos-c",
+    "sprite-paysanne-renard-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "paysanne-renard/walk-droite": {
+   "frames": [
+    "sprite-paysanne-renard-droite-marche-a",
+    "sprite-paysanne-renard-droite-marche-b",
+    "sprite-paysanne-renard-droite-marche-c",
+    "sprite-paysanne-renard-droite-marche-d",
+    "sprite-paysanne-renard-droite-marche-e",
+    "sprite-paysanne-renard-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "paysanne-renard/idle-gauche": {
+   "frames": [
+    "sprite-paysanne-renard-gauche-repos-a",
+    "sprite-paysanne-renard-gauche-repos-b",
+    "sprite-paysanne-renard-gauche-repos-c",
+    "sprite-paysanne-renard-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "paysanne-renard/walk-gauche": {
+   "frames": [
+    "sprite-paysanne-renard-gauche-marche-a",
+    "sprite-paysanne-renard-gauche-marche-b",
+    "sprite-paysanne-renard-gauche-marche-c",
+    "sprite-paysanne-renard-gauche-marche-d",
+    "sprite-paysanne-renard-gauche-marche-e",
+    "sprite-paysanne-renard-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "paysanne-renard/walk-bas": {
+   "frames": [
+    "sprite-paysanne-renard-bas-marche-a",
+    "sprite-paysanne-renard-bas-marche-b",
+    "sprite-paysanne-renard-bas-marche-c",
+    "sprite-paysanne-renard-bas-marche-d",
+    "sprite-paysanne-renard-bas-marche-e",
+    "sprite-paysanne-renard-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "paysanne-renard/idle-haut": {
+   "frames": [
+    "sprite-paysanne-renard-haut-repos-a",
+    "sprite-paysanne-renard-haut-repos-b",
+    "sprite-paysanne-renard-haut-repos-c",
+    "sprite-paysanne-renard-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "paysanne-renard/walk-haut": {
+   "frames": [
+    "sprite-paysanne-renard-haut-marche-a",
+    "sprite-paysanne-renard-haut-marche-b",
+    "sprite-paysanne-renard-haut-marche-c",
+    "sprite-paysanne-renard-haut-marche-d",
+    "sprite-paysanne-renard-haut-marche-e",
+    "sprite-paysanne-renard-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-paysanne-renard-bas-marche-a",
+  "sprite-paysanne-renard-bas-marche-b",
+  "sprite-paysanne-renard-bas-marche-c",
+  "sprite-paysanne-renard-bas-marche-d",
+  "sprite-paysanne-renard-bas-marche-e",
+  "sprite-paysanne-renard-bas-marche-f",
   "sprite-paysanne-renard-bas-repos-a",
   "sprite-paysanne-renard-bas-repos-b",
   "sprite-paysanne-renard-bas-repos-c",
-  "sprite-paysanne-renard-bas-repos-d"
+  "sprite-paysanne-renard-bas-repos-d",
+  "sprite-paysanne-renard-droite-marche-a",
+  "sprite-paysanne-renard-droite-marche-b",
+  "sprite-paysanne-renard-droite-marche-c",
+  "sprite-paysanne-renard-droite-marche-d",
+  "sprite-paysanne-renard-droite-marche-e",
+  "sprite-paysanne-renard-droite-marche-f",
+  "sprite-paysanne-renard-droite-repos-a",
+  "sprite-paysanne-renard-droite-repos-b",
+  "sprite-paysanne-renard-droite-repos-c",
+  "sprite-paysanne-renard-droite-repos-d",
+  "sprite-paysanne-renard-gauche-marche-a",
+  "sprite-paysanne-renard-gauche-marche-b",
+  "sprite-paysanne-renard-gauche-marche-c",
+  "sprite-paysanne-renard-gauche-marche-d",
+  "sprite-paysanne-renard-gauche-marche-e",
+  "sprite-paysanne-renard-gauche-marche-f",
+  "sprite-paysanne-renard-gauche-repos-a",
+  "sprite-paysanne-renard-gauche-repos-b",
+  "sprite-paysanne-renard-gauche-repos-c",
+  "sprite-paysanne-renard-gauche-repos-d",
+  "sprite-paysanne-renard-haut-marche-a",
+  "sprite-paysanne-renard-haut-marche-b",
+  "sprite-paysanne-renard-haut-marche-c",
+  "sprite-paysanne-renard-haut-marche-d",
+  "sprite-paysanne-renard-haut-marche-e",
+  "sprite-paysanne-renard-haut-marche-f",
+  "sprite-paysanne-renard-haut-repos-a",
+  "sprite-paysanne-renard-haut-repos-b",
+  "sprite-paysanne-renard-haut-repos-c",
+  "sprite-paysanne-renard-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

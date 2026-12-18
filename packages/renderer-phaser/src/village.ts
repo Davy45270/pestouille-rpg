@@ -33,3 +33,14 @@ export function centreLocuteurVillage(
 export function margeNordVillage(garde: number, zoom: number, fond: number) {
     return Math.ceil(Math.max(garde / zoom - fond, 0));
 }
+
+/** Le villageois fait un pas sur place, sans quitter le repère ou encombrer le chemin. */
+export function poseHabitant(dx: number, dy: number, dialogue: boolean, reduit: boolean) {
+    const proche = Math.max(Math.abs(dx), Math.abs(dy)) <= 16;
+    const sens = !proche && !dialogue ? 'bas' : Math.abs(dx) > Math.abs(dy)
+        ? dx < 0 ? 'gauche' : 'droite' : dy < 0 ? 'haut' : 'bas';
+    return {
+        repos: sens === 'bas' ? 'idle' : `idle-${sens}`,
+        pas: proche && !dialogue && !reduit && (dx !== 0 || dy !== 0) ? `walk-${sens}` : undefined
+    };
+}

@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "zebre-cuisinier/idle"
+  "zebre-cuisinier/idle",
+  "zebre-cuisinier/idle-droite",
+  "zebre-cuisinier/idle-gauche",
+  "zebre-cuisinier/idle-haut",
+  "zebre-cuisinier/walk-bas",
+  "zebre-cuisinier/walk-droite",
+  "zebre-cuisinier/walk-gauche",
+  "zebre-cuisinier/walk-haut"
  ],
  "tags": {
   "zebre-cuisinier/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "zebre-cuisinier/idle-droite": {
+   "frames": [
+    "sprite-zebre-cuisinier-droite-repos-a",
+    "sprite-zebre-cuisinier-droite-repos-b",
+    "sprite-zebre-cuisinier-droite-repos-c",
+    "sprite-zebre-cuisinier-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "zebre-cuisinier/walk-droite": {
+   "frames": [
+    "sprite-zebre-cuisinier-droite-marche-a",
+    "sprite-zebre-cuisinier-droite-marche-b",
+    "sprite-zebre-cuisinier-droite-marche-c",
+    "sprite-zebre-cuisinier-droite-marche-d",
+    "sprite-zebre-cuisinier-droite-marche-e",
+    "sprite-zebre-cuisinier-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "zebre-cuisinier/idle-gauche": {
+   "frames": [
+    "sprite-zebre-cuisinier-gauche-repos-a",
+    "sprite-zebre-cuisinier-gauche-repos-b",
+    "sprite-zebre-cuisinier-gauche-repos-c",
+    "sprite-zebre-cuisinier-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "zebre-cuisinier/walk-gauche": {
+   "frames": [
+    "sprite-zebre-cuisinier-gauche-marche-a",
+    "sprite-zebre-cuisinier-gauche-marche-b",
+    "sprite-zebre-cuisinier-gauche-marche-c",
+    "sprite-zebre-cuisinier-gauche-marche-d",
+    "sprite-zebre-cuisinier-gauche-marche-e",
+    "sprite-zebre-cuisinier-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "zebre-cuisinier/walk-bas": {
+   "frames": [
+    "sprite-zebre-cuisinier-bas-marche-a",
+    "sprite-zebre-cuisinier-bas-marche-b",
+    "sprite-zebre-cuisinier-bas-marche-c",
+    "sprite-zebre-cuisinier-bas-marche-d",
+    "sprite-zebre-cuisinier-bas-marche-e",
+    "sprite-zebre-cuisinier-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "zebre-cuisinier/idle-haut": {
+   "frames": [
+    "sprite-zebre-cuisinier-haut-repos-a",
+    "sprite-zebre-cuisinier-haut-repos-b",
+    "sprite-zebre-cuisinier-haut-repos-c",
+    "sprite-zebre-cuisinier-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "zebre-cuisinier/walk-haut": {
+   "frames": [
+    "sprite-zebre-cuisinier-haut-marche-a",
+    "sprite-zebre-cuisinier-haut-marche-b",
+    "sprite-zebre-cuisinier-haut-marche-c",
+    "sprite-zebre-cuisinier-haut-marche-d",
+    "sprite-zebre-cuisinier-haut-marche-e",
+    "sprite-zebre-cuisinier-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-zebre-cuisinier-bas-marche-a",
+  "sprite-zebre-cuisinier-bas-marche-b",
+  "sprite-zebre-cuisinier-bas-marche-c",
+  "sprite-zebre-cuisinier-bas-marche-d",
+  "sprite-zebre-cuisinier-bas-marche-e",
+  "sprite-zebre-cuisinier-bas-marche-f",
   "sprite-zebre-cuisinier-bas-repos-a",
   "sprite-zebre-cuisinier-bas-repos-b",
   "sprite-zebre-cuisinier-bas-repos-c",
-  "sprite-zebre-cuisinier-bas-repos-d"
+  "sprite-zebre-cuisinier-bas-repos-d",
+  "sprite-zebre-cuisinier-droite-marche-a",
+  "sprite-zebre-cuisinier-droite-marche-b",
+  "sprite-zebre-cuisinier-droite-marche-c",
+  "sprite-zebre-cuisinier-droite-marche-d",
+  "sprite-zebre-cuisinier-droite-marche-e",
+  "sprite-zebre-cuisinier-droite-marche-f",
+  "sprite-zebre-cuisinier-droite-repos-a",
+  "sprite-zebre-cuisinier-droite-repos-b",
+  "sprite-zebre-cuisinier-droite-repos-c",
+  "sprite-zebre-cuisinier-droite-repos-d",
+  "sprite-zebre-cuisinier-gauche-marche-a",
+  "sprite-zebre-cuisinier-gauche-marche-b",
+  "sprite-zebre-cuisinier-gauche-marche-c",
+  "sprite-zebre-cuisinier-gauche-marche-d",
+  "sprite-zebre-cuisinier-gauche-marche-e",
+  "sprite-zebre-cuisinier-gauche-marche-f",
+  "sprite-zebre-cuisinier-gauche-repos-a",
+  "sprite-zebre-cuisinier-gauche-repos-b",
+  "sprite-zebre-cuisinier-gauche-repos-c",
+  "sprite-zebre-cuisinier-gauche-repos-d",
+  "sprite-zebre-cuisinier-haut-marche-a",
+  "sprite-zebre-cuisinier-haut-marche-b",
+  "sprite-zebre-cuisinier-haut-marche-c",
+  "sprite-zebre-cuisinier-haut-marche-d",
+  "sprite-zebre-cuisinier-haut-marche-e",
+  "sprite-zebre-cuisinier-haut-marche-f",
+  "sprite-zebre-cuisinier-haut-repos-a",
+  "sprite-zebre-cuisinier-haut-repos-b",
+  "sprite-zebre-cuisinier-haut-repos-c",
+  "sprite-zebre-cuisinier-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

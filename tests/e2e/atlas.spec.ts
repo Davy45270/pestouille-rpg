@@ -8,7 +8,8 @@ test('[E299][E277][E272][E510][E508] Phaser charge les atlas, joue chaque cadre 
     const expected: AnimationChecks = { atlasManquants: [], animations: {} };
     for (const file of readdirSync('assets/manifests').filter(file => file.endsWith('.json'))) {
         const atlas = file.slice(0, -5);
-        const { tags } = JSON.parse(readFileSync(`assets/manifests/${file}`, 'utf8')) as { tags: Record<string, { frames: string[] }> };
+        const manifeste = atlas.startsWith('v2-pnj-') ? `assets/export/${atlas}.manifest.json` : `assets/manifests/${file}`;
+        const { tags } = JSON.parse(readFileSync(manifeste, 'utf8')) as { tags: Record<string, { frames: string[] }> };
         for (const [tag, { frames }] of Object.entries(tags)) {
             const animation = `${atlas}/${tag}`;
             if (!atlas.startsWith('v2-')) {

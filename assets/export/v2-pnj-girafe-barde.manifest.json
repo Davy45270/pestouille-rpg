@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "girafe-barde/idle"
+  "girafe-barde/idle",
+  "girafe-barde/idle-droite",
+  "girafe-barde/idle-gauche",
+  "girafe-barde/idle-haut",
+  "girafe-barde/walk-bas",
+  "girafe-barde/walk-droite",
+  "girafe-barde/walk-gauche",
+  "girafe-barde/walk-haut"
  ],
  "tags": {
   "girafe-barde/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "girafe-barde/idle-droite": {
+   "frames": [
+    "sprite-girafe-barde-droite-repos-a",
+    "sprite-girafe-barde-droite-repos-b",
+    "sprite-girafe-barde-droite-repos-c",
+    "sprite-girafe-barde-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "girafe-barde/walk-droite": {
+   "frames": [
+    "sprite-girafe-barde-droite-marche-a",
+    "sprite-girafe-barde-droite-marche-b",
+    "sprite-girafe-barde-droite-marche-c",
+    "sprite-girafe-barde-droite-marche-d",
+    "sprite-girafe-barde-droite-marche-e",
+    "sprite-girafe-barde-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "girafe-barde/idle-gauche": {
+   "frames": [
+    "sprite-girafe-barde-gauche-repos-a",
+    "sprite-girafe-barde-gauche-repos-b",
+    "sprite-girafe-barde-gauche-repos-c",
+    "sprite-girafe-barde-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "girafe-barde/walk-gauche": {
+   "frames": [
+    "sprite-girafe-barde-gauche-marche-a",
+    "sprite-girafe-barde-gauche-marche-b",
+    "sprite-girafe-barde-gauche-marche-c",
+    "sprite-girafe-barde-gauche-marche-d",
+    "sprite-girafe-barde-gauche-marche-e",
+    "sprite-girafe-barde-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "girafe-barde/walk-bas": {
+   "frames": [
+    "sprite-girafe-barde-bas-marche-a",
+    "sprite-girafe-barde-bas-marche-b",
+    "sprite-girafe-barde-bas-marche-c",
+    "sprite-girafe-barde-bas-marche-d",
+    "sprite-girafe-barde-bas-marche-e",
+    "sprite-girafe-barde-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "girafe-barde/idle-haut": {
+   "frames": [
+    "sprite-girafe-barde-haut-repos-a",
+    "sprite-girafe-barde-haut-repos-b",
+    "sprite-girafe-barde-haut-repos-c",
+    "sprite-girafe-barde-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "girafe-barde/walk-haut": {
+   "frames": [
+    "sprite-girafe-barde-haut-marche-a",
+    "sprite-girafe-barde-haut-marche-b",
+    "sprite-girafe-barde-haut-marche-c",
+    "sprite-girafe-barde-haut-marche-d",
+    "sprite-girafe-barde-haut-marche-e",
+    "sprite-girafe-barde-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-girafe-barde-bas-marche-a",
+  "sprite-girafe-barde-bas-marche-b",
+  "sprite-girafe-barde-bas-marche-c",
+  "sprite-girafe-barde-bas-marche-d",
+  "sprite-girafe-barde-bas-marche-e",
+  "sprite-girafe-barde-bas-marche-f",
   "sprite-girafe-barde-bas-repos-a",
   "sprite-girafe-barde-bas-repos-b",
   "sprite-girafe-barde-bas-repos-c",
-  "sprite-girafe-barde-bas-repos-d"
+  "sprite-girafe-barde-bas-repos-d",
+  "sprite-girafe-barde-droite-marche-a",
+  "sprite-girafe-barde-droite-marche-b",
+  "sprite-girafe-barde-droite-marche-c",
+  "sprite-girafe-barde-droite-marche-d",
+  "sprite-girafe-barde-droite-marche-e",
+  "sprite-girafe-barde-droite-marche-f",
+  "sprite-girafe-barde-droite-repos-a",
+  "sprite-girafe-barde-droite-repos-b",
+  "sprite-girafe-barde-droite-repos-c",
+  "sprite-girafe-barde-droite-repos-d",
+  "sprite-girafe-barde-gauche-marche-a",
+  "sprite-girafe-barde-gauche-marche-b",
+  "sprite-girafe-barde-gauche-marche-c",
+  "sprite-girafe-barde-gauche-marche-d",
+  "sprite-girafe-barde-gauche-marche-e",
+  "sprite-girafe-barde-gauche-marche-f",
+  "sprite-girafe-barde-gauche-repos-a",
+  "sprite-girafe-barde-gauche-repos-b",
+  "sprite-girafe-barde-gauche-repos-c",
+  "sprite-girafe-barde-gauche-repos-d",
+  "sprite-girafe-barde-haut-marche-a",
+  "sprite-girafe-barde-haut-marche-b",
+  "sprite-girafe-barde-haut-marche-c",
+  "sprite-girafe-barde-haut-marche-d",
+  "sprite-girafe-barde-haut-marche-e",
+  "sprite-girafe-barde-haut-marche-f",
+  "sprite-girafe-barde-haut-repos-a",
+  "sprite-girafe-barde-haut-repos-b",
+  "sprite-girafe-barde-haut-repos-c",
+  "sprite-girafe-barde-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

@@ -16,6 +16,77 @@
     "girafe-barde-bas-repos-d"
    ],
    "fps": 4
+  },
+  "girafe-barde/idle-droite": {
+   "frames": [
+    "girafe-barde-droite-repos-a",
+    "girafe-barde-droite-repos-b",
+    "girafe-barde-droite-repos-c",
+    "girafe-barde-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "girafe-barde/walk-droite": {
+   "frames": [
+    "girafe-barde-droite-marche-a",
+    "girafe-barde-droite-marche-b",
+    "girafe-barde-droite-marche-c",
+    "girafe-barde-droite-marche-d",
+    "girafe-barde-droite-marche-e",
+    "girafe-barde-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "girafe-barde/idle-gauche": {
+   "frames": [
+    "girafe-barde-gauche-repos-a",
+    "girafe-barde-gauche-repos-b",
+    "girafe-barde-gauche-repos-c",
+    "girafe-barde-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "girafe-barde/walk-gauche": {
+   "frames": [
+    "girafe-barde-gauche-marche-a",
+    "girafe-barde-gauche-marche-b",
+    "girafe-barde-gauche-marche-c",
+    "girafe-barde-gauche-marche-d",
+    "girafe-barde-gauche-marche-e",
+    "girafe-barde-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "girafe-barde/walk-bas": {
+   "frames": [
+    "girafe-barde-bas-marche-a",
+    "girafe-barde-bas-marche-b",
+    "girafe-barde-bas-marche-c",
+    "girafe-barde-bas-marche-d",
+    "girafe-barde-bas-marche-e",
+    "girafe-barde-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "girafe-barde/idle-haut": {
+   "frames": [
+    "girafe-barde-haut-repos-a",
+    "girafe-barde-haut-repos-b",
+    "girafe-barde-haut-repos-c",
+    "girafe-barde-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "girafe-barde/walk-haut": {
+   "frames": [
+    "girafe-barde-haut-marche-a",
+    "girafe-barde-haut-marche-b",
+    "girafe-barde-haut-marche-c",
+    "girafe-barde-haut-marche-d",
+    "girafe-barde-haut-marche-e",
+    "girafe-barde-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     599
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "girafe-barde-droite-repos-a",
+   "boite": [
+    67,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-repos-b",
+   "boite": [
+    64,
+    168,
+    231,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-repos-c",
+   "boite": [
+    65,
+    168,
+    299,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-repos-d",
+   "boite": [
+    65,
+    168,
+    368,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-marche-a",
+   "boite": [
+    62,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-marche-b",
+   "boite": [
+    60,
+    168,
+    516,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-marche-c",
+   "boite": [
+    60,
+    168,
+    580,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-marche-d",
+   "boite": [
+    60,
+    168,
+    644,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-marche-e",
+   "boite": [
+    59,
+    168,
+    708,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-droite-marche-f",
+   "boite": [
+    60,
+    168,
+    771,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-repos-a",
+   "boite": [
+    68,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-repos-b",
+   "boite": [
+    63,
+    170,
+    232,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-repos-c",
+   "boite": [
+    65,
+    170,
+    299,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-repos-d",
+   "boite": [
+    65,
+    170,
+    368,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-marche-a",
+   "boite": [
+    61,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-marche-b",
+   "boite": [
+    60,
+    170,
+    515,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-marche-c",
+   "boite": [
+    60,
+    170,
+    579,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-marche-d",
+   "boite": [
+    60,
+    170,
+    643,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-marche-e",
+   "boite": [
+    60,
+    170,
+    707,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-gauche-marche-f",
+   "boite": [
+    60,
+    170,
+    771,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-bas-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-bas-marche-b",
+   "boite": [
+    63,
+    171,
+    514,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-bas-marche-c",
+   "boite": [
+    60,
+    171,
+    581,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-bas-marche-d",
+   "boite": [
+    58,
+    171,
+    645,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-bas-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-bas-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-repos-a",
+   "boite": [
+    66,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-repos-b",
+   "boite": [
+    64,
+    171,
+    230,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-repos-c",
+   "boite": [
+    66,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-marche-b",
+   "boite": [
+    61,
+    171,
+    514,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-marche-c",
+   "boite": [
+    60,
+    171,
+    579,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-marche-d",
+   "boite": [
+    60,
+    171,
+    643,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "girafe-barde-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

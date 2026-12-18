@@ -4,11 +4,11 @@ import { blockTile, canEnter, currentDialogue, encounterAt, exitDestination, fac
     type BattleEvent, type Facing, type GameAction, type GameState, type GameData, type GridPosition, type TilePoint
 } from '@pestouille/engine';
 import { avanceRangee, battleFeedback, battleFormation, coverZoom, explorationFormation, explorationZoom, gridProjection, HEIGHT, mapProjection, placerSurTrace, regionOf, STEP_MS, traceDuGroupe, WIDTH, WORLD_HERO_SIZE } from './layout';
-import { assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, itemArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
+import { animationsHabitant, assetUrl, atlases, attaques, backgrounds, decalageRepere, explorationBackground, foeArt, heroArt, itemArt, landmarks, pestouillePose, posesSecondaires, reactionsPestouille, redrawn, reposDirectionnel, texture } from './sprites';
 
 import tableVillage from '../../../assets/cartes/tuiles-village.json';
 import carteVillage from '../../../content/tiled/village.json';
-import { margeNordVillage, bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
+import { poseHabitant, margeNordVillage, bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
@@ -197,7 +197,7 @@ export class GameView extends Phaser.Scene {
                     frame.pivotY = atlas.pivot.y;
                 }
             }
-            for (const [tag, animation] of Object.entries(atlas.tags)) {
+            for (const [tag, animation] of Object.entries(animationsHabitant(atlas.key) ?? atlas.tags)) {
                 const key = `${atlas.key}/${tag}`;
                 const frames = animation.frames.map((frame, index) => ({ key: atlas.key, frame, duration: animation.durations[index] ?? 100 }));
                 const duration = animation.durations.reduce((sum, ms) => sum + ms, 0);
@@ -253,10 +253,32 @@ export class GameView extends Phaser.Scene {
             && Phaser.Geom.Intersects.RectangleToRectangle(sprite.getBounds(), camera.worldView);
     }
 
+    private piedVillage: [number, number] = [0, 0];
+
+    private orienterHabitants(pas = false): void {
+        const [departX, departY] = this.piedVillage;
+        for (const { id, sprite, locuteur } of this.village?.habitants ?? []) {
+            const atlas = `v2-pnj-${id}`;
+            if (!animationsHabitant(atlas)) continue;
+            const dialogue = !!locuteur && locuteur === this.locuteurCadre;
+            const pose = poseHabitant(departX - sprite.x, Math.round(departY) - sprite.y, dialogue, this.reduced);
+            const prefixe = `village/${atlas}/${id}/`;
+            const repos = prefixe + pose.repos;
+            sprite.anims.chain();
+            if (this.reduced) sprite.stop().setFrame(this.anims.get(repos)!.frames[0]!.textureFrame);
+            else if (pas && pose.pas) {
+                sprite.play({ key: prefixe + pose.pas, repeat: 0, duration: 360 }).chain(repos);
+            } else sprite.play(repos, true);
+        }
+    }
+
     cadrerLocuteurVillage(locuteur?: string): void {
         if (locuteur === this.locuteurCadre) return;
         this.locuteurCadre = locuteur;
-        if (this.village) this.cameraFrame?.();
+        if (this.village) {
+            this.orienterHabitants();
+            this.cameraFrame?.();
+        }
     }
 
     habitantsVillage(): string[] {
@@ -1039,6 +1061,8 @@ export class GameView extends Phaser.Scene {
         const tracePixels = trace.map(point);
         const [departX, departY] = tracePixels[0]!;
         const moving = this.previousPosition?.mapId === map.id && !samePoint(this.previousPosition.at, position.at);
+        this.piedVillage = [departX, departY];
+        this.orienterHabitants(moving);
         const membres = groupe.map(member => {
             const art = heroArt(member.id);
             const pose = member.id === meneurId ? pestouillePose(this.facing, 'idle') : undefined;

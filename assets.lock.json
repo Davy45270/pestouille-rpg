@@ -799,6 +799,14 @@
       "role": "image",
       "scene": "public/assets/cartes/tuiles-village.png",
       "sha256": "cf859b0ca64ddc70b21ae18971e454425520ef318acd137c81e200b8f5832ae9"
+    },
+    {
+      "assetId": "asset-image-pestouille-rpg-personnages-village-0001",
+      "assetVersion": "1",
+      "path": "public/assets/cartes/personnages-village.png",
+      "role": "image",
+      "scene": "public/assets/cartes/personnages-village.png",
+      "sha256": "444dd677bcb34233a4e20c43eba1434e80cc7f6ce01211de18c49656373e895c"
     }
   ],
   "game": "pestouille-rpg",

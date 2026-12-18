@@ -16,6 +16,77 @@
     "zebre-cuisinier-bas-repos-d"
    ],
    "fps": 4
+  },
+  "zebre-cuisinier/idle-droite": {
+   "frames": [
+    "zebre-cuisinier-droite-repos-a",
+    "zebre-cuisinier-droite-repos-b",
+    "zebre-cuisinier-droite-repos-c",
+    "zebre-cuisinier-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "zebre-cuisinier/walk-droite": {
+   "frames": [
+    "zebre-cuisinier-droite-marche-a",
+    "zebre-cuisinier-droite-marche-b",
+    "zebre-cuisinier-droite-marche-c",
+    "zebre-cuisinier-droite-marche-d",
+    "zebre-cuisinier-droite-marche-e",
+    "zebre-cuisinier-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "zebre-cuisinier/idle-gauche": {
+   "frames": [
+    "zebre-cuisinier-gauche-repos-a",
+    "zebre-cuisinier-gauche-repos-b",
+    "zebre-cuisinier-gauche-repos-c",
+    "zebre-cuisinier-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "zebre-cuisinier/walk-gauche": {
+   "frames": [
+    "zebre-cuisinier-gauche-marche-a",
+    "zebre-cuisinier-gauche-marche-b",
+    "zebre-cuisinier-gauche-marche-c",
+    "zebre-cuisinier-gauche-marche-d",
+    "zebre-cuisinier-gauche-marche-e",
+    "zebre-cuisinier-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "zebre-cuisinier/walk-bas": {
+   "frames": [
+    "zebre-cuisinier-bas-marche-a",
+    "zebre-cuisinier-bas-marche-b",
+    "zebre-cuisinier-bas-marche-c",
+    "zebre-cuisinier-bas-marche-d",
+    "zebre-cuisinier-bas-marche-e",
+    "zebre-cuisinier-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "zebre-cuisinier/idle-haut": {
+   "frames": [
+    "zebre-cuisinier-haut-repos-a",
+    "zebre-cuisinier-haut-repos-b",
+    "zebre-cuisinier-haut-repos-c",
+    "zebre-cuisinier-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "zebre-cuisinier/walk-haut": {
+   "frames": [
+    "zebre-cuisinier-haut-marche-a",
+    "zebre-cuisinier-haut-marche-b",
+    "zebre-cuisinier-haut-marche-c",
+    "zebre-cuisinier-haut-marche-d",
+    "zebre-cuisinier-haut-marche-e",
+    "zebre-cuisinier-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     607
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "zebre-cuisinier-droite-repos-a",
+   "boite": [
+    68,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-repos-b",
+   "boite": [
+    62,
+    168,
+    232,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-repos-c",
+   "boite": [
+    64,
+    168,
+    298,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-repos-d",
+   "boite": [
+    67,
+    168,
+    366,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-marche-a",
+   "boite": [
+    63,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-marche-b",
+   "boite": [
+    62,
+    168,
+    517,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-marche-c",
+   "boite": [
+    60,
+    168,
+    583,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-marche-d",
+   "boite": [
+    59,
+    168,
+    647,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-marche-e",
+   "boite": [
+    57,
+    168,
+    710,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-droite-marche-f",
+   "boite": [
+    60,
+    168,
+    771,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-repos-a",
+   "boite": [
+    64,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-repos-b",
+   "boite": [
+    63,
+    170,
+    228,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-repos-c",
+   "boite": [
+    62,
+    170,
+    295,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-repos-d",
+   "boite": [
+    72,
+    170,
+    361,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-marche-a",
+   "boite": [
+    63,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-marche-b",
+   "boite": [
+    61,
+    170,
+    517,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-marche-c",
+   "boite": [
+    60,
+    170,
+    582,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-marche-d",
+   "boite": [
+    62,
+    170,
+    646,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-marche-e",
+   "boite": [
+    56,
+    170,
+    712,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-gauche-marche-f",
+   "boite": [
+    59,
+    170,
+    772,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-bas-marche-a",
+   "boite": [
+    59,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-bas-marche-b",
+   "boite": [
+    65,
+    171,
+    513,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-bas-marche-c",
+   "boite": [
+    54,
+    171,
+    582,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-bas-marche-d",
+   "boite": [
+    63,
+    171,
+    640,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-bas-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-bas-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-repos-a",
+   "boite": [
+    65,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-repos-b",
+   "boite": [
+    65,
+    171,
+    229,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-repos-c",
+   "boite": [
+    66,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-marche-a",
+   "boite": [
+    55,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-marche-b",
+   "boite": [
+    61,
+    171,
+    509,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-marche-c",
+   "boite": [
+    64,
+    171,
+    574,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-marche-d",
+   "boite": [
+    61,
+    171,
+    642,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "zebre-cuisinier-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

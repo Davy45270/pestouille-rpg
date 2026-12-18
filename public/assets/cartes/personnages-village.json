@@ -1848,9 +1848,93 @@
       "personnage": "pestouille",
       "duration": 100
     },
-    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a": {
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-a": {
       "frame": {
         "x": 0,
+        "y": 286,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 286,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 286,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 286,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 286,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 286,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a": {
+      "frame": {
+        "x": 252,
         "y": 286,
         "w": 18,
         "h": 24
@@ -1864,7 +1948,7 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b": {
       "frame": {
-        "x": 42,
+        "x": 294,
         "y": 286,
         "w": 18,
         "h": 24
@@ -1878,7 +1962,7 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c": {
       "frame": {
-        "x": 84,
+        "x": 336,
         "y": 286,
         "w": 18,
         "h": 24
@@ -1892,7 +1976,7 @@
     },
     "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d": {
       "frame": {
-        "x": 126,
+        "x": 378,
         "y": 286,
         "w": 18,
         "h": 24
@@ -1904,10 +1988,514 @@
       "personnage": "cochon-moine-soigneur",
       "duration": 100
     },
-    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a": {
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 286,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 286,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 312,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 312,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 312,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 312,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-a": {
       "frame": {
         "x": 168,
-        "y": 286,
+        "y": 312,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 312,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 312,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 312,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 312,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 312,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 312,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 312,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 338,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 338,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 338,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-b": {
+      "frame": {
+        "x": 126,
+        "y": 338,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-c": {
+      "frame": {
+        "x": 168,
+        "y": 338,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-d": {
+      "frame": {
+        "x": 210,
+        "y": 338,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 338,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 338,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 338,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 338,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 338,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 338,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 364,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 364,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 364,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 364,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "cochon-moine-soigneur",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 364,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 364,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 364,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 364,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 364,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 364,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 364,
         "w": 20,
         "h": 24
       },
@@ -1920,8 +2508,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 286,
+        "x": 462,
+        "y": 364,
         "w": 19,
         "h": 24
       },
@@ -1934,8 +2522,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 286,
+        "x": 0,
+        "y": 390,
         "w": 19,
         "h": 24
       },
@@ -1948,8 +2536,8 @@
     },
     "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 286,
+        "x": 42,
+        "y": 390,
         "w": 20,
         "h": 24
       },
@@ -1960,10 +2548,514 @@
       "personnage": "corbeau-saltimbanque",
       "duration": 100
     },
-    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-a": {
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 390,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 390,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 390,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 390,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 390,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 390,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-a": {
       "frame": {
         "x": 336,
-        "y": 286,
+        "y": 390,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 390,
+        "w": 21,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 390,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 390,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 416,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 416,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 416,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 416,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 416,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 416,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 416,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-b": {
+      "frame": {
+        "x": 294,
+        "y": 416,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-c": {
+      "frame": {
+        "x": 336,
+        "y": 416,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-d": {
+      "frame": {
+        "x": 378,
+        "y": 416,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 416,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 416,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 442,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 442,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 442,
+        "w": 18,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 442,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 442,
+        "w": 17,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 442,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 442,
+        "w": 19,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 442,
+        "w": 20,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "corbeau-saltimbanque",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 442,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 442,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 442,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 442,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 468,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 468,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 468,
         "w": 10,
         "h": 20
       },
@@ -1976,8 +3068,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 286,
+        "x": 126,
+        "y": 468,
         "w": 10,
         "h": 20
       },
@@ -1990,8 +3082,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 286,
+        "x": 168,
+        "y": 468,
         "w": 11,
         "h": 20
       },
@@ -2004,8 +3096,8 @@
     },
     "sprite-v2-pnj-enfant-renard-enfant-renard-bas-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 286,
+        "x": 210,
+        "y": 468,
         "w": 10,
         "h": 20
       },
@@ -2016,10 +3108,514 @@
       "personnage": "enfant-renard",
       "duration": 100
     },
-    "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-a": {
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 468,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 468,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 468,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 468,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 468,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 468,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-a": {
       "frame": {
         "x": 0,
-        "y": 312,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 494,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-droite-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-b": {
+      "frame": {
+        "x": 462,
+        "y": 494,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-c": {
+      "frame": {
+        "x": 0,
+        "y": 520,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-gauche-repos-d": {
+      "frame": {
+        "x": 42,
+        "y": 520,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 520,
+        "w": 11,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-enfant-renard-enfant-renard-haut-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 520,
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "enfant-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 546,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 546,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 546,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 546,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 546,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 546,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 546,
         "w": 12,
         "h": 24
       },
@@ -2032,8 +3628,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 312,
+        "x": 294,
+        "y": 546,
         "w": 11,
         "h": 24
       },
@@ -2046,8 +3642,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 312,
+        "x": 336,
+        "y": 546,
         "w": 11,
         "h": 24
       },
@@ -2060,8 +3656,8 @@
     },
     "sprite-v2-pnj-garde-renard-garde-renard-bas-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 312,
+        "x": 378,
+        "y": 546,
         "w": 11,
         "h": 24
       },
@@ -2072,10 +3668,514 @@
       "personnage": "garde-renard",
       "duration": 100
     },
-    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a": {
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 546,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 546,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 572,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-a": {
       "frame": {
         "x": 168,
-        "y": 312,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-droite-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 572,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 572,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 598,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 598,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 598,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-b": {
+      "frame": {
+        "x": 126,
+        "y": 598,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-c": {
+      "frame": {
+        "x": 168,
+        "y": 598,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-gauche-repos-d": {
+      "frame": {
+        "x": 210,
+        "y": 598,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 598,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 598,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 598,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 598,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 598,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 598,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 624,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 624,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 624,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-renard-garde-renard-haut-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 624,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 624,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 624,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 624,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 624,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 624,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 624,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 624,
         "w": 13,
         "h": 24
       },
@@ -2088,8 +4188,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 312,
+        "x": 462,
+        "y": 624,
         "w": 12,
         "h": 24
       },
@@ -2102,8 +4202,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 312,
+        "x": 0,
+        "y": 650,
         "w": 12,
         "h": 24
       },
@@ -2116,8 +4216,8 @@
     },
     "sprite-v2-pnj-garde-zebre-garde-zebre-bas-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 312,
+        "x": 42,
+        "y": 650,
         "w": 12,
         "h": 24
       },
@@ -2128,10 +4228,514 @@
       "personnage": "garde-zebre",
       "duration": 100
     },
-    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-a": {
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 650,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 650,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 650,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 650,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 650,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 650,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-a": {
       "frame": {
         "x": 336,
-        "y": 312,
+        "y": 650,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 650,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 650,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-droite-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 650,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 676,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 676,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 676,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 676,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 676,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 676,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 676,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-b": {
+      "frame": {
+        "x": 294,
+        "y": 676,
+        "w": 16,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-c": {
+      "frame": {
+        "x": 336,
+        "y": 676,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-gauche-repos-d": {
+      "frame": {
+        "x": 378,
+        "y": 676,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 676,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 676,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 702,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 702,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 702,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 702,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 702,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 702,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 702,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-garde-zebre-garde-zebre-haut-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 702,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "garde-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 702,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 702,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 702,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 702,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 728,
         "w": 13,
         "h": 24
       },
@@ -2144,8 +4748,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 312,
+        "x": 126,
+        "y": 728,
         "w": 13,
         "h": 24
       },
@@ -2158,8 +4762,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 312,
+        "x": 168,
+        "y": 728,
         "w": 13,
         "h": 24
       },
@@ -2172,8 +4776,8 @@
     },
     "sprite-v2-pnj-girafe-barde-girafe-barde-bas-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 312,
+        "x": 210,
+        "y": 728,
         "w": 12,
         "h": 24
       },
@@ -2184,10 +4788,514 @@
       "personnage": "girafe-barde",
       "duration": 100
     },
-    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a": {
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 728,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-a": {
       "frame": {
         "x": 0,
-        "y": 338,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 754,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-droite-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 754,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 754,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 754,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-b": {
+      "frame": {
+        "x": 462,
+        "y": 754,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-c": {
+      "frame": {
+        "x": 0,
+        "y": 780,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-gauche-repos-d": {
+      "frame": {
+        "x": 42,
+        "y": 780,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 780,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-girafe-barde-girafe-barde-haut-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 780,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "girafe-barde",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 806,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 806,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 806,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 806,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 806,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 806,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 806,
         "w": 12,
         "h": 24
       },
@@ -2200,8 +5308,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 338,
+        "x": 294,
+        "y": 806,
         "w": 12,
         "h": 24
       },
@@ -2214,8 +5322,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 338,
+        "x": 336,
+        "y": 806,
         "w": 12,
         "h": 24
       },
@@ -2228,8 +5336,8 @@
     },
     "sprite-v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 338,
+        "x": 378,
+        "y": 806,
         "w": 12,
         "h": 24
       },
@@ -2240,10 +5348,514 @@
       "personnage": "medecin-zebre",
       "duration": 100
     },
-    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-a": {
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 806,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 806,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 832,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 832,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-a": {
       "frame": {
         "x": 168,
-        "y": 338,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 832,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-droite-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 832,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 832,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 832,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 858,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 858,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 858,
+        "w": 15,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-b": {
+      "frame": {
+        "x": 126,
+        "y": 858,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-c": {
+      "frame": {
+        "x": 168,
+        "y": 858,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-d": {
+      "frame": {
+        "x": 210,
+        "y": 858,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 858,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 858,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 858,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 858,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 858,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 858,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 884,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 884,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 884,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-medecin-zebre-medecin-zebre-haut-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 884,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "medecin-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 884,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 884,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 884,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 884,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 884,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 884,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 884,
         "w": 14,
         "h": 24
       },
@@ -2256,8 +5868,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 338,
+        "x": 462,
+        "y": 884,
         "w": 14,
         "h": 24
       },
@@ -2270,8 +5882,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 338,
+        "x": 0,
+        "y": 910,
         "w": 14,
         "h": 24
       },
@@ -2284,8 +5896,8 @@
     },
     "sprite-v2-pnj-paysan-renard-paysan-renard-bas-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 338,
+        "x": 42,
+        "y": 910,
         "w": 13,
         "h": 24
       },
@@ -2296,10 +5908,514 @@
       "personnage": "paysan-renard",
       "duration": 100
     },
-    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a": {
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 910,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 910,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 910,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-a": {
       "frame": {
         "x": 336,
-        "y": 338,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-droite-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 910,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 936,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 936,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-b": {
+      "frame": {
+        "x": 294,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-c": {
+      "frame": {
+        "x": 336,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-gauche-repos-d": {
+      "frame": {
+        "x": 378,
+        "y": 936,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 936,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 962,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-renard-paysan-renard-haut-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 962,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 962,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 988,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 988,
         "w": 13,
         "h": 24
       },
@@ -2312,8 +6428,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 338,
+        "x": 126,
+        "y": 988,
         "w": 13,
         "h": 24
       },
@@ -2326,8 +6442,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 338,
+        "x": 168,
+        "y": 988,
         "w": 13,
         "h": 24
       },
@@ -2340,8 +6456,8 @@
     },
     "sprite-v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d": {
       "frame": {
-        "x": 462,
-        "y": 338,
+        "x": 210,
+        "y": 988,
         "w": 13,
         "h": 24
       },
@@ -2352,10 +6468,514 @@
       "personnage": "paysan-zebre",
       "duration": 100
     },
-    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a": {
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 988,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-a": {
       "frame": {
         "x": 0,
-        "y": 364,
+        "y": 1014,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-droite-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 1014,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 1014,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 1014,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-b": {
+      "frame": {
+        "x": 462,
+        "y": 1014,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-c": {
+      "frame": {
+        "x": 0,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-d": {
+      "frame": {
+        "x": 42,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 1040,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 1040,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 1040,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysan-zebre-paysan-zebre-haut-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 1040,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysan-zebre",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 1066,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 1066,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 1066,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 1066,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 1066,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 1066,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 1066,
         "w": 12,
         "h": 24
       },
@@ -2368,8 +6988,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b": {
       "frame": {
-        "x": 42,
-        "y": 364,
+        "x": 294,
+        "y": 1066,
         "w": 11,
         "h": 24
       },
@@ -2382,8 +7002,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c": {
       "frame": {
-        "x": 84,
-        "y": 364,
+        "x": 336,
+        "y": 1066,
         "w": 11,
         "h": 24
       },
@@ -2396,8 +7016,8 @@
     },
     "sprite-v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d": {
       "frame": {
-        "x": 126,
-        "y": 364,
+        "x": 378,
+        "y": 1066,
         "w": 11,
         "h": 24
       },
@@ -2408,10 +7028,514 @@
       "personnage": "paysanne-renard",
       "duration": 100
     },
-    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a": {
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 1066,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 1066,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 1092,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 1092,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-a": {
       "frame": {
         "x": 168,
-        "y": 364,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 1092,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 1092,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-droite-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 1092,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 1092,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 1118,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 1118,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 1118,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-b": {
+      "frame": {
+        "x": 126,
+        "y": 1118,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-c": {
+      "frame": {
+        "x": 168,
+        "y": 1118,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-d": {
+      "frame": {
+        "x": 210,
+        "y": 1118,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 1118,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 1118,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 1118,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 1118,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 1118,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-marche-f": {
+      "frame": {
+        "x": 462,
+        "y": 1118,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-paysanne-renard-paysanne-renard-haut-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "paysanne-renard",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 1144,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 1144,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 1144,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 1144,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 1144,
         "w": 11,
         "h": 24
       },
@@ -2424,8 +7548,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b": {
       "frame": {
-        "x": 210,
-        "y": 364,
+        "x": 462,
+        "y": 1144,
         "w": 12,
         "h": 24
       },
@@ -2438,8 +7562,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c": {
       "frame": {
-        "x": 252,
-        "y": 364,
+        "x": 0,
+        "y": 1170,
         "w": 12,
         "h": 24
       },
@@ -2452,8 +7576,8 @@
     },
     "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d": {
       "frame": {
-        "x": 294,
-        "y": 364,
+        "x": 42,
+        "y": 1170,
         "w": 11,
         "h": 24
       },
@@ -2464,10 +7588,514 @@
       "personnage": "villageoise-lemurienne",
       "duration": 100
     },
-    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a": {
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 1170,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-a": {
       "frame": {
         "x": 336,
-        "y": 364,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 1170,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-a": {
+      "frame": {
+        "x": 0,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-b": {
+      "frame": {
+        "x": 42,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-c": {
+      "frame": {
+        "x": 84,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-d": {
+      "frame": {
+        "x": 126,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-e": {
+      "frame": {
+        "x": 168,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-f": {
+      "frame": {
+        "x": 210,
+        "y": 1196,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-a": {
+      "frame": {
+        "x": 252,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-b": {
+      "frame": {
+        "x": 294,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-c": {
+      "frame": {
+        "x": 336,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-d": {
+      "frame": {
+        "x": 378,
+        "y": 1196,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-a": {
+      "frame": {
+        "x": 420,
+        "y": 1196,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-b": {
+      "frame": {
+        "x": 462,
+        "y": 1196,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-c": {
+      "frame": {
+        "x": 0,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-d": {
+      "frame": {
+        "x": 42,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-e": {
+      "frame": {
+        "x": 84,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-f": {
+      "frame": {
+        "x": 126,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-a": {
+      "frame": {
+        "x": 168,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-b": {
+      "frame": {
+        "x": 210,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-c": {
+      "frame": {
+        "x": 252,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-d": {
+      "frame": {
+        "x": 294,
+        "y": 1222,
+        "w": 10,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "villageoise-lemurienne",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-a": {
+      "frame": {
+        "x": 336,
+        "y": 1222,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-b": {
+      "frame": {
+        "x": 378,
+        "y": 1222,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-c": {
+      "frame": {
+        "x": 420,
+        "y": 1222,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-d": {
+      "frame": {
+        "x": 462,
+        "y": 1222,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-e": {
+      "frame": {
+        "x": 0,
+        "y": 1248,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-f": {
+      "frame": {
+        "x": 42,
+        "y": 1248,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a": {
+      "frame": {
+        "x": 84,
+        "y": 1248,
         "w": 12,
         "h": 24
       },
@@ -2480,8 +8108,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b": {
       "frame": {
-        "x": 378,
-        "y": 364,
+        "x": 126,
+        "y": 1248,
         "w": 11,
         "h": 24
       },
@@ -2494,8 +8122,8 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c": {
       "frame": {
-        "x": 420,
-        "y": 364,
+        "x": 168,
+        "y": 1248,
         "w": 12,
         "h": 24
       },
@@ -2508,8 +8136,428 @@
     },
     "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d": {
       "frame": {
+        "x": 210,
+        "y": 1248,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-a": {
+      "frame": {
+        "x": 252,
+        "y": 1248,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-b": {
+      "frame": {
+        "x": 294,
+        "y": 1248,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-c": {
+      "frame": {
+        "x": 336,
+        "y": 1248,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-d": {
+      "frame": {
+        "x": 378,
+        "y": 1248,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-e": {
+      "frame": {
+        "x": 420,
+        "y": 1248,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-f": {
+      "frame": {
         "x": 462,
-        "y": 364,
+        "y": 1248,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-a": {
+      "frame": {
+        "x": 0,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-b": {
+      "frame": {
+        "x": 42,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-c": {
+      "frame": {
+        "x": 84,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-d": {
+      "frame": {
+        "x": 126,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-a": {
+      "frame": {
+        "x": 168,
+        "y": 1274,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-b": {
+      "frame": {
+        "x": 210,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-c": {
+      "frame": {
+        "x": 252,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-d": {
+      "frame": {
+        "x": 294,
+        "y": 1274,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-e": {
+      "frame": {
+        "x": 336,
+        "y": 1274,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-f": {
+      "frame": {
+        "x": 378,
+        "y": 1274,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-a": {
+      "frame": {
+        "x": 420,
+        "y": 1274,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-b": {
+      "frame": {
+        "x": 462,
+        "y": 1274,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-c": {
+      "frame": {
+        "x": 0,
+        "y": 1300,
+        "w": 13,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-d": {
+      "frame": {
+        "x": 42,
+        "y": 1300,
+        "w": 14,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-a": {
+      "frame": {
+        "x": 84,
+        "y": 1300,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-b": {
+      "frame": {
+        "x": 126,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-c": {
+      "frame": {
+        "x": 168,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-d": {
+      "frame": {
+        "x": 210,
+        "y": 1300,
+        "w": 12,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-e": {
+      "frame": {
+        "x": 252,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-f": {
+      "frame": {
+        "x": 294,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-a": {
+      "frame": {
+        "x": 336,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-b": {
+      "frame": {
+        "x": 378,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-c": {
+      "frame": {
+        "x": 420,
+        "y": 1300,
+        "w": 11,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "personnage": "zebre-cuisinier",
+      "duration": 100
+    },
+    "sprite-v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-d": {
+      "frame": {
+        "x": 462,
+        "y": 1300,
         "w": 12,
         "h": 24
       },
@@ -2523,7 +8571,7 @@
     "sprite-sporillon": {
       "frame": {
         "x": 0,
-        "y": 390,
+        "y": 1326,
         "w": 23,
         "h": 20
       },
@@ -2537,7 +8585,7 @@
     "sprite-mossling": {
       "frame": {
         "x": 42,
-        "y": 390,
+        "y": 1326,
         "w": 22,
         "h": 20
       },
@@ -2551,7 +8599,7 @@
     "sprite-dewdrop": {
       "frame": {
         "x": 84,
-        "y": 390,
+        "y": 1326,
         "w": 22,
         "h": 20
       },
@@ -2565,7 +8613,7 @@
     "sprite-flameling": {
       "frame": {
         "x": 126,
-        "y": 390,
+        "y": 1326,
         "w": 21,
         "h": 20
       },
@@ -2579,7 +8627,7 @@
     "sprite-gustling": {
       "frame": {
         "x": 168,
-        "y": 390,
+        "y": 1326,
         "w": 22,
         "h": 20
       },
@@ -2593,7 +8641,7 @@
     "sprite-groveguard": {
       "frame": {
         "x": 210,
-        "y": 390,
+        "y": 1326,
         "w": 21,
         "h": 20
       },
@@ -2607,7 +8655,7 @@
     "sprite-emberdrake": {
       "frame": {
         "x": 252,
-        "y": 390,
+        "y": 1326,
         "w": 14,
         "h": 20
       },
@@ -2621,7 +8669,7 @@
     "sprite-riverwisp": {
       "frame": {
         "x": 294,
-        "y": 390,
+        "y": 1326,
         "w": 19,
         "h": 20
       },
@@ -2635,7 +8683,7 @@
     "sprite-crystalimp": {
       "frame": {
         "x": 336,
-        "y": 390,
+        "y": 1326,
         "w": 15,
         "h": 20
       },
@@ -2649,7 +8697,7 @@
     "sprite-nightmoth": {
       "frame": {
         "x": 378,
-        "y": 390,
+        "y": 1326,
         "w": 35,
         "h": 20
       },
@@ -2663,7 +8711,7 @@
     "sprite-moonmoth": {
       "frame": {
         "x": 420,
-        "y": 390,
+        "y": 1326,
         "w": 20,
         "h": 20
       },
@@ -2677,7 +8725,7 @@
     "sprite-prismite": {
       "frame": {
         "x": 462,
-        "y": 390,
+        "y": 1326,
         "w": 30,
         "h": 20
       },
@@ -2691,7 +8739,7 @@
     "sprite-stormwing": {
       "frame": {
         "x": 0,
-        "y": 416,
+        "y": 1352,
         "w": 19,
         "h": 20
       },
@@ -2705,7 +8753,7 @@
     "sprite-eglantine-terrain": {
       "frame": {
         "x": 42,
-        "y": 416,
+        "y": 1352,
         "w": 19,
         "h": 24
       },
@@ -2719,7 +8767,7 @@
     "sprite-aubepin": {
       "frame": {
         "x": 84,
-        "y": 416,
+        "y": 1352,
         "w": 19,
         "h": 24
       },
@@ -2733,7 +8781,7 @@
     "sprite-sauge": {
       "frame": {
         "x": 126,
-        "y": 416,
+        "y": 1352,
         "w": 14,
         "h": 24
       },
@@ -2747,7 +8795,7 @@
     "sprite-mirabelle": {
       "frame": {
         "x": 168,
-        "y": 416,
+        "y": 1352,
         "w": 11,
         "h": 20
       },
@@ -2761,7 +8809,7 @@
     "sprite-brioche": {
       "frame": {
         "x": 210,
-        "y": 416,
+        "y": 1352,
         "w": 16,
         "h": 24
       },
@@ -2779,7 +8827,7 @@
     "scale": "1",
     "size": {
       "w": 512,
-      "h": 442
+      "h": 1378
     }
   }
 }

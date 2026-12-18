@@ -16,6 +16,77 @@
     "medecin-zebre-bas-repos-d"
    ],
    "fps": 4
+  },
+  "medecin-zebre/idle-droite": {
+   "frames": [
+    "medecin-zebre-droite-repos-a",
+    "medecin-zebre-droite-repos-b",
+    "medecin-zebre-droite-repos-c",
+    "medecin-zebre-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "medecin-zebre/walk-droite": {
+   "frames": [
+    "medecin-zebre-droite-marche-a",
+    "medecin-zebre-droite-marche-b",
+    "medecin-zebre-droite-marche-c",
+    "medecin-zebre-droite-marche-d",
+    "medecin-zebre-droite-marche-e",
+    "medecin-zebre-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "medecin-zebre/idle-gauche": {
+   "frames": [
+    "medecin-zebre-gauche-repos-a",
+    "medecin-zebre-gauche-repos-b",
+    "medecin-zebre-gauche-repos-c",
+    "medecin-zebre-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "medecin-zebre/walk-gauche": {
+   "frames": [
+    "medecin-zebre-gauche-marche-a",
+    "medecin-zebre-gauche-marche-b",
+    "medecin-zebre-gauche-marche-c",
+    "medecin-zebre-gauche-marche-d",
+    "medecin-zebre-gauche-marche-e",
+    "medecin-zebre-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "medecin-zebre/walk-bas": {
+   "frames": [
+    "medecin-zebre-bas-marche-a",
+    "medecin-zebre-bas-marche-b",
+    "medecin-zebre-bas-marche-c",
+    "medecin-zebre-bas-marche-d",
+    "medecin-zebre-bas-marche-e",
+    "medecin-zebre-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "medecin-zebre/idle-haut": {
+   "frames": [
+    "medecin-zebre-haut-repos-a",
+    "medecin-zebre-haut-repos-b",
+    "medecin-zebre-haut-repos-c",
+    "medecin-zebre-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "medecin-zebre/walk-haut": {
+   "frames": [
+    "medecin-zebre-haut-marche-a",
+    "medecin-zebre-haut-marche-b",
+    "medecin-zebre-haut-marche-c",
+    "medecin-zebre-haut-marche-d",
+    "medecin-zebre-haut-marche-e",
+    "medecin-zebre-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     605
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "medecin-zebre-droite-repos-a",
+   "boite": [
+    66,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-repos-b",
+   "boite": [
+    63,
+    168,
+    230,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-repos-c",
+   "boite": [
+    67,
+    168,
+    297,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-repos-d",
+   "boite": [
+    65,
+    168,
+    368,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-marche-a",
+   "boite": [
+    64,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-marche-b",
+   "boite": [
+    66,
+    168,
+    518,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-marche-c",
+   "boite": [
+    54,
+    168,
+    588,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-marche-d",
+   "boite": [
+    59,
+    168,
+    646,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-marche-e",
+   "boite": [
+    58,
+    168,
+    709,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-droite-marche-f",
+   "boite": [
+    60,
+    168,
+    771,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-repos-a",
+   "boite": [
+    69,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-repos-b",
+   "boite": [
+    62,
+    170,
+    233,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-repos-c",
+   "boite": [
+    61,
+    170,
+    299,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-repos-d",
+   "boite": [
+    69,
+    170,
+    364,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-marche-a",
+   "boite": [
+    59,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-marche-b",
+   "boite": [
+    65,
+    170,
+    513,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-marche-c",
+   "boite": [
+    62,
+    170,
+    582,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-marche-d",
+   "boite": [
+    60,
+    170,
+    648,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-marche-e",
+   "boite": [
+    59,
+    170,
+    712,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-gauche-marche-f",
+   "boite": [
+    56,
+    170,
+    775,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-bas-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-bas-marche-b",
+   "boite": [
+    59,
+    171,
+    514,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-bas-marche-c",
+   "boite": [
+    61,
+    171,
+    577,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-bas-marche-d",
+   "boite": [
+    61,
+    171,
+    642,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-bas-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-bas-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-repos-a",
+   "boite": [
+    65,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-repos-b",
+   "boite": [
+    65,
+    171,
+    229,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-repos-c",
+   "boite": [
+    66,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-marche-a",
+   "boite": [
+    59,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-marche-b",
+   "boite": [
+    60,
+    171,
+    513,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-marche-c",
+   "boite": [
+    61,
+    171,
+    577,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-marche-d",
+   "boite": [
+    61,
+    171,
+    642,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "medecin-zebre-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

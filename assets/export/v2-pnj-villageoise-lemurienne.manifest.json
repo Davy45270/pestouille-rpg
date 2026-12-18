@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "villageoise-lemurienne/idle"
+  "villageoise-lemurienne/idle",
+  "villageoise-lemurienne/idle-droite",
+  "villageoise-lemurienne/idle-gauche",
+  "villageoise-lemurienne/idle-haut",
+  "villageoise-lemurienne/walk-bas",
+  "villageoise-lemurienne/walk-droite",
+  "villageoise-lemurienne/walk-gauche",
+  "villageoise-lemurienne/walk-haut"
  ],
  "tags": {
   "villageoise-lemurienne/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "villageoise-lemurienne/idle-droite": {
+   "frames": [
+    "sprite-villageoise-lemurienne-droite-repos-a",
+    "sprite-villageoise-lemurienne-droite-repos-b",
+    "sprite-villageoise-lemurienne-droite-repos-c",
+    "sprite-villageoise-lemurienne-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "villageoise-lemurienne/walk-droite": {
+   "frames": [
+    "sprite-villageoise-lemurienne-droite-marche-a",
+    "sprite-villageoise-lemurienne-droite-marche-b",
+    "sprite-villageoise-lemurienne-droite-marche-c",
+    "sprite-villageoise-lemurienne-droite-marche-d",
+    "sprite-villageoise-lemurienne-droite-marche-e",
+    "sprite-villageoise-lemurienne-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "villageoise-lemurienne/idle-gauche": {
+   "frames": [
+    "sprite-villageoise-lemurienne-gauche-repos-a",
+    "sprite-villageoise-lemurienne-gauche-repos-b",
+    "sprite-villageoise-lemurienne-gauche-repos-c",
+    "sprite-villageoise-lemurienne-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "villageoise-lemurienne/walk-gauche": {
+   "frames": [
+    "sprite-villageoise-lemurienne-gauche-marche-a",
+    "sprite-villageoise-lemurienne-gauche-marche-b",
+    "sprite-villageoise-lemurienne-gauche-marche-c",
+    "sprite-villageoise-lemurienne-gauche-marche-d",
+    "sprite-villageoise-lemurienne-gauche-marche-e",
+    "sprite-villageoise-lemurienne-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "villageoise-lemurienne/walk-bas": {
+   "frames": [
+    "sprite-villageoise-lemurienne-bas-marche-a",
+    "sprite-villageoise-lemurienne-bas-marche-b",
+    "sprite-villageoise-lemurienne-bas-marche-c",
+    "sprite-villageoise-lemurienne-bas-marche-d",
+    "sprite-villageoise-lemurienne-bas-marche-e",
+    "sprite-villageoise-lemurienne-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "villageoise-lemurienne/idle-haut": {
+   "frames": [
+    "sprite-villageoise-lemurienne-haut-repos-a",
+    "sprite-villageoise-lemurienne-haut-repos-b",
+    "sprite-villageoise-lemurienne-haut-repos-c",
+    "sprite-villageoise-lemurienne-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "villageoise-lemurienne/walk-haut": {
+   "frames": [
+    "sprite-villageoise-lemurienne-haut-marche-a",
+    "sprite-villageoise-lemurienne-haut-marche-b",
+    "sprite-villageoise-lemurienne-haut-marche-c",
+    "sprite-villageoise-lemurienne-haut-marche-d",
+    "sprite-villageoise-lemurienne-haut-marche-e",
+    "sprite-villageoise-lemurienne-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-villageoise-lemurienne-bas-marche-a",
+  "sprite-villageoise-lemurienne-bas-marche-b",
+  "sprite-villageoise-lemurienne-bas-marche-c",
+  "sprite-villageoise-lemurienne-bas-marche-d",
+  "sprite-villageoise-lemurienne-bas-marche-e",
+  "sprite-villageoise-lemurienne-bas-marche-f",
   "sprite-villageoise-lemurienne-bas-repos-a",
   "sprite-villageoise-lemurienne-bas-repos-b",
   "sprite-villageoise-lemurienne-bas-repos-c",
-  "sprite-villageoise-lemurienne-bas-repos-d"
+  "sprite-villageoise-lemurienne-bas-repos-d",
+  "sprite-villageoise-lemurienne-droite-marche-a",
+  "sprite-villageoise-lemurienne-droite-marche-b",
+  "sprite-villageoise-lemurienne-droite-marche-c",
+  "sprite-villageoise-lemurienne-droite-marche-d",
+  "sprite-villageoise-lemurienne-droite-marche-e",
+  "sprite-villageoise-lemurienne-droite-marche-f",
+  "sprite-villageoise-lemurienne-droite-repos-a",
+  "sprite-villageoise-lemurienne-droite-repos-b",
+  "sprite-villageoise-lemurienne-droite-repos-c",
+  "sprite-villageoise-lemurienne-droite-repos-d",
+  "sprite-villageoise-lemurienne-gauche-marche-a",
+  "sprite-villageoise-lemurienne-gauche-marche-b",
+  "sprite-villageoise-lemurienne-gauche-marche-c",
+  "sprite-villageoise-lemurienne-gauche-marche-d",
+  "sprite-villageoise-lemurienne-gauche-marche-e",
+  "sprite-villageoise-lemurienne-gauche-marche-f",
+  "sprite-villageoise-lemurienne-gauche-repos-a",
+  "sprite-villageoise-lemurienne-gauche-repos-b",
+  "sprite-villageoise-lemurienne-gauche-repos-c",
+  "sprite-villageoise-lemurienne-gauche-repos-d",
+  "sprite-villageoise-lemurienne-haut-marche-a",
+  "sprite-villageoise-lemurienne-haut-marche-b",
+  "sprite-villageoise-lemurienne-haut-marche-c",
+  "sprite-villageoise-lemurienne-haut-marche-d",
+  "sprite-villageoise-lemurienne-haut-marche-e",
+  "sprite-villageoise-lemurienne-haut-marche-f",
+  "sprite-villageoise-lemurienne-haut-repos-a",
+  "sprite-villageoise-lemurienne-haut-repos-b",
+  "sprite-villageoise-lemurienne-haut-repos-c",
+  "sprite-villageoise-lemurienne-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

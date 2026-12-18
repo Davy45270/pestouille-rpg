@@ -76,7 +76,6 @@ def rembg_py():
 def detourer(travaux):
     """Exécuté sous le python de rembg : [[entrée, sortie, modèle, érosion], ...]. Seul l'alpha change."""
     from PIL import Image, ImageChops, ImageFilter
-    from rembg import new_session, remove
     sessions = {}
     for src, dst, modele, ero, unique in travaux:
         im = Image.open(src).convert("RGBA")
@@ -86,6 +85,7 @@ def detourer(travaux):
         elif modele.startswith("fond"):
             p = modele.split(":"); masque = masque_fond(im, float(p[1]) if len(p) > 1 else 40, trous="plein" not in p)
         else:
+            from rembg import new_session, remove
             s = sessions.setdefault(modele, new_session(modele))
             gris = Image.new("RGBA", im.size, (128, 128, 128, 255)); gris.alpha_composite(im)   # comme le vérificateur
             masque = remove(gris.convert("RGB"), session=s, only_mask=True).convert("L")

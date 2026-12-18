@@ -13,6 +13,11 @@ interface Manifest {
 
 // Les noms des tables, dont les vingt tables v2 du village, sont les clés des atlas.
 const manifests = import.meta.glob<Manifest>('../../../assets/manifests/*.json', { eager: true, import: 'default' });
+// Les poses réservées au PNG réduit du village ne figurent pas dans les anciens WebP.
+const village = import.meta.glob<Manifest>('../../../assets/export/v2-pnj-*.manifest.json', { eager: true, import: 'default' });
+export function animationsHabitant(key: string) {
+    return village[`../../../assets/export/${key}.manifest.json`]?.tags;
+}
 const sheets = import.meta.glob<Atlas>('../../../public/assets/*.json', { eager: true, import: 'default' });
 export const atlases = Object.entries(manifests).map(([path, manifest]) => {
     const key = path.slice(path.lastIndexOf('/') + 1, -5);

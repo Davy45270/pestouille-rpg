@@ -16,6 +16,77 @@
     "villageoise-lemurienne-bas-repos-d"
    ],
    "fps": 4
+  },
+  "villageoise-lemurienne/idle-droite": {
+   "frames": [
+    "villageoise-lemurienne-droite-repos-a",
+    "villageoise-lemurienne-droite-repos-b",
+    "villageoise-lemurienne-droite-repos-c",
+    "villageoise-lemurienne-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "villageoise-lemurienne/walk-droite": {
+   "frames": [
+    "villageoise-lemurienne-droite-marche-a",
+    "villageoise-lemurienne-droite-marche-b",
+    "villageoise-lemurienne-droite-marche-c",
+    "villageoise-lemurienne-droite-marche-d",
+    "villageoise-lemurienne-droite-marche-e",
+    "villageoise-lemurienne-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "villageoise-lemurienne/idle-gauche": {
+   "frames": [
+    "villageoise-lemurienne-gauche-repos-a",
+    "villageoise-lemurienne-gauche-repos-b",
+    "villageoise-lemurienne-gauche-repos-c",
+    "villageoise-lemurienne-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "villageoise-lemurienne/walk-gauche": {
+   "frames": [
+    "villageoise-lemurienne-gauche-marche-a",
+    "villageoise-lemurienne-gauche-marche-b",
+    "villageoise-lemurienne-gauche-marche-c",
+    "villageoise-lemurienne-gauche-marche-d",
+    "villageoise-lemurienne-gauche-marche-e",
+    "villageoise-lemurienne-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "villageoise-lemurienne/walk-bas": {
+   "frames": [
+    "villageoise-lemurienne-bas-marche-a",
+    "villageoise-lemurienne-bas-marche-b",
+    "villageoise-lemurienne-bas-marche-c",
+    "villageoise-lemurienne-bas-marche-d",
+    "villageoise-lemurienne-bas-marche-e",
+    "villageoise-lemurienne-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "villageoise-lemurienne/idle-haut": {
+   "frames": [
+    "villageoise-lemurienne-haut-repos-a",
+    "villageoise-lemurienne-haut-repos-b",
+    "villageoise-lemurienne-haut-repos-c",
+    "villageoise-lemurienne-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "villageoise-lemurienne/walk-haut": {
+   "frames": [
+    "villageoise-lemurienne-haut-marche-a",
+    "villageoise-lemurienne-haut-marche-b",
+    "villageoise-lemurienne-haut-marche-c",
+    "villageoise-lemurienne-haut-marche-d",
+    "villageoise-lemurienne-haut-marche-e",
+    "villageoise-lemurienne-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     590
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "villageoise-lemurienne-droite-repos-a",
+   "boite": [
+    68,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-repos-b",
+   "boite": [
+    62,
+    168,
+    232,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-repos-c",
+   "boite": [
+    64,
+    168,
+    298,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-repos-d",
+   "boite": [
+    67,
+    168,
+    366,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-marche-a",
+   "boite": [
+    63,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-marche-b",
+   "boite": [
+    62,
+    168,
+    517,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-marche-c",
+   "boite": [
+    60,
+    168,
+    583,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-marche-d",
+   "boite": [
+    59,
+    168,
+    647,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-marche-e",
+   "boite": [
+    59,
+    168,
+    710,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-droite-marche-f",
+   "boite": [
+    58,
+    168,
+    773,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-repos-a",
+   "boite": [
+    69,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-repos-b",
+   "boite": [
+    63,
+    170,
+    233,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-repos-c",
+   "boite": [
+    63,
+    170,
+    300,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-repos-d",
+   "boite": [
+    66,
+    170,
+    367,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-marche-a",
+   "boite": [
+    66,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-marche-b",
+   "boite": [
+    63,
+    170,
+    520,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-marche-c",
+   "boite": [
+    59,
+    170,
+    587,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-marche-d",
+   "boite": [
+    59,
+    170,
+    650,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-marche-e",
+   "boite": [
+    60,
+    170,
+    713,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-gauche-marche-f",
+   "boite": [
+    54,
+    170,
+    777,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-bas-marche-a",
+   "boite": [
+    63,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-bas-marche-b",
+   "boite": [
+    61,
+    171,
+    517,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-bas-marche-c",
+   "boite": [
+    62,
+    171,
+    582,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-bas-marche-d",
+   "boite": [
+    59,
+    171,
+    648,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-bas-marche-e",
+   "boite": [
+    60,
+    171,
+    711,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-bas-marche-f",
+   "boite": [
+    56,
+    171,
+    775,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-repos-a",
+   "boite": [
+    66,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-repos-b",
+   "boite": [
+    64,
+    171,
+    230,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-repos-c",
+   "boite": [
+    64,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-repos-d",
+   "boite": [
+    67,
+    171,
+    366,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-marche-b",
+   "boite": [
+    61,
+    171,
+    514,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-marche-c",
+   "boite": [
+    60,
+    171,
+    579,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-marche-d",
+   "boite": [
+    60,
+    171,
+    643,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "villageoise-lemurienne-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

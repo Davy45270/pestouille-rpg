@@ -16,6 +16,77 @@
     "cochon-moine-soigneur-bas-repos-d"
    ],
    "fps": 4
+  },
+  "cochon-moine-soigneur/idle-droite": {
+   "frames": [
+    "cochon-moine-soigneur-droite-repos-a",
+    "cochon-moine-soigneur-droite-repos-b",
+    "cochon-moine-soigneur-droite-repos-c",
+    "cochon-moine-soigneur-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "cochon-moine-soigneur/walk-droite": {
+   "frames": [
+    "cochon-moine-soigneur-droite-marche-a",
+    "cochon-moine-soigneur-droite-marche-b",
+    "cochon-moine-soigneur-droite-marche-c",
+    "cochon-moine-soigneur-droite-marche-d",
+    "cochon-moine-soigneur-droite-marche-e",
+    "cochon-moine-soigneur-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "cochon-moine-soigneur/idle-gauche": {
+   "frames": [
+    "cochon-moine-soigneur-gauche-repos-a",
+    "cochon-moine-soigneur-gauche-repos-b",
+    "cochon-moine-soigneur-gauche-repos-c",
+    "cochon-moine-soigneur-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "cochon-moine-soigneur/walk-gauche": {
+   "frames": [
+    "cochon-moine-soigneur-gauche-marche-a",
+    "cochon-moine-soigneur-gauche-marche-b",
+    "cochon-moine-soigneur-gauche-marche-c",
+    "cochon-moine-soigneur-gauche-marche-d",
+    "cochon-moine-soigneur-gauche-marche-e",
+    "cochon-moine-soigneur-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "cochon-moine-soigneur/walk-bas": {
+   "frames": [
+    "cochon-moine-soigneur-bas-marche-a",
+    "cochon-moine-soigneur-bas-marche-b",
+    "cochon-moine-soigneur-bas-marche-c",
+    "cochon-moine-soigneur-bas-marche-d",
+    "cochon-moine-soigneur-bas-marche-e",
+    "cochon-moine-soigneur-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "cochon-moine-soigneur/idle-haut": {
+   "frames": [
+    "cochon-moine-soigneur-haut-repos-a",
+    "cochon-moine-soigneur-haut-repos-b",
+    "cochon-moine-soigneur-haut-repos-c",
+    "cochon-moine-soigneur-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "cochon-moine-soigneur/walk-haut": {
+   "frames": [
+    "cochon-moine-soigneur-haut-marche-a",
+    "cochon-moine-soigneur-haut-marche-b",
+    "cochon-moine-soigneur-haut-marche-c",
+    "cochon-moine-soigneur-haut-marche-d",
+    "cochon-moine-soigneur-haut-marche-e",
+    "cochon-moine-soigneur-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -62,6 +133,402 @@
    ],
    "ancre": "bas",
    "taille": 88
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-repos-a",
+   "boite": [
+    73,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-repos-b",
+   "boite": [
+    64,
+    168,
+    237,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-repos-c",
+   "boite": [
+    62,
+    168,
+    305,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-repos-d",
+   "boite": [
+    62,
+    168,
+    371,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-marche-a",
+   "boite": [
+    68,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-marche-b",
+   "boite": [
+    63,
+    168,
+    522,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-marche-c",
+   "boite": [
+    57,
+    168,
+    589,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-marche-d",
+   "boite": [
+    60,
+    168,
+    650,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-marche-e",
+   "boite": [
+    57,
+    168,
+    714,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-droite-marche-f",
+   "boite": [
+    56,
+    168,
+    775,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-repos-a",
+   "boite": [
+    66,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-repos-b",
+   "boite": [
+    63,
+    170,
+    230,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-repos-c",
+   "boite": [
+    62,
+    170,
+    297,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-repos-d",
+   "boite": [
+    70,
+    170,
+    363,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-marche-a",
+   "boite": [
+    61,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-marche-b",
+   "boite": [
+    60,
+    170,
+    515,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-marche-c",
+   "boite": [
+    60,
+    170,
+    579,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-marche-d",
+   "boite": [
+    58,
+    170,
+    643,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-marche-e",
+   "boite": [
+    58,
+    170,
+    705,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-gauche-marche-f",
+   "boite": [
+    64,
+    170,
+    767,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-marche-a",
+   "boite": [
+    63,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-marche-b",
+   "boite": [
+    62,
+    171,
+    517,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-marche-c",
+   "boite": [
+    60,
+    171,
+    583,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-marche-d",
+   "boite": [
+    60,
+    171,
+    647,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-marche-e",
+   "boite": [
+    59,
+    171,
+    711,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-bas-marche-f",
+   "boite": [
+    57,
+    171,
+    774,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-repos-a",
+   "boite": [
+    69,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-repos-b",
+   "boite": [
+    64,
+    171,
+    233,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-repos-c",
+   "boite": [
+    63,
+    171,
+    301,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-marche-a",
+   "boite": [
+    65,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-marche-b",
+   "boite": [
+    60,
+    171,
+    519,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-marche-c",
+   "boite": [
+    60,
+    171,
+    583,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-marche-d",
+   "boite": [
+    60,
+    171,
+    647,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    711,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "cochon-moine-soigneur-haut-marche-f",
+   "boite": [
+    56,
+    171,
+    775,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

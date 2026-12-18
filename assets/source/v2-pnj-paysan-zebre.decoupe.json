@@ -16,6 +16,77 @@
     "paysan-zebre-bas-repos-d"
    ],
    "fps": 4
+  },
+  "paysan-zebre/idle-droite": {
+   "frames": [
+    "paysan-zebre-droite-repos-a",
+    "paysan-zebre-droite-repos-b",
+    "paysan-zebre-droite-repos-c",
+    "paysan-zebre-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "paysan-zebre/walk-droite": {
+   "frames": [
+    "paysan-zebre-droite-marche-a",
+    "paysan-zebre-droite-marche-b",
+    "paysan-zebre-droite-marche-c",
+    "paysan-zebre-droite-marche-d",
+    "paysan-zebre-droite-marche-e",
+    "paysan-zebre-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "paysan-zebre/idle-gauche": {
+   "frames": [
+    "paysan-zebre-gauche-repos-a",
+    "paysan-zebre-gauche-repos-b",
+    "paysan-zebre-gauche-repos-c",
+    "paysan-zebre-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "paysan-zebre/walk-gauche": {
+   "frames": [
+    "paysan-zebre-gauche-marche-a",
+    "paysan-zebre-gauche-marche-b",
+    "paysan-zebre-gauche-marche-c",
+    "paysan-zebre-gauche-marche-d",
+    "paysan-zebre-gauche-marche-e",
+    "paysan-zebre-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "paysan-zebre/walk-bas": {
+   "frames": [
+    "paysan-zebre-bas-marche-a",
+    "paysan-zebre-bas-marche-b",
+    "paysan-zebre-bas-marche-c",
+    "paysan-zebre-bas-marche-d",
+    "paysan-zebre-bas-marche-e",
+    "paysan-zebre-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "paysan-zebre/idle-haut": {
+   "frames": [
+    "paysan-zebre-haut-repos-a",
+    "paysan-zebre-haut-repos-b",
+    "paysan-zebre-haut-repos-c",
+    "paysan-zebre-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "paysan-zebre/walk-haut": {
+   "frames": [
+    "paysan-zebre-haut-marche-a",
+    "paysan-zebre-haut-marche-b",
+    "paysan-zebre-haut-marche-c",
+    "paysan-zebre-haut-marche-d",
+    "paysan-zebre-haut-marche-e",
+    "paysan-zebre-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     602
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "paysan-zebre-droite-repos-a",
+   "boite": [
+    67,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-repos-b",
+   "boite": [
+    63,
+    168,
+    231,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-repos-c",
+   "boite": [
+    66,
+    168,
+    298,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-repos-d",
+   "boite": [
+    65,
+    168,
+    368,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-marche-a",
+   "boite": [
+    60,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-marche-b",
+   "boite": [
+    61,
+    168,
+    514,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-marche-c",
+   "boite": [
+    60,
+    168,
+    579,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-marche-d",
+   "boite": [
+    60,
+    168,
+    643,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-marche-e",
+   "boite": [
+    61,
+    168,
+    707,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-droite-marche-f",
+   "boite": [
+    59,
+    168,
+    772,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-repos-a",
+   "boite": [
+    65,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-repos-b",
+   "boite": [
+    65,
+    170,
+    229,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-repos-c",
+   "boite": [
+    66,
+    170,
+    298,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-repos-d",
+   "boite": [
+    65,
+    170,
+    368,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-marche-a",
+   "boite": [
+    60,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-marche-b",
+   "boite": [
+    60,
+    170,
+    514,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-marche-c",
+   "boite": [
+    63,
+    170,
+    578,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-marche-d",
+   "boite": [
+    58,
+    170,
+    645,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-marche-e",
+   "boite": [
+    62,
+    170,
+    707,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-gauche-marche-f",
+   "boite": [
+    58,
+    170,
+    773,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-bas-marche-a",
+   "boite": [
+    62,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-bas-marche-b",
+   "boite": [
+    60,
+    171,
+    516,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-bas-marche-c",
+   "boite": [
+    60,
+    171,
+    580,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-bas-marche-d",
+   "boite": [
+    60,
+    171,
+    644,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-bas-marche-e",
+   "boite": [
+    61,
+    171,
+    708,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-bas-marche-f",
+   "boite": [
+    58,
+    171,
+    773,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-repos-a",
+   "boite": [
+    65,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-repos-b",
+   "boite": [
+    65,
+    171,
+    229,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-repos-c",
+   "boite": [
+    66,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-marche-b",
+   "boite": [
+    60,
+    171,
+    514,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-marche-c",
+   "boite": [
+    61,
+    171,
+    578,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-marche-d",
+   "boite": [
+    60,
+    171,
+    643,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-marche-e",
+   "boite": [
+    61,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "paysan-zebre-haut-marche-f",
+   "boite": [
+    59,
+    171,
+    772,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

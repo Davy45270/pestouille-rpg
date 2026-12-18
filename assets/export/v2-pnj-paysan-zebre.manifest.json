@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "paysan-zebre/idle"
+  "paysan-zebre/idle",
+  "paysan-zebre/idle-droite",
+  "paysan-zebre/idle-gauche",
+  "paysan-zebre/idle-haut",
+  "paysan-zebre/walk-bas",
+  "paysan-zebre/walk-droite",
+  "paysan-zebre/walk-gauche",
+  "paysan-zebre/walk-haut"
  ],
  "tags": {
   "paysan-zebre/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "paysan-zebre/idle-droite": {
+   "frames": [
+    "sprite-paysan-zebre-droite-repos-a",
+    "sprite-paysan-zebre-droite-repos-b",
+    "sprite-paysan-zebre-droite-repos-c",
+    "sprite-paysan-zebre-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "paysan-zebre/walk-droite": {
+   "frames": [
+    "sprite-paysan-zebre-droite-marche-a",
+    "sprite-paysan-zebre-droite-marche-b",
+    "sprite-paysan-zebre-droite-marche-c",
+    "sprite-paysan-zebre-droite-marche-d",
+    "sprite-paysan-zebre-droite-marche-e",
+    "sprite-paysan-zebre-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "paysan-zebre/idle-gauche": {
+   "frames": [
+    "sprite-paysan-zebre-gauche-repos-a",
+    "sprite-paysan-zebre-gauche-repos-b",
+    "sprite-paysan-zebre-gauche-repos-c",
+    "sprite-paysan-zebre-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "paysan-zebre/walk-gauche": {
+   "frames": [
+    "sprite-paysan-zebre-gauche-marche-a",
+    "sprite-paysan-zebre-gauche-marche-b",
+    "sprite-paysan-zebre-gauche-marche-c",
+    "sprite-paysan-zebre-gauche-marche-d",
+    "sprite-paysan-zebre-gauche-marche-e",
+    "sprite-paysan-zebre-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "paysan-zebre/walk-bas": {
+   "frames": [
+    "sprite-paysan-zebre-bas-marche-a",
+    "sprite-paysan-zebre-bas-marche-b",
+    "sprite-paysan-zebre-bas-marche-c",
+    "sprite-paysan-zebre-bas-marche-d",
+    "sprite-paysan-zebre-bas-marche-e",
+    "sprite-paysan-zebre-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "paysan-zebre/idle-haut": {
+   "frames": [
+    "sprite-paysan-zebre-haut-repos-a",
+    "sprite-paysan-zebre-haut-repos-b",
+    "sprite-paysan-zebre-haut-repos-c",
+    "sprite-paysan-zebre-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "paysan-zebre/walk-haut": {
+   "frames": [
+    "sprite-paysan-zebre-haut-marche-a",
+    "sprite-paysan-zebre-haut-marche-b",
+    "sprite-paysan-zebre-haut-marche-c",
+    "sprite-paysan-zebre-haut-marche-d",
+    "sprite-paysan-zebre-haut-marche-e",
+    "sprite-paysan-zebre-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-paysan-zebre-bas-marche-a",
+  "sprite-paysan-zebre-bas-marche-b",
+  "sprite-paysan-zebre-bas-marche-c",
+  "sprite-paysan-zebre-bas-marche-d",
+  "sprite-paysan-zebre-bas-marche-e",
+  "sprite-paysan-zebre-bas-marche-f",
   "sprite-paysan-zebre-bas-repos-a",
   "sprite-paysan-zebre-bas-repos-b",
   "sprite-paysan-zebre-bas-repos-c",
-  "sprite-paysan-zebre-bas-repos-d"
+  "sprite-paysan-zebre-bas-repos-d",
+  "sprite-paysan-zebre-droite-marche-a",
+  "sprite-paysan-zebre-droite-marche-b",
+  "sprite-paysan-zebre-droite-marche-c",
+  "sprite-paysan-zebre-droite-marche-d",
+  "sprite-paysan-zebre-droite-marche-e",
+  "sprite-paysan-zebre-droite-marche-f",
+  "sprite-paysan-zebre-droite-repos-a",
+  "sprite-paysan-zebre-droite-repos-b",
+  "sprite-paysan-zebre-droite-repos-c",
+  "sprite-paysan-zebre-droite-repos-d",
+  "sprite-paysan-zebre-gauche-marche-a",
+  "sprite-paysan-zebre-gauche-marche-b",
+  "sprite-paysan-zebre-gauche-marche-c",
+  "sprite-paysan-zebre-gauche-marche-d",
+  "sprite-paysan-zebre-gauche-marche-e",
+  "sprite-paysan-zebre-gauche-marche-f",
+  "sprite-paysan-zebre-gauche-repos-a",
+  "sprite-paysan-zebre-gauche-repos-b",
+  "sprite-paysan-zebre-gauche-repos-c",
+  "sprite-paysan-zebre-gauche-repos-d",
+  "sprite-paysan-zebre-haut-marche-a",
+  "sprite-paysan-zebre-haut-marche-b",
+  "sprite-paysan-zebre-haut-marche-c",
+  "sprite-paysan-zebre-haut-marche-d",
+  "sprite-paysan-zebre-haut-marche-e",
+  "sprite-paysan-zebre-haut-marche-f",
+  "sprite-paysan-zebre-haut-repos-a",
+  "sprite-paysan-zebre-haut-repos-b",
+  "sprite-paysan-zebre-haut-repos-c",
+  "sprite-paysan-zebre-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

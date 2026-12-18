@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "enfant-renard/idle"
+  "enfant-renard/idle",
+  "enfant-renard/idle-droite",
+  "enfant-renard/idle-gauche",
+  "enfant-renard/idle-haut",
+  "enfant-renard/walk-bas",
+  "enfant-renard/walk-droite",
+  "enfant-renard/walk-gauche",
+  "enfant-renard/walk-haut"
  ],
  "tags": {
   "enfant-renard/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "enfant-renard/idle-droite": {
+   "frames": [
+    "sprite-enfant-renard-droite-repos-a",
+    "sprite-enfant-renard-droite-repos-b",
+    "sprite-enfant-renard-droite-repos-c",
+    "sprite-enfant-renard-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "enfant-renard/walk-droite": {
+   "frames": [
+    "sprite-enfant-renard-droite-marche-a",
+    "sprite-enfant-renard-droite-marche-b",
+    "sprite-enfant-renard-droite-marche-c",
+    "sprite-enfant-renard-droite-marche-d",
+    "sprite-enfant-renard-droite-marche-e",
+    "sprite-enfant-renard-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "enfant-renard/idle-gauche": {
+   "frames": [
+    "sprite-enfant-renard-gauche-repos-a",
+    "sprite-enfant-renard-gauche-repos-b",
+    "sprite-enfant-renard-gauche-repos-c",
+    "sprite-enfant-renard-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "enfant-renard/walk-gauche": {
+   "frames": [
+    "sprite-enfant-renard-gauche-marche-a",
+    "sprite-enfant-renard-gauche-marche-b",
+    "sprite-enfant-renard-gauche-marche-c",
+    "sprite-enfant-renard-gauche-marche-d",
+    "sprite-enfant-renard-gauche-marche-e",
+    "sprite-enfant-renard-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "enfant-renard/walk-bas": {
+   "frames": [
+    "sprite-enfant-renard-bas-marche-a",
+    "sprite-enfant-renard-bas-marche-b",
+    "sprite-enfant-renard-bas-marche-c",
+    "sprite-enfant-renard-bas-marche-d",
+    "sprite-enfant-renard-bas-marche-e",
+    "sprite-enfant-renard-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "enfant-renard/idle-haut": {
+   "frames": [
+    "sprite-enfant-renard-haut-repos-a",
+    "sprite-enfant-renard-haut-repos-b",
+    "sprite-enfant-renard-haut-repos-c",
+    "sprite-enfant-renard-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "enfant-renard/walk-haut": {
+   "frames": [
+    "sprite-enfant-renard-haut-marche-a",
+    "sprite-enfant-renard-haut-marche-b",
+    "sprite-enfant-renard-haut-marche-c",
+    "sprite-enfant-renard-haut-marche-d",
+    "sprite-enfant-renard-haut-marche-e",
+    "sprite-enfant-renard-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-enfant-renard-bas-marche-a",
+  "sprite-enfant-renard-bas-marche-b",
+  "sprite-enfant-renard-bas-marche-c",
+  "sprite-enfant-renard-bas-marche-d",
+  "sprite-enfant-renard-bas-marche-e",
+  "sprite-enfant-renard-bas-marche-f",
   "sprite-enfant-renard-bas-repos-a",
   "sprite-enfant-renard-bas-repos-b",
   "sprite-enfant-renard-bas-repos-c",
-  "sprite-enfant-renard-bas-repos-d"
+  "sprite-enfant-renard-bas-repos-d",
+  "sprite-enfant-renard-droite-marche-a",
+  "sprite-enfant-renard-droite-marche-b",
+  "sprite-enfant-renard-droite-marche-c",
+  "sprite-enfant-renard-droite-marche-d",
+  "sprite-enfant-renard-droite-marche-e",
+  "sprite-enfant-renard-droite-marche-f",
+  "sprite-enfant-renard-droite-repos-a",
+  "sprite-enfant-renard-droite-repos-b",
+  "sprite-enfant-renard-droite-repos-c",
+  "sprite-enfant-renard-droite-repos-d",
+  "sprite-enfant-renard-gauche-marche-a",
+  "sprite-enfant-renard-gauche-marche-b",
+  "sprite-enfant-renard-gauche-marche-c",
+  "sprite-enfant-renard-gauche-marche-d",
+  "sprite-enfant-renard-gauche-marche-e",
+  "sprite-enfant-renard-gauche-marche-f",
+  "sprite-enfant-renard-gauche-repos-a",
+  "sprite-enfant-renard-gauche-repos-b",
+  "sprite-enfant-renard-gauche-repos-c",
+  "sprite-enfant-renard-gauche-repos-d",
+  "sprite-enfant-renard-haut-marche-a",
+  "sprite-enfant-renard-haut-marche-b",
+  "sprite-enfant-renard-haut-marche-c",
+  "sprite-enfant-renard-haut-marche-d",
+  "sprite-enfant-renard-haut-marche-e",
+  "sprite-enfant-renard-haut-marche-f",
+  "sprite-enfant-renard-haut-repos-a",
+  "sprite-enfant-renard-haut-repos-b",
+  "sprite-enfant-renard-haut-repos-c",
+  "sprite-enfant-renard-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

@@ -1457,13 +1457,79 @@
       "planche": "pestouille-south.png"
     },
     {
-      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a",
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
-        88,
-        88
+        96,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        184,
+        568
       ],
       "planche": "v2-pnj-cochon-moine-soigneur.png"
     },
@@ -1471,10 +1537,10 @@
       "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        88,
-        0,
-        176,
-        88
+        184,
+        480,
+        272,
+        568
       ],
       "planche": "v2-pnj-cochon-moine-soigneur.png"
     },
@@ -1482,10 +1548,10 @@
       "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
-        88,
-        88,
-        176
+        272,
+        480,
+        360,
+        568
       ],
       "planche": "v2-pnj-cochon-moine-soigneur.png"
     },
@@ -1493,21 +1559,417 @@
       "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        88,
-        88,
-        176,
-        176
+        360,
+        480,
+        448,
+        568
       ],
       "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
+        96
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        96,
+        288,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-cochon-moine-soigneur-cochon-moine-soigneur-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-cochon-moine-soigneur.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-a",
+      "ancre": "bas",
+      "boite": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
     },
     {
       "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-a",
       "ancre": "bas",
       "boite": [
-        0,
-        0,
-        95,
-        95
+        96,
+        480,
+        191,
+        575
       ],
       "planche": "v2-pnj-corbeau-saltimbanque.png"
     },
@@ -1515,10 +1977,10 @@
       "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        95,
-        0,
-        190,
-        95
+        191,
+        480,
+        286,
+        575
       ],
       "planche": "v2-pnj-corbeau-saltimbanque.png"
     },
@@ -1526,10 +1988,10 @@
       "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
-        95,
-        95,
-        190
+        286,
+        480,
+        381,
+        575
       ],
       "planche": "v2-pnj-corbeau-saltimbanque.png"
     },
@@ -1537,20 +1999,416 @@
       "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        95,
-        95,
-        190,
-        190
+        381,
+        480,
+        476,
+        575
       ],
       "planche": "v2-pnj-corbeau-saltimbanque.png"
     },
     {
-      "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-a",
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
+        96
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        96,
+        96,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        96,
+        192,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        96,
+        288,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-corbeau-saltimbanque-corbeau-saltimbanque-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-corbeau-saltimbanque.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-enfant-renard.png"
@@ -1559,10 +2417,10 @@
       "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-enfant-renard.png"
     },
@@ -1570,9 +2428,9 @@
       "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-enfant-renard.png"
@@ -1581,20 +2439,416 @@
       "id": "v2-pnj-enfant-renard-enfant-renard-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-enfant-renard.png"
     },
     {
-      "id": "v2-pnj-garde-renard-garde-renard-bas-repos-a",
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-enfant-renard-enfant-renard-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-enfant-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-garde-renard.png"
@@ -1603,10 +2857,10 @@
       "id": "v2-pnj-garde-renard-garde-renard-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-garde-renard.png"
     },
@@ -1614,9 +2868,9 @@
       "id": "v2-pnj-garde-renard-garde-renard-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-garde-renard.png"
@@ -1625,20 +2879,416 @@
       "id": "v2-pnj-garde-renard-garde-renard-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-garde-renard.png"
     },
     {
-      "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-a",
+      "id": "v2-pnj-garde-renard-garde-renard-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-renard-garde-renard-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-garde-renard.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-garde-zebre.png"
@@ -1647,10 +3297,10 @@
       "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-garde-zebre.png"
     },
@@ -1658,9 +3308,9 @@
       "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-garde-zebre.png"
@@ -1669,20 +3319,416 @@
       "id": "v2-pnj-garde-zebre-garde-zebre-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-garde-zebre.png"
     },
     {
-      "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-a",
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-garde-zebre-garde-zebre-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-garde-zebre.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-girafe-barde.png"
@@ -1691,10 +3737,10 @@
       "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-girafe-barde.png"
     },
@@ -1702,9 +3748,9 @@
       "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-girafe-barde.png"
@@ -1713,20 +3759,416 @@
       "id": "v2-pnj-girafe-barde-girafe-barde-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-girafe-barde.png"
     },
     {
-      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a",
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-girafe-barde-girafe-barde-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-girafe-barde.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-medecin-zebre.png"
@@ -1735,10 +4177,10 @@
       "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-medecin-zebre.png"
     },
@@ -1746,9 +4188,9 @@
       "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-medecin-zebre.png"
@@ -1757,20 +4199,416 @@
       "id": "v2-pnj-medecin-zebre-medecin-zebre-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-medecin-zebre.png"
     },
     {
-      "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-a",
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-medecin-zebre-medecin-zebre-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-medecin-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-paysan-renard.png"
@@ -1779,10 +4617,10 @@
       "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-paysan-renard.png"
     },
@@ -1790,9 +4628,9 @@
       "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-paysan-renard.png"
@@ -1801,20 +4639,416 @@
       "id": "v2-pnj-paysan-renard-paysan-renard-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-paysan-renard.png"
     },
     {
-      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a",
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-renard-paysan-renard-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-paysan-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-paysan-zebre.png"
@@ -1823,10 +5057,10 @@
       "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-paysan-zebre.png"
     },
@@ -1834,9 +5068,9 @@
       "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-paysan-zebre.png"
@@ -1845,20 +5079,416 @@
       "id": "v2-pnj-paysan-zebre-paysan-zebre-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-paysan-zebre.png"
     },
     {
-      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a",
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysan-zebre-paysan-zebre-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-paysan-zebre.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-paysanne-renard.png"
@@ -1867,10 +5497,10 @@
       "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-paysanne-renard.png"
     },
@@ -1878,9 +5508,9 @@
       "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-paysanne-renard.png"
@@ -1889,20 +5519,416 @@
       "id": "v2-pnj-paysanne-renard-paysanne-renard-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-paysanne-renard.png"
     },
     {
-      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a",
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-paysanne-renard-paysanne-renard-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-paysanne-renard.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-villageoise-lemurienne.png"
@@ -1911,10 +5937,10 @@
       "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-villageoise-lemurienne.png"
     },
@@ -1922,9 +5948,9 @@
       "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-villageoise-lemurienne.png"
@@ -1933,20 +5959,416 @@
       "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-bas-repos-d",
       "ancre": "bas",
       "boite": [
-        96,
-        96,
         192,
+        96,
+        288,
         192
       ],
       "planche": "v2-pnj-villageoise-lemurienne.png"
     },
     {
-      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a",
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
+        96,
+        192,
+        192,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-villageoise-lemurienne-villageoise-lemurienne-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
+      ],
+      "planche": "v2-pnj-villageoise-lemurienne.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-a",
       "ancre": "bas",
       "boite": [
         0,
         0,
         96,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-b",
+      "ancre": "bas",
+      "boite": [
+        96,
+        0,
+        192,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-c",
+      "ancre": "bas",
+      "boite": [
+        192,
+        0,
+        288,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-d",
+      "ancre": "bas",
+      "boite": [
+        288,
+        0,
+        384,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-e",
+      "ancre": "bas",
+      "boite": [
+        384,
+        0,
+        480,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-marche-f",
+      "ancre": "bas",
+      "boite": [
+        480,
+        0,
+        576,
+        96
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        0,
+        672,
         96
       ],
       "planche": "v2-pnj-zebre-cuisinier.png"
@@ -1955,10 +6377,10 @@
       "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-b",
       "ancre": "bas",
       "boite": [
-        96,
         0,
-        192,
-        96
+        96,
+        96,
+        192
       ],
       "planche": "v2-pnj-zebre-cuisinier.png"
     },
@@ -1966,9 +6388,9 @@
       "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-c",
       "ancre": "bas",
       "boite": [
-        0,
         96,
         96,
+        192,
         192
       ],
       "planche": "v2-pnj-zebre-cuisinier.png"
@@ -1977,10 +6399,340 @@
       "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-bas-repos-d",
       "ancre": "bas",
       "boite": [
+        192,
         96,
+        288,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-a",
+      "ancre": "bas",
+      "boite": [
+        288,
+        96,
+        384,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-b",
+      "ancre": "bas",
+      "boite": [
+        384,
+        96,
+        480,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-c",
+      "ancre": "bas",
+      "boite": [
+        480,
+        96,
+        576,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-d",
+      "ancre": "bas",
+      "boite": [
+        576,
+        96,
+        672,
+        192
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-e",
+      "ancre": "bas",
+      "boite": [
+        0,
+        192,
+        96,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-marche-f",
+      "ancre": "bas",
+      "boite": [
         96,
         192,
-        192
+        192,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        192,
+        288,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        192,
+        384,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        192,
+        480,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-droite-repos-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        192,
+        576,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-a",
+      "ancre": "bas",
+      "boite": [
+        576,
+        192,
+        672,
+        288
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-b",
+      "ancre": "bas",
+      "boite": [
+        0,
+        288,
+        96,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-c",
+      "ancre": "bas",
+      "boite": [
+        96,
+        288,
+        192,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-d",
+      "ancre": "bas",
+      "boite": [
+        192,
+        288,
+        288,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-e",
+      "ancre": "bas",
+      "boite": [
+        288,
+        288,
+        384,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-marche-f",
+      "ancre": "bas",
+      "boite": [
+        384,
+        288,
+        480,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-a",
+      "ancre": "bas",
+      "boite": [
+        480,
+        288,
+        576,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-b",
+      "ancre": "bas",
+      "boite": [
+        576,
+        288,
+        672,
+        384
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-c",
+      "ancre": "bas",
+      "boite": [
+        0,
+        384,
+        96,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-gauche-repos-d",
+      "ancre": "bas",
+      "boite": [
+        96,
+        384,
+        192,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-a",
+      "ancre": "bas",
+      "boite": [
+        192,
+        384,
+        288,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-b",
+      "ancre": "bas",
+      "boite": [
+        288,
+        384,
+        384,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-c",
+      "ancre": "bas",
+      "boite": [
+        384,
+        384,
+        480,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-d",
+      "ancre": "bas",
+      "boite": [
+        480,
+        384,
+        576,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-e",
+      "ancre": "bas",
+      "boite": [
+        576,
+        384,
+        672,
+        480
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-marche-f",
+      "ancre": "bas",
+      "boite": [
+        0,
+        480,
+        96,
+        576
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-a",
+      "ancre": "bas",
+      "boite": [
+        96,
+        480,
+        192,
+        576
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-b",
+      "ancre": "bas",
+      "boite": [
+        192,
+        480,
+        288,
+        576
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-c",
+      "ancre": "bas",
+      "boite": [
+        288,
+        480,
+        384,
+        576
+      ],
+      "planche": "v2-pnj-zebre-cuisinier.png"
+    },
+    {
+      "id": "v2-pnj-zebre-cuisinier-zebre-cuisinier-haut-repos-d",
+      "ancre": "bas",
+      "boite": [
+        384,
+        480,
+        480,
+        576
       ],
       "planche": "v2-pnj-zebre-cuisinier.png"
     },

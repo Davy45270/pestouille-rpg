@@ -16,6 +16,77 @@
     "enfant-renard-bas-repos-d"
    ],
    "fps": 4
+  },
+  "enfant-renard/idle-droite": {
+   "frames": [
+    "enfant-renard-droite-repos-a",
+    "enfant-renard-droite-repos-b",
+    "enfant-renard-droite-repos-c",
+    "enfant-renard-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "enfant-renard/walk-droite": {
+   "frames": [
+    "enfant-renard-droite-marche-a",
+    "enfant-renard-droite-marche-b",
+    "enfant-renard-droite-marche-c",
+    "enfant-renard-droite-marche-d",
+    "enfant-renard-droite-marche-e",
+    "enfant-renard-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "enfant-renard/idle-gauche": {
+   "frames": [
+    "enfant-renard-gauche-repos-a",
+    "enfant-renard-gauche-repos-b",
+    "enfant-renard-gauche-repos-c",
+    "enfant-renard-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "enfant-renard/walk-gauche": {
+   "frames": [
+    "enfant-renard-gauche-marche-a",
+    "enfant-renard-gauche-marche-b",
+    "enfant-renard-gauche-marche-c",
+    "enfant-renard-gauche-marche-d",
+    "enfant-renard-gauche-marche-e",
+    "enfant-renard-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "enfant-renard/walk-bas": {
+   "frames": [
+    "enfant-renard-bas-marche-a",
+    "enfant-renard-bas-marche-b",
+    "enfant-renard-bas-marche-c",
+    "enfant-renard-bas-marche-d",
+    "enfant-renard-bas-marche-e",
+    "enfant-renard-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "enfant-renard/idle-haut": {
+   "frames": [
+    "enfant-renard-haut-repos-a",
+    "enfant-renard-haut-repos-b",
+    "enfant-renard-haut-repos-c",
+    "enfant-renard-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "enfant-renard/walk-haut": {
+   "frames": [
+    "enfant-renard-haut-marche-a",
+    "enfant-renard-haut-marche-b",
+    "enfant-renard-haut-marche-c",
+    "enfant-renard-haut-marche-d",
+    "enfant-renard-haut-marche-e",
+    "enfant-renard-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     604
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "enfant-renard-droite-repos-a",
+   "boite": [
+    68,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-repos-b",
+   "boite": [
+    63,
+    168,
+    232,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-repos-c",
+   "boite": [
+    65,
+    168,
+    299,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-repos-d",
+   "boite": [
+    65,
+    168,
+    368,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-marche-a",
+   "boite": [
+    64,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-marche-b",
+   "boite": [
+    64,
+    168,
+    518,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-marche-c",
+   "boite": [
+    60,
+    168,
+    586,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-marche-d",
+   "boite": [
+    56,
+    168,
+    650,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-marche-e",
+   "boite": [
+    60,
+    168,
+    710,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-droite-marche-f",
+   "boite": [
+    57,
+    168,
+    774,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-repos-a",
+   "boite": [
+    65,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-repos-b",
+   "boite": [
+    65,
+    170,
+    229,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-repos-c",
+   "boite": [
+    64,
+    170,
+    298,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-repos-d",
+   "boite": [
+    67,
+    170,
+    366,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-marche-a",
+   "boite": [
+    60,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-marche-b",
+   "boite": [
+    63,
+    170,
+    514,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-marche-c",
+   "boite": [
+    59,
+    170,
+    581,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-marche-d",
+   "boite": [
+    60,
+    170,
+    644,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-marche-e",
+   "boite": [
+    59,
+    170,
+    708,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-gauche-marche-f",
+   "boite": [
+    60,
+    170,
+    771,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-bas-marche-a",
+   "boite": [
+    62,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-bas-marche-b",
+   "boite": [
+    62,
+    171,
+    516,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-bas-marche-c",
+   "boite": [
+    59,
+    171,
+    582,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-bas-marche-d",
+   "boite": [
+    60,
+    171,
+    645,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-bas-marche-e",
+   "boite": [
+    59,
+    171,
+    709,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-bas-marche-f",
+   "boite": [
+    59,
+    171,
+    772,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-repos-a",
+   "boite": [
+    67,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-repos-b",
+   "boite": [
+    63,
+    171,
+    231,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-repos-c",
+   "boite": [
+    65,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-repos-d",
+   "boite": [
+    66,
+    171,
+    367,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-marche-a",
+   "boite": [
+    62,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-marche-b",
+   "boite": [
+    62,
+    171,
+    516,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-marche-c",
+   "boite": [
+    60,
+    171,
+    582,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-marche-d",
+   "boite": [
+    59,
+    171,
+    646,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-marche-e",
+   "boite": [
+    59,
+    171,
+    709,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "enfant-renard-haut-marche-f",
+   "boite": [
+    59,
+    171,
+    772,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

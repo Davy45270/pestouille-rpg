@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "corbeau-saltimbanque/idle"
+  "corbeau-saltimbanque/idle",
+  "corbeau-saltimbanque/idle-droite",
+  "corbeau-saltimbanque/idle-gauche",
+  "corbeau-saltimbanque/idle-haut",
+  "corbeau-saltimbanque/walk-bas",
+  "corbeau-saltimbanque/walk-droite",
+  "corbeau-saltimbanque/walk-gauche",
+  "corbeau-saltimbanque/walk-haut"
  ],
  "tags": {
   "corbeau-saltimbanque/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "corbeau-saltimbanque/idle-droite": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-droite-repos-a",
+    "sprite-corbeau-saltimbanque-droite-repos-b",
+    "sprite-corbeau-saltimbanque-droite-repos-c",
+    "sprite-corbeau-saltimbanque-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "corbeau-saltimbanque/walk-droite": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-droite-marche-a",
+    "sprite-corbeau-saltimbanque-droite-marche-b",
+    "sprite-corbeau-saltimbanque-droite-marche-c",
+    "sprite-corbeau-saltimbanque-droite-marche-d",
+    "sprite-corbeau-saltimbanque-droite-marche-e",
+    "sprite-corbeau-saltimbanque-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "corbeau-saltimbanque/idle-gauche": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-gauche-repos-a",
+    "sprite-corbeau-saltimbanque-gauche-repos-b",
+    "sprite-corbeau-saltimbanque-gauche-repos-c",
+    "sprite-corbeau-saltimbanque-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "corbeau-saltimbanque/walk-gauche": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-gauche-marche-a",
+    "sprite-corbeau-saltimbanque-gauche-marche-b",
+    "sprite-corbeau-saltimbanque-gauche-marche-c",
+    "sprite-corbeau-saltimbanque-gauche-marche-d",
+    "sprite-corbeau-saltimbanque-gauche-marche-e",
+    "sprite-corbeau-saltimbanque-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "corbeau-saltimbanque/walk-bas": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-bas-marche-a",
+    "sprite-corbeau-saltimbanque-bas-marche-b",
+    "sprite-corbeau-saltimbanque-bas-marche-c",
+    "sprite-corbeau-saltimbanque-bas-marche-d",
+    "sprite-corbeau-saltimbanque-bas-marche-e",
+    "sprite-corbeau-saltimbanque-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "corbeau-saltimbanque/idle-haut": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-haut-repos-a",
+    "sprite-corbeau-saltimbanque-haut-repos-b",
+    "sprite-corbeau-saltimbanque-haut-repos-c",
+    "sprite-corbeau-saltimbanque-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "corbeau-saltimbanque/walk-haut": {
+   "frames": [
+    "sprite-corbeau-saltimbanque-haut-marche-a",
+    "sprite-corbeau-saltimbanque-haut-marche-b",
+    "sprite-corbeau-saltimbanque-haut-marche-c",
+    "sprite-corbeau-saltimbanque-haut-marche-d",
+    "sprite-corbeau-saltimbanque-haut-marche-e",
+    "sprite-corbeau-saltimbanque-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-corbeau-saltimbanque-bas-marche-a",
+  "sprite-corbeau-saltimbanque-bas-marche-b",
+  "sprite-corbeau-saltimbanque-bas-marche-c",
+  "sprite-corbeau-saltimbanque-bas-marche-d",
+  "sprite-corbeau-saltimbanque-bas-marche-e",
+  "sprite-corbeau-saltimbanque-bas-marche-f",
   "sprite-corbeau-saltimbanque-bas-repos-a",
   "sprite-corbeau-saltimbanque-bas-repos-b",
   "sprite-corbeau-saltimbanque-bas-repos-c",
-  "sprite-corbeau-saltimbanque-bas-repos-d"
+  "sprite-corbeau-saltimbanque-bas-repos-d",
+  "sprite-corbeau-saltimbanque-droite-marche-a",
+  "sprite-corbeau-saltimbanque-droite-marche-b",
+  "sprite-corbeau-saltimbanque-droite-marche-c",
+  "sprite-corbeau-saltimbanque-droite-marche-d",
+  "sprite-corbeau-saltimbanque-droite-marche-e",
+  "sprite-corbeau-saltimbanque-droite-marche-f",
+  "sprite-corbeau-saltimbanque-droite-repos-a",
+  "sprite-corbeau-saltimbanque-droite-repos-b",
+  "sprite-corbeau-saltimbanque-droite-repos-c",
+  "sprite-corbeau-saltimbanque-droite-repos-d",
+  "sprite-corbeau-saltimbanque-gauche-marche-a",
+  "sprite-corbeau-saltimbanque-gauche-marche-b",
+  "sprite-corbeau-saltimbanque-gauche-marche-c",
+  "sprite-corbeau-saltimbanque-gauche-marche-d",
+  "sprite-corbeau-saltimbanque-gauche-marche-e",
+  "sprite-corbeau-saltimbanque-gauche-marche-f",
+  "sprite-corbeau-saltimbanque-gauche-repos-a",
+  "sprite-corbeau-saltimbanque-gauche-repos-b",
+  "sprite-corbeau-saltimbanque-gauche-repos-c",
+  "sprite-corbeau-saltimbanque-gauche-repos-d",
+  "sprite-corbeau-saltimbanque-haut-marche-a",
+  "sprite-corbeau-saltimbanque-haut-marche-b",
+  "sprite-corbeau-saltimbanque-haut-marche-c",
+  "sprite-corbeau-saltimbanque-haut-marche-d",
+  "sprite-corbeau-saltimbanque-haut-marche-e",
+  "sprite-corbeau-saltimbanque-haut-marche-f",
+  "sprite-corbeau-saltimbanque-haut-repos-a",
+  "sprite-corbeau-saltimbanque-haut-repos-b",
+  "sprite-corbeau-saltimbanque-haut-repos-c",
+  "sprite-corbeau-saltimbanque-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

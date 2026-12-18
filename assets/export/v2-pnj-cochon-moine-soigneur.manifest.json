@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "cochon-moine-soigneur/idle"
+  "cochon-moine-soigneur/idle",
+  "cochon-moine-soigneur/idle-droite",
+  "cochon-moine-soigneur/idle-gauche",
+  "cochon-moine-soigneur/idle-haut",
+  "cochon-moine-soigneur/walk-bas",
+  "cochon-moine-soigneur/walk-droite",
+  "cochon-moine-soigneur/walk-gauche",
+  "cochon-moine-soigneur/walk-haut"
  ],
  "tags": {
   "cochon-moine-soigneur/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "cochon-moine-soigneur/idle-droite": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-droite-repos-a",
+    "sprite-cochon-moine-soigneur-droite-repos-b",
+    "sprite-cochon-moine-soigneur-droite-repos-c",
+    "sprite-cochon-moine-soigneur-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "cochon-moine-soigneur/walk-droite": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-droite-marche-a",
+    "sprite-cochon-moine-soigneur-droite-marche-b",
+    "sprite-cochon-moine-soigneur-droite-marche-c",
+    "sprite-cochon-moine-soigneur-droite-marche-d",
+    "sprite-cochon-moine-soigneur-droite-marche-e",
+    "sprite-cochon-moine-soigneur-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "cochon-moine-soigneur/idle-gauche": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-gauche-repos-a",
+    "sprite-cochon-moine-soigneur-gauche-repos-b",
+    "sprite-cochon-moine-soigneur-gauche-repos-c",
+    "sprite-cochon-moine-soigneur-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "cochon-moine-soigneur/walk-gauche": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-gauche-marche-a",
+    "sprite-cochon-moine-soigneur-gauche-marche-b",
+    "sprite-cochon-moine-soigneur-gauche-marche-c",
+    "sprite-cochon-moine-soigneur-gauche-marche-d",
+    "sprite-cochon-moine-soigneur-gauche-marche-e",
+    "sprite-cochon-moine-soigneur-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "cochon-moine-soigneur/walk-bas": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-bas-marche-a",
+    "sprite-cochon-moine-soigneur-bas-marche-b",
+    "sprite-cochon-moine-soigneur-bas-marche-c",
+    "sprite-cochon-moine-soigneur-bas-marche-d",
+    "sprite-cochon-moine-soigneur-bas-marche-e",
+    "sprite-cochon-moine-soigneur-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "cochon-moine-soigneur/idle-haut": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-haut-repos-a",
+    "sprite-cochon-moine-soigneur-haut-repos-b",
+    "sprite-cochon-moine-soigneur-haut-repos-c",
+    "sprite-cochon-moine-soigneur-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "cochon-moine-soigneur/walk-haut": {
+   "frames": [
+    "sprite-cochon-moine-soigneur-haut-marche-a",
+    "sprite-cochon-moine-soigneur-haut-marche-b",
+    "sprite-cochon-moine-soigneur-haut-marche-c",
+    "sprite-cochon-moine-soigneur-haut-marche-d",
+    "sprite-cochon-moine-soigneur-haut-marche-e",
+    "sprite-cochon-moine-soigneur-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-cochon-moine-soigneur-bas-marche-a",
+  "sprite-cochon-moine-soigneur-bas-marche-b",
+  "sprite-cochon-moine-soigneur-bas-marche-c",
+  "sprite-cochon-moine-soigneur-bas-marche-d",
+  "sprite-cochon-moine-soigneur-bas-marche-e",
+  "sprite-cochon-moine-soigneur-bas-marche-f",
   "sprite-cochon-moine-soigneur-bas-repos-a",
   "sprite-cochon-moine-soigneur-bas-repos-b",
   "sprite-cochon-moine-soigneur-bas-repos-c",
-  "sprite-cochon-moine-soigneur-bas-repos-d"
+  "sprite-cochon-moine-soigneur-bas-repos-d",
+  "sprite-cochon-moine-soigneur-droite-marche-a",
+  "sprite-cochon-moine-soigneur-droite-marche-b",
+  "sprite-cochon-moine-soigneur-droite-marche-c",
+  "sprite-cochon-moine-soigneur-droite-marche-d",
+  "sprite-cochon-moine-soigneur-droite-marche-e",
+  "sprite-cochon-moine-soigneur-droite-marche-f",
+  "sprite-cochon-moine-soigneur-droite-repos-a",
+  "sprite-cochon-moine-soigneur-droite-repos-b",
+  "sprite-cochon-moine-soigneur-droite-repos-c",
+  "sprite-cochon-moine-soigneur-droite-repos-d",
+  "sprite-cochon-moine-soigneur-gauche-marche-a",
+  "sprite-cochon-moine-soigneur-gauche-marche-b",
+  "sprite-cochon-moine-soigneur-gauche-marche-c",
+  "sprite-cochon-moine-soigneur-gauche-marche-d",
+  "sprite-cochon-moine-soigneur-gauche-marche-e",
+  "sprite-cochon-moine-soigneur-gauche-marche-f",
+  "sprite-cochon-moine-soigneur-gauche-repos-a",
+  "sprite-cochon-moine-soigneur-gauche-repos-b",
+  "sprite-cochon-moine-soigneur-gauche-repos-c",
+  "sprite-cochon-moine-soigneur-gauche-repos-d",
+  "sprite-cochon-moine-soigneur-haut-marche-a",
+  "sprite-cochon-moine-soigneur-haut-marche-b",
+  "sprite-cochon-moine-soigneur-haut-marche-c",
+  "sprite-cochon-moine-soigneur-haut-marche-d",
+  "sprite-cochon-moine-soigneur-haut-marche-e",
+  "sprite-cochon-moine-soigneur-haut-marche-f",
+  "sprite-cochon-moine-soigneur-haut-repos-a",
+  "sprite-cochon-moine-soigneur-haut-repos-b",
+  "sprite-cochon-moine-soigneur-haut-repos-c",
+  "sprite-cochon-moine-soigneur-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

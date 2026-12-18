@@ -16,6 +16,77 @@
     "garde-zebre-bas-repos-d"
    ],
    "fps": 4
+  },
+  "garde-zebre/idle-droite": {
+   "frames": [
+    "garde-zebre-droite-repos-a",
+    "garde-zebre-droite-repos-b",
+    "garde-zebre-droite-repos-c",
+    "garde-zebre-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "garde-zebre/walk-droite": {
+   "frames": [
+    "garde-zebre-droite-marche-a",
+    "garde-zebre-droite-marche-b",
+    "garde-zebre-droite-marche-c",
+    "garde-zebre-droite-marche-d",
+    "garde-zebre-droite-marche-e",
+    "garde-zebre-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "garde-zebre/idle-gauche": {
+   "frames": [
+    "garde-zebre-gauche-repos-a",
+    "garde-zebre-gauche-repos-b",
+    "garde-zebre-gauche-repos-c",
+    "garde-zebre-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "garde-zebre/walk-gauche": {
+   "frames": [
+    "garde-zebre-gauche-marche-a",
+    "garde-zebre-gauche-marche-b",
+    "garde-zebre-gauche-marche-c",
+    "garde-zebre-gauche-marche-d",
+    "garde-zebre-gauche-marche-e",
+    "garde-zebre-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "garde-zebre/walk-bas": {
+   "frames": [
+    "garde-zebre-bas-marche-a",
+    "garde-zebre-bas-marche-b",
+    "garde-zebre-bas-marche-c",
+    "garde-zebre-bas-marche-d",
+    "garde-zebre-bas-marche-e",
+    "garde-zebre-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "garde-zebre/idle-haut": {
+   "frames": [
+    "garde-zebre-haut-repos-a",
+    "garde-zebre-haut-repos-b",
+    "garde-zebre-haut-repos-c",
+    "garde-zebre-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "garde-zebre/walk-haut": {
+   "frames": [
+    "garde-zebre-haut-marche-a",
+    "garde-zebre-haut-marche-b",
+    "garde-zebre-haut-marche-c",
+    "garde-zebre-haut-marche-d",
+    "garde-zebre-haut-marche-e",
+    "garde-zebre-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     603
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "garde-zebre-droite-repos-a",
+   "boite": [
+    73,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-repos-b",
+   "boite": [
+    64,
+    168,
+    237,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-repos-c",
+   "boite": [
+    63,
+    168,
+    305,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-repos-d",
+   "boite": [
+    61,
+    168,
+    372,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-marche-a",
+   "boite": [
+    59,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-marche-b",
+   "boite": [
+    62,
+    168,
+    513,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-marche-c",
+   "boite": [
+    66,
+    168,
+    579,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-marche-d",
+   "boite": [
+    60,
+    168,
+    649,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-marche-e",
+   "boite": [
+    59,
+    168,
+    713,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-droite-marche-f",
+   "boite": [
+    55,
+    168,
+    776,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-repos-a",
+   "boite": [
+    59,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-repos-b",
+   "boite": [
+    68,
+    170,
+    223,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-repos-c",
+   "boite": [
+    66,
+    170,
+    295,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-repos-d",
+   "boite": [
+    68,
+    170,
+    365,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-marche-a",
+   "boite": [
+    57,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-marche-b",
+   "boite": [
+    60,
+    170,
+    511,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-marche-c",
+   "boite": [
+    60,
+    170,
+    575,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-marche-d",
+   "boite": [
+    61,
+    170,
+    639,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-marche-e",
+   "boite": [
+    60,
+    170,
+    704,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-gauche-marche-f",
+   "boite": [
+    63,
+    170,
+    768,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-bas-marche-a",
+   "boite": [
+    58,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-bas-marche-b",
+   "boite": [
+    62,
+    171,
+    512,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-bas-marche-c",
+   "boite": [
+    59,
+    171,
+    578,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-bas-marche-d",
+   "boite": [
+    62,
+    171,
+    641,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-bas-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-bas-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-repos-a",
+   "boite": [
+    65,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-repos-b",
+   "boite": [
+    65,
+    171,
+    229,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-repos-c",
+   "boite": [
+    66,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-marche-a",
+   "boite": [
+    58,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-marche-b",
+   "boite": [
+    60,
+    171,
+    512,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-marche-c",
+   "boite": [
+    62,
+    171,
+    576,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-marche-d",
+   "boite": [
+    61,
+    171,
+    642,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-zebre-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

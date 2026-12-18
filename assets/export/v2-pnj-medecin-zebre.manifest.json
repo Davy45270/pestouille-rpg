@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "medecin-zebre/idle"
+  "medecin-zebre/idle",
+  "medecin-zebre/idle-droite",
+  "medecin-zebre/idle-gauche",
+  "medecin-zebre/idle-haut",
+  "medecin-zebre/walk-bas",
+  "medecin-zebre/walk-droite",
+  "medecin-zebre/walk-gauche",
+  "medecin-zebre/walk-haut"
  ],
  "tags": {
   "medecin-zebre/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "medecin-zebre/idle-droite": {
+   "frames": [
+    "sprite-medecin-zebre-droite-repos-a",
+    "sprite-medecin-zebre-droite-repos-b",
+    "sprite-medecin-zebre-droite-repos-c",
+    "sprite-medecin-zebre-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "medecin-zebre/walk-droite": {
+   "frames": [
+    "sprite-medecin-zebre-droite-marche-a",
+    "sprite-medecin-zebre-droite-marche-b",
+    "sprite-medecin-zebre-droite-marche-c",
+    "sprite-medecin-zebre-droite-marche-d",
+    "sprite-medecin-zebre-droite-marche-e",
+    "sprite-medecin-zebre-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "medecin-zebre/idle-gauche": {
+   "frames": [
+    "sprite-medecin-zebre-gauche-repos-a",
+    "sprite-medecin-zebre-gauche-repos-b",
+    "sprite-medecin-zebre-gauche-repos-c",
+    "sprite-medecin-zebre-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "medecin-zebre/walk-gauche": {
+   "frames": [
+    "sprite-medecin-zebre-gauche-marche-a",
+    "sprite-medecin-zebre-gauche-marche-b",
+    "sprite-medecin-zebre-gauche-marche-c",
+    "sprite-medecin-zebre-gauche-marche-d",
+    "sprite-medecin-zebre-gauche-marche-e",
+    "sprite-medecin-zebre-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "medecin-zebre/walk-bas": {
+   "frames": [
+    "sprite-medecin-zebre-bas-marche-a",
+    "sprite-medecin-zebre-bas-marche-b",
+    "sprite-medecin-zebre-bas-marche-c",
+    "sprite-medecin-zebre-bas-marche-d",
+    "sprite-medecin-zebre-bas-marche-e",
+    "sprite-medecin-zebre-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "medecin-zebre/idle-haut": {
+   "frames": [
+    "sprite-medecin-zebre-haut-repos-a",
+    "sprite-medecin-zebre-haut-repos-b",
+    "sprite-medecin-zebre-haut-repos-c",
+    "sprite-medecin-zebre-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "medecin-zebre/walk-haut": {
+   "frames": [
+    "sprite-medecin-zebre-haut-marche-a",
+    "sprite-medecin-zebre-haut-marche-b",
+    "sprite-medecin-zebre-haut-marche-c",
+    "sprite-medecin-zebre-haut-marche-d",
+    "sprite-medecin-zebre-haut-marche-e",
+    "sprite-medecin-zebre-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-medecin-zebre-bas-marche-a",
+  "sprite-medecin-zebre-bas-marche-b",
+  "sprite-medecin-zebre-bas-marche-c",
+  "sprite-medecin-zebre-bas-marche-d",
+  "sprite-medecin-zebre-bas-marche-e",
+  "sprite-medecin-zebre-bas-marche-f",
   "sprite-medecin-zebre-bas-repos-a",
   "sprite-medecin-zebre-bas-repos-b",
   "sprite-medecin-zebre-bas-repos-c",
-  "sprite-medecin-zebre-bas-repos-d"
+  "sprite-medecin-zebre-bas-repos-d",
+  "sprite-medecin-zebre-droite-marche-a",
+  "sprite-medecin-zebre-droite-marche-b",
+  "sprite-medecin-zebre-droite-marche-c",
+  "sprite-medecin-zebre-droite-marche-d",
+  "sprite-medecin-zebre-droite-marche-e",
+  "sprite-medecin-zebre-droite-marche-f",
+  "sprite-medecin-zebre-droite-repos-a",
+  "sprite-medecin-zebre-droite-repos-b",
+  "sprite-medecin-zebre-droite-repos-c",
+  "sprite-medecin-zebre-droite-repos-d",
+  "sprite-medecin-zebre-gauche-marche-a",
+  "sprite-medecin-zebre-gauche-marche-b",
+  "sprite-medecin-zebre-gauche-marche-c",
+  "sprite-medecin-zebre-gauche-marche-d",
+  "sprite-medecin-zebre-gauche-marche-e",
+  "sprite-medecin-zebre-gauche-marche-f",
+  "sprite-medecin-zebre-gauche-repos-a",
+  "sprite-medecin-zebre-gauche-repos-b",
+  "sprite-medecin-zebre-gauche-repos-c",
+  "sprite-medecin-zebre-gauche-repos-d",
+  "sprite-medecin-zebre-haut-marche-a",
+  "sprite-medecin-zebre-haut-marche-b",
+  "sprite-medecin-zebre-haut-marche-c",
+  "sprite-medecin-zebre-haut-marche-d",
+  "sprite-medecin-zebre-haut-marche-e",
+  "sprite-medecin-zebre-haut-marche-f",
+  "sprite-medecin-zebre-haut-repos-a",
+  "sprite-medecin-zebre-haut-repos-b",
+  "sprite-medecin-zebre-haut-repos-c",
+  "sprite-medecin-zebre-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

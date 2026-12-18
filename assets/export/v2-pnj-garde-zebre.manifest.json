@@ -9,7 +9,14 @@
  "status": "provisoire",
  "directions": [],
  "animations": [
-  "garde-zebre/idle"
+  "garde-zebre/idle",
+  "garde-zebre/idle-droite",
+  "garde-zebre/idle-gauche",
+  "garde-zebre/idle-haut",
+  "garde-zebre/walk-bas",
+  "garde-zebre/walk-droite",
+  "garde-zebre/walk-gauche",
+  "garde-zebre/walk-haut"
  ],
  "tags": {
   "garde-zebre/idle": {
@@ -25,6 +32,120 @@
     250.0,
     250.0
    ]
+  },
+  "garde-zebre/idle-droite": {
+   "frames": [
+    "sprite-garde-zebre-droite-repos-a",
+    "sprite-garde-zebre-droite-repos-b",
+    "sprite-garde-zebre-droite-repos-c",
+    "sprite-garde-zebre-droite-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "garde-zebre/walk-droite": {
+   "frames": [
+    "sprite-garde-zebre-droite-marche-a",
+    "sprite-garde-zebre-droite-marche-b",
+    "sprite-garde-zebre-droite-marche-c",
+    "sprite-garde-zebre-droite-marche-d",
+    "sprite-garde-zebre-droite-marche-e",
+    "sprite-garde-zebre-droite-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "garde-zebre/idle-gauche": {
+   "frames": [
+    "sprite-garde-zebre-gauche-repos-a",
+    "sprite-garde-zebre-gauche-repos-b",
+    "sprite-garde-zebre-gauche-repos-c",
+    "sprite-garde-zebre-gauche-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "garde-zebre/walk-gauche": {
+   "frames": [
+    "sprite-garde-zebre-gauche-marche-a",
+    "sprite-garde-zebre-gauche-marche-b",
+    "sprite-garde-zebre-gauche-marche-c",
+    "sprite-garde-zebre-gauche-marche-d",
+    "sprite-garde-zebre-gauche-marche-e",
+    "sprite-garde-zebre-gauche-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "garde-zebre/walk-bas": {
+   "frames": [
+    "sprite-garde-zebre-bas-marche-a",
+    "sprite-garde-zebre-bas-marche-b",
+    "sprite-garde-zebre-bas-marche-c",
+    "sprite-garde-zebre-bas-marche-d",
+    "sprite-garde-zebre-bas-marche-e",
+    "sprite-garde-zebre-bas-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "garde-zebre/idle-haut": {
+   "frames": [
+    "sprite-garde-zebre-haut-repos-a",
+    "sprite-garde-zebre-haut-repos-b",
+    "sprite-garde-zebre-haut-repos-c",
+    "sprite-garde-zebre-haut-repos-d"
+   ],
+   "durations": [
+    250.0,
+    250.0,
+    250.0,
+    250.0
+   ]
+  },
+  "garde-zebre/walk-haut": {
+   "frames": [
+    "sprite-garde-zebre-haut-marche-a",
+    "sprite-garde-zebre-haut-marche-b",
+    "sprite-garde-zebre-haut-marche-c",
+    "sprite-garde-zebre-haut-marche-d",
+    "sprite-garde-zebre-haut-marche-e",
+    "sprite-garde-zebre-haut-marche-f"
+   ],
+   "durations": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
   }
  },
  "pivot": {
@@ -32,10 +153,46 @@
   "y": 1.0
  },
  "cadres": [
+  "sprite-garde-zebre-bas-marche-a",
+  "sprite-garde-zebre-bas-marche-b",
+  "sprite-garde-zebre-bas-marche-c",
+  "sprite-garde-zebre-bas-marche-d",
+  "sprite-garde-zebre-bas-marche-e",
+  "sprite-garde-zebre-bas-marche-f",
   "sprite-garde-zebre-bas-repos-a",
   "sprite-garde-zebre-bas-repos-b",
   "sprite-garde-zebre-bas-repos-c",
-  "sprite-garde-zebre-bas-repos-d"
+  "sprite-garde-zebre-bas-repos-d",
+  "sprite-garde-zebre-droite-marche-a",
+  "sprite-garde-zebre-droite-marche-b",
+  "sprite-garde-zebre-droite-marche-c",
+  "sprite-garde-zebre-droite-marche-d",
+  "sprite-garde-zebre-droite-marche-e",
+  "sprite-garde-zebre-droite-marche-f",
+  "sprite-garde-zebre-droite-repos-a",
+  "sprite-garde-zebre-droite-repos-b",
+  "sprite-garde-zebre-droite-repos-c",
+  "sprite-garde-zebre-droite-repos-d",
+  "sprite-garde-zebre-gauche-marche-a",
+  "sprite-garde-zebre-gauche-marche-b",
+  "sprite-garde-zebre-gauche-marche-c",
+  "sprite-garde-zebre-gauche-marche-d",
+  "sprite-garde-zebre-gauche-marche-e",
+  "sprite-garde-zebre-gauche-marche-f",
+  "sprite-garde-zebre-gauche-repos-a",
+  "sprite-garde-zebre-gauche-repos-b",
+  "sprite-garde-zebre-gauche-repos-c",
+  "sprite-garde-zebre-gauche-repos-d",
+  "sprite-garde-zebre-haut-marche-a",
+  "sprite-garde-zebre-haut-marche-b",
+  "sprite-garde-zebre-haut-marche-c",
+  "sprite-garde-zebre-haut-marche-d",
+  "sprite-garde-zebre-haut-marche-e",
+  "sprite-garde-zebre-haut-marche-f",
+  "sprite-garde-zebre-haut-repos-a",
+  "sprite-garde-zebre-haut-repos-b",
+  "sprite-garde-zebre-haut-repos-c",
+  "sprite-garde-zebre-haut-repos-d"
  ],
  "license": "CC-BY-SA-4.0"
 }

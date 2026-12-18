@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import provenance from '../../assets/provenance.json';
+import { provenance } from './provenance';
 
 const tables = readdirSync('assets/manifests').filter(f => /^v2-/.test(f)).map(f => f.replace(/\.json$/, ''));
 const village = provenance.assets.filter(a => a.origine === 'village en tuiles');

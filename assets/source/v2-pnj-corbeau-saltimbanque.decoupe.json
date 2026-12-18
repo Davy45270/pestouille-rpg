@@ -16,6 +16,77 @@
     "corbeau-saltimbanque-bas-repos-d"
    ],
    "fps": 4
+  },
+  "corbeau-saltimbanque/idle-droite": {
+   "frames": [
+    "corbeau-saltimbanque-droite-repos-a",
+    "corbeau-saltimbanque-droite-repos-b",
+    "corbeau-saltimbanque-droite-repos-c",
+    "corbeau-saltimbanque-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "corbeau-saltimbanque/walk-droite": {
+   "frames": [
+    "corbeau-saltimbanque-droite-marche-a",
+    "corbeau-saltimbanque-droite-marche-b",
+    "corbeau-saltimbanque-droite-marche-c",
+    "corbeau-saltimbanque-droite-marche-d",
+    "corbeau-saltimbanque-droite-marche-e",
+    "corbeau-saltimbanque-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "corbeau-saltimbanque/idle-gauche": {
+   "frames": [
+    "corbeau-saltimbanque-gauche-repos-a",
+    "corbeau-saltimbanque-gauche-repos-b",
+    "corbeau-saltimbanque-gauche-repos-c",
+    "corbeau-saltimbanque-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "corbeau-saltimbanque/walk-gauche": {
+   "frames": [
+    "corbeau-saltimbanque-gauche-marche-a",
+    "corbeau-saltimbanque-gauche-marche-b",
+    "corbeau-saltimbanque-gauche-marche-c",
+    "corbeau-saltimbanque-gauche-marche-d",
+    "corbeau-saltimbanque-gauche-marche-e",
+    "corbeau-saltimbanque-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "corbeau-saltimbanque/walk-bas": {
+   "frames": [
+    "corbeau-saltimbanque-bas-marche-a",
+    "corbeau-saltimbanque-bas-marche-b",
+    "corbeau-saltimbanque-bas-marche-c",
+    "corbeau-saltimbanque-bas-marche-d",
+    "corbeau-saltimbanque-bas-marche-e",
+    "corbeau-saltimbanque-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "corbeau-saltimbanque/idle-haut": {
+   "frames": [
+    "corbeau-saltimbanque-haut-repos-a",
+    "corbeau-saltimbanque-haut-repos-b",
+    "corbeau-saltimbanque-haut-repos-c",
+    "corbeau-saltimbanque-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "corbeau-saltimbanque/walk-haut": {
+   "frames": [
+    "corbeau-saltimbanque-haut-marche-a",
+    "corbeau-saltimbanque-haut-marche-b",
+    "corbeau-saltimbanque-haut-marche-c",
+    "corbeau-saltimbanque-haut-marche-d",
+    "corbeau-saltimbanque-haut-marche-e",
+    "corbeau-saltimbanque-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -62,6 +133,402 @@
    ],
    "ancre": "bas",
    "taille": 95
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-repos-a",
+   "boite": [
+    69,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-repos-b",
+   "boite": [
+    65,
+    168,
+    233,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-repos-c",
+   "boite": [
+    62,
+    168,
+    302,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-repos-d",
+   "boite": [
+    65,
+    168,
+    368,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-marche-a",
+   "boite": [
+    65,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-marche-b",
+   "boite": [
+    60,
+    168,
+    519,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-marche-c",
+   "boite": [
+    61,
+    168,
+    583,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-marche-d",
+   "boite": [
+    59,
+    168,
+    648,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-marche-e",
+   "boite": [
+    59,
+    168,
+    711,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-droite-marche-f",
+   "boite": [
+    57,
+    168,
+    774,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-repos-a",
+   "boite": [
+    70,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-repos-b",
+   "boite": [
+    64,
+    170,
+    234,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-repos-c",
+   "boite": [
+    62,
+    170,
+    302,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-repos-d",
+   "boite": [
+    65,
+    170,
+    368,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-marche-a",
+   "boite": [
+    60,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-marche-b",
+   "boite": [
+    62,
+    170,
+    514,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-marche-c",
+   "boite": [
+    60,
+    170,
+    580,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-marche-d",
+   "boite": [
+    60,
+    170,
+    644,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-marche-e",
+   "boite": [
+    57,
+    170,
+    708,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-gauche-marche-f",
+   "boite": [
+    62,
+    170,
+    769,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-bas-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-bas-marche-b",
+   "boite": [
+    60,
+    171,
+    514,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-bas-marche-c",
+   "boite": [
+    60,
+    171,
+    578,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-bas-marche-d",
+   "boite": [
+    60,
+    171,
+    642,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-bas-marche-e",
+   "boite": [
+    61,
+    171,
+    706,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-bas-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-repos-a",
+   "boite": [
+    67,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-repos-b",
+   "boite": [
+    64,
+    171,
+    231,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-repos-c",
+   "boite": [
+    65,
+    171,
+    299,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-marche-a",
+   "boite": [
+    57,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-marche-b",
+   "boite": [
+    64,
+    171,
+    511,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-marche-c",
+   "boite": [
+    60,
+    171,
+    579,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-marche-d",
+   "boite": [
+    60,
+    171,
+    643,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-marche-e",
+   "boite": [
+    60,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "corbeau-saltimbanque-haut-marche-f",
+   "boite": [
+    60,
+    171,
+    771,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }

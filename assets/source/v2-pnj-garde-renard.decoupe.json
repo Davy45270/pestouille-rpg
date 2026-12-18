@@ -16,6 +16,77 @@
     "garde-renard-bas-repos-d"
    ],
    "fps": 4
+  },
+  "garde-renard/idle-droite": {
+   "frames": [
+    "garde-renard-droite-repos-a",
+    "garde-renard-droite-repos-b",
+    "garde-renard-droite-repos-c",
+    "garde-renard-droite-repos-d"
+   ],
+   "fps": 4
+  },
+  "garde-renard/walk-droite": {
+   "frames": [
+    "garde-renard-droite-marche-a",
+    "garde-renard-droite-marche-b",
+    "garde-renard-droite-marche-c",
+    "garde-renard-droite-marche-d",
+    "garde-renard-droite-marche-e",
+    "garde-renard-droite-marche-f"
+   ],
+   "fps": 10
+  },
+  "garde-renard/idle-gauche": {
+   "frames": [
+    "garde-renard-gauche-repos-a",
+    "garde-renard-gauche-repos-b",
+    "garde-renard-gauche-repos-c",
+    "garde-renard-gauche-repos-d"
+   ],
+   "fps": 4
+  },
+  "garde-renard/walk-gauche": {
+   "frames": [
+    "garde-renard-gauche-marche-a",
+    "garde-renard-gauche-marche-b",
+    "garde-renard-gauche-marche-c",
+    "garde-renard-gauche-marche-d",
+    "garde-renard-gauche-marche-e",
+    "garde-renard-gauche-marche-f"
+   ],
+   "fps": 10
+  },
+  "garde-renard/walk-bas": {
+   "frames": [
+    "garde-renard-bas-marche-a",
+    "garde-renard-bas-marche-b",
+    "garde-renard-bas-marche-c",
+    "garde-renard-bas-marche-d",
+    "garde-renard-bas-marche-e",
+    "garde-renard-bas-marche-f"
+   ],
+   "fps": 10
+  },
+  "garde-renard/idle-haut": {
+   "frames": [
+    "garde-renard-haut-repos-a",
+    "garde-renard-haut-repos-b",
+    "garde-renard-haut-repos-c",
+    "garde-renard-haut-repos-d"
+   ],
+   "fps": 4
+  },
+  "garde-renard/walk-haut": {
+   "frames": [
+    "garde-renard-haut-marche-a",
+    "garde-renard-haut-marche-b",
+    "garde-renard-haut-marche-c",
+    "garde-renard-haut-marche-d",
+    "garde-renard-haut-marche-e",
+    "garde-renard-haut-marche-f"
+   ],
+   "fps": 10
   }
  },
  "elements": [
@@ -58,6 +129,402 @@
     595
    ],
    "ancre": "bas"
+  },
+  {
+   "id": "garde-renard-droite-repos-a",
+   "boite": [
+    69,
+    168,
+    160,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-repos-b",
+   "boite": [
+    63,
+    168,
+    233,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-repos-c",
+   "boite": [
+    64,
+    168,
+    300,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-repos-d",
+   "boite": [
+    65,
+    168,
+    368,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-marche-a",
+   "boite": [
+    59,
+    168,
+    450,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-marche-b",
+   "boite": [
+    62,
+    168,
+    513,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-marche-c",
+   "boite": [
+    59,
+    168,
+    579,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-marche-d",
+   "boite": [
+    61,
+    168,
+    642,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-marche-e",
+   "boite": [
+    59,
+    168,
+    707,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-droite-marche-f",
+   "boite": [
+    61,
+    168,
+    770,
+    190
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-repos-a",
+   "boite": [
+    69,
+    170,
+    160,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-repos-b",
+   "boite": [
+    63,
+    170,
+    233,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-repos-c",
+   "boite": [
+    64,
+    170,
+    300,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-repos-d",
+   "boite": [
+    65,
+    170,
+    368,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-marche-a",
+   "boite": [
+    61,
+    170,
+    450,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-marche-b",
+   "boite": [
+    62,
+    170,
+    515,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-marche-c",
+   "boite": [
+    59,
+    170,
+    581,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-marche-d",
+   "boite": [
+    59,
+    170,
+    644,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-marche-e",
+   "boite": [
+    61,
+    170,
+    707,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-gauche-marche-f",
+   "boite": [
+    59,
+    170,
+    772,
+    384
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-bas-marche-a",
+   "boite": [
+    60,
+    171,
+    450,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-bas-marche-b",
+   "boite": [
+    60,
+    171,
+    514,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-bas-marche-c",
+   "boite": [
+    61,
+    171,
+    578,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-bas-marche-d",
+   "boite": [
+    60,
+    171,
+    643,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-bas-marche-e",
+   "boite": [
+    61,
+    171,
+    707,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-bas-marche-f",
+   "boite": [
+    59,
+    171,
+    772,
+    578
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-repos-a",
+   "boite": [
+    68,
+    171,
+    160,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-repos-b",
+   "boite": [
+    62,
+    171,
+    232,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-repos-c",
+   "boite": [
+    66,
+    171,
+    298,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-repos-d",
+   "boite": [
+    65,
+    171,
+    368,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-marche-a",
+   "boite": [
+    61,
+    171,
+    450,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-marche-b",
+   "boite": [
+    60,
+    171,
+    515,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-marche-c",
+   "boite": [
+    60,
+    171,
+    579,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-marche-d",
+   "boite": [
+    60,
+    171,
+    643,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-marche-e",
+   "boite": [
+    61,
+    171,
+    707,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
+  },
+  {
+   "id": "garde-renard-haut-marche-f",
+   "boite": [
+    59,
+    171,
+    772,
+    775
+   ],
+   "ancre": "bas",
+   "livre": false
   }
  ]
 }
