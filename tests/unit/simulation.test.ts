@@ -9,8 +9,13 @@ it('[E394][E530] simulateur rejoue mille combats de référence par défaut', ()
     const init = { seed: 'simulation', rulesetVersion: 'v1.0' as const, units: [
         unit('hero', 'player', { s: { speed: 100 } }), unit('enemy', 'enemy', { hp: 1 })
     ] };
-    const player = (): Command[] => [{ type: 'attack', actorId: 'hero', targetId: 'enemy' }];
+    const seeds = new Set<string>();
+    const player = ({ seed }: { seed: string }): Command[] => {
+        seeds.add(seed);
+        return [{ type: 'attack', actorId: 'hero', targetId: 'enemy' }];
+    };
     expect(simulateEncounter(init, rules, { player })).toEqual({ victory: 1000, defeat: 0, escaped: 0, unfinished: 0 });
+    expect(seeds.size).toBe(1000);
     const weak = { ...init, units: [unit('hero', 'player', { hp: 1 }), unit('enemy', 'enemy', { s: { speed: 100 } })] };
     expect(simulateEncounter(weak, rules, { player, trials: 3 })).toEqual({ victory: 0, defeat: 3, escaped: 0, unfinished: 0 });
     const stalemate = { ...init, units: [unit('hero', 'player', { s: { hp: 20000 } }), unit('enemy', 'enemy')] };
