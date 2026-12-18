@@ -1,7 +1,7 @@
 // Les enveloppes existantes gardent leur empreinte. La migration intervient après vérification.
 import { difficultyProfiles, MAX_LEVEL } from '@pestouille/characters';
 import { DEFAULT_RESERVE_CAPACITY, failure, isRuleset } from '@pestouille/core';
-import type { Failure, GameSave, Result } from '@pestouille/core';
+import type { Actor, Failure, GameSave, Result } from '@pestouille/core';
 import { maxStats, SAVE_VERSION, type GameData, type GameState } from './game.ts';
 import { canonical, stateHash } from '@pestouille/core';
 import { sha256 } from '@pestouille/core';
@@ -68,6 +68,7 @@ export function deserialize(text: string, data?: GameData): GameState {
     if (!validGame(state, data?.rules.reserveCapacity)) throw new SaveError('état de partie invalide');
     if (data && (!Object.hasOwn(data.nodes, state.node)
         || (state.quest.questId !== data.quest.id && state.quest.questId !== data.mvpQuest?.id)
+        || state.battle?.recruited.some(r => !Object.hasOwn(data.species ?? {}, r.definitionId))
         || [...state.party, ...state.reserve].some(m => !(Object.hasOwn(data.heroes, m.id) && m.definitionId === m.id)
             && !Object.hasOwn(data.species ?? {}, m.definitionId)))) {
         throw new SaveError('lieu, quête ou membre inconnu');
@@ -104,6 +105,11 @@ const array = (value: unknown, entry: (value: unknown) => boolean): boolean => A
 const statKeys = ['hp', 'mp', 'attack', 'defense', 'magic', 'resistance', 'speed', 'luck'];
 const jobIds = ['warrior', 'guardian', 'mage', 'healer', 'scout', 'alchemist', 'bard', 'druid'];
 
+const validLevel = (value: unknown): boolean => count(value) && value > 0 && value <= MAX_LEVEL;
+const unique = (ids: string[]): boolean => new Set(ids).size === ids.length;
+
+const actors = (value: unknown): value is Actor[] => array(value, actor);
+
 function actor(value: unknown): boolean {
     if (!object(value) || !keys(value, ['instanceId', 'definitionId', 'team', 'level', 'stats', 'currentHp', 'currentMp', 'statuses'], ['jobId'])) return false;
     const { instanceId, definitionId, team, level, jobId, stats, currentHp, currentMp, statuses } = value;
@@ -130,7 +136,7 @@ function snapshotError(value: unknown): Failure | undefined {
         && rngWords.some(word => word !== '0')
         && object(world) && keys(world, ['mapId', 'x', 'y', 'flags']) && string(world.mapId)
         && integer(world.x) && integer(world.y) && array(world.flags, string)
-        && array(party, actor) && array(reserve, actor)
+        && actors(party) && actors(reserve) && unique([...party, ...reserve].map(a => a.instanceId))
         && array(inventory, item => object(item) && keys(item, ['itemId', 'quantity']) && string(item.itemId) && count(item.quantity))
         && array(quests, quest => object(quest) && keys(quest, ['questId', 'state', 'progress']) && string(quest.questId)
             && string(quest.state) && object(quest.progress) && Object.values(quest.progress).every(count))
@@ -176,10 +182,10 @@ const stats = (v: unknown): boolean => object(v) && statKeys.every(key => count(
 
 function validMember(m: unknown): boolean {
     return object(m) && id(m.id) && id(m.definitionId) && string(m.name)
-        && count(m.level) && m.level > 0 && m.level <= MAX_LEVEL && count(m.xp) && count(m.hp) && count(m.mp)
+        && validLevel(m.level) && count(m.xp) && count(m.hp) && count(m.mp)
         && (m.affinity === undefined || count(m.affinity) && m.affinity <= 100)
         && (m.history === undefined || array(m.history, e => object(e) && id(e.from) && id(e.to)
-            && count(e.level) && e.level > 0 && e.level <= MAX_LEVEL))
+            && validLevel(e.level)))
         && (m.learned === undefined || strings(m.learned))
         && (m.equipment === undefined || object(m.equipment) && Object.values(m.equipment).every(string))
         && (m.creature === undefined || object(m.creature) && stats(m.creature.stats)
@@ -189,7 +195,7 @@ function validMember(m: unknown): boolean {
 function validBattle(s: GameState, capacity: number): boolean {
     const b = s.battle;
     if (b === null) return s.battleNode === null;
-    const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId)
+    const unit = (u: unknown): boolean => object(u) && id(u.id) && id(u.definitionId) && validLevel(u.level)
         && (u.team === 'player' || u.team === 'enemy') && count(u.hp) && count(u.mp) && stats(u.stats)
         && object(u.stats) && count(u.stats.hp) && u.hp <= u.stats.hp && count(u.stats.mp) && u.mp <= u.stats.mp
         && (u.skills === undefined || strings(u.skills))
@@ -200,10 +206,13 @@ function validBattle(s: GameState, capacity: number): boolean {
         && Array.isArray(b.rng) && size(b.rng, 4) && b.rng.every(n => count(n) && n <= 0xffffffff) && b.rng.some(Boolean)
         && counts(b.inventory) && strings(b.defending) && array(b.recruited, unit) && array(b.units, unit)
         && s.party.length + s.reserve.length + b.recruited.length <= capacity + 4
-        && new Set([...s.party, ...s.reserve, ...b.recruited].map(m => m.id)).size === s.party.length + s.reserve.length + b.recruited.length
-        && new Set(b.units.map(u => u.id)).size === b.units.length
+        && b.recruited.every(r => r.team === 'player')
+        && unique(b.units.map(u => u.id))
+        // Seule la représentation en combat d’un actif reprend son identifiant.
+        && b.units.every(u => u.team !== 'player' || s.party.some(m => m.id === u.id && m.definitionId === u.definitionId))
+        && unique([...s.party, ...s.reserve, ...b.recruited, ...b.units.filter(u => u.team === 'enemy')].map(m => m.id))
         && b.units.some(u => u.team === 'enemy' && u.hp > 0)
-        && b.units.some(u => u.team === 'player' && u.hp > 0 && s.party.some(m => m.id === u.id))
+        && b.units.some(u => u.team === 'player' && u.hp > 0)
         && (b.telegraph === null || object(b.telegraph) && id(b.telegraph.actorId) && id(b.telegraph.skillId));
 }
 
@@ -225,7 +234,7 @@ function validGame(s: GameState, capacity = DEFAULT_RESERVE_CAPACITY): boolean {
     const members = [...s.party, ...s.reserve];
     if (s.reserve.length > capacity) return false;
     const q = s.quest;
-    return new Set(members.map(m => m.id)).size === members.length
+    return unique(members.map(m => m.id))
         && [s.flags, s.visited, s.cleared, s.bestiary, s.achieved, s.rewardedEncounters].every(strings)
         && [s.encountered, s.tutorial, s.questEventsPlayed].every(v => v === undefined || strings(v))
         && counts(s.inventory) && count(s.gold) && count(s.battles) && typeof s.finished === 'boolean'

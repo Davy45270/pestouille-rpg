@@ -189,7 +189,7 @@ it('deux relances sans capture puis reprise sur la grille et recrutement sans fo
 it('la reprise compte aussi les captures du combat en cours', () => {
     const s = reservePleine();
     const b = s.battle!;
-    b.recruited.push({ ...b.units[0]!, id: 'mossling#1', definitionId: 'mossling' });
+    b.recruited.push(captureEnAttente().battle!.recruited[0]!);
     expect(() => deserialize(serialize(s), data)).toThrow('invalide');
 });
 
@@ -253,26 +253,88 @@ it('[E245][E439] Nox attend une place sans valider la quête et rejoint la rése
     const retour = step({ ...libre, node: 'village.place' }, data, visite);
     const fin = deserialize(serialize(retour.state), data);
     expect(fin.reserve).toHaveLength(30);
+    expect(retour.lines).toContainEqual(expect.stringContaining('Reste sur le seuil.'));
     expect(fin.reserve.at(-1)?.id).toBe('nox');
     expect(fin.cleared).toContain(visite.to);
 });
 
-it.each(['réserve', 'équipe', 'recrue'])('[E179] refuse une recrue avec un identifiant déjà utilisé (%s)', origine => {
+function deuxCaptures() {
     const s = reservePleine();
     s.reserve.splice(28);
     const b = s.battle!;
-    const cible = b.units.find(u => u.definitionId === 'mossling')!;
-    b.recruited.push({ ...cible, id: 'mossling#1' }, { ...cible, id: 'mossling#2' });
+    const moussin = captureEnAttente().battle!.recruited[0]!;
+    b.recruited.push(moussin, { ...structuredClone(moussin), id: 'mossling#2' });
+    b.recruitCount = 2;
+    return s;
+}
+
+it.each(['réserve', 'équipe', 'recrue', 'ennemi'] as const)('[E179] refuse une recrue avec un identifiant déjà utilisé (%s)', origine => {
+    const s = deuxCaptures();
+    const b = s.battle!;
     expect(deserialize(serialize(s), data)).toEqual(s);
-    b.recruited[1]!.id = origine === 'réserve' ? s.reserve[0]!.id : origine === 'équipe' ? s.party[0]!.id : b.recruited[0]!.id;
+    const ids = { réserve: s.reserve[0]!.id, équipe: s.party[0]!.id, recrue: b.recruited[0]!.id,
+        ennemi: b.units.find(u => u.team === 'enemy')!.id };
+    b.recruited[1]!.id = ids[origine];
     expect(() => deserialize(serialize(s), data)).toThrow('invalide');
 });
 
 it('deux captures en attente ne tiennent pas dans la dernière place', () => {
+    const s = deuxCaptures();
+    s.reserve.push({ ...s.reserve[0]!, id: 'flameling#29' });
+    expect(() => deserialize(serialize(s), data)).toThrow('invalide');
+});
+
+function captureEnAttente(regles: GameState['rulesetVersion'] = 'v1.0') {
+    let s = newGame(data, 'graine-3', regles);
+    for (const to of ['village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    const cible = s.battle!.units.find(u => u.definitionId === 'mossling')!;
+    cible.hp = 1;
+    s.battle!.rng = [1, 0, 1, 1];
+    const suite = step(s, data, { type: 'battle', commands: [{ type: 'soothe', actorId: 'pestouille', targetId: cible.id }] }).state;
+    expect(suite.battle?.recruited[0]?.definitionId).toBe('mossling');
+    return suite;
+}
+
+it.each(['espèce', 'niveau nul', 'niveau excessif', 'PV', 'PM', 'camp'])('[E248] refuse une capture invalide dès la reprise (%s)', cas => {
+    const s = captureEnAttente();
+    const r = s.battle!.recruited[0]!;
+    switch (cas) {
+        case 'espèce': r.definitionId = 'inconnue'; break;
+        case 'niveau nul': r.level = 0; break;
+        case 'niveau excessif': r.level = 51; break;
+        case 'PV': r.hp = r.stats.hp + 1; break;
+        case 'PM': r.mp = r.stats.mp + 1; break;
+        case 'camp': r.team = 'enemy'; break;
+    }
+    expect(() => deserialize(serialize(s), data)).toThrow(/invalide|inconnu/);
+});
+
+it.each(['v1.0', 'slice-1.1'] as const)('[E242] une capture survit à la reprise puis à la sauvegarde après victoire (%s)', regles => {
+    const s = captureEnAttente(regles);
+    let suite = deserialize(serialize(s), data);
+    expect(suite).toEqual(s);
+    for (let tour = 0; suite.battle && tour < 20; tour++) {
+        suite = step(suite, data, { type: 'battle', commands: partyCommands(suite, data) }).state;
+    }
+    expect(suite.battle).toBeNull();
+    expect(suite.party.map(m => m.id)).toContain(s.battle!.recruited[0]!.id);
+    expect(deserialize(serialize(suite), data)).toEqual(suite);
+});
+
+it.each(['réserve', 'équipe'] as const)('[E179] refuse un ennemi portant un identifiant du groupe (%s)', origine => {
     const s = reservePleine();
-    s.reserve.pop();
     const b = s.battle!;
-    const cible = b.units.find(u => u.definitionId === 'mossling')!;
-    b.recruited.push({ ...cible, id: 'mossling#1' }, { ...cible, id: 'mossling#2' });
+    const id = origine === 'réserve' ? s.reserve[0]!.id : s.party[0]!.id;
+    // Isoler la collision globale sans doublon interne au combat.
+    b.units = b.units.filter(u => u.id !== id);
+    expect(deserialize(serialize(s), data)).toEqual(s);
+    b.units.find(u => u.team === 'enemy')!.id = id;
+    expect(() => deserialize(serialize(s), data)).toThrow('invalide');
+});
+
+it('[E179] une unité alliée ne peut pas emprunter un identifiant de la réserve', () => {
+    const s = reservePleine();
+    const allie = s.battle!.units.find(u => u.team === 'player')!;
+    allie.id = s.reserve[0]!.id;
     expect(() => deserialize(serialize(s), data)).toThrow('invalide');
 });

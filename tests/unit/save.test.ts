@@ -17,7 +17,7 @@ describe('sauvegarde', () => {
     it('[E098][E348][E368] T15 reprise : état RNG, inventaire et combat en cours conservés ; la suite est identique', () => {
         const s = midBattle();
         expect(s.battle).not.toBeNull();
-        const back = deserialize(serialize(s));
+        const back = deserialize(serialize(s), data);
         expect(back.battle?.rng).toEqual(s.battle?.rng);
         expect(back.inventory).toEqual(s.inventory);
         expect(stateHash(back)).toBe(stateHash(s));
@@ -79,6 +79,22 @@ it('[E129][E154][E155][E242][E570][E571][E572] propriété d’aller-retour du c
         altered.state.playtimeTicks++;
         expect(loadSnapshot(JSON.stringify(altered))).toMatchObject({ ok: false, error: { code: 'invalid_checksum' } });
     }));
+});
+
+it('[E179] GameSave refuse le même identifiant dans les deux groupes en écriture et en lecture', () => {
+    const actor: Actor = {
+        instanceId: 'mossling#1', definitionId: 'mossling', team: 'player', level: 2,
+        stats: { hp: 25, mp: 12, attack: 13, defense: 7, magic: 10, resistance: 7, speed: 9, luck: 6 },
+        currentHp: 3, currentMp: 7, statuses: []
+    };
+    const state: GameSave = {
+        schemaVersion: 1, rulesetVersion: 'v1.0', contentVersion: '1', seed: 'save', rngState: '1,2,3,4',
+        world: { mapId: 'village', x: 1, y: 2, flags: [] }, party: [actor], reserve: [{ ...actor }],
+        quests: [], inventory: [], playtimeTicks: 3
+    };
+    const invalid = { ok: false, error: { code: 'invalid_save' } };
+    expect.soft(saveSnapshot(state)).toMatchObject(invalid);
+    expect(loadSnapshot(JSON.stringify({ envelopeVersion: 2, hash: sha256(canonical(state)), state }))).toMatchObject(invalid);
 });
 
 it('[E075] les statistiques restent bornées et la version des formules survit à la sauvegarde', () => {
@@ -243,7 +259,7 @@ it.each(['groupe vide', 'chef absent', 'doublon', 'niveau', 'inventaire', 'diffi
         expect(() => deserialize(serialize(s))).toThrow(SaveError);
     });
 
-it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'PV ennemi', 'PM', 'doublon', 'player', 'enemy'])(
+it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'PV ennemi', 'PM ennemi', 'niveau nul', 'niveau excessif', 'PM', 'doublon', 'player', 'enemy'])(
     'refuse un combat incohérent après vérification de l’empreinte (%s)', cas => {
         const s = midBattle();
         const b = s.battle!;
@@ -254,6 +270,13 @@ it.each(['phase', 'recrutements', 'invocations', 'tutoriel', 'PV', 'PV ennemi', 
             case 'tutoriel': Reflect.deleteProperty(b, 'tutorialRecruitDone'); break;
             case 'PM': b.units[0]!.mp = b.units[0]!.stats.mp + 1; break;
             case 'doublon': b.units.push(structuredClone(b.units[0]!)); break;
+            case 'niveau nul': b.units[0]!.level = 0; break;
+            case 'niveau excessif': b.units.find(u => u.team === 'enemy')!.level = 51; break;
+            case 'PM ennemi': {
+                const ennemi = b.units.find(u => u.team === 'enemy')!;
+                ennemi.mp = ennemi.stats.mp + 1;
+                break;
+            }
             case 'PV ennemi': {
                 const ennemi = b.units.find(u => u.team === 'enemy')!;
                 ennemi.hp = ennemi.stats.hp + 1;
