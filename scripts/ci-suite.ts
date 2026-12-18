@@ -59,8 +59,7 @@ export function sourcesLiees(selection: SelectionVitest): string[] {
 }
 
 export function fichiersSelectionnes(
-    suite: Suite, files: readonly string[], selection: SelectionVitest, related: readonly string[],
-    warn: (message: string) => void = console.warn
+    suite: Suite, files: readonly string[], selection: SelectionVitest, related: readonly string[]
 ): string[] {
     const changed = sourcesLiees(selection);
     const selected = new Set([...changed, ...related]);
@@ -73,17 +72,11 @@ export function fichiersSelectionnes(
     }
     const temoin = `tests/unit/${TEMOINS[suite]}`;
     const outillage = changed.length < selection.files.length;
-    if (outillage) selected.add(temoin);
-    const result = files.filter(file => selected.has(file));
-    const repli = files.length > 2 && result.length === files.length;
-    if (outillage || repli) {
+    if (outillage) {
         if (!files.includes(temoin)) throw new Error(`témoin absent de la suite ${suite} : ${temoin}`);
+        selected.add(temoin);
     }
-    if (repli) {
-        warn(`avertissement : la suite ${suite} serait jouée en entier ; repli sur le témoin ${temoin}`);
-        return [temoin];
-    }
-    return result;
+    return files.filter(file => selected.has(file));
 }
 
 // L’API utilise le même graphe que « vitest related » et permet de lister les specs avant de les lancer.

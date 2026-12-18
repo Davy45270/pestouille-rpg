@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { fichiersSelectionnes, sourcesLiees, specsLiees, SUITES, suiteFiles, TEMOINS } from '../../scripts/ci-suite';
 
 const selection = (...files: string[]) => ({ base: 'base', files });
@@ -48,22 +48,18 @@ describe('sélection Vitest en CI', () => {
             .toEqual([test('a'), test('architecture')]);
     });
 
-    it('se replie sur le témoin avec un avertissement si les trois tests de simulation sont liés', () => {
+    it('conserve les trois tests de simulation liés', () => {
         const files = [test('simulation'), test('slice'), test('world')];
-        const warn = vi.fn();
-        expect(fichiersSelectionnes('simulation', files, selection('packages/core/src/rng.ts'), files, warn))
-            .toEqual([test('slice')]);
-        expect(warn).toHaveBeenCalledExactlyOnceWith(
-            `avertissement : la suite simulation serait jouée en entier ; repli sur le témoin ${test('slice')}`
-        );
+        expect(fichiersSelectionnes('simulation', files, selection('packages/core/src/rng.ts'), files)).toEqual(files);
     });
 
-    it('se replie aussi quand le témoin complète la sélection ou que tous les tests sont modifiés', () => {
+    it('conserve chaque fichier modifié ou lié pour toutes les combinaisons, avec ou sans témoin', () => {
         const files = [test('architecture'), test('a'), test('b')];
-        const warn = vi.fn();
-        expect(fichiersSelectionnes('unit', files, selection('package.json'), [test('a'), test('b')], warn))
-            .toEqual([test('architecture')]);
-        expect(fichiersSelectionnes('unit', files, selection(...files), [], warn)).toEqual([test('architecture')]);
+        const subset = (mask: number) => files.filter((_, i) => mask & (1 << i));
+        for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) for (const outil of [false, true]) {
+            const change = selection(...subset(a), ...(outil ? ['package.json'] : []));
+            expect(fichiersSelectionnes('unit', files, change, subset(b))).toEqual(subset(a | b | Number(outil)));
+        }
     });
 
     it('autorise tous les fichiers d’une suite de deux fichiers ou moins', () => {
@@ -80,9 +76,6 @@ describe('sélection Vitest en CI', () => {
 
     it('refuse un témoin absent de sa suite', () => {
         expect(() => fichiersSelectionnes('unit', [test('a')], selection('scripts/ci-suite.ts'), []))
-            .toThrow('témoin absent de la suite unit');
-        const files = [test('a'), test('b'), test('c')];
-        expect(() => fichiersSelectionnes('unit', files, selection(...files), []))
             .toThrow('témoin absent de la suite unit');
     });
 });
