@@ -7,17 +7,40 @@ import { describe, expect, expectTypeOf, it } from 'vitest';
 import { computeStats, CONTENT_VERSION, deserialize, loadSnapshot, newGame, SaveError, saveSnapshot, seedRng, serialize, stateHash, step, type Actor, type GameSave, type GameState } from '@pestouille/engine';
 import { data, partyCommands } from './slice-bot';
 
-function midBattle(): GameState {
+function debutCombat(): GameState {
     let s = newGame(data, 'sauvegarde');
     for (const to of ['village.inn', 'village.place', 'village.forest_gate', 'forest.entry']) s = step(s, data, { type: 'move', to }).state;
+    return s;
+}
+
+function midBattle(): GameState {
+    const s = debutCombat();
     return step(s, data, { type: 'battle', commands: partyCommands(s, data) }).state;
 }
 
 describe('sauvegarde', () => {
-    it('[E098][E348][E368] T15 reprise sans catalogue : état RNG, inventaire et combat en cours conservés ; la suite est identique', () => {
-        const s = midBattle();
-        expect(s.battle).not.toBeNull();
+    it('[E098][E348][E368] T15 : reprise exacte en combat sur le chemin moteur deserialize(text)', () => {
+        const debut = debutCombat();
+        const attaque = { type: 'attack', actorId: 'lila', targetId: 'mossling-1' } as const;
+        const blesse = step(debut, data, { type: 'battle', commands: [
+            { ...attaque, actorId: 'pestouille' }, attaque
+        ] }).state;
+        const soigne = step(blesse, data, { type: 'battle', commands: [
+            { type: 'item', actorId: 'pestouille', itemId: 'healing_herb', targetId: 'lila' }, attaque
+        ] }).state;
+        expect(soigne.battle?.round).toBe(3);
+        expect(soigne.battle?.inventory.healing_herb).toBe(debut.battle!.inventory.healing_herb! - 1);
+        expect(deserialize(serialize(soigne))).toEqual(soigne);
+
+        const s = step(soigne, data, { type: 'battle', commands: [
+            { type: 'soothe', actorId: 'pestouille', targetId: 'mossling-1' },
+            { type: 'defend', actorId: 'lila' }
+        ] }).state;
+        const lila = s.battle!.units.find(u => u.id === 'lila')!;
+        expect(lila.hp).toBeLessThan(lila.stats.hp);
+        expect(s.battle!.recruited[0]?.definitionId).toBe('mossling');
         const back = deserialize(serialize(s));
+        expect(back).toEqual(s);
         expect(back.battle?.rng).toEqual(s.battle?.rng);
         expect(back.inventory).toEqual(s.inventory);
         expect(stateHash(back)).toBe(stateHash(s));
