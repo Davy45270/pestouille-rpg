@@ -52,7 +52,7 @@ describe('pipeline Woodpecker', () => {
         expect(commandes).toEqual(SUITES.map(suite => `${commandeSelective} test:suite -- ${suite}`));
         expect(checks.flatMap(s => s.commands)).toContain('npm run --if-present test:levels');
     });
-    it('[E033][E104][E108][E461][E143][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
+    it('[E033][E104][E108][E461][E036][E1032][E462] lint → typecheck → schémas → unitaires → propriétés → golden → simulation → build → SBOM → scans', () => {
         const order = [/^npm ci$/, /node scripts\/vitest-base\.ts$/, /npm run lint$/, /npm run typecheck$/, /npm run validate:content/, /test:suite -- schemas/,
             /test:suite -- unit$/, /test:suite -- property$/, /test:suite -- golden$/, /test:suite -- simulation$/, /npm run build$/,
             /npm run sbom:check/, /check:licenses/, /check:audit/, /gitleaks git/];
@@ -65,6 +65,15 @@ describe('pipeline Woodpecker', () => {
         expect(suiteFiles('unit').length).toBeGreaterThan(0);
         expect(readFileSync('eslint.config.mjs', 'utf8')).toMatch(/typescript-eslint/);
         expect(scripts.lint).toMatch(/^oxlint --max-warnings=0 && eslint --max-warnings=0 \.$/);
+    });
+    it('[E143] les licences conditionnent le smoke Playwright', () => {
+        expect(e2e).toMatch(/^depends_on: \[checks\]$/m);
+        const licences = checks.find(s => s.name.startsWith('G0 '))!;
+        expect(licences.commands).toContain('npm run check:licenses');
+        expect(licences.body).toContain('when: *toujours');
+        expect(checksYaml).not.toMatch(/npx playwright test/);
+        const smoke = steps(e2e).find(s => s.body.includes('npx playwright test'));
+        expect(smoke?.commands).toContain('npx playwright test tests/e2e/demarrage-csp.spec.ts --project=clavier');
     });
     it('[E901][E902][E903][E904][E905][E906][E907][E909] une étape nommée par porte automatique G0–G6, aucune pour G7 (manuelle)', () => {
         for (const gate of ['G0', 'G1', 'G2', 'G3', 'G4', 'G6']) expect(checks.filter(s => s.name.startsWith(`${gate} `)), gate).toHaveLength(1);
