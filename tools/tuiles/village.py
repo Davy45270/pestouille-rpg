@@ -1,12 +1,13 @@
 """Reproduit les images du village et synchronise ses collisions."""
 import argparse
+from bisect import bisect_right
 import hashlib
 import io
 import json
 from pathlib import Path
 from subprocess import PIPE, run
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 CELL = 16
@@ -20,7 +21,7 @@ DECOR = Path('content/world/mvp-decor.json')
 LICENCE = 'CC-BY-SA-4.0'
 SAMPLES = {
     'herbe': ('Pestouille_Planche_02_Sprites_Tilesets_Enigmes.png', (1060, 560, 1110, 568)),
-    'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (207, 396, 239, 426)),
+    'pave': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (838, 725, 870, 748)),
     'terre': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (482, 541, 490, 548)),
     'eau': ('Pestouille_RPG_Maquette_01_Exploration_Combat.png', (526, 528, 545, 547)),
     'eau-foret': ('Pestouille_RPG_Elements_03_Monde_Interface.png', (996, 450, 1007, 458)),
@@ -171,19 +172,87 @@ def transition(base, herbe, masque, berge, eau, variante):
     return image
 
 
+def pave_decoupe(source, variante):
+    """Quatre pierres en quinconce. La coupe traverse le cœur des pierres."""
+    source = source.convert('RGB')
+    palette = centiles(source.get_flattened_data(), (.018, .072, .18, .29, .55, .92))
+    gris = source.resize((CELL, CELL), Image.Resampling.LANCZOS).convert('L')
+    gris = ImageChops.offset(gris, -2, 0)
+    for axe in (0, 1):
+        for i in range(CELL):
+            a, b = ((0, i), (15, i)) if axe == 0 else ((i, 0), (i, 15))
+            moyenne = (gris.getpixel(a) + gris.getpixel(b) + 1) // 2
+            gris.putpixel(a, moyenne)
+            gris.putpixel(b, moyenne)
+
+    if variante:
+        # Les joints horizontaux sont aux lignes 4 et 11. Garder la couronne commune.
+        for y in range(1, 15):
+            milieu = 4 < y < 11
+            for x in range(1, 15):
+                valeur = gris.getpixel((x, y))
+                if valeur > 210:
+                    gris.putpixel((x, y), min(255, valeur + (5 if milieu == (variante == 1) else -10)))
+        if variante == 1:
+            gris.paste(gris.crop((1, 5, 15, 11)).transpose(Image.Transpose.FLIP_LEFT_RIGHT), (1, 5))
+        else:
+            gris.paste(gris.crop((1, 1, 15, 15)).transpose(Image.Transpose.FLIP_TOP_BOTTOM), (1, 1))
+
+    seuils = (136, 163, 202, 223, 236)
+    image = Image.new('RGBA', gris.size)
+    image.putdata([(*palette[bisect_right(seuils, v)], 255) for v in gris.get_flattened_data()])
+    return image
+
+
+def bord_pave(base, herbe, masque):
+    """Raccord de deux pixels, y compris au départ d’un angle rentrant."""
+    image = base.copy()
+    ombre, joint, demi_ton, _, _, reflet = sorted(set(base.get_flattened_data()), key=lambda c: luminance(c[:3]))
+
+    # Là où la face de la pierre est claire, elle avance d’un pixel sur le gazon.
+    def avance(x, y):
+        return base.getpixel((x, y)) not in (ombre, joint, demi_ton)
+
+    for y in range(CELL):
+        for x in range(CELL):
+            distances = (y, 15 - x, 15 - y, x)
+            reliefs = (avance(x, 2), avance(13, y), avance(x, 13), avance(2, y))
+            profondeur = CELL
+            for i, d in enumerate(distances):
+                suivant = (i + 1) % 4
+                autre = distances[suivant]
+                if masque & (1 << i):
+                    relief = reliefs[i] if 1 < autre < 14 else 0
+                    profondeur = min(profondeur, d + relief)
+                    if masque & (1 << suivant):
+                        # Quart de cercle joignant les deux côtés de la pierre.
+                        rayon = (max(0, 8 - d) ** 2 + max(0, 8 - autre) ** 2) ** .5
+                        profondeur = min(profondeur, 8 - round(rayon))
+                if masque & (16 << i):
+                    profondeur = min(profondeur, d + autre)
+            if profondeur < 2:
+                image.putpixel((x, y), herbe.getpixel((x, y)))
+            elif profondeur == 2:
+                image.putpixel((x, y), ombre)
+            elif profondeur == 3:
+                pierre = base.getpixel((x, y))
+                # Le reflet du bord nord continue sur les angles rentrants de ses voisines.
+                nord = y < 4 and (masque & 1 or x in (0, 15))
+                teinte = joint if pierre in (ombre, joint, demi_ton) else (reflet if nord else demi_ton)
+                image.putpixel((x, y), teinte)
+    return image
+
+
 def tuiles(echantillons, lignes):
     eau = palette_eau(echantillons['eau'], echantillons['eau-foret'])
     couleurs = {nom: eau if nom == 'eau' else centiles(echantillons[nom].get_flattened_data(), (.10, .35, .60, .90))
                 for nom in SAMPLES if nom not in ('eau-foret', 'pave')}
     couleurs['lisiere'] = couleurs['herbe']
-    pave = echantillons['pave'].resize((CELL, CELL), Image.Resampling.NEAREST)
 
     def decoupe(nom, indice):
-        if nom != 'pave':
-            return motif(nom, couleurs[nom], indice)
-        if indice == 0:
-            return pave
-        return pave.transpose(Image.Transpose.FLIP_LEFT_RIGHT if indice == 1 else Image.Transpose.FLIP_TOP_BOTTOM)
+        if nom == 'pave':
+            return pave_decoupe(echantillons[nom], indice)
+        return motif(nom, couleurs[nom], indice)
 
     images = {nom: decoupe(nom, 0) for nom in (*SAMPLES, 'lisiere') if nom != 'eau-foret'}
     for nom, nombre in VARIANTES.items():
@@ -211,11 +280,14 @@ def tuiles(echantillons, lignes):
         terre = couleurs['terre']
         teintes_eau = eau if nom == 'eau' else None
         berge = (terre[2], terre[1], terre[0]) if teintes_eau else None
-        for masque in sorted(valeurs):
-            images[f'{nom}-bord-{masque}'] = transition(images[nom], images['herbe'], masque, berge, teintes_eau, 0)
-        for _, masque, variante in sorted(v for v in variantes_bord if v[0] == nom):
-            images[f'{nom}-bord-{masque}-v{variante}'] = transition(
-                images[f'{nom}-v{variante}'], images['herbe'], masque, berge, teintes_eau, variante)
+        bords = [(masque, 0) for masque in sorted(valeurs)]
+        bords.extend(sorted((m, v) for n, m, v in variantes_bord if n == nom))
+        for masque, variante in bords:
+            suffixe = f'-v{variante}' if variante else ''
+            base = images[nom + suffixe]
+            images[f'{nom}-bord-{masque}{suffixe}'] = (
+                bord_pave(base, images['herbe'], masque) if nom == 'pave' else
+                transition(base, images['herbe'], masque, berge, teintes_eau, variante))
     planche = Image.new('RGBA', (CELL * len(images), CELL))
     for i, image in enumerate(images.values()):
         planche.paste(image, (i * CELL, 0))
@@ -414,11 +486,14 @@ def generer(palettes):
         provenance.pop('element')
         if provenance['id'].startswith('sprite-pave'):
             recettes = list(provenance['transformations'])
-            for suffixe, miroir in (('-v1', 'horizontal'), ('-v2', 'vertical')):
-                if provenance['id'].endswith(suffixe):
-                    recettes.append(f'miroir {miroir}')
+            if provenance['id'].endswith('-v1'):
+                recettes.append('modulation des tons clairs et miroir horizontal du rang central hors bords')
+            if provenance['id'].endswith('-v2'):
+                recettes.append('modulation des tons clairs et miroir vertical hors bords')
+            recettes.append('six tons de la découpe par seuils de luminance, sans tramage')
             if '-bord-' in provenance['id']:
-                recettes.append('raccord avec herbe')
+                recettes.append('Bords masqués par le décor du dialogue, raccord dérivé des pierres avec liseré '
+                                'd’ombre et herbe de palette-village-herbe selon les huit voisins')
             provenance['transformations'] = recettes
         if provenance['id'].startswith('sprite-eau'):
             foret = par_motif['eau-foret']
@@ -521,7 +596,8 @@ def main():
             e = origine(f'palette-village-{nom}', source, box, DELIVERY / 'tuiles-village.png',
                         [*transformations, 'motif périodique à graine fixe'])
             if nom == 'pave':
-                e['transformations'] = ['crop', '16 × 16 au plus proche voisin']
+                e['transformations'] = ['crop', 'Lanczos 16 × 16', 'décalage circulaire de deux pixels à gauche',
+                                        'moyenne des intensités des bords opposés']
             e['element'] = str(dest)
             e['echantillon_sha256'] = empreinte(ROOT / dest)
             palettes.append(e)

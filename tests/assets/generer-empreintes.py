@@ -3,6 +3,7 @@
 
   PLANCHES=<dossier des planches> python3 tests/assets/generer-empreintes.py
   python3 tests/assets/generer-empreintes.py --atlas phalene
+  PLANCHES=<dossier des planches> python3 tests/assets/generer-empreintes.py --atlas cartes/tuiles-village
 
 Les planches restent hors du dépôt (AGENTS.md). Ce script les relit une fois, refait pour chaque élément des tables
 `assets/source/*.decoupe.json` le recadrage de la chaîne (`normaliser` et `effacer` de tools/assets/decouper.py, sans
@@ -44,6 +45,22 @@ def grille(im, n=8):
     return [round(v / 255, 4) for v in fond.convert("L").resize((n, n), Image.BOX).tobytes()]
 
 
+def empreintes_pave(planches, prov):
+    # Repart de la planche hors dépôt, indépendamment du PNG échantillon et de l’atlas livré.
+    spec = importlib.util.spec_from_file_location("village", os.path.join(RACINE, "tools/tuiles/village.py"))
+    village = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(village)
+    p = next(p for p in prov if p["id"] == "palette-village-pave")
+    path = decouper.chemin_planche(planches, p["planche"])
+    if sha(path) != p["planche_sha256"]:
+        sys.exit("maquette du pavé différente de la provenance")
+    with Image.open(path) as image:
+        source = image.convert("RGBA").crop(p["boite"])
+    return {"source": hashlib.sha256(source.tobytes()).hexdigest(),
+            "tuiles": [hashlib.sha256(village.pave_decoupe(source, i).convert("RGB").tobytes()).hexdigest()
+                       for i in range(village.VARIANTES["pave"])]}
+
+
 def main():
     # Un seul atlas peut être reconstruit quand les autres planches sont hors dépôt.
     import argparse
@@ -58,6 +75,10 @@ def main():
     attendues = {p["planche"]: p["planche_sha256"] for p in prov if p.get("planche")}
     if cible:
         ancienne = json.load(open(fichier))
+        if cible == "cartes/tuiles-village":
+            ancienne["pave"] = empreintes_pave(planches, prov)
+            json.dump(ancienne, open(fichier, "w"), ensure_ascii=False, separators=(",", ":"))
+            return
         attendues_village = {p["planche"]: p["planche_sha256"] for p in prov if p["origine"] == "village en tuiles"}
         noms = {p["planche"] for p in prov if p["atlas"] == f"public/assets/{cible}.png"}
         if not noms:
@@ -130,6 +151,8 @@ def main():
             opaques = [px[:3] for px in getattr(zone, "get_flattened_data", zone.getdata)() if px[3] >= 243]
             sortie["marques"].append({"id": p["id"].removeprefix("sprite-redessine-"), "planche": p["planche"], "boite": p["boite"],
                                       "element": p["element"], "palette": coupe_mediane(opaques), "luminance": grille(zone)})
+    if not cible:
+        sortie["pave"] = empreintes_pave(planches, prov)
     json.dump(sortie, open(fichier, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(sortie['cadres'])} cadres, {len(sortie['marques'])} éléments de marque")
 

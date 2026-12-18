@@ -1,48 +1,139 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import table from '../../assets/cartes/tuiles-village.json';
 import carte from '../../content/tiled/village.json';
 import { readTiledMap } from '../../packages/content/src/tiled-map';
-import { decodePng } from './png';
+import { decodePng, type Rgba } from './png';
 
-// Centiles de luminance 10, 35, 60 et 90 mesurés directement dans les planches de David.
-// Planche 02 (50 × 8 en 1060,560).
 const verts = [0x2c6e3d, 0x6ba837, 0x77c51a, 0x98d00e];
-const pave = decodePng(readFileSync('tools/tuiles/palettes/pave.png'));
+const pave = readFileSync('tools/tuiles/palettes/pave.png');
+const atlas = decodePng(readFileSync('public/assets/cartes/tuiles-village.png'));
 const { layers: [sol, relief, , , decors] } = readTiledMap(carte);
+const pleins = [table.gids.pave, table.gids['pave-v1'], table.gids['pave-v2']];
+const terrain = readFileSync('tools/tuiles/sol-village.txt', 'utf8').trim().split('\n');
+const sha = (data: ArrayLike<number>) => createHash('sha256').update(Buffer.from(data)).digest('hex');
 
-it('[E1589] garde la palette du feuillage sur chaque herbe et les pixels de la maquette sur les allées', () => {
-    const { width, height, data } = decodePng(readFileSync('public/assets/cartes/tuiles-village.png'));
-    const terrain = readFileSync('tools/tuiles/sol-village.txt', 'utf8').replace(/\s/g, '');
-    expect(terrain).toHaveLength(sol.data.length);
-    expect(height).toBe(16);
+function couleur({ width, data }: Rgba, x: number, y: number) {
+    const j = 4 * (y * width + x);
+    if (data[j + 3] !== 255) throw new Error(`Pixel translucide en ${x},${y}`);
+    return data[j]! * 65536 + data[j + 1]! * 256 + data[j + 2]!;
+}
+const pixel = (gid: number, x: number, y: number) => couleur(atlas, (gid - 1) * 16 + x, y);
+const pixels = (gid: number) => Array.from({ length: 256 }, (_, i) => pixel(gid, i % 16, i >> 4));
+
+it('relie le pavé livré à la découpe et à la réduction de la maquette de David', () => {
+    const planche = 'Pestouille_RPG_Maquette_01_Exploration_Combat.png';
+    const boite = [838, 725, 870, 748];
+    const { assets } = JSON.parse(readFileSync('assets/provenance.json', 'utf8')) as { assets: { id: string; transformations: string[] }[] };
+    type Preuve = { planches: Record<string, string>; pave: { source: string; tuiles: string[] } };
+    const preuve = JSON.parse(readFileSync('tests/assets/empreintes-planches.json', 'utf8')) as Preuve;
+    for (const id of ['palette-village-pave', ...Object.keys(table.gids).filter(n => n.startsWith('pave')).map(n => 'sprite-' + n)]) {
+        const origine = assets.find(a => a.id === id);
+        expect(origine, id).toMatchObject({
+            planche, boite, planche_sha256: preuve.planches[planche], echantillon_sha256: sha(pave),
+        });
+        expect(origine?.transformations).toEqual(expect.arrayContaining(['crop', 'Lanczos 16 × 16']));
+    }
+    expect(sha(decodePng(pave).data)).toBe(preuve.pave.source);
+    expect(pleins.map(gid => sha(pixels(gid).flatMap(c => [c >> 16, c >> 8 & 255, c & 255])))).toEqual(preuve.pave.tuiles);
+});
+
+it('[E1589] garde les quatre verts de la planche et six tons du pavé, du joint au reflet', () => {
+    const source = decodePng(pave);
+    const palette = new Set(Array.from({ length: source.width * source.height }, (_, i) => couleur(source, i % source.width, Math.floor(i / source.width))));
+    const tons = new Set(pixels(table.gids.pave));
+    expect(tons.size).toBe(6);
+    for (const c of tons) expect(palette.has(c)).toBe(true);
     const herbes = Object.entries(table.gids).filter(([nom]) => nom.startsWith('herbe')).map(([, gid]) => gid);
     expect(herbes).toHaveLength(4);
-    const controles = new Set<number>();
-    for (const [i, gid] of sol.data.entries()) {
-        const signe = terrain[i];
-        if (signe !== '.' && signe !== '+') continue;
-        const herbe = signe === '.';
-        expect(herbe ? herbes : table.paves, `case ${i}`).toContain(gid);
-        if (controles.has(gid)) continue;
-        controles.add(gid);
-        const nom = Object.entries(table.gids).find(([, valeur]) => valeur === gid)![0];
-        let visibles = 0;
-        for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-            const j = 4 * (y * width + (gid - 1) * 16 + x);
-            if (data[j + 3] !== 255) throw new Error(`Tuile ${gid} translucide en ${x},${y}`);
-            const couleur = data[j]! * 65536 + data[j + 1]! * 256 + data[j + 2]!;
-            if (verts.includes(couleur) && (herbe || nom.includes('-bord-'))) continue;
-            if (herbe) throw new Error(`Herbe hors palette en ${x},${y}`);
-            const sx = nom.endsWith('-v1') ? 15 - x : x;
-            const sy = nom.endsWith('-v2') ? 15 - y : y;
-            const k = 4 * (Math.floor((sy + .5) * pave.height / 16) * pave.width + Math.floor((sx + .5) * pave.width / 16));
-            expect(couleur, nom).toBe(pave.data[k]! * 65536 + pave.data[k + 1]! * 256 + pave.data[k + 2]!);
-            visibles++;
-        }
-        if (!herbe) expect(visibles).toBeGreaterThan(0);
+    expect(atlas.height).toBe(16);
+    for (const gid of [...herbes, ...table.paves]) {
+        const couleurs = new Set(pixels(gid));
+        for (const c of couleurs) expect(verts.includes(c) || (table.paves.includes(gid) && tons.has(c)), String(gid)).toBe(true);
+        if (pleins.includes(gid)) expect(couleurs).toEqual(tons);
     }
-    expect([...controles]).toEqual(expect.arrayContaining([...herbes, table.gids.pave]));
+    expect(sol.data).toEqual(expect.arrayContaining([...herbes, ...pleins]));
+    for (const [i, gid] of sol.data.entries()) {
+        if (terrain[Math.floor(i / carte.width)]![i % carte.width] === '.') expect(herbes).toContain(gid);
+    }
+});
+
+it('raccorde les deux axes entre toutes les variantes de pavé', () => {
+    for (const a of pleins) for (const b of pleins) for (let i = 0; i < 16; i++) {
+        expect(pixel(a, i, 15)).toBe(pixel(b, i, 0));
+        expect(pixel(a, 15, i)).toBe(pixel(b, 0, i));
+    }
+});
+
+it('prolonge le relief et les reflets entre pavés voisins sur toute la carte', () => {
+    for (const [i, gid] of sol.data.entries()) {
+        if (!table.paves.includes(gid)) continue;
+        const est = sol.data[i + 1]!, sud = sol.data[i + carte.width]!;
+        for (let k = 0; k < 16; k++) {
+            if (i % carte.width < carte.width - 1 && table.paves.includes(est)) expect(pixel(gid, 15, k)).toBe(pixel(est, 0, k));
+            if (table.paves.includes(sud)) expect(pixel(gid, k, 15)).toBe(pixel(sud, k, 0));
+        }
+    }
+});
+
+it('place les liserés, angles rentrants et saillants au contact de l’herbe', () => {
+    const directions = [[0, -1], [1, 0], [0, 1], [-1, 0]] as const;
+    const noms = new Map<number, string>(Object.entries(table.gids).map(([nom, gid]) => [gid, nom]));
+    const ombre = 0xa45631;
+    for (const [y, ligne] of terrain.entries()) for (const [x, signe] of ligne.split('').entries()) {
+        if (signe !== '+') continue;
+        const herbe = (dx: number, dy: number) => ['.', 'X'].includes(terrain[y + dy]?.[x + dx] ?? '');
+        const gid = sol.data[y * carte.width + x]!;
+        expect(table.paves).toContain(gid);
+        let masque = 0;
+        for (const [i, [dx, dy]] of directions.entries()) {
+            const [ex, ey] = directions[(i + 1) % 4]!;
+            const bord = herbe(dx, dy), voisin = herbe(ex, ey);
+            const coin = !bord && !voisin && herbe(dx + ex, dy + ey);
+            if (bord) masque |= 1 << i;
+            if (coin) masque |= 16 << i;
+            const cote = (d: number, retrait: number) => d > 0 ? 15 - retrait : retrait;
+            const lire = (a: number, b: number) => pixel(gid, cote(dx || ex, dx ? a : b), cote(dy || ey, dy ? a : b));
+            expect(verts.includes(lire(0, 7))).toBe(bord);
+            if (bord) expect([lire(1, 7), lire(2, 7)]).toContain(ombre);
+            expect(verts.includes(lire(0, 0))).toBe(bord || voisin || coin);
+            if (bord && voisin) expect(verts.includes(lire(3, 3))).toBe(true);
+            if (coin) expect(lire(1, 1)).toBe(ombre);
+        }
+        expect(noms.get(gid)!.replace(/-v\d+$/, '')).toBe(masque ? `pave-bord-${masque}` : 'pave');
+    }
+});
+
+function luminance(c: number) {
+    const canal = (v: number) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+    return .2126 * canal((c >> 16) / 255) + .7152 * canal((c >> 8 & 255) / 255) + .0722 * canal((c & 255) / 255);
+}
+
+it.each(['pestouille', 'lila', 'borin', 'nox'])('préserve le contraste de chaque cadre de %s sur les trois pavés', nom => {
+    const base = 'public/assets/cartes/personnages-village';
+    const image = decodePng(readFileSync(base + '.png'));
+    type Cadre = { personnage: string; frame: { x: number; y: number; w: number; h: number } };
+    const { frames } = JSON.parse(readFileSync(base + '.json', 'utf8')) as { frames: Record<string, Cadre> };
+    const cadres = Object.values(frames).filter(f => f.personnage === nom);
+    expect(cadres.length).toBeGreaterThan(0);
+    // Le plus clair des trois anciens pavés (avant la découpe) donne le rapport le plus exigeant.
+    const ancien = .5786411339817632;
+    for (const gid of pleins) {
+        const fond = pixels(gid).reduce((s, c) => s + luminance(c), 0) / 256;
+        expect(fond).toBeLessThan(.62);
+        for (const { frame: f } of cadres) {
+            let somme = 0, n = 0;
+            for (let y = f.y; y < f.y + f.h; y++) for (let x = f.x; x < f.x + f.w; x++) {
+                if (image.data[4 * (y * image.width + x) + 3] !== 255) continue;
+                somme += luminance(couleur(image, x, y));
+                n++;
+            }
+            const sujet = somme / n;
+            const rapport = (fond + .05) / (sujet + .05);
+            expect(rapport).toBeGreaterThanOrEqual(Math.max(1.73, (ancien + .05) / (sujet + .05)));
+        }
+    }
 });
 
 it('[E1589] conserve la dalle carrée sur une case libre du calque de sol', () => {

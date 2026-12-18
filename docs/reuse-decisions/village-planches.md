@@ -24,8 +24,13 @@ Le village utilise la seconde solution et reprend le déplacement du moteur et l
 | Superposer les cadres `dalle-carree` de l’atlas existant | CC-BY-SA-4.0 de Davy45270 | Le détourage en losange demande des recouvrements pour couvrir la grille carrée. |
 | Reprendre la génération de texture du champ d’herbe avec la palette de `dalle-carree` | MIT pour le code, CC-BY-SA-4.0 de Davy45270 pour le dessin dérivé | Un sprite opaque par case couvre la grille, avec des joints périodiques qui se raccordent. |
 | Découper la rue au nord de la fontaine dans Maquette_01 | Même licence que la planche de David | Quatre rangées dégagées entre les marches et le passant. |
+| Découper la place à droite du sage dans le dialogue de Maquette_01 | Même licence que la planche de David | Deux rangées décalées, joints sombres, coins arrondis et reflets. La rue de la vue générale et celle d’Elements_03 ont un grain plus fin. Planche_02 ne donne pas de carré équivalent dégagé. |
 
-Le village en tuiles reprend la rue en (207, 396), sur 32 × 30 pixels. La réduction au plus proche voisin conserve les couleurs originales. Deux miroirs varient les allées avant application du masque de bordure. Le test du sol compare chaque pixel hors herbe à la découpe.
+Le dialogue fournit deux pas de 16 pixels en largeur et deux rangs de 11 et 12 pixels entre les joints vers y = 719, 731 et 742. La fenêtre de 32 × 23 en (838, 725) couvre donc quatre pierres par case après réduction Lanczos à 16 × 16. Un décalage circulaire horizontal de deux pixels place la coupe dans les pierres. Les bords opposés partagent leur intensité moyenne. Deux miroirs locaux et une modulation des tons clairs varient les pierres sans déplacer ces bords. Six couleurs relevées dans cette fenêtre séparent ombre, joints, pierre et reflet sans tramage.
+
+Le dialogue ne montre pas de transition dégagée avec l’herbe à cette échelle. Les fleurs et le mobilier masquent les bords. Le générateur reprend les masques de voisinage du village, arrondit les coins et conserve les joints de la découpe jusqu’au liseré d’ombre.
+
+Le test compare la luminance relative sRGB moyenne des pixels opaques de chaque cadre à celle de chaque pavé plein. Le rapport (sol + 0,05) / (personnage + 0,05) doit atteindre celui du plus clair des anciens pavés générés (0,579). Le plancher de 1,73 correspond au cadre le plus clair sur la moyenne des anciens pavés. Le plafond de 0,62 pour le sol est à mi-chemin entre l’ancien sol (0,572) et la rue délavée (0,663), arrondi au centième.
 
 ## Grain de l’herbe
 
