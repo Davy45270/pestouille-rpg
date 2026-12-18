@@ -23,6 +23,28 @@ it('[E394][E530] simulateur rejoue mille combats de référence par défaut', ()
     expect(init.units[1]?.hp).toBe(1);
 });
 
+it('au deuxième tour chaque graine a consommé ses propres tirages', () => {
+    const init = { seed: 'deux-tours', rulesetVersion: 'v1.0' as const, units: [
+        unit('hero', 'player', { s: { hp: 2000 } }), unit('enemy', 'enemy', { s: { hp: 2000 } })
+    ] };
+    const avant = new Map<string, string>();
+    const apres = new Set<string>();
+    const bilan = simulateEncounter(init, rules, { trials: 8, maxRounds: 2, player: ({ seed, round, rng }) => {
+        const etat = rng.join(',');
+        if (round === 1) avant.set(seed, etat);
+        else {
+            expect(round).toBe(2);
+            expect(avant.has(seed)).toBe(true);
+            expect(etat).not.toBe(avant.get(seed));
+            apres.add(etat);
+        }
+        return [{ type: 'attack', actorId: 'hero', targetId: 'enemy' }];
+    } });
+    expect(bilan.unfinished).toBe(8);
+    expect(avant.size).toBe(8);
+    expect(apres.size).toBe(8);
+});
+
 it('la variation de rencontre est bornée, rejouable et découplée des statistiques du groupe', () => {
     fc.assert(fc.property(fc.string(), fc.integer({ min: -10, max: 10 }), fc.nat(20), (seed, min, width) => {
         const shared = { hp: 35, mp: 20, attack: 30, defense: 10, magic: 20, resistance: 10, speed: 12, luck: 5 };
