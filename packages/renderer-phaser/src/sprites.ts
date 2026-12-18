@@ -1,3 +1,4 @@
+import { variantes } from '../../../assets/manifests/p02-pestouille.json';
 import creatures from '../../../assets/cartes/creatures.json' with { type: 'json' };
 import type { DialogueTone, Facing } from '@pestouille/engine';
 
@@ -12,18 +13,15 @@ interface Manifest {
 }
 
 // Les noms des tables, dont les vingt tables v2 du village, sont les clés des atlas.
-const manifests = import.meta.glob<Manifest>('../../../assets/manifests/*.json', { eager: true, import: 'default' });
-// Les poses réservées au PNG réduit du village ne figurent pas dans les anciens WebP.
-const village = import.meta.glob<Manifest>('../../../assets/export/v2-pnj-*.manifest.json', { eager: true, import: 'default' });
-export function animationsHabitant(key: string) {
-    return village[`../../../assets/export/${key}.manifest.json`]?.tags;
-}
+const pivots = import.meta.glob<Manifest['pivot']>('../../../assets/manifests/*.json', { eager: true, import: 'pivot' });
+const tags = import.meta.glob<Manifest['tags']>('../../../assets/manifests/*.json', { eager: true, import: 'tags' });
+export { animationsHabitant } from './village';
 const sheets = import.meta.glob<Atlas>('../../../public/assets/*.json', { eager: true, import: 'default' });
-export const atlases = Object.entries(manifests).map(([path, manifest]) => {
+export const atlases = Object.entries(pivots).map(([path, pivot]) => {
     const key = path.slice(path.lastIndexOf('/') + 1, -5);
     const sheet = sheets[`../../../public/assets/${key}.json`];
     if (!sheet) throw new Error(`Atlas absent : ${key}`);
-    return { key, ...sheet, pivot: manifest.pivot, tags: manifest.tags };
+    return { key, ...sheet, pivot, tags: tags[path]! };
 });
 
 export const assetUrl = (path: string): string => `${import.meta.env.BASE_URL}assets/${path}?v=${import.meta.env.EMPREINTE_ASSETS}`;
@@ -174,7 +172,7 @@ export const reposDirectionnel: Readonly<Partial<Record<string, Readonly<Partial
 };
 
 export function pestouillePose(direction: Facing, animation: PestouilleAnimation) {
-    const variants = manifests['../../../assets/manifests/p02-pestouille.json']?.variantes;
+    const variants = variantes as Manifest['variantes'];
     const variant = variants?.[direction];
     const flip = variant !== undefined && 'miroir' in variant;
     const view = flip ? variants?.[variant.miroir] : variant;

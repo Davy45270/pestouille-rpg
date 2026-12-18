@@ -1,6 +1,18 @@
-import sourcesVillage from './sources-village.json';
+import sources from './sources-village.json';
+import { animationsHabitant, cadrePersonnageVillage, PERSONNAGES_VILLAGE } from './village';
 
-const sources = new Map(Object.entries(sourcesVillage).map(([local, source]) => [local, source.join('/')]));
+const decors = new Map(Object.entries(sources.decors).map(([nom, atlas]) => [`village/${nom}`, `${atlas}/sprite-${nom}`]));
+const personnages = new Map<string, string>();
+for (const [atlas, noms] of Object.entries(sources.heros)) {
+    for (const nom of noms) personnages.set(cadrePersonnageVillage(nom, atlas), `${atlas}/sprite-${nom}`);
+}
+for (const atlas of sources.pnj) {
+    for (const { frames } of Object.values(animationsHabitant(atlas)!)) {
+        for (const frame of frames) personnages.set(cadrePersonnageVillage(frame, atlas), `${atlas}/${frame}`);
+    }
+}
+export const cadresVillage = [...personnages.keys(), ...sources.fixes];
+personnages.set('sprite-eglantine-terrain', 'redessine/eglantine-terrain');
 
 interface Cadre {
     readonly textureKey: string;
@@ -25,10 +37,10 @@ export function cadresAnimation(sprite: SpriteAnime, images: readonly string[], 
     return cadres.flatMap(({ textureKey, textureFrame }) => {
         if (typeof textureFrame === 'string' && textureFrame.startsWith('sprite-')) {
             const local = `${textureKey}/${textureFrame}`;
-            const source = sources.get(local);
+            const source = textureKey === PERSONNAGES_VILLAGE && personnages.get(textureFrame);
             return source ? [local, source] : [local];
         }
-        const decor = textureFrame === '__BASE' && sources.get(textureKey);
+        const decor = textureFrame === '__BASE' && decors.get(textureKey);
         if (decor) return [textureKey, decor];
         return images.includes(textureKey) ? [`redessine/${textureKey}`] : [];
     });

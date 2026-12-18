@@ -1,6 +1,6 @@
 // Diagnostic du build pour la spécification de chargement Phaser.
 import type Phaser from 'phaser';
-import village from '../../../assets/export/cartes/personnages-village.manifest.json';
+import { cadresVillage } from './cadres-animation';
 import { PERSONNAGES_VILLAGE } from './village';
 import { atlases } from './sprites';
 
@@ -13,7 +13,7 @@ export function verifierAnimations(scene: Phaser.Scene): AnimationChecks {
     const report: AnimationChecks = { atlasManquants: [], animations: {} };
     const attendus = [
         ...atlases.filter(({ key }) => !key.startsWith('v2-')).map(({ key, frames }) => ({ key, cadres: Object.keys(frames) })),
-        { key: PERSONNAGES_VILLAGE, cadres: village.cadres }
+        { key: PERSONNAGES_VILLAGE, cadres: cadresVillage }
     ];
     for (const { key, cadres } of attendus) {
         if (!scene.textures.exists(key) || cadres.some(frame => !scene.textures.get(key).has(frame))) {
@@ -33,7 +33,7 @@ export function verifierAnimations(scene: Phaser.Scene): AnimationChecks {
             const frame = sprite.frame;
             const id = `${frame.texture.key}/${frame.name}`;
             if (!info.cadres.includes(id)) info.cadres.push(id);
-            const pivot = frame.texture.key === PERSONNAGES_VILLAGE ? village.pivot
+            const pivot = frame.texture.key === PERSONNAGES_VILLAGE ? { x: 0.5, y: 1 }
                 : atlases.find(atlas => atlas.key === frame.texture.key)?.pivot;
             info.pivot &&= pivot !== undefined && sprite.originX === pivot.x && sprite.originY === pivot.y;
             if (info.cadres.length === uniqueFrames) {

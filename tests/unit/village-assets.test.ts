@@ -1,8 +1,9 @@
+import manifeste from '../../assets/manifests/cartes/personnages-village.json';
 import { expect, it } from 'vitest';
 import { provenance } from './provenance';
 import carte from '../../content/tiled/village.json';
 import { readTiledMap } from '../../packages/content/src/tiled-map';
-import { cadresAnimation } from '../../packages/renderer-phaser/src/cadres-animation';
+import { cadresAnimation, cadresVillage } from '../../packages/renderer-phaser/src/cadres-animation';
 
 const { layers: [, relief, reperes, pieds, decors] } = readTiledMap(carte);
 const libre = (x: number, y: number) => relief.data[y * carte.width + x] === 0;
@@ -47,6 +48,7 @@ it('chaque décor placé renvoie au cadre dont il est découpé', () => {
 });
 
 it('chaque image de personnage réduite conserve son nom local et son cadre source exact', () => {
+    expect([...cadresVillage].sort()).toEqual([...manifeste.cadres].sort());
     for (const a of provenance.assets.filter(a => a.atlas === 'public/assets/cartes/personnages-village.png' && a.cadre_source)) {
         expect(visibles('personnages-village', a.id)).toEqual([`personnages-village/${a.id}`, a.cadre_source]);
     }

@@ -1,3 +1,4 @@
+import sources from './sources-village.json';
 import { gridProjection } from './layout';
 
 export const ZOOM_VILLAGE_CSS = 2;
@@ -44,3 +45,23 @@ export function poseHabitant(dx: number, dy: number, dialogue: boolean, reduit: 
         pas: proche && !dialogue && !reduit && (dx !== 0 || dy !== 0) ? `walk-${sens}` : undefined
     };
 }
+
+export const cadrePersonnageVillage = (id: string | number, atlas?: string): string =>
+    atlas ? `sprite-${atlas}-${String(id).replace(/^sprite-/u, '')}` : `sprite-${id}`;
+
+// Les douze planches partagent le même cycle. Les tests comparent chaque pose et durée aux manifestes.
+function cycleHabitant(atlas: string) {
+    const nom = atlas.slice('v2-pnj-'.length);
+    const tags: Record<string, { frames: string[]; durations: number[] }> = {};
+    for (const sens of ['droite', 'gauche', 'bas', 'haut']) {
+        for (const [action, tag, lettres, duree] of [['repos', 'idle', 'abcd', 250], ['marche', 'walk', 'abcdef', 100]] as const) {
+            const suffixe = tag === 'idle' && sens === 'bas' ? '' : `-${sens}`;
+            const frames = lettres.split('').map(l => `sprite-${nom}-${sens}-${action}-${l}`);
+            tags[`${nom}/${tag}${suffixe}`] = { frames, durations: frames.map(() => duree) };
+        }
+    }
+    return tags;
+}
+
+const cycles = new Map(sources.pnj.map(key => [key, cycleHabitant(key)]));
+export const animationsHabitant = (key: string) => cycles.get(key);

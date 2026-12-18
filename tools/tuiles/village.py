@@ -508,7 +508,7 @@ def generer(palettes):
     fichiers[TABLE.with_suffix('.png')] = fichiers[sol]
     livrees.update({TABLE: palettes, TABLE.with_suffix('.png'): palettes})
     # Index limité aux cadres entiers effectivement réduits, sans embarquer le registre de provenance.
-    sources = {}
+    sources = {'decors': {}, 'heros': {}, 'pnj': [], 'fixes': []}
     for nom, (atlas, largeur, hauteur) in decors().items():
         frame = f'sprite-{nom}'
         image, box = cadre(atlas, 'sprite-arbre' if nom == 'buisson' else frame)
@@ -517,7 +517,7 @@ def generer(palettes):
             image = image.crop((24, 3, 145, 62))
             box = (box[0] + 24, box[1] + 3, box[0] + 145, box[1] + 62)
         else:
-            sources[f'village/{nom}'] = [atlas, frame]
+            sources['decors'][nom] = atlas
         reduite = reduire(image, largeur, hauteur)
         path = DELIVERY / 'village' / f'{nom}.png'
         provenance = origine(frame, EXPORT / f'{atlas}.png', box, path, TRANSFORMATIONS)
@@ -535,9 +535,15 @@ def generer(palettes):
             provenance['transformations'].insert(-2, 'retouches symétriques de phalene.decoupe.json')
         if '/' in nom:
             provenance['cadre_source'] = nom
-            sources[f"personnages-village/{provenance['id']}"] = nom.split('/')
-    index = ',\n'.join(f'  {json.dumps(cle)}: {json.dumps(source_cadre)}' for cle, source_cadre in sources.items())
-    fichiers[Path('packages/renderer-phaser/src/sources-village.json')] = ('{\n' + index + '\n}\n').encode()
+            atlas, cadre_source = nom.split('/')
+            if atlas.startswith('v2-pnj-'):
+                if atlas not in sources['pnj']:
+                    sources['pnj'].append(atlas)
+            elif atlas != 'redessine':
+                sources['heros'].setdefault(atlas, []).append(cadre_source.removeprefix('sprite-'))
+        if '/' not in nom or nom.startswith('redessine/'):
+            sources['fixes'].append(provenance['id'])
+    fichiers[Path('packages/renderer-phaser/src/sources-village.json')] = json_bytes(sources)
     liste.extend(provenances)
     livrees.update(cataloguer(fichiers, path, sheet, cadres, provenances, 'bas', True))
     source['terrain'], emprises = collisions(carte, table)

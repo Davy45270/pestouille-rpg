@@ -29,6 +29,8 @@ it('chaque habitant des planches a ses propres cadres réduits et sa propre case
     for (const { name } of v2) {
         const key = `v2-pnj-${name}`;
         const tags = animationsHabitant(key)!;
+        const reference = JSON.parse(readFileSync(`assets/export/${key}.manifest.json`, 'utf8')) as { tags: unknown };
+        expect(tags).toEqual(reference.tags);
         for (const [dx, dy] of [[16, 0], [-16, 0], [0, -16], [0, 16]] as const) {
             const { repos, pas } = poseHabitant(dx, dy, false, false);
             for (const [tag, n] of [[repos, 4], [pas, 6]] as const) {

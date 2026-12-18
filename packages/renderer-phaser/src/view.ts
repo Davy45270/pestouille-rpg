@@ -8,7 +8,7 @@ import { animationsHabitant, assetUrl, atlases, attaques, backgrounds, decalageR
 
 import tableVillage from '../../../assets/cartes/tuiles-village.json';
 import carteVillage from '../../../content/tiled/village.json';
-import { poseHabitant, margeNordVillage, bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
+import { cadrePersonnageVillage, poseHabitant, margeNordVillage, bornesCameraVillage, centreLocuteurVillage, PERSONNAGES_VILLAGE, projectionVillage, ZOOM_VILLAGE_CSS } from './village';
 import { cadresAnimation } from './cadres-animation';
 import { CARTES_EN_TUILES, caseHorsSolTemple, casesHorsSolPeint, DECOR_TEMPLE, decorTemple, PALETTE_TEMPLE, recolorer, TUILE_TEMPLE_MUR, TUILE_TEMPLE_SOL, tuilesInterieur } from './sol';
 import { ajusterPestouille, profilsPestouille } from './echelle-pestouille';
@@ -18,8 +18,6 @@ import { bouleDeFeu, ciblesSouffle, directionSouffle, trajetSouffle } from './so
 const ECHELLE_TUILES = 2;
 const SOL_VILLAGE = 'village-sol';
 const LISIERE_VILLAGE = 'lisiere';
-const cadrePersonnageVillage = (id: string | number, atlas?: string): string =>
-    atlas ? `sprite-${atlas}-${String(id).replace(/^sprite-/u, '')}` : `sprite-${id}`;
 const carteVillageId = 'village_lucioles_overworld';
 const decorsEnTuiles = carteVillage.tilesets[1]!.tiles!;
 const cleDecorVillage = (nom: string): string => `village/${nom}`;
