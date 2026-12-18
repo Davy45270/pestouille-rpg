@@ -62,6 +62,12 @@ describe('sélection Vitest en CI', () => {
         }
     });
 
+    it.each(['assets/redessine/phalene-lunaire.svg', 'assets/source/phalene.decoupe.json'])(
+        'sélectionne la preuve de la Phalène pour une modification isolée de %s', path => {
+            const files = [test('architecture'), test('assets-planches')];
+            expect(fichiersSelectionnes('unit', files, selection(path), [])).toEqual([test('assets-planches')]);
+        });
+
     it('conserve les trois tests de simulation liés', () => {
         const files = [test('simulation'), test('slice'), test('world')];
         expect(fichiersSelectionnes('simulation', files, selection('packages/core/src/rng.ts'), files)).toEqual(files);

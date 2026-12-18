@@ -65,7 +65,9 @@ export function fichiersSelectionnes(
     const selected = new Set([...changed, ...related]);
     // Les lectures binaires et le plan texte échappent au graphe des imports Vitest.
     if (suite === 'unit') {
-        if (changed.includes('tools/assets/phalene.py') || changed.includes('tools/assets/chaine.json')) {
+        const sourcesPhalene = ['tools/assets/phalene.py', 'tools/assets/chaine.json',
+            'assets/redessine/phalene-lunaire.svg', 'assets/source/phalene.decoupe.json'];
+        if (sourcesPhalene.some(path => changed.includes(path))) {
             selected.add('tests/unit/assets-planches.test.ts');
         }
         if (lock.assets.some(asset => changed.includes(asset.path))) selected.add('tests/unit/assets-lock.test.ts');
